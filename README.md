@@ -15,7 +15,7 @@
   &nbsp;
   <a><img src="https://img.shields.io/badge/status-engineering%20candidate-orange" alt="Status"></a>
   &nbsp;
-  <a><img src="https://img.shields.io/badge/target-x86--64%20Linux-informational" alt="Platform"></a
+  <a><img src="https://img.shields.io/badge/target-x86--64%20Linux-informational" alt="Platform"></a>
   &nbsp;
   <a href="https://github.com/Nobody-Home21/AEGIS-Network-OS/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-green" alt="License"></a>
 </p>
