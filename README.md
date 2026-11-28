@@ -1,12 +1,34 @@
-\# AEGIS Network OS
+<p align="center">
+    <a>
+    <img src="./images/banner.jpg" height="150" alt="AEGIS Network OS">
+    </a>
+</p>
 
+<h3 align="center">
+  An open-source, Linux-based firewall, router, and unified threat-management engineering platform with evidence-driven, policy-bounded automated defense.
+</h3>
 
+<br>
 
-\*\*An open-source, Linux-based firewall, router, and unified threat-management engineering platform with evidence-driven, policy-bounded automated defense.\*\*
-
-
-
-[Version](https://img.shields.io/badge/version-0.6.3-blue) [Milestone](https://img.shields.io/badge/milestone-M28-blueviolet) [Status](https://img.shields.io/badge/status-engineering%20candidate-orange) [Platform](https://img.shields.io/badge/target-x86--64%20Linux-informational) [License](https://img.shields.io/badge/license-Apache--2.0-green)
+<p align="center">
+  <a><img src="https://img.shields.io/badge/version-0.6.3-blue" alt="Version"></a>
+  &nbsp;
+  <a><img src="https://img.shields.io/badge/milestone-M28-blueviolet" alt="Milestone"></a>
+  &nbsp;
+  <a><img src="https://img.shields.io/badge/status-engineering%20candidate-orange" alt="Status"></a>
+  &nbsp;
+  <a><img src="https://img.shields.io/badge/target-x86--64%20Linux-informational" alt="Platform"></a
+  &nbsp;
+  <a href="https://github.com/Nobody-Home21/AEGIS-Network-OS/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-green" alt="License"></a>
+</p>
+<!--<p align="center">
+  <a href="><img src="" alt=""></a>
+  &nbsp;
+  <a href=""><img src="" alt=""></a>
+  <a href=""><img src="" alt=""></a>
+  &nbsp;
+  <a href=""><img src="" alt=""></a>
+</p>-->
 
 
 
