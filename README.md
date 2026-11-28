@@ -6,11 +6,11 @@
 
 
 
-!\[Version](https://img.shields.io/badge/version-0.6.3-blue) !\[Milestone](https://img.shields.io/badge/milestone-M28-blueviolet) !\[Status](https://img.shields.io/badge/status-engineering%20candidate-orange) !\[Platform](https://img.shields.io/badge/target-x86--64%20Linux-informational) !\[License](https://img.shields.io/badge/license-Apache--2.0-green)
+[Version](https://img.shields.io/badge/version-0.6.3-blue) [Milestone](https://img.shields.io/badge/milestone-M28-blueviolet) [Status](https://img.shields.io/badge/status-engineering%20candidate-orange) [Platform](https://img.shields.io/badge/target-x86--64%20Linux-informational) [License](https://img.shields.io/badge/license-Apache--2.0-green)
 
 
 
-> \[!IMPORTANT]
+> [!IMPORTANT]
 
 > \*\*AEGIS 0.6.3 / M28 is a source and engineering candidate, not a production-qualified firewall release.\*\* Its code includes real configuration, management, and enforcement paths. The latest M28 Rust release build, new bootable image, physical NIC behavior, and measured protected throughput still require matching qualification. Do not infer tested hardware support, security efficacy, or line-rate throughput from source availability.
 
@@ -314,23 +314,23 @@ For details, see \[`docs/AEGIS-FEATURE-SERVICE-PROTOCOL-AUDIT.md`](docs/AEGIS-FE
 
 | --- | --- |
 
-| \[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Process boundaries and management/control-plane architecture |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Process boundaries and management/control-plane architecture |
 
-| \[`docs/AEGIS-FEATURE-SERVICE-PROTOCOL-AUDIT.md`](docs/AEGIS-FEATURE-SERVICE-PROTOCOL-AUDIT.md) | Comprehensive implemented/not-implemented feature and protocol matrix |
+| [`docs/AEGIS-FEATURE-SERVICE-PROTOCOL-AUDIT.md`](docs/AEGIS-FEATURE-SERVICE-PROTOCOL-AUDIT.md) | Comprehensive implemented/not-implemented feature and protocol matrix |
 
-| \[`docs/SERVICE-CONTROLS-0.6.md`](docs/SERVICE-CONTROLS-0.6.md) | Service defaults, typed lifecycle and observation semantics |
+| [`docs/SERVICE-CONTROLS-0.6.md`](docs/SERVICE-CONTROLS-0.6.md) | Service defaults, typed lifecycle and observation semantics |
 
-| \[`docs/AI-OPERATIONS.md`](docs/AI-OPERATIONS.md) | AI modes, budget, provider operations, authorization and correction |
+| [`docs/AI-OPERATIONS.md`](docs/AI-OPERATIONS.md) | AI modes, budget, provider operations, authorization and correction |
 
-| \[`docs/DETECTION.md`](docs/DETECTION.md) | Detection signatures and inspection lifecycle |
+| [`docs/DETECTION.md`](docs/DETECTION.md) | Detection signatures and inspection lifecycle |
 
-| \[`docs/UPDATES.md`](docs/UPDATES.md) | Signed updates, backup, compatibility and recovery |
+| [`docs/UPDATES.md`](docs/UPDATES.md) | Signed updates, backup, compatibility and recovery |
 
-| \[`docs/M27-RELEASE.md`](docs/M27-RELEASE.md) | Geo limits, provider integrations, installer testing requirements |
+| [`docs/M27-RELEASE.md`](docs/M27-RELEASE.md) | Geo limits, provider integrations, installer testing requirements |
 
-| \[`docs/M28-RELEASE.md`](docs/M28-RELEASE.md) | Offload safeguards and forwarding benchmark instructions |
+| [`docs/M28-RELEASE.md`](docs/M28-RELEASE.md) | Offload safeguards and forwarding benchmark instructions |
 
-| \[`SECURITY.md`](SECURITY.md) | Security-related repository guidance |
+| [`SECURITY.md`](SECURITY.md) | Security-related repository guidance |
 
 
 
@@ -338,7 +338,7 @@ For details, see \[`docs/AEGIS-FEATURE-SERVICE-PROTOCOL-AUDIT.md`](docs/AEGIS-FE
 
 
 
-AEGIS Network OS source is provided under the \*\*Apache License 2.0\*\*; see \[`LICENSE`](LICENSE). This statement applies to the project source and does not override licenses, trademarks, licensing restrictions, or separate terms of upstream dependencies and datasets.
+AEGIS Network OS source is provided under the \*\*Apache License 2.0\*\*; see [`LICENSE`](LICENSE). This statement applies to the project source and does not override licenses, trademarks, licensing restrictions, or separate terms of upstream dependencies and datasets.
 
 
 
