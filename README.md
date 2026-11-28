@@ -1,5 +1,5 @@
 <p align="center">
-    <a><img src="Images/banner.jpg" height="150" alt="AEGIS Network OS"></a>
+    <a><img src="Images/banner.jpg" height="200" alt="AEGIS Network OS"></a>
 </p>
 
 <h3 align="center">
