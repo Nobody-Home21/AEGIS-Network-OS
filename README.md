@@ -1,6 +1,6 @@
 <p align="center">
     <a>
-    <img src="./images/banner.jpg" height="150" alt="AEGIS Network OS">
+    <img src="/images/banner.jpg" height="150" alt="AEGIS Network OS">
     </a>
 </p>
 
