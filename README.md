@@ -9,9 +9,9 @@
 <br>
 
 <p align="center">
-  <a><img src="https://img.shields.io/badge/version-0.6.3-blue" alt="Version"></a>
+  <a><img src="https://img.shields.io/badge/version-0.6.4-blue" alt="Version"></a>
   &nbsp;
-  <a><img src="https://img.shields.io/badge/milestone-M28-blueviolet" alt="Milestone"></a>
+  <a><img src="https://img.shields.io/badge/milestone-M38-blueviolet" alt="Milestone"></a>
   &nbsp;
   <a><img src="https://img.shields.io/badge/status-engineering%20candidate-orange" alt="Status"></a>
   &nbsp;
