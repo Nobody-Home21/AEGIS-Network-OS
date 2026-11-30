@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "purpose": "Lossless preservation of remaining generated kernel build cache while reclaiming RAM-backed space",
+  "original_cache": "/tmp/aegis-kernel06-complete-r2/build/linux-6.12.117-aegis06",
+  "archive": "/workspace/scratch/3f2eeb6a9ba3/aegis-kernel06/completed-r4/remaining-build-cache.tar.gz",
+  "archive_sha256": "0d3efc48e7b681d1fd62463184571b28c4565d1f38629f06c2b723c4223462f9",
+  "archive_bytes": 101799399,
+  "ledger_sha256": "d30a5a27c9309b5c1bc73117e46e6503c74649ad666d9cd1e745395b1e9bd42f",
+  "members_verified": 8380,
+  "ordinary_bytes": 383457724,
+  "retained_kernel_sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+  "retained_configuration_sha256": "409deaf1cef577f16c6785c422d962f7b19a2ee13bc0b5dbee60ca082e80e8dd",
+  "retained_manifest_sha256": "3b23459c0c57d329cd7e9776e4fd95ae9174e33de190563bab36943864cd883c",
+  "reconstruction": "Verify archive SHA256 and ledger; extract into a new empty dedicated directory preserving relative paths/modes/symlink text. Source tree must separately be reconstructed by SOURCE-CACHE-CLEANUP.json for a build.",
+  "removal_completed": true
+}

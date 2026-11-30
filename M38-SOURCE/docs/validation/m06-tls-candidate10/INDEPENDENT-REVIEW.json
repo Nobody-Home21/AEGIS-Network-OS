@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Independent digest and exact-input review of the completed image10 strict TLS named case; no new guest or native execution",
+  "case": "test:native_utm::guest_utm_tls_identity_gate",
+  "records": {
+    "VALIDATION.json": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate10/VALIDATION.json",
+      "bytes": 2074,
+      "sha256": "c99dc1c630b51b71b1ec9a7c174f443142f6916db4491e6696b48676d7aefa44"
+    },
+    "utm-tls-identity-run1.json": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate10/utm-tls-identity-run1.json",
+      "bytes": 1223,
+      "sha256": "8e87bb6d3640f67e5a9d19d9db848f1c5e90a50bd76713fedd44af1667ef5bd0"
+    },
+    "utm-tls-identity-run1.guest.log": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate10/utm-tls-identity-run1.guest.log",
+      "bytes": 10275,
+      "sha256": "622b81ec4154a16c18625db12e397b26e7b7ceb78697cb363a603063bf276dc8"
+    },
+    "aegis-native10-utm-fixture3.manifest.json": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate10/aegis-native10-utm-fixture3.manifest.json",
+      "bytes": 3092,
+      "sha256": "015cac645b8119a3a20440cdb88d6342ceea6d126a1351c289637ea5bb285eef"
+    },
+    "aegis-native10-utm-fixture3.lineage.json": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate10/aegis-native10-utm-fixture3.lineage.json",
+      "bytes": 3429,
+      "sha256": "6fb70c0dcf7690fc170b85704af7313dc7ba0cad3c9e30fd321156ae478e7ecc"
+    }
+  },
+  "marker": {
+    "antivirus_scope": "separate full pipeline gate",
+    "certificate_verification_disabled": false,
+    "direct_secondary_ip_sans": 2,
+    "native_identity_rejections": 5,
+    "passed": true,
+    "untrusted_chain_rejection": true,
+    "valid_bumped_identities": 4
+  },
+  "seconds": 22.26,
+  "all46_production_inputs_unchanged": true,
+  "new_count_added_to_source_591": false,
+  "historical_image9_pass_preserved": true,
+  "scope_limits": [
+    "Certificate identity and chain controls only; full antivirus and automatic adaptive coexistence have separate named gates.",
+    "The corrected R3 release-profile diagnostic is bound explicitly; its distinct build does not replace the frozen source-suite receipt."
+  ]
+}

@@ -1,0 +1,484 @@
+--- a/tests/native_advanced_services.rs
++++ b/tests/native_advanced_services.rs
+@@ -1004,18 +1004,21 @@
+             "information reply has non-success status"
+         );
+     }
+-    ensure!(
+-        !expected_dns.is_empty(),
+-        "information-only fixture needs an explicit DNS server"
+-    );
+-    let expected: Vec<u8> = expected_dns
+-        .iter()
+-        .flat_map(|address| address.octets())
+-        .collect();
+-    ensure!(
+-        options.get(&23).map(Vec::as_slice) == Some(expected.as_slice()),
+-        "information reply DNS option differs from configured IPv6 servers"
+-    );
++    if expected_dns.is_empty() {
++        ensure!(
++            !options.contains_key(&23),
++            "information reply unexpectedly advertises a DNS server"
++        );
++    } else {
++        let expected: Vec<u8> = expected_dns
++            .iter()
++            .flat_map(|address| address.octets())
++            .collect();
++        ensure!(
++            options.get(&23).map(Vec::as_slice) == Some(expected.as_slice()),
++            "information reply DNS option differs from configured IPv6 servers"
++        );
++    }
+     Ok(())
+ }
+ 
+@@ -1075,7 +1078,11 @@
+                 continue;
+             }
+             validate_information_reply(&packet[..size], &transaction, &client_id, &expected_dns)?;
+-            println!("PASS actual stateless DHCPv6 INFORMATION-REQUEST/REPLY with exact DNS option/client identity, server identifier present and no IA; attempts={attempts}");
++            if expected_dns.is_empty() {
++                println!("PASS actual stateless DHCPv6 INFORMATION-REQUEST/REPLY with DNS option absent, exact client identity, server identifier present and no IA; attempts={attempts}");
++            } else {
++                println!("PASS actual stateless DHCPv6 INFORMATION-REQUEST/REPLY with exact DNS option/client identity, server identifier present and no IA; attempts={attempts}");
++            }
+             return Ok(());
+         }
+         bail!("deadline waiting for correlated stateless DHCPv6 information reply after {attempts} requests")
+@@ -1137,6 +1144,417 @@
+         let mut packet = valid.clone();
+         v6_option(&mut packet, kind, &value);
+         rejected(&packet);
++    }
++    let mut no_dns = vec![7];
++    no_dns.extend_from_slice(&transaction);
++    v6_option(&mut no_dns, 1, &client);
++    v6_option(&mut no_dns, 2, &server);
++    assert!(validate_information_reply(&no_dns, &transaction, &client, &[]).is_ok());
++    assert!(validate_information_reply(&valid, &transaction, &client, &[]).is_err());
++    rejected(&no_dns);
++    v6_option(&mut no_dns, 23, &[]);
++    assert!(validate_information_reply(&no_dns, &transaction, &client, &[]).is_err());
++}
++
++// The following observers are diagnostic-only and run in the existing isolated
++// DHCP client namespace. They do not configure the client or query an upstream.
++const IPV6_DEFAULT_DNS_NAME: &str = "aegis-ipv6-dns-default.home.arpa";
++const IPV6_DEFAULT_DNS_A: Ipv4Addr = Ipv4Addr::new(198, 51, 100, 93);
++
++fn default_dns_query(transaction: u16) -> Vec<u8> {
++    let mut query = transaction.to_be_bytes().to_vec();
++    query.extend_from_slice(&[1, 0, 0, 1, 0, 0, 0, 0, 0, 0]);
++    for label in IPV6_DEFAULT_DNS_NAME.split('.') {
++        query.push(label.len() as u8);
++        query.extend_from_slice(label.as_bytes());
++    }
++    query.extend_from_slice(&[0, 0, 1, 0, 1]);
++    query
++}
++
++fn validate_default_dns_response(packet: &[u8], query: &[u8]) -> Result<()> {
++    // This intentionally accepts only the one local A record requested by this
++    // fixture, with either its literal owner or the ordinary question pointer.
++    ensure!(
++        packet.len() >= 12 && packet.len() <= 512 && query.len() >= 17,
++        "invalid local DNS reply size"
++    );
++    ensure!(
++        packet[..2] == query[..2]
++            && packet[2] & 0x80 != 0
++            && packet[2] & 0x78 == 0
++            && packet[2] & 0x02 == 0
++            && packet[3] & 0x0f == 0,
++        "uncorrelated, truncated or failed local DNS reply"
++    );
++    ensure!(
++        packet[4..12] == [0, 1, 0, 1, 0, 0, 0, 0],
++        "local DNS reply did not contain exactly one question and answer"
++    );
++    ensure!(
++        packet.get(12..query.len()) == Some(&query[12..]),
++        "local DNS reply question differs"
++    );
++    let mut cursor = query.len();
++    if packet.get(cursor..cursor + 2) == Some(&[0xc0, 0x0c]) {
++        cursor += 2;
++    } else {
++        let name = &query[12..query.len() - 4];
++        ensure!(
++            packet.get(cursor..cursor + name.len()) == Some(name),
++            "local DNS reply owner differs"
++        );
++        cursor += name.len();
++    }
++    let record = packet
++        .get(cursor..cursor + 10)
++        .context("truncated local DNS answer")?;
++    ensure!(
++        record[..4] == [0, 1, 0, 1] && record[8..10] == [0, 4],
++        "local DNS answer is not one IPv4 IN record"
++    );
++    cursor += 10;
++    ensure!(
++        packet.get(cursor..) == Some(IPV6_DEFAULT_DNS_A.octets().as_slice()),
++        "local DNS answer address or final length differs"
++    );
++    Ok(())
++}
++
++fn query_advertised_dns(namespace: &str, server: Ipv6Addr) -> Result<()> {
++    ensure!(
++        server.is_unicast_link_local(),
++        "advertised resolver is not link-local"
++    );
++    let namespace = namespace.to_owned();
++    thread::spawn(move || -> Result<()> {
++        enter(&namespace)?;
++        let socket = UdpSocket::bind("[::]:0")?;
++        bind_device(socket.as_raw_fd(), "plan")?;
++        socket.set_read_timeout(Some(Duration::from_millis(250)))?;
++        let interface = std::ffi::CString::new("plan")?;
++        let index = unsafe { libc::if_nametoindex(interface.as_ptr()) };
++        ensure!(index != 0, "DNS client interface is absent");
++        // Connected UDP requires every accepted response to come from this
++        // observed link-local address and port, within the client link scope.
++        socket.connect(SocketAddrV6::new(server, 53, 0, index))?;
++        let query = default_dns_query(rand::random());
++        let start = Instant::now();
++        let mut next_send = start;
++        let mut sent = 0;
++        while start.elapsed() < Duration::from_secs(6) {
++            if Instant::now() >= next_send && sent < 3 {
++                socket.send(&query)?;
++                sent += 1;
++                next_send = Instant::now() + Duration::from_secs(2);
++            }
++            let mut reply = [0u8; 513];
++            let count = match socket.recv(&mut reply) {
++                Ok(count) => count,
++                Err(error) if matches!(error.kind(), std::io::ErrorKind::WouldBlock
++                    | std::io::ErrorKind::TimedOut | std::io::ErrorKind::Interrupted) => continue,
++                Err(error) => return Err(error.into()),
++            };
++            validate_default_dns_response(&reply[..count], &query)?;
++            println!("PASS actual local DNS answer over advertised resolver [{server}%plan]:53 attempts={sent} address={IPV6_DEFAULT_DNS_A}");
++            return Ok(());
++        }
++        bail!("deadline querying the actual advertised link-local resolver")
++    }).join().map_err(|_| anyhow::anyhow!("advertised DNS client thread failed"))?
++}
++
++fn advertised_recursive_dns(ra: &[u8]) -> Result<Vec<Ipv6Addr>> {
++    ensure!(
++        ra.len() >= 16 && ra.len() <= 4096 && ra[0] == 134 && ra[1] == 0,
++        "invalid router advertisement size or type"
++    );
++    let mut servers = Vec::new();
++    let mut offset = 16;
++    while offset < ra.len() {
++        ensure!(offset + 2 <= ra.len(), "truncated RA DNS option header");
++        let length = usize::from(ra[offset + 1]) * 8;
++        ensure!(
++            length != 0 && offset + length <= ra.len(),
++            "invalid RA DNS option length"
++        );
++        if ra[offset] == 25 {
++            ensure!(
++                length >= 24 && (length - 8) % 16 == 0,
++                "invalid RA recursive DNS option shape"
++            );
++            let lifetime = u32::from_be_bytes(ra[offset + 4..offset + 8].try_into()?);
++            ensure!(lifetime != 0, "RA recursive DNS server was withdrawn");
++            for bytes in ra[offset + 8..offset + length].chunks_exact(16) {
++                servers.push(Ipv6Addr::from(<[u8; 16]>::try_from(bytes)?));
++                ensure!(
++                    servers.len() <= 16,
++                    "RA recursive DNS server bound exceeded"
++                );
++            }
++        }
++        offset += length;
++    }
++    Ok(servers)
++}
++
++fn router_advertisement_dns(
++    namespace: &str,
++    router: Ipv6Addr,
++    expected: &[Ipv6Addr],
++) -> Result<()> {
++    let namespace = namespace.to_owned();
++    let expected = expected.to_vec();
++    thread::spawn(move || -> Result<()> {
++        enter(&namespace)?;
++        let (socket, index) = icmp6_socket("plan")?;
++        let timeout = libc::timeval { tv_sec: 0, tv_usec: 250_000 };
++        ensure!(unsafe { libc::setsockopt(socket.0, libc::SOL_SOCKET, libc::SO_RCVTIMEO,
++            (&timeout as *const libc::timeval).cast(), std::mem::size_of_val(&timeout) as u32) } == 0,
++            "cannot bound RA DNS observation");
++        let start = Instant::now();
++        let mut next_send = start;
++        let mut sent = 0;
++        let mut received = 0;
++        while start.elapsed() < Duration::from_secs(8) {
++            if Instant::now() >= next_send && sent < 4 {
++                raw_send(socket.0, index, "ff02::2".parse()?, &[133, 0, 0, 0, 0, 0, 0, 0])?;
++                sent += 1;
++                next_send = Instant::now() + Duration::from_secs(2);
++            }
++            let mut packet = [0u8; 4097];
++            let mut source: libc::sockaddr_in6 = unsafe { std::mem::zeroed() };
++            let mut source_length = std::mem::size_of_val(&source) as libc::socklen_t;
++            let count = unsafe { libc::recvfrom(socket.0, packet.as_mut_ptr().cast(), packet.len(), 0,
++                (&mut source as *mut libc::sockaddr_in6).cast(), &mut source_length) };
++            if count < 0 {
++                let error = std::io::Error::last_os_error();
++                if matches!(error.kind(), std::io::ErrorKind::WouldBlock
++                    | std::io::ErrorKind::TimedOut | std::io::ErrorKind::Interrupted) { continue; }
++                return Err(error.into());
++            }
++            received += 1;
++            ensure!(received <= 128, "RA DNS observation packet bound exceeded");
++            let count = count as usize;
++            if count == 0 || packet[0] != 134 { continue; }
++            ensure!(source_length as usize == std::mem::size_of_val(&source)
++                && source.sin6_family == libc::AF_INET6 as u16
++                && Ipv6Addr::from(source.sin6_addr.s6_addr) == router,
++                "RA DNS observation came from a different router");
++            let observed = advertised_recursive_dns(&packet[..count])?;
++            ensure!(observed == expected, "RA recursive DNS servers differ: observed={observed:?} expected={expected:?}");
++            ensure!(packet[5] & 0xc0 == 0x40,
++                    "stateless DHCPv6/RA service stopped while testing DNS selection");
++            ensure!(advertised_prefixes(&packet[..count])?.iter().any(|(prefix, autonomous)|
++                prefix.segments()[..4] == [0x2001, 0xdb8, 0x50, 0] && *autonomous),
++                "RA DNS observation lacks the actual autonomous fixture prefix");
++            println!("PASS actual source-bound RA with live stateless prefix and exact RDNSS={observed:?} solicitations={sent}");
++            return Ok(());
++        }
++        bail!("deadline waiting for router advertisement DNS observation")
++    }).join().map_err(|_| anyhow::anyhow!("RA DNS observer thread failed"))?
++}
++
++fn fixture_lan_link_local() -> Result<Ipv6Addr> {
++    let mut selected = None;
++    wait_for(
++        "non-tentative LAN link-local address for DNS advertisement",
++        10,
++        || {
++            let rows: Value =
++                serde_json::from_slice(&ip(&["-j", "-6", "address", "show", "dev", "lan0"])?)?;
++            let addresses = rows[0]["addr_info"]
++                .as_array()
++                .context("LAN addresses unavailable")?;
++            let usable = addresses
++                .iter()
++                .filter(|a| {
++                    a["scope"] == "link"
++                        && a["tentative"] != true
++                        && a["dadfailed"] != true
++                        && !a["flags"].as_array().is_some_and(|flags| {
++                            flags
++                                .iter()
++                                .any(|flag| flag == "tentative" || flag == "dadfailed")
++                        })
++                })
++                .filter_map(|a| a["local"].as_str()?.parse::<Ipv6Addr>().ok())
++                .filter(Ipv6Addr::is_unicast_link_local)
++                .collect::<Vec<_>>();
++            ensure!(
++                usable.len() <= 1,
++                "ambiguous fixture LAN link-local identity"
++            );
++            selected = usable.first().copied();
++            Ok(selected.is_some())
++        },
++    )?;
++    selected.context("fixture LAN link-local address is unavailable")
++}
++
++fn test_ipv6_dns_defaults(f: &mut Fixture, client: &str, base: &Policy) -> Result<()> {
++    let mut p = base.clone();
++    p.dhcpv4_enabled = Some(false);
++    p.dhcp.clear();
++    p.dhcp_reservations.clear();
++    p.advanced.dhcp_relay.clear();
++    ensure!(
++        p.advanced.ipv6.len() == 1,
++        "DNS default fixture expects one IPv6 LAN"
++    );
++    p.advanced.ipv6[0].mode = RaMode::Stateless;
++    p.advanced.ipv6[0].dns_servers.clear();
++    p.advanced.dhcpv6_enabled = Some(true);
++    p.advanced.router_advertisements_enabled = Some(true);
++    p.dns.client_enabled = Some(false);
++    p.dns.listen_mode = "manual".into();
++    p.dns.dnssec = false;
++    p.dns.local_records = vec![aegis::policy::DnsRecord {
++        name: IPV6_DEFAULT_DNS_NAME.into(),
++        address: IPV6_DEFAULT_DNS_A.to_string(),
++    }];
++    let router = fixture_lan_link_local()?;
++    for (stage, enabled, listed) in [
++        ("default-on", true, true),
++        ("default-dns-off", false, true),
++        ("default-interface-unlisted", true, false),
++    ] {
++        p.dns.enabled = enabled;
++        p.dns.listen_interfaces = vec![if listed { "lan0" } else { "ospf0" }.into()];
++        let instances = start_dnsmasq(f, &p, &format!("families-dns-{stage}"))?;
++        ensure!(
++            instances.core.is_some() == enabled && instances.ipv6.is_some(),
++            "DNS default stage selected incorrect separate native engines"
++        );
++        if let Some(core) = instances.core {
++            ensure!(
++                f.processes[core].child.id() != f.processes[instances.ipv6.unwrap()].child.id(),
++                "DNS and DHCPv6 unexpectedly share a process"
++            );
++        }
++        wait_for(
++            "independent DNS/DHCPv6 listeners for advertised resolver",
++            5,
++            || {
++                let core = instances
++                    .core
++                    .map(|index| owned_udp_ports(f, index))
++                    .transpose()?
++                    .unwrap_or_default();
++                let ipv6 = owned_udp_ports(f, instances.ipv6.unwrap())?;
++                ensure!(
++                    !core.iter().any(|(_, port)| matches!(*port, 67 | 547))
++                        && !ipv6.iter().any(|(_, port)| matches!(*port, 53 | 67)),
++                    "DNS default test opened a cross-family listener"
++                );
++                Ok(core.iter().any(|(_, port)| *port == 53) == enabled && ipv6.contains(&(6, 547)))
++            },
++        )?;
++        let expected = if enabled && listed {
++            vec![router]
++        } else {
++            Vec::new()
++        };
++        let text = expected.iter().map(ToString::to_string).collect::<Vec<_>>();
++        dhcp6_information(client, &text)
++            .with_context(|| format!("DHCPv6 DNS default stage {stage}"))?;
++        router_advertisement_dns(client, router, &expected)
++            .with_context(|| format!("RA DNS default stage {stage}"))?;
++        if enabled && listed {
++            query_advertised_dns(client, router)?;
++        }
++        stop_dnsmasq(f, &instances)?;
++        println!("PASS actual IPv6 empty-DNS stage={stage} core_dns={enabled} interface_listed={listed} DHCPv6=1 RA=1 advertised_dns={expected:?}");
++    }
++    println!("PASS empty IPv6 DNS inherits only the enabled/listed LAN resolver; DHCPv6 option23, RA RDNSS and actual link-local local DNS answer verified");
++    Ok(())
++}
++
++#[test]
++fn recursive_dns_options_require_complete_live_router_advertisements() {
++    let server: Ipv6Addr = "fe80::ae61".parse().unwrap();
++    let mut ra = vec![0u8; 16];
++    ra[0] = 134;
++    assert!(advertised_recursive_dns(&ra).unwrap().is_empty());
++    let mut valid = ra.clone();
++    valid.extend_from_slice(&[25, 3, 0, 0, 0, 0, 0, 30]);
++    valid.extend_from_slice(&server.octets());
++    assert_eq!(advertised_recursive_dns(&valid).unwrap(), [server]);
++    let mut wrong_type = valid.clone();
++    wrong_type[0] = 133;
++    let mut wrong_code = valid.clone();
++    wrong_code[1] = 1;
++    let mut zero_length = valid.clone();
++    zero_length[17] = 0;
++    let mut short_option = ra.clone();
++    short_option.extend_from_slice(&[25, 1, 0, 0, 0, 0, 0, 30]);
++    let mut even_shape = valid.clone();
++    even_shape[17] = 4;
++    even_shape.extend_from_slice(&[0; 8]);
++    let mut withdrawn = valid.clone();
++    withdrawn[20..24].fill(0);
++    let mut truncated_header = valid.clone();
++    truncated_header.push(1);
++    let mut oversized = valid.clone();
++    oversized.resize(4097, 0);
++    for invalid in [
++        &wrong_type,
++        &wrong_code,
++        &zero_length,
++        &short_option,
++        &even_shape,
++        &withdrawn,
++        &truncated_header,
++        &oversized,
++        &valid[..valid.len() - 1].to_vec(),
++    ] {
++        assert!(advertised_recursive_dns(invalid).is_err());
++    }
++    let mut duplicate = valid.clone();
++    duplicate.extend_from_slice(&valid[16..]);
++    assert_ne!(advertised_recursive_dns(&duplicate).unwrap(), [server]);
++    let mut wrong_address = valid;
++    *wrong_address.last_mut().unwrap() ^= 1;
++    assert_ne!(advertised_recursive_dns(&wrong_address).unwrap(), [server]);
++}
++
++#[test]
++fn advertised_local_dns_reply_requires_question_owner_and_exact_answer() {
++    let query = default_dns_query(0xae61);
++    let mut valid = query.clone();
++    valid[2] = 0x85;
++    valid[3] = 0x80;
++    valid[7] = 1;
++    valid.extend_from_slice(&[0xc0, 0x0c, 0, 1, 0, 1, 0, 0, 0, 0, 0, 4]);
++    valid.extend_from_slice(&IPV6_DEFAULT_DNS_A.octets());
++    assert!(validate_default_dns_response(&valid, &query).is_ok());
++    let mut literal = valid[..query.len()].to_vec();
++    literal.extend_from_slice(&query[12..query.len() - 4]);
++    literal.extend_from_slice(&valid[query.len() + 2..]);
++    assert!(validate_default_dns_response(&literal, &query).is_ok());
++    let mut cases = Vec::new();
++    for index in [0, 12, query.len() + 1, query.len() + 5, valid.len() - 1] {
++        let mut packet = valid.clone();
++        packet[index] ^= 1;
++        cases.push(packet);
++    }
++    let mut truncated = valid.clone();
++    truncated[2] |= 2;
++    cases.push(truncated);
++    let mut error = valid.clone();
++    error[3] |= 3;
++    cases.push(error);
++    let mut extra_answer = valid.clone();
++    extra_answer[7] = 2;
++    cases.push(extra_answer);
++    cases.push(valid[..valid.len() - 1].to_vec());
++    let mut extra_byte = valid.clone();
++    extra_byte.push(0);
++    cases.push(extra_byte);
++    let mut oversized = valid;
++    oversized.resize(513, 0);
++    cases.push(oversized);
++    for invalid in cases {
++        assert!(validate_default_dns_response(&invalid, &query).is_err());
+     }
+ }
+ 
+@@ -1832,6 +2250,7 @@
+         "PASS real DHCP relay DORA, stateful DHCPv6 lease and SLAAC/stateless RA flags/prefixes"
+     );
+     test_dhcp_family_switches(f, client, &p)?;
++    test_ipv6_dns_defaults(f, client, &p)?;
+     Ok(())
+ }
+ 
+@@ -2766,7 +3185,7 @@
+     if let Some(case) = case {
+         println!("AEGIS_NATIVE_ADVANCED_SERVICE_CASE_PASS case={case} full_suite=0");
+     } else {
+-        println!("AEGIS_NATIVE_ADVANCED_SERVICES_PASS nts=1 bgp=1 ospf=1 dhcp_relay=1 dhcpv6=1 ra_modes=1 independent_family_switches=1 ra_only_no_udp547=1 stateless_no_ra_information=1 prefix_delegation=1 persistent_pd_identity=1 vrrp_promotion=1 conntrack_replication_commit=1 product_firewall=1 tls_audit_durable=1");
++        println!("AEGIS_NATIVE_ADVANCED_SERVICES_PASS nts=1 bgp=1 ospf=1 dhcp_relay=1 dhcpv6=1 ra_modes=1 independent_family_switches=1 ra_only_no_udp547=1 stateless_no_ra_information=1 ipv6_empty_dns_default=1 ipv6_dns_suppression=1 advertised_link_local_dns_query=1 prefix_delegation=1 persistent_pd_identity=1 vrrp_promotion=1 conntrack_replication_commit=1 product_firewall=1 tls_audit_durable=1");
+     }
+     Ok(())
+ }

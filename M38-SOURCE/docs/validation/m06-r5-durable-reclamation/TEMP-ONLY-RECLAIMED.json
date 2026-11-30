@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-r5-temporary-materialization-only-reclamation",
+  "recorded_at": "2026-11-25T15:54:23.223825+00:00",
+  "status": "TEMPORARY_READBACK_RECLAIMED_ORIGINAL_ALIASES_UNCHANGED",
+  "authorization": "Root explicitly authorized only the temporary materialization/readback copy after identity and open-reference rechecks. Original ISO aliases remain under a separate deletion hold.",
+  "prepared_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-r5-durable-reclamation/PREPARED.json",
+    "sha256": "d1af226c7955bed460db7eda2cd513f2bd796a5ecbc23bb4e77bf0db8367961b",
+    "unchanged": true
+  },
+  "removed_temporary_file": {
+    "path": "/tmp/aegis-r5-durable-readback-7dbxm6pw/r5-library-readback.iso",
+    "bytes": 148463616,
+    "device": 39,
+    "inode": 440712,
+    "links": 1,
+    "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765"
+  },
+  "allocated_bytes_reclaimed": 148463616,
+  "open_fd_observation": {
+    "checked": 9,
+    "matching": [],
+    "errors": []
+  },
+  "original_aliases_before": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-deliverables/aegis-0.6-candidate10-native-diagnostics-r5.iso",
+      "bytes": 148463616,
+      "device": 65040,
+      "inode": 576650,
+      "links": 2,
+      "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.iso",
+      "bytes": 148463616,
+      "device": 65040,
+      "inode": 576650,
+      "links": 2,
+      "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765"
+    }
+  ],
+  "original_aliases_after": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-deliverables/aegis-0.6-candidate10-native-diagnostics-r5.iso",
+      "bytes": 148463616,
+      "device": 65040,
+      "inode": 576650,
+      "links": 2,
+      "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.iso",
+      "bytes": 148463616,
+      "device": 65040,
+      "inode": 576650,
+      "links": 2,
+      "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765"
+    }
+  ],
+  "original_aliases_unchanged": true,
+  "remaining_hold": "Neither original hardlinked ISO alias may be removed without later explicit root clearance.",
+  "other_changes": {
+    "cargo": false,
+    "cache": false,
+    "guest": false,
+    "production_source": false,
+    "tests": false,
+    "library_mutation": false
+  },
+  "durable_identity_preserved": {
+    "library_file_id": "libfile_8349f20b520881918edc808c0b62c2e6",
+    "file_id": "file_00000000d3288212844f938b771305e7",
+    "file_name": "aegis-0.6-candidate10-native-diagnostics-r5.iso",
+    "current_version_number": 0,
+    "size_bytes": 148463616,
+    "mime_type": "application/x-iso9660-image",
+    "route": "resolved-reference supported materialization",
+    "expected_sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765"
+  }
+}

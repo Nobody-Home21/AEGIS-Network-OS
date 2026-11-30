@@ -1,0 +1,64 @@
+{
+  "artifacts": [
+    {
+      "bytes": 16971392,
+      "mode": 493,
+      "path": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/reproduce",
+      "purpose": "completed short diagnosis standalone ELF",
+      "sha256": "d1514258aa9ec6f915952dd1e3e54d191f670ba1be5c5005c9015318c68c3df3"
+    },
+    {
+      "bytes": 16970640,
+      "mode": 493,
+      "path": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-long-repro17/reproduce",
+      "purpose": "completed long diagnosis standalone ELF",
+      "sha256": "e67592b13349b28cd93ce59d6271661c3bd2fa6e76b5212a7e76431f241e18c5"
+    },
+    {
+      "bytes": 17373184,
+      "mode": 420,
+      "path": "/workspace/scratch/b970c68c70bb/control-repro17-media/diagnostic.iso",
+      "purpose": "completed short diagnosis readback-verified media",
+      "sha256": "488abdfeb729dabc9f23cf7054263b0a243d335be6012ed43277050ef6445efd"
+    },
+    {
+      "bytes": 17373184,
+      "mode": 420,
+      "path": "/workspace/scratch/b970c68c70bb/control-repro17-long-media/diagnostic.iso",
+      "purpose": "completed long diagnosis readback-verified media",
+      "sha256": "3607c9b136dfe9c285f7090c9b3073b946496b85540e2a0cd7883ed0deaba28a"
+    },
+    {
+      "bytes": 21515005,
+      "mode": 420,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/frozen-inputs.tar.gz",
+      "purpose": "complete historical frozen source17 snapshot",
+      "sha256": "bf4f6ca46cddbb47671f006078529b7a969de8801c4b5e1b2244810275880876"
+    },
+    {
+      "bytes": 114589696,
+      "mode": 420,
+      "path": "/workspace/scratch/b970c68c70bb/engineering12/aegis-validation-x86_64-bios.iso",
+      "purpose": "unchanged qualified engineering12 baseline appliance",
+      "sha256": "d9b36d9bad145d00bb92fbfd66b89f79303a9fa15802b5c57f9708a49cf61056"
+    },
+    {
+      "bytes": 3290,
+      "mode": 420,
+      "path": "/workspace/scratch/b970c68c70bb/engineering12-native/utm-supervisor.json",
+      "purpose": "original native UTM failure report; not replaced by lab results",
+      "sha256": "12d5e49ba230a89b73741236fbae36fc997791eca72bd1881a4f68da18297526"
+    },
+    {
+      "bytes": 9343,
+      "mode": 420,
+      "path": "/workspace/scratch/b970c68c70bb/engineering12-native/utm-supervisor.guest.log",
+      "purpose": "original native UTM failure guest log",
+      "sha256": "f217e42826ce64046f11828f2f8d58db05882bbded61ad1ac590bbbe6a82e905"
+    }
+  ],
+  "durable_upload_confirmation_recorded_here": false,
+  "no_private_key_or_live_state_included": true,
+  "schema_version": 1,
+  "short_long_binary_media_paths_sent_to_parent_for_durable_input_bundle": true
+}

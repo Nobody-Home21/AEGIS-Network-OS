@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T19:15:26.921120+00:00",
+  "scope": "Additive verifier derivation and executed preliminary preservation check; no source18 test pass claimed",
+  "prior_verifier_sha256": "afd60ce5eb4a103a948f471b45ced0599935a53bc90a9bd856fb9b892bfb0bc5",
+  "prior_receipt_sha256": "b0e20d4ed588f17813d1db0600aaa4c43315c9fcae2cd0ab02b996e6c22b0369",
+  "new_verifier_sha256": "f8cff6e4de2acf01b5ebf2e4ac2b867787f1778e37c42f589ab7725d38dce05d",
+  "derivation_diff_sha256": "2991c021d4bf9f7f652f5b4b031a21fc0750cf9200c4124f20de517ed8f97d71",
+  "preliminary_result_sha256": "085153429f70bf013b293d633f680b1be25f589c750de7771afd1db4ca14efff",
+  "reviewed_source_commit": "e508f0ad56e7257948f299805af44c08857e1402",
+  "source18_manifest_sha256": "2ee311975902052a2d4d99dc4cd82349cb6e369ccbac601e6725aa967e87ad81",
+  "prior_evidence_unchanged": true,
+  "canonical_source_modified": false,
+  "retained_strict_checks": [
+    "Exact checkpoint15 archive SHA-256 and complete archive membership, file size, mode, CRC/readback SHA-256",
+    "Every original path compared; missing paths, unexpected changes or original mode changes fail",
+    "Exact intentional-change set; no wildcard or CLI allowlist additions",
+    "Independent source path inventory, exact 345 frozen records including nanosecond timestamps, only two known source additions since checkpoint15",
+    "Original-file and frozen-source second pass to reject changes during inspection",
+    "Final mode requires complete unchanged source PASS, exact expected counts, frozen manifest binding, explicit result/controller-receipt/controller digest pins and exact controller size",
+    "Exact qualified source17 result/controller retained and reverified in both modes"
+  ],
+  "new_strict_checks": [
+    "Exactly five source changes relative to frozen source17; all source modes retained",
+    "Each of those five files must match the reviewed Git commit contents",
+    "Preliminary mode rejects final qualification arguments, requires retained source17 repository binary and never reads source18 build/test receipts",
+    "Failed preservation cannot advertise source18_qualified true"
+  ],
+  "complete_mode_executed": false,
+  "complete_mode_expected_source_counts": {
+    "passed": 669,
+    "failed": 0,
+    "ignored": 21,
+    "suite_results": 40
+  },
+  "preliminary_result": "PASS",
+  "original_file_counts": {
+    "intentional_change": 13,
+    "unchanged": 5006
+  },
+  "source18_inputs_exact": 345
+}

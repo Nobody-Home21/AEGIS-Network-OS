@@ -1,0 +1,87 @@
+{
+  "result": "PASS",
+  "source_sha256": "87cf1fce2fe3b4e5d9b7c783da3d752629a5a0f6f7ea74e05d5ffb50845df6b9",
+  "previous_source_sha256": "bbb53fce8ca1bf8a85054b38f44340bc059433a546f17066e598dbe4c633084e",
+  "commands": [
+    {
+      "label": "default-plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/scripts/qualify-source.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "372a15b6e6c6f00dab8417398a10b4f92442b1935150c08bdfdea074077683c0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "release-plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/scripts/qualify-source.py",
+        "--test-profile",
+        "release"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a05e85b213b07b8dbfac0938fac51d3a1f5a8fcdcfa1eaf7c545583c7eace337",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "debug-plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/scripts/qualify-source.py",
+        "--test-profile",
+        "debug"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "372a15b6e6c6f00dab8417398a10b4f92442b1935150c08bdfdea074077683c0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid-profile",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/scripts/qualify-source.py",
+        "--test-profile",
+        "unknown"
+      ],
+      "exit_code": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4d5baebf28727ccee323d23659c8ed52a175bf7506a309b8cd2b5f426e15ea32"
+    },
+    {
+      "label": "source-accounting-controls",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/scripts/test-qualify-source.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "670a39115e7523a8984e4842e16547cb2094b03fad392b037b4b9dc8b2656e62"
+    }
+  ],
+  "existing_accounting_tests_passed": 7,
+  "other_function_asts_unchanged": [
+    "utc",
+    "digest",
+    "regular_bytes",
+    "file_record",
+    "input_paths",
+    "snapshot",
+    "changed_inputs",
+    "external_config_paths",
+    "external_configs",
+    "write_json",
+    "run_command",
+    "require_success",
+    "target_key",
+    "cargo_artifacts",
+    "listed_tests",
+    "parse_harness",
+    "preserve_binary"
+  ],
+  "default_profile": "debug",
+  "new_optional_profile": "release",
+  "inventory_and_ignored_case_accounting_unchanged": true,
+  "scope": "Diagnostic runner option and unchanged accounting controls only. No Cargo execution, native test, or new controller qualification is claimed."
+}

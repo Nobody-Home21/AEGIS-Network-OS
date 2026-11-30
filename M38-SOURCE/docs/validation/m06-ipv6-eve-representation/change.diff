@@ -1,0 +1,52 @@
+--- before
++++ after
+@@ -354,14 +354,47 @@
+ sensor_pid=
+ eve_marker() {
+     awk -v family="$inspection_family" -v signature="$1" -v action="$2" '
++        # Suricata can emit expanded, zero-padded IPv6. Compare eight
++        # validated hextets, retaining exact endpoints across spellings.
++        function ipv6_key(value, gap, left, right, a, b, na, nb, i, part, out) {
++            value=tolower(value)
++            if (length(value)>39 || value ~ /[^0-9a-f:]/) return ""
++            gap=index(value,"::")
++            if (gap) {
++                left=substr(value,1,gap-1); right=substr(value,gap+2)
++                if (index(right,"::")) return ""
++                na=(left=="" ? 0 : split(left,a,":"))
++                nb=(right=="" ? 0 : split(right,b,":"))
++                if (na+nb>=8) return ""
++            } else {
++                na=split(value,a,":"); nb=0
++                if (na!=8) return ""
++            }
++            out=""
++            for (i=1;i<=8;i++) {
++                part=(i<=na ? a[i] : (i>8-nb ? b[i-(8-nb)] : "0"))
++                if (length(part)<1 || length(part)>4 || part ~ /[^0-9a-f]/) return ""
++                sub(/^0+/,"",part)
++                if (part=="") part="0"
++                out=out (i==1 ? "" : ":") part
++            }
++            return out
++        }
++        function ip_field(line, key, pattern, value) {
++            pattern="\"" key "\"[[:space:]]*:[[:space:]]*\"[^\"]*\""
++            if (!match(line,pattern)) return ""
++            value=substr(line,RSTART,RLENGTH)
++            sub(/^[^:]*:[[:space:]]*"/,"",value); sub(/"$/,"",value)
++            return ipv6_key(value)
++        }
+         BEGIN {
+             sid="\"signature_id\"[[:space:]]*:[[:space:]]*" signature "[,}]"
+             verdict="\"action\"[[:space:]]*:[[:space:]]*\"" action "\""
+         }
+         $0 ~ sid && $0 ~ verdict {
+             if (family=="ipv4" ||
+-                ($0 ~ /"src_ip"[[:space:]]*:[[:space:]]*"fd42:50::100"/ &&
+-                 $0 ~ /"dest_ip"[[:space:]]*:[[:space:]]*"fd42::2"/ &&
++                (ip_field($0,"src_ip")=="fd42:50:0:0:0:0:0:100" &&
++                 ip_field($0,"dest_ip")=="fd42:0:0:0:0:0:0:2" &&
+                  $0 ~ /"proto"[[:space:]]*:[[:space:]]*"TCP"/)) found=1
+         }
+         END {exit !found}

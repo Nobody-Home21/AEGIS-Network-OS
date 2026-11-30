@@ -1,0 +1,143 @@
+{
+  "status": "incomplete_deliberately_interrupted",
+  "observed_at_utc": "2026-11-25T15:03:33.991553+00:00",
+  "source_run": "/tmp/aegis-source-candidate10-run2",
+  "exec_session_exit_code": 130,
+  "reason": "Served security UI exposed deterministic CA-generation self-deadlock: admin_task holds Runtime.inner while its new closure calls Runtime.snapshot and re-locks the same mutex. Complete source suite stopped before making corrections.",
+  "release_qualified": false,
+  "full_source_pass": false,
+  "production_build": "PASS",
+  "compiled_artifacts": [
+    {
+      "target": "ai_runtime",
+      "test": true,
+      "executable": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/aegis-network-os/80c60c66a0eb06b2/out/ai_runtime-80c60c66a0eb06b2"
+    },
+    {
+      "target": "provider_credentials",
+      "test": true,
+      "executable": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/aegis-network-os/4b5281d6c74b27d0/out/provider_credentials-4b5281d6c74b27d0"
+    }
+  ],
+  "frozen_input_count": 343,
+  "frozen_manifest_sha256": "c612994533fa5de4dd0c819d3af83bb66a8f88648e1c78a470439325617ab775",
+  "all_frozen_inputs_unchanged_at_interruption": true,
+  "cargo_lock_observed_available": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/.cargo-lock"
+  ],
+  "original_archive": "docs/validation/m06-source-candidate10-run2-early-checkpoint/frozen-inputs.tar.gz",
+  "original_archive_sha256": "4d70d6a0c3b2d3d4c33198ca8bedaad0cbcda072aa53fd07c30dad6b1669da56",
+  "preserved_files": [
+    {
+      "path": "cargo-metadata.command.json",
+      "bytes": 771,
+      "sha256": "f7306a88405c467ad715933cc6079fc5befa31b74d0ba421ac1abbc18e008c98"
+    },
+    {
+      "path": "cargo-metadata.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cargo-metadata.stdout.log",
+      "bytes": 14892,
+      "sha256": "51faf3381484c80b22f6f9e0b2d0a4ccbbe2f985e88ef8a624d5013fee43eb7e"
+    },
+    {
+      "path": "cargo-version.command.json",
+      "bytes": 701,
+      "sha256": "d8c95375efea537c16156c2ff056b3f821422d397c49f7c42f442d516d168cf6"
+    },
+    {
+      "path": "cargo-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cargo-version.stdout.log",
+      "bytes": 338,
+      "sha256": "43dfd9b07c0d268f1436e3229aa614fbf3349f3e848cde0b66cf6ade8918f693"
+    },
+    {
+      "path": "controller-version.command.json",
+      "bytes": 684,
+      "sha256": "2b12f72e451fdc6f74cba1e0e4752b69d4ed81661f321cd3b55ca3c23cec4d32"
+    },
+    {
+      "path": "controller-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controller-version.stdout.log",
+      "bytes": 12,
+      "sha256": "87819f4a8981cf0f9fdc1baea88e63658dbbefa98ff6f1344bb3967854f049e7"
+    },
+    {
+      "path": "controller.json",
+      "bytes": 357,
+      "sha256": "5e009ea8586bbbaac96b1901b6c5d2b834fb773bc90404e88987ae9d6e21293f"
+    },
+    {
+      "path": "frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "c612994533fa5de4dd0c819d3af83bb66a8f88648e1c78a470439325617ab775"
+    },
+    {
+      "path": "release-build.command.json",
+      "bytes": 792,
+      "sha256": "22ce2c588df9d8ba1498014ca003b9edcd7529f17320cdf1ab7ac47445e8eb00"
+    },
+    {
+      "path": "release-build.stderr.log",
+      "bytes": 162,
+      "sha256": "360baa1485d0ebd9816e116dd323537a00327857fa999c12eaf8d1443caa6e42"
+    },
+    {
+      "path": "release-build.stdout.log",
+      "bytes": 180494,
+      "sha256": "e3329668bdf04afe7179cd93240b6672a16b74cff75c949b899b216520abce78"
+    },
+    {
+      "path": "rustc-version.command.json",
+      "bytes": 701,
+      "sha256": "7e6272188c9536ba4de49285219175328803f5f5c0b5cce70b37e6f4e0c05a77"
+    },
+    {
+      "path": "rustc-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rustc-version.stdout.log",
+      "bytes": 198,
+      "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+    },
+    {
+      "path": "rustdoc-version.command.json",
+      "bytes": 709,
+      "sha256": "483e947fbf8bc6ba5d2ab89229244457d7595ce9a6c967f2a31e005779ed6e55"
+    },
+    {
+      "path": "rustdoc-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rustdoc-version.stdout.log",
+      "bytes": 202,
+      "sha256": "13a2de209fdb1d33ecdd590c9e705ff4e0af5be9d69019cf1de5932468c25042"
+    },
+    {
+      "path": "test-build.stderr.log",
+      "bytes": 99,
+      "sha256": "dececca4eb65e7bb72ed5c64d7c06a21a5c722381f9c6eb8421b55471e47b595"
+    },
+    {
+      "path": "test-build.stdout.log",
+      "bytes": 325889,
+      "sha256": "3da7a231ed9cf32964a5cf6db282f6508a9018226f5c46fd38a215b2ae8c004d"
+    }
+  ],
+  "correction_owner": "proxy_tls_review; independent qualification_review and root review; new qualification required"
+}

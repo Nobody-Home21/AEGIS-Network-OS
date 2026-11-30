@@ -1,0 +1,282 @@
+{
+  "schema": 2,
+  "revision": "run4-source-scan-1",
+  "recorded_at": "2026-11-25T16:11:54.156079+00:00",
+  "status": "RUN4_SOURCE_SCAN_MAPPING_READY_FULL_SOURCE_AND_NATIVE_PENDING",
+  "prior_revision": {
+    "path": "docs/validation/m06-native-media-candidate11/PLAN-READINESS.json",
+    "bytes": 6594,
+    "sha256": "91b2cc025e70b735677f30fdd9471e47da7dbc9e40e7cd279365cd378a21c145",
+    "mode": 420
+  },
+  "case_plan": {
+    "path": "docs/validation/m06-native-media-candidate11/run4-planning/CASE-INVENTORY-PLAN.json",
+    "bytes": 67973,
+    "sha256": "d5d8e2b28de2133cb0edb5345abbacca9d471eaad51dc7229c08bdea6c5e1eb9",
+    "mode": 420
+  },
+  "rebuild_plan": {
+    "path": "docs/validation/m06-native-media-candidate11/run4-planning/REBUILD-PLAN.json",
+    "bytes": 46412,
+    "sha256": "34f469f4ebf643a13f4a9867bccaddb4107d382e86b536478281bab08f70f57d",
+    "mode": 420
+  },
+  "source_scan": {
+    "path": "docs/validation/m06-native-media-candidate11/run4-planning/SOURCE-SCAN.json",
+    "bytes": 9677,
+    "sha256": "ba7c9c3abf75c3880d07b58dc070a1c4cb9e9fcfaabbb28a52c76f5899739f17",
+    "mode": 420
+  },
+  "source_qualification": {
+    "source_directory": "/tmp/aegis-source-candidate10-run4",
+    "frozen_manifest": {
+      "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea",
+      "mode": 420
+    },
+    "source_archive": {
+      "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.tar.gz",
+      "bytes": 21500748,
+      "sha256": "b9f41b37695e2a72a4ee908fb520e98db932f362651c56c3ec4b05e94b0e5c92",
+      "mode": 420
+    },
+    "frozen_input_count": 343,
+    "frozen_input_verification": "All current paths/bytes/modes/mtime values match the actual run4 snapshot at planning time.",
+    "full_source_result": "PENDING",
+    "compiled_case_reconciliation": "PENDING",
+    "controller": null,
+    "ordinary_source_counts": null,
+    "native_results": "PENDING",
+    "no_historical_pass_inheritance": true,
+    "required_guards": [
+      "Complete PASS, failed=0 and complete expected target/doctest inventory",
+      "Every frozen input unchanged; controller/result/manifest/archive digest readback",
+      "Release opt_level=s, debug_assertions=false and test=true for each preserved diagnostic",
+      "Exact preserved ordinary mode0755 executable bytes/hash from this final source run",
+      "Actual compiled all/ignored --list names must match the20-case plan and source report before any native scheduling"
+    ]
+  },
+  "historical_run3": {
+    "source_directory": "/tmp/aegis-source-candidate10-run3",
+    "status": "FAIL",
+    "passed": 652,
+    "failed": 2,
+    "ignored": 20,
+    "all_inputs_unchanged": true,
+    "report": {
+      "path": "/tmp/aegis-source-candidate10-run3/source-results.json",
+      "bytes": 367356,
+      "sha256": "a77b6d9395a22292bfff8c93ad1bbc268f88d18c011ebba3965ac663e0b77798",
+      "mode": 420
+    },
+    "frozen_manifest": {
+      "path": "/tmp/aegis-source-candidate10-run3/frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40",
+      "mode": 420
+    },
+    "completed_controller_record": {
+      "path": "/tmp/aegis-source-candidate10-run3/controller.json",
+      "bytes": 452,
+      "sha256": "af35ebfff4ebccf79b5adf9126d2519727da91e22d68ab6d2143e5e9bc9bc6cf",
+      "mode": 420
+    },
+    "qualified_for_native_reuse": false,
+    "outcomes_inherited": false
+  },
+  "source_annotation_count": 20,
+  "native_named_cases": 16,
+  "preparation_import_cases": 4,
+  "preserved_harnesses_required": 12,
+  "actual_annotation_inventory": [
+    {
+      "target": "test:advanced",
+      "case": "export_native_parser_fixtures",
+      "source_file": "tests/advanced.rs",
+      "source_ignore_line": 559,
+      "ignore_reason": "requires explicit AEGIS_ADVANCED_FIXTURES destination for native syntax checks"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "readiness_probe_rejects_a_different_live_actuator_pid",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 249,
+      "ignore_reason": "requires AF_UNIX support; run in the independent appliance guest boundary gate"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 278,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 303,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "socket_substitution_and_oversized_frames_do_not_mutate_state",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 316,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 354,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate"
+    },
+    {
+      "target": "test:geo_qos",
+      "case": "supplied_ip2location_database_full_import",
+      "source_file": "tests/geo_qos.rs",
+      "source_ignore_line": 795,
+      "ignore_reason": "requires explicitly supplied uploaded IP2Location CSV path"
+    },
+    {
+      "target": "test:granular_firewall",
+      "case": "export_native_fixture",
+      "source_file": "tests/granular_firewall.rs",
+      "source_ignore_line": 563,
+      "ignore_reason": "exports actual compiler output; set AEGIS_GRANULAR_QA_DIR"
+    },
+    {
+      "target": "test:native_advanced_services",
+      "case": "guest_operational_services_peer_gate",
+      "source_file": "tests/native_advanced_services.rs",
+      "source_ignore_line": 3052,
+      "ignore_reason": "dedicated guest, diagnostic Kea root, pristine child namespace and private mounts only"
+    },
+    {
+      "target": "test:native_coexistence",
+      "case": "guest_adaptive_utm_geo_qos_ips_coexistence",
+      "source_file": "tests/native_coexistence.rs",
+      "source_ignore_line": 850,
+      "ignore_reason": "exact final controller, complete signed CVDs, real Suricata and isolated disposable appliance namespace required"
+    },
+    {
+      "target": "test:native_dnssec",
+      "case": "guest_dnssec_valid_and_bogus_answers",
+      "source_file": "tests/native_dnssec.rs",
+      "source_ignore_line": 553,
+      "ignore_reason": "requires dedicated appliance and pristine child network namespace"
+    },
+    {
+      "target": "test:native_geo_management",
+      "case": "guest_geo_management_preserves_exact_administration_without_acl_bypass",
+      "source_file": "tests/native_geo_management.rs",
+      "source_ignore_line": 327,
+      "ignore_reason": "dedicated marked appliance guest and pristine child network namespace only"
+    },
+    {
+      "target": "test:native_geo_qos_advanced",
+      "case": "guest_geo_qos_advanced_packet_gate",
+      "source_file": "tests/native_geo_qos_advanced.rs",
+      "source_ignore_line": 446,
+      "ignore_reason": "dedicated appliance guest in a pristine child network namespace only"
+    },
+    {
+      "target": "test:native_ssh",
+      "case": "guest_managed_ssh_authentication_scope_and_restore",
+      "source_file": "tests/native_ssh.rs",
+      "source_ignore_line": 852,
+      "ignore_reason": "dedicated disposable appliance guest, native OpenSSH/cgroup2 and fresh child network namespace only"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_identity_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1146,
+      "ignore_reason": "dedicated appliance child namespace and exact source-built Squid SAN correction required"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_product_supervisor_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1524,
+      "ignore_reason": "dedicated ephemeral guest with isolated NICs, signed CVD diagnostic medium and actual product supervisor required"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_granular_mark_copy_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1870,
+      "ignore_reason": "dedicated appliance child namespace and actual nftables kernel required"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_clamd_cold_load_profile",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2337,
+      "ignore_reason": "disposable appliance guest, complete signed CVD medium and isolated child namespace required"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_antivirus_redis_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2608,
+      "ignore_reason": "real appliance, installed native engines, isolated child network namespace and verified CVD medium required"
+    },
+    {
+      "target": "test:utm",
+      "case": "export_native_qa_fixture",
+      "source_file": "tests/utm.rs",
+      "source_ignore_line": 599,
+      "ignore_reason": "exports a native QA fixture; requires AEGIS_UTM_QA_DIR"
+    }
+  ],
+  "first_native_priority": "guest_utm_product_supervisor_gate",
+  "original_family_switch_stages": 8,
+  "new_dns_default_stages": 3,
+  "total_family_and_dns_stages": 11,
+  "new_ordinary_parser_tests_in_run4": 2,
+  "native_advanced_ordinary_parser_tests_total": 3,
+  "new_ignored_cases": 0,
+  "source_plan_paths_and_hashes_match": true,
+  "wrappers_match_frozen_manifest": true,
+  "all343_source_inputs_match_frozen_manifest": true,
+  "additional_scope_entries_outside20": 13,
+  "external_supplement_status": "Reviewed preparation only; fresh product/native/installer outcomes PENDING.",
+  "reconciliation_runner": {
+    "prepared_copy": {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/reconcile.py",
+      "bytes": 12440,
+      "sha256": "d99693dbbdbf2bde9ae8d7111a3b61920ed1767505572f0a1880ad7c026b4ccf",
+      "mode": 420
+    },
+    "private_execution_path": "/tmp/aegis-native11-case-reconcile-run4.py",
+    "status": "PREPARED_NOT_EXECUTED",
+    "requires_complete_source_pass_before_any_elf": true,
+    "required_arguments": [
+      "--source-dir",
+      "--source-manifest-sha256",
+      "--plan",
+      "--plan-sha256",
+      "--expected-controller-sha256",
+      "--output"
+    ]
+  },
+  "execution": {
+    "source_scan": true,
+    "frozen_source_readback": true,
+    "cargo": false,
+    "compiled_harness_listing": false,
+    "exporter": false,
+    "image": false,
+    "guest": false
+  },
+  "qualification_requirements": [
+    "Complete PASS, failed=0 and complete expected target/doctest inventory",
+    "Every frozen input unchanged; controller/result/manifest/archive digest readback",
+    "Release opt_level=s, debug_assertions=false and test=true for each preserved diagnostic",
+    "Exact preserved ordinary mode0755 executable bytes/hash from this final source run",
+    "Actual compiled all/ignored --list names must match the20-case plan and source report before any native scheduling"
+  ],
+  "scope_note": "Only source annotations and bindings are established here. The active full source result, final controller identity, compiled lists, image construction and all fresh native/exporter cases remain pending."
+}

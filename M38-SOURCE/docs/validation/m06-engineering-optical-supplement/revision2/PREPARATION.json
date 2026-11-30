@@ -1,0 +1,45 @@
+{
+  "changes": "Only charge the optical helper own active stages to its cumulative2700-second bound. Time spent in unchanged intervening installer/0.4 gates is recorded separately and keeps original bounds. One additional inert timing control.",
+  "diff": {
+    "bytes": 2921,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/active-budget-only.diff",
+    "sha256": "13386b12765ac70ef8a547fa915b7db51c84b9d3fe4639a968901fc9ad193f39"
+  },
+  "failed": 0,
+  "files": [
+    {
+      "bytes": 24168,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/optical-isolation.py",
+      "sha256": "55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986"
+    },
+    {
+      "bytes": 19582,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/run-installer-optical-isolation.py",
+      "sha256": "ded0aa206d7cb5f215749b7d3fce4beb17cbbbd05a53d2a0372117a76f1d1c80"
+    },
+    {
+      "bytes": 17095,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/test-optical-isolation.py",
+      "sha256": "bbdacb21b683c861b87e1921609c516a6249e46dc873c0cf667c9f1b37ae3526"
+    },
+    {
+      "bytes": 2877,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/inert-controls-r2.log",
+      "sha256": "d09f6e428b3d5e4cd9cf44037303660c4ab7111a1e8eace27e2840a1c31bf768"
+    }
+  ],
+  "full_source": "Still pending complete source run3; no source mutation",
+  "native_execution": false,
+  "observed_at": "2026-11-25T15:29:36.832770+00:00",
+  "original_helpers_unchanged": true,
+  "original_installer_assertion_asts_unchanged": 85,
+  "passed": 18,
+  "previous_preparation": {
+    "bytes": 4715,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/PREPARATION.json",
+    "sha256": "f68752f8c1dbdd09cf82b48cc396d796c2bd3c19c83f9cac20608115cf43aee3"
+  },
+  "registered_methods": 18,
+  "result": "PREPARED_INERT_CONTROLS_PASS_NATIVE_PENDING",
+  "schema_version": 1
+}

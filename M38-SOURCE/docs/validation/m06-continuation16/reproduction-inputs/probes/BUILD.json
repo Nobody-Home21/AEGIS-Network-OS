@@ -1,0 +1,69 @@
+{
+  "compiler_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "scope": "Diagnostic helper compilation only; no guest or packets executed",
+  "probes": [
+    {
+      "source": "appliance/validation/services-probe.rs",
+      "source_sha256": "8b022c956571b8308514539c83240338e00ce840f637ae65783c4563f4575ae2",
+      "binary": "/workspace/scratch/b970c68c70bb/runtime/native-inputs/probes/services-probe",
+      "bytes": 377968,
+      "sha256": "947ad78b2448fb8bac2d9448a2386ba0c64f959b3f5ac5f76f9ec7d347721564",
+      "command": [
+        "/workspace/scratch/b970c68c70bb/runtime/rust/bin/rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=s",
+        "-C",
+        "debuginfo=0",
+        "-C",
+        "strip=symbols",
+        "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/services-probe.rs",
+        "-o",
+        "/workspace/scratch/b970c68c70bb/runtime/native-inputs/probes/services-probe"
+      ]
+    },
+    {
+      "source": "appliance/validation/dns-query-probe.rs",
+      "source_sha256": "ec1fe231437f51071258a0034725495de80a7f8ae6a43fce77125e9397be0b8e",
+      "binary": "/workspace/scratch/b970c68c70bb/runtime/native-inputs/probes/dns-query-probe",
+      "bytes": 373112,
+      "sha256": "d8a630e3c729f6e1a4dd798d399b2e3f10332f8ca60d07dc1be8ab5d3746542e",
+      "command": [
+        "/workspace/scratch/b970c68c70bb/runtime/rust/bin/rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=s",
+        "-C",
+        "debuginfo=0",
+        "-C",
+        "strip=symbols",
+        "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/dns-query-probe.rs",
+        "-o",
+        "/workspace/scratch/b970c68c70bb/runtime/native-inputs/probes/dns-query-probe"
+      ]
+    },
+    {
+      "source": "appliance/validation/core-m05-services-probe.rs",
+      "source_sha256": "63a3c8fd6806004742448ce16824de728bf3a9d047a14fb9f660493e554eb1d9",
+      "binary": "/workspace/scratch/b970c68c70bb/runtime/native-inputs/probes/core-m05-services-probe",
+      "bytes": 421736,
+      "sha256": "c16b49ca478d049413bc7b8471a6cc2ef0910ee32d1dfced6fb2d6c320a525ae",
+      "command": [
+        "/workspace/scratch/b970c68c70bb/runtime/rust/bin/rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=s",
+        "-C",
+        "debuginfo=0",
+        "-C",
+        "strip=symbols",
+        "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/core-m05-services-probe.rs",
+        "-o",
+        "/workspace/scratch/b970c68c70bb/runtime/native-inputs/probes/core-m05-services-probe"
+      ]
+    }
+  ]
+}

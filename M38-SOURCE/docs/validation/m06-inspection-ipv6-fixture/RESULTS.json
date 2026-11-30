@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "Three policies compiled with the preserved controller8; host and shipped BusyBox shell syntax; required applet presence; seven actual EVE-selector positive/negative controls. No host firewall, interfaces, namespace or addresses were changed. Native IPv6 packet execution remains pending.",
+  "controller_sha256": "ba3d1d2cce4d6192f1bdbaf81b12caed3d0d7fd6e62d620b3ebf73a675c058c7",
+  "busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+  "native_packet_result": "pending",
+  "eve_selector_cases": [
+    {
+      "name": "ipv6_allowed",
+      "expected_match": true,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "ipv6_blocked",
+      "expected_match": true,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "ipv4_rejected",
+      "expected_match": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "other_client_rejected",
+      "expected_match": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "other_origin_rejected",
+      "expected_match": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "wrong_verdict_rejected",
+      "expected_match": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "udp_rejected",
+      "expected_match": false,
+      "exit_code": 1,
+      "passed": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "appliance/validation/fixtures/inspection-ipv6/01-default.json",
+      "bytes": 1624,
+      "sha256": "d0fc318469e22ab6b8da3cabf992719f14b1b10986aaec4cda1e550bd8f834e7"
+    },
+    {
+      "path": "appliance/validation/fixtures/inspection-ipv6/01-default.nft",
+      "bytes": 2939,
+      "sha256": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c"
+    },
+    {
+      "path": "appliance/validation/fixtures/inspection-ipv6/03-features-ips-closed.json",
+      "bytes": 1623,
+      "sha256": "685f130ad3e26b85d21c86fefd99b855ab66cce83817aeb97211a09cde86a920"
+    },
+    {
+      "path": "appliance/validation/fixtures/inspection-ipv6/03-features-ips-closed.nft",
+      "bytes": 3106,
+      "sha256": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957"
+    },
+    {
+      "path": "appliance/validation/fixtures/inspection-ipv6/04-features-ips-bypass.json",
+      "bytes": 1622,
+      "sha256": "77ae846eccc0b19ba1982efd9755499297b1370bcac2f2a525ebbfead6451161"
+    },
+    {
+      "path": "appliance/validation/fixtures/inspection-ipv6/04-features-ips-bypass.nft",
+      "bytes": 3120,
+      "sha256": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef"
+    },
+    {
+      "path": "appliance/validation/core-m05-inspection-selftest.sh",
+      "bytes": 21463,
+      "sha256": "900a4c09dee6581e23553e92bba9fbeea0991de6d5c6d509637dbb5bd306eb92"
+    }
+  ]
+}

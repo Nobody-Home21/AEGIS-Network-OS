@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "result": "CONFIRMED_IMAGE_IDENTITY_GAP_AND_PREPARED_NARROW_FIX",
+  "observed_at": "2026-11-25T15:15:12.919475+00:00",
+  "current_source": {
+    "src/appliance_status.rs": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/appliance_status.rs",
+      "bytes": 31272,
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+    },
+    "src/updates.rs": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/updates.rs",
+      "bytes": 68327,
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+    },
+    "src/policy.rs": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/policy.rs",
+      "bytes": 100094,
+      "sha256": "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57"
+    },
+    "src/advanced.rs": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/advanced.rs",
+      "bytes": 181611,
+      "sha256": "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7"
+    },
+    "src/runtime.rs": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/runtime.rs",
+      "bytes": 106695,
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904"
+    },
+    "src/storage.rs": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/storage.rs",
+      "bytes": 6420,
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    "src/backup.rs": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/backup.rs",
+      "bytes": 91761,
+      "sha256": "9bb35db4dca53f105c490c2fc217b530135d5bcf73541a908549adcf16a15923"
+    },
+    "appliance/validation/build-initramfs.py": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/build-initramfs.py",
+      "bytes": 32258,
+      "sha256": "fbacd6aa928867bbfab2dbe25b38796d7d05c580b016fad7033314d55ecaecc6"
+    },
+    "appliance/validation/install.sh": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/install.sh",
+      "bytes": 16522,
+      "sha256": "2df279cdf774176209cd8872aa5402543da9e1779a345b4eebefdba4d23e0a9a"
+    },
+    "appliance/validation/installer-boot-check.py": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/installer-boot-check.py",
+      "bytes": 86518,
+      "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+    },
+    "appliance/validation/update-lifecycle-check.py": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/update-lifecycle-check.py",
+      "bytes": 40728,
+      "sha256": "929767b7782ac356b863c30d6c759785b62e8ae3be209eb16e012f0f5a744f17"
+    }
+  },
+  "old_source_archive": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-source-candidate9/run3/frozen-inputs.tar.gz",
+    "bytes": 21397120,
+    "sha256": "3270ce5e674ab32e18fd251eaa5e3377a1f6d5633c5f14010048cb42f86d1be7"
+  },
+  "old_source_files": {
+    "src/policy.rs": {
+      "bytes": 98153,
+      "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e"
+    },
+    "src/advanced.rs": {
+      "bytes": 178124,
+      "sha256": "dd2394bdd64b0c93207a9f3516d8bb7e15e3f0629fa7be2050679fcb0e2bdd09"
+    },
+    "src/appliance_status.rs": {
+      "bytes": 31272,
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+    },
+    "src/updates.rs": {
+      "bytes": 68327,
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+    },
+    "appliance/validation/install.sh": {
+      "bytes": 16522,
+      "sha256": "2df279cdf774176209cd8872aa5402543da9e1779a345b4eebefdba4d23e0a9a"
+    },
+    "appliance/buildroot/board/x86_64/overlay/etc/aegis/release.json": {
+      "bytes": 192,
+      "sha256": "7c70e29948e1bab87546af72c532d91c8adf3f7cecf6db56fd98e5c35f39954e"
+    }
+  },
+  "actual_image10_release": {
+    "record": {
+      "schema_version": 1,
+      "product": "aegis-network-os",
+      "architecture": "x86_64",
+      "compatibility": "aegis-x86_64-grub-v1",
+      "version": "0.6.0",
+      "sequence": 600,
+      "state_schema": 4
+    },
+    "readback_command": [
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/unsquashfs",
+      "-cat",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/rootfs.squashfs",
+      "etc/aegis/release.json"
+    ],
+    "payload": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-release-isolation/image10-actual-release.json",
+      "bytes": 192,
+      "sha256": "7c70e29948e1bab87546af72c532d91c8adf3f7cecf6db56fd98e5c35f39954e"
+    }
+  },
+  "findings": [
+    "Optical state reuse compares all seven typed Release fields; it does not compare root or controller SHA256. Immutable-root payload verification is a separate property.",
+    "Without an override, planned image11 inherits the same0.6.0/sequence600/state_schema4 record as image10 and both optical directions are accepted as matching releases.",
+    "New controller can deserialize older omitted family switches and then serialize new fields while reusing old persistent storage; oldcontroller9 Policy/AdvancedConfig deny unknown fields and do not declare those new switches. This is a concrete backward-reader compatibility risk, not a native corruption result.",
+    "Installed slot boots deliberately bypass optical release mismatch to preserve the separate signed A/B trial and state-bank workflow.",
+    "The existing legacy harness installs the pinned0.4 ISO, then boots current media against that olddisk, verifies RAM detachment/full olddisk bytes and olddisk return. It does not test old0.6 optical media against new0.6 installedstate."
+  ],
+  "proposal": {
+    "production_source_changed": false,
+    "release_override": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-release-isolation/release-engineering11.json",
+      "bytes": 206,
+      "sha256": "ae534d73ab998b437f87b89709b631572bf8cea700adefe21bbac8b6b7db4b7f"
+    },
+    "record": {
+      "schema_version": 1,
+      "product": "aegis-network-os",
+      "architecture": "x86_64",
+      "compatibility": "aegis-x86_64-grub-v1",
+      "version": "0.6.0-engineering11",
+      "sequence": 600,
+      "state_schema": 4
+    },
+    "build_option": "Existing build-initramfs.py --release-identity explicit public metadata",
+    "allowed_additional_root_path": "etc/aegis/release.json",
+    "expected_mode": "-rw-r--r--",
+    "expected_owner": "0/0",
+    "other_allowed_root_paths": [
+      "etc/init.d/S40aegis",
+      "usr/bin/aegis"
+    ],
+    "qa_identities": [
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-release-isolation/release-engineering11-lifecycle-601.json",
+        "bytes": 220,
+        "sha256": "c17625f01a2452b210fe0a955e3ea3c2dab3803b33cbc4ca26d86d65dc6132d8"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-release-isolation/release-engineering11-lifecycle-602.json",
+        "bytes": 220,
+        "sha256": "88e42a0e615454ee710548bb2a76e2d5aff732015324ec8358028427aed36239"
+      }
+    ],
+    "qa_reason": "Current lifecycle checker derives exact candidate version from baseline.version; old0.6.0-lifecycle.601/.602 records cannot be reused with an engineering11 baseline. Sequence600\u2192601\u2192602 and state_schema4 remain unchanged.",
+    "live_semantics": "Live update manager reads protected/etc/aegis/release.json and validates syntax/schema, not equality with compile-time VERSION. Lab Release::current and health VERSION remain0.6.0; this is an explicitly labelled engineering image metadata override.",
+    "both_directions_expected": "Exact old/new typed release version mismatch in each controller invokes existing read-only boot inspection, detaches installed boot without mounting state, and starts fresh RAM. This remains a source inference until actual native two-way tests."
+  },
+  "planned_native_extension": {
+    "existing_legacy04_checks": "Retain both BIOS and UEFI original sequence",
+    "forward": "Install image10 on separate disposable disk, provision distinct password, boot image11 optically, require mismatch/RAM/detached storage, make supported RAM changes, compare entire olddisk bytes, and diskboot image10 with original password.",
+    "reverse": "Boot image10 optical media against the already tested image11 installed disk, require mismatch/RAM/detached storage and reject installed credential, make supported RAM changes, compare entire image11disk bytes, then diskboot image11 and verify original persistent credential/configuration.",
+    "no_guest_launched": true
+  },
+  "evidence_limits": [
+    "No actual image11 payload exists yet.",
+    "No claim that release equality implies controller/root hash equality.",
+    "No real installed state or private credential was read by this assessment.",
+    "No Cargo, live engine, mount or guest execution. Only bounded read-only SquashFS metadata extraction."
+  ]
+}

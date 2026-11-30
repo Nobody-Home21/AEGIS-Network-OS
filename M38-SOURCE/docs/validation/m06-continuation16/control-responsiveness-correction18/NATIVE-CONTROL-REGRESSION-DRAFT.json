@@ -1,0 +1,22 @@
+{
+  "result": "DRAFT_UNCOMPILED_UNQUALIFIED",
+  "baseline_test_sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274",
+  "baseline_wrapper_sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e",
+  "draft_test_sha256": "85ae2ecb78210fe860fdf9bc4ee323af2c6784833d4cf9ea7adca4dc92e6b6f0",
+  "snippet_sha256": "e4f4089f1d9abaa55dc10406813c89d5cdc29b4b6648814079004b7cb88e116f",
+  "draft_wrapper_sha256": "bcb035b2d982b9191811b255470ce3cb291fbf2a6e3fd293751d0d3b3ec3998b",
+  "preserved_prior_native_selectors": [
+    "readiness_probe_rejects_a_different_live_actuator_pid",
+    "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+    "socket_substitution_and_oversized_frames_do_not_mutate_state",
+    "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+    "unknown_unix_peer_is_disconnected_before_parsing_a_request"
+  ],
+  "new_native_ignored_case": "administrative_lock_does_not_starve_control_health",
+  "old_wrapper_native_check_count": 5,
+  "new_wrapper_native_check_count": 6,
+  "native_registered_ignored_delta": 1,
+  "canonical_source_edited": false,
+  "scope": "Two abandoned Status requests plus one exact-PID Health during the hold, below eight slots; at most five total test connections can exist across release/recovery; crosses EVE/autonomy intervals; releases before assertions; one lab policy confirmation, no retry",
+  "patch_sha256": "57727c73ac4aff418087f4f0185a8b75935a842804ddf688029b459bd73f708d"
+}

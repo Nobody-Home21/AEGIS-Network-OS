@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "lan": ["lan0"],
+  "reserved_mark_mask": "0x00ff0000",
+  "policy_priority_base": 19000,
+  "uplinks": [
+    {"name":"wanA","device":"eth1","gateway4":"192.0.2.1","source4":"192.0.2.2/24","weight":60,"table":2100},
+    {"name":"wanB","device":"eth2","gateway4":"198.51.100.1","source4":"198.51.100.2/24","weight":40,"table":2101}
+  ]
+}

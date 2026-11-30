@@ -1,0 +1,131 @@
+{
+  "kind": "source-built-buildroot-appliance",
+  "release": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.2.0",
+    "sequence": 200,
+    "state_schema": 1
+  },
+  "runtime_root": "reconstructed-initramfs",
+  "firmware_entries": [
+    "bios",
+    "uefi"
+  ],
+  "boot_compatibility": "aegis-x86_64-grub-v1",
+  "configuration_sha256": "87780439e2bd15d495e2eaee95738aa11db18ab845417fbe956debee56d251bd",
+  "kernel_configuration_sha256": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2",
+  "kernel_release": "6.12.117",
+  "controller_sha256": "203a067eba4f23d413402c17b626505f6399169268ca64e8e05551f66cdd67ad",
+  "files": {
+    "aegis-x86_64.iso": {
+      "bytes": 84133888,
+      "sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58"
+    },
+    "bzImage": {
+      "bytes": 14939136,
+      "sha256": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c"
+    },
+    "rootfs.cpio.gz": {
+      "bytes": 47523336,
+      "sha256": "1bcbdfdb45a8c4d3beea1ea24206853e13c6b85d31df945071f1b4f4ce5b798e"
+    },
+    "kernel.config": {
+      "bytes": 151828,
+      "sha256": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2"
+    },
+    "buildroot.config": {
+      "bytes": 152782,
+      "sha256": "87780439e2bd15d495e2eaee95738aa11db18ab845417fbe956debee56d251bd"
+    },
+    "kernel-configuration-check.json": {
+      "bytes": 4302,
+      "sha256": "6b0445a8ac1d170ad7c63e89a06104c3d34cca1f6c7f31473323eeb9f4111e56"
+    },
+    "profile-correction.json": {
+      "bytes": 926,
+      "sha256": "27e8efee3303c69f5f0cd7ff23f5d26d7101e3c36eeef4b8462a9f0d95653dd3"
+    },
+    "sensor-metadata-correction.json": {
+      "bytes": 1469,
+      "sha256": "16a8d06b4b0911858df4a6cf99a3b1e43a00a8f466c8bcd40243f8ce4be47334"
+    }
+  },
+  "boot_validation": "separate exact-artifact firmware gates required",
+  "excluded_auxiliary": {
+    "rootfs.squashfs": {
+      "bytes": 47906816,
+      "sha256": "a4c7cbedb0d9d2ccd2423f4b61dcb36a89bdbf9de1d7c0f1ccfb5747eedf6d11",
+      "scope": "Pre-profile-correction auxiliary retained only in the original build output. Not booted, installed or distributed as part of this corrected runtime image."
+    }
+  },
+  "profile_correction": {
+    "schema_version": 1,
+    "operation": "reviewed-profile-only-initramfs-correction",
+    "input_initramfs_sha256": "57ed0b411f0f8c68e31928bb9cf48ec09223e00cd1484d75450a491153180cce",
+    "output_initramfs_sha256": "a75bf71cf8f20b16049ebf193d80aa420466a7eec70a7fdbb2c77bd20cfdd5d7",
+    "input_bytes": 47526832,
+    "output_bytes": 47523386,
+    "compression_level": 9,
+    "archive_entries_including_trailer": 2561,
+    "changed_entries": [
+      {
+        "path": "/etc/profile",
+        "before_bytes": 542,
+        "after_bytes": 690,
+        "before_sha256": "0b5e037e7ab64d4460df5c1dbc8d591b4d074eb5178d37a1650b15e705b2d45d",
+        "after_sha256": "74b8c2af256257c22d3615bcb26024548066199f7500103a79f45b71d20d2523",
+        "metadata_unchanged_except_content_size": true
+      }
+    ],
+    "unchanged_entries": 2560,
+    "all_other_entries_byte_identical": true,
+    "qualification": "Exact artifact boot and logout regression gates required separately"
+  },
+  "previous_iso_sha256": "b7dae5ac1dbc809a91ba983da903d7f3b79e22a37a51f209b6b6449eb1ec491f",
+  "original_source_iso_sha256": "d58de69c304eda27ed2eb907fdefa2ed6965c6df237501934b563b500c413033",
+  "public_sensor_metadata_correction": {
+    "schema_version": 1,
+    "operation": "public-suricata-support-metadata-correction",
+    "input_initramfs_sha256": "a75bf71cf8f20b16049ebf193d80aa420466a7eec70a7fdbb2c77bd20cfdd5d7",
+    "output_initramfs_sha256": "1bcbdfdb45a8c4d3beea1ea24206853e13c6b85d31df945071f1b4f4ce5b798e",
+    "input_bytes": 47523386,
+    "output_bytes": 47523336,
+    "archive_entries_including_trailer": 2561,
+    "changed_entries": [
+      {
+        "path": "/etc/suricata/classification.config",
+        "before_mode": "0600",
+        "after_mode": "0644",
+        "uid": 0,
+        "gid": 0,
+        "content_bytes": 3327,
+        "content_sha256_unchanged": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+      },
+      {
+        "path": "/etc/suricata/reference.config",
+        "before_mode": "0600",
+        "after_mode": "0644",
+        "uid": 0,
+        "gid": 0,
+        "content_bytes": 1701,
+        "content_sha256_unchanged": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+      },
+      {
+        "path": "/etc/suricata/threshold.config",
+        "before_mode": "0600",
+        "after_mode": "0644",
+        "uid": 0,
+        "gid": 0,
+        "content_bytes": 1643,
+        "content_sha256_unchanged": "656416e74a95b83c647fc4e65447b858113494e05c40cd2f141625e3ebdb25a6"
+      }
+    ],
+    "all_entry_content_bytes_unchanged": true,
+    "all_other_entries_byte_identical": true,
+    "unchanged_entries": 2558,
+    "qualification": "Exact-artifact isolated validator and live sensor gates required separately"
+  }
+}

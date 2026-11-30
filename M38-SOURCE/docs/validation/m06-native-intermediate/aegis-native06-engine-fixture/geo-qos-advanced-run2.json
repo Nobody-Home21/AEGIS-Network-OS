@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "c78f30165a044bef125dc0d70f221b962365d398a6591c16c4e710fc0c90795b",
+    "diagnostic_iso": "58af2fa432d2293ff9b3dbe6495ed9e548abbd946637092db37692ac5157a4c1",
+    "harness": "714ea91d4f5727ac0618299b5fe019d14b18b2ccdc34115635a7bf71a201bdb4"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "failure": "Timed out: administrator password prompt",
+  "console_diagnostic": "can\u2019t run \u2018/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\nLogin timed out after 60 seconds\n\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\n"
+}

@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "result": "SCANNED_REVIEW_REQUIRED",
+  "read_only": true,
+  "secrets_printed": false,
+  "selected_files": 3229,
+  "selected_bytes": 134219404,
+  "unique_contents_scanned": 2209,
+  "archive_members": 1192,
+  "expanded_archive_bytes": 197352365,
+  "limits": {
+    "max_object_bytes": 134217728,
+    "max_expanded_bytes": 2147483648,
+    "max_depth": 4
+  },
+  "selection_or_content_drift": [
+    {
+      "kind": "selection_changed",
+      "added": [
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/DEPENDENCY-CHECK.json",
+        "docs/validation/m06-native-intermediate/aegis-engineering06-candidate10/core-native/engineering-20261125T114819Z-e457d6/failure-product-dns-peer.log.txt",
+        "docs/validation/m06-native-intermediate/SCOPE-before-candidate10-peer-cleanup-correction.json",
+        "docs/validation/m06-native-intermediate/EVIDENCE-MANIFEST-before-candidate10-peer-cleanup-correction.json",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/INDEPENDENT-REVIEW.json",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/host-shell-tests.log",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/RESULTS.json",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/after-product-dns-peer.sh",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/original-failure/product-dns-peer.log",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/original-failure/failure-product-dns-peer.log.txt",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/BEFORE.json",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/before/test-arp-observations.py",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/cascading-teardown-controls.json",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/independent-host-sh.log",
+        "docs/validation/m06-native-intermediate/aegis-engineering06-candidate10/core-native/engineering-20261125T114819Z-e457d6/product-dns-peer.log",
+        "docs/validation/m06-native-intermediate/aegis-engineering06-candidate10/core-native/engineering-20261125T114819Z-e457d6/services-topology-results.json",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/before/product-dns-peer.sh",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/independent-cascade-controls.json",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/independent-shipped-busybox.log",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/product-dns-peer.diff",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/shipped-busybox-tests.log",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/after-test-arp-observations.py",
+        "docs/validation/m06-native-intermediate/product-peer-cleanup-race/original-failure/services-topology-results.json",
+        "docs/validation/m06-native-intermediate/aegis-engineering06-candidate10/core-native-driver-run2.log"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "content_or_mode_changed",
+      "path": "docs/validation/m06-native-intermediate/EVIDENCE-MANIFEST.json"
+    },
+    {
+      "kind": "content_or_mode_changed",
+      "path": "docs/validation/m06-native-intermediate/SCOPE.json"
+    }
+  ],
+  "containers": [
+    {
+      "path": "appliance/validation/native-engine-repository/Packages.xz",
+      "bytes": 9679304,
+      "sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+      "kind": "xz",
+      "expanded_regular_bytes": 56634892
+    },
+    {
+      "path": "appliance/validation/squid-source-repository/Sources.xz",
+      "bytes": 10538456,
+      "sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c",
+      "kind": "xz",
+      "expanded_regular_bytes": 57421616
+    },
+    {
+      "path": "docs/validation/m06-build-candidate8/production-inputs.tar.gz",
+      "bytes": 449531,
+      "sha256": "631c96d141706c82487b389f10e5819923ed6ca6ad232a3015093b6b8e16aae2",
+      "kind": "tar.gz",
+      "members": 46,
+      "expanded_regular_bytes": 1939139
+    },
+    {
+      "path": "docs/validation/m06-inspection-ipv6-fixture/inputs.tar.gz",
+      "bytes": 7797,
+      "sha256": "a7c86c148c980037634323b807757ddb29025ae9ce515a4b68d1a14f4874c23f",
+      "kind": "tar.gz",
+      "members": 7,
+      "expanded_regular_bytes": 35497
+    },
+    {
+      "path": "docs/validation/m06-managed-ssh-native/native-ssh-v2-source.tar.gz",
+      "bytes": 492521,
+      "sha256": "b5a1f2c184e129a5a2de004b716a4067eb2064277298bfca8d3d0af80e83ce09",
+      "kind": "tar.gz",
+      "members": 57,
+      "expanded_regular_bytes": 2092541
+    },
+    {
+      "path": "docs/validation/m06-managed-ssh-source/SOURCE-AS-TESTED.tar.gz",
+      "bytes": 400132,
+      "sha256": "10b22fda860cf52631a199bcc0028a2c5fd43f4cb0202e84a6797cc4c16d6364",
+      "kind": "tar.gz",
+      "members": 44,
+      "expanded_regular_bytes": 1764555
+    },
+    {
+      "path": "docs/validation/m06-source-candidate8-failed-run2/frozen-inputs.tar.gz",
+      "bytes": 21390085,
+      "sha256": "ee7c08825ba6525e25845c483ed233a98b9096ecaeb26dc3e6687cc52be1c3c5",
+      "kind": "tar.gz",
+      "members": 326,
+      "expanded_regular_bytes": 25037651
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run2/frozen-inputs.tar.gz",
+      "bytes": 21396885,
+      "sha256": "e3f262028c9de1f2f0644c6e4fa5649b8fe22fbe6b9b55e7ccd3b51442304a45",
+      "kind": "tar.gz",
+      "members": 326,
+      "expanded_regular_bytes": 25066370
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run3/frozen-inputs.tar.gz",
+      "bytes": 21397120,
+      "sha256": "3270ce5e674ab32e18fd251eaa5e3377a1f6d5633c5f14010048cb42f86d1be7",
+      "kind": "tar.gz",
+      "members": 326,
+      "expanded_regular_bytes": 25066900
+    },
+    {
+      "path": "docs/validation/m06-squid-native-metadata/source-as-tested.tar.gz",
+      "bytes": 486904,
+      "sha256": "dc46633ef3b277c080f1668ec1842766507caa3328840700e96e327a007d8185",
+      "kind": "tar.gz",
+      "members": 56,
+      "expanded_regular_bytes": 2067632
+    },
+    {
+      "path": "docs/validation/m06-utm-geo-selector-correction/changed-inputs.tar.gz",
+      "bytes": 58479,
+      "sha256": "25d954ed5778fbead274f0fd9d982044f45deb9826c9cf112635fcad329ac363",
+      "kind": "tar.gz",
+      "members": 4,
+      "expanded_regular_bytes": 225572
+    }
+  ],
+  "nonregular_archive_members": [],
+  "candidate_occurrences": [
+    {
+      "path": "appliance/validation/test-diagnostic-console.py",
+      "bytes": 2069,
+      "sha256": "aca4253effc686b4cc47bb44e75618f2ae06360dc72c681b663b6f1c731c9fa1",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            39
+          ]
+        },
+        {
+          "kind": "credential_literal",
+          "count": 1,
+          "lines": [
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "path": "appliance/validation/test-installer-credentials.py",
+      "bytes": 5107,
+      "sha256": "6897051189e04e66b9c8af160798f6807870157497fd0682e34ece4c5a309250",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            53
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/validation/m06-managed-ssh-native/native-ssh-v2-source.tar.gz!tests/ai_test_server.key",
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025",
+      "matches": [
+        {
+          "kind": "complete_private_pem",
+          "count": 1,
+          "lines": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/validation/m06-source-candidate8-failed-run2/frozen-inputs.tar.gz!appliance/validation/test-diagnostic-console.py",
+      "bytes": 2069,
+      "sha256": "aca4253effc686b4cc47bb44e75618f2ae06360dc72c681b663b6f1c731c9fa1",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            39
+          ]
+        },
+        {
+          "kind": "credential_literal",
+          "count": 1,
+          "lines": [
+            39
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate8-failed-run2/frozen-inputs.tar.gz!appliance/validation/test-installer-credentials.py",
+      "bytes": 5107,
+      "sha256": "6897051189e04e66b9c8af160798f6807870157497fd0682e34ece4c5a309250",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            53
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate8-failed-run2/frozen-inputs.tar.gz!tests/ai_providers.rs",
+      "bytes": 20557,
+      "sha256": "1a7c30dad85bb42be018f53dde2e7959480232b16d72c5a4416b99dc8f3270da",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            266
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/validation/m06-source-candidate8-failed-run2/frozen-inputs.tar.gz!tests/ai_test_server.key",
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025",
+      "matches": [
+        {
+          "kind": "complete_private_pem",
+          "count": 1,
+          "lines": [
+            1
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate8-failed-run2/frozen-inputs.tar.gz!tests/api_security.rs",
+      "bytes": 13102,
+      "sha256": "6b7e82b7e9d8e9a7d53afb1309f50712f869cc93f0ddb513240fa2ba9dd1b47b",
+      "matches": [
+        {
+          "kind": "credential_literal",
+          "count": 1,
+          "lines": [
+            332
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run2/frozen-inputs.tar.gz!appliance/validation/test-diagnostic-console.py",
+      "bytes": 2069,
+      "sha256": "aca4253effc686b4cc47bb44e75618f2ae06360dc72c681b663b6f1c731c9fa1",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            39
+          ]
+        },
+        {
+          "kind": "credential_literal",
+          "count": 1,
+          "lines": [
+            39
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run2/frozen-inputs.tar.gz!appliance/validation/test-installer-credentials.py",
+      "bytes": 5107,
+      "sha256": "6897051189e04e66b9c8af160798f6807870157497fd0682e34ece4c5a309250",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            53
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run2/frozen-inputs.tar.gz!tests/ai_providers.rs",
+      "bytes": 20557,
+      "sha256": "1a7c30dad85bb42be018f53dde2e7959480232b16d72c5a4416b99dc8f3270da",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            266
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run2/frozen-inputs.tar.gz!tests/ai_test_server.key",
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025",
+      "matches": [
+        {
+          "kind": "complete_private_pem",
+          "count": 1,
+          "lines": [
+            1
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run2/frozen-inputs.tar.gz!tests/api_security.rs",
+      "bytes": 13102,
+      "sha256": "6b7e82b7e9d8e9a7d53afb1309f50712f869cc93f0ddb513240fa2ba9dd1b47b",
+      "matches": [
+        {
+          "kind": "credential_literal",
+          "count": 1,
+          "lines": [
+            332
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run3/frozen-inputs.tar.gz!appliance/validation/test-diagnostic-console.py",
+      "bytes": 2069,
+      "sha256": "aca4253effc686b4cc47bb44e75618f2ae06360dc72c681b663b6f1c731c9fa1",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            39
+          ]
+        },
+        {
+          "kind": "credential_literal",
+          "count": 1,
+          "lines": [
+            39
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run3/frozen-inputs.tar.gz!appliance/validation/test-installer-credentials.py",
+      "bytes": 5107,
+      "sha256": "6897051189e04e66b9c8af160798f6807870157497fd0682e34ece4c5a309250",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            53
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run3/frozen-inputs.tar.gz!tests/ai_providers.rs",
+      "bytes": 20557,
+      "sha256": "1a7c30dad85bb42be018f53dde2e7959480232b16d72c5a4416b99dc8f3270da",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            266
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run3/frozen-inputs.tar.gz!tests/ai_test_server.key",
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025",
+      "matches": [
+        {
+          "kind": "complete_private_pem",
+          "count": 1,
+          "lines": [
+            1
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-source-candidate9/run3/frozen-inputs.tar.gz!tests/api_security.rs",
+      "bytes": 13102,
+      "sha256": "6b7e82b7e9d8e9a7d53afb1309f50712f869cc93f0ddb513240fa2ba9dd1b47b",
+      "matches": [
+        {
+          "kind": "credential_literal",
+          "count": 1,
+          "lines": [
+            332
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "docs/validation/m06-squid-native-metadata/source-as-tested.tar.gz!tests/ai_test_server.key",
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025",
+      "matches": [
+        {
+          "kind": "complete_private_pem",
+          "count": 1,
+          "lines": [
+            1
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "tests/ai_providers.rs",
+      "bytes": 20557,
+      "sha256": "1a7c30dad85bb42be018f53dde2e7959480232b16d72c5a4416b99dc8f3270da",
+      "matches": [
+        {
+          "kind": "bearer_value_shape",
+          "count": 1,
+          "lines": [
+            266
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "tests/ai_test_server.key",
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025",
+      "matches": [
+        {
+          "kind": "complete_private_pem",
+          "count": 1,
+          "lines": [
+            1
+          ]
+        }
+      ],
+      "deduplicated": true
+    },
+    {
+      "path": "tests/api_security.rs",
+      "bytes": 13102,
+      "sha256": "6b7e82b7e9d8e9a7d53afb1309f50712f869cc93f0ddb513240fa2ba9dd1b47b",
+      "matches": [
+        {
+          "kind": "credential_literal",
+          "count": 1,
+          "lines": [
+            332
+          ]
+        }
+      ],
+      "deduplicated": true
+    }
+  ],
+  "csv_occurrences": [
+    {
+      "path": "docs/validation/m06-utm-candidate9/run1-failed/compiler-comment-proof/input.csv",
+      "bytes": 46,
+      "sha256": "625eae75d3a3bcb07ad6c7ddf0416ec256205ec31ae327ae616cd3675722d370"
+    }
+  ],
+  "supplied_geo_full_content_matches": [],
+  "limitations": [
+    "Pattern/structure audit is not a proof that arbitrary unknown secret formats cannot exist.",
+    "Candidate values are suppressed; deliberate test fixtures require separate source-use classification."
+  ]
+}

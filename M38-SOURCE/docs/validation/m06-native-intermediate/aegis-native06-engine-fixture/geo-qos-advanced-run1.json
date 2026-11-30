@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "c78f30165a044bef125dc0d70f221b962365d398a6591c16c4e710fc0c90795b",
+    "diagnostic_iso": "8706fd5e1e3c6e0892b28850d739fa9f4f04454576d0cc21b5c766202767964d",
+    "harness": "714ea91d4f5727ac0618299b5fe019d14b18b2ccdc34115635a7bf71a201bdb4"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06",
+    "root": "3032565b2408d16a50bb451da93e7362d43f5234f59d730640ba59f814f5bd61"
+  },
+  "outcome": {
+    "exit": "1",
+    "bytes": "677",
+    "digest": "8071faa6754d1374ba9fbe7641a1b14e4681789cf6c505f30c9cae7700746a70"
+  },
+  "guest_log_sha256": "8071faa6754d1374ba9fbe7641a1b14e4681789cf6c505f30c9cae7700746a70",
+  "guest_log": "geo-qos-advanced-run1.guest.log",
+  "inputs_unchanged": true,
+  "failure": "Native diagnostic failed or an input changed",
+  "console_diagnostic": "can\u2019t run \u2018/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\n\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\n\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\n\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\n\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\n\ncan\u2019t run \u2019/usr/sbin/[REDACTED CONSOLE CREDENTIAL]\u2014network-monitor\u2019: Permission denied\n\noh\n\nintf \u2019AEGIS_ORIGIN_BEGIN_#s\\n\u2019 bec?698b: printf \u2018data=\": dd if=/run-aeg\nis-native.log bs=1 skip=0 count=768 2>/devenull i openss! base64 -A: printf *:\";\nprintf \u2019\\nAEGIS_ORIGIN_END_\u201cs\\n\u2019 bec7698b\n\nAEGIS_ORIGIN_BEGIN_bec7?698b\ndata=QnUzeUJveCB2MS4zNy4u I ChEZWI pYWagMToxL jMSL jAtNit idSkgbxUsdGktY2FsbCBiaWSshcnk\nuCgpUc2F nZTogaxAgWOIQueE LPTINAIGFRKZHI 1c3N8cm91dGU8bG luasxOdWouZWxibmUpZzheicnlsZsB\nbQUIJHULORCKIQUE LPT IMgO jOgLWZbYW1 pbH 1d 1G luZzxXReaW5 1d DZebG luayBeIC1ivW25 1bG luZVOKCm1\nWIGFKZH Ig YWRKE GR I DCBUIRKFERF [g2ZGU2 TE 1GQUNF [Huge 2hvd3xmbHUzaCBb2ZGue LE 1GQUNFXSBbdAGe\ngUF UFR 1YXQppcCByb3VeOZsBsaXNOf GZsd XNof GFKZHxkKZWx8 YZhhbmd Lf GFucGUuZhxyZxXBs YWN Lf HR\n1c3QgUKIVUEURKaxXAgbG luayBeZxXQgSUZBQOUgWSUUE GRvd25d IF thconAgb258b2zmxXSBbbxUsdG 1 jy XN\nOIGIuLGImZLOKCUtucmItaXn jIGIu\u00a3GImZ1OgW21OdSBOUU1d [FtuyW1 1 TESBTUUd IF txbGUu TESUTUG\ngW2FkKZHJ lc3MgTUFDXQoJW2 1hco3k lc iBJURKFDRSBS 1GSvbWFzdGUyXSBbbmVObnMguE LEXSBbdH lwZsB\nUWWJBF TEFSRAINdCmlwIHR1ibmS lL bCBHZGREYZhhbmd 1f GR bHxzaG93 TFtOQUIFXQoJW21v2GUgaXBpcHx\nnemVbc2 LOXSBbcmUtb3h 1 LEFERF Jd IFtsb2NhbCBBRERSXSBbdAHRs IFRUTFORaxXAgbmUpZ2ggcezhvd3x\nmbHUzaCBbdGaguF UFR LYXSBbZGU2 TLERFULOgW2512ZCBTUEFURUOKaxXAgcnUsZSBbbG lzdFOgf CBhZGR\n82GUs [FNFTEUDVESS [EFDUEIPTgo=:\n\nAEGIS_ORIGIN_END_bec7?698b\n\n[REDACTED CONSOLE CREDENTIAL] _\n"
+}

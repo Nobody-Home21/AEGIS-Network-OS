@@ -1,0 +1,102 @@
+{
+  "checkpoint_revision": 19,
+  "release_qualified": false,
+  "purpose": "Preserve the source17 native failure and baseline diagnoses, exact reviewed source18 correction, original-file ledger, and completed source18 Python gate during the complete Rust rebuild.",
+  "captured_at": "2026-11-25T19:18:22.409401+00:00",
+  "source_commit": "e508f0ad56e7257948f299805af44c08857e1402",
+  "frozen_source_manifest_sha256": "2ee311975902052a2d4d99dc4cd82349cb6e369ccbac601e6725aa967e87ad81",
+  "frozen_input_count": 345,
+  "controller_version": "0.6.0",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "controller_is_current_source": false,
+  "controller_note": "bin/aegis remains the completely qualified source17 controller. Source18 is frozen and compiling; no new controller or image is qualified at this checkpoint.",
+  "preservation": {
+    "original_files": 5019,
+    "byte_size_mode_identical": 5006,
+    "reviewed_intentional_changes": 13,
+    "missing": 0,
+    "unexpected_changes": 0,
+    "mode_changes": 0,
+    "all345_source18_inputs_unchanged": true
+  },
+  "source18": {
+    "complete_rust_matrix": "RUNNING",
+    "expected_registration_delta_only": {
+      "ordinary": 5,
+      "ignored_native": 1,
+      "targets": 0
+    },
+    "expected_counts_not_observed": {
+      "passed": 669,
+      "ignored_native": 21,
+      "targets": 40
+    },
+    "dom": "NOT_RUN",
+    "matching_image": "NOT_BUILT",
+    "native": "NOT_RUN",
+    "extended_candidate_diagnosis": "NOT_EXECUTED",
+    "python": {
+      "result": "PASS",
+      "registered_methods": 155,
+      "namespace_guards": 219,
+      "squashfs_metadata_checks": 4,
+      "all345_inputs_unchanged": true
+    }
+  },
+  "source17_preserved": {
+    "complete_rust": {
+      "passed": 664,
+      "failed": 0,
+      "ignored_native": 20,
+      "targets": 40
+    },
+    "dom_assertions": 270,
+    "python_methods": 155,
+    "namespace_guards": 219,
+    "squashfs_metadata_checks": 4,
+    "native_batch": {
+      "ignored_registrations_passed": 9,
+      "supplemental_granular_shell": "PASS"
+    },
+    "utm_supervisor": {
+      "result": "FAIL",
+      "stage": "first policy confirmation after initial UTM activation",
+      "observed_error": "Connection reset by peer (os error104)",
+      "exact_reset_cause_established": false
+    },
+    "baseline_diagnoses": {
+      "worker_stalls_observed": true,
+      "resets_observed": false,
+      "long_hold_ms": 170012,
+      "status_deadlines": 33,
+      "health_deadlines": 33,
+      "one_shot_confirmation_after_release": "PASS",
+      "exact_pid_health_after_release": "PASS"
+    }
+  },
+  "completed_corrections": [
+    "Reserve provider credential capacity including retained removals before configuration/backup acceptance",
+    "Preserve unexpected DNS/DHCP warnings and show owned virtual-interface rows",
+    "Correct DOM rollback synchronization",
+    "Move complete control dispatch and synchronous background work off async workers",
+    "Retain one shared admission lease through actual worker completion and response I/O",
+    "Add five host regressions and one bounded native transport registration, preserving all prior selectors"
+  ],
+  "qualification_limits": [
+    "Source18 complete Rust/controller, DOM, matching image and native acceptance are pending",
+    "Eight-slot admission saturation is a retained acceptance risk; no confirmation retry added",
+    "Fresh installed BIOS/UEFI, managed-family and signed-update/encrypted-restore gates remain pending",
+    "Full Buildroot rebuild and missing enterprise/protocol capabilities are separate work"
+  ],
+  "original_checkpoint15": {
+    "library_file_id": "libfile_52e6263923f881918592a7319da6dabf",
+    "version": 15,
+    "archive_sha256": "b2c44367fc51260e93576ce85e7c1705de01d2212db1fdc219b8756bbe077e9f"
+  },
+  "original_csv_recovery": {
+    "recovered": false,
+    "nine_known_archived_service_isos_verified": true,
+    "current_dataset_is_original": false
+  },
+  "private_qa_signing_key_included": false
+}

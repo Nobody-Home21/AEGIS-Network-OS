@@ -1,0 +1,1440 @@
+{
+  "schema": 1,
+  "inrelease_signature_verified": true,
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "requested_packages": [
+    "squid-openssl",
+    "squid-common",
+    "clamav-daemon",
+    "clamav-freshclam",
+    "redis-server",
+    "chrony",
+    "dhcpcd-base",
+    "wireguard-tools",
+    "frr",
+    "keepalived",
+    "conntrackd",
+    "syslog-ng-core",
+    "iproute2",
+    "libssl-dev",
+    "libelf-dev",
+    "squashfs-tools",
+    "kmod",
+    "conntrack"
+  ],
+  "maintainer_scripts_executed": false,
+  "host_packages_installed": false,
+  "packages": {
+    "kmod": {
+      "Package": "kmod",
+      "Version": "34.2-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/k/kmod/kmod_34.2-2_amd64.deb",
+      "Size": "95704",
+      "SHA256": "d56f9311beb17cd15447d11d91fd4de94d23a47d4619e8806b1b807b40c72e53"
+    },
+    "libkmod2": {
+      "Package": "libkmod2",
+      "Version": "34.2-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/k/kmod/libkmod2_34.2-2_amd64.deb",
+      "Size": "63196",
+      "SHA256": "ee6c50ebac79aa9795e8bf9aa01d94c99984d09d22598c66be0f8ba917b62179"
+    },
+    "libssl3t64": {
+      "Package": "libssl3t64",
+      "Version": "3.5.9-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/o/openssl/libssl3t64_3.5.9-1~deb13u1_amd64.deb",
+      "Size": "2464736",
+      "SHA256": "ffefb9af363e0e4592251b2533eb06453c8e470f7772e40263c4b2129251a6d5"
+    },
+    "openssl-provider-legacy": {
+      "Package": "openssl-provider-legacy",
+      "Version": "3.5.9-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/o/openssl/openssl-provider-legacy_3.5.9-1~deb13u1_amd64.deb",
+      "Size": "322440",
+      "SHA256": "67c70904c8d494b4631e136a6bdb692cbb44515757d63c55e7bd1d2016f9f09f"
+    },
+    "libc6": {
+      "Package": "libc6",
+      "Version": "2.41-12+deb13u5",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb",
+      "Size": "2850108",
+      "SHA256": "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf"
+    },
+    "libgcc-s1": {
+      "Package": "libgcc-s1",
+      "Version": "14.2.0-19",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/gcc-14/libgcc-s1_14.2.0-19_amd64.deb",
+      "Size": "72772",
+      "SHA256": "3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150"
+    },
+    "gcc-14-base": {
+      "Package": "gcc-14-base",
+      "Version": "14.2.0-19",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/gcc-14/gcc-14-base_14.2.0-19_amd64.deb",
+      "Size": "49432",
+      "SHA256": "5b6825de4263824b78c4c51f6476414f3b4e89c2ab63e81dc8b9b5501e867cf6"
+    },
+    "zlib1g": {
+      "Package": "zlib1g",
+      "Version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb",
+      "Size": "88720",
+      "SHA256": "8c27c342230503b73dfde629642c3b352e87b554e06d60cf58772f236a305ceb"
+    },
+    "libzstd1": {
+      "Package": "libzstd1",
+      "Version": "1.5.7+dfsg-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libz/libzstd/libzstd1_1.5.7+dfsg-1_amd64.deb",
+      "Size": "303836",
+      "SHA256": "2f6a2aeacfc925eba8b00ac9139bc4bfccf8cacb09eb93de067074b26948eef9"
+    },
+    "squashfs-tools": {
+      "Package": "squashfs-tools",
+      "Version": "1:4.6.1-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/squashfs-tools/squashfs-tools_4.6.1-1_amd64.deb",
+      "Size": "193888",
+      "SHA256": "0e185122f5858132bbc709e26228ba28cf7f0c41f6ed26e3f55f518f2a53b59d"
+    },
+    "liblzo2-2": {
+      "Package": "liblzo2-2",
+      "Version": "2.10-3+b1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/l/lzo2/liblzo2-2_2.10-3+b1_amd64.deb",
+      "Size": "55100",
+      "SHA256": "f3032201fe2928a87e13f05ce256ff3ac2a7860c7e594dc51ae6d7348a4466ce"
+    },
+    "liblzma5": {
+      "Package": "liblzma5",
+      "Version": "5.8.1-1+deb13u2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/x/xz-utils/liblzma5_5.8.1-1+deb13u2_amd64.deb",
+      "Size": "309696",
+      "SHA256": "b38acab30f295bf1066a6632e31cbd0a1980f2924b38040cda131d5dea5384ec"
+    },
+    "liblz4-1": {
+      "Package": "liblz4-1",
+      "Version": "1.10.0-4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/l/lz4/liblz4-1_1.10.0-4_amd64.deb",
+      "Size": "63900",
+      "SHA256": "c31ec4c7c82755a38b2f3fe066fc0c5518cc91a601a268fbcd19bdacb1f22e1e"
+    },
+    "libxxhash0": {
+      "Package": "libxxhash0",
+      "Version": "0.8.3-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/x/xxhash/libxxhash0_0.8.3-2_amd64.deb",
+      "Size": "27096",
+      "SHA256": "81da7064d56fc044f5db4bb3c1e80ff50a4986dcbbf80d958eeca565b44c157f"
+    },
+    "libelf-dev": {
+      "Package": "libelf-dev",
+      "Version": "0.192-4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/e/elfutils/libelf-dev_0.192-4_amd64.deb",
+      "Size": "93212",
+      "SHA256": "7a67f944281523d6e3c55c1797449bab223b08665cc6ad8b51293056b65d9bd6"
+    },
+    "libzstd-dev": {
+      "Package": "libzstd-dev",
+      "Version": "1.5.7+dfsg-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libz/libzstd/libzstd-dev_1.5.7+dfsg-1_amd64.deb",
+      "Size": "371112",
+      "SHA256": "de5f8aabcf4cb5cd1b441495ea4c24838e88ecbb30ae22c032a1b3b68a9d6f1e"
+    },
+    "zlib1g-dev": {
+      "Package": "zlib1g-dev",
+      "Version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/z/zlib/zlib1g-dev_1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb",
+      "Size": "919568",
+      "SHA256": "88ebb839a7a54c97dceb647e2a2bfa2451d6f440801ceef3d56f654022637eb9"
+    },
+    "libc6-dev": {
+      "Package": "libc6-dev",
+      "Version": "2.41-12+deb13u5",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/glibc/libc6-dev_2.41-12+deb13u5_amd64.deb",
+      "Size": "1991168",
+      "SHA256": "858f4d477cc39324f3c6582cdebcf38928fb385bb17b40518c77a7dccd296428"
+    },
+    "rpcsvc-proto": {
+      "Package": "rpcsvc-proto",
+      "Version": "1.4.3-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/r/rpcsvc-proto/rpcsvc-proto_1.4.3-1_amd64.deb",
+      "Size": "63268",
+      "SHA256": "32ac0692694f8a34cc90c895f4fc739680fb2ef0e2d4870a68833682bf1c81a3"
+    },
+    "libcrypt-dev": {
+      "Package": "libcrypt-dev",
+      "Version": "1:4.4.38-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libx/libxcrypt/libcrypt-dev_4.4.38-1_amd64.deb",
+      "Size": "119040",
+      "SHA256": "98e2333aea8d64ca68f9b75c16256d3a05492fd8f9e6dba96adbc6f19e4f5a09"
+    },
+    "libcrypt1": {
+      "Package": "libcrypt1",
+      "Version": "1:4.4.38-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libx/libxcrypt/libcrypt1_4.4.38-1_amd64.deb",
+      "Size": "90072",
+      "SHA256": "0ebc144d662e3197982d1bf3a7b8b35ca845e54c68811de0328b1f0d7c67585c"
+    },
+    "linux-libc-dev": {
+      "Package": "linux-libc-dev",
+      "Version": "6.12.117-1",
+      "Architecture": "all",
+      "Filename": "pool/main/l/linux/linux-libc-dev_6.12.117-1_all.deb",
+      "Size": "3085840",
+      "SHA256": "8b4848725a2705e5b1612f2135c44300716690ba762368ab87df127e9a5ed416"
+    },
+    "libc-dev-bin": {
+      "Package": "libc-dev-bin",
+      "Version": "2.41-12+deb13u5",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/glibc/libc-dev-bin_2.41-12+deb13u5_amd64.deb",
+      "Size": "60532",
+      "SHA256": "9546268f031bd598f32262ea3ca8f2558cd41dcaada13dd1af9ad329c3dbf30c"
+    },
+    "libelf1t64": {
+      "Package": "libelf1t64",
+      "Version": "0.192-4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/e/elfutils/libelf1t64_0.192-4_amd64.deb",
+      "Size": "189408",
+      "SHA256": "94497b7e17b6f574a0605b380d454e20d3f01a9c63b70c2a2263f679d30053e1"
+    },
+    "libssl-dev": {
+      "Package": "libssl-dev",
+      "Version": "3.5.9-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/o/openssl/libssl-dev_3.5.9-1~deb13u1_amd64.deb",
+      "Size": "2975776",
+      "SHA256": "9988be213bb31bb87b07a61e6e201b1b570b500a607e4449725442add3a4d3e8"
+    },
+    "iproute2": {
+      "Package": "iproute2",
+      "Version": "6.15.0-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/i/iproute2/iproute2_6.15.0-1_amd64.deb",
+      "Size": "1089184",
+      "SHA256": "7b2dcade4a83ded723fcab21c5a53c47f29352c9c5e1661a089a1e481b3fb48a"
+    },
+    "libcap2-bin": {
+      "Package": "libcap2-bin",
+      "Version": "1:2.75-10+deb13u1+b3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libc/libcap2/libcap2-bin_2.75-10+deb13u1+b3_amd64.deb",
+      "Size": "36456",
+      "SHA256": "6404b8ee315ce3eb8e273981650e419ff0e91aed5213d4975a6895f98944ea80"
+    },
+    "libcap2": {
+      "Package": "libcap2",
+      "Version": "1:2.75-10+deb13u1+b3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libc/libcap2/libcap2_2.75-10+deb13u1+b3_amd64.deb",
+      "Size": "28988",
+      "SHA256": "89fc4d34fc7a28ad6f0fcd0c561ab253b9dedf6f77f5a000b47c276c8295bf67"
+    },
+    "libxtables12": {
+      "Package": "libxtables12",
+      "Version": "1.8.11-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/i/iptables/libxtables12_1.8.11-2_amd64.deb",
+      "Size": "31896",
+      "SHA256": "4de5aa59faef5e98d6ba9f5f521a915be5641f224f597862f8d29e8319e8db16"
+    },
+    "libtirpc3t64": {
+      "Package": "libtirpc3t64",
+      "Version": "1.3.6+ds-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libt/libtirpc/libtirpc3t64_1.3.6+ds-1_amd64.deb",
+      "Size": "83300",
+      "SHA256": "ef4536c09bf5063554310e22d586ae90990100ba66d2fe7c35660e9e658913b6"
+    },
+    "libtirpc-common": {
+      "Package": "libtirpc-common",
+      "Version": "1.3.6+ds-1",
+      "Architecture": "all",
+      "Filename": "pool/main/libt/libtirpc/libtirpc-common_1.3.6+ds-1_all.deb",
+      "Size": "11004",
+      "SHA256": "300f582e2c9151a8d329568c705cadc76252c417147312fe331c4560d2c7a6c3"
+    },
+    "libgssapi-krb5-2": {
+      "Package": "libgssapi-krb5-2",
+      "Version": "1.21.3-5+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/k/krb5/libgssapi-krb5-2_1.21.3-5+deb13u1_amd64.deb",
+      "Size": "138356",
+      "SHA256": "30847c1fde4240567d7ed3aeab4f655dd591203758b857e85e824045aae70299"
+    },
+    "libkrb5support0": {
+      "Package": "libkrb5support0",
+      "Version": "1.21.3-5+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/k/krb5/libkrb5support0_1.21.3-5+deb13u1_amd64.deb",
+      "Size": "33124",
+      "SHA256": "3a0acd8b37955c0e102c756b52c97df2a31f67b96453c35dab70df218d309117"
+    },
+    "libk5crypto3": {
+      "Package": "libk5crypto3",
+      "Version": "1.21.3-5+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/k/krb5/libk5crypto3_1.21.3-5+deb13u1_amd64.deb",
+      "Size": "81152",
+      "SHA256": "7da07ee674b47f1f0be7cc89317c25310086a1f1761217d0f72e6ae2c5a69b84"
+    },
+    "libcom-err2": {
+      "Package": "libcom-err2",
+      "Version": "1.47.2-3+b12",
+      "Architecture": "amd64",
+      "Filename": "pool/main/e/e2fsprogs/libcom-err2_1.47.2-3+b12_amd64.deb",
+      "Size": "25036",
+      "SHA256": "bd43e020b8fed399db3eebf098111f10fba4c436fff99ccad72cc7e27c9764ec"
+    },
+    "libkrb5-3": {
+      "Package": "libkrb5-3",
+      "Version": "1.21.3-5+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/k/krb5/libkrb5-3_1.21.3-5+deb13u1_amd64.deb",
+      "Size": "326056",
+      "SHA256": "47d71d6a7f2e59b9bae5f89602397594805113b95889ad18fa703cd53abafc97"
+    },
+    "libkeyutils1": {
+      "Package": "libkeyutils1",
+      "Version": "1.6.3-6",
+      "Architecture": "amd64",
+      "Filename": "pool/main/k/keyutils/libkeyutils1_1.6.3-6_amd64.deb",
+      "Size": "9456",
+      "SHA256": "0b11ad17be0300b63ad4eeb4c6450fed24d34b7b740f23e5363dcb29ee6d5eba"
+    },
+    "libselinux1": {
+      "Package": "libselinux1",
+      "Version": "3.8.1-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libs/libselinux/libselinux1_3.8.1-1_amd64.deb",
+      "Size": "84680",
+      "SHA256": "68bb8d32bd8d6d7d2f5952a169db03d1484b46ae1e52abccdec42a19dccea5d5"
+    },
+    "libpcre2-8-0": {
+      "Package": "libpcre2-8-0",
+      "Version": "10.46-1~deb13u3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/pcre2/libpcre2-8-0_10.46-1~deb13u3_amd64.deb",
+      "Size": "299148",
+      "SHA256": "e226f661d918f04daf38cdbc4806b7ed7d6ef95c7eb0ade692fc350e31970040"
+    },
+    "libmnl0": {
+      "Package": "libmnl0",
+      "Version": "1.0.5-3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libm/libmnl/libmnl0_1.0.5-3_amd64.deb",
+      "Size": "11928",
+      "SHA256": "4ec9c1096e0b954e3bdb03a62314ee7f49999045d3d55be3e4ded520ffc9baf5"
+    },
+    "libdb5.3t64": {
+      "Package": "libdb5.3t64",
+      "Version": "5.3.28+dfsg2-9",
+      "Architecture": "amd64",
+      "Filename": "pool/main/d/db5.3/libdb5.3t64_5.3.28+dfsg2-9_amd64.deb",
+      "Size": "703676",
+      "SHA256": "18d02510ee78b67e4504ba050176797a200ff24214a7cd318082ab60ad7bf3fc"
+    },
+    "libbpf1": {
+      "Package": "libbpf1",
+      "Version": "1:1.5.0-3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libb/libbpf/libbpf1_1.5.0-3_amd64.deb",
+      "Size": "168832",
+      "SHA256": "04c96ead3024888d80d08c8d08cc8cf4589f4614627acc69519f87ffb5adc1c2"
+    },
+    "debconf": {
+      "Package": "debconf",
+      "Version": "1.5.91",
+      "Architecture": "all",
+      "Filename": "pool/main/d/debconf/debconf_1.5.91_all.deb",
+      "Size": "121088",
+      "SHA256": "1ddc7e6c5925f748eefb7ca811d98e049f18c158bb21fbc7e122262ce6011e49"
+    },
+    "syslog-ng-core": {
+      "Package": "syslog-ng-core",
+      "Version": "4.8.1-5+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/syslog-ng/syslog-ng-core_4.8.1-5+deb13u1_amd64.deb",
+      "Size": "807468",
+      "SHA256": "2b5347e110727e7834ce3d5743edc5989c4c2a23e314c2491c5956b9b4aee85f"
+    },
+    "sysvinit-utils": {
+      "Package": "sysvinit-utils",
+      "Version": "3.14-4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/sysvinit/sysvinit-utils_3.14-4_amd64.deb",
+      "Size": "34060",
+      "SHA256": "c7e957360dff89675b491e501b00047cf750695178cabab167c92fc260d358ec"
+    },
+    "libwrap0": {
+      "Package": "libwrap0",
+      "Version": "7.6.q-36",
+      "Architecture": "amd64",
+      "Filename": "pool/main/t/tcp-wrappers/libwrap0_7.6.q-36_amd64.deb",
+      "Size": "55256",
+      "SHA256": "cde12afa15d6b1556c5e0564d22edf3b99e6b8fa94c59ccd8b8eebbb62dc19ec"
+    },
+    "libsystemd0": {
+      "Package": "libsystemd0",
+      "Version": "257.13-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/systemd/libsystemd0_257.13-1~deb13u1_amd64.deb",
+      "Size": "454648",
+      "SHA256": "ab0d4127b5e46e6f8c015a1db15a62ba9ae274cdefa150083adf90ada0600ea1"
+    },
+    "libnet1": {
+      "Package": "libnet1",
+      "Version": "1.3+dfsg-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libn/libnet/libnet1_1.3+dfsg-2_amd64.deb",
+      "Size": "51296",
+      "SHA256": "4b5010133738d5dbc236fb8b3fbcef0e3449503541155388b0910bc20be7abee"
+    },
+    "libjson-c5": {
+      "Package": "libjson-c5",
+      "Version": "0.18+ds-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/j/json-c/libjson-c5_0.18+ds-1_amd64.deb",
+      "Size": "45956",
+      "SHA256": "4fbd5fb4d54c626f05d68abf38a31533fbf1bf4a87068696abe041ee9c974fe0"
+    },
+    "libivykis0t64": {
+      "Package": "libivykis0t64",
+      "Version": "0.43.2-1+b1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/i/ivykis/libivykis0t64_0.43.2-1+b1_amd64.deb",
+      "Size": "27732",
+      "SHA256": "e0b33e60a9773572248adcba4b29880c577dd5ae204fa725567e5d44ef0e3ae8"
+    },
+    "libglib2.0-0t64": {
+      "Package": "libglib2.0-0t64",
+      "Version": "2.84.4-3~deb13u5",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/glib2.0/libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb",
+      "Size": "1521120",
+      "SHA256": "e2baf92c57d1db1753e5781a61450d9a01e7833c7bd2dfe87776a6811c11ecc2"
+    },
+    "libmount1": {
+      "Package": "libmount1",
+      "Version": "2.41.5-0+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/u/util-linux/libmount1_2.41.5-0+deb13u1_amd64.deb",
+      "Size": "210408",
+      "SHA256": "6d00f45f2e80e078e906e3eedecd3ba6913e39fef49bff361ee583f17f00ec05"
+    },
+    "libblkid1": {
+      "Package": "libblkid1",
+      "Version": "2.41.5-0+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/u/util-linux/libblkid1_2.41.5-0+deb13u1_amd64.deb",
+      "Size": "171612",
+      "SHA256": "81535f3c2c0efc732965907c8749103a0a26377c761622c9ce39b4c92dcde52f"
+    },
+    "libffi8": {
+      "Package": "libffi8",
+      "Version": "3.4.8-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libf/libffi/libffi8_3.4.8-2_amd64.deb",
+      "Size": "24144",
+      "SHA256": "0ebdc340de33333639c3c63874cd4b15ac2e83dfa1ef3053b7eefaf4919f4f68"
+    },
+    "libatomic1": {
+      "Package": "libatomic1",
+      "Version": "14.2.0-19",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/gcc-14/libatomic1_14.2.0-19_amd64.deb",
+      "Size": "9308",
+      "SHA256": "212b399aae2f7299203d261a57e49372e09565a9a5ea971905f94a3960366c05"
+    },
+    "conntrackd": {
+      "Package": "conntrackd",
+      "Version": "1:1.4.8-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/conntrack-tools/conntrackd_1.4.8-2_amd64.deb",
+      "Size": "116696",
+      "SHA256": "c3ff157744bdbcc093cae0e5b19b3c25c9cec81f40d431a9803a5e04f5e049e9"
+    },
+    "init-system-helpers": {
+      "Package": "init-system-helpers",
+      "Version": "1.69~deb13u1",
+      "Architecture": "all",
+      "Filename": "pool/main/i/init-system-helpers/init-system-helpers_1.69~deb13u1_all.deb",
+      "Size": "39360",
+      "SHA256": "addf78073e1cbc5a5508937e11d2571055e29835e00ee8fab52a66775649378f"
+    },
+    "libnfnetlink0": {
+      "Package": "libnfnetlink0",
+      "Version": "1.0.2-3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libn/libnfnetlink/libnfnetlink0_1.0.2-3_amd64.deb",
+      "Size": "14416",
+      "SHA256": "5e4c3c40a04ffdb4139e4bef1136585e151a8eb8c71efa6c7250b636b3c0d1b1"
+    },
+    "libnetfilter-queue1": {
+      "Package": "libnetfilter-queue1",
+      "Version": "1.0.5-4+b1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libn/libnetfilter-queue/libnetfilter-queue1_1.0.5-4+b1_amd64.deb",
+      "Size": "14736",
+      "SHA256": "50cc94b30c50202852bcd2c933d23ad6d5e5415dc369431f58b3d8b3c89e402d"
+    },
+    "libnetfilter-cthelper0": {
+      "Package": "libnetfilter-cthelper0",
+      "Version": "1.0.1-4+b2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libn/libnetfilter-cthelper/libnetfilter-cthelper0_1.0.1-4+b2_amd64.deb",
+      "Size": "8700",
+      "SHA256": "0006533cccd38f840310031a69d5cb4e6472e5fd56cd66f6ad69b20a51485a74"
+    },
+    "libnetfilter-conntrack3": {
+      "Package": "libnetfilter-conntrack3",
+      "Version": "1.1.0-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libn/libnetfilter-conntrack/libnetfilter-conntrack3_1.1.0-1_amd64.deb",
+      "Size": "42064",
+      "SHA256": "ffbac5d06fbe432d5171f2eb5b2504968377f27be133f72c81e71250a9957506"
+    },
+    "keepalived": {
+      "Package": "keepalived",
+      "Version": "1:2.3.3-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/k/keepalived/keepalived_2.3.3-1_amd64.deb",
+      "Size": "590684",
+      "SHA256": "bc252a7ac4f12b1fa9f1f36d578c9cfcbed4ce4bf5388f11d43fda7abafadfcd"
+    },
+    "libsnmp40t64": {
+      "Package": "libsnmp40t64",
+      "Version": "5.9.4+dfsg-2+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/n/net-snmp/libsnmp40t64_5.9.4+dfsg-2+deb13u1_amd64.deb",
+      "Size": "2579228",
+      "SHA256": "4e454a4c7ca0e5a4acbd433c4d5ddf246335a508df99faf8c996842c09688fcd"
+    },
+    "libsnmp-base": {
+      "Package": "libsnmp-base",
+      "Version": "5.9.4+dfsg-2+deb13u1",
+      "Architecture": "all",
+      "Filename": "pool/main/n/net-snmp/libsnmp-base_5.9.4+dfsg-2+deb13u1_all.deb",
+      "Size": "1769852",
+      "SHA256": "a6221118a34ef418a77e923617ba009efae93b592abc4d7c373d46cb5daac69f"
+    },
+    "libsensors5": {
+      "Package": "libsensors5",
+      "Version": "1:3.6.2-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/l/lm-sensors/libsensors5_3.6.2-2_amd64.deb",
+      "Size": "37492",
+      "SHA256": "f0a994a6d7cfa695dea5343d0d1ba7eed796c0ad920c7282998b95f60049c4f6"
+    },
+    "libsensors-config": {
+      "Package": "libsensors-config",
+      "Version": "1:3.6.2-2",
+      "Architecture": "all",
+      "Filename": "pool/main/l/lm-sensors/libsensors-config_3.6.2-2_all.deb",
+      "Size": "16236",
+      "SHA256": "3056da80c7d963af795dab480ab6f6f4b154ad4ac39f522dc52d17c834fea253"
+    },
+    "libperl5.40": {
+      "Package": "libperl5.40",
+      "Version": "5.40.1-6+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/perl/libperl5.40_5.40.1-6+deb13u1_amd64.deb",
+      "Size": "4325996",
+      "SHA256": "e44777ff47ad248d1debd57e1f96ab5e89061a341008ae39880ba3b5fc15f273"
+    },
+    "perl-modules-5.40": {
+      "Package": "perl-modules-5.40",
+      "Version": "5.40.1-6+deb13u1",
+      "Architecture": "all",
+      "Filename": "pool/main/p/perl/perl-modules-5.40_5.40.1-6+deb13u1_all.deb",
+      "Size": "3013728",
+      "SHA256": "4c46cdd8f3135aa1c95f07e817f8e5d9be590687441ac1c27e3a8c49400f35ce"
+    },
+    "perl-base": {
+      "Package": "perl-base",
+      "Version": "5.40.1-6+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/perl/perl-base_5.40.1-6+deb13u1_amd64.deb",
+      "Size": "1666320",
+      "SHA256": "b795464137a0f4d443fc9284f4b93e883fb83883cb533adf300ac660807a352a"
+    },
+    "libgdbm6t64": {
+      "Package": "libgdbm6t64",
+      "Version": "1.24-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/gdbm/libgdbm6t64_1.24-2_amd64.deb",
+      "Size": "75176",
+      "SHA256": "e7b42c68c391e278733adb3c1efdacd24d660862bd7bac0efbc10a91e5696dfc"
+    },
+    "libgdbm-compat4t64": {
+      "Package": "libgdbm-compat4t64",
+      "Version": "1.24-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/gdbm/libgdbm-compat4t64_1.24-2_amd64.deb",
+      "Size": "50280",
+      "SHA256": "2cbd43cf2dfbf57ff48188b5d79d29cf7ea8f0dedaa61ab0bcc02eceff50ea01"
+    },
+    "libbz2-1.0": {
+      "Package": "libbz2-1.0",
+      "Version": "1.0.8-6",
+      "Architecture": "amd64",
+      "Filename": "pool/main/b/bzip2/libbz2-1.0_1.0.8-6_amd64.deb",
+      "Size": "37912",
+      "SHA256": "cba4cda04244b5e481bb15524bc3c983a7d1b6f330013b9b381706a2fcb65310"
+    },
+    "libpci3": {
+      "Package": "libpci3",
+      "Version": "1:3.13.0-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/pciutils/libpci3_3.13.0-2_amd64.deb",
+      "Size": "75572",
+      "SHA256": "f8f01883368fe86417b3845aa08ea3508ca59f5e1bb0983673629e227f5ac868"
+    },
+    "pci.ids": {
+      "Package": "pci.ids",
+      "Version": "0.0~2025.06.09-1",
+      "Architecture": "all",
+      "Filename": "pool/main/p/pci.ids/pci.ids_0.0~2025.06.09-1_all.deb",
+      "Size": "269172",
+      "SHA256": "132bc7520473e53939e277cbf4512261b8d73ae244d77c277f674ecaf174598c"
+    },
+    "libudev1": {
+      "Package": "libudev1",
+      "Version": "257.13-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/systemd/libudev1_257.13-1~deb13u1_amd64.deb",
+      "Size": "152300",
+      "SHA256": "5d41c284f5a93b05bc7d648b61a02dd2bb9ff05b2261ad1a8b7d96044a0cfa88"
+    },
+    "libnl-genl-3-200": {
+      "Package": "libnl-genl-3-200",
+      "Version": "3.7.0-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libn/libnl3/libnl-genl-3-200_3.7.0-2_amd64.deb",
+      "Size": "18136",
+      "SHA256": "8f2f81ef4c6f8636f0b0cb2ff40b3c54a497d121f49c485620ae43c94782cd94"
+    },
+    "libnl-3-200": {
+      "Package": "libnl-3-200",
+      "Version": "3.7.0-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libn/libnl3/libnl-3-200_3.7.0-2_amd64.deb",
+      "Size": "59432",
+      "SHA256": "ce5c153953016be42def7b105f37d55eae07a9608d1dfe6bcb03cc017fc384cb"
+    },
+    "libnftnl11": {
+      "Package": "libnftnl11",
+      "Version": "1.2.9-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libn/libnftnl/libnftnl11_1.2.9-1_amd64.deb",
+      "Size": "65012",
+      "SHA256": "1b3eae46bfb9c6ab44e404797fb45278045f926d73974a84097ad47a3e27d983"
+    },
+    "frr": {
+      "Package": "frr",
+      "Version": "10.3-3+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/f/frr/frr_10.3-3+deb13u1_amd64.deb",
+      "Size": "5878232",
+      "SHA256": "20718ad95f91d9bcda87769421bb33acc7a94d9f0bf0d994d31f0c6d9122ab0a"
+    },
+    "libyang3": {
+      "Package": "libyang3",
+      "Version": "3.12.2-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/liby/libyang/libyang3_3.12.2-1_amd64.deb",
+      "Size": "509748",
+      "SHA256": "f99414db72901df4048558e2df318deb61d9b8ac0893919dc7834f8dfd7b0743"
+    },
+    "libunwind8": {
+      "Package": "libunwind8",
+      "Version": "1.8.1-0.1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libu/libunwind/libunwind8_1.8.1-0.1_amd64.deb",
+      "Size": "56252",
+      "SHA256": "db21a86dd05c93413f0ef36282a9c64d32410d240f332273a53be1408bec1f62"
+    },
+    "libreadline8t64": {
+      "Package": "libreadline8t64",
+      "Version": "8.2-6",
+      "Architecture": "amd64",
+      "Filename": "pool/main/r/readline/libreadline8t64_8.2-6_amd64.deb",
+      "Size": "168832",
+      "SHA256": "eeadf2b5e755c9f183883feea2d9b5b28560284275d5f54d3e55d0923b1d0967"
+    },
+    "libtinfo6": {
+      "Package": "libtinfo6",
+      "Version": "6.5+20250216-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/n/ncurses/libtinfo6_6.5+20250216-2_amd64.deb",
+      "Size": "348380",
+      "SHA256": "8b9f6a7983e9418564e48a627518de4c03917b56efe68d7f3e93bd8fffa1cc10"
+    },
+    "readline-common": {
+      "Package": "readline-common",
+      "Version": "8.2-6",
+      "Architecture": "all",
+      "Filename": "pool/main/r/readline/readline-common_8.2-6_all.deb",
+      "Size": "69360",
+      "SHA256": "f77e8aa0bf0de618f11cb0b21658a4ed60f177d63b3cf26d7fc3706b6d0eaaa9"
+    },
+    "libprotobuf-c1": {
+      "Package": "libprotobuf-c1",
+      "Version": "1.5.1-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/protobuf-c/libprotobuf-c1_1.5.1-1_amd64.deb",
+      "Size": "20536",
+      "SHA256": "9fa7e6932f620c7155aab365ed277f04cae3e04ac80ee048fb09d1e838738d14"
+    },
+    "libpam0g": {
+      "Package": "libpam0g",
+      "Version": "1.7.0-5",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/pam/libpam0g_1.7.0-5_amd64.deb",
+      "Size": "69880",
+      "SHA256": "4f5bde27d8df2de6ea8990319b42d9974f56a3ba9907ce7296fd0f8964fc9fb1"
+    },
+    "libaudit1": {
+      "Package": "libaudit1",
+      "Version": "1:4.0.2-2+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/a/audit/libaudit1_4.0.2-2+deb13u1_amd64.deb",
+      "Size": "57680",
+      "SHA256": "3d1dd3f031a56f01b747e2acc0e14575212580e6fa63d800c44cb0a31f1edfd7"
+    },
+    "libcap-ng0": {
+      "Package": "libcap-ng0",
+      "Version": "0.8.5-4+b1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libc/libcap-ng/libcap-ng0_0.8.5-4+b1_amd64.deb",
+      "Size": "17584",
+      "SHA256": "20a9e4b0619a3eb2566338223bed135dde5a601eaa2f8fdd5f20b94506addcac"
+    },
+    "libaudit-common": {
+      "Package": "libaudit-common",
+      "Version": "1:4.0.2-2+deb13u1",
+      "Architecture": "all",
+      "Filename": "pool/main/a/audit/libaudit-common_4.0.2-2+deb13u1_all.deb",
+      "Size": "12812",
+      "SHA256": "b9d32e5ff04fd747aacb7d6b3ebbbbf734ddefb2f1695f0b1b2a4b5e51b1052e"
+    },
+    "liblua5.3-0": {
+      "Package": "liblua5.3-0",
+      "Version": "5.3.6-2+b4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/l/lua5.3/liblua5.3-0_5.3.6-2+b4_amd64.deb",
+      "Size": "128716",
+      "SHA256": "35af63e29e035d7f1ce3586922c51868df86c7fd9a4d28777d80384ad809df61"
+    },
+    "libstdc++6": {
+      "Package": "libstdc++6",
+      "Version": "14.2.0-19",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/gcc-14/libstdc++6_14.2.0-19_amd64.deb",
+      "Size": "713628",
+      "SHA256": "ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0"
+    },
+    "libcares2": {
+      "Package": "libcares2",
+      "Version": "1.34.9-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/c-ares/libcares2_1.34.9-1~deb13u1_amd64.deb",
+      "Size": "102504",
+      "SHA256": "acbe0ab2f6e5b41aabf9e03b6a65ca3fb0d48aeccc4550c418e3349b3008360a"
+    },
+    "lsof": {
+      "Package": "lsof",
+      "Version": "4.99.4+dfsg-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/l/lsof/lsof_4.99.4+dfsg-2_amd64.deb",
+      "Size": "315732",
+      "SHA256": "76ca9b82da6d5dabd66609937675768a593c20c5e544171a2d9544060a1780b7"
+    },
+    "liblsof0": {
+      "Package": "liblsof0",
+      "Version": "4.99.4+dfsg-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/l/lsof/liblsof0_4.99.4+dfsg-2_amd64.deb",
+      "Size": "133732",
+      "SHA256": "9d21722d696fb8c7fd92f389ab84f0919455c77ea736c6f43d8e98b6751cca5a"
+    },
+    "logrotate": {
+      "Package": "logrotate",
+      "Version": "3.22.0-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/l/logrotate/logrotate_3.22.0-1_amd64.deb",
+      "Size": "61956",
+      "SHA256": "6acd9410fb2f2c9b439e7ee83c7095140e56e343ce7bc90d31fd95bf23f296b7"
+    },
+    "libpopt0": {
+      "Package": "libpopt0",
+      "Version": "1.19+dfsg-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/popt/libpopt0_1.19+dfsg-2_amd64.deb",
+      "Size": "43844",
+      "SHA256": "07f649b706852af937654295697dcfc7858f3295718ec18681dce1704663e4f2"
+    },
+    "libacl1": {
+      "Package": "libacl1",
+      "Version": "2.3.2-2+b1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/a/acl/libacl1_2.3.2-2+b1_amd64.deb",
+      "Size": "32860",
+      "SHA256": "08074f01e384bc07c0c2d79a58cf4a6523f71cf75d1808101c79617656c9a39d"
+    },
+    "cron": {
+      "Package": "cron",
+      "Version": "3.0pl1-197",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/cron/cron_3.0pl1-197_amd64.deb",
+      "Size": "87416",
+      "SHA256": "32d7fc3e00dc504401c61682ac31c4a60068721b4e267e8439a04754af914c5b"
+    },
+    "cron-daemon-common": {
+      "Package": "cron-daemon-common",
+      "Version": "3.0pl1-197",
+      "Architecture": "all",
+      "Filename": "pool/main/c/cron/cron-daemon-common_3.0pl1-197_all.deb",
+      "Size": "17792",
+      "SHA256": "47f7f603a425ad97c1093ff9512328da0b8bfa1ab29c2cddc13f06eab45ed9a6"
+    },
+    "adduser": {
+      "Package": "adduser",
+      "Version": "3.152",
+      "Architecture": "all",
+      "Filename": "pool/main/a/adduser/adduser_3.152_all.deb",
+      "Size": "190932",
+      "SHA256": "e50984d2e1ef6300e3fd51303839842189a077b10cb5cadff1923df10c61c493"
+    },
+    "passwd": {
+      "Package": "passwd",
+      "Version": "1:4.17.4-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/shadow/passwd_4.17.4-2_amd64.deb",
+      "Size": "1228860",
+      "SHA256": "c5eaef41c6947d2888fa3462f787a7e02158b997bd0119154283f425ba57b8b8"
+    },
+    "libsemanage2": {
+      "Package": "libsemanage2",
+      "Version": "3.8.1-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libs/libsemanage/libsemanage2_3.8.1-1_amd64.deb",
+      "Size": "95284",
+      "SHA256": "f97da7505d17ad3bdd8fc56302256df7e158e5e0d8b02cb766654199cbc406a9"
+    },
+    "libsepol2": {
+      "Package": "libsepol2",
+      "Version": "3.8.1-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libs/libsepol/libsepol2_3.8.1-1_amd64.deb",
+      "Size": "295588",
+      "SHA256": "3595d2d3a6d24695e7953f4f00cdfe6974c9242d9a8dfee8998e77fbf7b2ba09"
+    },
+    "libsemanage-common": {
+      "Package": "libsemanage-common",
+      "Version": "3.8.1-1",
+      "Architecture": "all",
+      "Filename": "pool/main/libs/libsemanage/libsemanage-common_3.8.1-1_all.deb",
+      "Size": "7812",
+      "SHA256": "65375d886749c236bd1da4d9990b7c2469d2fe66019a28e5614f6814376d3dcb"
+    },
+    "libbsd0": {
+      "Package": "libbsd0",
+      "Version": "0.12.2-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libb/libbsd/libbsd0_0.12.2-2_amd64.deb",
+      "Size": "130968",
+      "SHA256": "e5a85986fa6bec3307ab1bc860736b478b331882bc45e17675a7bdf88eecb43a"
+    },
+    "libmd0": {
+      "Package": "libmd0",
+      "Version": "1.1.0-2+b1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libm/libmd/libmd0_1.1.0-2+b1_amd64.deb",
+      "Size": "36272",
+      "SHA256": "7244ec3839b61fac0c1884fe08aaa040f26e8f1f35f1f5d3482eacefd30d1b44"
+    },
+    "libattr1": {
+      "Package": "libattr1",
+      "Version": "1:2.5.2-3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/a/attr/libattr1_2.5.2-3_amd64.deb",
+      "Size": "22876",
+      "SHA256": "606b5ee12ea2786be607a17f40c1fb5e65c76ceaff66665bdf8f8c6c1b71d1fb"
+    },
+    "login.defs": {
+      "Package": "login.defs",
+      "Version": "1:4.17.4-2",
+      "Architecture": "all",
+      "Filename": "pool/main/s/shadow/login.defs_4.17.4-2_all.deb",
+      "Size": "186124",
+      "SHA256": "b4bbb8242cbf5588de7aafeb9d578a3dee1db2891f444ab454fd30bd80ccf2b4"
+    },
+    "libpam-modules": {
+      "Package": "libpam-modules",
+      "Version": "1.7.0-5",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/pam/libpam-modules_1.7.0-5_amd64.deb",
+      "Size": "178696",
+      "SHA256": "9679ade117f8775ac0471f48a92652ab8e8dcda4e2ff06de75158cded9cfd83c"
+    },
+    "libpam-modules-bin": {
+      "Package": "libpam-modules-bin",
+      "Version": "1.7.0-5",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/pam/libpam-modules-bin_1.7.0-5_amd64.deb",
+      "Size": "49116",
+      "SHA256": "cc72066d008444317738e8e931d6131b301466b4e2dd5ef5baa75fb1a45d61a7"
+    },
+    "base-passwd": {
+      "Package": "base-passwd",
+      "Version": "3.6.7",
+      "Architecture": "amd64",
+      "Filename": "pool/main/b/base-passwd/base-passwd_3.6.7_amd64.deb",
+      "Size": "53712",
+      "SHA256": "cf31c6956ab5f65815d9d9ea1615c4f78ecd2893c31119658248a4756cee83e7"
+    },
+    "libdebconfclient0": {
+      "Package": "libdebconfclient0",
+      "Version": "0.280",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/cdebconf/libdebconfclient0_0.280_amd64.deb",
+      "Size": "10632",
+      "SHA256": "25acadc8b394bc86d05df16e70975e523f8f839a7d8d6d5e22c1cafdcef741aa"
+    },
+    "systemd": {
+      "Package": "systemd",
+      "Version": "257.13-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/systemd/systemd_257.13-1~deb13u1_amd64.deb",
+      "Size": "3093632",
+      "SHA256": "ee81302a1d5b7434762b6e784a572854d4b6cf6235e33e2d104ad4e1cae71ab4"
+    },
+    "libsystemd-shared": {
+      "Package": "libsystemd-shared",
+      "Version": "257.13-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/systemd/libsystemd-shared_257.13-1~deb13u1_amd64.deb",
+      "Size": "2154616",
+      "SHA256": "2d349824e57f88507e2a33360610d8afc143a4ad5e80ee4bf8f37b826d6f37f9"
+    },
+    "libseccomp2": {
+      "Package": "libseccomp2",
+      "Version": "2.6.0-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libs/libseccomp/libseccomp2_2.6.0-2_amd64.deb",
+      "Size": "51712",
+      "SHA256": "89d5138e05fb6a86b9afd8b54dc0fb4b14f4c27c05e6c5f767c2132bdf808531"
+    },
+    "mount": {
+      "Package": "mount",
+      "Version": "2.41.5-0+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/u/util-linux/mount_2.41.5-0+deb13u1_amd64.deb",
+      "Size": "163208",
+      "SHA256": "eb70a615114ac40123768beb20e302554d5cb7edb33290be7e418ebe1075c878"
+    },
+    "libsmartcols1": {
+      "Package": "libsmartcols1",
+      "Version": "2.41.5-0+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/u/util-linux/libsmartcols1_2.41.5-0+deb13u1_amd64.deb",
+      "Size": "143216",
+      "SHA256": "d96bac9c8805685f2734885098a214b82950da6ebb182c27a6b7a124a0323392"
+    },
+    "libapparmor1": {
+      "Package": "libapparmor1",
+      "Version": "4.1.0-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/a/apparmor/libapparmor1_4.1.0-1_amd64.deb",
+      "Size": "43688",
+      "SHA256": "4158976c77038b93021967f425b4cc505df18c4f5e3f444732399e7ed4af4419"
+    },
+    "libpam-runtime": {
+      "Package": "libpam-runtime",
+      "Version": "1.7.0-5",
+      "Architecture": "all",
+      "Filename": "pool/main/p/pam/libpam-runtime_1.7.0-5_all.deb",
+      "Size": "248720",
+      "SHA256": "b02792c9ed6174db695a653b95ef3629fdac3a73ba1eff1754ab161b5711bfbf"
+    },
+    "sensible-utils": {
+      "Package": "sensible-utils",
+      "Version": "0.0.25",
+      "Architecture": "all",
+      "Filename": "pool/main/s/sensible-utils/sensible-utils_0.0.25_all.deb",
+      "Size": "24992",
+      "SHA256": "873a9b73c3478cc3148cdbf5cc2084949a0a8e4fa16131d1cbc895d2f1f3470e"
+    },
+    "wireguard-tools": {
+      "Package": "wireguard-tools",
+      "Version": "1.0.20210914-3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/w/wireguard/wireguard-tools_1.0.20210914-3_amd64.deb",
+      "Size": "84924",
+      "SHA256": "4fc58e193786a86465596c83ebfc10bfcb5241b918e9a4b60113f62e98046fe1"
+    },
+    "dhcpcd-base": {
+      "Package": "dhcpcd-base",
+      "Version": "1:10.1.0-11+deb13u5",
+      "Architecture": "amd64",
+      "Filename": "pool/main/d/dhcpcd/dhcpcd-base_10.1.0-11+deb13u5_amd64.deb",
+      "Size": "201480",
+      "SHA256": "7b2e713f56991f1ab09a2cae8ca3d4f2fd83a56c1ea8aad3441ec031e77369f4"
+    },
+    "chrony": {
+      "Package": "chrony",
+      "Version": "4.6.1-3+deb13u2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/chrony/chrony_4.6.1-3+deb13u2_amd64.deb",
+      "Size": "309712",
+      "SHA256": "3b3fb6b13818c288ea0121038dc3220da869c6dc5d1e5c4d5f7b13647f3ff7e7"
+    },
+    "libnettle8t64": {
+      "Package": "libnettle8t64",
+      "Version": "3.10.1-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/n/nettle/libnettle8t64_3.10.1-1_amd64.deb",
+      "Size": "305436",
+      "SHA256": "1b03d4a9cd9c8143ba50fe6396f36937e901a317d492d179f4596862c1731cfe"
+    },
+    "libgnutls30t64": {
+      "Package": "libgnutls30t64",
+      "Version": "3.8.9-3+deb13u4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/gnutls28/libgnutls30t64_3.8.9-3+deb13u4_amd64.deb",
+      "Size": "1469024",
+      "SHA256": "18a8bdfd91c7e3bcb01719d55a2b56849c7160b34f1f52b1c4fdfdd41bf1352b"
+    },
+    "libunistring5": {
+      "Package": "libunistring5",
+      "Version": "1.3-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libu/libunistring/libunistring5_1.3-2_amd64.deb",
+      "Size": "476768",
+      "SHA256": "6dd3490bef06ea1096f32d10766b7e016cf579bfae8451d1b7df15ce05b8aa46"
+    },
+    "libtasn1-6": {
+      "Package": "libtasn1-6",
+      "Version": "4.20.0-2+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libt/libtasn1-6/libtasn1-6_4.20.0-2+deb13u1_amd64.deb",
+      "Size": "50112",
+      "SHA256": "23fec6e06583ce2bad9b2c04c9b485e90440e259b1abf8677cd80d3ce60831ad"
+    },
+    "libp11-kit0": {
+      "Package": "libp11-kit0",
+      "Version": "0.25.5-3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/p11-kit/libp11-kit0_0.25.5-3_amd64.deb",
+      "Size": "425240",
+      "SHA256": "784bf2063e166c8bc851a32623b74ebd85c499043a9d57c5bbd64fa63447f45a"
+    },
+    "libidn2-0": {
+      "Package": "libidn2-0",
+      "Version": "2.3.8-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libi/libidn2/libidn2-0_2.3.8-2_amd64.deb",
+      "Size": "109096",
+      "SHA256": "90b039bcdc4578f8e1c4935adf8dbb525e36a164deefdbbb8c45bac347d48278"
+    },
+    "libhogweed6t64": {
+      "Package": "libhogweed6t64",
+      "Version": "3.10.1-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/n/nettle/libhogweed6t64_3.10.1-1_amd64.deb",
+      "Size": "335240",
+      "SHA256": "b059ed155115ac09da295322de48ee1ed58ef5fa45edcc9e12ff0e94636ef25f"
+    },
+    "libgmp10": {
+      "Package": "libgmp10",
+      "Version": "2:6.3.0+dfsg-3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/g/gmp/libgmp10_6.3.0+dfsg-3_amd64.deb",
+      "Size": "560220",
+      "SHA256": "d0d0265eb01770f17afd0f7c8c0622f80479dcfbbe13653a0debeec61464e622"
+    },
+    "libedit2": {
+      "Package": "libedit2",
+      "Version": "3.1-20250104-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libe/libedit/libedit2_3.1-20250104-1_amd64.deb",
+      "Size": "93832",
+      "SHA256": "b002ea172b9c1e34a67bc497c523c67bb74c3f0a4e98113cb083990a1f1d3bfe"
+    },
+    "ucf": {
+      "Package": "ucf",
+      "Version": "3.0052",
+      "Architecture": "all",
+      "Filename": "pool/main/u/ucf/ucf_3.0052_all.deb",
+      "Size": "43296",
+      "SHA256": "ab5a6d5a621ad07034ce29d0c2587e6e267ecd2975458b2c8a7d0ada77dcb95b"
+    },
+    "procps": {
+      "Package": "procps",
+      "Version": "2:4.0.4-9",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/procps/procps_4.0.4-9_amd64.deb",
+      "Size": "882088",
+      "SHA256": "4db90bb6776772fc52585d6b1fbfc52ec2a85480e1b4363b743fbb2ffa2a5375"
+    },
+    "libproc2-0": {
+      "Package": "libproc2-0",
+      "Version": "2:4.0.4-9",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/procps/libproc2-0_4.0.4-9_amd64.deb",
+      "Size": "65596",
+      "SHA256": "c9d61caab1b2ddfc3f17edb95be31b9809fcb2daf27d853dff615bc4ebd08b4b"
+    },
+    "libncursesw6": {
+      "Package": "libncursesw6",
+      "Version": "6.5+20250216-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/n/ncurses/libncursesw6_6.5+20250216-2_amd64.deb",
+      "Size": "135484",
+      "SHA256": "47baa2e11579583654583a066b69bd5a5d2f22423081f707ed6c0c3ba6d538b7"
+    },
+    "libtext-wrapi18n-perl": {
+      "Package": "libtext-wrapi18n-perl",
+      "Version": "0.06-10",
+      "Architecture": "all",
+      "Filename": "pool/main/libt/libtext-wrapi18n-perl/libtext-wrapi18n-perl_0.06-10_all.deb",
+      "Size": "8808",
+      "SHA256": "17f98c7c09af8ac3bdbfd5a5dad32f3f51c71b02cdfc411366f49092a395de85"
+    },
+    "libtext-charwidth-perl": {
+      "Package": "libtext-charwidth-perl",
+      "Version": "0.04-11+b4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libt/libtext-charwidth-perl/libtext-charwidth-perl_0.04-11+b4_amd64.deb",
+      "Size": "9476",
+      "SHA256": "3a1d44df306e0252e8a16df07eba457bc9f2ef736ee890a1c35ffdfd548eafa0"
+    },
+    "tzdata": {
+      "Package": "tzdata",
+      "Version": "2026f-0+deb13u1",
+      "Architecture": "all",
+      "Filename": "pool/main/t/tzdata/tzdata_2026f-0+deb13u1_all.deb",
+      "Size": "267528",
+      "SHA256": "2c1c561091402883430d0d47c57a3c0aa00b44afc8a6239265065a87211a5c11"
+    },
+    "redis-server": {
+      "Package": "redis-server",
+      "Version": "5:8.0.2-3+deb13u3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/r/redis/redis-server_8.0.2-3+deb13u3_amd64.deb",
+      "Size": "67364",
+      "SHA256": "16b5435d05745503f29c8b4ced5bdce3e800ae5370d5f70e6519664d7515cb0f"
+    },
+    "redis-tools": {
+      "Package": "redis-tools",
+      "Version": "5:8.0.2-3+deb13u3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/r/redis/redis-tools_8.0.2-3+deb13u3_amd64.deb",
+      "Size": "1247524",
+      "SHA256": "ca91969383b5e9ea7f278dde513e2bc444914961e19e7d94cda7745a95f6686a"
+    },
+    "liblzf1": {
+      "Package": "liblzf1",
+      "Version": "3.6-4+b3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libl/liblzf/liblzf1_3.6-4+b3_amd64.deb",
+      "Size": "10112",
+      "SHA256": "1f7677f1098f9f643806d64a2ed54d14bcd5954e71b63c2aa1e9bb7bcd84d783"
+    },
+    "libjemalloc2": {
+      "Package": "libjemalloc2",
+      "Version": "5.3.0-3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/j/jemalloc/libjemalloc2_5.3.0-3_amd64.deb",
+      "Size": "274324",
+      "SHA256": "e7d64919e620e8ea46960104efe1e9c977d751e5b610a5d89b0b51aeae9530d7"
+    },
+    "clamav-freshclam": {
+      "Package": "clamav-freshclam",
+      "Version": "1.4.6+dfsg-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/clamav/clamav-freshclam_1.4.6+dfsg-1~deb13u1_amd64.deb",
+      "Size": "172320",
+      "SHA256": "64f97b51e30884f04638a93b43917666c009643cad492eb9970b1a75d7dcda88"
+    },
+    "libclamav12": {
+      "Package": "libclamav12",
+      "Version": "1.4.6+dfsg-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/clamav/libclamav12_1.4.6+dfsg-1~deb13u1_amd64.deb",
+      "Size": "6882440",
+      "SHA256": "0f3cccaf5d425f1e2ffc19469889d02e1a8fa0c79404d6bc7c5b9d4f78e98685"
+    },
+    "libxml2": {
+      "Package": "libxml2",
+      "Version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libx/libxml2/libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3_amd64.deb",
+      "Size": "699724",
+      "SHA256": "e0c6b63ce4602a036a526f60fe5e6c1586710688058d98fc1001b9b3147b7efd"
+    },
+    "libmspack0t64": {
+      "Package": "libmspack0t64",
+      "Version": "0.11-1.1+b1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libm/libmspack/libmspack0t64_0.11-1.1+b1_amd64.deb",
+      "Size": "53004",
+      "SHA256": "b6039006e2758fa91a0e02ea1cbeded53ae0a5955298e1b0dddbe5a91784b510"
+    },
+    "libcurl4t64": {
+      "Package": "libcurl4t64",
+      "Version": "8.14.1-2+deb13u7",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/curl/libcurl4t64_8.14.1-2+deb13u7_amd64.deb",
+      "Size": "391640",
+      "SHA256": "4f89bd3e7a33bbd8f7422817a8a8e2233c9e194fda9c331e33bf98705f525bfc"
+    },
+    "libssh2-1t64": {
+      "Package": "libssh2-1t64",
+      "Version": "1.11.1-1+deb13u2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libs/libssh2/libssh2-1t64_1.11.1-1+deb13u2_amd64.deb",
+      "Size": "245240",
+      "SHA256": "dbb1024c192d4d292b7cfa902b96076cfe81b56a5eed4fb28da36e8bf543e49a"
+    },
+    "librtmp1": {
+      "Package": "librtmp1",
+      "Version": "2.4+20151223.gitfa8646d.1-2+b5",
+      "Architecture": "amd64",
+      "Filename": "pool/main/r/rtmpdump/librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb",
+      "Size": "58840",
+      "SHA256": "93baa2004cbe6c8721b9e81beed078612540aef120970b4751305c51c6697368"
+    },
+    "libpsl5t64": {
+      "Package": "libpsl5t64",
+      "Version": "0.21.2-1.1+b1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libp/libpsl/libpsl5t64_0.21.2-1.1+b1_amd64.deb",
+      "Size": "57188",
+      "SHA256": "59d42bb1f9ebc0d1776fe616efb08a7a8568b05982e00f70b03c63863db768ab"
+    },
+    "libnghttp3-9": {
+      "Package": "libnghttp3-9",
+      "Version": "1.8.0-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/n/nghttp3/libnghttp3-9_1.8.0-1_amd64.deb",
+      "Size": "67656",
+      "SHA256": "388e4c33b72829cbf0d098afdc8539fa5ba7458eddb077f5538fdb4d5538716b"
+    },
+    "libnghttp2-14": {
+      "Package": "libnghttp2-14",
+      "Version": "1.64.0-1.1+deb13u2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/n/nghttp2/libnghttp2-14_1.64.0-1.1+deb13u2_amd64.deb",
+      "Size": "75412",
+      "SHA256": "a5c10b427f9dc625754a9f323b07f2a76932a10161888e6e040c8f9448c13f05"
+    },
+    "libldap2": {
+      "Package": "libldap2",
+      "Version": "2.6.10+dfsg-1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/o/openldap/libldap2_2.6.10+dfsg-1_amd64.deb",
+      "Size": "193576",
+      "SHA256": "60069e4a550ca890113fa89d3001417781b18e146ec5d637d31e368dec9909bd"
+    },
+    "libsasl2-2": {
+      "Package": "libsasl2-2",
+      "Version": "2.1.28+dfsg1-9",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/cyrus-sasl2/libsasl2-2_2.1.28+dfsg1-9_amd64.deb",
+      "Size": "57512",
+      "SHA256": "66e49d7ae026811b49a0050f18b0325960a2625ffd1ff60d91b7844a815fa9d2"
+    },
+    "libsasl2-modules-db": {
+      "Package": "libsasl2-modules-db",
+      "Version": "2.1.28+dfsg1-9",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/cyrus-sasl2/libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb",
+      "Size": "19768",
+      "SHA256": "a5c38659fbd62c33c6d9bfa2be43e75a572d1818531aad32dd74d0a58cc4bd19"
+    },
+    "libbrotli1": {
+      "Package": "libbrotli1",
+      "Version": "1.1.0-2+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/b/brotli/libbrotli1_1.1.0-2+deb13u1_amd64.deb",
+      "Size": "303640",
+      "SHA256": "db46824c60fee46aff3cc0be3e5f736bc606cae669b1fb17516a41e8073251a9"
+    },
+    "dpkg": {
+      "Package": "dpkg",
+      "Version": "1.22.22",
+      "Architecture": "amd64",
+      "Filename": "pool/main/d/dpkg/dpkg_1.22.22_amd64.deb",
+      "Size": "1537216",
+      "SHA256": "3e800c6d75e8e709007ed1c356e5fa8509a75c1694fb0a1183709abc9cfdc1f3"
+    },
+    "tar": {
+      "Package": "tar",
+      "Version": "1.35+dfsg-3.1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/t/tar/tar_1.35+dfsg-3.1_amd64.deb",
+      "Size": "814968",
+      "SHA256": "214c02e1aa291076a3147b8a4c4cae02fadf4c67df629186e3e313726faef1de"
+    },
+    "clamav-base": {
+      "Package": "clamav-base",
+      "Version": "1.4.6+dfsg-1~deb13u1",
+      "Architecture": "all",
+      "Filename": "pool/main/c/clamav/clamav-base_1.4.6+dfsg-1~deb13u1_all.deb",
+      "Size": "103172",
+      "SHA256": "6343829f6311cc66ec613a72c160abce4c13261a8e77352e1489f733c0394b04"
+    },
+    "clamav-daemon": {
+      "Package": "clamav-daemon",
+      "Version": "1.4.6+dfsg-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/clamav/clamav-daemon_1.4.6+dfsg-1~deb13u1_amd64.deb",
+      "Size": "229844",
+      "SHA256": "1d21c30dda4f0bbb453d44860e7b6cfb41f06b73b19da231d4fb79a20124c4dd"
+    },
+    "libncurses6": {
+      "Package": "libncurses6",
+      "Version": "6.5+20250216-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/n/ncurses/libncurses6_6.5+20250216-2_amd64.deb",
+      "Size": "105036",
+      "SHA256": "e00cbcc8c0826993f881f492c05f33ba8d79b5375dc5a2ab59c82e0c7b9179a9"
+    },
+    "squid-common": {
+      "Package": "squid-common",
+      "Version": "6.13-2+deb13u4",
+      "Architecture": "all",
+      "Filename": "pool/main/s/squid/squid-common_6.13-2+deb13u4_all.deb",
+      "Size": "321740",
+      "SHA256": "aa0fccfb6e0fd1b7a3d887afb41a88f190dee4bfbaa82c627e65c609d609433c"
+    },
+    "squid-langpack": {
+      "Package": "squid-langpack",
+      "Version": "20220130-1",
+      "Architecture": "all",
+      "Filename": "pool/main/s/squid-langpack/squid-langpack_20220130-1_all.deb",
+      "Size": "168784",
+      "SHA256": "7ad0ab0521f569c00b60df3f18f7ab368f9c601fcf57758b69d20d25d3e1bdb5"
+    },
+    "squid-openssl": {
+      "Package": "squid-openssl",
+      "Version": "6.13-2+deb13u4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/squid/squid-openssl_6.13-2+deb13u4_amd64.deb",
+      "Size": "2681808",
+      "SHA256": "28b98cfafd0fa84605999c034c20f5ba26ddd4f2f13d6d8648867db1d1c1bd0d"
+    },
+    "squid": {
+      "Package": "squid",
+      "Version": "6.13-2+deb13u4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/squid/squid_6.13-2+deb13u4_amd64.deb",
+      "Size": "2799148",
+      "SHA256": "77f18142d8bb0e5cccf9845accf20007c3c4ea09eb216e6d98b2c43c746c96da"
+    },
+    "libdbi-perl": {
+      "Package": "libdbi-perl",
+      "Version": "1.656-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libd/libdbi-perl/libdbi-perl_1.656-1~deb13u1_amd64.deb",
+      "Size": "869288",
+      "SHA256": "2a0d15ff683fc84084ff57c95cedb531ac6010171806e438a3b5504bf9b7c7ee"
+    },
+    "perl": {
+      "Package": "perl",
+      "Version": "5.40.1-6+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/p/perl/perl_5.40.1-6+deb13u1_amd64.deb",
+      "Size": "267736",
+      "SHA256": "ef145c247787d6f40dcdefd5b417502484827cde0d555998c17fd5b27ec1e1dd"
+    },
+    "netbase": {
+      "Package": "netbase",
+      "Version": "6.5",
+      "Architecture": "all",
+      "Filename": "pool/main/n/netbase/netbase_6.5_all.deb",
+      "Size": "12436",
+      "SHA256": "76bafa92947ebd37b0a6f9ec6570412041f56edebc1c66d323731216d318471e"
+    },
+    "libtdb1": {
+      "Package": "libtdb1",
+      "Version": "2:1.4.13+samba4.22.11+dfsg-0+deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/samba/libtdb1_1.4.13+samba4.22.11+dfsg-0+deb13u1_amd64.deb",
+      "Size": "83444",
+      "SHA256": "49f805c2c7e6e29a9f026689241b493bbd2bbf56037f296a66991448954333d7"
+    },
+    "libltdl7": {
+      "Package": "libltdl7",
+      "Version": "2.5.4-4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libt/libtool/libltdl7_2.5.4-4_amd64.deb",
+      "Size": "415648",
+      "SHA256": "ab38167fc5aba8d133309fa98ca0a8b4e8b3c31588214ea70803a2bf3c6aa5ba"
+    },
+    "libecap3": {
+      "Package": "libecap3",
+      "Version": "1.0.1-4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libe/libecap/libecap3_1.0.1-4_amd64.deb",
+      "Size": "16104",
+      "SHA256": "dc6d4f788a0f356e5dd84c495139494d71ca93dbf2d143bc52e3857b13eeabe3"
+    },
+    "ca-certificates": {
+      "Package": "ca-certificates",
+      "Version": "20250419+deb13u1",
+      "Architecture": "all",
+      "Filename": "pool/main/c/ca-certificates/ca-certificates_20250419+deb13u1_all.deb",
+      "Size": "160720",
+      "SHA256": "c10585ac22c7f617a73d394eea29ba71d0356f350ae973b19043d1b017f80f54"
+    },
+    "openssl": {
+      "Package": "openssl",
+      "Version": "3.5.9-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/o/openssl/openssl_3.5.9-1~deb13u1_amd64.deb",
+      "Size": "1518324",
+      "SHA256": "faf53a993766c81f94f35b6a31202f0dcd936e1529791790a393aa59f41c0993"
+    },
+    "m4": {
+      "Package": "m4",
+      "Version": "1.4.19-8",
+      "Architecture": "amd64",
+      "Filename": "pool/main/m/m4/m4_1.4.19-8_amd64.deb",
+      "Size": "293956",
+      "SHA256": "221b3e224708c1da2a1a88b6824380593579b2254ae7d914afa14cbd5d343334"
+    },
+    "conntrack": {
+      "Package": "conntrack",
+      "Version": "1:1.4.8-2",
+      "Architecture": "amd64",
+      "Filename": "pool/main/c/conntrack-tools/conntrack_1.4.8-2_amd64.deb",
+      "Size": "35636",
+      "SHA256": "bfbb6d02ba2ba162da1a9caa0f0c280034b8f189799542bd39ca5b1bcaf768e0"
+    }
+  },
+  "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "repository_base": "https://deb.debian.org/debian/",
+  "archive_keyring": "/usr/share/keyrings/debian-archive-keyring.gpg"
+}

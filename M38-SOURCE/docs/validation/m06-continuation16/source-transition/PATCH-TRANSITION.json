@@ -1,0 +1,27 @@
+{
+  "result": "REVIEWED_TEST_ONLY_TRANSITION",
+  "recorded_at": "2026-11-25T18:37:47.668350+00:00",
+  "prior_qualification": "qualification16",
+  "prior_source_result": "PASS",
+  "prior_source_passed": 664,
+  "prior_source_failed": 0,
+  "prior_source_ignored": 20,
+  "prior_source_targets": 40,
+  "prior_frozen_manifest_sha256": "861219817bdc88cb2bee5e8f48b2f885c21cf58415a6b2f9d4ba4d7af54890b5",
+  "frozen_input_count": 345,
+  "changed_frozen_paths": [
+    "tests/browser-smoke-dom.cjs"
+  ],
+  "commit": "51df038544d975e1cbb35b06451af3234eae2ae8",
+  "committed_paths": [
+    "tests/browser-smoke-dom.cjs"
+  ],
+  "before_test_sha256": "deeae0455da81d4faa4a82b3a804281478596be4f72d27b70cfb94cc5ed4dbf3",
+  "after_test_sha256": "fc4ff3906d625c226ba9b795601786d162bccfa2123a74281281f1bc7147321f",
+  "product_source_modified": false,
+  "original_failed_dom_evidence": "../dom-current/RESULTS.json",
+  "original_failed_dom_evidence_unchanged": true,
+  "original_source_receipts_unchanged": true,
+  "next_qualification": "qualification17",
+  "expected_controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6"
+}

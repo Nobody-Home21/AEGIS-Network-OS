@@ -1,0 +1,46 @@
+#![recursion_limit = "256"]
+pub mod adaptive;
+pub mod advanced;
+pub mod ai;
+pub mod appliance_status;
+pub mod assessment;
+pub mod auth;
+pub mod backup;
+pub mod backup_vault;
+mod autonomy;
+pub mod behavior;
+pub mod content_scan;
+pub mod control;
+pub mod dashboard;
+pub mod detection;
+pub mod extensions;
+pub mod frontend;
+pub mod geo;
+pub mod granular_firewall;
+pub mod maintenance;
+pub mod network;
+mod origin;
+pub mod policy;
+pub mod provider_credentials;
+pub mod qos;
+pub mod qualification;
+pub mod router_cli;
+pub mod routing;
+pub mod runtime;
+pub mod sdwan;
+pub mod sdwan_dualstack;
+pub mod sdwan_routes;
+pub mod sensor;
+pub mod server;
+pub mod services;
+pub mod ssh;
+pub mod ssh_scope;
+pub mod storage;
+pub mod telemetry;
+pub mod updates;
+pub mod utm;
+pub mod worker;
+
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+mod direct_line;

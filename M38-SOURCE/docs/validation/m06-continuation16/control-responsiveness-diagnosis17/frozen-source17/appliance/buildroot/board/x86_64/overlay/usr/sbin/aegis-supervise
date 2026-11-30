@@ -1,0 +1,154 @@
+#!/bin/sh
+# Root supervision of two distinct trust boundaries; no root TCP listener.
+set -eu
+state=/var/lib/aegis/controller
+run=/run/aegis
+port=$(cat "$run/https-port")
+socket=/run/aegis-control/control.sock
+ready_file=$run/controller-ready
+generation=$(tr -d '[:space:]' </etc/aegis/release.json | sed -n 's/.*"state_schema":\([0-9][0-9]*\).*/\1/p')
+case "$generation" in ''|*[!0-9]*) echo 'Invalid immutable release generation' >&2; exit 1;; esac
+broker=""; web=""; drain=""; web_drain=""
+broker_start=""; web_start=""; drain_start=""; web_drain_start=""
+pipe=$run/controller-log.fifo
+web_pipe=$run/web-log.fifo
+echo "$$" >"$run/controller-supervisor.pid"
+child_start_ticks() {
+    # A cached PID is not ownership. Require this supervisor as the current
+    # parent and retain the kernel start time across every observation/signal.
+    case "$1" in ''|*[!0-9]*) return 1;; esac
+    [ -r "/proc/$1/stat" ] || return 1
+    IFS= read -r process_stat <"/proc/$1/stat" || return 1
+    process_fields=${process_stat##*) }
+    [ "$process_fields" != "$process_stat" ] || return 1
+    set -- $process_fields
+    [ "$#" -ge 20 ] || return 1
+    case "$1" in Z|X|x) return 1;; esac
+    [ "$2" = "$$" ] || return 1
+    shift 19
+    case "$1" in ''|*[!0-9]*) return 1;; esac
+    printf '%s\n' "$1"
+}
+child_alive() {
+    [ -n "$1" ] && [ -n "$2" ] || return 1
+    observed_start=$(child_start_ticks "$1") || return 1
+    [ "$observed_start" = "$2" ]
+}
+signal_child() {
+    child_alive "$2" "$3" || return 0
+    kill "-$1" "$2" 2>/dev/null || true
+}
+guard_forwarding() {
+    # This independent guard remains closed during broker initialization and
+    # between supervised restarts, even when an old base policy still exists.
+    if ! nft -f - <<'NFT'
+add table inet aegis_controller_guard
+delete table inet aegis_controller_guard
+table inet aegis_controller_guard {
+  chain forward { type filter hook forward priority -335; policy drop; }
+}
+NFT
+    then
+        # Failure to install the independent guard must not leave forwarding
+        # enabled while the controller is absent or still initializing.
+        sysctl -w net.ipv4.ip_forward=0 net.ipv6.conf.all.forwarding=0 >/dev/null
+        return 1
+    fi
+}
+stop_children() {
+    rm -f "$ready_file" "$ready_file.new"
+    guard_forwarding || true
+    signal_child TERM "$web" "$web_start"
+    signal_child TERM "$broker" "$broker_start"
+    stopped_at=$(awk '{print int($1)}' /proc/uptime)
+    while child_alive "$web" "$web_start" || child_alive "$broker" "$broker_start"; do
+        now=$(awk '{print int($1)}' /proc/uptime)
+        [ "$((now-stopped_at))" -lt 15 ] || break
+        sleep 1
+    done
+    signal_child KILL "$web" "$web_start"
+    signal_child KILL "$broker" "$broker_start"
+    for child in "$web" "$broker"; do
+        [ -z "$child" ] || wait "$child" 2>/dev/null || true
+    done
+    web=""; broker=""; web_start=""; broker_start=""
+    signal_child TERM "$drain" "$drain_start"
+    signal_child TERM "$web_drain" "$web_drain_start"
+    for child in "$drain" "$web_drain"; do
+        [ -z "$child" ] || wait "$child" 2>/dev/null || true
+    done
+    drain=""; web_drain=""; drain_start=""; web_drain_start=""
+    rm -f "$run/controller.pid" "$run/web.pid" "$pipe" "$web_pipe"
+}
+finish() {
+    stop_children
+    rm -f "$run/controller-supervisor.pid"
+    exit 0
+}
+trap finish TERM INT
+while :; do
+    guard_forwarding
+    rm -f "$ready_file" "$ready_file.new"
+    # The frontend receives only its TLS material; controller state stays0700.
+    mkdir -p /run/aegis-control /run/aegis-web
+    chown 0:65531 /run/aegis-control /run/aegis-web
+    chmod 0750 /run/aegis-control /run/aegis-web
+    cp "$state/tls/server.crt" /run/aegis-web/server.crt
+    cp "$state/tls/server.key" /run/aegis-web/server.key
+    chown 0:65531 /run/aegis-web/server.crt /run/aegis-web/server.key
+    chmod 0640 /run/aegis-web/server.crt /run/aegis-web/server.key
+    [ ! -f /var/log/aegis.log ] || mv /var/log/aegis.log /var/log/aegis.previous.log
+    [ ! -f /var/log/aegis-web.log ] || mv /var/log/aegis-web.log /var/log/aegis-web.previous.log
+    rm -f "$pipe" "$web_pipe"
+    mkfifo -m 0600 "$pipe" "$web_pipe"
+    ( head -c 1048576; cat >/dev/null ) <"$pipe" >/var/log/aegis.log &
+    drain=$!
+    drain_start=$(child_start_ticks "$drain") || { stop_children; sleep 3; continue; }
+    ( head -c 1048576; cat >/dev/null ) <"$web_pipe" >/var/log/aegis-web.log &
+    web_drain=$!
+    web_drain_start=$(child_start_ticks "$web_drain") || { stop_children; sleep 3; continue; }
+    aegis actuator --state-dir "$state" --socket "$socket" --apply \
+      --eve-file /var/log/suricata/eve.json >"$pipe" 2>&1 &
+    broker=$!
+    broker_start=$(child_start_ticks "$broker") || { stop_children; sleep 3; continue; }
+    echo "$broker" >"$run/controller.pid"
+    ready=0
+    started=$(awk '{print int($1)}' /proc/uptime)
+    while :; do
+        child_alive "$broker" "$broker_start" || break
+        if [ "$generation" -ge 4 ]; then
+            # A stale pathname cannot prove readiness. The bounded native RPC
+            # checks the connected root peer's PID against this exact child.
+            if aegis actuator-ready --socket "$socket" --expected-pid "$broker" >/dev/null 2>&1; then
+                ready=1
+                break
+            fi
+        elif [ -S "$socket" ]; then
+            # Retained solely for explicitly labelled generation3 fixtures.
+            ready=1
+            break
+        fi
+        now=$(awk '{print int($1)}' /proc/uptime)
+        # Full signed antivirus databases take measurable time to load on
+        # small CPUs. This is one bounded startup interval; readiness probes
+        # remain short and never renew the network confirmation deadline.
+        [ "$((now-started))" -lt 300 ] || break
+        sleep 1
+    done
+    if [ "$ready" = 1 ]; then
+        aegis web --socket "$socket" --listen "0.0.0.0:$port" \
+          --tls-cert /run/aegis-web/server.crt --tls-key /run/aegis-web/server.key \
+          --uid 65531 --gid 65531 >"$web_pipe" 2>&1 &
+        web=$!
+        web_start=$(child_start_ticks "$web") || { stop_children; sleep 3; continue; }
+        echo "$web" >"$run/web.pid"
+        child_alive "$broker" "$broker_start" && child_alive "$web" "$web_start" || { stop_children; sleep 3; continue; }
+        nft delete table inet aegis_controller_guard
+        printf '%s\n' "$broker" >"$ready_file.new"
+        chmod 0600 "$ready_file.new"
+        mv "$ready_file.new" "$ready_file"
+        while child_alive "$broker" "$broker_start" && child_alive "$web" "$web_start"; do sleep 1; done
+    fi
+    stop_children
+    sleep 3
+done

@@ -1,0 +1,88 @@
+{
+  "changed_inputs": [],
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--lib",
+        "services::",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 101,
+      "failure": null,
+      "label": "services-library",
+      "seconds": 212.881,
+      "stderr": {
+        "bytes": 322,
+        "mode": 420,
+        "mtime_ns": 1795617273088495249,
+        "path": "services-library.stderr.log",
+        "sha256": "7e0b5a11c2789fe46bbd8984f1e476bd3a7db75f1e2bf97843d77c096c4725bb"
+      },
+      "stdout": {
+        "bytes": 2983,
+        "mode": 420,
+        "mtime_ns": 1795617273088495249,
+        "path": "services-library.stdout.log",
+        "sha256": "c7fd9a0cf9e18f601f78d2cd2519f707ddf2b66d3413830d921d72e6e2982ea6"
+      },
+      "test_summaries": [
+        {
+          "failed": 3,
+          "filtered": 222,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "FAILED",
+          "passed": 7
+        }
+      ]
+    }
+  ],
+  "completed_at": "2026-11-25T14:34:33.187219+00:00",
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_HOME": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_TERM_COLOR": "never",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTC": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustc",
+    "RUSTDOC": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustdoc",
+    "RUST_BACKTRACE": "1",
+    "RUST_TEST_THREADS": "1",
+    "TMPDIR": "/tmp"
+  },
+  "failure": "services-library failed; retained command receipt and logs",
+  "full_source_qualification": false,
+  "inputs_after": {
+    "bytes": 79640,
+    "mode": 420,
+    "mtime_ns": 1795617273186839652,
+    "sha256": "97b8afc30728056187f506b7ec43e56deda3151315aacb15c68231d594902528"
+  },
+  "inputs_before": {
+    "bytes": 79640,
+    "mode": 420,
+    "mtime_ns": 1795617060213194497,
+    "sha256": "97b8afc30728056187f506b7ec43e56deda3151315aacb15c68231d594902528"
+  },
+  "native_execution": false,
+  "profile": "release",
+  "result": "FAIL",
+  "schema_version": 1,
+  "scope": "Independent DHCP family, managed status and recovery changes; scoped host execution only",
+  "started_at": "2026-11-25T14:31:00.213258+00:00",
+  "totals": {
+    "failed": 3,
+    "filtered": 222,
+    "ignored": 0,
+    "passed": 7
+  }
+}

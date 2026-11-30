@@ -1,0 +1,41 @@
+{
+  "execution": "NOT_RUN",
+  "files": {
+    "tests/network/link_recovery.rs": {
+      "after": {
+        "bytes": 20470,
+        "sha256": "bbdf7f23a95b745f0c29934944286eb9efbf1ec54002382386539ae54a0bdb6f"
+      },
+      "before": {
+        "bytes": 17209,
+        "sha256": "c88d895effdba5f84fa207cbbbcf93d2db65c881501a3185ac92415fbed10b3b"
+      }
+    }
+  },
+  "finding": "The assertion conflicts with the new retained-configuration contract. Active service policy is independently reconstructed only for interfaces with dhcp_server=true; this private cache deliberately survives disabling. No production defect inferred.",
+  "format_edition_2021": "PASS",
+  "native_or_cargo_started": false,
+  "new_ordinary_test": "explicit_service_pool_removal_clears_retained_configuration_after_restart",
+  "new_test_count": 1,
+  "original_failure": "source candidate10 run3: network::link_recovery_tests::retained_pool_clears_on_readdress_or_explicit_disable_and_renames_by_stable_identity expected a disabled scope cache to be emptied",
+  "patch": {
+    "bytes": 4887,
+    "sha256": "f4c285dd764c60725f9a639e9746028224fe561edb7a270597464a46c9374a04"
+  },
+  "production_files_changed": false,
+  "proposal": [
+    "Preserve original rename/readdress/automatic-cache assertions; strengthen renamed pool equality plus stable interface identity.",
+    "Replace only stale disable-deletes-cache expectation with exact retained custom pool and valid serialized-cache checks, then re-enable transfer retains the same full pool.",
+    "Add one supported Runtime service-transaction regression: store custom pool while master disabled, restart, explicitly remove it, confirm, restart, require both configured pool and retained cache absent."
+  ],
+  "renamed_existing_test": "retained_pool_survives_disable_but_clears_on_readdress_and_renames_by_stable_identity",
+  "root_owns_apply_and_compiler": true,
+  "schema_version": 1,
+  "source_evidence": [
+    "src/network.rs::configured_pool_address validates retained subnet/identity independent of current enable state",
+    "src/network.rs::effective_policy_with_saved clears/reconstructs active pools only for dhcp_server-enabled usable interfaces",
+    "src/network.rs::record_service_pools removes explicitly deleted pools before refreshing the private cache",
+    "tests/services_independent.rs::interface_disable_keeps_custom_pool_for_reenable_after_restart passed in the complete run3 and proves active pool withdrawal, cached retention and re-enable through Runtime"
+  ],
+  "status": "PROPOSED_NOT_APPLIED_OR_RUN"
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "result": "EXACT_DUPLICATE_PACKAGE_IDENTITIES_VERIFIED",
+  "verified_at_utc": "2026-11-25T14:10:46.302945+00:00",
+  "scope": "Read-only identity comparison of the two user-supplied uploads and retained static inventory; no vendor execution or runtime qualification",
+  "uploads": [
+    {
+      "filename": "routeros-7.24 (1).npk",
+      "local_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-routeros-audit-inputs/routeros-7.24 (1).npk",
+      "library_file_id_provided_by_parent": "libfile_825d82341ea48191ae11887e4bf8db58",
+      "bytes": 20709974,
+      "sha256": "f9547619cf5351e130061833a023ff3f18950522ed4d18a7fc8f06b07acf1df2",
+      "ordinary_file": true
+    },
+    {
+      "filename": "routeros-7.24 (1)(1).npk",
+      "local_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-routeros-audit-inputs/routeros-7.24 (1)(1).npk",
+      "library_file_id_provided_by_parent": "libfile_ff48ab45a9888191a238767df4e2fecc",
+      "bytes": 20709974,
+      "sha256": "f9547619cf5351e130061833a023ff3f18950522ed4d18a7fc8f06b07acf1df2",
+      "ordinary_file": true
+    }
+  ],
+  "full_stream_bytes_equal": true,
+  "uploaded_file_count": 2,
+  "distinct_package_content_count": 1,
+  "internal_package_label": "system",
+  "internal_channel_label": "stable",
+  "internal_architecture_label": "i386",
+  "supplied_filename_version_label": "7.24",
+  "container_records": 13,
+  "filesystem_entries": 893,
+  "entry_kinds": {
+    "directory": 276,
+    "symlink": 35,
+    "file": 582
+  },
+  "bundle_trees": [
+    "advanced-tools",
+    "dhcp",
+    "extra-nic",
+    "hotspot",
+    "ipv6",
+    "ppp",
+    "security",
+    "ups",
+    "wifi"
+  ],
+  "bundle_trees_are_separate_supplied_npks": false,
+  "retained_metadata": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/analysis/routeros/inventory.json",
+      "bytes": 365107,
+      "sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/analysis/routeros/assessment.json",
+      "bytes": 10802,
+      "sha256": "ae76806fa1b0e58bc8b7f64f6a12e724f00c64ccbb5eb84e449810d053a336ff"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/analysis/routeros/provenance.json",
+      "bytes": 1869,
+      "sha256": "43f077e3462234d44c1e5a478fec362730cf52607a87d48a7ffcd015beabeed2"
+    }
+  ],
+  "limits": {
+    "vendor_signature_authenticated": false,
+    "vendor_program_executed": false,
+    "vendor_filesystem_mounted": false,
+    "decoded_vendor_code_saved": false,
+    "vendor_code_imported_into_aegis": false,
+    "runtime_feature_support_proven": false
+  },
+  "interpretation": "Two byte-identical uploads of one system NPK were supplied. Internal bundle paths and selected static strings support an inventory, not a claim that every RouterOS package, licensed option, hardware feature or protocol configuration was supplied or tested."
+}

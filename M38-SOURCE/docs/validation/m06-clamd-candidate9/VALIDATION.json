@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "scope": "Separately executed guest_clamd_cold_load_profile on exact engineering candidate9",
+  "ignored_case": "guest_clamd_cold_load_profile",
+  "source_test_pass_count_addition": 0,
+  "appliance_profile": "engineering; verified mixed native closure",
+  "image_sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "fixture_program_sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a",
+  "fixture_profile": "debug; exact qualified source9 run2/run3 diagnostic ELF",
+  "complete_signed_databases": [
+    {
+      "name": "main.cvd",
+      "bytes": 89072577
+    },
+    {
+      "name": "daily.cvd",
+      "bytes": 23446449
+    },
+    {
+      "name": "bytecode.cvd",
+      "bytes": 281702
+    }
+  ],
+  "cold_start_millis": 99311,
+  "native_test_duration_seconds": 103.29,
+  "resource_profile": {
+    "memory_mib": 6144,
+    "vcpus": 1,
+    "accelerator": "TCG",
+    "scanner_uid": 65521,
+    "no_new_privileges": true,
+    "observed_rss_at_90_seconds_kib": 973316
+  },
+  "native_scan_controls": [
+    {
+      "case": "clean",
+      "observed": {
+        "verdict": "clean",
+        "object_sha256": "51b45baf67e1f217ce55eec5d221dc4ec521d11b417c7370b9a0c598cec824b6",
+        "bytes": 57,
+        "reason": "complete object scanned",
+        "signature": null,
+        "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+        "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+        "scanned_at": 1795603701,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "eicar",
+      "observed": {
+        "verdict": "malware",
+        "object_sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+        "bytes": 68,
+        "reason": "antivirus inspection blocked the object",
+        "signature": "Eicar-Test-Signature",
+        "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+        "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+        "scanned_at": 1795603701,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "zip_clean",
+      "observed": {
+        "verdict": "clean",
+        "object_sha256": "90ac99db56bdbf27b7d7a11e85a6e1803ead190b2576d7ad94158faf629266a8",
+        "bytes": 181,
+        "reason": "complete object and 1 independently expanded archive members scanned",
+        "signature": null,
+        "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+        "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+        "scanned_at": 1795603701,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "zip_eicar",
+      "observed": {
+        "verdict": "malware",
+        "object_sha256": "b15beb1d615348a67266fe810d1eb98f635cbf4c97a6604c5e9f3efd1236393f",
+        "bytes": 186,
+        "reason": "antivirus inspection blocked the object",
+        "signature": "Eicar-Test-Signature",
+        "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+        "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+        "scanned_at": 1795603701,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "encrypted_zip",
+      "observed": {
+        "verdict": "unscannable",
+        "object_sha256": "f9851d6f74425e9debae62ceac9be445ca9c5b4b2627a326a0b36d44fb578864",
+        "bytes": 247,
+        "reason": "encrypted ZIP cannot receive a complete clean verdict",
+        "signature": null,
+        "engine_identity": null,
+        "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+        "scanned_at": 1795603701,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "expansion_zip",
+      "observed": {
+        "verdict": "limit_exceeded",
+        "object_sha256": "31f34148207ebd0f297db9152c2fc8aea4a90d5164de28ce1c6c87dc8f1856b7",
+        "bytes": 279,
+        "reason": "expanded archive member exceeds the per-file inspection limit",
+        "signature": null,
+        "engine_identity": null,
+        "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+        "scanned_at": 1795603701,
+        "cache_hit": false
+      }
+    }
+  ],
+  "inputs_unchanged": true,
+  "does_not_qualify": [
+    "full proxy/Redis/Geo/QoS delivery pipeline",
+    "product-supervisor restart",
+    "Internet signature update",
+    "universal malware or archive detection"
+  ],
+  "files": {
+    "DIAGNOSTIC-MANIFEST.json": {
+      "bytes": 3094,
+      "sha256": "796a0c99cc7bdffabe174bf00e6e9670d8df9ca8f00ffd0693b9b563e621f7a8"
+    },
+    "FINAL-SOURCE-INPUTS.json": {
+      "bytes": 77926,
+      "sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c"
+    },
+    "IMAGE-MANIFEST.json": {
+      "bytes": 18912,
+      "sha256": "63ea3e7381b50c6dbe0ed6d8b7810a0dffb5fe89fed4301d62a6fdac73adc93c"
+    },
+    "NATIVE-RESULT.json": {
+      "bytes": 1223,
+      "sha256": "b02b2eda2240446e8ee211489742a35fd72f73e3439bd618ce18d7b12698488a"
+    },
+    "native.guest.log": {
+      "bytes": 10434,
+      "sha256": "1cca7fc6e612d354e4ea1bf4318b56648695160e0ffa67e025a3f009df45311f"
+    }
+  }
+}

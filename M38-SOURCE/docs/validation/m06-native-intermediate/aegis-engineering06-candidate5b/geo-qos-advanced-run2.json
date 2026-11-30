@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "b696f331716f1ae38670d277695adebf722b278aa6bf4941db9943dd843fee70",
+    "diagnostic_iso": "bb8aeb2501d33a549162bd4eae13a7a1d23b5e39eda8a2a36db6f36d0eedee71",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "fixture_script": "run.sh",
+  "network_mode": "no virtual network interfaces",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06",
+    "root": "425b78186baac8fd7211c7013b321a2d375c202da25cd07c6618c465d5f33312"
+  },
+  "outcome": {
+    "exit": "101",
+    "bytes": "1141",
+    "digest": "9f88d8c3025bfb01f25262e82c2e06873c4c748fae3eb3327fd1f5b57c20501d"
+  },
+  "compressed_log": {
+    "bytes": "624",
+    "digest": "44062ddfdd4c05eb55a356786f5c5bda5354851c154d499c4dfb7252af874c8d"
+  },
+  "guest_log_sha256": "9f88d8c3025bfb01f25262e82c2e06873c4c748fae3eb3327fd1f5b57c20501d",
+  "guest_log": "geo-qos-advanced-run2.guest.log",
+  "inputs_unchanged": true,
+  "failure": "Native diagnostic failed or an input changed",
+  "console_diagnostic": ">/run/[REDACTED CONSOLE CREDENTIAL]\u2014-native.log.gz: printf \u201cbytes=\"; we -c </run/[REDACTED CONSOLE CREDENTIAL]\u2014native.log.gz: pri\nntf \u2018idigest=\": shaZS6sum \u00a2run/[REDACTED CONSOLE CREDENTIAL]-native.log.gz i cut -d * * -f 1: printf 7:7\"\n} printf \u2019SnAEGIS_ORIGIN_END_%s\\n\u2019 3eb5830e\n\nAEGIS_ORIGIN_BEGIN_3eb5830e\n\nbytes=624\n\nidigest=44062ddf dd4cO5eb55a356786f [REDACTED CONSOLE CREDENTIAL] br2o2af er4ackd\nAEGIS_ORIGIN_END_3eb5830e\n\n[REDACTED CONSOLE CREDENTIAL]# printf \"AEGIS_ORIGIN_BEGIN_#s\\n\u2019 ecSdf59f: printf \u2018data=\": dd if=/run-aeg\nis-native.log.gz bs=1 skip=0 count=768 2>/dev-null f openss! base64 -A: printf *\n37> printf \u2019SnfEGIS_ORIGIN_END_\u201cs\\n\u2019 ec5Sdf59f\n\nAEGIS_ORIGIN_BEGIN_ecSdf59f\n\ndata=H4s [AAAAAAAAAGUUY!] PbMBCEGyVeAYys nS YOgtl+ InbQBgsCBO6 l3g6ZWCmGKZP iwa?/vkHJaFy j\nQQSUgKHF3dn2mqconYSsTp6Zwihi jlhfqEdd2zxXb/asBbtTh jU?doJuWVer sr pMpndeng11lidi2 jddloe\nM21 iuGNt iSdkaGKOOJExLniv jpkXb+WNUcr6uLQnuUs jmQsbH3quUAqCozWoUXbpto2zOJKdnFGSCEzus\nceERYLETFugZTDRtBkZEZCnuk jszkDmG90K6k izrf G?gittIxXbsxHPWZwdxnx+EzKex3xqNgquEJkmmid5\n6yQObWJoJ7 I TPAnRiUPpApaboec lakg6CseMZhRNJpE3Q4zCWhtg 10f bNLwQcsn/XaikhmO9rY+AdJSKsh\n=TOx0c6 j+LyvliNUIextFe IcNzFMqMahf I jPNeK?BmGbNEdzcktQiBlJG+tPcn+Nf nm?O07 p2ZuF6xrRNc\nnseQ815 luergcRtoAbhN+G+kh j7OM3 ixoKkSf CWYPLGbGRMO1gMerLgDb22kKkgkdSk ITQ40s9/B2Z jisyTz\nZVUFNxrMWmT+MRPkKXSUac?weX j2RNsleeaT lf O1lWNxnrgBKAp61U8O0eann/Qa+LESKHgZhQb2zVemJ6\nPROcO1a331k-pf f ZIOAL IOGEOt iNguzGf XKYC+SCZNUAOM4kRowl ras pAGaLKCemS1QnJeaDL4Byy-Ha\nAtZH/G?7Wbu75/uF WUUWaZOPVvOdEt4-n2vg/EWgAzMeZaGxAnkcyCc2x 1 +EGMGMSyDc/CubACcWIRI3ndk\nXSEP LO8ObKRcaP Oni YvLbY6iqnis2gC91BAAA:\n\nAEGIS_ORIGIN_END_ecSdf59f\n\n[REDACTED CONSOLE CREDENTIAL] _\n"
+}

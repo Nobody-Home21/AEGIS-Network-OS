@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-11-25T16:07:38.132043+00:00",
+  "result": "PRESERVED_PARSER_AND_COMPILATION_PASS",
+  "totals": {
+    "failed": 0,
+    "filtered": 0,
+    "ignored": 1,
+    "passed": 3
+  },
+  "all_343_inputs_unchanged": true,
+  "native_execution": false,
+  "full_source_qualification": false,
+  "files": [
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/native-parser-run1-passed/PROGRESS.json",
+      "bytes": 2442,
+      "sha256": "9a6c9f1d6414723d4940a708aa1e796c4fe03873aefca93d292e70a3ce962832"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/native-parser-run1-passed/RESULTS.json",
+      "bytes": 2783,
+      "sha256": "83c6a16546616a83c6c7b4516fda3fc3dba8cf8a08e1ad3b21ca15192cfb4a3b"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/native-parser-run1-passed/inputs-after.json",
+      "bytes": 79869,
+      "sha256": "ea38f83450f7ad11e4b1477e4e3219da0eb5476c73c30e2587369a6ec0b7135e"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/native-parser-run1-passed/inputs-before.json",
+      "bytes": 79869,
+      "sha256": "ea38f83450f7ad11e4b1477e4e3219da0eb5476c73c30e2587369a6ec0b7135e"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/native-parser-run1-passed/native_advanced_parsers.command.json",
+      "bytes": 842,
+      "sha256": "7d2d61c4685d520a75be4c6956c314c4200f8a914798566c6441b234f4a9b619"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/native-parser-run1-passed/native_advanced_parsers.stderr.log",
+      "bytes": 312,
+      "sha256": "7e118f9bbaf361b05ea69f489e5b5924f27888c471dc9677769e859ca63c1bc3"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/native-parser-run1-passed/native_advanced_parsers.stdout.log",
+      "bytes": 502,
+      "sha256": "506593986e9f8649dfd43752dbaa1ae3ec1cc9f3c040cbc29ebbc0cd15d26f08"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/native-parser-run1-passed/run.py",
+      "bytes": 3612,
+      "sha256": "375ba97d7646b5ee9827218a870e1594b7aeb2aaa9aa9da1caf16e24f1e5c492"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/native-parser-run1-passed/source-inputs.tar.gz",
+      "bytes": 21500748,
+      "sha256": "b9f41b37695e2a72a4ee908fb520e98db932f362651c56c3ec4b05e94b0e5c92"
+    }
+  ]
+}

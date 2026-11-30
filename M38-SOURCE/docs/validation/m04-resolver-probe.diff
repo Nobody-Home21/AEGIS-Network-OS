@@ -1,0 +1,77 @@
+--- engineering-frozen/services-topology-check.py
++++ source-with-resolver-observation/services-topology-check.py
+@@ -144,6 +144,23 @@
+         return response.status, data
+     finally:
+         connection.close()
++
++
++def appliance_resolver_target(policy):
++    """Select only a generated name with one address on the managed LAN."""
++    dns = policy.get('dns', {})
++    name = policy.get('hostname', '') + '.' + dns.get('local_domain', '')
++    interface = policy.get('management', {}).get('interface', '')
++    if not (dns.get('enabled') and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]{0,252}', name)
++            and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,14}', interface)):
++        return None
++    records = {r.get('address') for r in dns.get('local_records', [])
++               if r.get('name', '').lower().rstrip('.') == name.lower()}
++    owners = [i for i in policy.get('interfaces', []) if i.get('name') == interface
++              and i.get('zone') == 'lan' and any(a.partition('/')[0] == LAN for a in i.get('addresses', []))]
++    if records != {LAN} or len(owners) != 1:
++        return None
++    return {'name': name, 'address': LAN, 'interface': interface}
+ 
+ 
+ def main():
+@@ -369,6 +386,50 @@
+             check(dns_a_tcp(dns_port, record_name) == [{'address': '198.51.100.42', 'ttl': 60}],
+                   'API-configured LAN DNS record and TTL are served over actual external DNS/TCP')
+             policy = api('/api/policy')
++            if args.label == 'source':
++                # A separately identified source-only observation. The earlier
++                # engineering qualification remains bound to its old harness.
++                target = appliance_resolver_target(policy)
++                resolver = {'status': 'omitted', 'target': target,
++                            'scope': 'source system libc resolver; appliance-owned LAN destination only',
++                            'resolver_files_changed': False, 'service_settings_changed': False}
++                report['observations']['source_system_resolver'] = resolver
++                if target is None:
++                    resolver['reason'] = 'Current policy does not establish a unique generated appliance FQDN on the managed LAN'
++                    print('M04 OMITTED: source system resolver observation has no verified appliance-owned target', flush=True)
++                else:
++                    phase('Observing source system hostname resolution to its own LAN address')
++                    name, interface = shlex.quote(target['name']), shlex.quote(target['interface'])
++                    probe_command = "resolver_hash=$(/mnt/m04/busybox sha256sum /bin/busybox | cut -d ' ' -f 1); "
++                    probe_command += "printf 'binary=%s;' \"$resolver_hash\"; resolver_hosts=0; resolver_owner=0; "
++                    probe_command += "[ -r /etc/hosts ] && /bin/busybox awk -v name=" + name
++                    probe_command += " 'BEGIN {name=tolower(name)} {sub(/#.*/, \"\"); for(i=2;i<=NF;i++){n=tolower($i);sub(/[.]$/,\"\",n);if(n==name)found=1}} END {exit found ? 1 : 0}' /etc/hosts && resolver_hosts=1; "
++                    probe_command += "ip -o -4 address show dev " + interface + " | /bin/busybox awk -v want=" + shlex.quote(LAN)
++                    probe_command += " '{split($4,a,\"/\");if(a[1]==want)found=1} END {exit !found}' && resolver_owner=1; "
++                    probe_command += "printf 'hosts_absent=%s;address_owned=%s;resolv_readable=' \"$resolver_hosts\" \"$resolver_owner\"; "
++                    probe_command += "if [ -r /etc/resolv.conf ]; then printf '1;'; else printf '0;'; fi; "
++                    probe_command += "if [ \"$resolver_hosts$resolver_owner\" = 11 ] && [ \"$resolver_hash\" = " + PRODUCT_BUSYBOX_SHA256['source'] + " ]; then "
++                    probe_command += "resolver_text=$(/mnt/m04/busybox timeout -s KILL 8 /bin/busybox ping -n -c 1 -W 1 " + name + " 2>&1); "
++                    probe_command += "printf 'exit=%s;output=' \"$?\"; printf '%s' \"$resolver_text\" | /mnt/m04/busybox head -c 640 | /mnt/m04/busybox base64; printf ';'; fi"
++                    started = time.monotonic()
++                    observed = origin.framed_probe(vga, probe_command, timeout=25)
++                    resolver.update(observed=observed, host_elapsed_seconds=round(time.monotonic() - started, 3),
++                                    command_deadline_seconds=8, console_observation_deadline_seconds=25,
++                                    deadline_wrapper='/mnt/m04/busybox timeout; existing pinned diagnostic helper',
++                                    expected_binary_sha256=PRODUCT_BUSYBOX_SHA256['source'])
++                    if observed.get('hosts_absent') == '1' and observed.get('address_owned') == '1' and observed.get('binary') == PRODUCT_BUSYBOX_SHA256['source']:
++                        text = base64.b64decode(observed.get('output', ''), validate=True).decode(errors='replace')
++                        resolver['output'] = helpers.sanitized(text, private_values)
++                        resolver['observed'].pop('output', None)
++                        answer = re.search(r'^PING\s+\S+\s+\(([0-9.]+)\)', text, re.M)
++                        resolver['status'] = 'executed'
++                        save()
++                        check(observed.get('exit') == '0' and answer is not None and answer[1] == LAN,
++                              'Source system resolver resolves its DNS-only appliance FQDN to the kernel-owned LAN address')
++                    else:
++                        resolver['reason'] = 'Console preconditions could not establish hosts-file exclusion, current LAN ownership, and the shipped BusyBox identity; no ping executed'
++                        print('M04 OMITTED: source resolver probe did not satisfy its read-only console guards', flush=True)
++                save()
+             route = next(r for r in policy['rules'] if r['id'].startswith('auto-route-') and r['in_interface'] == 'lan0')
+             route.update(enabled=False, log=True)
+             nat = next(r for r in policy['nat'] if r['id'].startswith('auto-nat-') and r['source'] == '192.168.77.0/24')

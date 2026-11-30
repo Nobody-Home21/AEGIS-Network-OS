@@ -1,0 +1,42 @@
+{
+  "version": "0.3.0",
+  "sequence": 300,
+  "profile": "release",
+  "target": "x86_64-unknown-linux-gnu",
+  "rustc": "1.100.0",
+  "binary_sha256": "35a7dffdd63b57c1d3a199a5ce7a14ef84fe9593b219311ac625389814b39d37",
+  "binary_bytes": 5713968,
+  "source_hashes": {
+    "Cargo.toml": "949d6518be7d6490c0adc9d200fbe09d6c5de8d1488c55f635d78b7bb4ee99fd",
+    "Cargo.lock": "9c172ddf10180f53f9058af5467171d2af481518b53cdcdd64cb6f093abc2d06",
+    "src/ai.rs": "b2388dbbac366a2562b9a9a06020c0c89ee11f2a8e8102c6812ff5278a9bba14",
+    "src/assessment.rs": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16",
+    "src/auth.rs": "b65496f05ab1ae59c25b07b8a52f2cd91db0533d70a2eff0abdf3dd5ad0d579a",
+    "src/backup.rs": "0bf54fc955c0f38116799e8e32733ca45d6388a3e0e48a4a99d0e6d8dcc0654f",
+    "src/control.rs": "447c8564a0604d55c99bc9d89bac8e59edaee575cc257e84ff320845cbf7e882",
+    "src/detection.rs": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d",
+    "src/frontend.rs": "557222c62b566738e159e4c5ab46c40085cbedc215692e3bca8dacb8c6617643",
+    "src/lib.rs": "b45fe5f214ac3fabd85edda458fce097099cc74a02637437a28594edf4a7ba12",
+    "src/main.rs": "8d694c764768ee2400e96650594be5905cbd87b2851936b6afbb6a218af2e5ef",
+    "src/maintenance.rs": "528869bf5dcfd814b35ae9680bc20eb252dfc1f37f6899080f2bef39992bf9db",
+    "src/network.rs": "4da341466c96b72cc3bc074e44a669676ee1c522244a2b7e575edc8f96f78280",
+    "src/policy.rs": "24c374d8f80875e15d416f818e01be502ad5fad938ab2018d4fad5c52b12cba4",
+    "src/qualification.rs": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277",
+    "src/runtime.rs": "0995a41e4b4cdda60757d4309f1039a115509be1f8bab127ed707d1640460ddd",
+    "src/sensor.rs": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062",
+    "src/server.rs": "f7240668bbe4eb74a84b1109097cdaa649ec9f4e467ab7a84ab8a674b36741e2",
+    "src/storage.rs": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf",
+    "src/telemetry.rs": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7",
+    "src/updates.rs": "fca7655d20bd7be0ec8b4b27c0f47ed0fd97abecff82ba0f87e59d4498b0bb7d",
+    "src/worker.rs": "d8d66042d445adb34f1cf6ac3d56dfe8473004accf0f0464644291d6f769be46",
+    "web/app.css": "ac2b4b45defc69836451b8871c1fed2da5c529f3213d5266a378b7655a013ec1",
+    "web/app.js": "57eae5ddbecb3adc9098b916e8eb0d45142ae847b227bfd22e801962f94972bc",
+    "web/index.html": "60b1acf1c7d575c88aeb901607f4e2d0e3c1c12a27ca7cfbb22e0b61acef1136"
+  },
+  "validation": {
+    "rust_passed": 267,
+    "rust_ignored": 4,
+    "dom_passed": 105,
+    "dom_is_rendered_browser": false
+  }
+}

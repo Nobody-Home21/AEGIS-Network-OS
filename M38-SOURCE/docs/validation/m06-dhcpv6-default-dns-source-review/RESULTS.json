@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-dhcpv6-empty-dns-list-source-review",
+  "status": "CONFIRMED_SOURCE_REGRESSION_CORRECTION_PROPOSED",
+  "recorded_at": "2026-11-25T15:48:41.765843+00:00",
+  "scope": {
+    "read_only_analysis": true,
+    "engine_execution": false,
+    "guest_execution": false,
+    "test_execution": false,
+    "cargo_execution": false,
+    "production_edit": false,
+    "network_activity": "Only primary-source retrieval and official documentation lookup; no service or packet probing."
+  },
+  "source_package": "dnsmasq 2.91-1+deb13u2",
+  "authentication": {
+    "prior_signed_index_receipt": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/squid-source-repository/VERIFICATION.json",
+      "bytes": 3849,
+      "sha256": "05d63d9f6594e269717cf3f877058fcfc4a5515502324e5f8f7e244c8ac121d2"
+    },
+    "source_index": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/squid-source-repository/Sources.xz",
+      "bytes": 10538456,
+      "sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c"
+    },
+    "inrelease": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-repository/trixie-InRelease",
+      "bytes": 140420,
+      "sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870"
+    },
+    "signatures_rerun_in_this_review": false,
+    "three_source_artifacts_match_authenticated_record": true,
+    "binary_package_binding": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/PACKAGE-BINDING.json",
+      "bytes": 2982,
+      "sha256": "b54b797a993fc758b06bdc0fd5a4dce681120e6412bf0c64d816fa3fba03ae56"
+    }
+  },
+  "actual_behavior": {
+    "implicit_DHCPv6_DNS_condition": "daemon->port == NAMESERVER_PORT && !done_dns",
+    "implicit_RA_RDNSS_condition": "daemon->port == NAMESERVER_PORT && !done_dns && parm.link_pref_time != 0",
+    "port_zero_empty_list": "Neither implicit DNS-server nor default RDNSS",
+    "dead_router_default_when_LAN_DNS_off": false,
+    "explicit_option_independent_of_dns_port": true,
+    "recommended_common_self_placeholder": "[fe80::]",
+    "global_placeholder_caution": "[::] is removed from RA when no global address is available; ULA alone is insufficient."
+  },
+  "references": [
+    {
+      "path": "upstream/src/rfc3315.c",
+      "lines": [
+        1316,
+        1421,
+        1549,
+        1572
+      ]
+    },
+    {
+      "path": "upstream/src/radv.c",
+      "lines": [
+        308,
+        312,
+        465,
+        507,
+        527,
+        535,
+        598,
+        605,
+        714,
+        728
+      ]
+    },
+    {
+      "path": "upstream/src/dhcp6.c",
+      "lines": [
+        188,
+        194,
+        269,
+        270,
+        352,
+        377
+      ]
+    },
+    {
+      "path": "upstream/src/ip6addr.h",
+      "lines": [
+        29,
+        33
+      ]
+    },
+    {
+      "path": "upstream/src/network.c",
+      "lines": [
+        523,
+        529,
+        613,
+        622
+      ]
+    }
+  ],
+  "debian_patch_paths": [
+    {
+      "patch": "eliminate-privacy-breaches.patch",
+      "paths": [
+        "doc.html"
+      ]
+    },
+    {
+      "patch": "trailing-white-space.patch",
+      "paths": [
+        "dnsmasq.conf.example"
+      ]
+    },
+    {
+      "patch": "CVE-2026-2291.patch",
+      "paths": [
+        "src/dnsmasq.h"
+      ]
+    },
+    {
+      "patch": "CVE-2026-4890.patch",
+      "paths": [
+        "src/dnssec.c"
+      ]
+    },
+    {
+      "patch": "CVE-2026-4891.patch",
+      "paths": [
+        "src/dnssec.c"
+      ]
+    },
+    {
+      "patch": "CVE-2026-4892.patch",
+      "paths": [
+        "src/helper.c"
+      ]
+    },
+    {
+      "patch": "CVE-2026-4893.patch",
+      "paths": [
+        "src/forward.c"
+      ]
+    },
+    {
+      "patch": "CVE-2026-5172.patch",
+      "paths": [
+        "src/rfc1035.c"
+      ]
+    },
+    {
+      "patch": "CVE-2026-12725.patch",
+      "paths": [
+        "src/cache.c",
+        "src/dnssec.c"
+      ]
+    },
+    {
+      "patch": "CVE-2026-12969.patch",
+      "paths": [
+        "src/rfc1035.c"
+      ]
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/advanced.rs",
+      "bytes": 181611,
+      "sha256": "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/policy.rs",
+      "bytes": 100094,
+      "sha256": "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/extensions.rs",
+      "bytes": 29019,
+      "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/web/app.js",
+      "bytes": 169404,
+      "sha256": "339a9f6a974a6ecfcad5c1632c54b089c5a7ec20ef83b4266d9e0569b4df8405"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/services_independent.rs",
+      "bytes": 13080,
+      "sha256": "8e941502c1036df30fb7d5a5e616502851049df007f259392dc9319b743b8205"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_advanced_services.rs",
+      "bytes": 104569,
+      "sha256": "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/debian-packages.json",
+      "bytes": 107978,
+      "sha256": "12a0a568ea849ae8d416c9a43107a4b256c54124e478512021b33e77f7f90c05"
+    }
+  ],
+  "proposal_owner": "qualification_review prepares the narrow compiler and ordinary-test proposal outside the frozen repository; geo_qos_implementation prepares native coverage; root owns UI/guide text.",
+  "frozen_inputs": {
+    "manifest": {
+      "path": "/tmp/aegis-source-candidate10-run3/frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+    },
+    "count": 343,
+    "mismatches": []
+  },
+  "preserved_artifacts": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/PACKAGE-BINDING.json",
+      "bytes": 2982,
+      "sha256": "b54b797a993fc758b06bdc0fd5a4dce681120e6412bf0c64d816fa3fba03ae56"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/REVIEW.md",
+      "bytes": 4471,
+      "sha256": "061b6f4881b632628d770e34727fad927d9ea425d9a138f9ac8af4587bc9af39"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/SOURCE-RECORD.txt",
+      "bytes": 1569,
+      "sha256": "5dbd5c6cc293179b2c6266456815f3faef47daead21c5074e8ef377081ced458"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/CVE-2026-12725.patch",
+      "bytes": 2799,
+      "sha256": "1b4b6dc8dce71c21a8b3aec483406eefb0bd2f1265124e58ea3d6661f1b312f6"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/CVE-2026-12969.patch",
+      "bytes": 1581,
+      "sha256": "bab34ad0bc15a3267b72e3324aa0a5e3e2b2f6a34f8a191c0c6fddaa5f58c3e3"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/CVE-2026-2291.patch",
+      "bytes": 943,
+      "sha256": "b75f814084625f2cf125329d24186dbbad36b2d91a8b57df9f8b3967318eb507"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/CVE-2026-4890.patch",
+      "bytes": 2503,
+      "sha256": "1a10d6e923ed2ade08d57c1d1d3eff570baf1b7f3658541c442b7bc320c3fbd0"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/CVE-2026-4891.patch",
+      "bytes": 1086,
+      "sha256": "01863c86958915704062167c715d9d3c1d96307d2076d1a86ad5ff83ea29d984"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/CVE-2026-4892.patch",
+      "bytes": 1274,
+      "sha256": "2a9602f52e00f6d7f670b0323a2ce89a3a0f62cd6a9fc8eb35423a91f6398b42"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/CVE-2026-4893.patch",
+      "bytes": 1003,
+      "sha256": "2c17487cec83e634350da22631416b91cadb4e141f27f101bd5b6143a26adef7"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/CVE-2026-5172.patch",
+      "bytes": 1067,
+      "sha256": "b9d321b3329d8cbd812da6b231eafca4bcbf4dd2288a22c3c4944f8d65e892ea"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/eliminate-privacy-breaches.patch",
+      "bytes": 2169,
+      "sha256": "c6bfcfbcc03b949da12be1c960efb81617182d5d62a3cccc56ff0f7dd3a747a5"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/series",
+      "bytes": 222,
+      "sha256": "3cb1ccb84ae5fda313fe805c884f0d51e2d7db0d6181bb45db1910cf2de5dff2"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/debian/patches/trailing-white-space.patch",
+      "bytes": 3843,
+      "sha256": "7bdc983f3d2e8932d37a5add5f9aa1458e8c8c208800be54e88d972bf33f15f8"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/dnsmasq_2.91-1+deb13u2.debian.tar.xz",
+      "bytes": 38296,
+      "sha256": "0d227eda115b44df11a36088d5506fdec5c9cf627b0ab8ddfebca40d5a9c880f"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/dnsmasq_2.91-1+deb13u2.dsc",
+      "bytes": 2421,
+      "sha256": "c7bc98c5043c69c161d85231c4a2b5b26a7e1fab59cf7ef8946bfcd580d29e9a"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/dnsmasq_2.91.orig.tar.gz",
+      "bytes": 850169,
+      "sha256": "2d26a048df452b3cfa7ba05efbbcdb19b12fe7a0388761eb5d00938624bd76c8"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/upstream/man/dnsmasq.8",
+      "bytes": 137766,
+      "sha256": "de9a7c398cd2425263b99ff0f2c95be7bc2f6ab6067a730a707761e0ce9beba4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/upstream/src/config.h",
+      "bytes": 13442,
+      "sha256": "df2157bd3040e9f9ec6c1aec2313858405e565147900ccecf3736c59af5d4e7d"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/upstream/src/dhcp6.c",
+      "bytes": 25863,
+      "sha256": "ea2edfa182ee7e9f19790e7146bc3ba3fe853430a740baa20430ee8c970dbd66"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/upstream/src/dnsmasq.h",
+      "bytes": 60165,
+      "sha256": "9c055857c3d0c4689f9768f190cce34f8839aa783a4a02da928a130470752ce4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/upstream/src/ip6addr.h",
+      "bytes": 1513,
+      "sha256": "e44e593be392a8ab171c0643cf64540b1932c9fcd489c745dcdcb46c65dc36c5"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/upstream/src/network.c",
+      "bytes": 48774,
+      "sha256": "3ca446ed1ce3f30e3da72389cbbc434c46ea48dbd162dfa3873294070d5e2731"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/upstream/src/option.c",
+      "bytes": 170625,
+      "sha256": "15bf23e56008e35d78d86501d74b15678aede888ac90b155bf464494d3958b03"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/upstream/src/radv.c",
+      "bytes": 31941,
+      "sha256": "3bd97b847d2ab5ddca418e70fecaaa4e801df259cc1e375a2256f1be45ae2c2a"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dhcpv6-default-dns-source-review/upstream/src/rfc3315.c",
+      "bytes": 69290,
+      "sha256": "736e7f60bb482774ca390fb8580d26cfd259200ac54066069941691c39c3ac91"
+    }
+  ],
+  "earlier_reconciliation_note": "This is a subsequently requested narrow backend-default review and adds a concrete finding to PROXY-RECONCILIATION.json; that earlier report and its scope remain preserved."
+}

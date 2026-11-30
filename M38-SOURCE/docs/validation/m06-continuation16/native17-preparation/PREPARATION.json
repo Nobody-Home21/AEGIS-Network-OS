@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "native_execution": false,
+  "source_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "source_results_sha256": "4ded6280a18c83a61adcf9f5bc9f8ae4ed2c0b932279903c63115acde66e52f7",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "orchestrator_sha256": "21e95c2dc0ff5677af74b94ed1d4a59bf410d2d3405ff9b0ca6752e9cf7c57e1",
+  "cases": [
+    {
+      "label": "advanced-export",
+      "command": [
+        "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-advanced",
+        "--ignored",
+        "--exact",
+        "export_native_parser_fixtures",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.004,
+      "log_sha256": "1e28f3751df3830c3e49576e99cfa32e7b066661ae4327a80527e391d40f769a"
+    },
+    {
+      "label": "utm-export",
+      "command": [
+        "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-utm",
+        "--ignored",
+        "--exact",
+        "export_native_qa_fixture",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.268,
+      "log_sha256": "e5d4508bfeeae12a5a31e1f37fbfaa493e5c3f0565cd6c09daf99bab86cb7999"
+    },
+    {
+      "label": "granular_firewall-export",
+      "command": [
+        "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-granular_firewall",
+        "--ignored",
+        "--exact",
+        "export_native_fixture",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.003,
+      "log_sha256": "50e2943ac4a75b05353a1843196ec5c20966209d8082153816e57bf88f833bc8"
+    },
+    {
+      "label": "geo-full-import",
+      "command": [
+        "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-geo_qos",
+        "--ignored",
+        "--exact",
+        "supplied_ip2location_database_full_import",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.566,
+      "log_sha256": "682ad192004753bfa21f8533d265646bab7cced92b941dcd053d1ca129e37552"
+    },
+    {
+      "label": "derive-current-capacity",
+      "command": [
+        "python3",
+        "-B",
+        "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/derive-native-geo-current-dataset.py",
+        "--csv",
+        "/workspace/scratch/b970c68c70bb/runtime/native-inputs/current-geo/IP2LOCATION-LITE-DB1.CSV",
+        "--historical-script",
+        "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/native-geo-full-database.sh",
+        "--write-profile",
+        "--output",
+        "/workspace/scratch/b970c68c70bb/native17/current-capacity-profile"
+      ],
+      "exit_code": 0,
+      "seconds": 2.875,
+      "log_sha256": "2da020e637b5805ef1e52772202430a1580b75d92fce42b6c551ffac8620e10d"
+    },
+    {
+      "label": "build-diagnostic-iso",
+      "command": [
+        "python3",
+        "-B",
+        "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/build-native-fixture.py",
+        "--tool-root",
+        "/workspace/scratch/b970c68c70bb/runtime/tools",
+        "--output",
+        "/workspace/scratch/b970c68c70bb/native17/aegis-engineering12-native-diagnostics.iso",
+        "--input",
+        "native-utm=/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_utm",
+        "--input",
+        "native-coexistence=/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_coexistence",
+        "--input",
+        "native-advanced-services=/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_advanced_services",
+        "--input",
+        "native-dnssec=/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_dnssec",
+        "--input",
+        "native-geo-management=/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_geo_management",
+        "--input",
+        "native-geo-qos-advanced=/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_geo_qos_advanced",
+        "--input",
+        "native-ssh=/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_ssh",
+        "--input",
+        "native-control=/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-control_boundary",
+        "--input",
+        "run.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/utm-native-selftest.sh",
+        "--input",
+        "utm-supervisor.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/utm-supervisor-selftest.sh",
+        "--input",
+        "utm-packets.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/utm-native-selftest.sh",
+        "--input",
+        "utm-coldload.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/utm-clamd-coldload-selftest.sh",
+        "--input",
+        "utm-tls.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/utm-tls-identity-selftest.sh",
+        "--input",
+        "coexistence.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/coexistence-native-selftest.sh",
+        "--input",
+        "advanced.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/advanced-services-native-selftest.sh",
+        "--input",
+        "dnssec.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/dnssec-native-selftest.sh",
+        "--input",
+        "geo-qos.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/geo-qos-native-selftest.sh",
+        "--input",
+        "geo-management.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/geo-management-native-selftest.sh",
+        "--input",
+        "ssh.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/ssh-native-selftest.sh",
+        "--input",
+        "control.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/control-boundary-native-selftest.sh",
+        "--input",
+        "granular.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/granular-native-selftest.sh",
+        "--input",
+        "dhcp.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/advanced-services-native-selftest.sh",
+        "--input",
+        "pd.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/advanced-services-native-selftest.sh",
+        "--input",
+        "nts.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/advanced-services-native-selftest.sh",
+        "--input",
+        "routing.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/advanced-services-native-selftest.sh",
+        "--input",
+        "ha.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/advanced-services-native-selftest.sh",
+        "--input",
+        "audit.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/advanced-services-native-selftest.sh",
+        "--input",
+        "native-advanced-alias.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/native-advanced-alias.sh",
+        "--input",
+        "granular.nft=/workspace/scratch/b970c68c70bb/native17/granular_firewall-export/granular.nft",
+        "--input",
+        "bound-country-dataset.csv=/workspace/scratch/b970c68c70bb/runtime/native-inputs/current-geo/IP2LOCATION-LITE-DB1.CSV",
+        "--input",
+        "signatures=/workspace/scratch/b970c68c70bb/runtime/native-inputs/signatures",
+        "--input",
+        "kea=/workspace/scratch/b970c68c70bb/runtime/dhcp-peers/engines-root",
+        "--input",
+        "dnssec-engines=/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root",
+        "--input",
+        "LICENSE-CC-BY-SA-4.0.TXT=/workspace/scratch/b970c68c70bb/runtime/native-inputs/current-geo/LICENSE-CC-BY-SA-4.0.TXT",
+        "--input",
+        "README_LITE.TXT=/workspace/scratch/b970c68c70bb/runtime/native-inputs/current-geo/README_LITE.TXT",
+        "--input",
+        "native-geo-full-database-current-dataset.sh=/workspace/scratch/b970c68c70bb/native17/current-capacity-profile/native-geo-full-database-current-dataset.sh",
+        "--input",
+        "current-capacity-profile.json=/workspace/scratch/b970c68c70bb/native17/current-capacity-profile/PROFILE.json",
+        "--input",
+        "current-capacity.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/native-media/current-capacity.sh",
+        "--input",
+        "granular-packets.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/native-media/granular-packets.sh",
+        "--input",
+        "batch.sh=/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/native-media/batch.sh",
+        "--input",
+        "expected-controller.sha256=/workspace/scratch/b970c68c70bb/native17/expected-controller.sha256",
+        "--input",
+        "expected-coexistence.sha256=/workspace/scratch/b970c68c70bb/native17/expected-coexistence.sha256"
+      ],
+      "exit_code": 0,
+      "seconds": 2.969,
+      "log_sha256": "91a2b08a84a76d2a759c4eb116ccfb34bce912364ccd21dba062ec12e79733f8"
+    },
+    {
+      "label": "diagnostic-readback",
+      "command": [
+        "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/xorriso",
+        "-osirrox",
+        "on",
+        "-indev",
+        "/workspace/scratch/b970c68c70bb/native17/aegis-engineering12-native-diagnostics.iso",
+        "-extract",
+        "/",
+        "/workspace/scratch/b970c68c70bb/native17/aegis-native-readback-8yu5ygtp"
+      ],
+      "exit_code": 0,
+      "seconds": 1.23,
+      "log_sha256": "29864b356d83057e8cd4763bb1fec2164edc8b4037a4123b652876988fe5fa32"
+    }
+  ],
+  "diagnostic_bindings": [
+    {
+      "target": "test:advanced",
+      "bytes": 2301152,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-advanced",
+      "sha256": "4af8288ca8cd9622a9e268f1cd7cdd65c99ccc5fa814c78d454b3491461c4c62"
+    },
+    {
+      "target": "test:utm",
+      "bytes": 1595656,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-utm",
+      "sha256": "f8ffdbf181733f20e9f7de7faebee1e1987da6611435c93b71ef20028ead6251"
+    },
+    {
+      "target": "test:granular_firewall",
+      "bytes": 1073960,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-granular_firewall",
+      "sha256": "d5f65347f7eb0557a08753041bd3be0f1abf164157629f5ac038cc9cfdab2030"
+    },
+    {
+      "target": "test:geo_qos",
+      "bytes": 1488104,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-geo_qos",
+      "sha256": "4a02364347321eafc0dc79e39b084807784bd8fc5884909c2e0b2b0a12f0c6d6"
+    },
+    {
+      "target": "test:native_utm",
+      "bytes": 5652240,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_utm",
+      "sha256": "17e2d9a924dca74d9d687bd5655b771563c28bb921d77815a169bc701576b8d0"
+    },
+    {
+      "target": "test:native_coexistence",
+      "bytes": 3657200,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_coexistence",
+      "sha256": "de0730cfe21e47f26c3f084d172bd9325f7d9d409a620def194df685e6a016d7"
+    },
+    {
+      "target": "test:native_advanced_services",
+      "bytes": 2758992,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_advanced_services",
+      "sha256": "09b5fb2073ee3aa4bf3b1aef0fadc2fa67381b891fc98bb3c5a5ae7120718b28"
+    },
+    {
+      "target": "test:native_dnssec",
+      "bytes": 1366408,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_dnssec",
+      "sha256": "0dab200de8441ce42637cb1bf66f16ac0abbc52399a9a4936336948c41178690"
+    },
+    {
+      "target": "test:native_geo_management",
+      "bytes": 1486912,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_geo_management",
+      "sha256": "e32feaa65b3257a9bafdab2e837d6907d0d172fdaee5062b05088d2e793753e2"
+    },
+    {
+      "target": "test:native_geo_qos_advanced",
+      "bytes": 2605792,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_geo_qos_advanced",
+      "sha256": "4b18853a3e5b8901a5ef3f96c338cfebdcfe30c1d0911eebdb8137e73fac2f55"
+    },
+    {
+      "target": "test:native_ssh",
+      "bytes": 5255352,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-native_ssh",
+      "sha256": "f1212a970011d4a5fa998c6a97468376d5803aec51f1569e355da7fa2b6e1bac"
+    },
+    {
+      "target": "test:control_boundary",
+      "bytes": 10030736,
+      "path": "/workspace/scratch/b970c68c70bb/qualification17/diagnostics/test-control_boundary",
+      "sha256": "a90a6d5fd247bce1f5ed828ad22e6a1bdacb37dac8cc6b666cd5e698e4ed8048"
+    }
+  ],
+  "peer_signature_bindings": [
+    {
+      "name": "kea",
+      "records": 1323,
+      "historical_manifest_sha256": "0fe3e5b774e7c51892ab16111e2b65dba978642d204a4d07c0b57f0920442591",
+      "canonical_records_sha256": "b942fa1e6f0ad0c85e95c87042dcbc3039b54eb88cff9df49a056b8b1ab31e01"
+    },
+    {
+      "name": "dnssec-engines",
+      "records": 1660,
+      "historical_manifest_sha256": "7ab45a308efdab88fdc66862552c355515e3926deb735c3b3b6fbb2a520c017a",
+      "canonical_records_sha256": "c416fcf2f386d2fe79c844ec2f2b79f09b7b247d20dae93d10a1c3bafd1f1bbe"
+    },
+    {
+      "name": "signatures",
+      "records": 3,
+      "historical_manifest_sha256": "674d85f36eb12a7b2c59551654f0bd4d1606b5a637c301ac0c42ce8c46a6c92d",
+      "canonical_records_sha256": "525320585bbec944534df7cd6a57bdd68c16245b62a75e85d689476d810671f6"
+    }
+  ],
+  "csv": {
+    "path": "/workspace/scratch/b970c68c70bb/runtime/native-inputs/current-geo/IP2LOCATION-LITE-DB1.CSV",
+    "bytes": 14072081,
+    "sha256": "9b207eedfff757c9e58d6d5655424ca0ad4af86e69a78148f9384029e37ea714",
+    "original_dataset_reproduced": false
+  },
+  "all_source_inputs_unchanged": true,
+  "csv_unchanged": true,
+  "iso_sha256": "c0053f7c32c1fc444ce44ce96c5db55eeb885774900e557c9b7fc8d3f578fa37",
+  "iso_bytes": 290045952,
+  "iso_manifest_sha256": "4b756d1906b38bff02aadaac316b3a3cb4c2960d5a909ff0e0c38d60a094b76d",
+  "iso_records_verified": 3025
+}

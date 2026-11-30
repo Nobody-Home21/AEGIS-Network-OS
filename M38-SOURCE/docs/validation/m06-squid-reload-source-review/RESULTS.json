@@ -1,0 +1,131 @@
+{
+  "result": "REVIEWED",
+  "scope": "Independent read-only source trace for the exact supplied Squid6.13 native source and pinned Squid7.6 upstream archive. It validates the reload-acknowledgement design, not a completed Rust fix or native pass.",
+  "native_manifest_sha256": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782",
+  "native_prepared_source_tree_sha256": "57afee1b6ed80b258984cbd731bea55d7ce4ebc02184142a4a0b3b4f98afc396",
+  "native_prepared_tree_recomputed_and_matched": true,
+  "build_recipe_sha256": "f7b65eabe0bf9d52c0c9792e808be6ab7ec18973b1afc09f5b1d3a3d1051a3b2",
+  "versions": [
+    {
+      "version": "6.13",
+      "archive_sha256": "232e0567946ccc0115653c3c18f01e83f2d9cc49c43d9dead8b319af0b35ad52",
+      "reviewed_files": [
+        {
+          "path": "src/main.cc",
+          "bytes": 57066,
+          "sha256": "31a4540dcd87a5e6f14e59333252b3921f691145c173a691e0c0b74b53737445",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/client_side.cc",
+          "bytes": 148671,
+          "sha256": "93ec7aa02025a2e06a8ac6c37c74e8f6fccd4fa3ca82aea12a41f919ce5ac489",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/tools.cc",
+          "bytes": 32463,
+          "sha256": "11285c263c7364039d0818bcac442eaac1ac5ec0259684e5b963847a58f99ea0",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/comm.cc",
+          "bytes": 52012,
+          "sha256": "05c25e3fe2e6426b21d0812073f53ca164d667d57e3bee059ab34f4ebdc42b04",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/ipc/StartListening.cc",
+          "bytes": 1806,
+          "sha256": "b0148eed77920c1dd73251d3a326a18dce052c73d3e0e5f9faa646d73cb5bb47",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/comm/TcpAcceptor.cc",
+          "bytes": 13963,
+          "sha256": "346d6ae37f3064adb9b330066ab7fc781b7fb839553aa116890c3ef113e625d9",
+          "upstream_bytes_unchanged": true
+        }
+      ]
+    },
+    {
+      "version": "7.6",
+      "archive_sha256": "852178fdc37c5b0786a934fc990c7d2fffc82acf19b2284be209b96431d25992",
+      "reviewed_files": [
+        {
+          "path": "src/main.cc",
+          "bytes": 56910,
+          "sha256": "2a76c64f90db3929c748cc48cca02ca68ee3fea823533f59a80737ac0cab5332",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/client_side.cc",
+          "bytes": 145098,
+          "sha256": "22bd2aeca0a390233c25e935fb0bc802fe36e003a9af0b94844468af46999a86",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/tools.cc",
+          "bytes": 32354,
+          "sha256": "badc1fd695b4c7ceb82cc09b5bb0177a80c1b3ae26573f32216d460bdbe48609",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/comm.cc",
+          "bytes": 51763,
+          "sha256": "3a27c88893cff15d03c1d899780ffb9687b75b59cf5c2a84aff55952165a9ec3",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/ipc/StartListening.cc",
+          "bytes": 1806,
+          "sha256": "ccff6bf9f7f29786cf9fd47de0893fe3b0827b509fd82d10551f2e528f9c1c05",
+          "upstream_bytes_unchanged": true
+        },
+        {
+          "path": "src/comm/TcpAcceptor.cc",
+          "bytes": 14142,
+          "sha256": "0f8bf01d22a9bb19142d8dfb56083dd86e762224e68431a7a942d025c3e2178a",
+          "upstream_bytes_unchanged": true
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "source": "src/main.cc, src/tools.cc",
+      "finding": "The AEGIS service starts Squid with -N and workers 1. -N sets opt_no_daemon; InDaemonMode is false, UsingSmp is false, and the same process acts as the worker."
+    },
+    {
+      "source": "src/main.cc, src/client_side.cc",
+      "finding": "Reconfiguration closes configured HTTP(S) listenConn objects, clears their pointers and schedules the finish phase. The close/open events from failed R5 are consistent with this ordinary path."
+    },
+    {
+      "source": "src/main.cc",
+      "finding": "The finish phase parses the new configuration (parseConfigFile in 6.13; Configuration::Parse in 7.6), then synchronizes configuration and adaptation before serverConnectionsOpen. A parse failure terminates the process rather than installing a new listener."
+    },
+    {
+      "source": "src/client_side.cc, src/ipc/StartListening.cc, src/comm.cc",
+      "finding": "clientStartListeningOn creates a new connection object; non-SMP StartListening calls comm_open_listener, whose comm_openex calls socket rather than adopting an old shared listening socket."
+    },
+    {
+      "source": "src/client_side.cc, src/ipc/StartListening.cc, src/comm/TcpAcceptor.cc",
+      "finding": "Listener-open completion is delivered through a scheduled callback, then starts a TcpAcceptor job. TcpAcceptor::setListen invokes listen before registering accept handling. A kernel LISTEN socket owned by the exact Squid birth and with an inode absent from the pre-signal set is therefore a useful bounded reload acknowledgement for these pinned single-process paths."
+    },
+    {
+      "source": "src/main.cc",
+      "finding": "A successful kill/SIGHUP return only queues the signal; it does not prove the reconfiguration or listener-open callback has run. A mere successful connect before signal handling can still reach the old listener."
+    }
+  ],
+  "constraints": [
+    "Requires AEGIS single-process -N service plan and exact-process/endpoint ownership.",
+    "A new socket can reuse an FD number; use socket inode plus birth identity, not descriptor number.",
+    "Potential inode reuse can conservatively cause timeout; no global inode-uniqueness guarantee is claimed.",
+    "This is not a cryptographic in-process ACL attestation. The controller must serialize and protect the files it reloads.",
+    "Readiness is point-in-time; unexpected later process death or privileged external reconfiguration is a separate health event.",
+    "Squid7.6 has not been built or traffic-qualified here.",
+    "No host network/process/account mutation; no additional guest run."
+  ],
+  "native_run2_report_sha256": "b128b780b90d28c48436c1f4e82772a7640dc124961fa079690f65e5e04d59b6",
+  "native_run2_log_sha256": "6f1bdda467b465f46e92a8a5c8284db8eb4ea7f3c77029a9ecad2b988c650109"
+}

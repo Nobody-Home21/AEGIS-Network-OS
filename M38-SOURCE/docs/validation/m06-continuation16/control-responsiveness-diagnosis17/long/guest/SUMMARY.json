@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "result": "LONG_WORKER_STARVATION_REPRODUCED",
+  "exact_native_ConfirmPolicy_reset_reproduced": false,
+  "admission_slot_occupancy_measured": false,
+  "probe_profile": {
+    "hold_seconds": 170,
+    "holder_watchdog_seconds": 210,
+    "process_watchdog_seconds": 450,
+    "client_status_health_deadline_seconds": 2,
+    "probe_cadence_seconds": 5,
+    "post_release_confirm_attempts": 1,
+    "valid_confirmation_deadline_seconds": 155,
+    "mutation_retries": 0
+  },
+  "report_sha256": "a50e6228cf9f58f677e9b3e1465717a8ca98961e5e1c96d2ba3a01890b368588",
+  "guest_log_sha256": "8150dd521f4ad3e0380e221e02638f54411017f1cf436db604a475d8e9c1c13a",
+  "complete_reproduction_sha256": "ac35d3d4853cbd31d10183782b36732cea60f0966ca2e56f23ffbbc99a51f104",
+  "case": {
+    "case": "eve-lifecycle-probes-long",
+    "client_runtime": "separate current-thread",
+    "credential_logged": false,
+    "eve_background_enabled": true,
+    "held_connection_resets": 0,
+    "held_health_deadlines": 33,
+    "held_health_ok": 0,
+    "held_health_transport_errors": 0,
+    "hold_released_ms": 170012,
+    "lifecycle_style_probes": true,
+    "live_enforcement": false,
+    "post_release_confirmed": true,
+    "post_release_exact_pid_health": true,
+    "server_async_workers": 2,
+    "server_connection_slots": 8,
+    "source_deadlines_modified": false,
+    "temporary_state_removed": true,
+    "held_status_deadlines": 33,
+    "held_status_successes": 0,
+    "first_held_health_failure": {
+      "credential_logged": false,
+      "elapsed_ms": 2002,
+      "exact_pid_checked": false,
+      "operation": "Health",
+      "outcome": "client_deadline",
+      "outer_deadline_ms": 2000,
+      "phase": "lock_held",
+      "started_ms": 2007
+    },
+    "post_release_observations": [
+      {
+        "confirmed": true,
+        "credential_logged": false,
+        "elapsed_ms": 125,
+        "exact_pid_checked": false,
+        "operation": "ConfirmPolicy",
+        "outcome": "response",
+        "outer_deadline_ms": 155000,
+        "phase": "after_release",
+        "started_ms": 170080,
+        "status": 200
+      },
+      {
+        "credential_logged": false,
+        "elapsed_ms": 12,
+        "exact_pid_checked": true,
+        "expected_health_identity": true,
+        "operation": "Health",
+        "outcome": "response",
+        "outer_deadline_ms": 2000,
+        "phase": "after_release",
+        "started_ms": 170206,
+        "status": 200
+      }
+    ]
+  },
+  "all_bound_inputs_unchanged": true,
+  "scope": "Actual qualified control::serve+Client in a disposable engineering12 guest; synthetic Runtime apply=false; no product state or private credentials"
+}

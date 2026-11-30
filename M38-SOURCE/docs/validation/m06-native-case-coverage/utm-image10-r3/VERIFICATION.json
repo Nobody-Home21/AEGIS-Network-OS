@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "kind": "independent-existing-native-result-readback",
+  "captured_at": "2026-11-25T11:48:18.812766+00:00",
+  "result": "PASS",
+  "case": "test:native_utm::guest_utm_tls_antivirus_redis_gate",
+  "seconds": 246.22,
+  "performed_actions": [
+    "Read and hash existing completed guest report and exported log",
+    "Verify one exact named case and completed harness summary",
+    "Verify medium/controller/diagnostic executable bytes against immutable manifests",
+    "Parse actual exported Geo nft JSON and final UTM gate marker",
+    "Preserve exact existing report/log/manifests and record their scope"
+  ],
+  "new_guest_or_native_execution": false,
+  "production_mutation": false,
+  "image": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "bytes": 114470912,
+    "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+  },
+  "rootfs_sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+  "kernel_release": "6.12.117-aegis06.1",
+  "controller": {
+    "path": "/tmp/aegis-source-candidate9-run3/bin/aegis",
+    "bytes": 9053272,
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "diagnostic_iso": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture3.iso",
+    "bytes": 148451328,
+    "sha256": "534827ec005ed0483b908d1619d0ea4d1691b61a7e492b06db7c17abfe716267"
+  },
+  "diagnostic_binary": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-slow-fixture-r3/native-utm",
+    "bytes": 5538120,
+    "sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74"
+  },
+  "diagnostic_profile": "release",
+  "harness": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+    "bytes": 10206,
+    "sha256": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "wrapper": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/utm-native-selftest.sh",
+    "bytes": 1892,
+    "sha256": "3e51bbd00c83efeef9e3f07f384e301b0649be420b68f43a73c02f61bb108e66"
+  },
+  "records": {
+    "receipt": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/utm-image10-r3/NATIVE-RESULT.json",
+      "bytes": 1212,
+      "sha256": "b72c04a0db1a972365ae45da20ee9f55346c8937f04c54a7ea0cd2dbfad9fb82"
+    },
+    "log": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/utm-image10-r3/native.guest.log",
+      "bytes": 3794,
+      "sha256": "699109f3e9709d5e3416fb27c4abc72e22682b4dd76cc4eee7bbe203d0452330"
+    },
+    "diagnostic_manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/utm-image10-r3/DIAGNOSTIC-MANIFEST.json",
+      "bytes": 3092,
+      "sha256": "015cac645b8119a3a20440cdb88d6342ceea6d126a1351c289637ea5bb285eef"
+    },
+    "diagnostic_lineage": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/utm-image10-r3/DIAGNOSTIC-LINEAGE.json",
+      "bytes": 3429,
+      "sha256": "6fb70c0dcf7690fc170b85704af7313dc7ba0cad3c9e30fd321156ae478e7ecc"
+    },
+    "diagnostic_build": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/utm-image10-r3/DIAGNOSTIC-BUILD.json",
+      "bytes": 3433,
+      "sha256": "cd326048c8663254cbde82f77986eef2b9829bdf978789a8c08b51ac77ca3ec5"
+    },
+    "wrapper": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/utm-image10-r3/utm-packets.sh",
+      "bytes": 1892,
+      "sha256": "3e51bbd00c83efeef9e3f07f384e301b0649be420b68f43a73c02f61bb108e66"
+    }
+  },
+  "geo_output_rule_comment": "geo:proxy-origin:blocked",
+  "geo_counters": [
+    {
+      "bytes": 0,
+      "packets": 0
+    },
+    {
+      "bytes": 420,
+      "packets": 7
+    }
+  ],
+  "htb_class_bytes": {
+    "clean": 4917,
+    "restored": 4917
+  },
+  "slow_origin_observations": [
+    {
+      "origin_requests": 19,
+      "proxy_response_finished": false,
+      "route": "slow-eicar"
+    },
+    {
+      "origin_requests": 20,
+      "proxy_response_finished": false,
+      "route": "slow-clean"
+    }
+  ],
+  "completed_observations": [
+    "PASS OS-owned /dev/shm tmpfs: root:root1777, rw,nosuid,nodev,noexec",
+    "test guest_utm_tls_antivirus_redis_gate ... PASS actual native service ownership and endpoint readiness",
+    "PASS TLS interception with trusted enterprise origin and inspection CA",
+    "PASS authenticated ICAP metadata rejects local evidence forgery",
+    "PASS Redis versioned metadata hit with mandatory fresh scanning",
+    "PASS combined Geo output deny/reallow, actual bounded HTB/FQ-CoDel origin queue, TLS bump, ClamAV malware withholding and Redis metadata; denied_packets=7; clean_class_bytes=4917; restored_class_bytes=4917",
+    "PASS exact-owned native log rotation, forged PID-file rejection and bounded two-archive retention",
+    "PASS EICAR malware blocked without original bytes",
+    "PASS gzip clean delivery and gzip EICAR inspection",
+    "PASS benign ZIP delivered after original/member scans; ZIP EICAR blocked without original bytes",
+    "PASS independent archive bounds, forged sizes, encryption, truncation and unsupported-container rejection before original bytes",
+    "PASS range/partial and unsupported encoding block outcomes",
+    "PASS bounded object rejection without original bytes",
+    "PASS complete-object hold through delayed origin terminal chunk",
+    "PASS live scoped destination action blocks a held complete object before release",
+    "PASS upstream untrusted certificate rejected",
+    "PASS scanner outage blocks even a prior Redis-clean object",
+    "PASS Redis outage retains fresh scanner delivery",
+    "PASS native Squid client containment reload and expiry removal",
+    "PASS owned restart with preserved inspection evidence",
+    "PASS explicit non-mandatory Squid HTTP caching and Rock store"
+  ],
+  "native_gate": {
+    "combined_geo_output_country_deny_reallow": true,
+    "combined_htb_fq_codel_proxy_origin_path": true,
+    "eicar": "standard harmless antivirus test string",
+    "existing_transfer_kernel_containment": "separate firewall gate",
+    "independent_archive_and_member_inspection": true,
+    "passed": true,
+    "scope": "local TLS origins through actual Squid,ICAP,ClamAV,Redis in a dedicated appliance child namespace",
+    "signature_generation": {
+      "age_seconds": 105481,
+      "available": true,
+      "bytes": 23446449,
+      "database": "daily.cvd",
+      "loaded_engine_generation_observed": false,
+      "on_disk_generation": 28193,
+      "on_disk_timestamp": 1795501664,
+      "state": "fresh_on_disk"
+    },
+    "system_trust_disabled": false,
+    "zero_original_malware_bytes": true
+  },
+  "inputs_unchanged": true,
+  "scope_limits": [
+    "This is the controlled component/action pipeline case; automatic Suricata/adaptive coexistence remains a separate pending case.",
+    "A harmless antivirus test string and specified format/outage controls do not establish universal malware detection or model quality.",
+    "On-disk signature freshness is reported; loaded engine-generation identity is not asserted.",
+    "Both earlier full UTM failed attempts remain preserved; this new attempt does not rewrite them.",
+    "No counts are added to the frozen591 source checks; one named ignored case has a new completed attempt."
+  ]
+}

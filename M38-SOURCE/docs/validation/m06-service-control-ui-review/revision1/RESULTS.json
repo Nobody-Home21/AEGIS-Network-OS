@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "status": "READ_ONLY_REVIEW_COMPLETE_PROPOSAL_NOT_APPLIED",
+  "current_source_files_unchanged": {
+    "web/app.js": true,
+    "web/security-ui.js": true,
+    "tests/core-m05-dom.cjs": true
+  },
+  "findings": [
+    {
+      "id": "legacy-ipv6-guided-edit",
+      "locations": [
+        "web/app.js:addressServiceSubmit",
+        "web/app.js:saveAdvancedServices"
+      ],
+      "finding": "Editing an existing disabled legacy Stateful row with omitted global switches can enable DHCPv6 and RA through backend inference. The separate row-toggle path already materializes prior effective switches.",
+      "proof": "Actual captured guided submission produced enabled row with absent switches; proposed submission retains false/false."
+    },
+    {
+      "id": "legacy-ipv6-json-edit",
+      "locations": [
+        "web/security-ui.js:submit security-expert",
+        "web/security-ui.js:submit advanced-section-form",
+        "web/security-ui.js:save"
+      ],
+      "finding": "The IPv6 section JSON editor and full Advanced JSON editor also pass absent flags unchanged after row activation.",
+      "proof": "Both actual captured submission paths reproduced implicit service activation. Proposed shared Advanced-save normalization preserves prior effective switches while honoring explicit supplied values."
+    },
+    {
+      "id": "disabled-ssh-inventory",
+      "locations": [
+        "web/security-ui.js:servicesPage",
+        "src/advanced.rs:status",
+        "src/ssh.rs:status"
+      ],
+      "finding": "Disabled SSH has no unified service row because the Advanced service plan contains only enabled services and advancedNames excludes SSH.",
+      "proof": "Actual captured factory service page omitted management-ssh; proposed page uses already fetched SSH status and excludes the Advanced duplicate."
+    },
+    {
+      "id": "untouched-optional-configuration",
+      "locations": [
+        "web/security-ui.js:optionalServiceCard",
+        "web/security-ui.js:servicesPage",
+        "src/advanced.rs:Default implementations"
+      ],
+      "finding": "Empty factory Time, Routing, HA and Logging objects report Retained settings in the Configured column.",
+      "proof": "Actual captured factory rows contain Retained settings. Proposed predicates inspect server entries, routing identity, HA interface/address identities, and logging host; they do not claim protocol readiness."
+    },
+    {
+      "id": "management-transport-label",
+      "locations": [
+        "web/security-ui.js:servicesPage"
+      ],
+      "finding": "A successful authenticated request establishes management API operation; it does not establish HTTPS in lab mode.",
+      "proof": "Proposed label is Management console/API, preserving the original request-success observation."
+    }
+  ],
+  "controls": {
+    "path": "docs/validation/m06-service-control-ui-review/CONTROLS.json",
+    "bytes": 4818,
+    "sha256": "2a7cfb271e69e3d40cd1e2e82cfa45e76cea06911796b9168d072172419ef0c4"
+  },
+  "proposal": {
+    "path": "docs/validation/m06-service-control-ui-review/PROPOSAL.json",
+    "bytes": 1584,
+    "sha256": "af0d6999190278819ceb0920a353801746ce8c6182dae2dc4ef4bb748e5250dd"
+  },
+  "patch": {
+    "path": "docs/validation/m06-service-control-ui-review/proposed.diff",
+    "bytes": 15500,
+    "sha256": "64c23fe6fe22ebd66af42715c21ca2c30ecdbd6132374d9d7a7513e128b965c2"
+  },
+  "review_script": {
+    "path": "docs/validation/m06-service-control-ui-review/controls.cjs",
+    "bytes": 9280,
+    "sha256": "2e660dd3950e8fbce2be515426d3544bc2265b2b07af60644d70291ef226cbb5"
+  },
+  "synthetic_result": {
+    "proposed_passed": 11,
+    "observed_before_defects": 7,
+    "no_controller_or_native_execution": true
+  },
+  "syntax_checks": [
+    "node --check proposed-web-app.js",
+    "node --check proposed-web-security-ui.js",
+    "node --check proposed-tests-core-m05-dom.cjs"
+  ],
+  "planned_dom_assertions_added": 6,
+  "unchanged_reviewed_boundaries": [
+    "All ten optional service examples explicitly disabled",
+    "Explicit DHCPv6/RA JSON switch values stay authoritative",
+    "Existing entry-toggle preserves legacy effective switches",
+    "Family pages use backend enabled/running/listening and expose unexpected_listener",
+    "Lab service status remains not_observed for enabled native services",
+    "UTM automatic update effective enable combines protection, antivirus and explicit updater switch"
+  ],
+  "limits": [
+    "No production/UI/test source edited",
+    "No served-DOM or native pass inferred",
+    "Backend scoped gate owned by qualification_review",
+    "Only named concrete UI defects were investigated; this is not comprehensive protocol qualification"
+  ]
+}

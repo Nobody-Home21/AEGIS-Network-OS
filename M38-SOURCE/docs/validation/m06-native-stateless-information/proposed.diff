@@ -1,0 +1,227 @@
+--- a/tests/native_advanced_services.rs
++++ b/tests/native_advanced_services.rs
+@@ -1,5 +1,6 @@
+-//! Explicit guest-only interoperability gates. No test in this file may run in
+-//! the initial network namespace or without the dedicated appliance marker.
++//! Explicit guest-only interoperability gates. Native network cases may not run
++//! in the initial network namespace or without the dedicated appliance marker.
++//! Pure wire-parser tests below perform no native/network operation.
+ use aegis::{
+     advanced::*,
+     policy::{Interface, Policy},
+@@ -953,6 +954,190 @@
+     })
+     .join()
+     .map_err(|_| anyhow::anyhow!("DHCPv6 client thread failed"))?
++}
++
++// RFC 8415 sections 16.10/18.3.6 and RFC 3646 section 3. This is a
++// bounded diagnostic response checker, not a production DHCP client.
++fn validate_information_reply(
++    packet: &[u8],
++    transaction: &[u8; 3],
++    client_id: &[u8],
++    expected_dns: &[Ipv6Addr],
++) -> Result<()> {
++    ensure!(
++        packet.len() >= 4 && packet.len() <= 4096,
++        "invalid information reply size"
++    );
++    ensure!(
++        packet[0] == 7 && packet[1..4] == *transaction,
++        "uncorrelated information reply"
++    );
++    let options = v6_options(&packet[4..])?;
++    let mut unique = BTreeSet::new();
++    let mut offset = 4;
++    while offset < packet.len() {
++        let kind = u16::from_be_bytes([packet[offset], packet[offset + 1]]);
++        let size = u16::from_be_bytes([packet[offset + 2], packet[offset + 3]]) as usize;
++        if matches!(kind, 1 | 2 | 13 | 23) {
++            ensure!(
++                unique.insert(kind),
++                "duplicate information reply identity or option"
++            );
++        }
++        offset += 4 + size;
++    }
++    ensure!(
++        options.get(&1).map(Vec::as_slice) == Some(client_id),
++        "information reply client identity differs"
++    );
++    ensure!(
++        options.get(&2).is_some_and(|value| value.len() >= 4),
++        "information reply has no server identity"
++    );
++    ensure!(
++        ![3, 4, 25].iter().any(|kind| options.contains_key(kind)),
++        "information reply unexpectedly contains an address or prefix IA"
++    );
++    if let Some(status) = options.get(&13) {
++        ensure!(
++            status.len() >= 2 && status[..2] == [0, 0],
++            "information reply has non-success status"
++        );
++    }
++    ensure!(
++        !expected_dns.is_empty(),
++        "information-only fixture needs an explicit DNS server"
++    );
++    let expected: Vec<u8> = expected_dns
++        .iter()
++        .flat_map(|address| address.octets())
++        .collect();
++    ensure!(
++        options.get(&23).map(Vec::as_slice) == Some(expected.as_slice()),
++        "information reply DNS option differs from configured IPv6 servers"
++    );
++    Ok(())
++}
++
++fn dhcp6_information(ns: &str, dns_servers: &[String]) -> Result<()> {
++    let ns = ns.to_string();
++    let expected_dns = dns_servers
++        .iter()
++        .map(|value| value.parse())
++        .collect::<std::result::Result<Vec<Ipv6Addr>, _>>()?;
++    thread::spawn(move || -> Result<()> {
++        enter(&ns)?;
++        let socket = UdpSocket::bind("[::]:546")?;
++        socket.set_read_timeout(Some(Duration::from_millis(250)))?;
++        bind_device(socket.as_raw_fd(), "plan")?;
++        let interface = std::ffi::CString::new("plan")?;
++        let index = unsafe { libc::if_nametoindex(interface.as_ptr()) };
++        ensure!(index != 0, "information client interface is absent");
++        let destination = SocketAddrV6::new("ff02::1:2".parse()?, 547, 0, index);
++        let transaction = rand::random::<[u8; 3]>();
++        let client_id = [0, 3, 0, 1, 2, 0xae, 0x61, 1, 2, 0x19];
++        // One isolated diagnostic client, with the standard initial-delay range
++        // and exponentially increasing retransmission intervals. Stop after
++        // four requests / twelve seconds instead of an unbounded client loop.
++        thread::sleep(Duration::from_millis(u64::from(rand::random::<u16>()) % 1001));
++        let started = Instant::now();
++        let deadline = started + Duration::from_secs(12);
++        let mut next_send = started;
++        let mut interval_ms = 1000u64;
++        let mut attempts = 0;
++        let mut received = 0;
++        while Instant::now() < deadline {
++            let now = Instant::now();
++            if now >= next_send && attempts < 4 {
++                let mut request = vec![11];
++                request.extend_from_slice(&transaction);
++                v6_option(&mut request, 1, &client_id);
++                v6_option(&mut request, 6, &23u16.to_be_bytes());
++                let elapsed = (started.elapsed().as_millis() / 10).min(u128::from(u16::MAX)) as u16;
++                v6_option(&mut request, 8, &elapsed.to_be_bytes());
++                socket.send_to(&request, destination)?;
++                attempts += 1;
++                let jitter = 900 + u64::from(rand::random::<u16>()) % 201;
++                next_send = now + Duration::from_millis(interval_ms * jitter / 1000);
++                interval_ms *= 2;
++            }
++            // One sentinel byte makes an oversized UDP datagram fail validation
++            // even when recv_from truncates its remaining payload.
++            let mut packet = [0u8; 4097];
++            let (size, source) = match socket.recv_from(&mut packet) {
++                Ok(value) => value,
++                Err(error) if matches!(error.kind(), std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut | std::io::ErrorKind::Interrupted) => continue,
++                Err(error) => return Err(error.into()),
++            };
++            received += 1;
++            ensure!(received <= 64, "information reply observation bound exceeded");
++            if source.port() != 547 || !source.is_ipv6() || size < 4 || packet[1..4] != transaction {
++                continue;
++            }
++            validate_information_reply(&packet[..size], &transaction, &client_id, &expected_dns)?;
++            println!("PASS actual stateless DHCPv6 INFORMATION-REQUEST/REPLY with exact DNS option/client identity, server identifier present and no IA; attempts={attempts}");
++            return Ok(());
++        }
++        bail!("deadline waiting for correlated stateless DHCPv6 information reply after {attempts} requests")
++    }).join().map_err(|_| anyhow::anyhow!("DHCPv6 information client thread failed"))?
++}
++
++#[test]
++fn information_reply_validation_requires_identity_dns_and_no_address_allocation() {
++    // Pure bounded wire-parser controls. This test opens no socket or namespace.
++    let transaction = [0xae, 0x61, 0x19];
++    let client = [0, 3, 0, 1, 2, 0xae, 0x61, 1, 2, 0x19];
++    let server = [0, 3, 0, 1, 2, 0xae, 0x61, 1, 2, 0x20];
++    let dns: Ipv6Addr = "2001:db8:50::1".parse().unwrap();
++    let reply = |with_server: bool, dns_bytes: &[u8]| {
++        let mut packet = vec![7];
++        packet.extend_from_slice(&transaction);
++        v6_option(&mut packet, 1, &client);
++        if with_server {
++            v6_option(&mut packet, 2, &server);
++        }
++        v6_option(&mut packet, 23, dns_bytes);
++        packet
++    };
++    let valid = reply(true, &dns.octets());
++    assert!(validate_information_reply(&valid, &transaction, &client, &[dns]).is_ok());
++    let rejected = |packet: &[u8]| {
++        assert!(validate_information_reply(packet, &transaction, &client, &[dns]).is_err())
++    };
++    let mut wrong_transaction = valid.clone();
++    wrong_transaction[3] ^= 1;
++    rejected(&wrong_transaction);
++    let mut advertise = valid.clone();
++    advertise[0] = 2;
++    rejected(&advertise);
++    let mut wrong_client = valid.clone();
++    wrong_client[8] ^= 1;
++    rejected(&wrong_client);
++    rejected(&reply(false, &dns.octets()));
++    rejected(&reply(true, &dns.octets()[..15]));
++    rejected(&reply(
++        true,
++        &"2001:db8:50::2".parse::<Ipv6Addr>().unwrap().octets(),
++    ));
++    rejected(&valid[..valid.len() - 1]);
++    let mut oversized = vec![0u8; 4097];
++    oversized[..valid.len()].copy_from_slice(&valid);
++    rejected(&oversized);
++    for kind in [3, 4, 25] {
++        let mut packet = valid.clone();
++        v6_option(&mut packet, kind, &[0; 12]);
++        rejected(&packet);
++    }
++    for (kind, value) in [
++        (1, client.to_vec()),
++        (2, server.to_vec()),
++        (23, dns.octets().to_vec()),
++        (13, vec![0, 2]),
++    ] {
++        let mut packet = valid.clone();
++        v6_option(&mut packet, kind, &value);
++        rejected(&packet);
++    }
+ }
+ 
+ struct RawSocket(i32);
+@@ -1485,6 +1670,15 @@
+     positive6(client)?;
+     require_no_router_advertisement(client)?;
+     stop_dnsmasq(f, &without_ra)?;
++
++    p.advanced.ipv6[0].mode = RaMode::Stateless;
++    let information_only = start_dnsmasq(f, &p, "families-stateless-without-ra")?;
++    require_family_listeners(f, &information_only, false, true, false)?;
++    dhcp6_information(client, &p.advanced.ipv6[0].dns_servers)
++        .context("stateless DHCPv6 information without router advertisements")?;
++    require_no_router_advertisement(client)?;
++    stop_dnsmasq(f, &information_only)?;
++    p.advanced.ipv6[0].mode = RaMode::Stateful;
+ 
+     p.advanced.dhcpv6_enabled = Some(false);
+     p.advanced.router_advertisements_enabled = Some(true);
+@@ -2572,7 +2766,7 @@
+     if let Some(case) = case {
+         println!("AEGIS_NATIVE_ADVANCED_SERVICE_CASE_PASS case={case} full_suite=0");
+     } else {
+-        println!("AEGIS_NATIVE_ADVANCED_SERVICES_PASS nts=1 bgp=1 ospf=1 dhcp_relay=1 dhcpv6=1 ra_modes=1 independent_family_switches=1 ra_only_no_udp547=1 prefix_delegation=1 persistent_pd_identity=1 vrrp_promotion=1 conntrack_replication_commit=1 product_firewall=1 tls_audit_durable=1");
++        println!("AEGIS_NATIVE_ADVANCED_SERVICES_PASS nts=1 bgp=1 ospf=1 dhcp_relay=1 dhcpv6=1 ra_modes=1 independent_family_switches=1 ra_only_no_udp547=1 stateless_no_ra_information=1 prefix_delegation=1 persistent_pd_identity=1 vrrp_promotion=1 conntrack_replication_commit=1 product_firewall=1 tls_audit_durable=1");
+     }
+     Ok(())
+ }

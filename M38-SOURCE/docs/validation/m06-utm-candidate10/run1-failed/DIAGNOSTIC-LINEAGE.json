@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "purpose": "Diagnostic-only one-family Geo selector retry; product controller unchanged",
+  "previous_iso_sha256": "a1dcbad28c273a596447da6ed471c32470a8ff3984ae3a69b28dad4ab61c1e7b",
+  "iso_sha256": "54d04d7cd1889d87a212e26f97452a061d79b1b43cc93a36c95498dbe4fdd9c6",
+  "iso_bytes": 148316160,
+  "changed_medium_inputs": {
+    "native-utm": {
+      "before": {
+        "path": "native-utm",
+        "kind": "file",
+        "bytes": 30115968,
+        "mode": "0o755",
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a"
+      },
+      "after": {
+        "path": "native-utm",
+        "kind": "file",
+        "bytes": 5404480,
+        "mode": "0o755",
+        "sha256": "94cff50e7450e0618005ee98d23c6eeb5ab8751f933533f5db4d517b0da8d0ea"
+      }
+    },
+    "native-coexistence": {
+      "before": {
+        "path": "native-coexistence",
+        "kind": "file",
+        "bytes": 19234912,
+        "mode": "0o755",
+        "sha256": "430395f2af68c876551d27bba8a153c72f3784003411e70d895b80f0c8001a18"
+      },
+      "after": {
+        "path": "native-coexistence",
+        "kind": "file",
+        "bytes": 3584520,
+        "mode": "0o755",
+        "sha256": "55d612e00e6dd734cfea557f8234dd4a037152919cf947c77d0fdb15e186514b"
+      }
+    },
+    "expected-coexistence.sha256": {
+      "before": {
+        "path": "expected-coexistence.sha256",
+        "kind": "file",
+        "bytes": 65,
+        "mode": "0o644",
+        "sha256": "2db63d75cc2889508ef2d197c587dda29d0f4ef392bb6f284e4a73ac084bdc54"
+      },
+      "after": {
+        "path": "expected-coexistence.sha256",
+        "kind": "file",
+        "bytes": 65,
+        "mode": "0o644",
+        "sha256": "33076a4db76d5ae7e95882fe674ad719d384045bc090eb434d7dd82327c6d394"
+      }
+    }
+  },
+  "unchanged_medium_input_count": 11,
+  "expected_product_controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "replacement_test_profile": "release; prior debug ELF and receipts preserved",
+  "replacement_build_receipt_sha256": "79529180ccd7af9d94411d037360e6cea3cd2fea36535a5a746ffc0eb81ef9e2",
+  "native_run_completed": false
+}

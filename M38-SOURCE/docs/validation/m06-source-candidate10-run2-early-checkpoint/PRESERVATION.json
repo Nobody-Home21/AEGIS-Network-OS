@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "stage": "production controller ready, complete source suite still running",
+  "records": [
+    {
+      "path": "controller-version.command.json",
+      "bytes": 684,
+      "sha256": "2b12f72e451fdc6f74cba1e0e4752b69d4ed81661f321cd3b55ca3c23cec4d32"
+    },
+    {
+      "path": "controller-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controller-version.stdout.log",
+      "bytes": 12,
+      "sha256": "87819f4a8981cf0f9fdc1baea88e63658dbbefa98ff6f1344bb3967854f049e7"
+    },
+    {
+      "path": "controller.json",
+      "bytes": 357,
+      "sha256": "5e009ea8586bbbaac96b1901b6c5d2b834fb773bc90404e88987ae9d6e21293f"
+    },
+    {
+      "path": "frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "c612994533fa5de4dd0c819d3af83bb66a8f88648e1c78a470439325617ab775"
+    },
+    {
+      "path": "frozen-inputs.tar.gz",
+      "bytes": 21492830,
+      "sha256": "4d70d6a0c3b2d3d4c33198ca8bedaad0cbcda072aa53fd07c30dad6b1669da56"
+    },
+    {
+      "path": "release-build.command.json",
+      "bytes": 792,
+      "sha256": "22ce2c588df9d8ba1498014ca003b9edcd7529f17320cdf1ab7ac47445e8eb00"
+    },
+    {
+      "path": "release-build.stderr.log",
+      "bytes": 162,
+      "sha256": "360baa1485d0ebd9816e116dd323537a00327857fa999c12eaf8d1443caa6e42"
+    },
+    {
+      "path": "release-build.stdout.log",
+      "bytes": 180494,
+      "sha256": "e3329668bdf04afe7179cd93240b6672a16b74cff75c949b899b216520abce78"
+    }
+  ],
+  "source_matrix_complete": false,
+  "superseded_packaged_controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "controller_sha256": "036c5f41b7061fe9d1d4c84abe332f34e1b4bcf198fba3f18820e3ff07e630cd"
+}

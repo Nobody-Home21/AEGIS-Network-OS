@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-25T10:47:58.218021+00:00",
+  "scope": "Diagnostic-only exact one-family Geo comment lookup correction and bounded actual output-chain readback; no production change or native pass",
+  "path": "tests/native_coexistence.rs",
+  "before_sha256": "7b637e1fea83f2ec3e544deefabf12d66fb7833a999096cebd1e51a958e95186",
+  "before_bytes": 49264,
+  "after_sha256": "61d8e1de517d444148761fa3450a0e94d6b607966a52df9ef3bcef560efc9682",
+  "after_bytes": 49806,
+  "diff_sha256": "6ce66bf53f5e8de36d4434380b87a0794ffa97654c94340b00ca63abc5b2d716",
+  "geo_compiler_sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b",
+  "selector_replacements": 4,
+  "max_readback_bytes": 16384,
+  "all_other_fixture_bytes_unchanged_after_exact_reverse_delta": true,
+  "packet_and_control_assertions_preserved": true,
+  "rustfmt_edition2021_passed": true,
+  "compiled": false,
+  "native_execution": "PENDING"
+}

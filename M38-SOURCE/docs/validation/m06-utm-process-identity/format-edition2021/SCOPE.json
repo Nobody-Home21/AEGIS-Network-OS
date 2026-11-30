@@ -1,0 +1,15 @@
+{
+  "scope": "formatting only after the32-pass targeted lifecycle gate",
+  "changes": [
+    "anyhow import ordering",
+    "serde_json import ordering",
+    "one assertion layout"
+  ],
+  "no_semantic_change": true,
+  "targeted_gate_source_sha256": "4c2a53450d54ad24921cf8573159e015b5a77c8005832143274d1909fd9ac6b6",
+  "final_frozen_source_sha256": "fcc5209c8b7c25ca739ffed2b19e677cffe3cd83b46c7623f7ea97eaf03bf708",
+  "targeted_gate_not_rerun_for_style_only_change": true,
+  "full_final_source_gate": "m06-source-candidate9-run2, separate result pending at recording",
+  "preformat_exact_source_preserved_in": "m06-source-candidate9-run1/frozen-inputs.tar.gz:src/utm.rs",
+  "documentation_excluded_from_current_frozen_archive": true
+}

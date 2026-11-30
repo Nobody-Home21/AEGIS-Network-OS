@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-owned-child-squid-rotation-probe",
+  "program_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+  "native_exit": 0,
+  "observed": "SIGNAL=10",
+  "child_survived": true,
+  "signal": "SIGUSR1",
+  "pid_source": "unreaped fixture-owned child",
+  "handlers_ready_before_native_command": true,
+  "native_stdout": "",
+  "native_stderr": "2026/11/25 10:03:15| Processing Configuration File: /tmp/aegis-squid-rotation-tbi90z1o/squid.conf (depth 0)\n2026/11/25 10:03:15| Current Directory is /workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os\n",
+  "probe_recipe_sha256": "62c980ec8a07c9a20bc9d283b6e3feea11dca786c19f8e9058f58428d13c656a"
+}

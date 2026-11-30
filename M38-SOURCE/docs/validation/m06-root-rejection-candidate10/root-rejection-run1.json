@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "inputs_sha256": {
+    "kernel": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+    "bootstrap": "d89b99396680e09952feae30dbfd2fe2f469693635e6b9c2a9af37cab9db8d6f",
+    "rootfs": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+    "harness": "c70ec932a8b905fd4cb1cbfb3b1f042d648d17a423a96b90bcdff49a91d13a33"
+  },
+  "scope": "Corrupted-root rejection by unchanged early bootstrap under direct kernel launch",
+  "secure_boot_qualified": false,
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "mutation": {
+    "rootfs_byte_offset": 4096,
+    "xor": 1
+  },
+  "original_bootstrap_pin_verified": true,
+  "checks": [
+    {
+      "test": "The disposable root payload differs while its length is preserved",
+      "passed": true
+    },
+    {
+      "test": "The unchanged bootstrap refuses the root whose SHA256 does not match its embedded pin",
+      "passed": true
+    },
+    {
+      "test": "Failure remains at the early recovery boundary",
+      "passed": true
+    },
+    {
+      "test": "The rejected root never reaches product init or its administrator login",
+      "passed": true
+    },
+    {
+      "test": "Original release payloads and the qualification harness remain unchanged",
+      "passed": true
+    }
+  ],
+  "corrupted_rootfs_sha256": "30b3066cec05f8c401d66f7d17a3ebf97a1ee8bfdf4f9b67d0416e4a81a94e67",
+  "diagnostic_iso_sha256": "84516eeee80982586ebaa9384842cc63b4f74e63d4120fe74edb275f8a4dece7",
+  "console_observation": "SeaBIOS (version 1.16.3-debian-1.16.3-2) Booting from ROM... No EFI environment detected. early console in extract_kernel input_data: 0x0000000002ea22c4 input_len: 0x0000000000e67ead output: 0x0000000001000000 output_len: 0x0000000002cbcc9c kernel_total_size: 0x0000000002a30000 needed_size: 0x0000000002e00000 trampoline_32bit: 0x000000000009d000 Physical KASLR using RDRAND RDTSC... Virtual KASLR using RDRAND RDTSC... Decompressing Linux... Parsing ELF... Performing relocations... done. Booting the kernel (entry_offset: 0x0000000000000000). AEGIS immutable root: Available optical root payload failed its embedded SHA-256 check. Network services remain stopped. Boot trusted recovery media to inspect this installation."
+}

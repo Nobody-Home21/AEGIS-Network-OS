@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "result": "PREPARED_WITH_PURE_CONTROLS_PASS",
+  "recorded_at": "2026-11-25T15:17:54.681857+00:00",
+  "wrappers": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+      "before_sha256": "3fc60e091ccd615418237c378d99337a6fd6806a1fe7b978134b794cec637807",
+      "after_sha256": "d284257066f8a190dfac86dda3e06dc4bc193cd556d41b9f9f28c1e1bc6e3d4e",
+      "bytes": 25030
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-image11-preparation/derive-final11-qa.py",
+      "before_sha256": "ae543b841b1d11cbe11fc7530db55458f42556eedfaba30db4c9ee2e0e67d607",
+      "after_sha256": "5e0bd2072eee7c34932963383d85e3f59d3de0367f376e932069f88fe37c6524",
+      "bytes": 10169
+    }
+  ],
+  "public_release_files": {
+    "release-engineering11-lifecycle-601.json": {
+      "sha256": "c17625f01a2452b210fe0a955e3ea3c2dab3803b33cbc4ca26d86d65dc6132d8",
+      "bytes": 220
+    },
+    "release-engineering11.json": {
+      "sha256": "ae534d73ab998b437f87b89709b631572bf8cea700adefe21bbac8b6b7db4b7f",
+      "bytes": 206
+    },
+    "release-engineering11-lifecycle-602.json": {
+      "sha256": "88e42a0e615454ee710548bb2a76e2d5aff732015324ec8358028427aed36239",
+      "bytes": 220
+    }
+  },
+  "controls": {
+    "registered_methods": 11,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-release-isolation/test-release-wrappers.py"
+    ],
+    "exit_code": 0,
+    "log_sha256": "477710a26c55d8e1e2596133a19af40c12374fbaa5ab1f2aeeb35608cd210ea7",
+    "test_source_sha256": "249e4cd12c7bab88c99f5a464a5e8ef80022379d027cf092f4d77b4a46a5d59c"
+  },
+  "source_guards": "Complete frozen source/release-profile PASS checks unchanged; foundation verification adds one exact public release check",
+  "builder_argv_delta": [
+    "--release-identity",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-release-isolation/release-engineering11.json"
+  ],
+  "only_root_paths_permitted_to_change": [
+    "etc/aegis/release.json",
+    "etc/init.d/S40aegis",
+    "usr/bin/aegis"
+  ],
+  "protected_identity_readback": [
+    "Actual complete root inventory validates public release206bytes/SHA/rootowner0644 plus safe0755parent",
+    "Expanded root copy checked again against exact override",
+    "Actual bootstrap newc pin must match rootSHA, rootowner0644, no shadow release record",
+    "Each QA derivative reads protected release bytes back from SquashFS and verifies its own actual bootstrap root pin"
+  ],
+  "qa_versions": [
+    "0.6.0-engineering11",
+    "0.6.0-engineering11-lifecycle.601",
+    "0.6.0-engineering11-lifecycle.602"
+  ],
+  "source_files_modified": false,
+  "image_built": false,
+  "guest_started": false,
+  "native_isolation_qualified": false,
+  "next": "Independent review, final source run3 PASS, actual image11 and fresh QA11 construction; two-way optical legacy supplement still being prepared"
+}

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/target/release/build/aegis-network-os/f8fb22f9f28f47a4/out/native_ssh-f8fb22f9f28f47a4",
+    "--list",
+    "--format=pretty"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-native_ssh-list",
+  "seconds": 0.008,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795631814350798573,
+    "path": "test-native_ssh-list.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 141,
+    "mode": 420,
+    "mtime_ns": 1795631814358798167,
+    "path": "test-native_ssh-list.stdout.log",
+    "sha256": "ad805a2cba678be027588e41f13ec5f65d7f8d31a4c6d39a1fbf89a5a999146e"
+  }
+}

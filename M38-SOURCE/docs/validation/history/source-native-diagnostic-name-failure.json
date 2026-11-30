@@ -1,0 +1,8 @@
+{
+  "iso_sha256": "d58de69c304eda27ed2eb907fdefa2ed6965c6df237501934b563b500c413033",
+  "kind": "aborted test harness transport run",
+  "completed_vga_https_auth_checks": 23,
+  "test_harness_failure": "The diagnostic BusyBox copy was named diagnostic-busybox, so argv[0] applet dispatch rejected it. The observed VGA error was diagnostic-busybox: applet not found. The harness was stopped after that diagnosis; the product ISO was unchanged.",
+  "correction": "Keep basename busybox under /run/verify; use only explicit fixture paths without adding that directory to PATH.",
+  "unobserved_guest_checks": "Not counted. A later exact-image run supplies the actual runtime result."
+}

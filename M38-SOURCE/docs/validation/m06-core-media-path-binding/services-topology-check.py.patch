@@ -1,0 +1,140 @@
+--- before/appliance/validation/services-topology-check.py
++++ after/appliance/validation/services-topology-check.py
+@@ -211,7 +211,7 @@
+     The offline regression measures the actual emitted wrapper as well.
+     """
+     name, interface = shlex.quote(target['name']), shlex.quote(target['interface'])
+-    identity = "resolver_hash=$(/mnt/m04/busybox sha256sum /bin/busybox | cut -d ' ' -f 1); "
++    identity = "resolver_hash=$(/run/m04-media/busybox sha256sum /bin/busybox | cut -d ' ' -f 1); "
+     identity += "resolver_hosts=0; [ -r /etc/hosts ] && /bin/busybox awk -v name=" + name
+     identity += " 'BEGIN {name=tolower(name)} {sub(/#.*/, \"\"); for(i=2;i<=NF;i++){n=tolower($i);sub(/[.]$/,\"\",n);if(n==name)found=1}} END {exit found ? 1 : 0}' /etc/hosts && resolver_hosts=1; "
+     identity += "printf 'binary=%s;hosts_absent=%s;resolv_readable=' \"$resolver_hash\" \"$resolver_hosts\"; "
+@@ -221,8 +221,8 @@
+     ownership += " '{split($4,a,\"/\");if(a[1]==want)found=1} END {exit !found}' && resolver_owner=1; "
+     ownership += "printf 'address_owned=%s;' \"$resolver_owner\""
+     query = "if [ \"$resolver_hosts$resolver_owner\" = 11 ] && [ \"$resolver_hash\" = " + PRODUCT_BUSYBOX_SHA256['source'] + " ]; then "
+-    query += "resolver_text=$(/mnt/m04/busybox timeout -s KILL 8 /bin/busybox ping -n -c 1 -W 1 " + name + " 2>&1); "
+-    query += "printf 'probe_executed=1;exit=%s;output=' \"$?\"; printf '%s' \"$resolver_text\" | /mnt/m04/busybox head -c 640 | /mnt/m04/busybox base64; "
++    query += "resolver_text=$(/run/m04-media/busybox timeout -s KILL 8 /bin/busybox ping -n -c 1 -W 1 " + name + " 2>&1); "
++    query += "printf 'probe_executed=1;exit=%s;output=' \"$?\"; printf '%s' \"$resolver_text\" | /run/m04-media/busybox head -c 640 | /run/m04-media/busybox base64; "
+     query += "printf ';'; else printf 'probe_executed=0;'; fi"
+     commands = (identity, ownership, query)
+     if any(not command.isascii() or len(command) > 800 for command in commands):
+@@ -432,7 +432,7 @@
+             observed = origin.framed_probe(vga, "printf 'binary='; sha256sum /usr/bin/aegis | cut -d ' ' -f 1; printf ';tty='; tty; printf ';'")
+             check(observed.get('binary') == before['controller'] and observed.get('tty') == '/dev/tty1',
+                   'Authenticated VGA shell observes the exact frozen controller executable')
+-            setup = 'mkdir -p /mnt/m04 /run/m04; mount -t iso9660 -o ro,nodev,nosuid /dev/sr1 /mnt/m04 && '
++            setup = 'mkdir -p /run/m04-media /run/m04; mount -t iso9660 -o ro,nodev,nosuid /dev/sr1 /run/m04-media && '
+             setup += "printf 'AEGIS_M04_%s\\n' MEDIA_READY\n"
+             vga.type(setup)
+             vga.wait(lambda t: 'AEGIS_M04_MEDIA_READY' in t, 'authenticated read-only diagnostic media')
+@@ -513,7 +513,7 @@
+                                     command_deadline_seconds=8, console_observation_deadline_seconds=25,
+                                     console_observation_deadline_scope='per framed command, after keyboard input',
+                                     host_elapsed_scope='prerequisite observations, keyboard input and query; not DNS latency',
+-                                    deadline_wrapper='/mnt/m04/busybox timeout; existing pinned diagnostic helper',
++                                    deadline_wrapper='/run/m04-media/busybox timeout; existing pinned diagnostic helper',
+                                     expected_binary_sha256=PRODUCT_BUSYBOX_SHA256['source'])
+                     if source_resolver_guards_pass(observed) and observed.get('probe_executed') == '1':
+                         text = base64.b64decode(observed.get('output', ''), validate=True).decode(errors='replace')
+@@ -596,13 +596,13 @@
+             check(same_receipt and remaining >= 45,
+                   'The exact topology transaction retains a bounded window for real product UDP DNS and peer cleanup')
+             before_peer_packet = arp.read_arp(pcap_path)['complete_packets']
+-            command = 'sh /mnt/m04/product-dns-peer.sh ' + shlex.quote(record_name) + ' 198.51.100.42 60 ' + str(pending['deadline'])
++            command = 'sh /run/m04-media/product-dns-peer.sh ' + shlex.quote(record_name) + ' 198.51.100.42 60 ' + str(pending['deadline'])
+             command += " > /run/m04/product-dns-peer.log 2>&1; result=$?; printf 'AEGIS_PRODUCT_DNS_%s%s\\n' RESULT \"$result\"\n"
+             vga.type(command)
+             completed = vga.wait(lambda t: re.search(r'AEGIS_PRODUCT_DNS_RESULT([0-9]{1,3})', t),
+                                  'bounded UDP DNS through the actual product LAN bridge', timeout=40)
+             tail = origin.framed_probe(vga,
+-                "printf 'tail='; /mnt/m04/busybox tail -c 900 /run/m04/product-dns-peer.log | /mnt/m04/busybox base64; printf ';'")
++                "printf 'tail='; /run/m04-media/busybox tail -c 900 /run/m04/product-dns-peer.log | /run/m04-media/busybox base64; printf ';'")
+             peer_log = base64.b64decode(tail.get('tail', ''), validate=True).decode(errors='replace')
+             (output / 'product-dns-peer.log').write_text(helpers.sanitized(peer_log, private_values))
+             check(completed.group(1) == '0' and 'AEGIS_PRODUCT_DNS_PEER_PASS' in peer_log,
+@@ -682,13 +682,13 @@
+                   'Explicit server disable clears retained pools and does not resurrect DHCP during restart')
+ 
+             phase('Running native packet, DNS cache and DHCP wire checks in a child guest namespace')
+-            native = '/usr/sbin/ip netns add m04-native; (/usr/sbin/ip netns exec m04-native env AEGIS_SERVICES_FIXTURES=/mnt/m04/fixtures '
+-            native += 'AEGIS_SERVICES_PROBE=/mnt/m04/services-probe AEGIS_TEST_BUSYBOX=/mnt/m04/busybox '
+-            native += 'sh /mnt/m04/services-m04-selftest.sh > /run/m04/native.log 2>&1; echo $? >/run/m04/status.tmp; '
++            native = '/usr/sbin/ip netns add m04-native; (/usr/sbin/ip netns exec m04-native env AEGIS_SERVICES_FIXTURES=/run/m04-media/fixtures '
++            native += 'AEGIS_SERVICES_PROBE=/run/m04-media/services-probe AEGIS_TEST_BUSYBOX=/run/m04-media/busybox '
++            native += 'sh /run/m04-media/services-m04-selftest.sh > /run/m04/native.log 2>&1; echo $? >/run/m04/status.tmp; '
+             native += 'mv /run/m04/status.tmp /run/m04/status; '
+             native += '/usr/sbin/ip netns del m04-native) & '
+             native += 'nft insert rule inet aegis input iifname lan0 ip saddr 192.168.77.254 tcp dport 18081 accept; '
+-            native += '/mnt/m04/busybox httpd -p 18081 -h /run/m04\n'
++            native += '/run/m04-media/busybox httpd -p 18081 -h /run/m04\n'
+             native_started = True
+             vga.type(native)
+             deadline, progress = time.monotonic() + 240, time.monotonic() + 20
+@@ -772,9 +772,9 @@
+                       and not actual['dnsmasq']['enabled'],
+                       'S40 starts the dedicated loopback resolver when LAN DNS and DHCP are disabled')
+                 local = origin.framed_probe(vga,
+-                    '/mnt/m04/dns-query-probe 127.0.0.1 ' + shlex.quote(record_name)
++                    '/run/m04-media/dns-query-probe 127.0.0.1 ' + shlex.quote(record_name)
+                     + ' 198.51.100.42 60 >/run/m04/core-local-dns.log 2>&1; '
+-                    "printf 'exit=%s;resolver=' \"$?\"; cat /etc/resolv.conf | /mnt/m04/busybox base64; printf ';'")
++                    "printf 'exit=%s;resolver=' \"$?\"; cat /etc/resolv.conf | /run/m04-media/busybox base64; printf ';'")
+                 check(local.get('exit') == '0'
+                       and base64.b64decode(local.get('resolver', ''), validate=True) == b'nameserver 127.0.0.1\n',
+                       'Dedicated resolver answers a real loopback DNS query and system resolver configuration is explicit')
+@@ -800,7 +800,7 @@
+                 check(dns_a_tcp(dns_port, record_name)[0]['address'] == '198.51.100.42',
+                       'LAN-only DNS mode serves the physical LAN after supervised restart')
+                 local = origin.framed_probe(vga,
+-                    '/mnt/m04/dns-query-probe --expect-loopback-unavailable ' + shlex.quote(record_name)
++                    '/run/m04-media/dns-query-probe --expect-loopback-unavailable ' + shlex.quote(record_name)
+                     + ' >/run/m04/core-local-dns.log 2>&1; '
+                     "printf 'exit=%s;marker=' \"$?\"; grep -c '^DNS_LOOPBACK_UNAVAILABLE_PASS' /run/m04/core-local-dns.log; printf ';'")
+                 check(local.get('exit') == '0' and local.get('marker') == '1'
+@@ -843,8 +843,8 @@
+                 def core_native(label, script, env_text, marker):
+                     phase('Running isolated core packet qualification: ' + label)
+                     command = 'rm -f /run/m04/core-' + label + '.status; /usr/sbin/ip netns add m05-' + label + ' && '
+-                    command += '(/usr/sbin/ip netns exec m05-' + label + ' env AEGIS_TEST_BUSYBOX=/mnt/m04/busybox ' + env_text
+-                    command += ' sh /mnt/m04/' + script + ' >/run/m04/core-' + label + '.log 2>&1; '
++                    command += '(/usr/sbin/ip netns exec m05-' + label + ' env AEGIS_TEST_BUSYBOX=/run/m04-media/busybox ' + env_text
++                    command += ' sh /run/m04-media/' + script + ' >/run/m04/core-' + label + '.log 2>&1; '
+                     command += 'echo $? >/run/m04/core-' + label + '.tmp; mv /run/m04/core-' + label + '.tmp /run/m04/core-' + label + '.status; '
+                     command += '/usr/sbin/ip netns del m05-' + label + ') & '
+                     command += 'nft insert rule inet aegis input iifname lan0 ip saddr 192.168.77.254 tcp dport 18081 accept\n'
+@@ -884,11 +884,11 @@
+                     'AEGIS_CORE_VLAN_RULES=/run/m05-product-bridge-vlan.nft', 'AEGIS_CORE_M05_NETWORK_PASS')
+                 check(report['observations'].get('core_admission_source_hash_matched') is True, 'Access-port packet fixture binds to the exact product-generated admission rules')
+                 core_native('services', 'core-m05-services-selftest.sh',
+-                    'AEGIS_CORE_SERVICES_PROBE=/mnt/m04/core-services-probe AEGIS_CORE_SERVICES_FIXTURES=/mnt/m04/fixtures',
++                    'AEGIS_CORE_SERVICES_PROBE=/run/m04-media/core-services-probe AEGIS_CORE_SERVICES_FIXTURES=/run/m04-media/fixtures',
+                     'AEGIS_CORE_M05_SERVICES_PASS')
+                 core_native('inspection', 'core-m05-inspection-selftest.sh', '', 'AEGIS_CORE_M05_INSPECTION_PASS')
+                 inspection6 = core_native('inspection6', 'core-m05-inspection-selftest.sh',
+-                    'AEGIS_INSPECTION_FAMILY=ipv6 AEGIS_INSPECTION_FIXTURES=/mnt/m04/inspection6',
++                    'AEGIS_INSPECTION_FAMILY=ipv6 AEGIS_INSPECTION_FIXTURES=/run/m04-media/inspection6',
+                     'AEGIS_CORE_M05_INSPECTION_PASS')
+                 check(re.findall(r'^AEGIS_INSPECTION_FAMILY=ipv6$', inspection6, re.MULTILINE) == ['AEGIS_INSPECTION_FAMILY=ipv6'],
+                       'The separate IPv6 inspection receipt identifies its actual selected packet family')
+@@ -915,8 +915,8 @@
+                                '/run/m04/product-dns-peer.log']:
+                     try:
+                         tail = origin.framed_probe(vga,
+-                            "printf 'tail='; /mnt/m04/busybox tail -c 900 " + source
+-                            + " 2>/dev/null | /mnt/m04/busybox base64; printf ';'")
++                            "printf 'tail='; /run/m04-media/busybox tail -c 900 " + source
++                            + " 2>/dev/null | /run/m04-media/busybox base64; printf ';'")
+                         text = base64.b64decode(tail.get('tail', ''), validate=True).decode(errors='replace')
+                         (output / ('failure-' + Path(source).name + '.txt')).write_text(helpers.sanitized(text, private_values))
+                     except Exception as capture_error:
+@@ -931,7 +931,7 @@
+                 if vga is not None and not (output / 'native-services.log').exists():
+                     try:
+                         tail = origin.framed_probe(vga,
+-                            "printf 'tail='; /mnt/m04/busybox tail -c 900 /run/m04/native.log | /mnt/m04/busybox base64; printf ';'")
++                            "printf 'tail='; /run/m04-media/busybox tail -c 900 /run/m04/native.log | /run/m04-media/busybox base64; printf ';'")
+                         log = base64.b64decode(tail.get('tail', ''), validate=True).decode(errors='replace')
+                         (output / 'native-services-tail.log').write_text(helpers.sanitized(log, private_values))
+                     except Exception:

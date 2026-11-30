@@ -1,0 +1,111 @@
+{
+  "release": "0.5.0",
+  "status": "checkpoint; final qualification interrupted",
+  "recorded_utc": "2026-11-25T04:32:17.829890+00:00",
+  "reason": "The pending wait was canceled, and the execution session subsequently returned Unknown process id. The source report has no completed outcome; no installer jobs began in this final driver run.",
+  "qualification_completed": false,
+  "engineering": {
+    "completed": true,
+    "workflow_checks": 60,
+    "native_fixture_assertions": {
+      "legacy_services": 70,
+      "network": 69,
+      "services": 52,
+      "inspection": 32
+    },
+    "inputs_unchanged": true
+  },
+  "source": {
+    "completed": false,
+    "recorded_workflow_passes": 32,
+    "final_outcome": "unavailable; interrupted before native fixture result"
+  },
+  "engineering_installer_bios": {
+    "started_in_final_driver": false,
+    "completed": false
+  },
+  "source_installer_uefi": {
+    "started_in_final_driver": false,
+    "completed": false
+  },
+  "records": [
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/engineering/services-topology-results.json",
+      "bytes": 17683,
+      "sha256": "02fd22f25b2f9a2348d17d13ed946d6e3396fa0c7cb6b29188a7cfbd135839be"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/engineering/native-services.log",
+      "bytes": 9489,
+      "sha256": "005262dd1b87467a412219b6ac3241c1a203ca082f6f09b3540a50ec166177d6"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/engineering/native-status.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/engineering/core-network.log",
+      "bytes": 18608,
+      "sha256": "6cd16b2e66d55b424ca8db95bcaf9afa951ea75e62c1458c143af777ccdbc368"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/engineering/core-services.log",
+      "bytes": 8535,
+      "sha256": "34b6de59d2754fa94f81836629d4d466074d35609c75622a64eb40226accf861"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/engineering/core-inspection.log",
+      "bytes": 4337,
+      "sha256": "e98679c2c96f21fd778ef791c968389580dc118e10edf18217324182b3167e71"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/engineering/product-dns-peer.log",
+      "bytes": 491,
+      "sha256": "d19cde38af36a018cf291d796e38ade77d9a8ffc3596751fcf3ef9527ad7dda7"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/engineering/arp-headers.json",
+      "bytes": 21181,
+      "sha256": "d6fb372a1b3b0bc1a1f1a8a68c97db7c760800087ecfdbfa085c040db6744abc"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/source-interrupted/services-topology-results.json",
+      "bytes": 13640,
+      "sha256": "e0298e034c5e9801a77f46766932d75d62326f6c6c4196c06d31d942e816e558"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/source-interrupted/product-dns-peer.log",
+      "bytes": 491,
+      "sha256": "e4a2b20926d78ca3b9af04b61f46542e9a30d7e9cff3b9ad0d0473b493da7fd2"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/source-interrupted/execution.log",
+      "bytes": 3204,
+      "sha256": "ff08b3d1e2be362389b159eb91a726e7f437dcc13f3101e05f22c9812ca12828"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/driver-execution.json",
+      "bytes": 4734,
+      "sha256": "d9daf1cfb08fb710de1fcb559ae22777b39a27f15a0f850b99702f3ff0a8eeea"
+    },
+    {
+      "path": "docs/validation/history/m05-interrupted-qualification/driver.log",
+      "bytes": 141,
+      "sha256": "e9ada5047bf8d6c092a0e068e5eabc5973d610e88c2cbc0fa2f513b3855dc26f"
+    }
+  ],
+  "excluded": [
+    "raw guest packet captures",
+    "disposable disks",
+    "screenshots",
+    "runtime credentials",
+    "diagnostic media"
+  ],
+  "resume_requirements": [
+    "Complete the source native gate against frozen inputs.",
+    "Complete engineering BIOS installation with state/topology/core and legacy-media preservation.",
+    "Complete source UEFI installation with state/topology/core.",
+    "Publish only fully passing final evidence; retain this interrupted record."
+  ]
+}

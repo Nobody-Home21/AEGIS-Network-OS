@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "profile": "engineering",
+  "inputs": {
+    "iso": "88d4ac9135863d50dac41617f0a89d84a3aa9ee69b9b01328bd94933bccbddc0",
+    "controller": "9fd0175fbe0853078d1d5e9d55c61a31ea8739eeb6557aeb768e3b8e67b7c4fe",
+    "harness": "83a68f94df38cd22f39b0743e2e55fc9556bc69623803a358911150a5fafe01b",
+    "vga_helpers": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "console_helpers": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809",
+    "network_helpers": "a134ec1b9e1dedc7871cabc0a041045dacaa9f04972f126e0870d0858b4bc66e",
+    "services_probe_source": "8b022c956571b8308514539c83240338e00ce840f637ae65783c4563f4575ae2",
+    "busybox": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "services-probe": "c94ac4539544d1a44e90998cb1b475c44bfb029de89171cd42358de861be635d",
+    "services-m04-selftest.sh": "61345302f8e311428db73fd7131fe27455e01f7a58475a8d6eed5e6c6c6cf90b",
+    "dns-query-probe": "09d8d2c9c6e627a55af5aa815caf38160effe37f11c45f19fda8645976543ed6",
+    "product-dns-peer.sh": "4747ac69c14f4de52c4b4d534fe793d048d1b4f3e8621350b465594183d4bb6a",
+    "fixtures/07-services-protocols.json": "2f1074ecc8639d5e9f0cbb766fd9ea068d96f76b5aa948d362565078a9beb21e",
+    "fixtures/07-services-protocols.nft": "81132207e2305cdc7649335f3525fc4bb661820141b5c0919350a8c7b0f8abed",
+    "fixtures/07-services-protocols.dnsmasq.conf": "5d3fcea212f1edd3bddeb5ca79d6295c2916942c5ddff217093250d012f7688c",
+    "fixtures/07-services-protocols.actions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "dns_query_probe_source": "ef1fe3c262a140c450604c7f0ccf9ba25589b2ca2c91d99df2adb0250c7a93a9"
+  },
+  "checks": [
+    {
+      "test": "Default boot visibly reaches local VGA login without a serial console",
+      "result": "PASS"
+    },
+    {
+      "test": "Frozen 0.4.0 controller serves automatic LAN HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Default WAN cannot establish a management TLS session",
+      "result": "PASS"
+    },
+    {
+      "test": "Diskless runtime reports nonpersistent storage",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA shell observes the exact frozen controller executable",
+      "result": "PASS"
+    },
+    {
+      "test": "Native DNS/DHCP/cache/protocol/range/redirect packet assertions pass under this exact kernel",
+      "result": "FAIL"
+    }
+  ],
+  "observations": {},
+  "serial_device": false,
+  "writable_disk": false,
+  "startup_keyboard_input": false,
+  "host_network_changes": false,
+  "failure": "Native DNS/DHCP/cache/protocol/range/redirect packet assertions pass under this exact kernel",
+  "phase": "Running native packet, DNS cache and DHCP wire checks in a child guest namespace",
+  "suricata_nfqueue_exercised": false,
+  "logical_rename_exercised": false,
+  "automatic_deadline_rollback_exercised": false,
+  "topology_cold_boot_exercised": false,
+  "external_product_dns_transport": "tcp",
+  "host_forwarded_udp_qualified": false,
+  "host_forwarded_udp_note": "Earlier frozen-image diagnostics returned correct guest-local DNS but timed out through libslirp UDP forwarding; preserved separately as a transport limitation.",
+  "completed": false,
+  "inputs_unchanged": true,
+  "success": false,
+  "passed": 5,
+  "scope": "Diagnostic only on candidate1 ISO; immutable child-namespace native service/protocol fixture. Not qualification of candidate2 or Suricata/NFQUEUE efficacy.",
+  "diagnostic_only": true,
+  "release_qualification": false,
+  "image_candidate": 1,
+  "record_class": "Unsuccessful pre-release native diagnostic; not final qualification",
+  "retained_native_log": "m04-prerelease-lease-path.log",
+  "retained_native_log_sha256": "5ff9e6754fb469354713498a33f5dc25b4a6b14578ee268e0e2b650c3b581cf8",
+  "native_passed_before_failure": 66
+}

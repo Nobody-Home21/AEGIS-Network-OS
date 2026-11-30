@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--release",
+    "--test",
+    "utm_policy_integration",
+    "--",
+    "--test-threads=1"
+  ],
+  "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "utm_policy_integration",
+  "seconds": 81.193,
+  "stderr": {
+    "bytes": 308,
+    "mode": 420,
+    "mtime_ns": 1795618145152234427,
+    "path": "utm_policy_integration.stderr.log",
+    "sha256": "fc69235a0df8453441452848ec9ebd8489ad29f3341f991c47716fb2c8028c77"
+  },
+  "stdout": {
+    "bytes": 950,
+    "mode": 420,
+    "mtime_ns": 1795618145178797957,
+    "path": "utm_policy_integration.stdout.log",
+    "sha256": "0bc9cac3f77b04b2ccf297cab1a22b82299233f8da14058b0247960ede97e1a2"
+  }
+}

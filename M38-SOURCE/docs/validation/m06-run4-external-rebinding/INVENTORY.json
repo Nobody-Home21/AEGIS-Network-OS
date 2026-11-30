@@ -1,0 +1,781 @@
+{
+  "changed_scope_requiring_fresh_native_proof": "Native Advanced empty-list DHCPv6 DNS and RA RDNSS default/suppression coverage, plus final compiled library identity.",
+  "compiled_or_native_execution": false,
+  "components": [
+    {
+      "action_after_final_inputs": "Supply actual completed run4 directory, manifest and controller; retain full source/archive/PASS checks and exactly three allowed runtime paths. Earlier preparation hashes are historical; the release-isolation review binds the current wrapper.",
+      "component": "Image11 assembly",
+      "executable_inputs": [
+        {
+          "argument_names": [
+            "--check-only",
+            "--controller-sha256",
+            "--execute",
+            "--output",
+            "--source-dir",
+            "--source-manifest-sha256"
+          ],
+          "bytes": 25030,
+          "mode": 420,
+          "mtime_ns": 1795619795487705682,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+          "sha256": "d284257066f8a190dfac86dda3e06dc4bc193cd556d41b9f9f28c1e1bc6e3d4e"
+        }
+      ],
+      "historical_plans_and_reviews": [
+        {
+          "bytes": 4716,
+          "mode": 420,
+          "mtime_ns": 1795613272851511471,
+          "path": "docs/validation/m06-image11-preparation/PREPARATION.json",
+          "sha256": "16f7dba6c1a17758c2621dc67cc105d309a7a53c6ed6941d98ed661935a314c1"
+        },
+        {
+          "bytes": 2012,
+          "mode": 420,
+          "mtime_ns": 1795617443986981159,
+          "path": "docs/validation/m06-image11-preparation/FAMILY-DELTA-REVIEW.json",
+          "sha256": "184f5146006d7a77d7497585c0aa28745dc96e5ecdebdc4d721ff20f5549f23e"
+        },
+        {
+          "bytes": 4509,
+          "mode": 420,
+          "mtime_ns": 1795619970816454496,
+          "path": "docs/validation/m06-engineering-release-isolation/INDEPENDENT-REVIEW.json",
+          "sha256": "fae32c53fd28d3708561451e0a640246315e8784e277447067c57e52a5b403e0"
+        }
+      ],
+      "owner": "qualification_review"
+    },
+    {
+      "action_after_final_inputs": "Derive fresh base/601/602 only from the actual image11 manifest and final controller, retaining protected engineering11 versions and public-only trust. Preserve the old preparation describing the earlier wrapper.",
+      "component": "QA11 construction",
+      "executable_inputs": [
+        {
+          "argument_names": [
+            "--controller-sha256",
+            "--execute",
+            "--image-manifest-sha256"
+          ],
+          "bytes": 10169,
+          "mode": 493,
+          "mtime_ns": 1795619795819709623,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-image11-preparation/derive-final11-qa.py",
+          "sha256": "5e0bd2072eee7c34932963383d85e3f59d3de0367f376e932069f88fe37c6524"
+        }
+      ],
+      "historical_plans_and_reviews": [
+        {
+          "bytes": 1009,
+          "mode": 420,
+          "mtime_ns": 1795618832055765333,
+          "path": "docs/validation/m06-image11-preparation/QA11-DERIVER-PREPARATION.json",
+          "sha256": "05e4248abe2ea8102d61012d443625453c192a4a8b6bb3a803a1d6e91e5727e4"
+        }
+      ],
+      "owner": "qualification_review"
+    },
+    {
+      "action_after_final_inputs": "Create new plan revisions, reconcile actual run4 harness lists and all preserved release ELFs, regenerate granular export and expected-controller, then build/read back fresh media. Record the new native Advanced DNS case and final test source hashes. Do not inherit old case counts or outcomes.",
+      "component": "Native batch and Advanced media",
+      "executable_inputs": [
+        {
+          "argument_names": [
+            "--expected-controller-sha256",
+            "--media-directory",
+            "--source-run",
+            "--staging"
+          ],
+          "bytes": 13313,
+          "mode": 420,
+          "mtime_ns": 1795614514533520257,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-native-media-candidate11/prepare.py",
+          "sha256": "c9b5239443c702c64bd54c396462e0e639aad8d6f6fc0e3d61e0f37fb18a1c02"
+        }
+      ],
+      "historical_plans_and_reviews": [
+        {
+          "bytes": 16347,
+          "mode": 420,
+          "mtime_ns": 1795618437520494320,
+          "path": "docs/validation/m06-native-media-candidate11/REBUILD-PLAN.json",
+          "sha256": "75de1ee14e4abd1f802df54a0c7ec5e7637b0f4bf60362d24fe06a9fba63b79e"
+        },
+        {
+          "bytes": 40013,
+          "mode": 420,
+          "mtime_ns": 1795618437523256393,
+          "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN.json",
+          "sha256": "809dd18cfacc7b9683d814c4aba3061d77a9f2d43e8713942bb07c87ec341dcc"
+        },
+        {
+          "bytes": 6594,
+          "mode": 420,
+          "mtime_ns": 1795619032297475628,
+          "path": "docs/validation/m06-native-media-candidate11/PLAN-READINESS.json",
+          "sha256": "91b2cc025e70b735677f30fdd9471e47da7dbc9e40e7cd279365cd378a21c145"
+        }
+      ],
+      "owner": "geo_qos_implementation"
+    },
+    {
+      "action_after_final_inputs": "Retain the run1/provisional-controller plan; create a new actual run4/image11 binding using all three newly qualified ELFs, final expected hashes, exact current wrappers and unchanged complete signed CVDs. Preserve the supervisor-first order and every separate selector.",
+      "component": "Shared UTM/coexistence/SSH media",
+      "executable_inputs": [],
+      "historical_plans_and_reviews": [
+        {
+          "bytes": 7586,
+          "mode": 420,
+          "mtime_ns": 1795613900136131927,
+          "path": "docs/validation/m06-native11-preparation/PLAN.json",
+          "sha256": "3326b3599d3e442d06e934bb14be291f802a8ff4cbb4f34c399268ee0c5617af"
+        }
+      ],
+      "owner": "proxy_tls_review"
+    },
+    {
+      "action_after_final_inputs": "Use fresh run4/source/image bindings and unchanged helper identity. Retain all original core assertions plus separate family observations. Verify seven full CLI goldens against the final controller before guest execution.",
+      "component": "Core and actual S40 family lifecycle",
+      "executable_inputs": [
+        {
+          "argument_names": [
+            "--binding-dir",
+            "--check-only",
+            "--execute",
+            "--helper-sha256",
+            "--image-dir",
+            "--image-manifest-sha256",
+            "--source-dir",
+            "--source-manifest-sha256"
+          ],
+          "bytes": 15631,
+          "mode": 420,
+          "mtime_ns": 1795619572279848718,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-managed-family-lifecycle-supplement/run-managed-family-core.py",
+          "sha256": "570373568c85b042d98a2359455ccb135c188e492af108c004817ffe761d8973"
+        },
+        {
+          "argument_names": [],
+          "bytes": 30127,
+          "mode": 420,
+          "mtime_ns": 1795619572277624552,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-managed-family-lifecycle-supplement/managed-family-lifecycle.py",
+          "sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf"
+        }
+      ],
+      "historical_plans_and_reviews": [
+        {
+          "bytes": 5050,
+          "mode": 420,
+          "mtime_ns": 1795619583050777656,
+          "path": "docs/validation/m06-managed-family-lifecycle-supplement/PREPARATION.json",
+          "sha256": "f012f2b09a6ed0acadec6350606e3a9b1d69c29e6482f77713dfb82f6a771360"
+        }
+      ],
+      "owner": "qualification_review"
+    },
+    {
+      "action_after_final_inputs": "Bind final run4 and actual image11 in new execution receipts. Keep exact old image10 and old0.4 identities as intentional test inputs; retain both mismatch directions, all four added optical boots and full same-inode disk comparison.",
+      "component": "Two-way engineering optical isolation",
+      "executable_inputs": [
+        {
+          "argument_names": [
+            "--binding-dir",
+            "--check-only",
+            "--controller-sha256",
+            "--execute",
+            "--helper-sha256",
+            "--image-dir",
+            "--image-manifest-sha256",
+            "--source-dir",
+            "--source-manifest-sha256"
+          ],
+          "bytes": 19582,
+          "mode": 420,
+          "mtime_ns": 1795620576831389618,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-engineering-optical-supplement/revision2/run-installer-optical-isolation.py",
+          "sha256": "ded0aa206d7cb5f215749b7d3fce4beb17cbbbd05a53d2a0372117a76f1d1c80"
+        },
+        {
+          "argument_names": [],
+          "bytes": 24168,
+          "mode": 420,
+          "mtime_ns": 1795620576830939042,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-engineering-optical-supplement/revision2/optical-isolation.py",
+          "sha256": "55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986"
+        }
+      ],
+      "historical_plans_and_reviews": [
+        {
+          "bytes": 4715,
+          "mode": 420,
+          "mtime_ns": 1795620436404183470,
+          "path": "docs/validation/m06-engineering-optical-supplement/PREPARATION.json",
+          "sha256": "f68752f8c1dbdd09cf82b48cc396d796c2bd3c19c83f9cac20608115cf43aee3"
+        },
+        {
+          "bytes": 2333,
+          "mode": 420,
+          "mtime_ns": 1795620576833032442,
+          "path": "docs/validation/m06-engineering-optical-supplement/revision2/PREPARATION.json",
+          "sha256": "e6499a41a7acfadb2b5921f97bf669c39bf13e2dfae1f11734d41e238cc208e9"
+        },
+        {
+          "bytes": 5869,
+          "mode": 420,
+          "mtime_ns": 1795620756002466742,
+          "path": "docs/validation/m06-engineering-optical-supplement/revision2/INDEPENDENT-REVIEW.json",
+          "sha256": "b1af28d2f32a8180c70ef020c069f604fe808a4f021b744bde55231a37f0ec01"
+        }
+      ],
+      "owner": "qualification_review"
+    },
+    {
+      "action_after_final_inputs": "Write a new preparation/execution binding after independent review and final run4 identity. Keep exact original callbacks once, both firmware profiles, the existing cold boot and separate family observations; no protocol claim. Explicit fixture DNS leaves this helper behavior unchanged.",
+      "component": "Installed family persistence",
+      "executable_inputs": [
+        {
+          "argument_names": [
+            "--binding-dir",
+            "--check-only",
+            "--controller-sha256",
+            "--execute",
+            "--family-helper-sha256",
+            "--helper-sha256",
+            "--image-dir",
+            "--image-manifest-sha256",
+            "--source-dir",
+            "--source-manifest-sha256"
+          ],
+          "bytes": 11249,
+          "mode": 420,
+          "mtime_ns": 1795621149435408386,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py",
+          "sha256": "65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe"
+        },
+        {
+          "argument_names": [],
+          "bytes": 29539,
+          "mode": 420,
+          "mtime_ns": 1795621117067009222,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-installed-family-persistence/installed-family-persistence.py",
+          "sha256": "9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81"
+        }
+      ],
+      "historical_plans_and_reviews": [
+        {
+          "bytes": 4180,
+          "mode": 420,
+          "mtime_ns": 1795621316890298023,
+          "path": "docs/validation/m06-installed-family-persistence/PREPARATION.json",
+          "sha256": "d6aff23a03f92a726c4bf498718259177db565dfc7b10fea74284bd31706c572"
+        },
+        {
+          "bytes": 16709,
+          "mode": 420,
+          "mtime_ns": 1795621316833512716,
+          "path": "docs/validation/m06-installed-family-persistence/SOURCE-UNCHANGED.json",
+          "sha256": "9646dac923cdba63fd652c11ed03a8f3760ba6a6232e0f6e590989db7acf42e8"
+        }
+      ],
+      "owner": "qualification_review"
+    },
+    {
+      "action_after_final_inputs": "Preserve this plan; create a new revision replacing old source/manifest/controller and pending image placeholder only with actual final artifacts. Verify every bound lightweight input and exact QA11 derivatives. All six gates remain pending.",
+      "component": "Six-gate lifecycle queue",
+      "executable_inputs": [],
+      "historical_plans_and_reviews": [
+        {
+          "bytes": 18862,
+          "mode": 420,
+          "mtime_ns": 1795621459962847181,
+          "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json",
+          "sha256": "af1c95748a2cde224ff92d0cc6d7f9c52b5b5ae0cc1836ab3b325276f3feb99b"
+        }
+      ],
+      "owner": "qualification_review"
+    },
+    {
+      "action_after_final_inputs": "Use actual image11/QA11 payloads and the final frozen harness bytes. Retain every existing assertion, BIOS/UEFI pair, synthetic credential value/tombstone check and scope limit.",
+      "component": "Immutable root and QA restore execution",
+      "executable_inputs": [
+        {
+          "argument_names": [
+            "--output",
+            "--payload-dir",
+            "--tool-root"
+          ],
+          "bytes": 8142,
+          "mode": 493,
+          "mtime_ns": 1795593591795749216,
+          "old_run_literal_matches": [],
+          "path": "appliance/validation/squashfs-rejection-check.py",
+          "sha256": "c70ec932a8b905fd4cb1cbfb3b1f042d648d17a423a96b90bcdff49a91d13a33"
+        },
+        {
+          "argument_names": [
+            "--disk-size-mib",
+            "--firmware",
+            "--geo-csv",
+            "--image-dir",
+            "--initial-credentials-only",
+            "--initial-topology-only",
+            "--initramfs",
+            "--iso",
+            "--legacy-iso",
+            "--memory-mib",
+            "--output",
+            "--rootfs",
+            "--ssh-client-root",
+            "--ssh-library-root",
+            "--tool-root",
+            "--vcpus",
+            "--verify-core",
+            "--verify-extensions",
+            "--verify-ssh",
+            "--verify-state",
+            "--verify-topology"
+          ],
+          "bytes": 86518,
+          "mode": 493,
+          "mtime_ns": 1795599834533203496,
+          "old_run_literal_matches": [],
+          "path": "appliance/validation/installer-boot-check.py",
+          "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+        },
+        {
+          "argument_names": [
+            "--firmware",
+            "--image-dir",
+            "--initramfs",
+            "--invalid-candidate-dir",
+            "--iso",
+            "--kernel",
+            "--memory-mib",
+            "--output",
+            "--report-prefix",
+            "--rootfs",
+            "--signing-key",
+            "--ssh-client-root",
+            "--ssh-library-root",
+            "--tool-root",
+            "--valid-candidate-dir",
+            "--verify-extension-restore"
+          ],
+          "bytes": 40728,
+          "mode": 493,
+          "mtime_ns": 1795612783537142998,
+          "old_run_literal_matches": [],
+          "path": "appliance/validation/update-lifecycle-check.py",
+          "sha256": "929767b7782ac356b863c30d6c759785b62e8ae3be209eb16e012f0f5a744f17"
+        },
+        {
+          "argument_names": [],
+          "bytes": 40354,
+          "mode": 420,
+          "mtime_ns": 1795612892698434288,
+          "old_run_literal_matches": [],
+          "path": "appliance/validation/restore-extension-fixture.py",
+          "sha256": "d10bc9633a6b824dc5f50e52b6534686f70f981e01700236c73b7d86119f4e04"
+        }
+      ],
+      "historical_plans_and_reviews": [],
+      "owner": "qualification_review"
+    },
+    {
+      "action_after_final_inputs": "Execute into a fresh output against the actual run4 frozen manifest; report observed registered methods, namespace controls and SquashFS checks. Earlier 138/219/4 results remain tied to their original source snapshot.",
+      "component": "Python regression gate",
+      "executable_inputs": [
+        {
+          "argument_names": [
+            "--execute",
+            "--frozen-inputs",
+            "--output",
+            "--repo",
+            "--tool-root"
+          ],
+          "bytes": 9444,
+          "mode": 420,
+          "mtime_ns": 1795613885438798218,
+          "old_run_literal_matches": [],
+          "path": "docs/validation/m06-python-candidate10/run-final-python-regressions.py",
+          "sha256": "754fe7b5a75dd0523f018f1d2cb04547fb217abf6a4c12fa77875bc1def9f899"
+        }
+      ],
+      "historical_plans_and_reviews": [],
+      "owner": "qualification_review"
+    }
+  ],
+  "core_cli_comparison_inputs": {
+    "historical_generator_may_be_rerun_unchanged": false,
+    "inputs": [
+      {
+        "bytes": 17308,
+        "mode": 420,
+        "mtime_ns": 1795603300472106269,
+        "path": "appliance/validation/fixtures/core-cli-composite/GENERATION.json",
+        "sha256": "f262287e3b867c3f945750eed194fd61b47e7314ce4f12131f1fdd167b2fc733"
+      },
+      {
+        "bytes": 8106,
+        "mode": 420,
+        "mtime_ns": 1795603263309405977,
+        "path": "docs/validation/m06-core-composite-generation/generator-as-used.py",
+        "sha256": "268818294bda952fff632b7883f7d00c854cfd5fb47decfb780cf6260ea892ee"
+      },
+      {
+        "bytes": 3031,
+        "mode": 420,
+        "mtime_ns": 1795603263298028863,
+        "path": "appliance/validation/fixtures/core-cli-composite/ipv4/01-default.nft",
+        "sha256": "035242ca6ae8812c64b657fd2545f294f81bfb08bb29acbf2185884d281bd2d7"
+      },
+      {
+        "bytes": 5150,
+        "mode": 420,
+        "mtime_ns": 1795603263298090225,
+        "path": "appliance/validation/fixtures/core-cli-composite/ipv4/03-features-ips-closed.nft",
+        "sha256": "7c05f7c592d6fb2bcedc7da3be1d8e4ac2fafbba96d78bbf43f7708b6e3a3250"
+      },
+      {
+        "bytes": 5164,
+        "mode": 420,
+        "mtime_ns": 1795603263298174021,
+        "path": "appliance/validation/fixtures/core-cli-composite/ipv4/04-features-ips-bypass.nft",
+        "sha256": "fa4d64e14348ba072f5b403b5a97bed1333ee19ac9dfae6a9bd26e983099c0bc"
+      },
+      {
+        "bytes": 5413,
+        "mode": 420,
+        "mtime_ns": 1795603263297907832,
+        "path": "appliance/validation/fixtures/core-cli-composite/ipv4/07-services-protocols.nft",
+        "sha256": "9c40ce21fb1de33073e7a6eee772c6fd1ff996a1b144f35570d9b4dafad31a27"
+      },
+      {
+        "bytes": 2939,
+        "mode": 420,
+        "mtime_ns": 1795603263298407652,
+        "path": "appliance/validation/fixtures/core-cli-composite/ipv6/01-default.nft",
+        "sha256": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c"
+      },
+      {
+        "bytes": 3106,
+        "mode": 420,
+        "mtime_ns": 1795603263298462123,
+        "path": "appliance/validation/fixtures/core-cli-composite/ipv6/03-features-ips-closed.nft",
+        "sha256": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957"
+      },
+      {
+        "bytes": 3120,
+        "mode": 420,
+        "mtime_ns": 1795603263298513811,
+        "path": "appliance/validation/fixtures/core-cli-composite/ipv6/04-features-ips-bypass.nft",
+        "sha256": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef"
+      }
+    ],
+    "reason": "The as-used generator hardcodes controller9 and writes original repository fixtures; retain it as historical provenance.",
+    "required_followup": "Run the exact final qualified controller against all seven unchanged policies into new external output and compare complete bytes with each frozen composite. Keep child cmp assertions intact. If any differs, preserve diff and resolve a reviewed fixture/source transition before native execution; never rewrite frozen inputs silently."
+  },
+  "created_utc": "2026-11-25T15:57:32.124369+00:00",
+  "current_source_observation": {
+    "changes_since_failed_run3": [
+      {
+        "current_sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc",
+        "historical_sha256": "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7",
+        "path": "src/advanced.rs"
+      },
+      {
+        "current_sha256": "e592fb342bd8cac29e38b82243c93e28004b28cd17b9c2ba14c212f9cee7a01e",
+        "historical_sha256": "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57",
+        "path": "src/policy.rs"
+      },
+      {
+        "current_sha256": "c213f4192da89d9d57f67e2a717d4b535f19820f64474a69fcae7f616ac82701",
+        "historical_sha256": "890596c790c7a50665a16168f40f538e81037c2cdeb4ca59799886357b9b465a",
+        "path": "tests/advanced.rs"
+      },
+      {
+        "current_sha256": "bbdf7f23a95b745f0c29934944286eb9efbf1ec54002382386539ae54a0bdb6f",
+        "historical_sha256": "c88d895effdba5f84fa207cbbbcf93d2db65c881501a3185ac92415fbed10b3b",
+        "path": "tests/network/link_recovery.rs"
+      },
+      {
+        "current_sha256": "cfcec3e8c7ebcec944df35bc697b92490c8e41a41a8844d8e1c51923dce7d33e",
+        "historical_sha256": "dceaaff05b111eea85d743392f94ad1a763db1cb37a365fba60db343dff25c4a",
+        "path": "tests/provider_credentials.rs"
+      },
+      {
+        "current_sha256": "09c39ea85728b302f3fb4eb3873286dfe3b5be670468fddbc090fd05e66cbf89",
+        "historical_sha256": "8e941502c1036df30fb7d5a5e616502851049df007f259392dc9319b743b8205",
+        "path": "tests/services_independent.rs"
+      },
+      {
+        "current_sha256": "7b4d391d4e10dc1034111e72e89e4cf38b3aa66b7428b3e871ae1fd096d6f999",
+        "historical_sha256": "339a9f6a974a6ecfcad5c1632c54b089c5a7ec20ef83b4266d9e0569b4df8405",
+        "path": "web/app.js"
+      }
+    ],
+    "input_count": 343,
+    "note": "These seven authorized changes are the current focused-scope inputs, not a final run4 snapshot. The pending native DNS proposal is not applied yet.",
+    "unchanged_during_this_inventory": true
+  },
+  "historical_records_changed": false,
+  "historical_result_record": {
+    "bytes": 367356,
+    "mode": 420,
+    "mtime_ns": 1795621714339371784,
+    "path": "/tmp/aegis-source-candidate10-run3/source-results.json",
+    "sha256": "a77b6d9395a22292bfff8c93ad1bbc268f88d18c011ebba3965ac663e0b77798"
+  },
+  "historical_source_manifest": {
+    "bytes": 82075,
+    "mode": 420,
+    "mtime_ns": 1795619786736395743,
+    "path": "/tmp/aegis-source-candidate10-run3/frozen-inputs.json",
+    "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+  },
+  "historical_source_result": {
+    "all_inputs_unchanged": true,
+    "failed": 2,
+    "ignored": 20,
+    "passed": 652,
+    "result": "FAIL"
+  },
+  "image11_manifest_sha256": null,
+  "old_identity_mentions_in_preserved_plans": [
+    {
+      "line": 29,
+      "matches": [
+        "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05"
+      ],
+      "path": "docs/validation/m06-native-media-candidate11/REBUILD-PLAN.json"
+    },
+    {
+      "line": 10,
+      "matches": [
+        "890596c790c7a50665a16168f40f538e81037c2cdeb4ca59799886357b9b465a"
+      ],
+      "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN.json"
+    },
+    {
+      "line": 30,
+      "matches": [
+        "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05"
+      ],
+      "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN.json"
+    },
+    {
+      "line": 172,
+      "matches": [
+        "candidate10-run2"
+      ],
+      "path": "docs/validation/m06-native-media-candidate11/PLAN-READINESS.json"
+    },
+    {
+      "line": 22,
+      "matches": [
+        "candidate10-run1"
+      ],
+      "path": "docs/validation/m06-native11-preparation/PLAN.json"
+    },
+    {
+      "line": 31,
+      "matches": [
+        "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57"
+      ],
+      "path": "docs/validation/m06-managed-family-lifecycle-supplement/PREPARATION.json"
+    },
+    {
+      "line": 35,
+      "matches": [
+        "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7"
+      ],
+      "path": "docs/validation/m06-managed-family-lifecycle-supplement/PREPARATION.json"
+    },
+    {
+      "line": 23,
+      "matches": [
+        "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc"
+      ],
+      "path": "docs/validation/m06-engineering-optical-supplement/PREPARATION.json"
+    },
+    {
+      "line": 90,
+      "matches": [
+        "candidate10-run3"
+      ],
+      "path": "docs/validation/m06-engineering-optical-supplement/PREPARATION.json"
+    },
+    {
+      "line": 91,
+      "matches": [
+        "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+      ],
+      "path": "docs/validation/m06-engineering-optical-supplement/PREPARATION.json"
+    },
+    {
+      "line": 9,
+      "matches": [
+        "candidate10-run3"
+      ],
+      "path": "docs/validation/m06-engineering-optical-supplement/revision2/INDEPENDENT-REVIEW.json"
+    },
+    {
+      "line": 10,
+      "matches": [
+        "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+      ],
+      "path": "docs/validation/m06-engineering-optical-supplement/revision2/INDEPENDENT-REVIEW.json"
+    },
+    {
+      "line": 2,
+      "matches": [
+        "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc"
+      ],
+      "path": "docs/validation/m06-installed-family-persistence/PREPARATION.json"
+    },
+    {
+      "line": 92,
+      "matches": [
+        "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+      ],
+      "path": "docs/validation/m06-installed-family-persistence/PREPARATION.json"
+    },
+    {
+      "line": 3,
+      "matches": [
+        "candidate10-run3"
+      ],
+      "path": "docs/validation/m06-installed-family-persistence/SOURCE-UNCHANGED.json"
+    },
+    {
+      "line": 4,
+      "matches": [
+        "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+      ],
+      "path": "docs/validation/m06-installed-family-persistence/SOURCE-UNCHANGED.json"
+    },
+    {
+      "line": 69,
+      "matches": [
+        "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 92,
+      "matches": [
+        "candidate10-run3"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 94,
+      "matches": [
+        "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 110,
+      "matches": [
+        "candidate10-run3"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 160,
+      "matches": [
+        "candidate10-run3"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 162,
+      "matches": [
+        "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 164,
+      "matches": [
+        "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 217,
+      "matches": [
+        "candidate10-run3"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 219,
+      "matches": [
+        "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 221,
+      "matches": [
+        "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 355,
+      "matches": [
+        "candidate10-run3"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    },
+    {
+      "line": 356,
+      "matches": [
+        "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+      ],
+      "path": "docs/validation/m06-lifecycle-queue-candidate11/PREPARATION.json"
+    }
+  ],
+  "old_passes_inherited": false,
+  "qa11_derivative_hashes": null,
+  "rebind_sequence": [
+    "Receive actual final frozen run4 manifest; run a new matching Python gate.",
+    "Require full run4 PASS, unchanged complete input scope, controller/archive and all diagnostic readback.",
+    "Create new native inventory/preparation revisions and final-controller CLI comparison receipt.",
+    "Construct image11 with exact three-path root delta and protected release; derive and verify fresh QA11.",
+    "Create new exact queue/media bindings; complete independent reviews and resource/lease check.",
+    "Execute every separately reported native and firmware lifecycle gate on those exact bytes."
+  ],
+  "run4_controller_sha256": null,
+  "run4_manifest_sha256": null,
+  "schema_version": 1,
+  "scope": "Read-only inventory and future binding plan; no validation gate changed or executed.",
+  "script": {
+    "bytes": 13117,
+    "mode": 420,
+    "mtime_ns": 1795622248168694128,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-run4-external-rebinding/inventory.py",
+    "sha256": "127add5487daf8e4f298469c3a803042776fae06bdecaa97be14a7bc29c34ba9"
+  },
+  "status": "INVENTORY_COMPLETE_REBINDING_BLOCKED_PENDING_ACTUAL_RUN4",
+  "unchanged_semantic_contracts": [
+    "S40 process, UID, argv and family lease identities",
+    "Configured versus enabled versus eligible role observations",
+    "Protected engineering11 release and separate crate health version",
+    "Two optical mismatch directions and full disk equality",
+    "All original core, installer, restore, deadline and rollback assertions"
+  ]
+}

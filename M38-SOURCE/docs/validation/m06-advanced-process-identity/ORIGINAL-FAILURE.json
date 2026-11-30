@@ -1,0 +1,10 @@
+{
+  "source_result_sha256": "cc62a424ff05452e0513d6046c75be56352a38bd7c598f16248b2d78bbd00df2",
+  "failed_test": "advanced::tests::startup_cleanup_withdraws_workers_after_leader_exit",
+  "observed_failure": "Err(native process has exited) from ownership check after cleanup",
+  "before_advanced_sha256": "227e21e7cd7c867d7f5e6be1dd9b98377f21a57dee0735ea5c6e67945e1ccb09",
+  "after_advanced_sha256": "dd2394bdd64b0c93207a9f3516d8bb7e15e3f0629fa7be2050679fcb0e2bdd09",
+  "failure_log_relative_path": "../m06-source-candidate8-failed-run2/lib-aegis-run.stdout.log",
+  "original_full_matrix_result": "FAIL",
+  "candidate9_full_matrix_complete": false
+}

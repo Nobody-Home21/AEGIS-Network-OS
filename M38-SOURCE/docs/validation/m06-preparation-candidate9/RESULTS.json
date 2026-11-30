@@ -1,0 +1,228 @@
+{
+  "result": "PASS",
+  "passed": 3,
+  "source_result_sha256": "c2a9d3b6efb6c2041e871c9c27757f2adc305a1eb83c567134112432829ea4c4",
+  "source_manifest_sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c",
+  "csv_sha256": "4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428",
+  "csv_bytes": 13825304,
+  "csv_unchanged": true,
+  "cases": [
+    {
+      "target": "test:advanced",
+      "test": "export_native_parser_fixtures",
+      "command": [
+        "/tmp/aegis-source-candidate9-run3/diagnostics/test-advanced",
+        "--ignored",
+        "--exact",
+        "export_native_parser_fixtures",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "environment_argument": {
+        "AEGIS_ADVANCED_FIXTURES": "/tmp/aegis-preparation-candidate9/advanced"
+      },
+      "executable_sha256": "b247c3e862a2ba0fe9d1e8fc59de39910099e07574c598840cde4041b52447d8",
+      "result": "PASS",
+      "exit_code": 0,
+      "seconds": 0.014,
+      "log": "advanced.log",
+      "log_sha256": "1e28f3751df3830c3e49576e99cfa32e7b066661ae4327a80527e391d40f769a"
+    },
+    {
+      "target": "test:utm",
+      "test": "export_native_qa_fixture",
+      "command": [
+        "/tmp/aegis-source-candidate9-run3/diagnostics/test-utm",
+        "--ignored",
+        "--exact",
+        "export_native_qa_fixture",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "environment_argument": {
+        "AEGIS_UTM_QA_DIR": "/tmp/aegis-preparation-candidate9/utm"
+      },
+      "executable_sha256": "375d8e81f0a213bf746ad4a6d52ea01b02f16dd150a7b92508857afd0503cbcb",
+      "result": "PASS",
+      "exit_code": 0,
+      "seconds": 0.484,
+      "log": "utm.log",
+      "log_sha256": "76dba04305f91e4b4d8d8fa4aadf00f0aa2ad7af08ef5043fa1359d1e7c1db52"
+    },
+    {
+      "target": "test:geo_qos",
+      "test": "supplied_ip2location_database_full_import",
+      "command": [
+        "/tmp/aegis-source-candidate9-run3/diagnostics/test-geo_qos",
+        "--ignored",
+        "--exact",
+        "supplied_ip2location_database_full_import",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "environment_argument": {
+        "AEGIS_GEO_CSV": "/workspace/scratch/3f2eeb6a9ba3/aegis-inputs/IP2LOCATION-LITE-DB.CSV"
+      },
+      "executable_sha256": "7fd0702539d46297bae6c8ffeae230efb26cb327357db767e5bd29c535f0283f",
+      "result": "PASS",
+      "exit_code": 0,
+      "seconds": 2.667,
+      "log": "geo_qos.log",
+      "log_sha256": "4fea9a954200a2c364edafa7481e750d7034b52562fe47fb278779a809f7e33d"
+    }
+  ],
+  "generated_output_inventory": [
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/conntrackd.conf",
+      "bytes": 394,
+      "sha256": "6cb0b4742ac15e96cb013e87b4e0fedc7f79b283044120d5ba073b0f8886a9c2",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/dhcpcd.conf",
+      "bytes": 158,
+      "sha256": "94c57048232ce74b52c5b1c90fdfabe25d46df4b36cf4e6f13ca8eeb5291edf4",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/frr.conf",
+      "bytes": 987,
+      "sha256": "0a03111cdf94e229d800eae1f863ae65f721a6690204a78b96b7458c919b7126",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/keepalived.conf",
+      "bytes": 717,
+      "sha256": "ae31123b754621028c9c28746f9d7cb5a13bb9b588ff6857381f1f63ba630f4d",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/plan.json",
+      "bytes": 11155,
+      "sha256": "747aba3f31bb06985de8b69e12e3c41312f41d5d7affe667623709adc5572abe",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/routing/bgpd.conf",
+      "bytes": 654,
+      "sha256": "d68be88a711b191eb11f2a6fe174bfffc358904201817b4ef05982aea329a82a",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/routing/ospf6d.conf",
+      "bytes": 161,
+      "sha256": "9ce405b957dba3d5629e4caaaf9e1d17b8cf85f45b9cce63d2bba2f55348f2e6",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/routing/ospfd.conf",
+      "bytes": 170,
+      "sha256": "12f73af149ba49a6e35f46108037d7f22e38cd1aa7638df533264838dc1a443e",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/routing/zebra.conf",
+      "bytes": 51,
+      "sha256": "bdff138eb4fc128f6d5eafb5b198289ba06c443e2bcc85705d7253af9e3c707f",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/syslog-ng.conf",
+      "bytes": 472,
+      "sha256": "89757135b88d40ddf4c3abc033611f83e2d1f155d0824179267541c9a3f2a8d0",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/advanced/time/chrony.conf",
+      "bytes": 384,
+      "sha256": "22e5a83d9203273aded5c9eb9baa2fe4abbbd1b07187eb791d78c79d600b02d7",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-data/ca/inspection-ca.key",
+      "bytes": 2484,
+      "sha256": "c56cd2cc0a330e84e024cd7d45410222966e70f4a77626b3d0497ac694d57679",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-data/ca/inspection-ca.pem",
+      "bytes": 1590,
+      "sha256": "55ff9e91e6a7c11934c49424244c738cb928b123d546eb09f569b042e3f4c3b4",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/ai-acls.conf",
+      "bytes": 32,
+      "sha256": "7e7e399a8edbf336b5733ab97ae920ebfd2445c562529dab7121e5f838ba3fee",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/ai-content-containment.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/clamd.conf",
+      "bytes": 991,
+      "sha256": "4948e85ff44bcc5ec8827ae0cd6b6beb41eb3ef3e1f221b09bd12ac6e63ad551",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/freshclam.conf",
+      "bytes": 390,
+      "sha256": "6c848ec768a3823a957a97f5363f2ed5a4a8f4f4ec4d94e030ddb5a131b15f8c",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/icap-auth.conf",
+      "bytes": 100,
+      "sha256": "868549938a6dfd53b668b9f35cf314936a673562bff0cbac6b62b6570e8ee860",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/icap-secret",
+      "bytes": 64,
+      "sha256": "01f24db2517c65f14785f018d84523654a83510ba7469690f764e32ba6999b2e",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/redis.conf",
+      "bytes": 546,
+      "sha256": "cc4cf7600e180122e656aa209d434413d5f0a4a994c7c3aa44182bdbbfcc348c",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/squid-cache.conf",
+      "bytes": 2020,
+      "sha256": "7824a7017d07b7a19b3e4f5748d764ef10b736b8c55a7ce3b90bcdbac4260bbf",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/squid.conf",
+      "bytes": 2305,
+      "sha256": "d7eba61ce5080c961301e6864fc266d3be86bf009d19da8b3f631a10cbd347cc",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/upstream-ca-0.pem",
+      "bytes": 1590,
+      "sha256": "55ff9e91e6a7c11934c49424244c738cb928b123d546eb09f569b042e3f4c3b4",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/upstream-ca-bundle.pem",
+      "bytes": 1590,
+      "sha256": "55ff9e91e6a7c11934c49424244c738cb928b123d546eb09f569b042e3f4c3b4",
+      "retained_outside_repository": true
+    },
+    {
+      "path": "/tmp/aegis-preparation-candidate9/utm/utm-run/utm.json",
+      "bytes": 2317,
+      "sha256": "ad02778662f45849ce671ac31ed81c8632eb6f583b5944560436566be7a3656a",
+      "retained_outside_repository": true
+    }
+  ],
+  "scope": "Three source-ignored opt-in fixture/import checks executed using exact preserved binaries. No native service started; no host networking changed. Native parser and packet gates remain separate.",
+  "sensitive_output_handling": "Generated disposable inspection authority private material remains only in a private temporary fixture directory. Only hashes and logs are recorded here."
+}

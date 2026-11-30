@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "candidate": 5,
+  "report": "m04-source-installer-uefi.json",
+  "report_sha256": "795113f730a671d0924009f4b99ecf1d99a9ba87c8465f107236e4a1629084e6",
+  "process_result": {
+    "exit_code": 0,
+    "duration_seconds": 239.475,
+    "log_sha256": "754774444137338e61f13c44b08bd478808037f61e151ca8391ca88615610769"
+  },
+  "invocation": {
+    "arguments": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-u",
+      "appliance/validation/installer-boot-check.py",
+      "--tool-root",
+      "/workspace/scratch/5a846f06f2fa/.tools/appliance/debian-root",
+      "--image-dir",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m04-source-candidate5",
+      "--iso",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m04-source-candidate5/aegis-source-x86_64.iso",
+      "--initramfs",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m04-source-candidate5/initramfs.gz",
+      "--output",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m04-source-candidate5-install-uefi-01",
+      "--firmware",
+      "uefi",
+      "--vcpus",
+      "1",
+      "--verify-state",
+      "--verify-topology"
+    ]
+  },
+  "source_record_sha256": {
+    "process-result.json": "16daa07a8fe5cf00639c9649acb114389d7c8a0448920c1dfdefd05eef5710c5",
+    "invocation.json": "77c43bfdf56f323600bd9263d45394fb8338217025258280927e473e06ebcef4"
+  },
+  "claim_limit": "One serialized UEFI OVMF q35 virtio guest fixture; no general hardware, BIOS, load or power-failure qualification"
+}

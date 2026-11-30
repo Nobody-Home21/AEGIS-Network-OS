@@ -1,0 +1,53 @@
+{
+  "kind": "source-built-buildroot-appliance",
+  "release": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.2.0",
+    "sequence": 200,
+    "state_schema": 1
+  },
+  "runtime_root": "reconstructed-initramfs",
+  "firmware_entries": [
+    "bios",
+    "uefi"
+  ],
+  "boot_compatibility": "aegis-x86_64-grub-v1",
+  "configuration_sha256": "87780439e2bd15d495e2eaee95738aa11db18ab845417fbe956debee56d251bd",
+  "kernel_configuration_sha256": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2",
+  "kernel_release": "6.12.117",
+  "controller_sha256": "203a067eba4f23d413402c17b626505f6399169268ca64e8e05551f66cdd67ad",
+  "files": {
+    "aegis-x86_64.iso": {
+      "bytes": 84137984,
+      "sha256": "d58de69c304eda27ed2eb907fdefa2ed6965c6df237501934b563b500c413033"
+    },
+    "bzImage": {
+      "bytes": 14939136,
+      "sha256": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c"
+    },
+    "rootfs.cpio.gz": {
+      "bytes": 47526832,
+      "sha256": "57ed0b411f0f8c68e31928bb9cf48ec09223e00cd1484d75450a491153180cce"
+    },
+    "rootfs.squashfs": {
+      "bytes": 47906816,
+      "sha256": "a4c7cbedb0d9d2ccd2423f4b61dcb36a89bdbf9de1d7c0f1ccfb5747eedf6d11"
+    },
+    "kernel.config": {
+      "bytes": 151828,
+      "sha256": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2"
+    },
+    "buildroot.config": {
+      "bytes": 152782,
+      "sha256": "87780439e2bd15d495e2eaee95738aa11db18ab845417fbe956debee56d251bd"
+    },
+    "kernel-configuration-check.json": {
+      "bytes": 4302,
+      "sha256": "6b0445a8ac1d170ad7c63e89a06104c3d34cca1f6c7f31473323eeb9f4111e56"
+    }
+  },
+  "boot_validation": "separate exact-artifact firmware gates required"
+}

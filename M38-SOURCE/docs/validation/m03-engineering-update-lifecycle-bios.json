@@ -1,0 +1,359 @@
+{
+  "firmware": "bios",
+  "artifact_input_mode": "engineering_image_directory",
+  "artifact_filenames": {
+    "iso": "aegis-validation-x86_64-bios.iso",
+    "kernel": "vmlinuz",
+    "initramfs": "aegis-validation-initramfs.cpio.gz"
+  },
+  "iso_sha256": "d3935ac0292613a2ff64b691ef698950af290c3343e46e41a9e3464f55d2229b",
+  "baseline_kernel_sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed",
+  "baseline_initramfs_sha256": "a2e1f1f2c37c2dd13bb3b596bf8b0fa6304187cfba30e071e9291f715baac473",
+  "input_artifacts_unchanged": true,
+  "passed": 31,
+  "checks": [
+    {
+      "test": "Automatic installer completed before authenticated management",
+      "result": "PASS",
+      "elapsed_seconds": 66.06
+    },
+    {
+      "test": "Requested administrator login is available without setup prompts",
+      "result": "PASS",
+      "elapsed_seconds": 66.06
+    },
+    {
+      "test": "Disk-only boot runs the initial confirmed A/B release",
+      "result": "PASS",
+      "elapsed_seconds": 98.97
+    },
+    {
+      "test": "Installed image includes the public update trust anchor",
+      "result": "PASS",
+      "elapsed_seconds": 98.97
+    },
+    {
+      "test": "Update status requires administrator authentication",
+      "result": "PASS",
+      "elapsed_seconds": 99.03
+    },
+    {
+      "test": "WAN HTTPS remains inaccessible before maintenance",
+      "result": "PASS",
+      "elapsed_seconds": 101.03
+    },
+    {
+      "test": "Actual shared administrator password changes through HTTPS",
+      "result": "PASS",
+      "elapsed_seconds": 104.29
+    },
+    {
+      "test": "Encrypted configuration downloads through bounded authenticated chunks",
+      "result": "PASS",
+      "elapsed_seconds": 113.23
+    },
+    {
+      "test": "Backup validates the shared credential and management certificate",
+      "result": "PASS",
+      "elapsed_seconds": 118.98
+    },
+    {
+      "test": "Incorrect backup passphrase is rejected without changing configuration",
+      "result": "PASS",
+      "elapsed_seconds": 124.42
+    },
+    {
+      "test": "A real configuration difference is saved before restore",
+      "result": "PASS",
+      "elapsed_seconds": 124.57
+    },
+    {
+      "test": "Validated restore queues a controlled service restart",
+      "result": "PASS",
+      "elapsed_seconds": 130.11
+    },
+    {
+      "test": "Independent health checks confirm the restored configuration",
+      "result": "PASS",
+      "elapsed_seconds": 146.68
+    },
+    {
+      "test": "Restoration actually restores the prior configuration value",
+      "result": "PASS",
+      "elapsed_seconds": 146.73
+    },
+    {
+      "test": "Changed administrator credential survives actual restore and restart",
+      "result": "PASS",
+      "elapsed_seconds": 146.79
+    },
+    {
+      "test": "Changed payload bytes are rejected by the live signed-update verifier",
+      "result": "PASS",
+      "elapsed_seconds": 173.14
+    },
+    {
+      "test": "Rejected bundle leaves no staged transaction or sequence change",
+      "result": "PASS",
+      "elapsed_seconds": 173.18
+    },
+    {
+      "test": "Authenticated signed release is staged only into the inactive slot",
+      "result": "PASS",
+      "elapsed_seconds": 201.08
+    },
+    {
+      "test": "Signed candidate activation queues the real appliance reboot",
+      "result": "PASS",
+      "elapsed_seconds": 202.1
+    },
+    {
+      "test": "Candidate boots its signed protected release identity from the installed disk",
+      "result": "PASS",
+      "elapsed_seconds": 243.3
+    },
+    {
+      "test": "Independent health gates confirm the actual candidate transaction",
+      "result": "PASS",
+      "elapsed_seconds": 243.3
+    },
+    {
+      "test": "Changed administrator password persists across the image update",
+      "result": "PASS",
+      "elapsed_seconds": 243.34
+    },
+    {
+      "test": "WAN HTTPS remains inaccessible after image activation",
+      "result": "PASS",
+      "elapsed_seconds": 245.35
+    },
+    {
+      "test": "Actual routing remains enabled after candidate activation",
+      "result": "PASS",
+      "elapsed_seconds": 245.45
+    },
+    {
+      "test": "Confirmed candidate remains selected after a further cold boot",
+      "result": "PASS",
+      "elapsed_seconds": 278.74
+    },
+    {
+      "test": "Next trusted release targets the other inactive slot",
+      "result": "PASS",
+      "elapsed_seconds": 302.93
+    },
+    {
+      "test": "Signed candidate with a failed kernel load returns to the last-good image",
+      "result": "PASS",
+      "elapsed_seconds": 347.02
+    },
+    {
+      "test": "Runtime records the failed trial as a rollback rather than a successful upgrade",
+      "result": "PASS",
+      "elapsed_seconds": 347.02
+    },
+    {
+      "test": "Failed trial retains the anti-replay sequence floor",
+      "result": "PASS",
+      "elapsed_seconds": 347.02
+    },
+    {
+      "test": "Recovery retains the changed administrator credential",
+      "result": "PASS",
+      "elapsed_seconds": 347.06
+    },
+    {
+      "test": "LAN-only management survives the failed update and recovery",
+      "result": "PASS",
+      "elapsed_seconds": 349.06
+    }
+  ],
+  "failure": null,
+  "last_maintenance_observation": {
+    "installed": {
+      "architecture": "x86_64",
+      "compatibility": "aegis-x86_64-grub-v1",
+      "product": "aegis-network-os",
+      "schema_version": 1,
+      "sequence": 301,
+      "state_schema": 1,
+      "version": "0.3.0-lifecycle.301"
+    },
+    "running_slot": "b",
+    "sequence_floor": 302,
+    "pending": null,
+    "last_result": {
+      "candidate_deadline_uptime": null,
+      "created_at": 1795546311,
+      "error": "Candidate did not become the confirmed boot; previous image is running",
+      "id": "4a095237f76b4a44c9943215f1c6c9a4",
+      "manifest": {
+        "key_id": "aegis-engineering-validation-0-3",
+        "minimum_source_sequence": 300,
+        "payloads": [
+          {
+            "bytes": 54,
+            "name": "vmlinuz",
+            "sha256": "322aa067d1e4db3f788b86572d684ae98f2d3dffbec3cfca1f4ccf14f586c685"
+          },
+          {
+            "bytes": 45659322,
+            "name": "initramfs.gz",
+            "sha256": "316769897f9c9b8bb7daa93d291d4297e45b2bc7488b74b7ead39d69fc85ed14"
+          }
+        ],
+        "release": {
+          "architecture": "x86_64",
+          "compatibility": "aegis-x86_64-grub-v1",
+          "product": "aegis-network-os",
+          "schema_version": 1,
+          "sequence": 302,
+          "state_schema": 1,
+          "version": "0.3.0-lifecycle.302"
+        },
+        "schema_version": 1
+      },
+      "origin_boot_id": "a00ed71b-d13c-4eb3-9744-9e4c9fa8a4b3",
+      "phase": "rolled_back",
+      "previous": "b",
+      "target": "a"
+    },
+    "restore": {
+      "id": "c5665a7b81df912c440550696e759bb4",
+      "pending": false,
+      "phase": "confirmed",
+      "rollback_required": false,
+      "summary": {
+        "created_at": 1795546114,
+        "file_count": 7,
+        "id": "c5665a7b81df912c440550696e759bb4",
+        "includes_administrator_credential": true,
+        "includes_detection_rules": false,
+        "includes_management_certificate": true,
+        "includes_provider_secrets": false,
+        "phase": "confirmed",
+        "release": "0.3.0",
+        "requires_restart": false,
+        "temporary_actions_cleared": true,
+        "total_bytes": 7983
+      }
+    },
+    "health": {
+      "basis": "local process identities, pinned HTTPS, authenticated actuator, kernel tables, interface addresses, service listeners and durable state",
+      "checked_at": 1795546355,
+      "checks": {
+        "firewall": true,
+        "management": true,
+        "networking": true,
+        "services": true,
+        "state": true
+      },
+      "healthy": true,
+      "update_pending": null,
+      "uptime_seconds": 25
+    },
+    "operation_result": null
+  },
+  "elapsed_seconds": 349.46,
+  "serial_device": false,
+  "keyboard_input": false,
+  "scope": "Actual disposable QEMU appliance with HTTPS signature verification, encrypted restore, service restart, disk boot, health confirmation and kernel-load rollback",
+  "candidate_fixtures": {
+    "301": {
+      "release_identity": {
+        "schema_version": 1,
+        "product": "aegis-network-os",
+        "architecture": "x86_64",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "version": "0.3.0-lifecycle.301",
+        "sequence": 301,
+        "state_schema": 1
+      },
+      "minimum_source_sequence": 300,
+      "bundle_sha256": "2e8594639a65daec8a108e3cc364fdab0897b3139b635301c0a3291660e7fd26",
+      "bytes": 57831122,
+      "initramfs_sha256": "02849764316c47fc4c408470529706a68b76e97ae8871893c045de4beb54b589",
+      "kernel_sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed",
+      "fault": null
+    },
+    "302": {
+      "release_identity": {
+        "schema_version": 1,
+        "product": "aegis-network-os",
+        "architecture": "x86_64",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "version": "0.3.0-lifecycle.302",
+        "sequence": 302,
+        "state_schema": 1
+      },
+      "minimum_source_sequence": 300,
+      "bundle_sha256": "192fa9cdd027abdc98d279b8303cee042d544bcfbaaeb4f51c3745c8c16eff25",
+      "bytes": 45659971,
+      "initramfs_sha256": "316769897f9c9b8bb7daa93d291d4297e45b2bc7488b74b7ead39d69fc85ed14",
+      "kernel_sha256": "322aa067d1e4db3f788b86572d684ae98f2d3dffbec3cfca1f4ccf14f586c685",
+      "fault": "invalid kernel"
+    }
+  },
+  "candidate_fixture_method": "Exact baseline initramfs repacked with distinct protected release identity; same controller executable; negative fixture deliberately signs an invalid kernel",
+  "private_credentials_in_report": false,
+  "temporary_disks_and_screenshots_removed": true,
+  "baseline_identity": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.3.0",
+    "sequence": 300,
+    "state_schema": 1
+  },
+  "vm_process_diagnostics": [
+    {
+      "launch": {
+        "ordinal": 1,
+        "boot_source": "optical",
+        "no_reboot_flag": false,
+        "no_shutdown_flag": false
+      },
+      "exit_code_before_cleanup": null,
+      "exit_code_after_cleanup": 0,
+      "harness_stop_requested": true,
+      "harness_stop_reason": "requested_cold_boot",
+      "stderr_tail": "",
+      "stderr_retention_limit_bytes": 16384,
+      "stderr_bytes_read": 0,
+      "stderr_tail_truncated": false
+    },
+    {
+      "launch": {
+        "ordinal": 2,
+        "boot_source": "disk",
+        "no_reboot_flag": false,
+        "no_shutdown_flag": false
+      },
+      "exit_code_before_cleanup": null,
+      "exit_code_after_cleanup": 0,
+      "harness_stop_requested": true,
+      "harness_stop_reason": "requested_cold_boot",
+      "stderr_tail": "",
+      "stderr_retention_limit_bytes": 16384,
+      "stderr_bytes_read": 0,
+      "stderr_tail_truncated": false
+    },
+    {
+      "launch": {
+        "ordinal": 3,
+        "boot_source": "disk",
+        "no_reboot_flag": false,
+        "no_shutdown_flag": false
+      },
+      "exit_code_before_cleanup": null,
+      "exit_code_after_cleanup": 0,
+      "harness_stop_requested": true,
+      "harness_stop_reason": "final_cleanup",
+      "stderr_tail": "",
+      "stderr_retention_limit_bytes": 16384,
+      "stderr_bytes_read": 0,
+      "stderr_tail_truncated": false
+    }
+  ]
+}

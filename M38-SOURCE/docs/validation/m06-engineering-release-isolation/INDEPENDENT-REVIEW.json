@@ -1,0 +1,83 @@
+{
+  "files": {
+    "assembler": {
+      "bytes": 25030,
+      "path": "docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+      "sha256": "d284257066f8a190dfac86dda3e06dc4bc193cd556d41b9f9f28c1e1bc6e3d4e"
+    },
+    "controls": {
+      "bytes": 8632,
+      "path": "docs/validation/m06-engineering-release-isolation/test-release-wrappers.py",
+      "sha256": "249e4cd12c7bab88c99f5a464a5e8ef80022379d027cf092f4d77b4a46a5d59c"
+    },
+    "independent_controls_log": {
+      "bytes": 1726,
+      "path": "docs/validation/m06-engineering-release-isolation/independent-controls.log",
+      "sha256": "d328599c00faaa20ad568498234312093201081c01b724ccebf96c311ee38d2d"
+    },
+    "preparation": {
+      "bytes": 3172,
+      "path": "docs/validation/m06-engineering-release-isolation/WRAPPER-READY.json",
+      "sha256": "ae370674024750d9774523cc4462d3919dd63a242f034b64ffeb0697db64e132"
+    },
+    "qa_deriver": {
+      "bytes": 10169,
+      "path": "docs/validation/m06-image11-preparation/derive-final11-qa.py",
+      "sha256": "5e0bd2072eee7c34932963383d85e3f59d3de0367f376e932069f88fe37c6524"
+    }
+  },
+  "independent_controls": {
+    "command": [
+      "python3",
+      "docs/validation/m06-engineering-release-isolation/test-release-wrappers.py"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "failed": 0,
+    "log_sha256": "d328599c00faaa20ad568498234312093201081c01b724ccebf96c311ee38d2d",
+    "methods_passed": 11,
+    "scope": "Pure actual-inventory and synthetic newc controls; no engine, compiler, guest, mount or image build",
+    "test_seconds": 0.585
+  },
+  "native_pass_claimed": false,
+  "new_blocking_findings": [],
+  "production_or_owner_fixture_edits_by_reviewer": false,
+  "public_release_files": {
+    "release-engineering11-lifecycle-601.json": {
+      "bytes": 220,
+      "sha256": "c17625f01a2452b210fe0a955e3ea3c2dab3803b33cbc4ca26d86d65dc6132d8"
+    },
+    "release-engineering11-lifecycle-602.json": {
+      "bytes": 220,
+      "sha256": "88e42a0e615454ee710548bb2a76e2d5aff732015324ec8358028427aed36239"
+    },
+    "release-engineering11.json": {
+      "bytes": 206,
+      "sha256": "ae534d73ab998b437f87b89709b631572bf8cea700adefe21bbac8b6b7db4b7f"
+    }
+  },
+  "recorded_at": "2026-11-25T15:19:30.815914+00:00",
+  "remaining_requirements": [
+    "Fresh complete source run3 or later PASS and exact optimized controller",
+    "Actual image11 full root/bootstrap readback",
+    "Fresh QA11 payload construction/readback",
+    "Separate native two-way optical isolation, installation and A/B lifecycle tests"
+  ],
+  "result": "READ_ONLY_REVIEW_PASS_BUILD_AND_NATIVE_PENDING",
+  "reviewed_boundaries": [
+    "The assembler retains its complete frozen-source manifest/archive/controller/PASS/no-drift requirements and foundation hashes; no source allowance was introduced",
+    "The build argv gains exactly one fixed --release-identity pair; existing native package, kernel, Squid, SSH and controller arguments are unchanged",
+    "Actual full root inventories must differ at exactly etc/aegis/release.json, etc/init.d/S40aegis and usr/bin/aegis, with no additions/removals/extra metadata changes",
+    "The206-byte engineering11 record is SHA-pinned, parsed against all seven exact fields, root-owned0644 with root-owned0755 ancestry; controller and S40 identities remain exact",
+    "The actual newc bootstrap must contain the newly generated SquashFS digest pin with root-owned0644 authority and no shadow release record",
+    "QA baseline retains engineering11 identity; sequences601/602 use the actual lifecycle candidate_identities derivation from that baseline, and old0.6.0-lifecycle identities are refused",
+    "QA derivatives remain public-trust-only with exactly the existing trust replacement and, for601/602, the explicit release replacement; every produced payload is hashed and protected release bytes/root pin are read back",
+    "Core/family --expected-version0.6.0 is still correct for /healthz because server returns crate::VERSION; protected optical/persistent release identity is the distinct engineering11 record",
+    "The installer reads the current protected release; update lifecycle checks compare the actual baseline and derived identities rather than a hardcoded old0.6.0 record",
+    "Historical image10/SAN2/kernel bindings remain explicit and image11 is not claimed built or qualified by these pure controls"
+  ],
+  "reviewer": "geo_qos_implementation",
+  "schema_version": 1
+}

@@ -1,0 +1,463 @@
+{
+  "image_path": "/13.npk",
+  "source_bytes": 37009,
+  "source_sha256": "27e940824621812958b9272f5478a2b9ce60e3a675747db8f277a2770d150f82",
+  "package_name": "ups",
+  "version_bytes_hex": "00661807",
+  "supplied_media_filename_version_label": "7.24",
+  "architecture_labels": [
+    "i386"
+  ],
+  "channel_labels": [
+    "stable"
+  ],
+  "embedded_description_labels": [
+    "Provides support for APC ups"
+  ],
+  "section_count": 11,
+  "sections": [
+    {
+      "type": 25,
+      "header_offset": 8,
+      "payload_offset": 14,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "type": 1,
+      "header_offset": 14,
+      "payload_offset": 20,
+      "bytes": 36,
+      "sha256": "df61eae26d4158a6b21f70940696a80d32363d37375973380cfb869eb70df998",
+      "package_name": "ups",
+      "version_bytes_hex": "00661807"
+    },
+    {
+      "type": 24,
+      "header_offset": 56,
+      "payload_offset": 62,
+      "bytes": 6,
+      "sha256": "f379ccb92b9116442dc65bdc35648a85d3786b34779db7f704a901fa07b00cb6",
+      "text": "stable"
+    },
+    {
+      "type": 16,
+      "header_offset": 68,
+      "payload_offset": 74,
+      "bytes": 4,
+      "sha256": "dcfe83f89f01bf7858bac6f03be1c14a5d03eef68b7d24116d5a80111445189c",
+      "text": "i386"
+    },
+    {
+      "type": 2,
+      "header_offset": 78,
+      "payload_offset": 84,
+      "bytes": 28,
+      "sha256": "e9d2d107d82451c0a956d7e65e9cee02bc3161523c7f57fa5d45a9b3a4382c49",
+      "text": "Provides support for APC ups"
+    },
+    {
+      "type": 23,
+      "header_offset": 112,
+      "payload_offset": 118,
+      "bytes": 40,
+      "sha256": "1585d38640c3962aa4b8555f80508357651eb476f7867767d84ea91f725effc6",
+      "text": "a7fc91c7e0bc9d4241bbc9d53ad4e878849280a8"
+    },
+    {
+      "type": 3,
+      "header_offset": 158,
+      "payload_offset": 164,
+      "bytes": 34,
+      "sha256": "8e2d870de11f5ad7835c304d79ba49d3b81422a53e59658cd728995b443aa62c"
+    },
+    {
+      "type": 22,
+      "header_offset": 198,
+      "payload_offset": 204,
+      "bytes": 3886,
+      "sha256": "743ca3180ae984dc6034905cd4e5bb95f6c78b3af240cd1e72f58dae1b915bb9"
+    },
+    {
+      "type": 21,
+      "header_offset": 4090,
+      "payload_offset": 4096,
+      "bytes": 32768,
+      "sha256": "7e90a083f7fd62776c1f13841d216cbb82dedc1c589e727225f27d39d064cba6"
+    },
+    {
+      "type": 9,
+      "header_offset": 36864,
+      "payload_offset": 36870,
+      "bytes": 132,
+      "sha256": "6230f4558ce749b488f3f27ce7878e1cde63eb7e9ac7b605172db2a51109539e"
+    },
+    {
+      "type": 16,
+      "header_offset": 37002,
+      "payload_offset": 37008,
+      "bytes": 1,
+      "sha256": "a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c",
+      "text": "I"
+    }
+  ],
+  "squashfs_superblock": {
+    "magic": 1936814952,
+    "inode_count": 14,
+    "mkfs_time": 1787045207,
+    "block_size": 262144,
+    "fragment_count": 1,
+    "compression": 4,
+    "block_log": 18,
+    "flags": 704,
+    "id_count": 1,
+    "major": 4,
+    "minor": 0,
+    "root_inode": 430,
+    "bytes_used": 29666,
+    "id_table": 29658,
+    "xattr_table": 18446744073709551615,
+    "inode_table": 29044,
+    "directory_table": 29282,
+    "fragment_table": 29542,
+    "export_table": 29644
+  },
+  "filesystem_entries": 14,
+  "inode_refs_seen": 14,
+  "entry_kinds": {
+    "directory": 8,
+    "file": 5,
+    "symlink": 1
+  },
+  "regular_file_bytes_hashed": 92773,
+  "metadata_decoded_bytes": 773,
+  "filesystem_inventory": [
+    {
+      "path": "/",
+      "inode_ref": 430,
+      "inode_number": 14,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697628,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 259,
+      "bytes": 39,
+      "nlink": 4,
+      "parent_inode": 15
+    },
+    {
+      "path": "/home",
+      "inode_ref": 174,
+      "inode_number": 1,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697628,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 101,
+      "bytes": 26,
+      "nlink": 3,
+      "parent_inode": 14
+    },
+    {
+      "path": "/home/web",
+      "inode_ref": 142,
+      "inode_number": 2,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697628,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 75,
+      "bytes": 29,
+      "nlink": 3,
+      "parent_inode": 1
+    },
+    {
+      "path": "/home/web/webfig",
+      "inode_ref": 110,
+      "inode_number": 3,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697628,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 0,
+      "bytes": 78,
+      "nlink": 2,
+      "parent_inode": 2
+    },
+    {
+      "path": "/home/web/webfig/ups-e29683c8d492.jg.gz",
+      "inode_ref": 0,
+      "inode_number": 4,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697628,
+      "kind": "file",
+      "bytes": 2369,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "2744b81439e3269c9218e98cef778b54375f0b9431d12cc6018d96adf84f7fd1",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/ups.info",
+      "inode_ref": 32,
+      "inode_number": 5,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697628,
+      "kind": "file",
+      "bytes": 97,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 2369,
+      "block_list_offset": 32,
+      "sha256": "6a409bc3b2ccaf7f1128e9bd766e9f6de4c678cb9053515fc41ff7ded6435c35",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/ups.jg.gz",
+      "inode_ref": 64,
+      "inode_number": 6,
+      "inode_type": 3,
+      "mode_octal": "0o777",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697628,
+      "kind": "symlink",
+      "bytes": 22,
+      "target": "ups-e29683c8d492.jg.gz"
+    },
+    {
+      "path": "/nova",
+      "inode_ref": 398,
+      "inode_number": 7,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697623,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 225,
+      "bytes": 37,
+      "nlink": 4,
+      "parent_inode": 14
+    },
+    {
+      "path": "/nova/bin",
+      "inode_ref": 270,
+      "inode_number": 8,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697644,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 124,
+      "bytes": 43,
+      "nlink": 2,
+      "parent_inode": 7
+    },
+    {
+      "path": "/nova/bin/ups",
+      "inode_ref": 206,
+      "inode_number": 9,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697644,
+      "kind": "file",
+      "bytes": 55000,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 2466,
+      "block_list_offset": 32,
+      "sha256": "2cfaa6e679a8dfc5674c3cad122c75d0911662def39537e7c401732e5763f2a1",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/bin/ups-waker",
+      "inode_ref": 238,
+      "inode_number": 10,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697639,
+      "kind": "file",
+      "bytes": 17708,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 57466,
+      "block_list_offset": 32,
+      "sha256": "8bd82baf099a80d420d1dab485082fd7a5842e662023d84ebbb4dff496f67d37",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/lib",
+      "inode_ref": 366,
+      "inode_number": 11,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697623,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 198,
+      "bytes": 30,
+      "nlink": 3,
+      "parent_inode": 7
+    },
+    {
+      "path": "/nova/lib/console",
+      "inode_ref": 334,
+      "inode_number": 12,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697623,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 164,
+      "bytes": 37,
+      "nlink": 2,
+      "parent_inode": 11
+    },
+    {
+      "path": "/nova/lib/console/1174405120.mem",
+      "inode_ref": 302,
+      "inode_number": 13,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697623,
+      "kind": "file",
+      "bytes": 17599,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 75174,
+      "block_list_offset": 32,
+      "sha256": "017ba490f6016de83b578684bd1a4fb56930230dea8cff64b48e1547f4e5e2c7",
+      "header_kind": "other"
+    }
+  ],
+  "program_inventory": [
+    {
+      "path": "/home/web/webfig/ups.info",
+      "kind": "file",
+      "bytes": 97,
+      "mode_octal": "0o755",
+      "sha256": "6a409bc3b2ccaf7f1128e9bd766e9f6de4c678cb9053515fc41ff7ded6435c35",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/ups",
+      "kind": "file",
+      "bytes": 55000,
+      "mode_octal": "0o755",
+      "sha256": "2cfaa6e679a8dfc5674c3cad122c75d0911662def39537e7c401732e5763f2a1",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/ups-waker",
+      "kind": "file",
+      "bytes": 17708,
+      "mode_octal": "0o755",
+      "sha256": "8bd82baf099a80d420d1dab485082fd7a5842e662023d84ebbb4dff496f67d37",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/lib/console/1174405120.mem",
+      "kind": "file",
+      "bytes": 17599,
+      "mode_octal": "0o755",
+      "sha256": "017ba490f6016de83b578684bd1a4fb56930230dea8cff64b48e1547f4e5e2c7",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    }
+  ],
+  "program_inventory_count": 4,
+  "limits": {
+    "signature_authenticated": false,
+    "vendor_code_executed": false,
+    "vendor_code_imported": false,
+    "decoded_vendor_files_saved": false,
+    "filesystem_mounted": false,
+    "runtime_features_qualified": false,
+    "symlink_targets_followed": false
+  }
+}

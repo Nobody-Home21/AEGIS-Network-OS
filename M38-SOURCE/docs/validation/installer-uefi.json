@@ -1,0 +1,154 @@
+{
+  "iso_sha256": "ab0e367539fb17ab9092a51521f093f100dc6e8712a4852af37f34dcf10a54a9",
+  "iso_file": "aegis-validation-x86_64-bios.iso",
+  "initramfs_sha256": "eb31da6fa5308ffc51fe532b2786d40d7d70784917dc57d238060abb1b68a505",
+  "harness_sha256": "e3db3e53471db542b4d300f71f57e8a1fb06847261a4b60ac11d5af28594c672",
+  "passed": 34,
+  "failure": null,
+  "checks": [
+    {
+      "test": "Unattended installed appliance accepts the requested admin/aegis web login",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator changes the shared password through authenticated HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Password change revokes the previous web session",
+      "result": "PASS"
+    },
+    {
+      "test": "Changed administrator password authenticates before the cold boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Default ISO installs automatically to its single entirely blank disk",
+      "result": "PASS"
+    },
+    {
+      "test": "Nonzero raw data far beyond the partition table is preserved byte-for-byte",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk has a valid BIOS MBR signature",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a protective GPT MBR",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a GPT header",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed partition has a bounded nonempty extent",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk has a valid BIOS MBR signature",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a protective GPT MBR",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a GPT header",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed partition has a bounded nonempty extent",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed bootloader selects unattended disk boot and VGA console",
+      "result": "PASS"
+    },
+    {
+      "test": "Persistent state contains a committed installation record",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed boot payload identity matches the tested ISO initramfs",
+      "result": "PASS"
+    },
+    {
+      "test": "Automatic startup provisions administrator credentials and controller state on the installed disk",
+      "result": "PASS"
+    },
+    {
+      "test": "Cold boot does not restore the factory password after it was changed",
+      "result": "PASS"
+    },
+    {
+      "test": "Changed administrator password authenticates after a full disk-only boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk boots through UEFI without an attached ISO and reuses persistent state",
+      "result": "PASS"
+    },
+    {
+      "test": "Existing data disk remains unchanged after disk-only boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk has a valid BIOS MBR signature",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a protective GPT MBR",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a GPT header",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed partition has a bounded nonempty extent",
+      "result": "PASS"
+    },
+    {
+      "test": "Committed installation identity survives a full disk-only boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator credential hash survives a full disk-only reboot unchanged",
+      "result": "PASS"
+    },
+    {
+      "test": "Persisted controller configuration is present after disk-only reboot",
+      "result": "PASS"
+    },
+    {
+      "test": "All saved interface names, roles, addressing and management settings survive the full boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Ambiguous existing state keeps the management endpoint closed on the DHCP address",
+      "result": "PASS"
+    },
+    {
+      "test": "Ambiguous existing state keeps the management endpoint closed on the fallback address",
+      "result": "PASS"
+    },
+    {
+      "test": "Ambiguous existing state does not reset administrator credentials or write either disk",
+      "result": "PASS"
+    },
+    {
+      "test": "Two blank disks cause no prompt and no disk writes",
+      "result": "PASS"
+    }
+  ],
+  "serial_device": false,
+  "keyboard_input": false,
+  "disk_size_bytes": 536870912,
+  "administrator_state_full_boot_checked": true,
+  "firmware": "uefi",
+  "scope": "UEFI appliance; disposable QEMU virtio disks only; no host device or mount",
+  "temporary_disks_and_screenshots_removed": true,
+  "journal_replayed_on_private_inspection_copy": true
+}

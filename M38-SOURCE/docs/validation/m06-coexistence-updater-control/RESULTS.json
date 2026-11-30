@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-25T14:16:37.872881+00:00",
+  "scope": "diagnostic-only explicit automatic updater opt-in; no execution",
+  "path": "tests/native_coexistence.rs",
+  "before": {
+    "bytes": 49806,
+    "sha256": "61d8e1de517d444148761fa3450a0e94d6b607966a52df9ef3bcef560efc9682"
+  },
+  "after": {
+    "bytes": 49852,
+    "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c"
+  },
+  "exact_delta": "Set p.utm.antivirus.automatic_updates=true in the fixture policy, retaining the existing freshclam process assertion.",
+  "unchanged": "All packet, AV signature, native evidence, adaptive action, TTL, Geo, QoS, and recovery assertions are byte-identical.",
+  "native_execution": false,
+  "cargo_execution": false
+}

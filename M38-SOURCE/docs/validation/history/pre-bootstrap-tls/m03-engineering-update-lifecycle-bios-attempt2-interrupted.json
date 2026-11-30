@@ -1,0 +1,17 @@
+{
+  "record_kind": "operator_interruption_observation",
+  "generated_at": "2026-11-24T18:44:20.792881+00:00",
+  "firmware": "bios",
+  "artifact": "engineering",
+  "iso_sha256": "0eef6c80e4f32365e853413495699bf4ccace3a6e2d24d8b445fc5151c6ad92e",
+  "attempt": 2,
+  "observed_passed_gates": 15,
+  "scope": "Observed live harness output before requested interruption; not a completed lifecycle report",
+  "reason": "Stopped on parent request so lifecycle can restart against corrected bootstrap TLS certificate images",
+  "session_exit_code": 130,
+  "qemu_exit_diagnosis": "Unavailable: interrupt happened before the harness reached its final JSON emission",
+  "last_observed_gate": "Changed administrator credential survives actual restore and restart",
+  "signed_candidate_armed": false,
+  "product_pass_or_fail_inferred": false,
+  "private_credentials_in_report": false
+}

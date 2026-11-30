@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-25T12:51:31.034579+00:00",
+  "lease": "Same OS sole lease after completed core5269 cleanup; no overlapping guest",
+  "argv": [
+    "python3",
+    "-u",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/squashfs-rejection-check.py",
+    "--tool-root",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+    "--payload-dir",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10",
+    "--output",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root-rejection-run1.json"
+  ],
+  "inputs": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+      "bytes": 114470912,
+      "mode": "0o644",
+      "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-initramfs.cpio.gz",
+      "bytes": 2388535,
+      "mode": "0o644",
+      "sha256": "d89b99396680e09952feae30dbfd2fe2f469693635e6b9c2a9af37cab9db8d6f"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/rootfs.squashfs",
+      "bytes": 75968512,
+      "mode": "0o644",
+      "sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/vmlinuz",
+      "bytes": 15197184,
+      "mode": "0o644",
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/squashfs-rejection-check.py",
+      "bytes": 8142,
+      "mode": "0o755",
+      "sha256": "c70ec932a8b905fd4cb1cbfb3b1f042d648d17a423a96b90bcdff49a91d13a33"
+    }
+  ],
+  "memory_available": "6698124 kB",
+  "tmp_free_bytes": 2720378880
+}

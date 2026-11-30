@@ -1,0 +1,516 @@
+#!/bin/sh
+# One owner for NIC configuration, DHCP clients, routing and AEGIS services.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+ip_binary=/sbin/ip
+[ ! -x /usr/sbin/ip ] || ip_binary=/usr/sbin/ip
+ip() { "$ip_binary" "$@"; }
+data=/var/lib/aegis
+state=$data/controller
+run=/run/aegis
+lock=$run/network-service.lock
+locked=0
+fail() {
+    # An intended URL is not proof that the protected controller/frontend
+    # reached readiness. The recovery console must describe startup failure.
+    rm -f "$run/web-url"
+    echo "AEGIS NETWORK: $*; local login remains available." >&2
+    exit 1
+}
+cleanup() {
+    if [ "$locked" = 1 ]; then
+        rm -f "$run/network-configuring" "$lock/pid"
+        rmdir "$lock" 2>/dev/null || true
+    fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM HUP
+acquire_lock() {
+    mkdir -p "$run"
+    chmod 0700 "$run"
+    # The advisory fence survives in bounded address workers if their parent
+    # dies. Persistent daemons close it explicitly at their launch sites.
+    exec 9>"$run/network-service.guard"
+    guarded=0
+    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+        if flock -n 9; then guarded=1; break; fi
+        sleep 1
+    done
+    [ "$guarded" = 1 ] || fail 'another network operation is active'
+    if [ -d "$lock" ]; then
+        owner=$(cat "$lock/pid" 2>/dev/null || true)
+        case "$owner" in
+          ''|*[!0-9]*) ;;
+          *)
+            if kill -0 "$owner" 2>/dev/null && [ -r "/proc/$owner/cmdline" ]; then
+                case "$(tr '\000' ' ' <"/proc/$owner/cmdline")" in
+                  *'/etc/init.d/S40aegis'*) fail 'another network operation is active' ;;
+                esac
+            fi ;;
+        esac
+        rm -f "$lock/pid"
+        rmdir "$lock" 2>/dev/null || fail 'unexpected network lock contents'
+    fi
+    mkdir "$lock" || fail 'cannot acquire network operation lock'
+    echo "$$" >"$lock/pid"
+    locked=1
+}
+process_start_ticks() {
+    case "$1" in ''|*[!0-9]*) return 1;; esac
+    [ -r "/proc/$1/stat" ] || return 1
+    IFS= read -r process_stat <"/proc/$1/stat" || return 1
+    process_fields=${process_stat##*) }
+    [ "$process_fields" != "$process_stat" ] || return 1
+    set -- $process_fields
+    [ "$#" -ge 20 ] || return 1
+    case "$1" in Z|X|x) return 1;; esac
+    shift 19
+    case "$1" in ''|*[!0-9]*) return 1;; esac
+    printf '%s\n' "$1"
+}
+same_service_process() {
+    observed_start=$(process_start_ticks "$1") || return 1
+    [ "$observed_start" = "$2" ] || return 1
+    [ -r "/proc/$1/cmdline" ] || return 1
+    observed_command=$(tr '\000' ' ' <"/proc/$1/cmdline")
+    case "$observed_command" in *"$3"*) return 0;; *) return 1;; esac
+}
+stop_pidfile() {
+    file="$1"; expected="$2"
+    [ -s "$file" ] || return 0
+    pid=$(cat "$file")
+    case "$pid" in ''|*[!0-9]*) fail 'invalid service PID file';; esac
+    if [ -r "/proc/$pid/cmdline" ]; then
+        start_ticks=$(process_start_ticks "$pid") || { rm -f "$file"; return 0; }
+        command_line=$(tr '\000' ' ' <"/proc/$pid/cmdline")
+        case "$command_line" in *"$expected"*) ;; *) fail "stale service PID does not match $expected";; esac
+        same_service_process "$pid" "$start_ticks" "$expected" && kill -TERM "$pid" 2>/dev/null || true
+        stopping_at=$(awk '{print int($1)}' /proc/uptime)
+        while same_service_process "$pid" "$start_ticks" "$expected"; do
+            now=$(awk '{print int($1)}' /proc/uptime)
+            # Let the controller supervisor finish its bounded 15-second owned
+            # child shutdown before escalating the supervisor itself.
+            [ "$((now-stopping_at))" -lt 20 ] || break
+            sleep 0.2
+        done
+        same_service_process "$pid" "$start_ticks" "$expected" && kill -KILL "$pid" 2>/dev/null || true
+    fi
+    rm -f "$file"
+}
+stop_extensions() {
+    # Generation 4 introduced the owned extension lifecycle. Older frozen
+    # qualification images intentionally do not have this controller command.
+    generation=$(tr -d '[:space:]' </etc/aegis/release.json | sed -n 's/.*"state_schema":\([0-9][0-9]*\).*/\1/p')
+    case "$generation" in ''|*[!0-9]*) fail 'invalid immutable release generation';; esac
+    [ "$generation" -ge 4 ] || return 0
+    [ -f "$state/state.json" ] || return 0
+    # The controller must already be stopped: this command acquires its writer
+    # fence and refuses to remove resources whose ownership cannot be proven.
+    # Any failure stops this transaction before a physical or logical rename.
+    aegis extensions-stop --state-dir "$state" >"$run/extensions-stop.json" || fail 'owned extension cleanup failed before network changes'
+}
+stop_services() {
+    sysctl -w net.ipv4.ip_forward=0 net.ipv6.conf.all.forwarding=0 >/dev/null
+    /usr/sbin/aegis-kernel-hardening || fail 'kernel hardening failed'
+    stop_pidfile "$run/controller-supervisor.pid" /usr/sbin/aegis-supervise
+    stop_pidfile "$run/sensor-supervisor.pid" /usr/sbin/aegis-sensor-supervise
+    stop_pidfile "$run/web.pid" 'aegis web'
+    stop_pidfile "$run/controller.pid" 'aegis actuator'
+    stop_extensions
+    stop_pidfile "$run/sensor.pid" suricata
+    stop_pidfile "$run/dnsmasq.pid" 'dnsmasq --conf-file=/run/aegis/dnsmasq.conf '
+    stop_pidfile "$run/system-dns.pid" 'dnsmasq --conf-file=/run/aegis/system-dns.conf '
+    for file in "$run"/udhcpc-*.pid; do stop_pidfile "$file" udhcpc; done
+}
+valid_name() { printf '%s\n' "$1" | grep -Eq '^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,14}$'; }
+
+case "${1:-start}" in
+  restart) "$0" stop; exec "$0" start ;;
+  start|stop) ;;
+  *) echo 'Usage: S40aegis {start|stop|restart}' >&2; exit 2 ;;
+esac
+umask 077
+acquire_lock
+# Hooks suppress reconciliation notifications during a controlled operation.
+touch "$run/network-configuring"
+if [ "${1:-start}" = stop ]; then stop_services; exit 0; fi
+if [ -s "$run/controller-supervisor.pid" ] && kill -0 "$(cat "$run/controller-supervisor.pid")" 2>/dev/null; then
+    fail 'service already running; use restart'
+fi
+mkdir -p /var/log "$data" "$run/leases" "$run/dhcp"
+rm -f "$run/startup.json" "$run/network-status.json" "$run/web-url" "$run/setup-mode"
+sysctl -w net.ipv4.ip_forward=0 net.ipv6.conf.all.forwarding=0 >/dev/null
+/usr/sbin/aegis-kernel-hardening || fail 'kernel hardening failed'
+# Hold every forwarded packet and unsolicited input before addressing changes.
+nft -f - <<'NFT'
+add table inet aegis_boot
+delete table inet aegis_boot
+table inet aegis_boot {
+  chain input { type filter hook input priority -330; policy drop; iifname "lo" accept; }
+  chain forward { type filter hook forward priority -330; policy drop; }
+}
+NFT
+ip link set lo up
+# Remove only our prior policy while the independent bootstrap guard holds.
+for spec in 'inet aegis' 'ip aegis_nat'; do
+    set -- $spec
+    if nft list table "$1" "$2" >/dev/null 2>&1; then nft delete table "$1" "$2"; fi
+done
+if [ -f "$run/install-status.json" ] && grep -Eq '"status"[[:space:]]*:[[:space:]]*"(ambiguous_state|state_error)"' "$run/install-status.json"; then
+    # The installer deliberately refused an ambiguous/corrupt state selection.
+    # Never substitute fresh remote credentials for an existing protected
+    # installation. The bootstrap firewall stays closed for console recovery.
+    fail 'existing persistent state needs local recovery'
+elif [ -f "$run/install-status.json" ] && grep -q '"status":"live_incompatible_installation"' "$run/install-status.json"; then
+    # The installer deliberately detached different/unverified installed media.
+    # Keep this decision across service restarts; never findfs/remount the old
+    # state behind the user's fresh, visibly nonpersistent media session.
+    state_device=''
+else
+    state_device=$(findfs LABEL=AEGIS_STATE 2>/dev/null || true)
+fi
+if [ -n "$state_device" ]; then
+    if ! awk -v target="$data" '$2 == target {found=1} END {exit !found}' /proc/mounts; then
+        mount -t ext4 -o nodev,nosuid,noexec "$state_device" "$data" || fail 'state mount failed'
+    fi
+elif ! grep -qw 'aegis.ephemeral=1' /proc/cmdline; then
+    fail 'persistent state is missing'
+else
+    echo 'AEGIS LIVE MODE: no installed state disk; configuration lasts until reboot.' >/dev/console
+fi
+mkdir -p "$state" "$data/dhcp"
+chmod 0711 "$data"
+chmod 0700 "$state" "$data/dhcp"
+chown nobody:nogroup "$data/dhcp"
+[ -f "$state/state.json" ] || aegis init --state-dir "$state" || fail 'state initialization failed'
+aegis restore-recover --state-dir "$state" >"$run/restore-recovery.json" || fail 'configuration restore recovery failed'
+aegis detection-recover --state-dir "$state" --apply >"$run/detection-recovery.log" || fail 'detection rule recovery failed'
+stop_extensions
+aegis network-prepare --state-dir "$state" >"$run/network.plan" || fail 'network configuration validation failed'
+aegis network-links --state-dir "$state" --phase detach || fail 'previous logical interface cleanup failed'
+
+# Capture identities first and use temporary names so a rename or role swap
+# cannot collide with a name still owned by another configured physical NIC.
+: >"$run/renames"
+index=0
+while read -r kind name mac enabled mtu role mode extra; do
+    [ "$kind" = device ] || continue
+    [ -z "$extra" ] && valid_name "$name" || fail 'invalid device plan'
+    printf '%s\n' "$mac" | grep -Eq '^([0-9a-f]{2}:){5}[0-9a-f]{2}$' || fail 'invalid MAC in plan'
+    found=''
+    for path in /sys/class/net/*; do
+        [ -e "$path/device" ] || continue
+        [ "$(cat "$path/address")" != "$mac" ] || found=${path##*/}
+    done
+    # A missing remembered NIC is shown by inventory, not silently rebound.
+    [ -n "$found" ] || continue
+    ip link set "$found" down
+    ip address flush dev "$found" scope global
+    temporary="agtmp$index"
+    index=$((index+1))
+    if [ "$found" != "$temporary" ]; then
+        [ ! -e "/sys/class/net/$temporary" ] || fail 'temporary interface name collision'
+        ip link set "$found" name "$temporary" || fail 'cannot stage interface rename'
+    fi
+    printf '%s %s %s %s %s %s\n' "$temporary" "$name" "$enabled" "$mtu" "$role" "$mode" >>"$run/renames"
+done <"$run/network.plan"
+while read -r temporary name enabled mtu role mode; do
+    ip link set "$temporary" name "$name" || fail "cannot name interface $name"
+    ip link set "$name" mtu "$mtu" || fail "cannot set MTU for $name"
+    # Address-disabled bridge ports and VLAN parents still need their L2 link.
+    if [ "$enabled" = 1 ]; then ip link set "$name" up; fi
+done <"$run/renames"
+aegis network-links --state-dir "$state" --phase apply || fail 'logical interface configuration failed'
+while read -r kind name mac enabled mtu role mode extra; do
+    [ "$kind" = logical ] || continue
+    [ -z "$extra" ] && valid_name "$name" || fail 'invalid logical interface plan'
+    [ -e "/sys/class/net/$name" ] || fail "logical interface $name is missing"
+    printf '%s %s %s %s %s %s\n' "$name" "$name" "$enabled" "$mtu" "$role" "$mode" >>"$run/renames"
+done <"$run/network.plan"
+# An elected external STP root can advertise a longer forward delay than our
+# local setting. Wait for actual carrier-up ports to settle before probing DHCP;
+# otherwise a still-learning bridge could incorrectly choose the fallback LAN
+# address and DHCP server. The independent boot firewall remains closed here.
+bridge_wait_started=$(awk '{print int($1)}' /proc/uptime)
+while :; do
+    bridge_pending=0
+    while read -r temporary name enabled mtu role mode; do
+        [ "$enabled" = 1 ] && [ -r "/sys/class/net/$name/bridge/stp_state" ] || continue
+        [ "$(cat "/sys/class/net/$name/bridge/stp_state")" != 0 ] || continue
+        for bridge_port in "/sys/class/net/$name/brif/"*; do
+            [ -r "$bridge_port/state" ] || continue
+            port_name=${bridge_port##*/}
+            [ "$(cat "/sys/class/net/$port_name/carrier" 2>/dev/null || printf 0)" = 1 ] || continue
+            case "$(cat "$bridge_port/state")" in
+              0|1|2) bridge_pending=1 ;; # disabled transition, listening, learning
+              3|4) ;; # forwarding or a settled STP-blocked port
+              *) fail 'bridge port has an unknown STP state' ;;
+            esac
+        done
+    done <"$run/renames"
+    [ "$bridge_pending" = 1 ] || break
+    bridge_wait_now=$(awk '{print int($1)}' /proc/uptime)
+    [ "$((bridge_wait_now-bridge_wait_started))" -lt 65 ] || fail 'bridge STP convergence timed out before DHCP; pending configuration will roll back'
+    sleep 1
+done
+
+# DHCP is the only pre-policy ingress required. The management guard persists
+# after boot and prevents general INPUT rules from exposing HTTPS on WAN.
+{
+    printf 'add table inet aegis_access\ndelete table inet aegis_access\ntable inet aegis_access {\n chain input { type filter hook input priority -320; policy accept; iifname "lo" accept;\n'
+    while read -r kind name port extra; do
+        [ "$kind" = management ] || continue
+        valid_name "$name" && [ -z "$extra" ] || fail 'invalid management plan'
+        printf 'iifname "%s" tcp dport %s accept;\n' "$name" "$port"
+    done <"$run/network.plan"
+    awk '$1=="management" {print $3}' "$run/network.plan" | sort -u | while read -r port; do
+        printf 'tcp dport %s drop;\n' "$port"
+    done
+    printf '}\n}\n'
+} >"$run/access.nft"
+nft -c -f "$run/access.nft" && nft -f "$run/access.nft" || fail 'management access guard failed'
+while read -r temporary name enabled mtu role mode; do
+    [ "$enabled" = 1 ] && [ "$mode" != disabled ] || continue
+    case "$mode" in dhcp|dhcp_fallback)
+        printf 'add rule inet aegis_boot input iifname "%s" udp sport 67 udp dport 68 accept\n' "$name" | nft -f - ;;
+    esac
+done <"$run/renames"
+# Old observation files cannot establish a new lease after a failed attempt.
+rm -f "$run"/leases/*.json "$run"/dhcp/*.conf
+# Only this guarded operation creates deferred-announcement markers. Discard
+# names from the previous topology; at most 32 configured owners can add one.
+mkdir -p "$run/announcement-pending"
+chmod 0700 "$run/announcement-pending"
+chown 0:0 "$run/announcement-pending"
+rm -f "$run"/announcement-pending/*
+# A static address can move between a bridge and a physical MAC. Announce its
+# current L3 owner after STP/address assignment so peers do not retain the old
+# destination MAC. No reply is required and no ARP acceptance policy changes.
+# Each address sends one frame with a one-second deadline; the existing eight
+# interface workers bound concurrency, with at most eight addresses per worker.
+announce_ipv4() (
+    name="$1"
+    valid_name "$name" || fail 'invalid IPv4 announcement interface name'
+    addresses=$(ip -o -4 address show dev "$name" scope global) || fail "cannot observe IPv4 addresses for $name"
+    if [ -z "$addresses" ]; then rm -f "$run/announcement-pending/$name"; exit 0; fi
+    [ ! -e "/sys/class/net/$name/master" ] || fail "cannot announce an IPv4 address on enslaved port $name"
+    if [ "$(cat "/sys/class/net/$name/carrier" 2>/dev/null || printf 0)" != 1 ]; then
+        : >"$run/announcement-pending/$name"
+        echo "AEGIS NETWORK: IPv4 neighbor announcement deferred for $name; link has no carrier." >&2
+        exit 0
+    fi
+    /bin/busybox arping --help >/dev/null 2>&1 || fail 'required BusyBox arping applet is unavailable'
+    count=0
+    while read -r index device family cidr extra; do
+        [ "$family" = inet ] || continue
+        case "$cidr" in */*) ;; *) fail "invalid observed IPv4 address for $name" ;; esac
+        address=${cidr%/*}
+        case "$address" in ''|*[!0-9.]*) fail "invalid observed IPv4 address for $name" ;; esac
+        count=$((count+1))
+        [ "$count" -le 8 ] || fail "too many observed IPv4 addresses for $name"
+        if ! /bin/busybox arping -q -U -c 1 -w 1 -I "$name" -s "$address" "$address"; then
+            if [ "$(cat "/sys/class/net/$name/carrier" 2>/dev/null || printf 0)" != 1 ]; then
+                : >"$run/announcement-pending/$name"
+                echo "AEGIS NETWORK: IPv4 neighbor announcement deferred for $name; carrier was lost." >&2
+                exit 0
+            fi
+            fail "IPv4 neighbor announcement failed for $name ($address)"
+        fi
+    done <<EOF
+$addresses
+EOF
+    rm -f "$run/announcement-pending/$name"
+)
+# DHCP acquisition is bounded and batched; one slow adapter cannot stretch a
+# multi-port configuration past its confirmation timeout.
+configure_interface() (
+    trap - EXIT INT TERM HUP
+    name="$1"; role="$2"; mode="$3"
+    fallback=$(awk -v dev="$name" '$1=="fallback" && $2==dev {print $3;exit}' "$run/network.plan")
+    index=$(cat "/sys/class/net/$name/ifindex")
+    metric=$((1000+index))
+    [ "$role" != wan ] || metric=$((100+index))
+    printf 'role %s\nmetric %s\nfallback %s\n' "$role" "$metric" "$fallback" >"$run/dhcp/$name.conf"
+    case "$mode" in
+      static)
+        while read -r kind dev cidr extra; do
+            [ "$kind" != address ] || [ "$dev" != "$name" ] || ip address replace "$cidr" dev "$name"
+        done <"$run/network.plan" ;;
+      dhcp)
+        # Bound foreground acquisition, then continue retrying with carrier up.
+        # A delayed server or an expired lease must not require a link toggle.
+        udhcpc -b -t 3 -T 2 -A 10 -i "$name" -p "$run/udhcpc-$name.pid" -s /usr/share/udhcpc/default.script 6>&- 9>&- || fail "DHCP client failed for $name" ;;
+      dhcp_fallback)
+        # A fallback LAN must stop its failed client before serving DHCP itself.
+        if udhcpc -n -t 3 -T 2 -i "$name" -p "$run/udhcpc-$name.pid" -s /usr/share/udhcpc/default.script 6>&- 9>&- && ip -o -4 address show dev "$name" scope global | grep -q 'inet '; then
+            :
+        else
+            stop_pidfile "$run/udhcpc-$name.pid" udhcpc
+            if [ "$mode" = dhcp_fallback ] && [ -n "$fallback" ]; then
+                ip address replace "$fallback" dev "$name" || fail "fallback address failed for $name"
+                printf '{"interface":"%s","address":"%s","router":"","dns":[],"source":"fallback"}\n' "$name" "$fallback" >"$run/leases/$name.json"
+            fi
+        fi ;;
+      *) fail "unknown addressing mode for $name" ;;
+    esac
+    announce_ipv4 "$name"
+)
+# LANs are addressed first; WAN lease failure never prevents local management.
+for priority in lan other; do
+    worker_pids=''; jobs=0; failed=0
+    while read -r temporary name enabled mtu role mode; do
+        [ "$enabled" = 1 ] && [ "$mode" != disabled ] || continue
+        if [ "$priority" = lan ]; then [ "$role" = lan ] || continue; else [ "$role" != lan ] || continue; fi
+        configure_interface "$name" "$role" "$mode" &
+        worker_pids="$worker_pids $!"
+        jobs=$((jobs+1))
+        if [ "$jobs" -ge 8 ]; then
+            for job in $worker_pids; do wait "$job" || failed=1; done
+            [ "$failed" = 0 ] || fail 'interface configuration failed'
+            worker_pids=''; jobs=0
+        fi
+    done <"$run/renames"
+    for job in $worker_pids; do wait "$job" || failed=1; done
+    [ "$failed" = 0 ] || fail 'interface configuration failed'
+done
+
+# Hooks and final policy activation share a short lease fence. A background
+# client cannot change addresses between observation capture and forwarding.
+# Any lease arriving after release leaves a new request for the monitor.
+exec 6>"$run/network-lease.guard"
+flock 6
+rm -f "$run/network-reconcile.request"
+aegis network-effective --state-dir "$state" >"$run/network.runtime" || fail 'effective network policy failed'
+management_ip=127.0.0.1
+management_port=8443
+management_interface=lo
+host_name=aegis
+forwarding=0
+ipv6_forwarding=0
+dnsmasq_enabled=0
+system_dns_enabled=0
+ips_enabled=0
+ips_queue=0
+primary=0
+while read -r kind arg1 arg2 extra; do
+    [ -z "$extra" ] || fail 'invalid runtime network plan'
+    case "$kind" in
+      management) [ "$primary" = 1 ] || { management_interface=$arg1; management_port=$arg2; primary=1; } ;;
+      management_address) [ "$arg1" != "$management_interface" ] || management_ip=$arg2 ;;
+      hostname) host_name=$arg1; hostname "$host_name" ;;
+      forwarding) forwarding=$arg1 ;;
+      ipv6_forwarding) ipv6_forwarding=$arg1 ;;
+      dnsmasq) dnsmasq_enabled=$arg1 ;;
+      system_dns) system_dns_enabled=$arg1 ;;
+      ips) ips_enabled=$arg1; ips_queue=$arg2 ;;
+      disable)
+        stop_pidfile "$run/udhcpc-$arg1.pid" udhcpc
+        if [ -e "/sys/class/net/$arg1" ]; then ip address flush dev "$arg1" scope global; ip link set "$arg1" down; fi ;;
+      *) fail "unknown runtime network record $kind" ;;
+    esac
+done <"$run/network.runtime"
+printf '%s\n' "$management_port" >"$run/https-port"
+printf '%s\n' "$ips_queue" >"$run/ips-queue"
+printf 'https://%s:%s\n' "$management_ip" "$management_port" >"$run/web-url"
+
+aegis compile --state-dir "$state" --output "$run/policy.nft" || fail 'firewall policy compilation failed'
+nft -c -f "$run/policy.nft" && nft -f "$run/policy.nft" || fail 'kernel rejected firewall policy'
+aegis compile-dnsmasq --state-dir "$state" --output "$run/dnsmasq.conf" || fail 'DNS/DHCP compilation failed'
+[ "$dnsmasq_enabled" != 1 ] || dnsmasq --test --conf-file="$run/dnsmasq.conf" || fail 'DNS/DHCP configuration rejected'
+aegis compile-system-dns --state-dir "$state" --output "$run/system-dns.conf" || fail 'system resolver compilation failed'
+[ "$system_dns_enabled" != 1 ] || dnsmasq --test --conf-file="$run/system-dns.conf" || fail 'system resolver configuration rejected'
+# Route ownership is reconciled only after the observed addresses and effective
+# policy agree. The bootstrap firewall still blocks forwarding at this point.
+aegis network-routes --state-dir "$state" || fail 'static route reconciliation failed'
+
+# Fresh automatic certificates follow DHCP address changes. A custom certificate
+# without our ownership marker is retained; install a matching certificate for
+# its chosen hostname before replacing automatic certificate management.
+mkdir -p "$state/tls"
+renew=0
+if [ ! -s "$state/tls/server.crt" ] || [ ! -s "$state/tls/server.key" ]; then renew=1; fi
+if [ -f "$state/tls/bootstrap-owned" ]; then
+    # Older automatic certificates inherited OpenSSL's v3_ca profile. Strict
+    # TLS clients reject a CA certificate used as a server leaf. Renew only
+    # our bootstrap certificates; operator-managed certificates keep their
+    # existing ownership and replacement policy.
+    openssl x509 -in "$state/tls/server.crt" -noout -ext basicConstraints 2>/dev/null | grep -q 'CA:FALSE' || renew=1
+    for address in $(awk '$1=="management_address" {print $3}' "$run/network.runtime" | sort -u); do
+        openssl x509 -in "$state/tls/server.crt" -noout -checkip "$address" >/dev/null 2>&1 || renew=1
+    done
+    openssl x509 -in "$state/tls/server.crt" -noout -checkhost "$host_name" >/dev/null 2>&1 || renew=1
+    openssl x509 -in "$state/tls/server.crt" -noout -checkend 86400 >/dev/null 2>&1 || renew=1
+fi
+if [ "$renew" = 1 ]; then
+    san="DNS:$host_name,DNS:aegis.local,IP:127.0.0.1"
+    for address in $(awk '$1=="management_address" {print $3}' "$run/network.runtime" | sort -u); do san="$san,IP:$address"; done
+    if [ ! -s "$state/tls/server.key" ]; then
+        openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$state/tls/server.key.new" >/dev/null 2>&1 || fail 'TLS key creation failed'
+        chmod 0600 "$state/tls/server.key.new"
+        mv "$state/tls/server.key.new" "$state/tls/server.key"
+    fi
+    openssl req -new -x509 -config /dev/null -key "$state/tls/server.key" -sha256 -days 90 -subj "/CN=$host_name" \
+        -addext "subjectAltName=$san" -addext 'basicConstraints=critical,CA:FALSE' \
+        -addext 'keyUsage=critical,digitalSignature,keyEncipherment' -addext 'extendedKeyUsage=serverAuth' \
+        -out "$state/tls/server.crt.new" >/dev/null 2>&1 || fail 'TLS certificate creation failed'
+    mv "$state/tls/server.crt.new" "$state/tls/server.crt"
+    touch "$state/tls/bootstrap-owned"
+fi
+
+if [ "$ips_enabled" = 1 ]; then
+    command -v suricata >/dev/null || fail 'inline IPS requires the defense image'
+    [ -s "$state/sensor/local.rules" ] || fail 'inline IPS rules are missing'
+    /usr/sbin/aegis-sensor-supervise 6>&- 9>&- </dev/null >/dev/null 2>&1 &
+    sensor_ready=0
+    attempt=0
+    while [ "$attempt" -lt 45 ]; do
+        if awk -v q="$ips_queue" '$1 == q {found=1} END {exit !found}' /proc/net/netfilter/nfnetlink_queue 2>/dev/null &&
+           grep -q '"status":"running"' "$run/sensor-status.json" 2>/dev/null; then sensor_ready=1; break; fi
+        attempt=$((attempt+1))
+        sleep 1
+    done
+    [ "$sensor_ready" = 1 ] || fail 'inline sensor did not attach to its queue'
+else
+    printf '{"status":"disabled","rules_sha256":"","pid":0,"checked_at":%s,"error":""}\n' "$(date +%s)" >"$run/sensor-status.json"
+fi
+if [ "$dnsmasq_enabled" = 1 ]; then
+    dnsmasq --conf-file="$run/dnsmasq.conf" --pid-file="$run/dnsmasq.pid" --user=nobody --group=nogroup --dhcp-leasefile="$data/dhcp/leases" 6>&- 9>&- || fail 'DNS/DHCP service failed'
+fi
+if [ "$system_dns_enabled" = 1 ]; then
+    dnsmasq --conf-file="$run/system-dns.conf" --pid-file="$run/system-dns.pid" --user=nobody --group=nogroup 6>&- 9>&- || fail 'system resolver service failed'
+fi
+# The complete input policy and management guard are now installed. Permit
+# their traffic so native DNS, NTS and DHCPv6 startup can receive replies, while
+# the independent forwarding guard still prevents an uninitialized data path.
+nft -f - <<'NFT'
+flush chain inet aegis_boot input
+delete chain inet aegis_boot input
+NFT
+/usr/sbin/aegis-console-credentials prepare || fail 'administrator credential initialization failed'
+rm -f "$run/controller-ready" "$run/controller-ready.new"
+/usr/sbin/aegis-supervise 6>&- 9>&- </dev/null >/dev/null 2>&1 &
+supervisor=$!
+started=$(awk '{print int($1)}' /proc/uptime)
+ready=0
+while kill -0 "$supervisor" 2>/dev/null; do
+    controller=$(cat "$run/controller.pid" 2>/dev/null || true)
+    observed=$(cat "$run/controller-ready" 2>/dev/null || true)
+    case "$controller" in
+        ''|*[!0-9]*) ;;
+        *) if [ "$observed" = "$controller" ] && kill -0 "$controller" 2>/dev/null; then ready=1; break; fi ;;
+    esac
+    now=$(awk '{print int($1)}' /proc/uptime)
+    [ "$((now-started))" -lt 305 ] || break
+    sleep 1
+done
+[ "$ready" = 1 ] || fail 'native controller and extension readiness did not complete'
+# Only the initialized, identity-checked controller can release forwarding.
+# Its supervisor separately guards future restarts until the same proof holds.
+nft delete table inet aegis_boot
+sysctl -w "net.ipv4.ip_forward=$forwarding" "net.ipv6.conf.all.forwarding=$ipv6_forwarding" >/dev/null
+/usr/sbin/aegis-kernel-hardening || fail 'kernel hardening failed'
+exec 6>&-
+[ ! -s "$run/console.issue" ] || /usr/sbin/aegis-console-credentials prepare
+echo "AEGIS web console enabled automatically: https://$management_ip:$management_port" >/dev/console
+echo 'Account: admin. Manage interfaces and web access in Network settings.' >/dev/console

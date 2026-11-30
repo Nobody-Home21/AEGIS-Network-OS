@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "read-only-integration-review-reproducer",
+  "controller_sha256": "463ff35935dd4ca031a1b653508b4b343cde4fe9877203ddaa92a3317cfa46c8",
+  "lab_only": true,
+  "host_network_configuration_changed": false,
+  "native_packet_enforcement_executed": false,
+  "trusted_observations": 2,
+  "feedback_observation_sets": [
+    [
+      "actual-observation-0",
+      "actual-observation-1"
+    ],
+    [
+      "actual-observation-0"
+    ]
+  ],
+  "proposal_statuses": [
+    "proposed",
+    "rejected"
+  ],
+  "second_proposal_rejection": "Proposal evidence count is outside the configured bounds",
+  "confirmed_incidents": 2,
+  "preferred_action": "block_host",
+  "active_actions": 0,
+  "finding": "Feedback for a rejected subset of an already-confirmed observation set counts as a second incident and promotes a preferred action. No independent observation was added."
+}

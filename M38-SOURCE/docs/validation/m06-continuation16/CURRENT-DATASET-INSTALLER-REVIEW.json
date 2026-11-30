@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "name": "engineering12-current-dataset",
+    "diagnostic_input_only": true,
+    "original_dataset_available": false,
+    "original_dataset_reproduced": false,
+    "original_dataset": {
+      "bytes": 13825304,
+      "sha256": "4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428"
+    },
+    "selected_dataset": {
+      "bytes": 14072081,
+      "sha256": "9b207eedfff757c9e58d6d5655424ca0ad4af86e69a78148f9384029e37ea714"
+    },
+    "logical_runtime_assertions_changed": false,
+    "scope": "Installed persistence and optical/family supplements with a separately pinned current provider CSV; not an original-dataset reproduction or native capacity qualification"
+  },
+  "result": "PASS",
+  "scope": "Separately labeled diagnostic CSV input substitution; inert guard/preservation controls only",
+  "tests": {
+    "command": "AEGIS_CURRENT_DATASET_CSV=<recovered CSV> python3 -B docs/validation/m06-continuation16/test-installer-current-dataset.py",
+    "passed": 9,
+    "failed": 0,
+    "exit_code": 0,
+    "actual_selected_csv_identity_checked": true,
+    "synthetic_refusals": [
+      "changed size",
+      "changed digest",
+      "old dataset identity",
+      "different ordinary file",
+      "directory",
+      "symlink"
+    ]
+  },
+  "source_files_modified": false,
+  "original_input_profile_files_modified": false,
+  "historical_helpers_modified": false,
+  "guest_started": false,
+  "image_built": false,
+  "native_qualification": "PENDING",
+  "original_installer_assertion_count": 85,
+  "original_assertion_asts_unchanged": true,
+  "original_nested_helper_asts_unchanged": true,
+  "runtime_changes": "Exactly two unconditional parent report metadata/scope statements; no runtime assertion/helper change",
+  "original_input_profiles": [
+    {
+      "path": "docs/validation/m06-continuation16/run-installer-optical-isolation.py",
+      "bytes": 27157,
+      "sha256": "9db9466486d5cb2e4aab5610ff4b3d2d4de9f80fdd0b156431217cd7e535cb4f"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/run-installer-lifecycle-supplements.py",
+      "bytes": 11901,
+      "sha256": "84e17ec8a0fba2e7b37b101f245eed275f8c9bbd8b429cc671efa1dc2734c366"
+    }
+  ],
+  "historical_helpers": [
+    {
+      "path": "docs/validation/m06-engineering-optical-supplement/revision2/optical-isolation.py",
+      "bytes": 24168,
+      "sha256": "55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986"
+    },
+    {
+      "path": "docs/validation/m06-installed-family-persistence/installed-family-persistence.py",
+      "bytes": 29539,
+      "sha256": "9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81"
+    },
+    {
+      "path": "docs/validation/m06-managed-family-lifecycle-supplement/managed-family-lifecycle.py",
+      "bytes": 30127,
+      "sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "docs/validation/m06-continuation16/run-installer-optical-current-dataset.py",
+      "bytes": 28993,
+      "sha256": "0ff928e416f9465f0b012192ab5685cd6680cfec22174c6cd3de5c5e1bd6d023"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/run-installer-lifecycle-current-dataset.py",
+      "bytes": 12591,
+      "sha256": "4fb7f1bce9481f6a5e7f73776dd9367de92f4ee6c7d762fd6aa1e1f4cc24c5ef"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/test-installer-current-dataset.py",
+      "bytes": 8931,
+      "sha256": "fb6730930a92dd09dc4a837b60518b917758b06eb8db8b739be7e6da6aaf46ec"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/installer-optical-current-dataset.diff",
+      "bytes": 6123,
+      "sha256": "4ddc0deda7be6d208c22cc864167175e91061ed536ad1b1323b3fc93d8efef0f"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/installer-lifecycle-current-dataset.diff",
+      "bytes": 3572,
+      "sha256": "aac56358477f9b71048c507489a195e99f5c27640addea90ebfdb39e2e95eae8"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/installer-current-dataset-runtime.diff",
+      "bytes": 734,
+      "sha256": "32d46008cc5d91adf808009f65d6e185a3fc48f98e66ae2de964a8d09c0de4e7"
+    }
+  ],
+  "production_source_inventory_preservation": {
+    "frozen_inputs": 345,
+    "changed": [],
+    "added": [],
+    "missing": [],
+    "manifest_sha256": "861219817bdc88cb2bee5e8f48b2f885c21cf58415a6b2f9d4ba4d7af54890b5",
+    "scope": "Content, size, modes, mtimes and complete input set only; not a source-test result"
+  },
+  "claims_not_made": [
+    "Original CSV reproduction",
+    "Historical original-dataset result inheritance",
+    "Native capacity fixture qualification",
+    "Any new BIOS/UEFI/optical/family guest pass"
+  ],
+  "independent_review": {
+    "reviewer": "/root/proxy_review",
+    "result": "PASS",
+    "tests_repeated": 9,
+    "actual_selected_csv_identity_checked": true,
+    "must_fix_findings": [],
+    "scope": "Diff, exact new input identity, immutable original profiles/helpers, all85 runtime assertions and unchanged source/image/tool/profile guard ASTs; no guest execution"
+  }
+}

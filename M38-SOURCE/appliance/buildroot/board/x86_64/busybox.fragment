@@ -1,0 +1,4 @@
+# Same-IP interface migrations need a bounded unsolicited IPv4 announcement.
+CONFIG_ARPING=y
+# Bound local installer consent reads.
+CONFIG_TIMEOUT=y

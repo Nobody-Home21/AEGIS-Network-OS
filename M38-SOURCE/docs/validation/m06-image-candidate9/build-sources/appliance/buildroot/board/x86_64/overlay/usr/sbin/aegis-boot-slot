@@ -1,0 +1,63 @@
+#!/bin/sh
+# Fixed privileged GRUB selector operations. No caller-supplied paths or hooks.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+umask 077
+[ "$(id -u)" = 0 ] || { echo 'Boot selection requires root.' >&2; exit 1; }
+[ "$(cat /etc/aegis/appliance 2>/dev/null)" = AEGIS-DEDICATED-APPLIANCE ] || exit 1
+root=/run/aegis/boot
+grub=$root/grub
+[ ! -L "$root" ] && [ ! -L "$grub" ] && [ -d "$grub" ] || exit 1
+awk -v p="$root" '$2==p && ($3=="ext2" || $3=="ext4") {found=1} END {exit !found}' /proc/mounts || {
+    echo 'The dedicated boot filesystem is not mounted.' >&2; exit 1;
+}
+mkdir -p /run/aegis
+exec 9>/run/aegis/boot-slot.lock
+/usr/bin/flock -x 9
+operation=${1:-}
+slot=${2:-}
+case "$operation:$slot:$#" in arm:a:2|arm:b:2|confirm:a:2|confirm:b:2|clear::1) ;; *) echo 'Usage: aegis-boot-slot arm|confirm a|b, or clear' >&2; exit 2;; esac
+current=''
+for word in $(cat /proc/cmdline); do
+    case "$word" in aegis.slot=a) current=a;; aegis.slot=b) current=b;; esac
+done
+if [ "$operation" != clear ]; then
+    [ -d "$root/slots/$slot" ] && [ ! -L "$root/slots/$slot" ] || exit 1
+    for name in vmlinuz initramfs.gz; do
+        [ -f "$root/slots/$slot/$name" ] && [ ! -L "$root/slots/$slot/$name" ] && [ -s "$root/slots/$slot/$name" ] || exit 1
+    done
+fi
+if [ "$operation" = arm ]; then
+    good=$(/usr/bin/grub-editenv "$grub/good.env" list | awk -F= '$1=="aegis_good" {n++; if (NF!=2) invalid=1; value=$2} END {if (!invalid && n==1 && (value=="a" || value=="b")) print value; else exit 1}')
+    if [ -z "$current" ] || [ "$current" != "$good" ] || [ "$slot" = "$good" ]; then
+        echo 'Updates must be armed from the confirmed slot and target only the other slot.' >&2; exit 1
+    fi
+fi
+if [ "$operation" = confirm ] && [ "$slot" != "$current" ]; then
+    echo 'Only the actually running slot can be confirmed.' >&2; exit 1
+fi
+temporary=''
+cleanup() { [ -z "$temporary" ] || rm -f "$temporary"; }
+trap cleanup EXIT
+trap 'exit 130' HUP INT TERM
+write_env() {
+    destination=$1
+    shift
+    temporary=$(mktemp "$grub/.env.XXXXXX")
+    /usr/bin/grub-editenv "$temporary" create
+    /usr/bin/grub-editenv "$temporary" set "$@"
+    chmod 0600 "$temporary"
+    # Persist the complete new block before rename and its directory after it.
+    sync
+    mv -f "$temporary" "$destination"
+    temporary=''
+    sync
+}
+case "$operation" in
+    arm) write_env "$grub/trial.env" "aegis_pending=$slot" 'aegis_tries=1';;
+    confirm)
+        write_env "$grub/good.env" "aegis_good=$slot"
+        write_env "$grub/trial.env" 'aegis_pending=' 'aegis_tries=0';;
+    clear) write_env "$grub/trial.env" 'aegis_pending=' 'aegis_tries=0';;
+esac

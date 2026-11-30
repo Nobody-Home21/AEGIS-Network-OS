@@ -1,0 +1,118 @@
+{
+  "kind": "aegis-pinned-squid-listener-family-source-review",
+  "result": "COMPATIBLE_FOR_SUPPORTED_EXPLICIT_IPV4_PATH",
+  "scope": "Read-only source and artifact inspection only; no host listener, guest, namespace, engine, compilation or network execution. This receipt is not native listener qualification. No frozen input changed.",
+  "native_override_manifest": {
+    "path": "/tmp/aegis-squid-native-build-san2/utm-squid-override.json",
+    "bytes": 10857,
+    "sha256": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782"
+  },
+  "native_squid_identity_from_verified_override": {
+    "path": "usr/sbin/squid",
+    "bytes": 9550688,
+    "sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b"
+  },
+  "source_archive": {
+    "path": "/tmp/aegis-squid-tls-source/squid_6.13.orig.tar.xz",
+    "bytes": 2548680,
+    "sha256": "232e0567946ccc0115653c3c18f01e83f2d9cc49c43d9dead8b319af0b35ad52"
+  },
+  "verified_source_files": [
+    {
+      "path": "/tmp/aegis-squid-native-build-san2/source/squid-6.13/src/cache_cf.cc",
+      "bytes": 150050,
+      "sha256": "df5e1b07b360a80ed8d08e0c6af22695be661a0b0a3a58170b86df7ad9d70e2b",
+      "matches_pinned_upstream": true
+    },
+    {
+      "path": "/tmp/aegis-squid-native-build-san2/source/squid-6.13/src/ip/Address.h",
+      "bytes": 14205,
+      "sha256": "16920ffb9331bc43523e783327558e96be46e06d8059a82e9954a0371bc0b929",
+      "matches_pinned_upstream": true
+    },
+    {
+      "path": "/tmp/aegis-squid-native-build-san2/source/squid-6.13/src/ip/Address.cc",
+      "bytes": 26616,
+      "sha256": "40e0ea00d8d070e0a3ddfb472d9aa8d30b04de3144580e394879e6e593734687",
+      "matches_pinned_upstream": true
+    },
+    {
+      "path": "/tmp/aegis-squid-native-build-san2/source/squid-6.13/src/client_side.cc",
+      "bytes": 148671,
+      "sha256": "93ec7aa02025a2e06a8ac6c37c74e8f6fccd4fa3ca82aea12a41f919ce5ac489",
+      "matches_pinned_upstream": true
+    },
+    {
+      "path": "/tmp/aegis-squid-native-build-san2/source/squid-6.13/src/ipc/StartListening.cc",
+      "bytes": 1806,
+      "sha256": "b0148eed77920c1dd73251d3a326a18dce052c73d3e0e5f9faa646d73cb5bb47",
+      "matches_pinned_upstream": true
+    },
+    {
+      "path": "/tmp/aegis-squid-native-build-san2/source/squid-6.13/src/comm.cc",
+      "bytes": 52012,
+      "sha256": "05c25e3fe2e6426b21d0812073f53ca164d667d57e3bee059ab34f4ebdc42b04",
+      "matches_pinned_upstream": true
+    }
+  ],
+  "aegis_sources": [
+    {
+      "path": "src/utm.rs",
+      "bytes": 143779,
+      "sha256": "223993e4ada180192426830b02b1456779b7b7d66971f90f4dd94f8274237775"
+    },
+    {
+      "path": "src/utm_reload.rs",
+      "bytes": 28863,
+      "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+    },
+    {
+      "path": "src/policy.rs",
+      "bytes": 98153,
+      "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e"
+    }
+  ],
+  "trace": [
+    {
+      "source": "src/cache_cf.cc",
+      "function": "parsePortSpecification (called by parsePortCfg)",
+      "finding": "Numeric explicit http_port host assigns s->s from the numeric address; this is not the wildcard-port branch."
+    },
+    {
+      "source": "src/ip/Address.cc",
+      "function": "lookupHostIP; operator=(sockaddr_in); isIPv4; isIPv6",
+      "finding": "The address class stores IPv4 internally as IPv4-mapped IPv6 bytes, but isIPv4 detects IN6_IS_ADDR_V4MAPPED and isIPv6 is its inverse. Internal storage family does not determine native listener family."
+    },
+    {
+      "source": "src/client_side.cc",
+      "function": "clientStartListeningOn",
+      "finding": "Copies the configured port address into listenConn->local and calls StartListening(SOCK_STREAM,IPPROTO_TCP,...). No forced IPv6 conversion."
+    },
+    {
+      "source": "src/ipc/StartListening.cc; src/comm.cc",
+      "function": "StartListening; comm_open_listener; comm_openex",
+      "finding": "The configured single-process non-SMP path calls comm_openex, then addr.getAddrInfo(AI) without a forced family, followed by socket(AI->ai_family,...). IPv6 socket options are gated by addr.isIPv6()."
+    },
+    {
+      "source": "src/ip/Address.h; src/ip/Address.cc",
+      "function": "getAddrInfo; getSockAddr(sockaddr_in)",
+      "finding": "Default force is AF_UNSPEC. isIPv4 selects sockaddr_in; getSockAddr explicitly sets sin_family=AF_INET and maps back the four address bytes. Consequently explicit127.0.0.1 and ordinary IPv4 literals open AF_INET, not an AF_INET6 mapped socket."
+    },
+    {
+      "source": "src/utm_reload.rs",
+      "function": "decode_address; parse_listeners; owned_listener",
+      "finding": "The matcher decodes /proc tcp as IpAddr::V4 and tcp6 as IpAddr::V6; it performs exact SocketAddr equality without mapped-address normalization. This matches the pinned explicit-IPv4 listener path."
+    }
+  ],
+  "mapped_input_edge": {
+    "module_validator": "utm::validate alone does not explicitly reject an IPv4-mapped IPv6 literal. Such a standalone literal is not normalized by the readiness matcher.",
+    "enabled_product_policy": "Policy::validate requires enabled proxy listeners to be loopback or an exact configured internal-interface address. Its parse_net/parse_ip path rejects IPv4-mapped IPv6 interface addresses; a mapped IPv4 literal is not IPv6 loopback. Therefore this spelling is rejected before enabled product activation.",
+    "change_requested": false
+  },
+  "limitations": [
+    "No claim for wildcard dual-stack listeners, which the typed proxy validator rejects.",
+    "No claim for an independently supplied mapped-IPv6 listener through direct module-only calls.",
+    "Actual image11 supervisor/full-UTM tests must qualify the new /proc parser, exact owner and reload acknowledgement at runtime.",
+    "The reviewed native code is Squid6.13 from the SAN2 override; no new arbitrary-version claim."
+  ]
+}

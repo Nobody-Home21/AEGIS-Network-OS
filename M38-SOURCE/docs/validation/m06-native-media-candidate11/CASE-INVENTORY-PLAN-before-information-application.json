@@ -1,0 +1,1088 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T14:40:58.910729+00:00",
+  "status": "PLAN_ONLY_ALL_FRESH_OUTCOMES_PENDING",
+  "inventory_method": "Read current explicit Rust ignore attributes and subsequent function names. Compare this plan with every final successful compiled harness --list inventory before launch; source scanning is not a build or execution result.",
+  "source_files": [
+    {
+      "path": "tests/advanced.rs",
+      "bytes": 23940,
+      "sha256": "890596c790c7a50665a16168f40f538e81037c2cdeb4ca59799886357b9b465a"
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "bytes": 13501,
+      "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274"
+    },
+    {
+      "path": "tests/geo_qos.rs",
+      "bytes": 32477,
+      "sha256": "2cc0546168c74b70630c17d5075b2e07bd69be967fa815fc15397ee2c942589f"
+    },
+    {
+      "path": "tests/granular_firewall.rs",
+      "bytes": 18853,
+      "sha256": "4962c1bbb36018954988a64f154ba8d5e6b6a1dc41f7a5ae75e137b391040dce"
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "bytes": 96249,
+      "sha256": "ed7347c26a06381a4955a3d034e4310ec8e959ed187d96109bd4b2150740ab55"
+    },
+    {
+      "path": "tests/native_coexistence.rs",
+      "bytes": 49852,
+      "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c"
+    },
+    {
+      "path": "tests/native_dnssec.rs",
+      "bytes": 19787,
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f"
+    },
+    {
+      "path": "tests/native_geo_management.rs",
+      "bytes": 27478,
+      "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359"
+    },
+    {
+      "path": "tests/native_geo_qos_advanced.rs",
+      "bytes": 41955,
+      "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd"
+    },
+    {
+      "path": "tests/native_ssh.rs",
+      "bytes": 33114,
+      "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00"
+    },
+    {
+      "path": "tests/native_utm.rs",
+      "bytes": 121754,
+      "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44"
+    },
+    {
+      "path": "tests/utm.rs",
+      "bytes": 23996,
+      "sha256": "603331e099bedd94e5e52c3e6c1c9ae00c9227ef0a56e32920b0bcda7e088f88"
+    }
+  ],
+  "source_annotation_count": 20,
+  "native_cases": 16,
+  "preparation_or_import_cases": 4,
+  "required_preserved_harnesses": [
+    "test:advanced",
+    "test:control_boundary",
+    "test:geo_qos",
+    "test:granular_firewall",
+    "test:native_advanced_services",
+    "test:native_coexistence",
+    "test:native_dnssec",
+    "test:native_geo_management",
+    "test:native_geo_qos_advanced",
+    "test:native_ssh",
+    "test:native_utm",
+    "test:utm"
+  ],
+  "historical_ledger": {
+    "path": "docs/validation/m06-native-case-coverage/RESULTS.json",
+    "bytes": 183308,
+    "sha256": "e9db0bbc1779c551b906ffc103b4992ae6cdfeecee193f3d482d043c424cf568"
+  },
+  "cases": [
+    {
+      "target": "test:advanced",
+      "case": "export_native_parser_fixtures",
+      "source_file": "tests/advanced.rs",
+      "source_ignore_line": 559,
+      "ignore_reason": "requires explicit AEGIS_ADVANCED_FIXTURES destination for native syntax checks",
+      "category": "host_preparation",
+      "owner": "root",
+      "mapped_gate": "Advanced configuration export",
+      "priority": "FRESH_PREPARATION_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified advanced ELF>",
+        "export_native_parser_fixtures",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": null,
+      "wrapper_selection": null,
+      "required_environment_variable": "AEGIS_ADVANCED_FIXTURES",
+      "fresh_executable": {
+        "from_final_source_target": "test:advanced",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "NOT_APPLICABLE",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "NOT_APPLICABLE",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": false
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "readiness_probe_rejects_a_different_live_actuator_pid",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 249,
+      "ignore_reason": "requires AF_UNIX support; run in the independent appliance guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC exact actuator readiness identity",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "readiness_probe_rejects_a_different_live_actuator_pid",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 278,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC peer and session boundary",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 303,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC unknown peer refusal as nobody",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "socket_substitution_and_oversized_frames_do_not_mutate_state",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 316,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC socket and oversized-frame refusal",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "socket_substitution_and_oversized_frames_do_not_mutate_state",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 354,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC frontend origin and body limits",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:geo_qos",
+      "case": "supplied_ip2location_database_full_import",
+      "source_file": "tests/geo_qos.rs",
+      "source_ignore_line": 795,
+      "ignore_reason": "requires explicitly supplied uploaded IP2Location CSV path",
+      "category": "host_dataset_import",
+      "owner": "root",
+      "mapped_gate": "Supplied full Geo database import",
+      "priority": "FRESH_PREPARATION_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified geo_qos ELF>",
+        "supplied_ip2location_database_full_import",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": null,
+      "wrapper_selection": null,
+      "required_environment_variable": "AEGIS_GEO_CSV",
+      "fresh_executable": {
+        "from_final_source_target": "test:geo_qos",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "NOT_APPLICABLE",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "NOT_APPLICABLE",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": false
+    },
+    {
+      "target": "test:granular_firewall",
+      "case": "export_native_fixture",
+      "source_file": "tests/granular_firewall.rs",
+      "source_ignore_line": 563,
+      "ignore_reason": "exports actual compiler output; set AEGIS_GRANULAR_QA_DIR",
+      "category": "host_preparation",
+      "owner": "qualification_review",
+      "mapped_gate": "Granular configuration export",
+      "priority": "FRESH_PREPARATION_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified granular_firewall ELF>",
+        "export_native_fixture",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": null,
+      "wrapper_selection": null,
+      "required_environment_variable": "AEGIS_GRANULAR_QA_DIR",
+      "fresh_executable": {
+        "from_final_source_target": "test:granular_firewall",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "NOT_APPLICABLE",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "NOT_APPLICABLE",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": false
+    },
+    {
+      "target": "test:native_advanced_services",
+      "case": "guest_operational_services_peer_gate",
+      "source_file": "tests/native_advanced_services.rs",
+      "source_ignore_line": 2439,
+      "ignore_reason": "dedicated guest, diagnostic Kea root, pristine child namespace and private mounts only",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Advanced operational peer aggregate",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_advanced_services ELF>",
+        "guest_operational_services_peer_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/advanced-services-native-selftest.sh",
+        "bytes": 1021,
+        "sha256": "87e1f5d124b58347daefe190b028e60355a7d677014edc51d281f1a4813ba8fd"
+      },
+      "wrapper_selection": "Wrapper runs --ignored; this target has exactly one current ignored case. Require the final executable inventory to confirm that invariant.",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_advanced_services",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_coexistence",
+      "case": "guest_adaptive_utm_geo_qos_ips_coexistence",
+      "source_file": "tests/native_coexistence.rs",
+      "source_ignore_line": 850,
+      "ignore_reason": "exact final controller, complete signed CVDs, real Suricata and isolated disposable appliance namespace required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "Adaptive UTM/Geo/QoS/IPS coexistence",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_coexistence ELF>",
+        "guest_adaptive_utm_geo_qos_ips_coexistence",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/coexistence-native-selftest.sh",
+        "bytes": 5008,
+        "sha256": "30d6edd0598b70227bace075139f6837f7e75149682eb940e77608cb393964ea"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_coexistence",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_dnssec",
+      "case": "guest_dnssec_valid_and_bogus_answers",
+      "source_file": "tests/native_dnssec.rs",
+      "source_ignore_line": 553,
+      "ignore_reason": "requires dedicated appliance and pristine child network namespace",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "DNSSEC valid and bogus answers",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_dnssec ELF>",
+        "guest_dnssec_valid_and_bogus_answers",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/dnssec-native-selftest.sh",
+        "bytes": 533,
+        "sha256": "b253a21ae60acf800a085b7a31417e4efd7d63beef6ad9e85d12034f8ba47202"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_dnssec",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_geo_management",
+      "case": "guest_geo_management_preserves_exact_administration_without_acl_bypass",
+      "source_file": "tests/native_geo_management.rs",
+      "source_ignore_line": 327,
+      "ignore_reason": "dedicated marked appliance guest and pristine child network namespace only",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Geo protected management packet gate",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_geo_management ELF>",
+        "guest_geo_management_preserves_exact_administration_without_acl_bypass",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/geo-management-native-selftest.sh",
+        "bytes": 409,
+        "sha256": "312b11900d7aaef80c9aafd82f712234fb071f5c7fd6f68fc9f0d61167ec6243"
+      },
+      "wrapper_selection": "Wrapper runs --ignored; this target has exactly one current ignored case. Require the final executable inventory to confirm that invariant.",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_geo_management",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_geo_qos_advanced",
+      "case": "guest_geo_qos_advanced_packet_gate",
+      "source_file": "tests/native_geo_qos_advanced.rs",
+      "source_ignore_line": 446,
+      "ignore_reason": "dedicated appliance guest in a pristine child network namespace only",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Geo/QoS and virtual-link packet gate",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_geo_qos_advanced ELF>",
+        "guest_geo_qos_advanced_packet_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/geo-qos-native-selftest.sh",
+        "bytes": 590,
+        "sha256": "43b56a7f2a0b1688b26b292c8d2ce6ae596fbcf0dbe622a6d1e70203157eca2d"
+      },
+      "wrapper_selection": "Wrapper runs --ignored; this target has exactly one current ignored case. Require the final executable inventory to confirm that invariant.",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_geo_qos_advanced",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_ssh",
+      "case": "guest_managed_ssh_authentication_scope_and_restore",
+      "source_file": "tests/native_ssh.rs",
+      "source_ignore_line": 852,
+      "ignore_reason": "dedicated disposable appliance guest, native OpenSSH/cgroup2 and fresh child network namespace only",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "Managed SSH and owned-session lifecycle",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_ssh ELF>",
+        "guest_managed_ssh_authentication_scope_and_restore",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/ssh-native-selftest.sh",
+        "bytes": 1085,
+        "sha256": "f3e6f8a71637d210a49065a394e249a7078f62204a47edf818f769e563af9c28"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_ssh",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_identity_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1146,
+      "ignore_reason": "dedicated appliance child namespace and exact source-built Squid SAN correction required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "Strict TLS origin identity",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_utm_tls_identity_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/utm-tls-identity-selftest.sh",
+        "bytes": 4347,
+        "sha256": "180b500ae1e8e9b069f91cee0b4e722bda857d0639aafcd2ce969a390dafc114"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_product_supervisor_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1524,
+      "ignore_reason": "dedicated ephemeral guest with isolated NICs, signed CVD diagnostic medium and actual product supervisor required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "UTM product-supervisor lifecycle",
+      "priority": "FIRST_NATIVE_HISTORICAL_FAILURE",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_utm_product_supervisor_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/utm-supervisor-selftest.sh",
+        "bytes": 12793,
+        "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "FAIL",
+        "image10": "FAIL",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_granular_mark_copy_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1870,
+      "ignore_reason": "dedicated appliance child namespace and actual nftables kernel required",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Granular mark-copy packet gate",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_granular_mark_copy_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/final-native-batch.sh",
+        "bytes": 3575,
+        "sha256": "a7c8e671e02d81a375664da420137355a6e2c77e1597eac44821f8bdb08f420a"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_clamd_cold_load_profile",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2337,
+      "ignore_reason": "disposable appliance guest, complete signed CVD medium and isolated child namespace required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "ClamAV complete-signature cold load",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_clamd_cold_load_profile",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/utm-clamd-coldload-selftest.sh",
+        "bytes": 619,
+        "sha256": "8b43ec5f61b9af872b4c4d8cfdc9ae417dd9ade4ab738fbb60f5fc1eba936f25"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_antivirus_redis_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2608,
+      "ignore_reason": "real appliance, installed native engines, isolated child network namespace and verified CVD medium required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "UTM TLS/AV/Redis packet pipeline",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_utm_tls_antivirus_redis_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/utm-native-selftest.sh",
+        "bytes": 1892,
+        "sha256": "3e51bbd00c83efeef9e3f07f384e301b0649be420b68f43a73c02f61bb108e66"
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true
+    },
+    {
+      "target": "test:utm",
+      "case": "export_native_qa_fixture",
+      "source_file": "tests/utm.rs",
+      "source_ignore_line": 599,
+      "ignore_reason": "exports a native QA fixture; requires AEGIS_UTM_QA_DIR",
+      "category": "host_preparation",
+      "owner": "root",
+      "mapped_gate": "UTM configuration export",
+      "priority": "FRESH_PREPARATION_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified utm ELF>",
+        "export_native_qa_fixture",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": null,
+      "wrapper_selection": null,
+      "required_environment_variable": "AEGIS_UTM_QA_DIR",
+      "fresh_executable": {
+        "from_final_source_target": "test:utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "NOT_APPLICABLE",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "NOT_APPLICABLE",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": false
+    }
+  ],
+  "source_and_artifact_requirements": [
+    "New complete release-profile source PASS with all final inputs unchanged",
+    "Fresh exact preserved executable bytes/mode/digest for all12 targets",
+    "Bind image/root/kernel/controller and media digests to every actual native result",
+    "Never substitute interrupted source10-run1 or historical image10 binaries/results"
+  ],
+  "priority_and_sequence": [
+    "Run the four pure preparation/import cases with fresh binaries, preserving private generated CA outputs outside deliverables",
+    "Prioritize guest_utm_product_supervisor_gate because both historical image10 attempts failed and new reload/readiness behavior must be exercised",
+    "Use fresh short TLS identity and full Advanced family gate early; only the full Advanced sequence counts as its named aggregate",
+    "The seven-entry OS batch covers nine named ignored native cases plus two separately counted compiler/capacity gates",
+    "Run full UTM pipeline, automatic coexistence, managed SSH and dedicated complete-CVD cold profile separately; root/OS may reorder independent gates for resources",
+    "One guest at a time. No competing Cargo/link during a6GiB engine guest without coordinated capacity"
+  ],
+  "new_family_coverage": {
+    "full_gate": "guest_operational_services_peer_gate",
+    "nested_helper": "test_dhcp_family_switches",
+    "currently_implemented_stages": 7,
+    "new_ignored_cases": 0,
+    "planned_marker_fields": [
+      "independent_family_switches=1",
+      "ra_only_no_udp547=1"
+    ],
+    "stateless_without_ra_information_exchange": "External proposed diff prepared and syntax-formatted; awaiting clean scope2 application and final source/native qualification.",
+    "scope_limit": "Fixture-owned generated configs do not substitute for final S40 UID/argv/API startup proof."
+  },
+  "ha_wireguard_source_coverage": {
+    "target": "test:advanced_ha_wg",
+    "ordinary_cases": 4,
+    "ignored_cases": 0,
+    "combined_native_WG_HA_proof": false,
+    "limits": "Separate WireGuard payload and physical-interface HA native cases plus source validation do not establish encrypted HA failover or split-brain/flow continuity."
+  },
+  "additional_required_gates_outside_20": [
+    {
+      "name": "Granular compiler semantic/application readback",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0
+    },
+    {
+      "name": "Supplied full-CSV native CLI/nft capacity",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0
+    },
+    {
+      "name": "Core product topology/DNS/DHCP/IPv4+IPv6 IPS aggregate",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0
+    },
+    {
+      "name": "New family S40 exact UID/argv/listener/status startup and service transaction",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0
+    },
+    {
+      "name": "Immutable-root rejection",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0
+    },
+    {
+      "name": "BIOS installer with existing flags/legacy/WAN-SSH assertions",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0
+    },
+    {
+      "name": "UEFI installer with existing flags/legacy/WAN-SSH assertions",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0
+    },
+    {
+      "name": "BIOS QA A/B update/rollback plus API-only backup/restore/cold-boot and synthetic credential lifecycle",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0
+    },
+    {
+      "name": "UEFI QA A/B update/rollback plus API-only backup/restore/cold-boot and synthetic credential lifecycle",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0
+    }
+  ],
+  "preparation_disclosure": [
+    "The initial mapping check refused a wrapper that invokes --ignored without a literal case name; review confirmed Geo-management/Geo-QoS/Advanced each currently contain exactly one ignored case. Final compiled inventory must reconfirm this instead of assuming an exact-name wrapper.",
+    "No generated CA/private token/signing material is copied into the plan.",
+    "The supplied CSV and full signed CVD/peer payloads stay external diagnostics, not hardcoded production assets."
+  ],
+  "execution": {
+    "source_scan": true,
+    "cargo": false,
+    "exporter": false,
+    "native": false,
+    "guest": false
+  },
+  "prior_plan": {
+    "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN-before-information-proposal.json",
+    "bytes": 38756,
+    "sha256": "2d8318a3917fb064fd6a68cacc2ad790fe60bd99213496eb3d99d04837f3096f"
+  },
+  "stateless_information_proposal": {
+    "path": "docs/validation/m06-native-stateless-information/PROPOSAL.json",
+    "bytes": 2142,
+    "sha256": "3e779b4f764bcffc250eca1d694248e92deb89c6cd905886b8e9860ee1b078a7"
+  },
+  "current_image_wrapper_independent_review": {
+    "path": "docs/validation/m06-image11-preparation/FAMILY-DELTA-INDEPENDENT-REVIEW.json",
+    "bytes": 2373,
+    "sha256": "5b0d4cb1ec6aee5955ba2bbae711a4e87a0f8c9f5941797209da8722b24c6c94"
+  },
+  "prior_revision": {
+    "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN-before-information-revision2.json",
+    "bytes": 39441,
+    "sha256": "acca4392135e8286c8bf44513ebea3415719498e1fe9c6768508284997fb5cf5"
+  }
+}

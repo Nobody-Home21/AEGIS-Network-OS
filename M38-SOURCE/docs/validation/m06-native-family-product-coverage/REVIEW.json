@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "result": "CONFIRMED_PREPARED_NATIVE_COVERAGE_GAP",
+  "scope": "Bounded read-only source coverage review during frozen complete source run2",
+  "inputs": [
+    {
+      "path": "src/services.rs",
+      "bytes": 35697,
+      "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5"
+    },
+    {
+      "path": "src/services/native.rs",
+      "bytes": 12275,
+      "sha256": "e3bb4d24f66aff177bfa201ea10ba3a22062576bbf5dd04ccf2c600af0f2e09b"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "bytes": 27406,
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e"
+    },
+    {
+      "path": "appliance/validation/services-topology-check.py",
+      "bytes": 67464,
+      "sha256": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd"
+    },
+    {
+      "path": "appliance/validation/installer-boot-check.py",
+      "bytes": 86518,
+      "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+    },
+    {
+      "path": "appliance/validation/update-lifecycle-check.py",
+      "bytes": 40728,
+      "sha256": "929767b7782ac356b863c30d6c759785b62e8ae3be209eb16e012f0f5a744f17"
+    },
+    {
+      "path": "appliance/validation/restore-extension-fixture.py",
+      "bytes": 40354,
+      "sha256": "d10bc9633a6b824dc5f50e52b6534686f70f981e01700236c73b7d86119f4e04"
+    },
+    {
+      "path": "appliance/validation/core-m05-services-selftest.sh",
+      "bytes": 16399,
+      "sha256": "f83111c7bd4294723054d7edfcd191e6470a3a6b3c7e6348b712875827c5ff60"
+    },
+    {
+      "path": "appliance/validation/services-m04-selftest.sh",
+      "bytes": 19708,
+      "sha256": "b4c71e09d5121c652ac2eb3f8e1a1ecd598103f340640b05a0236dc75d21b4c3"
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN.json",
+      "bytes": 40013,
+      "sha256": "809dd18cfacc7b9683d814c4aba3061d77a9f2d43e8713942bb07c87ec341dcc"
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "bytes": 104569,
+      "sha256": "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05"
+    },
+    {
+      "path": "tests/native_coexistence.rs",
+      "bytes": 49852,
+      "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c"
+    },
+    {
+      "path": "tests/native_dnssec.rs",
+      "bytes": 19787,
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f"
+    },
+    {
+      "path": "tests/native_geo_management.rs",
+      "bytes": 27478,
+      "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359"
+    },
+    {
+      "path": "tests/native_geo_qos_advanced.rs",
+      "bytes": 41955,
+      "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd"
+    },
+    {
+      "path": "tests/native_ssh.rs",
+      "bytes": 33114,
+      "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00"
+    },
+    {
+      "path": "tests/native_utm.rs",
+      "bytes": 121754,
+      "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44"
+    }
+  ],
+  "finding": "No reviewed prepared gate enables the new IPv6 service through real S40 and qualifies its fixed production identity/status contract.",
+  "evidence": [
+    {
+      "path": "tests/native_advanced_services.rs",
+      "function": "start_dnsmasq_instance / test_dhcp_family_switches",
+      "fact": "The eight protocol/family stages use fixture-owned foreground dnsmasq with --user=root, temporary config/PID/lease paths and direct compiled configuration; they do not call S40 or services::native."
+    },
+    {
+      "path": "appliance/validation/services-topology-check.py",
+      "functions": "stage_network / stage_services / core branch",
+      "fact": "The actual product workflow stages /network and /services, exercising core DNS/DHCPv4 and system-DNS startup; it never enables Advanced DHCPv6/RA."
+    },
+    {
+      "path": "appliance/validation/installer-boot-check.py",
+      "functions": "provision_topology / service transactions",
+      "fact": "Installer service edits use the DNS/DHCPv4 service payload; no Advanced IPv6 row or master flag is enabled."
+    },
+    {
+      "path": "appliance/validation/restore-extension-fixture.py",
+      "function": "setup / Advanced saved configuration",
+      "fact": "The supported API restore extension changes the WireGuard list while preserving the empty/disabled IPv6 configuration; it does not qualify the IPv6 daemon."
+    },
+    {
+      "path": "src/services/native.rs",
+      "functions": "exact_arguments / inspect",
+      "fact": "Production observation requires effective UID65534, exact executable/netns and fixed argument vector, matching generated config bytes and stable PID/birth/socket ownership."
+    }
+  ],
+  "actual_S40_contract": {
+    "executable": "dnsmasq (resolved native binary)",
+    "effective_uid": 65534,
+    "argv": [
+      "dnsmasq",
+      "--conf-file=/run/aegis/dhcpv6.conf",
+      "--pid-file=/run/aegis/dhcpv6.pid",
+      "--user=nobody",
+      "--group=nogroup",
+      "--dhcp-leasefile=/var/lib/aegis/dhcp/leases6"
+    ],
+    "lease_separation": "Core uses /var/lib/aegis/dhcp/leases; IPv6 uses leases6",
+    "status": "/api/services dhcpv6 and router_advertisements fields; configured/eligible/enabled/running/state/listening, exact observed process PID and process_state"
+  },
+  "smallest_reuse": {
+    "hook": "External helper called inside the existing core --core guest after final shared-DNS/WAN checks and before report.completed",
+    "existing_orchestration": [
+      "authenticated api()",
+      "stage_network() for a temporary assigned IPv6 /64",
+      "applied() and startup_budget() for exact pending transaction",
+      "wait_for() and /api/network/confirm",
+      "authenticated VGA origin.framed_probe for bounded safe process/path observations"
+    ],
+    "suggested_scope": [
+      "Save the original network/service/Advanced state; stage only explicit typed fields through protected API.",
+      "Enable IPv6 service and inspect production S40 UID/argv/config/PID/lease-path metadata plus API state.",
+      "Observe RA-only without UDP547, disabled retention, and re-enable; compare unchanged IPv4 configuration and expected current core status.",
+      "Restore original state through supported transactions, verify no pending operation and original DNS/WAN protections."
+    ],
+    "avoid_claims": [
+      "No uninterrupted traffic claim across a full supervised service restart.",
+      "API owned raw ICMPv6 socket is not transmitted RA proof; actual wire exchanges remain in the separate Advanced packet gate.",
+      "No inherited historical image10 qualification."
+    ]
+  },
+  "next_action": "OS prepares a separate external supplement; root-authorized independent review before any native execution.",
+  "execution": {
+    "production_or_test_edits": false,
+    "cargo": false,
+    "controller": false,
+    "ELF_listing": false,
+    "guest": false
+  }
+}

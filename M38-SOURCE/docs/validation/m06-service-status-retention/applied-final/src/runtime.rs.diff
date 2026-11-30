@@ -1,0 +1,20 @@
+--- src/runtime.rs before
++++ src/runtime.rs approved
+@@ -792,6 +792,17 @@
+             .lock()
+             .map_err(|_| anyhow!("state lock unavailable"))?;
+         self.ensure_service_change_allowed(&i, expected)?;
++        // Omitted fields in an older mutation retain the current service
++        // switches. Legacy on-disk deserialization remains unchanged, but an
++        // edited interface row cannot silently re-enable a disabled service.
++        let mut config = config;
++        if config.dhcpv6_enabled.is_none() {
++            config.dhcpv6_enabled = Some(i.state.policy.advanced.dhcpv6_server_enabled());
++        }
++        if config.router_advertisements_enabled.is_none() {
++            config.router_advertisements_enabled =
++                Some(i.state.policy.advanced.router_advertisements_enabled());
++        }
+         let mut candidate = i.state.policy.clone();
+         candidate.advanced = config;
+         candidate.validate().map_err(anyhow::Error::msg)?;

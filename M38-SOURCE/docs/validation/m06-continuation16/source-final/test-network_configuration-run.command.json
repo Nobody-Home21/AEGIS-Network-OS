@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/target/release/build/aegis-network-os/0eac57df89487c03/out/network_configuration-0eac57df89487c03",
+    "--test-threads=1",
+    "--format=pretty",
+    "--color=never"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-network_configuration-run",
+  "seconds": 0.068,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795631928365013539,
+    "path": "test-network_configuration-run.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1625,
+    "mode": 420,
+    "mtime_ns": 1795631928406916807,
+    "path": "test-network_configuration-run.stdout.log",
+    "sha256": "add9b0739e86bf88cbba1f71fbbafae40db57d2b17379d86ac6cc8f838171e15"
+  }
+}

@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+[ "$(id -u)" = 0 ] || exit 1
+state=/var/lib/aegis/controller
+/usr/sbin/aegis-console-credentials login-complete
+printf '\nAEGIS authenticated administrator console\n'
+printf 'Web username: admin (same password as this console account)\n'
+if [ -f /run/aegis/live-overlay ]; then
+    printf 'Live session is using saved settings. Changes last until reboot.\n'
+fi
+if [ -r /run/aegis/install-status.json ] && grep -q '"status":"live_incompatible_installation"' /run/aegis/install-status.json; then
+    printf 'Installed settings were preserved and not loaded because validation or disk selection could not complete.\n'
+    printf 'This fresh RAM session does not save changes to the installed disk.\n'
+fi
+if awk '$5=="/var/lib/aegis" && $0 ~ / - ext4 / {found=1} END {exit !found}' /proc/self/mountinfo; then
+    printf 'State storage: mounted persistent disk filesystem.\n'
+else
+    printf 'State storage: LIVE MEMORY; configuration is not verified persistent across reboot.\n'
+fi
+if grep -Eq '(^| )aegis.installed=1( |$)' /proc/cmdline; then
+    printf 'Boot source: installed disk.\n'
+else
+    printf 'Boot source: live media. The System > Installation page explains disk status.\n'
+fi
+if [ -s /run/aegis/web-url ]; then
+    printf 'Web console: %s\n' "$(cat /run/aegis/web-url)"
+    if [ -s "$state/tls/server.crt" ]; then
+        openssl x509 -in "$state/tls/server.crt" -noout -fingerprint -sha256
+    fi
+fi
+if [ "${1:-}" = --token ] && [ -s "$state/token" ]; then
+    printf 'Legacy API administrator token:\n'
+    cat "$state/token"
+fi
+printf '\nRouterOS-style management CLI: aegis cli (or aegis-cli).\n'
+printf '\nManage interfaces and web access from the Network page.\n'
+printf 'Change the shared administrator password with passwd or web Settings.\n'
+printf 'Show this information again with aegis-console-info.\n\n'

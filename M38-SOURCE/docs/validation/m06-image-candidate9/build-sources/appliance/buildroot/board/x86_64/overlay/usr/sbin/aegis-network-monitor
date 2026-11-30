@@ -1,0 +1,156 @@
+#!/bin/sh
+# Independent from S40: configuration timeout recovery must survive broker stops.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+run=/run/aegis
+state=/var/lib/aegis/controller
+umask 077
+mkdir -p "$run" /var/log
+chmod 0700 "$run"
+# Init owns this foreground process. A second launch cannot become another
+# monitor, and service restarts explicitly close this descriptor in children.
+exec 7>"$run/network-monitor.guard"
+flock -n 7 || exit 0
+echo "$$" >"$run/network-monitor.pid"
+health_pid=''
+health_ticks=0
+stop_health() {
+    if [ -n "$health_pid" ]; then
+        kill -TERM "$health_pid" 2>/dev/null || true
+        wait "$health_pid" 2>/dev/null || true
+        health_pid=''
+    fi
+}
+cleanup() {
+    stop_health
+    [ "$(cat "$run/network-monitor.pid" 2>/dev/null || true)" != "$$" ] || rm -f "$run/network-monitor.pid"
+}
+trap cleanup EXIT
+trap 'exit 0' TERM INT HUP
+log() {
+    if [ -f /var/log/aegis-network.log ] && [ "$(wc -c </var/log/aegis-network.log)" -ge 131072 ]; then
+        mv /var/log/aegis-network.log /var/log/aegis-network.previous.log
+    fi
+    printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >>/var/log/aegis-network.log
+}
+fingerprint() {
+    for path in /sys/class/net/*; do
+        [ -e "$path/device" ] || continue
+        mac=$(cat "$path/address")
+        carrier=$(cat "$path/carrier" 2>/dev/null || printf '?')
+        printf '%s %s\n' "$mac" "$carrier"
+    done | sort
+}
+announcement_retry_needed() {
+    [ -r "$run/network.plan" ] && [ -d "$run/announcement-pending" ] || return 1
+    count=0
+    # Read the bounded configured-owner list, not arbitrary directory entries.
+    # A pending owner can regain carrier before S40 returns; its marker remains
+    # actionable even when the refreshed physical fingerprint already says up.
+    while read -r kind name mac enabled mtu role mode extra; do
+        case "$kind" in device|logical) ;; *) continue ;; esac
+        count=$((count+1))
+        [ "$count" -le 32 ] || return 1
+        [ -z "$extra" ] && [ "$enabled" = 1 ] && [ "$mode" != disabled ] || continue
+        case "$name" in ''|*[!a-zA-Z0-9_.-]*) continue ;; esac
+        case "$name" in [a-zA-Z0-9]*) ;; *) continue ;; esac
+        [ "${#name}" -le 15 ] || continue
+        [ -f "$run/announcement-pending/$name" ] && [ ! -L "$run/announcement-pending/$name" ] || continue
+        [ "$(cat "/sys/class/net/$name/carrier" 2>/dev/null || printf 0)" = 1 ] || continue
+        return 0
+    done <"$run/network.plan"
+    return 1
+}
+recover_interrupted_start() {
+    [ -f "$run/network-configuring" ] || [ -d "$run/network-service.lock" ] || return 0
+    # Acquire the same fence before inspecting/removing PID metadata. This
+    # also protects the brief mkdir-to-PID-write window of a legitimate start.
+    exec 8>"$run/network-service.guard"
+    if ! flock -n 8; then exec 8>&-; return 1; fi
+    owner=$(cat "$run/network-service.lock/pid" 2>/dev/null || true)
+    case "$owner" in
+      ''|*[!0-9]*) ;;
+      *)
+        if kill -0 "$owner" 2>/dev/null && [ -r "/proc/$owner/cmdline" ]; then
+            case "$(tr '\000' ' ' <"/proc/$owner/cmdline")" in
+              *'/etc/init.d/S40aegis'*) exec 8>&-; return 1 ;;
+            esac
+        fi ;;
+    esac
+    rm -f "$run/network-service.lock/pid"
+    if [ -d "$run/network-service.lock" ] && ! rmdir "$run/network-service.lock" 2>/dev/null; then
+        exec 8>&-
+        log 'Unexpected network lock contents require local recovery.'
+        return 1
+    fi
+    rm -f "$run/network-configuring"
+    touch "$run/network-reconcile.request"
+    exec 8>&-
+    log 'Recovered an interrupted network operation; reconciliation requested.'
+}
+rollback() {
+    log 'Restoring the previous unconfirmed network configuration.'
+    /etc/init.d/S40aegis stop 7>&- >>/var/log/aegis-network-operation.log 2>&1 || true
+    if aegis network-rollback --state-dir "$state" >>/var/log/aegis-network-operation.log 2>&1; then
+        /etc/init.d/S40aegis start 7>&- >>/var/log/aegis-network-operation.log 2>&1 || log 'Restored configuration startup needs local recovery.'
+    else
+        log 'No valid prior configuration could be restored; local login is available.'
+    fi
+}
+last_carriers=$(fingerprint)
+while :; do
+    sleep 1
+    recover_interrupted_start || continue
+    if [ -f "$run/system-operation.json" ] || [ -f "$run/system-operation.running.json" ]; then
+        [ ! -f "$run/network-configuring" ] || continue
+        stop_health
+        [ ! -f /var/log/aegis-lifecycle.log ] || mv /var/log/aegis-lifecycle.log /var/log/aegis-lifecycle.previous.log
+        aegis lifecycle-run 7>&- >/var/log/aegis-lifecycle.log 2>&1 || log 'Lifecycle request needs local review.'
+        last_carriers=$(fingerprint)
+        continue
+    fi
+    health_ticks=$((health_ticks+1))
+    if [ "$health_ticks" -ge 5 ]; then
+        health_ticks=0
+        if [ -n "$health_pid" ] && ! kill -0 "$health_pid" 2>/dev/null; then wait "$health_pid" 2>/dev/null || true; health_pid=''; fi
+        if [ -z "$health_pid" ]; then
+            aegis lifecycle-tick 7>&- >/var/log/aegis-health.log 2>&1 &
+            health_pid=$!
+        fi
+    fi
+    [ -f "$state/state.json" ] || continue
+    action=$(aegis network-pending --state-dir "$state" 2>/dev/null || printf error)
+    case "$action" in
+      apply)
+        [ ! -f /var/log/aegis-network-operation.log ] || mv /var/log/aegis-network-operation.log /var/log/aegis-network-operation.previous.log
+        log 'Applying the staged network configuration.'
+        if ! /etc/init.d/S40aegis restart 7>&- >/var/log/aegis-network-operation.log 2>&1; then rollback; fi
+        last_carriers=$(fingerprint)
+        continue ;;
+      rollback)
+        [ ! -f /var/log/aegis-network-operation.log ] || mv /var/log/aegis-network-operation.log /var/log/aegis-network-operation.previous.log
+        : >/var/log/aegis-network-operation.log
+        rollback
+        last_carriers=$(fingerprint)
+        continue ;;
+      none) ;;
+      *) continue ;;
+    esac
+    current_carriers=$(fingerprint)
+    reason=''
+    if [ -f "$run/network-reconcile.request" ]; then reason='Network configuration needs reconciliation'; fi
+    if [ "$current_carriers" != "$last_carriers" ]; then reason='Physical link state changed'; fi
+    if announcement_retry_needed; then reason='Deferred IPv4 neighbor announcement has a connected owner'; fi
+    [ -n "$reason" ] || continue
+    # Collapse the burst from multiple NICs changing together into one restart.
+    sleep 1
+    [ ! -f /var/log/aegis-network-operation.log ] || mv /var/log/aegis-network-operation.log /var/log/aegis-network-operation.previous.log
+    log "$reason; reconciling the effective network configuration."
+    if ! /etc/init.d/S40aegis restart 7>&- >/var/log/aegis-network-operation.log 2>&1; then
+        log 'Automatic reconciliation failed; forwarding remains disabled.'
+        # Avoid a busy loop on an invalid external lease while retaining intent.
+        sleep 5
+    fi
+    last_carriers=$(fingerprint)
+done

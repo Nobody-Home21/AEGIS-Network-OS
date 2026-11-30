@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "result": "PREPARED_NOT_EXECUTED",
+  "recorded_at": "2026-11-25T13:01:57.111889+00:00",
+  "media": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.iso",
+    "bytes": 148463616,
+    "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765"
+  },
+  "manifest": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-r5-preparation/DIAGNOSTIC-MANIFEST.json",
+    "bytes": 3094,
+    "sha256": "674d85f36eb12a7b2c59551654f0bd4d1606b5a637c301ac0c42ce8c46a6c92d"
+  },
+  "lineage": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-r5-preparation/DIAGNOSTIC-LINEAGE.json",
+    "bytes": 2604,
+    "sha256": "996d853bf5b2f18f0aed570976df827e93c3b027ec10bb2439723de3d806386b"
+  },
+  "wrapper": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-r5-preparation/utm-supervisor.sh",
+    "bytes": 12793,
+    "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5"
+  },
+  "independent_review": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/RESULTS.json",
+    "bytes": 15833,
+    "sha256": "0650204fb38d91fcbd3aafeac4a54164ac5375d1db447587e5cd8d778aefc315"
+  },
+  "changed_inputs_from_R4": [
+    "utm-supervisor.sh"
+  ],
+  "unchanged_other_inputs": 13,
+  "native_binary_unchanged": {
+    "path": "native-utm",
+    "kind": "file",
+    "bytes": 5538120,
+    "mode": "0o755",
+    "sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74"
+  },
+  "scope": "Failure-only supervisor diagnostics; same original native invocation/assertions/timeouts and exit preservation. No actual R5 outcome exists at this binding. Current supervisor remains FAIL from R4 run1.",
+  "original_case_status": "FAIL",
+  "counts_changed": false,
+  "media_file_digest_independently_verified": true,
+  "all14_payload_extraction_readback_by_builder_bound_in_lineage": true
+}

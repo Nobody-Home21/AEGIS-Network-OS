@@ -1,0 +1,196 @@
+{
+  "kind": "aegis-security-feature-source-evidence-audit",
+  "recorded_at": "2026-11-25T14:21:49.243395+00:00",
+  "scope": "Read source and preserved reports; no new guest, engine, network probe or Cargo execution. Optional-control implementation changes and tests are prepared separately, not yet qualified. This is a per-file snapshot while coordinated UI/DHCP edits may still continue.",
+  "report": {
+    "path": "docs/validation/m06-feature-audit-security/SECURITY-FEATURE-AUDIT.md",
+    "bytes": 46806,
+    "sha256": "6d3bbc49d1ca346bca99a3f3f6a8f0499e4b7e7b4098f0a8ffdda5226d007314"
+  },
+  "source_files": [
+    {
+      "path": "src/policy.rs",
+      "bytes": 100094,
+      "sha256": "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57"
+    },
+    {
+      "path": "src/network.rs",
+      "bytes": 114258,
+      "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e"
+    },
+    {
+      "path": "src/granular_firewall.rs",
+      "bytes": 41926,
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+    },
+    {
+      "path": "src/geo.rs",
+      "bytes": 45272,
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+    },
+    {
+      "path": "src/qos.rs",
+      "bytes": 68694,
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+    },
+    {
+      "path": "src/utm.rs",
+      "bytes": 146539,
+      "sha256": "09b6e82352fb3d9e09e7f9238bcd536736a04a7b79fd7670e3f3005afa914908"
+    },
+    {
+      "path": "src/utm_reload.rs",
+      "bytes": 28863,
+      "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+    },
+    {
+      "path": "src/content_scan.rs",
+      "bytes": 49858,
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+    },
+    {
+      "path": "src/archive_inspect.rs",
+      "bytes": 28122,
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+    },
+    {
+      "path": "src/detection.rs",
+      "bytes": 47821,
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+    },
+    {
+      "path": "src/sensor.rs",
+      "bytes": 21146,
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+    },
+    {
+      "path": "src/telemetry.rs",
+      "bytes": 30206,
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "path": "src/services.rs",
+      "bytes": 31970,
+      "sha256": "250ee82f8aa137022df41b5ee34e11bbcb3e1d997f74ee3f90105f0a7de791c6"
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 103993,
+      "sha256": "1b208fd5baf7999e2bcd7ef27535bbbee2f151282b4e8866afd224d54b335858"
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 54871,
+      "sha256": "82e2370cf77917bd144b38af82c3985177450e1f88d84f1606757117c97435b6"
+    },
+    {
+      "path": "src/control.rs",
+      "bytes": 30980,
+      "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+    },
+    {
+      "path": "src/extensions.rs",
+      "bytes": 29019,
+      "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292"
+    },
+    {
+      "path": "src/adaptive.rs",
+      "bytes": 32156,
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 168912,
+      "sha256": "c47150ff1843d706628892b155a38359f3cd52a04f95a5711e2b0514ab04e964"
+    },
+    {
+      "path": "web/security-ui.js",
+      "bytes": 60339,
+      "sha256": "a215be9eb596250747d0aa73060112bb3276f5a7bc8fd35f01ff5eb785e8f6b6"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/aegis/suricata.yaml",
+      "bytes": 1171,
+      "sha256": "b6d3c7110d326171f5ac5beb46d08eac678c21982ce237b789b89ba40e28a252"
+    }
+  ],
+  "preserved_evidence": [
+    {
+      "path": "docs/validation/m06-native-case-coverage/RESULTS.json",
+      "bytes": 183308,
+      "sha256": "e9db0bbc1779c551b906ffc103b4992ae6cdfeecee193f3d482d043c424cf568"
+    },
+    {
+      "path": "docs/validation/m06-native-case-coverage/utm-image10-r3/VERIFICATION.json",
+      "bytes": 7739,
+      "sha256": "9b11017c0b76010b7efdba9d9222c0b23e2afce57a59fe913a0241bfaccf3f83"
+    },
+    {
+      "path": "docs/validation/m06-native-case-coverage/utm-image10-r3/NATIVE-RESULT.json",
+      "bytes": 1212,
+      "sha256": "b72c04a0db1a972365ae45da20ee9f55346c8937f04c54a7ea0cd2dbfad9fb82"
+    },
+    {
+      "path": "docs/validation/m06-tls-candidate10/VALIDATION.json",
+      "bytes": 2074,
+      "sha256": "c99dc1c630b51b71b1ec9a7c174f443142f6916db4491e6696b48676d7aefa44"
+    },
+    {
+      "path": "docs/validation/m06-clamd-coldload-candidate10/VALIDATION.json",
+      "bytes": 5607,
+      "sha256": "63925c5aab93d7fa3f14a4fee7621b53aeedaaa163174728f5775515bcf539c8"
+    },
+    {
+      "path": "docs/validation/m06-adaptive-coexistence-candidate10/run2-passed/VALIDATION.json",
+      "bytes": 3586,
+      "sha256": "b174bd61b426f9c26688d866c2ca7800ab9b37074271e59a3aae72a92b7da393"
+    },
+    {
+      "path": "docs/validation/m06-native-case-coverage/batch-image10/VERIFICATION.json",
+      "bytes": 5619,
+      "sha256": "d76dd5e96ae8dd180ebd18eb6d99e6c6644f9a6ed7f5e018abd2765159e4f6fe"
+    },
+    {
+      "path": "docs/validation/m06-utm-supervisor-candidate10/run2-failed/VALIDATION.json",
+      "bytes": 3151,
+      "sha256": "0a35cc662fcfe79688baeefbae180111282eea2ab8af467e348c0d841e90fb77"
+    },
+    {
+      "path": "docs/validation/m06-squid-reload-source-review/RESULTS.json",
+      "bytes": 6390,
+      "sha256": "d1d8a7d3b3d5c6db42536088d44411e9b132a9b6e2bc1ecec66ff98dcd3cf4de"
+    },
+    {
+      "path": "docs/validation/m06-utm-reload-independent/RESULTS.json",
+      "bytes": 4121,
+      "sha256": "d7a4f83ea61df9fe8f0367f2a62ea70e54609bcc6f1dcd0ef572f6cf67321bea"
+    },
+    {
+      "path": "docs/validation/m06-av-loaded-generation-review/REVIEW.json",
+      "bytes": 8625,
+      "sha256": "ae27f2153450f8dbfa5e99a5515e4bf1dc582a8f26987efeee08ad473d51ba21"
+    },
+    {
+      "path": "docs/analysis/routeros/inventory.json",
+      "bytes": 365107,
+      "sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e"
+    },
+    {
+      "path": "docs/analysis/routeros/assessment.json",
+      "bytes": 10802,
+      "sha256": "ae76806fa1b0e58bc8b7f64f6a12e724f00c64ccbb5eb84e449810d053a336ff"
+    },
+    {
+      "path": "docs/analysis/routeros/provenance.json",
+      "bytes": 1869,
+      "sha256": "43f077e3462234d44c1e5a478fec362730cf52607a87d48a7ffcd015beabeed2"
+    }
+  ],
+  "image10": {
+    "iso_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+    "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+    "new_source_native_qualification": "pending; image10 outcomes are not transferred automatically"
+  },
+  "routeros_scope": "Supplied package component inventory informs comparison; no complete protocol conformance or feature-parity claim.",
+  "report_finalization": "Documentation-only spacing and exact passed-versus-failed evidence-index correction; inspected source/evidence snapshot entries are retained unchanged."
+}

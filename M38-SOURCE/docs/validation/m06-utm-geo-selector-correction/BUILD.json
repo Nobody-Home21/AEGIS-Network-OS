@@ -1,0 +1,213 @@
+{
+  "profile": "release",
+  "build_native_exit": 0,
+  "inputs_unchanged_during_build": true,
+  "production_compile_inputs_unchanged_from_qualified_source": true,
+  "controller_sha256": "68b643bf05bfcbf9a6fa0b19b90039257863a029a9b9b8c2e632f4c98725872f",
+  "controller_matches_candidate9": false,
+  "artifacts": {
+    "native_coexistence": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os#0.6.0",
+      "manifest_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/Cargo.toml",
+      "target": {
+        "kind": [
+          "test"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "native_coexistence",
+        "src_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_coexistence.rs",
+        "edition": "2021",
+        "doc": false,
+        "doctest": false,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "s",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [],
+      "filenames": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/aegis-network-os/a412b73a7c18a305/out/native_coexistence-a412b73a7c18a305"
+      ],
+      "executable": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/aegis-network-os/a412b73a7c18a305/out/native_coexistence-a412b73a7c18a305",
+      "fresh": false,
+      "preserved_executable": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-geo-selectors-r2/native-coexistence",
+      "preserved_sha256": "55d612e00e6dd734cfea557f8234dd4a037152919cf947c77d0fdb15e186514b",
+      "preserved_bytes": 3584520
+    },
+    "native_utm": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os#0.6.0",
+      "manifest_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/Cargo.toml",
+      "target": {
+        "kind": [
+          "test"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "native_utm",
+        "src_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_utm.rs",
+        "edition": "2021",
+        "doc": false,
+        "doctest": false,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "s",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": true
+      },
+      "features": [],
+      "filenames": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/aegis-network-os/42c427b6b44fcec1/out/native_utm-42c427b6b44fcec1"
+      ],
+      "executable": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/aegis-network-os/42c427b6b44fcec1/out/native_utm-42c427b6b44fcec1",
+      "fresh": false,
+      "preserved_executable": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-geo-selectors-r2/native-utm",
+      "preserved_sha256": "94cff50e7450e0618005ee98d23c6eeb5ab8751f933533f5db4d517b0da8d0ea",
+      "preserved_bytes": 5404480
+    },
+    "aegis": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os#0.6.0",
+      "manifest_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/Cargo.toml",
+      "target": {
+        "kind": [
+          "bin"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "aegis",
+        "src_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/main.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": false,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "s",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": false
+      },
+      "features": [],
+      "filenames": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/aegis"
+      ],
+      "executable": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/aegis",
+      "fresh": false
+    }
+  },
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--release",
+    "--jobs",
+    "1",
+    "--no-run",
+    "--test",
+    "native_utm",
+    "--test",
+    "native_coexistence",
+    "--message-format=json"
+  ],
+  "logical_target_dir": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target",
+  "physical_release_dir": "/tmp/aegis-candidate9-release-target",
+  "source_capture_sha256": "54574eef6d30f6f5336c445956b38c6a1a2feaf67d9eb07107dd476acd23140b",
+  "incidental_test_build_controller": {
+    "path": "incidental-cargo-test-aegis",
+    "bytes": 9051480,
+    "sha256": "68b643bf05bfcbf9a6fa0b19b90039257863a029a9b9b8c2e632f4c98725872f",
+    "used_in_guest_or_release": false,
+    "note": "Cargo test dependency/profile resolution may differ; frozen candidate9 image/controller remain the native authority"
+  },
+  "host_cases": [
+    {
+      "name": "child_namespace_guard_rejects_unknown_or_configured_links",
+      "log": "host-namespace-guard.log",
+      "passed": true,
+      "sha256": "788109b36ec917d3c77e78e918d69b5098483ead88c88712a097f08116439aab"
+    },
+    {
+      "name": "pinned_reqwest_connect_ipv6_server_name_reproduction",
+      "log": "host-reqwest-ipv6.log",
+      "passed": true,
+      "sha256": "b731da0094634e103c17b66f4761afd621cdcdf746d82003dc69a48eafea6ff8"
+    },
+    {
+      "name": "proxy_recovery_wait_does_not_accept_scanner_or_unrelated_transport_failures",
+      "log": "host-recovery-wait.log",
+      "passed": true,
+      "sha256": "9928315b4379acb97d5fc3c9388ffe27845dc571b233ae8eaf8bc20f726d1548"
+    }
+  ],
+  "host_case_passes": 3,
+  "native_cases_executed_by_build": 0,
+  "files": {
+    "STOPPED-FOR-SPACE.json": {
+      "bytes": 1265,
+      "sha256": "fa832fc0cc76e56f4bb116fb6532dfedebcaf1ecbff8ead606ac34295c138381"
+    },
+    "build-resumed.jsonl": {
+      "bytes": 326736,
+      "sha256": "9704f044c255039d1e1d880c114ebf6e1b92e90d79d9e58e04931d74af296d6b"
+    },
+    "build-resumed.stderr": {
+      "bytes": 2128,
+      "sha256": "8463fc7eefbbb4d6ffc4942c800031610bb5f937eab5685bfbdfb34d5528945d"
+    },
+    "build.jsonl": {
+      "bytes": 198970,
+      "sha256": "268694f7043abaab9acd8f6f071f4ca3acf6acddae7936017dbc1a4d8d1337d3"
+    },
+    "build.stderr": {
+      "bytes": 2360,
+      "sha256": "18134cbaef2cf1df39634c8182064229c6a50213f7fe8ac2d1ce7e9f2f00eb83"
+    },
+    "changed-inputs.tar.gz": {
+      "bytes": 58479,
+      "sha256": "25d954ed5778fbead274f0fd9d982044f45deb9826c9cf112635fcad329ac363"
+    },
+    "host-namespace-guard.log": {
+      "bytes": 182,
+      "sha256": "788109b36ec917d3c77e78e918d69b5098483ead88c88712a097f08116439aab"
+    },
+    "host-recovery-wait.log": {
+      "bytes": 200,
+      "sha256": "9928315b4379acb97d5fc3c9388ffe27845dc571b233ae8eaf8bc20f726d1548"
+    },
+    "host-reqwest-ipv6.log": {
+      "bytes": 177,
+      "sha256": "b731da0094634e103c17b66f4761afd621cdcdf746d82003dc69a48eafea6ff8"
+    },
+    "incidental-cargo-test-aegis": {
+      "bytes": 9051480,
+      "sha256": "68b643bf05bfcbf9a6fa0b19b90039257863a029a9b9b8c2e632f4c98725872f"
+    },
+    "inputs-before.json": {
+      "bytes": 58037,
+      "sha256": "54574eef6d30f6f5336c445956b38c6a1a2feaf67d9eb07107dd476acd23140b"
+    },
+    "native-coexistence": {
+      "bytes": 3584520,
+      "sha256": "55d612e00e6dd734cfea557f8234dd4a037152919cf947c77d0fdb15e186514b"
+    },
+    "native-utm": {
+      "bytes": 5404480,
+      "sha256": "94cff50e7450e0618005ee98d23c6eeb5ab8751f933533f5db4d517b0da8d0ea"
+    }
+  }
+}

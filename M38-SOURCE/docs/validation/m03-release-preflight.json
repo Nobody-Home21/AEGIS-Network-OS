@@ -1,0 +1,92 @@
+{
+  "release": "0.3.0",
+  "controller_source_inputs_unchanged": 25,
+  "controller_sha256": "35a7dffdd63b57c1d3a199a5ce7a14ef84fe9593b219311ac625389814b39d37",
+  "artifact_components_rehashed": [
+    {
+      "profile": "engineering",
+      "component": "iso",
+      "sha256": "d3935ac0292613a2ff64b691ef698950af290c3343e46e41a9e3464f55d2229b"
+    },
+    {
+      "profile": "engineering",
+      "component": "kernel",
+      "sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed"
+    },
+    {
+      "profile": "engineering",
+      "component": "initramfs",
+      "sha256": "a2e1f1f2c37c2dd13bb3b596bf8b0fa6304187cfba30e071e9291f715baac473"
+    },
+    {
+      "profile": "source_base",
+      "component": "iso",
+      "sha256": "8d1830709992f22d2a36cc1ce454034e46ba84a1ccf0d3411fb026b8934b2f4c"
+    },
+    {
+      "profile": "source_base",
+      "component": "kernel",
+      "sha256": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c"
+    },
+    {
+      "profile": "source_base",
+      "component": "initramfs",
+      "sha256": "c9d1eb83142abb62e1c8fa162120578a0db43be466a27e20e5c7626c7aba8668"
+    }
+  ],
+  "final_appliance_gates": [
+    {
+      "report": "m03-engineering-native.json",
+      "passed": 35,
+      "failure": null
+    },
+    {
+      "report": "m03-resilience-engineering.json",
+      "passed": 24,
+      "failure": null
+    },
+    {
+      "report": "m03-engineering-update-lifecycle-bios.json",
+      "passed": 31,
+      "failure": null
+    },
+    {
+      "report": "m03-engineering-update-lifecycle-uefi.json",
+      "passed": 31,
+      "failure": null
+    },
+    {
+      "report": "m03-source-native.json",
+      "passed": 35,
+      "failure": null
+    },
+    {
+      "report": "m03-resilience-source.json",
+      "passed": 24,
+      "failure": null
+    },
+    {
+      "report": "m03-source-update-lifecycle-bios.json",
+      "passed": 31,
+      "failure": null
+    },
+    {
+      "report": "m03-source-update-lifecycle-uefi.json",
+      "passed": 31,
+      "failure": null
+    }
+  ],
+  "changed_file_syntax_checks": {
+    "python": 11,
+    "json": 48,
+    "shell": 7
+  },
+  "current_document_local_links_resolve": true,
+  "validation_pending_rows": 0,
+  "real_model_candidate_qualified": false,
+  "real_model_correct_cases": 0,
+  "real_model_total_cases": 9,
+  "production_qualified": false,
+  "generated_private_signer_and_model_weights_outside_package_inputs": true,
+  "public_test_tls_private_key_fixture_intentionally_retained": "tests/ai_test_server.key"
+}

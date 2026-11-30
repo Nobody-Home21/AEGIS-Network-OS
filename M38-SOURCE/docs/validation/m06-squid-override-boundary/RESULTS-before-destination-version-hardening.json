@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "Host validation of the narrow source-built engine replacement boundary; no rebuilt engine or image runtime claim",
+  "result": "PASS",
+  "positive_manifest_acceptance": 1,
+  "negative_cases": 20,
+  "source_files_sha256": {
+    "appliance/validation/native_squid_override.py": "5820d204f4d97092f780a437375b55c81eb61b91cb893197fdf7ea3ede16c797",
+    "appliance/validation/test-native-squid-override.py": "c03d37a7644aade998f5ed00e3d99e068ae0964a1b29b6009a76db1ff212d82a",
+    "appliance/validation/build-initramfs.py": "d52b2da8ec63ec801a8a5839de76c69299c0ef287151fc5caf14700b38663387"
+  },
+  "test_log_sha256": "8a7250b8af3ecbd0514f44908e0d7d946d583f05e25a0eca0657df5168964b6d",
+  "native_patched_engine_tested": false
+}

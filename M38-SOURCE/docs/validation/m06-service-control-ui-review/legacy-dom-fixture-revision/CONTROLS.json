@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "result": "PASS",
+  "scope": "Inert extracted fixture functions and actual fetch shim with synthetic dependencies; no controller, network, served DOM, Cargo or guest",
+  "checks": 12,
+  "records": [
+    {
+      "name": "Only explicit false values with both own properties satisfy the outgoing-request criterion",
+      "result": "PASS"
+    },
+    {
+      "name": "Missing, true and null switches fail even if a backend later retains disabled values",
+      "result": "PASS"
+    },
+    {
+      "name": "Two UI mutations fail the exactly-one-request criterion",
+      "result": "PASS"
+    },
+    {
+      "name": "Malformed bodies fail without storing body contents",
+      "result": "PASS"
+    },
+    {
+      "name": "Observation retains booleans only and leaves supplied body and headers unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "Lab seed requests and unrelated methods are not captured as UI Advanced writes",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual window.fetch shim forwards exactly once with original options; all prior network handling is byte-identical",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual seed helper uses one lab policy mutation and one confirmation, verifies omitted state and rejects stale rendered interval",
+      "result": "PASS"
+    },
+    {
+      "name": "Seed refuses a live controller before any policy mutation",
+      "result": "PASS"
+    },
+    {
+      "name": "Seed rejects normalized flags instead of falsely claiming a legacy snapshot",
+      "result": "PASS"
+    },
+    {
+      "name": "Seed refuses an enabled saved entry even if the synthetic row display is disabled",
+      "result": "PASS"
+    },
+    {
+      "name": "All three editor assertions require outgoing flags and retain distinct refresh seeds; check-call inventory is unchanged",
+      "result": "PASS"
+    }
+  ],
+  "inputs": {
+    "before_sha256": "a26e5ecbf632eac91fac9cb911120b5ee9f696dc3e87d8379b58e1686add6b11",
+    "proposed_sha256": "53def5d308b6ba2bb5b46e1f02d801b4ac5ab5368ade6722963dd203016d7915",
+    "controls_sha256": "1d1a731fc08148113eef4d7ff26c2640df95f7fd9cbb58ac836a9e78ee3fb90f"
+  },
+  "limits": [
+    "These controls qualify fixture observation/setup logic only, not production API, served UI or native service behavior.",
+    "The future real-DOM run must use a freshly qualified matching controller."
+  ]
+}

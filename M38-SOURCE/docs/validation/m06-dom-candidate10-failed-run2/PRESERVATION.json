@@ -1,0 +1,79 @@
+{
+  "result": "FAIL",
+  "controller_sha256": "036c5f41b7061fe9d1d4c84abe332f34e1b4bcf198fba3f18820e3ff07e630cd",
+  "frozen_manifest_sha256": "c612994533fa5de4dd0c819d3af83bb66a8f88648e1c78a470439325617ab775",
+  "all_343_frozen_inputs_unchanged": true,
+  "completed_assertions_passed": 202,
+  "completed_suites": 3,
+  "incomplete_failed_suite": "security-m06-dom",
+  "suite_timeout_seconds": 300,
+  "suite_exit_code": -9,
+  "known_failed_assertions": 0,
+  "unknown_remaining_assertions_not_counted_as_passed": true,
+  "last_audit_event": {
+    "event": "utm_ca_generation_requested",
+    "sequence": 55,
+    "timestamp": 1795618837
+  },
+  "observed_state_generation": 19,
+  "ca_native_helper_reached": false,
+  "root_cause": "Self-deadlock: Runtime.administrative holds Runtime.inner; CA generation callback calls Runtime.snapshot and re-enters the same mutex.",
+  "independent_reviewers": [
+    "root",
+    "proxy_tls_review",
+    "qualification_review"
+  ],
+  "preserved_files": [
+    {
+      "path": "original/RESULTS.json",
+      "bytes": 3669,
+      "sha256": "0431a51c52fe31217235cbee2786106d03343077e71358ec06374dc361e9b929"
+    },
+    {
+      "path": "original/browser-smoke-dom/dom-results.json",
+      "bytes": 14560,
+      "sha256": "9bafdedd586febb28fe649c0f3d736e2bcf04cc9e3cce503610abd1a59baac8a"
+    },
+    {
+      "path": "original/browser-smoke-dom.log",
+      "bytes": 1459,
+      "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b"
+    },
+    {
+      "path": "original/console-m04-dom/dom-results.json",
+      "bytes": 5325,
+      "sha256": "df1535f59b135393d2892e747f79470ccd940172c8ca792b28e28de7ea342a2f"
+    },
+    {
+      "path": "original/console-m04-dom.log",
+      "bytes": 99,
+      "sha256": "507b81f5b989dd87b904cdcd5a8925101bc71ff10ba90b2d05f30c71c9c91628"
+    },
+    {
+      "path": "original/core-m05-dom/dom-results.json",
+      "bytes": 5405,
+      "sha256": "051b7a9e7561b80f295e3e76a8eb1d4bfd1cab710ce36ac6d106d734f5efbb9b"
+    },
+    {
+      "path": "original/core-m05-dom.log",
+      "bytes": 96,
+      "sha256": "84dc193347b9a434c56992ca73f72e531273d5431a1903d06c87e26424b91064"
+    },
+    {
+      "path": "original/frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "c612994533fa5de4dd0c819d3af83bb66a8f88648e1c78a470439325617ab775"
+    },
+    {
+      "path": "original/runner-as-used.py",
+      "bytes": 8321,
+      "sha256": "e84521957b8f5ee0fc26cc1c74cba60cfebfa7deb5c8a1cb803aa9e712a7df36"
+    },
+    {
+      "path": "original/security-m06-dom.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "recorded_at_utc": "2026-11-25T15:05:46.678343+00:00"
+}

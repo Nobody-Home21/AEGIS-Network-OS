@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-native-squid-support-path-differential",
+  "program_sha256": "13e1d222c201ccb305c80a2b7096567fd77a8efea4b02d180bfe10cbe2a157e7",
+  "actual_uid": 1000,
+  "scope": "parse-only; current host account and staged support/helper prefixes substituted; no service or socket activation",
+  "results": [
+    {
+      "label": "inherited-default",
+      "exit": 0,
+      "fatal": true,
+      "missing_default_mime": true,
+      "config_sha256": "f41625671f7fc3bb63ae2c334bd631f3ca840f44ec7535fcbf26c5fc36d5429f",
+      "log_sha256": "ae5e733f4ed849f35e3e07174c2216433cf71e8347e426322cabdadbb056ee06",
+      "log_bytes": 1198
+    },
+    {
+      "label": "explicit-packaged-mime",
+      "exit": 0,
+      "fatal": false,
+      "missing_default_mime": false,
+      "config_sha256": "09db373d3bca58a3eb99e50b811b3b8dca069d357d65a003ae913e4f0a8bb86f",
+      "log_sha256": "d7331338497500261aaea6231852ba44690b49b0fe0f640f34141995d29ef566",
+      "log_bytes": 1232
+    }
+  ],
+  "expected_pass": true
+}

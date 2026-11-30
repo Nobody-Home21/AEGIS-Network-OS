@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--release",
+    "--test",
+    "network_topology",
+    "--",
+    "--test-threads=1"
+  ],
+  "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "network_topology",
+  "seconds": 42.794,
+  "stderr": {
+    "bytes": 296,
+    "mode": 420,
+    "mtime_ns": 1795618026482838589,
+    "path": "network_topology.stderr.log",
+    "sha256": "a73a4f04adca01a146d113940c680fffdcdbe4c946c9390d25f00c5a3428c49d"
+  },
+  "stdout": {
+    "bytes": 1173,
+    "mode": 420,
+    "mtime_ns": 1795618026512239541,
+    "path": "network_topology.stdout.log",
+    "sha256": "5bd5c6a93f836f996d25f397af16aa230d0903e646847c16e0170e7d30dca838"
+  }
+}

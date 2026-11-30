@@ -1,0 +1,25 @@
+{
+  "after": {
+    "bytes": 6960,
+    "path": "docs/validation/m06-image11-preparation/derive-final11-qa.py",
+    "sha256": "ae543b841b1d11cbe11fc7530db55458f42556eedfaba30db4c9ee2e0e67d607"
+  },
+  "baseline_image_ready": false,
+  "before": {
+    "path": "docs/validation/m06-image-candidate10/orchestrators/derive-final10-qa.py",
+    "sha256": "05aefd390c08b167a8442762a2045751cca267ea2b71ba99e15937807aa9156d"
+  },
+  "build_or_guest_executed": false,
+  "delta": [
+    "Fixed fresh image11/output paths",
+    "Require exact image-manifest/controller hashes and image11 complete-release-profile composition",
+    "Nonexecuting default plan; explicit execute only after completed build",
+    "Minimal explicit subprocess environment"
+  ],
+  "final_runtime_qualified": false,
+  "private_signing_material_read": false,
+  "schema_version": 1,
+  "scope": "Unexecuted public-only QA11 derivation preparation from reviewed QA10 orchestration",
+  "source_inputs_changed": false,
+  "status": "PREPARED_NOT_EXECUTED"
+}

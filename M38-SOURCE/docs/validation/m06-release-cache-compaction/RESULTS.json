@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "archive": "/tmp/aegis-candidate9-release-cache-archive/release-cache.tar.zst",
+  "archive_sha256": "b0f986ea373634016ab6092a74b5cc5d8001bbf81dd69a87a0979087f98f1c35",
+  "archive_bytes": 167908573,
+  "logical_file_bytes": 981415185,
+  "entries": 3995,
+  "contents_manifest_sha256": "774be7ae7644f3b69286213b4594e0a1f0a2d8c53621fc8a74cd5c5b9f043375",
+  "full_bytes_modes_owners_links_readback": true,
+  "source_unchanged": true,
+  "root_identity": [
+    39,
+    366950
+  ],
+  "lock_identities": {
+    ".cargo-lock": [
+      39,
+      366951
+    ],
+    ".cargo-artifact-lock": [
+      39,
+      366953
+    ],
+    ".cargo-build-lock": [
+      39,
+      370338
+    ]
+  },
+  "restore_directory": "/tmp/aegis-candidate9-release-target",
+  "restore_note": "While Cargo is idle, decompress the tar with zstd --long=27 and extract into the retained cache directory, excluding the three retained lock files. Restore exact modes and nanosecond mtimes from CONTENTS.json after extraction. Verify every file digest before reusing the cache.",
+  "scope": "Reconstructible build outputs only. Source, Cargo registry, toolchain, exact controllers, native diagnostic executables and images remain outside this cache.",
+  "expanded_reconstructible_entries_removed": true,
+  "logical_cache_symlink_preserved": true
+}

@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "package": "squid",
+  "version": "7.6",
+  "catalog_sha256": "5252cb85ec6097b4dc61cab09ff1b7920d1311828d0fde265a504166c4bf071f",
+  "patches": [
+    {
+      "path": "patches/squid/7.6/0001-strict-origin-ip-and-dns-san.patch",
+      "sha256": "2634f3886e58a4919f1a0f89ad39b9af59c0ef0498a9b87ef475399dbcb08d2e"
+    },
+    {
+      "path": "patches/squid/7.6/0002-normalize-tls-connection-identities.patch",
+      "sha256": "7e575e3181949a7fd5dcd6609670533a7973aac9abed617a2785987267d14e18"
+    }
+  ],
+  "patched_source_sha256": "84338971368296a04e7a4b728ea5b0c95180d6673b20d3b427949356a1723b8a",
+  "added_sources": [
+    {
+      "path": "src/ssl/TlsIdentity.h",
+      "sha256": "8efee544e6f06abefdb315b0fab736203245b23da56b9cda77c41094ebd42af2"
+    }
+  ],
+  "version_source_sha256": "68575bb3b3f359831ea0e82c13b478f8697ed4391cfb38b541d10330b8627d9e",
+  "scope": "Exact version and changed source bytes after Buildroot patch application; not a build or runtime test",
+  "upstream_archive_verification": "Owned by the pinned Buildroot download hash check"
+}

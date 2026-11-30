@@ -1,0 +1,183 @@
+{
+  "scope": "Changed and added executable script sources; parsing only",
+  "checks": [
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "kind": "Shell syntax",
+      "sha256": "e95d7485286b2b6e792bef5f6a2abb39471cb6a41275415a6b2f8621a952b33a",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-credentials",
+      "kind": "Shell syntax",
+      "sha256": "048cd3a770d6a1d97ace40b72611202e3dc86758e8e8103354169f5afa24d0eb",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-info",
+      "kind": "Shell syntax",
+      "sha256": "79aea48a3e715004883401cfa99803be92e4da182b83ecbde5474c46b865b45d",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "kind": "Shell syntax",
+      "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/arp-observations.py",
+      "kind": "Python syntax",
+      "sha256": "c7b567991dd09d8342e6e25f2cba659baa00c4d36e520f752b117e47f503adce",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/build-initramfs.py",
+      "kind": "Python syntax",
+      "sha256": "8061522e069db7a0500b7f72ad42a7eff4a774f1087bf82f187cbae6c24162c3",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/init",
+      "kind": "Shell syntax",
+      "sha256": "2edd08995acb1b5cc31eca1002194c793b2168a560423f0c143cf7e018d15d58",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/install.sh",
+      "kind": "Shell syntax",
+      "sha256": "78fdf40ca728cd98be765d634310492e244cca4d2a935f8eb89891a49f549ae1",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/installer-boot-check.py",
+      "kind": "Python syntax",
+      "sha256": "e0ea1bc2890ceca7ef276b436cd026c4de6699378d67aabafc2e4bf46ac8a4fb",
+      "result": "PASS",
+      "validation_note": "Python syntax rechecked after bounded diagnostic/observation extension; original success assertions retained."
+    },
+    {
+      "path": "appliance/validation/milestone-image.py",
+      "kind": "Python syntax",
+      "sha256": "8dea125a163ed2f32008cd46be68b7903e9c2758c58966690090bad5465b1f86",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/product-dns-peer.sh",
+      "kind": "Shell syntax",
+      "sha256": "c408448679c832931b98098b4f71347ad28a96e7859855db93030ccaa2770d0b",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/services-m04-selftest.sh",
+      "kind": "Shell syntax",
+      "sha256": "44f3256f89da76c96970ccda3b629376d5c9ad4eddce1452b9a5b2bd2c8b0421",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/services-topology-check.py",
+      "kind": "Python syntax",
+      "sha256": "a92fc3f7bde093ce5773c4893728323bd71aabca2cb3ec01376baef2bfbd4841",
+      "result": "PASS",
+      "validation_note": "Python syntax rechecked after bounded diagnostic/observation extension; original success assertions retained."
+    },
+    {
+      "path": "appliance/validation/test-arp-observations.py",
+      "kind": "Python syntax",
+      "sha256": "ee34adacfb5d2bd8612ba467050d5c252b467fddca051f79bab0518014499c4d",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/test-milestone-image.py",
+      "kind": "Python syntax",
+      "sha256": "20d8aad994c117bcf1f59a5b24d20f6789849a217a5ad45870824f7b557f472e",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/test-network-announcements.py",
+      "kind": "Python syntax",
+      "sha256": "502672f697e4186d256ad08c7e34de169ff4692bee70cf0232169cbd86f8cb73",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/test-pack-update.py",
+      "kind": "Python syntax",
+      "sha256": "a763a32776dccd553f24aa30bffd9f385f923f6323e013de86a92565ab0bad47",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/test-services-ipv6-probe.py",
+      "kind": "Python syntax",
+      "sha256": "86aaec803716f952396189e0e4b244a335c89f388f11383c4991d7f4711231d2",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/test-services-namespace.py",
+      "kind": "Python syntax",
+      "sha256": "1b3ca581c38ef6f78ede982dc30c5b4478d4ce84740bcc8e18d2208627a35331",
+      "result": "PASS"
+    },
+    {
+      "path": "appliance/validation/test-services-resolver.py",
+      "kind": "Python syntax",
+      "sha256": "5e38dacedb599e89efc6c16a673144ced98afe784149823eb636855917d15408",
+      "result": "PASS"
+    },
+    {
+      "path": "scripts/pack-update.py",
+      "kind": "Python syntax",
+      "sha256": "45b6ea3a6fd63e574733ca10dba2c07d706c1151fa60fd226ce11a67e1af15f3",
+      "result": "PASS"
+    },
+    {
+      "path": "scripts/run-validation-vm.sh",
+      "kind": "Shell syntax",
+      "sha256": "911117ce80b73b15fa2a182f4975f88d1d556ef231b00f1122a2bf222108e3eb",
+      "result": "PASS"
+    },
+    {
+      "path": "scripts/test.sh",
+      "kind": "Shell syntax",
+      "sha256": "3e005aad6a07ed9f064885cb7d0f62e8c57909040350f2f9180f1b282efd4300",
+      "result": "PASS"
+    },
+    {
+      "path": "tests/browser-smoke-dom.cjs",
+      "kind": "JavaScript syntax",
+      "sha256": "595d53134c4c4b3a7dfe916ecb77a4e04a323c2053fff8071c08707dc97b5e1a",
+      "result": "PASS"
+    },
+    {
+      "path": "tests/browser-smoke.cjs",
+      "kind": "JavaScript syntax",
+      "sha256": "f159342b908aae8ca33f348a95836431b6cd4ed1e27ce351037b831d180d5c3c",
+      "result": "PASS"
+    },
+    {
+      "path": "tests/console-m04-dom.cjs",
+      "kind": "JavaScript syntax",
+      "sha256": "53fa58d84cff96ad9a240dfed05d54cff20a4ee1da4abbd7141b42d87d2728db",
+      "result": "PASS"
+    },
+    {
+      "path": "tests/console-m04.cjs",
+      "kind": "JavaScript syntax",
+      "sha256": "f15202055a1b7ac78779997086dd48567eb0818e44aa487ee10589453c891543",
+      "result": "PASS"
+    },
+    {
+      "path": "tests/render-preview.cjs",
+      "kind": "JavaScript syntax",
+      "sha256": "b905fb6455b911a013488913da3ea41950da1fd95564ed2b95b52503b360ca02",
+      "result": "PASS"
+    },
+    {
+      "path": "web/app.js",
+      "kind": "JavaScript syntax",
+      "sha256": "6575525fc208eacc4d281aebe582d095c60b95419c858f02e2f19430fdb918cc",
+      "result": "PASS"
+    }
+  ],
+  "passed": 29,
+  "failed": 0
+}

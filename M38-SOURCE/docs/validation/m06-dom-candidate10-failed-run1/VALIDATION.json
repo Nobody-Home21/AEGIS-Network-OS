@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "result": "FAILED_ATTEMPT_PRESERVED",
+  "scope": "Exact controller10 served DOM attempt; no native appliance or model-quality qualification",
+  "preservation_script": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/preserve.py",
+    "bytes": 5898,
+    "sha256": "1f50dcd2e32f66950f86bbeae37181085d43aee860e0a4387b0a353c5bb9c0a5"
+  },
+  "original_run": {
+    "path": "/tmp/aegis-dom-candidate10-run1/RESULTS.json",
+    "bytes": 3668,
+    "sha256": "02f9a348ecb75ec198677cafb94f78be3e20b2d1786f493dcf28e32a0b8959be"
+  },
+  "frozen_source_manifest": {
+    "path": "/tmp/aegis-source-candidate10-run1/frozen-inputs.json",
+    "bytes": 80972,
+    "sha256": "29d224dc0790e9c2f30e2632a5df6053606901622881f278ccf945c46f6afe79"
+  },
+  "controller": {
+    "bytes": 9200144,
+    "path": "/tmp/aegis-source-candidate10-run1/bin/aegis",
+    "sha256": "562c79193c4d4fe4daff80065947a74f0bae1069b72de6e79adb780432c23ff2",
+    "version_output": "aegis 0.6.0"
+  },
+  "original_inputs_unchanged": true,
+  "counts": {
+    "completed_suites": 3,
+    "completed_suite_passed_assertions": 183,
+    "failed_or_incomplete_suites": 1,
+    "security_successful_partial_assertions": 33,
+    "security_complete": false,
+    "expected_complete_total": 227,
+    "expected_total_achieved": false
+  },
+  "failure": {
+    "suite": "security-m06-dom",
+    "exit_code": 1,
+    "message": "Missing #provider-form [name=\"id\"]",
+    "location": "tests/security-m06-dom.cjs:73:2",
+    "cause": "The fixture immediately fills the provider form after a click whose shared document handler awaits security.click before calling addProvider. The eventual failure text already contains that form.",
+    "residual_ssh_error": "The visible invalid SSH public key error belongs to the preceding deliberately rejected authorized-key-options test; it is not the thrown failure.",
+    "product_failure_inferred": false,
+    "provider_credential_assertions_reached": false
+  },
+  "proposed_correction": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/PROPOSED-ONLY.diff",
+    "bytes": 2101,
+    "sha256": "ec3c1d54c3c8d10874ed232beea11a3b3c324ff0467b8b2672e984fa0721a55c",
+    "applied": false,
+    "change": "Await the open modal and #provider-form before filling it; no assertion, mutation, timeout, production input or runtime behavior changed."
+  },
+  "copies": [
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/RESULTS.json",
+        "bytes": 3668,
+        "sha256": "02f9a348ecb75ec198677cafb94f78be3e20b2d1786f493dcf28e32a0b8959be"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/RESULTS.json",
+        "bytes": 3668,
+        "sha256": "02f9a348ecb75ec198677cafb94f78be3e20b2d1786f493dcf28e32a0b8959be"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/frozen-inputs.json",
+        "bytes": 80972,
+        "sha256": "29d224dc0790e9c2f30e2632a5df6053606901622881f278ccf945c46f6afe79"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/frozen-inputs.json",
+        "bytes": 80972,
+        "sha256": "29d224dc0790e9c2f30e2632a5df6053606901622881f278ccf945c46f6afe79"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/runner-as-used.py",
+        "bytes": 8321,
+        "sha256": "39daeb9f5246504f7ebc4a85cae2c4493b72f6dd6e4857a22f5c0bde4e6401c4"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/runner-as-used.py",
+        "bytes": 8321,
+        "sha256": "39daeb9f5246504f7ebc4a85cae2c4493b72f6dd6e4857a22f5c0bde4e6401c4"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/core-m05-dom.log",
+        "bytes": 96,
+        "sha256": "01d5d59f96e63551532a15f5403906ace4e263549c15fee3f9426e7713c7d09a"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/core-m05-dom.log",
+        "bytes": 96,
+        "sha256": "01d5d59f96e63551532a15f5403906ace4e263549c15fee3f9426e7713c7d09a"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/console-m04-dom.log",
+        "bytes": 99,
+        "sha256": "6b8d2e39e0f361eced9e3421ddaf2d6ce102fb488a926c6b79227ed0333c0b8b"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/console-m04-dom.log",
+        "bytes": 99,
+        "sha256": "6b8d2e39e0f361eced9e3421ddaf2d6ce102fb488a926c6b79227ed0333c0b8b"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/security-m06-dom.log",
+        "bytes": 437,
+        "sha256": "48f14370da85ce01dc258675e29bd914ff6b41f3db75b2aa8dd566fc02ea32be"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/security-m06-dom.log",
+        "bytes": 437,
+        "sha256": "48f14370da85ce01dc258675e29bd914ff6b41f3db75b2aa8dd566fc02ea32be"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/browser-smoke-dom.log",
+        "bytes": 1459,
+        "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/browser-smoke-dom.log",
+        "bytes": 1459,
+        "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/core-m05-dom/dom-results.json",
+        "bytes": 3068,
+        "sha256": "9a3475192db0fe88e4dd4dfb1c0de7256728c63e61f4cc8cebe26b5591bcee2a"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/core-m05-dom/dom-results.json",
+        "bytes": 3068,
+        "sha256": "9a3475192db0fe88e4dd4dfb1c0de7256728c63e61f4cc8cebe26b5591bcee2a"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/console-m04-dom/dom-results.json",
+        "bytes": 5325,
+        "sha256": "2a7c845612351f649a07984f2219fd06d3504493d8ba291759f6218e5cc1e324"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/console-m04-dom/dom-results.json",
+        "bytes": 5325,
+        "sha256": "2a7c845612351f649a07984f2219fd06d3504493d8ba291759f6218e5cc1e324"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/browser-smoke-dom/dom-results.json",
+        "bytes": 14560,
+        "sha256": "a577f3d068c41871cc24797d20ef14171c18d7338fdcd07598c2aa26e8fc38ca"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/browser-smoke-dom/dom-results.json",
+        "bytes": 14560,
+        "sha256": "a577f3d068c41871cc24797d20ef14171c18d7338fdcd07598c2aa26e8fc38ca"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/security-m06-dom/failure.txt",
+        "bytes": 2472,
+        "sha256": "7b3433e7d3c4424912e59fce2a445e93205dbe038e15808b13086d29bbd3376b"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/security-m06-dom/failure.txt",
+        "bytes": 2472,
+        "sha256": "7b3433e7d3c4424912e59fce2a445e93205dbe038e15808b13086d29bbd3376b"
+      }
+    },
+    {
+      "source": {
+        "path": "/tmp/aegis-dom-candidate10-run1/security-m06-dom/failure-results.json",
+        "bytes": 3568,
+        "sha256": "b553fe59b773b68a6ad7e54b0f778abdfaeb54a6e6a5b9b04bd0dc5c5b41e048"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/original/security-m06-dom/failure-results.json",
+        "bytes": 3568,
+        "sha256": "b553fe59b773b68a6ad7e54b0f778abdfaeb54a6e6a5b9b04bd0dc5c5b41e048"
+      }
+    },
+    {
+      "source": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/security-m06-dom.cjs",
+        "bytes": 21205,
+        "sha256": "981b8ddb2cfdd3cc2e88ed1f25d5f790ed52aa34b664297a011d4630c899410c"
+      },
+      "preserved": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate10-failed-run1/fixture-before.cjs",
+        "bytes": 21205,
+        "sha256": "981b8ddb2cfdd3cc2e88ed1f25d5f790ed52aa34b664297a011d4630c899410c"
+      }
+    }
+  ],
+  "limits": [
+    "The original failed attempt and all original report/log bytes remain unchanged.",
+    "The full source matrix is a separate running gate; this receipt asserts no source-suite result.",
+    "The 33 successful assertions in the incomplete security suite do not complete its 44-check inventory and are not combined into a claimed 227-pass result.",
+    "This document-only patch must be applied only after the source owner releases the frozen-input boundary."
+  ]
+}

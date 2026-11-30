@@ -1,0 +1,42 @@
+{
+  "address_source": "static",
+  "forwarding_enabled": true,
+  "interfaces": [
+    {
+      "addresses": [
+        "10.0.2.15/24"
+      ],
+      "carrier": true,
+      "disabled_reason": null,
+      "id": "52:54:00:12:34:01",
+      "kind": "ethernet",
+      "master": null,
+      "name": "wan0",
+      "parent": null,
+      "present": true,
+      "source": "dhcp",
+      "vlan_id": null
+    },
+    {
+      "addresses": [
+        "192.168.77.10/24"
+      ],
+      "carrier": true,
+      "disabled_reason": null,
+      "id": "52:54:00:12:34:02",
+      "kind": "ethernet",
+      "master": null,
+      "name": "lan0",
+      "parent": null,
+      "present": true,
+      "source": "static",
+      "vlan_id": null
+    }
+  ],
+  "ipv6_forwarding_enabled": false,
+  "management_address": "192.168.77.10",
+  "management_interface": "lan0",
+  "management_port": 8443,
+  "mode": "router",
+  "warnings": []
+}

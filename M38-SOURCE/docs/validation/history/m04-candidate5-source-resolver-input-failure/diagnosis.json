@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "result": "FAIL: resolver console observation did not complete; no DNS result established",
+  "report": "services-topology-results.json",
+  "report_sha256": "6ed52fc34876cb15070c3b2653edf58732c7bdb1cf3b3aa9075976eda5cf6ef1",
+  "workflow_checks_passed_before_failure": 8,
+  "inputs_unchanged": true,
+  "harness_exit_code": 1,
+  "cleanup": "Normal harness finally path sent QMP quit, closed QMP and waited/reaped process before returning; temporary diagnostic media removed",
+  "engineering_gate_started": false,
+  "product_or_harness_modified": false,
+  "resolver_input": {
+    "guarded_command_characters": 1082,
+    "framed_typed_line_characters_without_newline": 1168,
+    "observed_last_complete_statement_character_offset_exclusive": 1022,
+    "observed_tail": "printf 'exit=%s;output=' \"$?\"",
+    "unobserved_suffix_characters": 146,
+    "shell_continuation_prompts_observed": true,
+    "failure_capture_probes_that_also_did_not_complete": 7,
+    "diagnosis": "Observed command truncation is consistent with a 1024-byte interactive line buffer; exact shell build limit is inferred, not read from its configuration",
+    "dns_probe_execution_or_answer_established": false,
+    "known_command_omissions": [
+      "closing if statement",
+      "output framing end marker"
+    ]
+  },
+  "raw_vga_and_packet_capture_published": false,
+  "private_console_sha256": "1c6d686b61182d6f353d12b92984ea5267ac536fc72726eca1357e6deaac2ceb"
+}

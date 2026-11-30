@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "scope": "Current public service guide and correction of superseded architecture statements; no production source changes",
+  "recorded_at_utc": "2026-11-25T15:35:08.185031+00:00",
+  "paths": [
+    {
+      "path": "README.md",
+      "bytes": 50089,
+      "sha256": "1af062cdee328bcbf34eca5b2861292e75d7fda7197dfa52f8ff8ad8e3260d8b"
+    },
+    {
+      "path": "docs/SERVICE-CONTROLS-0.6.md",
+      "bytes": 11534,
+      "sha256": "df4872b8a10d215a8777bd746a5f1a41c97ad6d3ec533d72a8eaaeba0580c24c"
+    },
+    {
+      "path": "docs/APPLIANCE.md",
+      "bytes": 34913,
+      "sha256": "fbc584b8109842855112540205f048f2a71a072e2de1983a0962db3c1b0036cd"
+    },
+    {
+      "path": "docs/UTM-ADVANCED-SERVICES.md",
+      "bytes": 23715,
+      "sha256": "5ace3d587852f31cf1fae2c7ff2831136ac022f79c1cd089e6a56f2cdc02dd6c"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 39906,
+      "sha256": "19216d71aeda3cdcad429fd448de41f0754a82232598389596b8301b99c56a6c"
+    }
+  ],
+  "historical_04_05_evidence_unchanged": true,
+  "relative_link_target_check": "PASS",
+  "service_guide_independent_review": "proxy_tls_review; running tightened to effective role + owned process/configuration/socket; lab not_observed separated from live unknown",
+  "remaining_qualification": "Corrected exact-controller DOM and matching Python scopes passed; full frozen Rust and image11 native/installed qualification remain separate and incomplete at this revision.",
+  "claims": [
+    "Default-off optional activation and retained settings",
+    "Separate DHCPv4 and DHCPv6 processes/config/PID/leases; RA separate master",
+    "Configured/enabled/eligible/observed semantics and exact observation limits",
+    "Documented UTM dependency controls and explicit shared-master/QoS-row granularity limits",
+    "Current DNSSEC/resolver/VLAN/SquashFS/generation4 facts replace stale current-architecture wording"
+  ],
+  "kernel_alias_wording_correction": "Core retains two-step compatibility scheme; patched0.6 kernel supports creation-time alias assignment.",
+  "readme_historical_reference_correction": "Current0.6 service/qualification guides distinguished from historical0.4/0.5 records.",
+  "final_readonly_requirement_reconciliation": {
+    "path": "docs/validation/m06-public-service-guidance/PROXY-RECONCILIATION.json",
+    "bytes": 16866,
+    "sha256": "e3c0243ea5385c41cad9f84a42a65397b74e9301686c2ca9dd83f3ebd3553e88"
+  },
+  "dhcp_interface_cache_exception": "Master disable retains policy pools and configured=true; per-interface disable/upstream lease suppression can retain pools only in the network manager cache, visible in DHCP UI/network API but omitted from unified role configured count. Documented in both guides."
+}

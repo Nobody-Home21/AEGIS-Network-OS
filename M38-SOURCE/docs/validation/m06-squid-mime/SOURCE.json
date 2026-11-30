@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "commands": [
+    {
+      "command": "cargo test --locked --offline --jobs 1 --lib squid_mime -- --test-threads=1",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "log": {
+        "bytes": 494,
+        "sha256": "54789f86b87fb033c218f464e4ef7e7c7ef79de98ecfee687c8a527b3e1e0d37"
+      }
+    },
+    {
+      "command": "cargo test --locked --offline --jobs 1 --test utm -- --test-threads=1",
+      "passed": 21,
+      "failed": 0,
+      "ignored": 1,
+      "log": {
+        "bytes": 1745,
+        "sha256": "f77c73a0a5380a7c5c9587a70b461a2e2ddd2913ce456167e53477955ae4a65b"
+      }
+    }
+  ],
+  "files": {
+    "src/utm.rs": {
+      "bytes": 130882,
+      "sha256": "515d4604381485b930a90d523aa16860b8c0ae6a17826264cab0b70e27bc32da"
+    },
+    "tests/utm.rs": {
+      "bytes": 18811,
+      "sha256": "8e82b51e0af6ff9e19e9a86e11ee1b3999beef20e2da7581f2ec5b9e83b02a9b"
+    },
+    "tests/native_utm.rs": {
+      "bytes": 92732,
+      "sha256": "da276c40fd932cfbcffe7cc9023b34b42ac2262ce7c1b7e053394ec1edd45d7c"
+    }
+  },
+  "diagnostic": {
+    "bytes": 29803064,
+    "sha256": "27b18d3c1c62e55c2fd90d1ca5d40d600ab4cd0ff5c37d662bcd168d5ff063f8"
+  },
+  "native_proxy_traffic_qualified": false
+}

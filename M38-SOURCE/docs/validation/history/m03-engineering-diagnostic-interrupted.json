@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-24T19:08:25.472175+00:00",
+  "status": "interrupted_incomplete",
+  "iso_sha256": "d3935ac0292613a2ff64b691ef698950af290c3343e46e41a9e3464f55d2229b",
+  "exec_session_id": 34338,
+  "last_observed_outer_gate": 17,
+  "last_observed_gate_description": "Incorrect local console password is rejected",
+  "completed_native_verdict": null,
+  "exit_code": null,
+  "inner_guest_checks": null,
+  "detection_checks": null,
+  "kernel_checks": null,
+  "no_appliance_verdict": true,
+  "observations": [
+    "Root interrupted the agent turn to obtain status.",
+    "On resumption, a bounded write_stdin poll returned Unknown process id 34338.",
+    "The partial stdout ends after outer gate 17. No final report or exit status was recovered for this attempt.",
+    "The pre-existing canonical native report describes an earlier 26-gate timeout and is not the result of this attempt."
+  ],
+  "cause": "Not established; no appliance or hypervisor exit cause is inferred.",
+  "partial_stdout_file": "m03-engineering-diagnostic-interrupted.log",
+  "partial_stdout_sha256": "d2b43272f6689bb4b4cf50089700fb018f6ea2d95e482630a1354d8128cd98b5",
+  "original_stdout_sha256": "d2b43272f6689bb4b4cf50089700fb018f6ea2d95e482630a1354d8128cd98b5",
+  "current_source_sha256": {
+    "appliance/validation/boot-check.py": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "appliance/validation/diagnostic-console.sh": "cc2070cd7db7848560fed9962cc71ffa313985dad2c6ad4380b9842c113b9988",
+    "appliance/validation/test-diagnostic-console.py": "aca4253effc686b4cc47bb44e75618f2ae06360dc72c681b663b6f1c731c9fa1",
+    "appliance/validation/detection-selftest.sh": "f3ad157f937d53a455b42bd27e60252e40994507545939165e28536addde325c",
+    "appliance/validation/test-detection-stats.py": "9b890997b23a3895fb2acb48ec56a331a65e6610533dd937ed7224bc8e4e231f"
+  },
+  "source_identity_scope": "Current frozen source files at evidence preservation; this attempt emitted no final harness identity report.",
+  "focused_diagnostic_unit_checks": {
+    "command": "python3 appliance/validation/test-diagnostic-console.py -v",
+    "tests_passed": 3,
+    "failures": 0,
+    "scope": "Host framing, VGA aperture wrap, malformed/oversized payload rejection, and credential redaction; not appliance qualification."
+  },
+  "private_credentials_redacted": true
+}

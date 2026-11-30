@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "passed": false,
+  "scope": "Actual final10 full proxy/AV/Redis/Geo/QoS selector; completed controls are partial observations only",
+  "native_test_duration_seconds": 147.61,
+  "failure": "origin did not start slow fixture; 15-second notification timeout",
+  "native_program_sha256": "94cff50e7450e0618005ee98d23c6eeb5ab8751f933533f5db4d517b0da8d0ea",
+  "native_program_profile": "release",
+  "product_controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "inputs_unchanged": true,
+  "completed_pass_lines": [
+    "PASS OS-owned /dev/shm tmpfs: root:root1777, rw,nosuid,nodev,noexec",
+    "PASS actual native service ownership and endpoint readiness",
+    "PASS TLS interception with trusted enterprise origin and inspection CA",
+    "PASS authenticated ICAP metadata rejects local evidence forgery",
+    "PASS Redis versioned metadata hit with mandatory fresh scanning",
+    "PASS combined Geo output deny/reallow, actual bounded HTB/FQ-CoDel origin queue, TLS bump, ClamAV malware withholding and Redis metadata; denied_packets=7; clean_class_bytes=4929; restored_class_bytes=4917",
+    "PASS exact-owned native log rotation, forged PID-file rejection and bounded two-archive retention",
+    "PASS EICAR malware blocked without original bytes",
+    "PASS gzip clean delivery and gzip EICAR inspection",
+    "PASS benign ZIP delivered after original/member scans; ZIP EICAR blocked without original bytes",
+    "PASS independent archive bounds, forged sizes, encryption, truncation and unsupported-container rejection before original bytes",
+    "PASS range/partial and unsupported encoding block outcomes",
+    "PASS bounded object rejection without original bytes"
+  ],
+  "geo_native_readbacks": [
+    {
+      "nftables": [
+        {
+          "metainfo": {
+            "json_schema_version": 1,
+            "release_name": "Commodore Bullmoose #4",
+            "version": "1.1.3"
+          }
+        },
+        {
+          "chain": {
+            "family": "inet",
+            "handle": 3,
+            "hook": "output",
+            "name": "output",
+            "policy": "accept",
+            "prio": -20,
+            "table": "aegis_geo",
+            "type": "filter"
+          }
+        },
+        {
+          "rule": {
+            "chain": "output",
+            "comment": "geo:proxy-origin:blocked",
+            "expr": [
+              {
+                "match": {
+                  "left": {
+                    "meta": {
+                      "key": "oifname"
+                    }
+                  },
+                  "op": "==",
+                  "right": "lo"
+                }
+              },
+              {
+                "match": {
+                  "left": {
+                    "payload": {
+                      "field": "daddr",
+                      "protocol": "ip"
+                    }
+                  },
+                  "op": "==",
+                  "right": "@blocked"
+                }
+              },
+              {
+                "counter": {
+                  "bytes": 0,
+                  "packets": 0
+                }
+              },
+              {
+                "drop": null
+              }
+            ],
+            "family": "inet",
+            "handle": 5,
+            "table": "aegis_geo"
+          }
+        }
+      ]
+    },
+    {
+      "nftables": [
+        {
+          "metainfo": {
+            "json_schema_version": 1,
+            "release_name": "Commodore Bullmoose #4",
+            "version": "1.1.3"
+          }
+        },
+        {
+          "chain": {
+            "family": "inet",
+            "handle": 3,
+            "hook": "output",
+            "name": "output",
+            "policy": "accept",
+            "prio": -20,
+            "table": "aegis_geo",
+            "type": "filter"
+          }
+        },
+        {
+          "rule": {
+            "chain": "output",
+            "comment": "geo:proxy-origin:blocked",
+            "expr": [
+              {
+                "match": {
+                  "left": {
+                    "meta": {
+                      "key": "oifname"
+                    }
+                  },
+                  "op": "==",
+                  "right": "lo"
+                }
+              },
+              {
+                "match": {
+                  "left": {
+                    "payload": {
+                      "field": "daddr",
+                      "protocol": "ip"
+                    }
+                  },
+                  "op": "==",
+                  "right": "@blocked"
+                }
+              },
+              {
+                "counter": {
+                  "bytes": 420,
+                  "packets": 7
+                }
+              },
+              {
+                "drop": null
+              }
+            ],
+            "family": "inet",
+            "handle": 5,
+            "table": "aegis_geo"
+          }
+        }
+      ]
+    }
+  ],
+  "combined_observed": {
+    "denied_packets": 7,
+    "clean_class_bytes": 4929,
+    "restored_class_bytes": 4917
+  },
+  "unreached": [
+    "complete-object slow hold",
+    "live held-object destination action",
+    "untrusted origin in this full selector",
+    "scanner and Redis outage branches",
+    "containment expiry",
+    "owned full restart",
+    "explicit Rock cache reuse"
+  ],
+  "original_slow_origin_request_counters_and_pending_response_captured": false,
+  "production_changed": false,
+  "diagnosis_status": "Read-only exact Axum/http-body/Hyper framing trace; direct host reproduction pending",
+  "files": {
+    "DIAGNOSTIC-LINEAGE.json": {
+      "bytes": 2164,
+      "sha256": "1fa64d7fe5b19594eb51c83ee263337e364a5e3eeeb1b93d55ca316ab2b9de91"
+    },
+    "DIAGNOSTIC-MANIFEST.json": {
+      "bytes": 3092,
+      "sha256": "b1bcffafbea80985c5a0feca7f1349b1225525919e6f1cde488a8458b0f060c5"
+    },
+    "IMAGE-MANIFEST.json": {
+      "bytes": 19817,
+      "sha256": "bcb549cf3150fce59f6368cd114664ae1e2253f2e3e89a2bf9b4d3d19d0ef84a"
+    },
+    "NATIVE-RESULT.json": {
+      "bytes": 3238,
+      "sha256": "f590735c7c39f12db838a51a960e565ee3c06b9460a9396f329f3ab960470bd4"
+    },
+    "native.guest.log": {
+      "bytes": 8408,
+      "sha256": "77664725aa1e36fdc8befcb570620a73f48d71e17151a07f9afd60caf5b5070f"
+    },
+    "native_utm.before.rs": {
+      "bytes": 104057,
+      "sha256": "e82ef51dee1fa17ab08cc2b371342cc7d129970b62350bf2db32ee04d3167b6f"
+    }
+  }
+}

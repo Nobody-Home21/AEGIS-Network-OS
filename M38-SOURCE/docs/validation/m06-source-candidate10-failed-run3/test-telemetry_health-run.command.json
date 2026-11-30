@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/aegis-network-os/34c6215da2e77f93/out/telemetry_health-34c6215da2e77f93",
+    "--test-threads=1",
+    "--format=pretty",
+    "--color=never"
+  ],
+  "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-telemetry_health-run",
+  "seconds": 0.008,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795621709876893793,
+    "path": "test-telemetry_health-run.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1443,
+    "mode": 420,
+    "mtime_ns": 1795621709882792491,
+    "path": "test-telemetry_health-run.stdout.log",
+    "sha256": "bf1fdef07fcf8c2051b2ded566f7573f26663d905016f8249af4c31053896f66"
+  }
+}

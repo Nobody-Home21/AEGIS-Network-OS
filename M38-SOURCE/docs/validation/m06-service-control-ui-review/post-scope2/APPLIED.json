@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "scope": "Post-scope2 reviewed legacy DOM fixture and configured/eligible interface facts",
+  "files": [
+    {
+      "path": "tests/core-m05-dom.cjs",
+      "before_sha256": "a26e5ecbf632eac91fac9cb911120b5ee9f696dc3e87d8379b58e1686add6b11",
+      "reviewed_patch_sha256": "2cd902c22ff3bf7b927ed8c072d17ed15443706a74d7cef5e799dfea51683ff8",
+      "reviewed_after_sha256": "53def5d308b6ba2bb5b46e1f02d801b4ac5ab5368ade6722963dd203016d7915",
+      "final_sha256": "ce4e13215b697c7fb3ea7d43be4952d02e789b83a23d2c2a30149bfdf51820e5",
+      "bytes": 24268
+    },
+    {
+      "path": "web/app.js",
+      "before_sha256": "fe796f35bf09e1a6affa4d7f275f3440789f378b474f66d4d8addbefc5a3173d",
+      "reviewed_patch_sha256": "0e162d6e4275ed49c4048ee29b583d349f2c031ea8430e7a634052a41fe2d8b2",
+      "reviewed_after_sha256": "339a9f6a974a6ecfcad5c1632c54b089c5a7ec20ef83b4266d9e0569b4df8405",
+      "final_sha256": "339a9f6a974a6ecfcad5c1632c54b089c5a7ec20ef83b4266d9e0569b4df8405",
+      "bytes": 169404
+    }
+  ],
+  "additional_assertion_count": 0,
+  "existing_assertion_strengthened": "Retained disabled IPv6 row is configured but ineligible, and both interface facts reflect that state",
+  "javascript_syntax": "PASS",
+  "served_dom_run": "Not yet executed",
+  "expected_core_checks": 43,
+  "expected_total_checks": 256
+}

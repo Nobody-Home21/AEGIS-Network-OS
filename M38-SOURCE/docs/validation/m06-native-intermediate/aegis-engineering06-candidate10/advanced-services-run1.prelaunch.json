@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-25T12:07:07.415165+00:00",
+  "purpose": "Actual full ordered advanced service peer gate on exact image10; NTS/routing/DHCP/PD/HA/audit",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+      "bytes": 114470912,
+      "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/aegis-native09-advanced-fixture1.iso",
+      "bytes": 82485248,
+      "sha256": "0a3e703c324e6d43ccc06288a7ced4ab9720cd9577eb045943ec4e5df4c75119"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+      "bytes": 10206,
+      "sha256": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+    }
+  ],
+  "fixture_script": "advanced.sh",
+  "memory_mib": 4096,
+  "timeout_seconds": 900,
+  "mem_available_kib": 6713264,
+  "previous_core_final_report_sha256": "424a31fcae4e645eab5ddf886cd81b5ffcd26f347d66f8a2dc971adee71afbfa",
+  "previous_runner_final_summary_after_qemu_wait": true,
+  "previous_runner_temporary_directory_removed": true
+}

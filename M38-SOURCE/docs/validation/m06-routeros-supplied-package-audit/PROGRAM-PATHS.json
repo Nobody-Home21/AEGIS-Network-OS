@@ -1,0 +1,1102 @@
+{
+  "schema": 1,
+  "scope": "All regular-file/symlink entries under each observed /nova/bin tree; complete 893-entry filesystem inventory is retained separately.",
+  "inventory_sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e",
+  "count": 101,
+  "entries": [
+    {
+      "path": "/bndl/advanced-tools/nova/bin/ddns",
+      "kind": "file",
+      "bytes": 34416,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O06"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/advanced-tools/nova/bin/fping",
+      "kind": "file",
+      "bytes": 21776,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/advanced-tools/nova/bin/macscan",
+      "kind": "file",
+      "bytes": 21924,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/advanced-tools/nova/bin/netwatch",
+      "kind": "file",
+      "bytes": 67440,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O11"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/advanced-tools/nova/bin/pspeed",
+      "kind": "file",
+      "bytes": 21812,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/advanced-tools/nova/bin/scanner",
+      "kind": "file",
+      "bytes": 38600,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/advanced-tools/nova/bin/wakeonlan",
+      "kind": "file",
+      "bytes": 17676,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O11"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/dhcp/nova/bin/dhcp",
+      "kind": "file",
+      "bytes": 305960,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "S04",
+        "S05",
+        "S06",
+        "S09",
+        "S10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/dhcp/nova/bin/dhcpclient",
+      "kind": "symlink",
+      "bytes": 4,
+      "mode_octal": "0o777",
+      "target": "dhcp",
+      "direct_matrix_rows": [
+        "S03",
+        "S08"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/hotspot/nova/bin/hotspot",
+      "kind": "file",
+      "bytes": 236036,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O05"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/ipv6/nova/bin/ippool6",
+      "kind": "file",
+      "bytes": 38492,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "S06",
+        "S08",
+        "S09"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/ipv6/nova/bin/radvd",
+      "kind": "file",
+      "bytes": 71512,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "S07"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/ppp/nova/bin/ppp",
+      "kind": "file",
+      "bytes": 577776,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "V06"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/ppp/nova/bin/ppp-worker",
+      "kind": "symlink",
+      "bytes": 3,
+      "mode_octal": "0o777",
+      "target": "ppp",
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/bndl/security/nova/bin/ipsec",
+      "kind": "file",
+      "bytes": 491612,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "V05"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/security/nova/bin/ipsec-worker",
+      "kind": "symlink",
+      "bytes": 5,
+      "mode_octal": "0o777",
+      "target": "ipsec",
+      "direct_matrix_rows": [
+        "V05"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/security/nova/bin/ssh",
+      "kind": "file",
+      "bytes": 212764,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O01"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/security/nova/bin/sshd",
+      "kind": "symlink",
+      "bytes": 3,
+      "mode_octal": "0o777",
+      "target": "ssh",
+      "direct_matrix_rows": [
+        "O01"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/ups/nova/bin/ups",
+      "kind": "file",
+      "bytes": 55000,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O12"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/ups/nova/bin/ups-waker",
+      "kind": "file",
+      "bytes": 17708,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O12"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/bndl/wifi/nova/bin/ww2",
+      "kind": "file",
+      "bytes": 1169500,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "I07"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/agent",
+      "kind": "file",
+      "bytes": 26036,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/apptraffic",
+      "kind": "file",
+      "bytes": 46680,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/arpd",
+      "kind": "file",
+      "bytes": 17676,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/backup",
+      "kind": "file",
+      "bytes": 22060,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/bridge2",
+      "kind": "file",
+      "bytes": 268708,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "I02",
+        "I03"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/btest",
+      "kind": "file",
+      "bytes": 79932,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/bth",
+      "kind": "file",
+      "bytes": 59176,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "V09"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/cerm",
+      "kind": "file",
+      "bytes": 984328,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/cerm-worker",
+      "kind": "symlink",
+      "bytes": 4,
+      "mode_octal": "0o777",
+      "target": "cerm",
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/cloud",
+      "kind": "file",
+      "bytes": 162004,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O06"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/crossfig",
+      "kind": "file",
+      "bytes": 104088,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/detnet",
+      "kind": "file",
+      "bytes": 67496,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/discover",
+      "kind": "file",
+      "bytes": 96260,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/diskd",
+      "kind": "file",
+      "bytes": 338764,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/dot1x",
+      "kind": "file",
+      "bytes": 116868,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O05"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/email",
+      "kind": "file",
+      "bytes": 46952,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O11"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/figman",
+      "kind": "file",
+      "bytes": 207936,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/fileman",
+      "kind": "file",
+      "bytes": 153944,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O08"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/ftpd",
+      "kind": "file",
+      "bytes": 34384,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O08"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/graphing",
+      "kind": "file",
+      "bytes": 140848,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O04"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/igmpproxy",
+      "kind": "file",
+      "bytes": 63212,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "R11"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/installer",
+      "kind": "file",
+      "bytes": 129212,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/ippool",
+      "kind": "file",
+      "bytes": 34344,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "S04"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/keyman",
+      "kind": "file",
+      "bytes": 55444,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/kidcontrol",
+      "kind": "file",
+      "bytes": 50932,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/lcdstat",
+      "kind": "file",
+      "bytes": 215136,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "I07",
+        "O12"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/led",
+      "kind": "file",
+      "bytes": 83984,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "I07",
+        "O12"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/letsencrypt",
+      "kind": "file",
+      "bytes": 116596,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/loader",
+      "kind": "file",
+      "bytes": 87092,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/log",
+      "kind": "file",
+      "bytes": 92244,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O03"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/login",
+      "kind": "file",
+      "bytes": 158284,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O02"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/logmaker",
+      "kind": "file",
+      "bytes": 63000,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O03"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/macping",
+      "kind": "file",
+      "bytes": 30232,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "V09"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/mactel",
+      "kind": "file",
+      "bytes": 42712,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "V09"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/mepty",
+      "kind": "file",
+      "bytes": 30332,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/mesh",
+      "kind": "file",
+      "bytes": 75460,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "I07"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/mode",
+      "kind": "file",
+      "bytes": 75688,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/modprobed",
+      "kind": "symlink",
+      "bytes": 7,
+      "mode_octal": "0o777",
+      "target": "moduler",
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/moduler",
+      "kind": "file",
+      "bytes": 694872,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/mproxy",
+      "kind": "file",
+      "bytes": 72188,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/mtget",
+      "kind": "file",
+      "bytes": 63388,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/natpmp",
+      "kind": "file",
+      "bytes": 46848,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O07"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/net",
+      "kind": "file",
+      "bytes": 1530168,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "I01",
+        "R04",
+        "Q01",
+        "Q02"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/ntp",
+      "kind": "file",
+      "bytes": 71572,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "T01",
+        "T02"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/panicsl",
+      "kind": "file",
+      "bytes": 13388,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/parser",
+      "kind": "file",
+      "bytes": 766028,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/ping",
+      "kind": "file",
+      "bytes": 46840,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/portman",
+      "kind": "file",
+      "bytes": 50984,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O12"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/profiler",
+      "kind": "file",
+      "bytes": 38544,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O11"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/ptp",
+      "kind": "file",
+      "bytes": 84028,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "T02"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/quickset",
+      "kind": "file",
+      "bytes": 137320,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/radius",
+      "kind": "file",
+      "bytes": 55192,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O05"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/resolver",
+      "kind": "file",
+      "bytes": 153968,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "S01",
+        "S02"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/resolver_ctl",
+      "kind": "file",
+      "bytes": 13476,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "S01"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/romon",
+      "kind": "file",
+      "bytes": 88208,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "V09"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/route",
+      "kind": "file",
+      "bytes": 1569168,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R11"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/rproxy",
+      "kind": "file",
+      "bytes": 34588,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O09"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/rtrace",
+      "kind": "file",
+      "bytes": 21896,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/sermgr",
+      "kind": "file",
+      "bytes": 47012,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O12"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/sertcp",
+      "kind": "file",
+      "bytes": 42724,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O12"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/sniffer",
+      "kind": "file",
+      "bytes": 67380,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/snmp",
+      "kind": "file",
+      "bytes": 198992,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O04"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/socks",
+      "kind": "file",
+      "bytes": 67312,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O09"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/socksify",
+      "kind": "file",
+      "bytes": 38360,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O09"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/ssld",
+      "kind": "file",
+      "bytes": 124972,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/sstore",
+      "kind": "file",
+      "bytes": 42664,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/sys2",
+      "kind": "file",
+      "bytes": 289948,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/telnet",
+      "kind": "file",
+      "bytes": 25956,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/telser",
+      "kind": "file",
+      "bytes": 34468,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [],
+      "interpretation": "Static observed path; role not independently established"
+    },
+    {
+      "path": "/nova/bin/tftpd",
+      "kind": "file",
+      "bytes": 38680,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O08"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/traceroute",
+      "kind": "file",
+      "bytes": 38424,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/trafficgen",
+      "kind": "file",
+      "bytes": 104272,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O10"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/trafflow",
+      "kind": "file",
+      "bytes": 30172,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O04"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/undo",
+      "kind": "file",
+      "bytes": 34224,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O13"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/upnp",
+      "kind": "file",
+      "bytes": 141392,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O07"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/user",
+      "kind": "file",
+      "bytes": 80136,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O02"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/vrrp",
+      "kind": "file",
+      "bytes": 92116,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/watchdog",
+      "kind": "file",
+      "bytes": 34508,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O11"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/wproxy",
+      "kind": "file",
+      "bytes": 141996,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O09"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    },
+    {
+      "path": "/nova/bin/www",
+      "kind": "file",
+      "bytes": 137840,
+      "mode_octal": "0o755",
+      "target": null,
+      "direct_matrix_rows": [
+        "O02"
+      ],
+      "interpretation": "Cross-reference is a source comparison, not runtime equivalence"
+    }
+  ],
+  "unmapped_names_remain_opaque": true
+}

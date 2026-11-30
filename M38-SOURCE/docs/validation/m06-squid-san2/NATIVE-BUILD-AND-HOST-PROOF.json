@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "scope": "exact rebuilt Squid6.13 native build plus existing-loopback strict IPv6 SNI and inspected HTTP delivery; final appliance and full UTM packet gates remain pending",
+  "build_exit": 0,
+  "override_manifest_sha256": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782",
+  "program_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+  "checks": [
+    "all4 rebuilt executable files and runtime feature contract verified by builder",
+    "actual owned child rotate control observed SIGUSR1 and survival",
+    "origin observed no SNI for numeric IPv6",
+    "inspection-CA-only strict IPv6 certificate verification",
+    "exact HTTP200 response and7-byte SNI_OK newline body"
+  ],
+  "preserved_failure": "host-corrected-run1 fixed TLS/SNI but HTTP503 because diagnostic Host omitted its actual non443 authority port; run2 changes only diagnostic Host authority and adds explicit verified-handshake observation",
+  "no_guest_claim": true,
+  "files": {
+    "native-build-manifest.json": {
+      "bytes": 10857,
+      "sha256": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782"
+    },
+    "native-version.txt": {
+      "bytes": 2356,
+      "sha256": "2cbd02b1ea663c02105b532dccedaf9b7abe5323fc10b484d8cc5d834e6ae8a3"
+    },
+    "native-rotation-probe.json": {
+      "bytes": 709,
+      "sha256": "6f24f37a0a9a27b1a360c6c56064485fab7ffe3f26b6d31620fb734cf83ce7c2"
+    },
+    "host-corrected-run1/RESULTS.json": {
+      "bytes": 1974,
+      "sha256": "06ef0397eeb25f98b30b26c8c960f257b5712b87717e7f23e109cba3e5db9b1b"
+    },
+    "host-corrected-run2/RESULTS.json": {
+      "bytes": 1334,
+      "sha256": "cbdf523b07bb23bdc4cd44ef1353eb3de2a5724002da6ce85831761014ab11e3"
+    }
+  }
+}

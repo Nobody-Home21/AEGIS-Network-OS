@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "operation": "verify enumerated embedded DNS fixture correction on both exact base archives",
+  "builder_sha256": "f6709129141c541f5ab61159dab8c324e2ce361df2a9a3d772007768bc7fb257",
+  "profiles": [
+    {
+      "profile": "engineering",
+      "base_initramfs_sha256": "680609f880ff64e6f05aee2c750948f44e79e829d20993643f7cd29c7d1b827d",
+      "paths": [
+        "tests/policy-fixtures/default-dnsmasq.conf"
+      ],
+      "base_sha256": "46076d52ae6a6c6776b758ff7bfa987d12a706d31cfbae812623f1e97156cbca",
+      "replacement_sha256": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5",
+      "change": "Remove singleton dhcp-leasefile config override; runtime selects its private lease path explicitly",
+      "additional_fixture_change_rejected": true
+    },
+    {
+      "profile": "source",
+      "base_initramfs_sha256": "860a3d6e207d231712aa7793cc07ffafe895c823978c09372404f855de2e6598",
+      "paths": [
+        "tests/policy-fixtures/default-dnsmasq.conf",
+        "tests/policy-fixtures/policy-fixtures/default-dnsmasq.conf"
+      ],
+      "base_sha256": "46076d52ae6a6c6776b758ff7bfa987d12a706d31cfbae812623f1e97156cbca",
+      "replacement_sha256": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5",
+      "change": "Remove singleton dhcp-leasefile config override; runtime selects its private lease path explicitly",
+      "additional_fixture_change_rejected": true
+    }
+  ],
+  "all_passed": true,
+  "images_constructed": false
+}

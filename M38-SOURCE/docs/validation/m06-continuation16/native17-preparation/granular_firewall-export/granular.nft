@@ -1,0 +1,64 @@
+table inet aegis_granular_qa {
+  chain gf_action_complex {
+    limit rate 5/second burst 10 packets log prefix "aegis:gf:complex " level notice
+    limit rate 1/second burst 2 packets meta nftrace set 1
+    counter drop comment "granular:complex"
+  }
+  chain gf_action_ipv6 {
+    ct mark set ct mark & 0xffffff00
+    meta mark & 0x00000001 != 0 ct mark set ct mark | 0x00000001
+    meta mark & 0x00000002 != 0 ct mark set ct mark | 0x00000002
+    meta mark & 0x00000004 != 0 ct mark set ct mark | 0x00000004
+    meta mark & 0x00000008 != 0 ct mark set ct mark | 0x00000008
+    meta mark & 0x00000010 != 0 ct mark set ct mark | 0x00000010
+    meta mark & 0x00000020 != 0 ct mark set ct mark | 0x00000020
+    meta mark & 0x00000040 != 0 ct mark set ct mark | 0x00000040
+    meta mark & 0x00000080 != 0 ct mark set ct mark | 0x00000080
+    meta mark set (meta mark & 0xffffff00) | 0x00000042 ct mark set (ct mark & 0xffff00ff) | 0x00004200 ip6 dscp set 34 ip6 ecn set 1 meta priority set 0x00010002 counter return comment "granular:ipv6"
+  }
+  set gf_rate_source_rate { type ipv4_addr; flags dynamic,timeout; timeout 240s; size 32; }
+  chain gf_action_source_rate {
+    update @gf_rate_source_rate { ip saddr limit rate 10/minute burst 20 packets } return
+    counter reject with tcp reset comment "granular:source_rate"
+  }
+  set gf_conn_source_conn { type ipv6_addr; flags dynamic; size 32; }
+  chain gf_action_source_conn {
+    add @gf_conn_source_conn { ip6 saddr ct count 8 } return
+    counter drop comment "granular:source_conn"
+  }
+  chain gf_action_global_conn {
+    counter drop comment "granular:global_conn"
+  }
+  chain gf_action_byte_rate {
+    limit rate 5/second burst 10 packets log group 20 prefix "aegis:gf:byte_rate " queue-threshold 4 snaplen 128
+    counter drop comment "granular:byte_rate"
+  }
+  chain gf_action_reject0 {
+    counter reject with icmpx type no-route comment "granular:reject0"
+  }
+  chain gf_action_reject1 {
+    counter reject with icmpx type host-unreachable comment "granular:reject1"
+  }
+  chain gf_action_reject2 {
+    counter reject with icmpx type port-unreachable comment "granular:reject2"
+  }
+  chain gf_action_reject3 {
+    counter reject with icmpx type admin-prohibited comment "granular:reject3"
+  }
+  chain input {
+  }
+  chain forward {
+    meta nfproto ipv4 ip saddr 192.0.2.0/24 ip daddr != 198.51.100.0/24 meta l4proto 6 tcp dport != { 0, 443-445 } ct status & 0x00000006 == 0x00000002 ct direction original ct zone 10 meta mark & 0x000000ff == 0x00000042 ct mark & 0x0000ff00 != 0x00000000 tcp flags & 0x16 == 0x02 ct original bytes 0-1000000 ct packets 0-1000 limit rate over 100/second burst 200 packets jump gf_action_complex comment "granular-match:complex"
+    meta nfproto ipv6 meta l4proto 58 icmpv6 type { 128, 129 } icmpv6 code { 0 } ip6 dscp 46 ip6 ecn != 3 ip6 hoplimit 255 meta length 0-1500 jump gf_action_ipv6 comment "granular-match:ipv6"
+    meta nfproto ipv4 meta l4proto 6 jump gf_action_source_rate comment "granular-match:source_rate"
+    meta nfproto ipv6 meta l4proto 6 ct state new jump gf_action_source_conn comment "granular-match:source_conn"
+    meta l4proto 6 ct state new ct count over 100 jump gf_action_global_conn comment "granular-match:global_conn"
+    jump gf_action_reject0 comment "granular-match:reject0"
+    jump gf_action_reject1 comment "granular-match:reject1"
+    jump gf_action_reject2 comment "granular-match:reject2"
+    jump gf_action_reject3 comment "granular-match:reject3"
+  }
+  chain output {
+    meta nfproto ipv4 meta l4proto 17 limit rate over 65536 bytes/minute burst 8192 bytes jump gf_action_byte_rate comment "granular-match:byte_rate"
+  }
+}

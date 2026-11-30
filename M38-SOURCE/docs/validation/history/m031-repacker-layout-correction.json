@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "failure_preserved": true,
+  "original_harness_sha256": "500f123ff3d801caed1622aa9f4a8f8cbfea9b3838b717841439c18d2dd263be",
+  "revised_harness_sha256": "3190a22c58862a4ac04c9b807a5b977cba0ebf2beb93e1284f346fc7f140f4a6",
+  "attempt_result": "REJECTED: strict unrelated payload audit stopped construction",
+  "attempted_changed_regular_files": [
+    "/boot/SHA256SUMS",
+    "/boot/initramfs.gz",
+    "/isolinux/isolinux.bin"
+  ],
+  "unexpected_payload": "/isolinux/isolinux.bin",
+  "boot_info_table_byte_differences": [
+    {
+      "offset": 8,
+      "before": 16,
+      "after": 48
+    },
+    {
+      "offset": 12,
+      "before": 34,
+      "after": 62
+    }
+  ],
+  "boot_info_table_before": [
+    16,
+    8226,
+    38912,
+    2951818447
+  ],
+  "boot_info_table_attempt": [
+    48,
+    8254,
+    38912,
+    2951818447
+  ],
+  "boot_code_bytes_excluding_table_identical": true,
+  "boot_code_sha256_excluding_table": "9b03e2aaa033e884b8efc9c7748968e7ad1bf6afb81f943dfd830fc1c0aaf5a5",
+  "checksum_computed": 2951818447,
+  "both_table_checksums_valid": true,
+  "cause": "Default xorriso session emulation and filesystem defaults relocated the otherwise identical boot image; xorriso correctly rewrote its layout table.",
+  "resolution": "Replay baseline filesystem features and use no_emul_toc to retain single-session layout. No payload-audit exception was added.",
+  "probe_changed_regular_files": [
+    "/boot/SHA256SUMS",
+    "/boot/initramfs.gz"
+  ],
+  "probe_bootloader_bytes_identical": true,
+  "probe_bootloader_lba_unchanged": true,
+  "runtime_approval": false,
+  "final_media": "Final media must be reconstructed by the revised full script and audited separately."
+}

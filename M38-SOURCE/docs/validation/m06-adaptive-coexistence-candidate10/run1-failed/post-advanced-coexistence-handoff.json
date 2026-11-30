@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-25T12:12:03.488910+00:00",
+  "previous_advanced_runner_session": 81127,
+  "previous_runner_exit": 0,
+  "previous_temporary_directory_removed": true,
+  "next_owner": "proxy_tls_review",
+  "next_selector_priority": "native adaptive coexistence",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+      "bytes": 114470912,
+      "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture3.iso",
+      "bytes": 148451328,
+      "sha256": "534827ec005ed0483b908d1619d0ea4d1691b61a7e492b06db7c17abfe716267"
+    }
+  ],
+  "mem_available_kib": 6710968,
+  "free_bytes": {
+    "/workspace/scratch/3f2eeb6a9ba3": 100188160,
+    "/tmp": 2723569664
+  },
+  "planned_guest_memory_mib": 6144,
+  "one_guest_at_a_time": true
+}

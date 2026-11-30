@@ -1,0 +1,689 @@
+--- a/src/advanced.rs
++++ b/src/advanced.rs
+@@ -2299,15 +2299,46 @@
+ fn netns(pid: &str) -> Result<u64> {
+     Ok(fs::metadata(format!("/proc/{pid}/ns/net"))?.ino())
+ }
+-fn process_clock(pid: u32) -> Result<(bool, u64, u32)> {
+-    let proc = PathBuf::from(format!("/proc/{pid}"));
+-    let data = storage::read_bounded(&proc.join("stat"), 4096)?;
+-    let data = std::str::from_utf8(&data)?;
+-    let tail = data
+-        .rsplit_once(") ")
+-        .context("invalid native process stat")?
+-        .1;
+-    let exited = tail.split_whitespace().next() == Some("Z");
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum ProcessState {
++    Live,
++    Zombie,
++    Dead,
++}
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct ProcessClock {
++    state: ProcessState,
++    start_time: u64,
++    session: u32,
++}
++impl ProcessClock {
++    fn terminal(self) -> bool {
++        matches!(self.state, ProcessState::Zombie | ProcessState::Dead)
++    }
++}
++#[derive(Debug)]
++struct TerminalProcess(ProcessClock);
++impl std::fmt::Display for TerminalProcess {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        write!(f, "native process has exited ({:?})", self.0.state)
++    }
++}
++impl std::error::Error for TerminalProcess {}
++
++fn parse_process_clock(data: &[u8]) -> Result<ProcessClock> {
++    // Linux comm is opaque task-name data; only the numeric/state tail needs
++    // UTF-8/ASCII decoding. An unrelated non-UTF-8 comm must not poison discovery.
++    let boundary = data
++        .windows(2)
++        .rposition(|pair| pair == b") ")
++        .context("invalid native process stat")?;
++    let tail = std::str::from_utf8(&data[boundary + 2..])?;
++    let state = match tail.split_whitespace().next() {
++        Some("Z") => ProcessState::Zombie,
++        Some("X") => ProcessState::Dead,
++        Some("R" | "S" | "D" | "T" | "t" | "I" | "P" | "K" | "W") => ProcessState::Live,
++        _ => bail!("invalid native process state"),
++    };
+     let start_time = tail
+         .split_whitespace()
+         .nth(19)
+@@ -2318,39 +2349,146 @@
+         .nth(3)
+         .context("native process lacks session identity")?
+         .parse()?;
+-    Ok((exited, start_time, session))
+-}
+-fn proc_identity(id: &str, pid: u32) -> Result<OwnedProcess> {
++    Ok(ProcessClock {
++        state,
++        start_time,
++        session,
++    })
++}
++fn process_clock(pid: u32) -> Result<ProcessClock> {
++    parse_process_clock(&storage::read_bounded(
++        Path::new(&format!("/proc/{pid}/stat")),
++        4096,
++    )?)
++}
++fn process_effective_uid(status: &[u8]) -> Result<u32> {
++    let mut records = status
++        .split(|byte| *byte == b'\n')
++        .filter_map(|line| line.strip_prefix(b"Uid:"));
++    let record = records.next().context("native process lacks UID")?;
++    ensure!(
++        records.next().is_none(),
++        "native process has ambiguous UID records"
++    );
++    let record = std::str::from_utf8(record).context("invalid native UID encoding")?;
++    ensure!(record.is_ascii(), "native process UID fields must be ASCII");
++    let fields: Vec<_> = record.split_ascii_whitespace().collect();
++    ensure!(
++        fields.len() == 4,
++        "native process UID record must have four fields"
++    );
++    let mut ids = [0_u32; 4];
++    for (index, field) in fields.iter().enumerate() {
++        ensure!(
++            !field.is_empty()
++                && field.len() <= 10
++                && field.as_bytes().iter().all(u8::is_ascii_digit),
++            "invalid native process UID field"
++        );
++        ids[index] = field
++            .parse()
++            .context("native process UID exceeds its bound")?;
++    }
++    Ok(ids[1])
++}
++fn proc_identity_sample(id: &str, pid: u32) -> Result<OwnedProcess> {
+     let proc = PathBuf::from(format!("/proc/{pid}"));
+-    let (exited, start_time, session) = process_clock(pid)?;
+-    if exited {
+-        bail!("native process has exited")
+-    }
+-    let status = String::from_utf8(storage::read_bounded(&proc.join("status"), 65536)?)?;
+-    let uid = status
+-        .lines()
+-        .find_map(|line| line.strip_prefix("Uid:"))
+-        .context("native process lacks UID")?
+-        .split_whitespace()
+-        .nth(1)
+-        .context("native process lacks effective UID")?
+-        .parse()?;
+-    Ok(OwnedProcess {
++    let first = process_clock(pid)?;
++    if first.terminal() {
++        return Err(TerminalProcess(first).into());
++    }
++    // Name is opaque Linux task-name data and may not be UTF-8. Decode only the
++    // unique kernel UID record, requiring every one of its four numeric fields.
++    let uid = process_effective_uid(&storage::read_bounded(&proc.join("status"), 65536)?)?;
++    let identity = OwnedProcess {
+         id: id.into(),
+         pid,
+-        start_time,
++        start_time: first.start_time,
+         executable: fs::read_link(proc.join("exe"))?,
+         uid,
+         boot: boot_id()?,
+         netns: netns(&pid.to_string())?,
+-        session,
++        session: first.session,
+         ssh_scope: None,
++    };
++    let last = process_clock(pid)?;
++    ensure!(
++        last.start_time == first.start_time && last.session == first.session,
++        "native process birth changed during observation"
++    );
++    if last.terminal() {
++        return Err(TerminalProcess(last).into());
++    }
++    Ok(identity)
++}
++fn same_process_identity(a: &OwnedProcess, b: &OwnedProcess) -> bool {
++    a.pid == b.pid
++        && a.start_time == b.start_time
++        && a.executable == b.executable
++        && a.uid == b.uid
++        && a.boot == b.boot
++        && a.netns == b.netns
++        && a.session == b.session
++}
++fn proc_identity(id: &str, pid: u32) -> Result<OwnedProcess> {
++    // /proc files are separate observations. Require two consecutive coherent
++    // samples instead of publishing fields from opposite sides of exec/setuid.
++    let mut previous = None;
++    let mut last_error = None;
++    for attempt in 0..4 {
++        match proc_identity_sample(id, pid) {
++            Ok(now) => {
++                if previous
++                    .as_ref()
++                    .is_some_and(|old| same_process_identity(old, &now))
++                {
++                    return Ok(now);
++                }
++                previous = Some(now);
++                last_error = Some(anyhow!("native process identity did not stabilize"));
++            }
++            Err(error) if error.downcast_ref::<TerminalProcess>().is_some() => {
++                return Err(error);
++            }
++            Err(error) => {
++                previous = None;
++                last_error = Some(error);
++            }
++        }
++        if attempt < 3 {
++            std::thread::sleep(Duration::from_millis(2));
++        }
++    }
++    Err(last_error.context("native process observation produced no result")?)
++}
++fn missing_process(error: &anyhow::Error) -> bool {
++    error.downcast_ref::<std::io::Error>().is_some_and(|error| {
++        error.kind() == std::io::ErrorKind::NotFound || error.raw_os_error() == Some(libc::ESRCH)
+     })
+ }
+-fn missing_process(error: &anyhow::Error) -> bool {
+-    error
+-        .downcast_ref::<std::io::Error>()
+-        .is_some_and(|error| error.kind() == std::io::ErrorKind::NotFound)
++fn observed_process_ended(
++    pid: u32,
++    start_time: u64,
++    session: u32,
++    cause: &anyhow::Error,
++) -> Result<bool> {
++    let check = |clock: ProcessClock| -> Result<bool> {
++        ensure!(
++            clock.start_time == start_time && clock.session == session,
++            "native PID identity changed; refusing ownership"
++        );
++        Ok(clock.terminal())
++    };
++    // Retain a positive terminal observation and its birth identity. Re-reading
++    // after a zombie is reaped can lose that proof in a transient /proc error.
++    if let Some(terminal) = cause.downcast_ref::<TerminalProcess>() {
++        return check(terminal.0);
++    }
++    match process_clock(pid) {
++        Ok(clock) => check(clock),
++        Err(error) if missing_process(&error) => Ok(true),
++        Err(error) => Err(error.context("cannot establish native process terminal state")),
++    }
+ }
+ fn validate_ssh_scope_binding(
+     id: &str,
+@@ -2398,14 +2536,13 @@
+             }
+             Ok(true)
+         }
+-        Err(error) => match process_clock(p.pid) {
+-            Ok((_, start, session)) if start != p.start_time || session != p.session => {
+-                bail!("native {} PID identity changed; refusing ownership", p.id)
+-            }
+-            Ok((true, _, _)) => Ok(false),
+-            Err(error) if missing_process(&error) => Ok(false),
+-            _ => Err(error),
+-        },
++        Err(error) => {
++            if observed_process_ended(p.pid, p.start_time, p.session, &error)? {
++                Ok(false)
++            } else {
++                Err(error)
++            }
++        }
+     }
+ }
+ fn stop_one(p: &OwnedProcess) -> Result<()> {
+@@ -2417,7 +2554,11 @@
+         use std::os::fd::{AsRawFd, FromRawFd};
+         let fd = unsafe { libc::syscall(libc::SYS_pidfd_open, p.pid, 0) } as i32;
+         if fd < 0 {
+-            return Err(std::io::Error::last_os_error().into());
++            let error = std::io::Error::last_os_error();
++            if error.raw_os_error() == Some(libc::ESRCH) && !owned_process(p)? {
++                return Ok(());
++            }
++            return Err(error.into());
+         }
+         let file = unsafe { File::from_raw_fd(fd) };
+         if !owned_process(p)? {
+@@ -2457,21 +2598,17 @@
+     }
+ }
+ 
+-fn stop_process(p: &OwnedProcess) -> Result<()> {
+-    validate_ssh_scope_binding(&p.id, p.ssh_scope.as_ref(), &p.boot, p.netns, None)?;
+-    if let Some(scope) = &p.ssh_scope {
+-        // Authenticated SSH children can create new sessions and change their
+-        // executable titles. The inode-bound cgroup remains their kernel-owned
+-        // lifetime boundary; never infer ownership from a process name.
+-        return crate::ssh_scope::kill_owned(scope);
+-    }
+-    if p.session != p.pid {
+-        bail!("service is not the leader of its owned session")
+-    }
+-    stop_one(p)?;
+-    // A hung or killed native supervisor must not leave its privsep/worker
+-    // children servicing traffic. Session IDs originate from setsid before exec;
+-    // outsiders cannot join that session. Every child still gets its own pidfd.
++fn owned_session_members(p: &OwnedProcess) -> Result<Vec<OwnedProcess>> {
++    owned_session_members_with(p, proc_identity)
++}
++fn owned_session_members_with<F>(p: &OwnedProcess, mut observe: F) -> Result<Vec<OwnedProcess>>
++where
++    F: FnMut(&str, u32) -> Result<OwnedProcess>,
++{
++    ensure!(
++        p.boot == boot_id()? && p.netns == netns("self")?,
++        "native private session belongs to another boot or namespace"
++    );
+     let mut children = Vec::new();
+     for entry in fs::read_dir("/proc")? {
+         let entry = entry?;
+@@ -2482,31 +2619,89 @@
+         else {
+             continue;
+         };
++        let observed = match process_clock(pid) {
++            Ok(clock) => clock,
++            Err(error) if missing_process(&error) => continue,
++            Err(error) => {
++                return Err(error.context("cannot classify native session membership"));
++            }
++        };
+         if pid == p.pid {
+-            if let Ok(now) = proc_identity(&p.id, pid) {
+-                if now.start_time != p.start_time {
+-                    bail!("service session leader PID was reused")
++            ensure!(
++                observed.start_time == p.start_time && observed.session == p.session,
++                "service session leader PID was reused"
++            );
++        }
++        if observed.terminal() || observed.session != p.session {
++            continue;
++        }
++        ensure!(
++            observed.start_time >= p.start_time,
++            "native session member predates its recorded supervisor"
++        );
++        let child = match observe(&p.id, pid) {
++            Ok(child) => child,
++            Err(error) => {
++                if observed_process_ended(pid, observed.start_time, observed.session, &error)? {
++                    continue;
+                 }
+-            }
+-            continue;
+-        }
+-        if let Ok(child) = proc_identity(&p.id, pid) {
+-            if child.session == p.session
++                return Err(error.context("cannot establish live native session member ownership"));
++            }
++        };
++        ensure!(
++            child.start_time == observed.start_time
++                && child.session == observed.session
+                 && child.netns == p.netns
+-                && child.boot == p.boot
+-                && child.start_time >= p.start_time
+-            {
+-                children.push(child);
+-            }
+-        }
++                && child.boot == p.boot,
++            "native private-session member changed identity or namespace"
++        );
++        if pid == p.pid {
++            ensure!(
++                same_process_identity(p, &child),
++                "native supervisor identity changed during cleanup"
++            );
++        }
++        children.push(child);
+         if children.len() > 64 {
+             bail!("native service exceeded its supervised child bound")
+         }
+     }
+-    for child in children.iter().rev() {
+-        stop_one(child)?;
+-    }
+-    Ok(())
++    Ok(children)
++}
++
++fn stop_process(p: &OwnedProcess) -> Result<()> {
++    validate_ssh_scope_binding(&p.id, p.ssh_scope.as_ref(), &p.boot, p.netns, None)?;
++    if let Some(scope) = &p.ssh_scope {
++        // Authenticated SSH children can create new sessions and change their
++        // executable titles. The inode-bound cgroup remains their kernel-owned
++        // lifetime boundary; never infer ownership from a process name.
++        return crate::ssh_scope::kill_owned(scope);
++    }
++    if p.session != p.pid {
++        bail!("service is not the leader of its owned session")
++    }
++    stop_one(p)?;
++    // A worker can fork while an earlier inventory is being withdrawn. Require
++    // an empty observed private session after bounded rediscovery; never report
++    // success merely because the first captured list stopped. Every live member
++    // still needs its own complete identity and pidfd before a signal is sent.
++    for round in 0..=3 {
++        let mut children = owned_session_members(p)?;
++        if children.is_empty() {
++            children = owned_session_members(p)?;
++            if children.is_empty() {
++                return Ok(());
++            }
++        }
++        ensure!(
++            round < 3,
++            "native service session did not become empty within its shutdown bound"
++        );
++        for child in children.iter().rev() {
++            stop_one(child)?;
++        }
++    }
++    bail!("native service session cleanup exhausted its observation bound")
+ }
+ 
+ fn cleanup_startup(known: &OwnedProcess) -> Result<()> {
+@@ -2526,11 +2721,8 @@
+             current
+         }
+         Err(error) => {
+-            match process_clock(known.pid) {
+-                Ok((true, start, session))
+-                    if start == known.start_time && session == known.session => {}
+-                Err(error) if missing_process(&error) => {}
+-                _ => return Err(error),
++            if !observed_process_ended(known.pid, known.start_time, known.session, &error)? {
++                return Err(error);
+             }
+             known.clone()
+         }
+@@ -4135,6 +4327,258 @@
+         assert!(!owned_process(&worker).unwrap());
+     }
+ 
++    #[cfg(target_os = "linux")]
++    struct TestSessionChild {
++        child: std::process::Child,
++        identity: OwnedProcess,
++    }
++    #[cfg(target_os = "linux")]
++    impl Drop for TestSessionChild {
++        fn drop(&mut self) {
++            let _ = stop_process(&self.identity);
++            if matches!(self.child.try_wait(), Ok(None)) {
++                // This directly owned Child remains unreaped, so its PID has
++                // not been released for reuse by another process.
++                let _ = self.child.kill();
++                let _ = self.child.wait();
++            }
++        }
++    }
++    #[cfg(target_os = "linux")]
++    fn test_session_child(mut command: Command) -> TestSessionChild {
++        unsafe {
++            command.pre_exec(|| {
++                if libc::setsid() < 0 {
++                    return Err(std::io::Error::last_os_error());
++                }
++                Ok(())
++            });
++        }
++        let mut child = command.spawn().unwrap();
++        let identity = match proc_identity("process-boundary-fixture", child.id()) {
++            Ok(identity) => identity,
++            Err(error) => {
++                let _ = child.kill();
++                let _ = child.wait();
++                panic!("cannot identify direct test child: {error:#}");
++            }
++        };
++        TestSessionChild { child, identity }
++    }
++
++    #[test]
++    #[cfg(target_os = "linux")]
++    fn process_clock_distinguishes_terminal_from_malformed_observations() {
++        let stat = fs::read_to_string("/proc/self/stat").unwrap();
++        let (head, tail) = stat.rsplit_once(") ").unwrap();
++        let mut fields: Vec<_> = tail.split_whitespace().collect();
++        for (state, expected) in [("Z", ProcessState::Zombie), ("X", ProcessState::Dead)] {
++            fields[0] = state;
++            let changed = format!("{head}) {}", fields.join(" "));
++            let clock = parse_process_clock(changed.as_bytes()).unwrap();
++            assert_eq!(clock.state, expected);
++            assert!(clock.terminal());
++        }
++        fields[0] = "?";
++        let changed = format!("{head}) {}", fields.join(" "));
++        assert!(parse_process_clock(changed.as_bytes()).is_err());
++        assert!(parse_process_clock(b"123 (incomplete) Z 0").is_err());
++        assert!(parse_process_clock(b"invalid\xff").is_err());
++        let mut opaque_comm = b"123 (opaque\xff) ".to_vec();
++        fields[0] = "S";
++        opaque_comm.extend_from_slice(fields.join(" ").as_bytes());
++        assert_eq!(
++            parse_process_clock(&opaque_comm).unwrap().state,
++            ProcessState::Live
++        );
++        assert!(!missing_process(&anyhow!(
++            "unclassified native observation"
++        )));
++        assert!(!missing_process(
++            &std::io::Error::from(std::io::ErrorKind::PermissionDenied).into()
++        ));
++    }
++
++    #[test]
++    fn process_uid_requires_one_complete_ascii_record_without_decoding_name() {
++        assert_eq!(
++            process_effective_uid(b"Name:\topaque\xff\nUid:\t1\t2\t3\t4\n").unwrap(),
++            2
++        );
++        for malformed in [
++            &b"Name:\tfixture\n"[..],
++            &b"Uid:\t1 2 3\n"[..],
++            &b"Uid:\t1 2 3 4 5\n"[..],
++            &b"Uid:\t1 2 3 4\nUid:\t1 2 3 4\n"[..],
++            &b"Uid:\t1 +2 3 4\n"[..],
++            &b"Uid:\t1 4294967296 3 4\n"[..],
++            &b"Uid:\t1 \xff 3 4\n"[..],
++        ] {
++            assert!(process_effective_uid(malformed).is_err());
++        }
++    }
++
++    #[test]
++    #[cfg(target_os = "linux")]
++    fn coherent_identity_accepts_real_opaque_comm_without_weakening_birth_checks() {
++        use std::io::BufRead;
++        let mut command = Command::new("/bin/sh");
++        command
++            .args([
++                "-ec",
++                r#"printf 'opaque\377\n' > /proc/self/comm; printf 'READY\n'; while read -r line; do :; done"#,
++            ])
++            .stdin(Stdio::piped())
++            .stdout(Stdio::piped());
++        let mut owned = test_session_child(command);
++        let mut ready = String::new();
++        std::io::BufReader::new(owned.child.stdout.take().unwrap())
++            .read_line(&mut ready)
++            .unwrap();
++        assert_eq!(ready, "READY\n");
++        for name in ["stat", "status"] {
++            let bytes = fs::read(format!("/proc/{}/{name}", owned.identity.pid)).unwrap();
++            assert!(bytes.windows(7).any(|bytes| bytes == b"opaque\xff"));
++            assert!(std::str::from_utf8(&bytes).is_err());
++        }
++        let current = proc_identity(&owned.identity.id, owned.identity.pid).unwrap();
++        assert!(same_process_identity(&owned.identity, &current));
++        assert_eq!(current.uid, unsafe { libc::geteuid() });
++        assert!(owned_process(&owned.identity).unwrap());
++        let mut changed = owned.identity.clone();
++        changed.start_time += 1;
++        assert!(owned_process(&changed).is_err());
++        stop_process(&owned.identity).unwrap();
++        owned.child.wait().unwrap();
++    }
++
++    #[test]
++    #[cfg(target_os = "linux")]
++    fn terminal_process_identity_survives_zombie_reaping_without_hiding_errors() {
++        let mut command = Command::new("/bin/sleep");
++        command.arg("30");
++        let mut owned = test_session_child(command);
++        let known = owned.identity.clone();
++        for error in [
++            anyhow!("malformed identity observation"),
++            std::io::Error::from(std::io::ErrorKind::PermissionDenied).into(),
++        ] {
++            assert!(
++                !observed_process_ended(known.pid, known.start_time, known.session, &error,)
++                    .unwrap()
++            );
++        }
++        assert!(owned_process(&known).unwrap());
++        owned.child.kill().unwrap();
++        let deadline = Instant::now() + Duration::from_secs(5);
++        loop {
++            let mut info: libc::siginfo_t = unsafe { std::mem::zeroed() };
++            assert_eq!(
++                unsafe {
++                    libc::waitid(
++                        libc::P_PID,
++                        known.pid,
++                        &mut info,
++                        libc::WEXITED | libc::WNOWAIT | libc::WNOHANG,
++                    )
++                },
++                0
++            );
++            if unsafe { info.si_pid() } == known.pid as i32 {
++                break;
++            }
++            assert!(
++                Instant::now() < deadline,
++                "test child did not become terminal"
++            );
++            std::thread::sleep(Duration::from_millis(2));
++        }
++        let terminal = proc_identity(&known.id, known.pid).unwrap_err();
++        let proof = terminal.downcast_ref::<TerminalProcess>().unwrap();
++        assert_eq!(proof.0.start_time, known.start_time);
++        assert_eq!(proof.0.session, known.session);
++        assert!(proof.0.terminal());
++        assert!(!owned_process(&known).unwrap());
++        let mut wrong = known.clone();
++        wrong.start_time += 1;
++        assert!(owned_process(&wrong).is_err());
++        owned.child.wait().unwrap();
++        // The positive terminal proof remains usable after /proc/PID is gone.
++        assert!(
++            observed_process_ended(known.pid, known.start_time, known.session, &terminal,).unwrap()
++        );
++        assert!(
++            observed_process_ended(known.pid, known.start_time + 1, known.session, &terminal,)
++                .is_err()
++        );
++        assert!(!owned_process(&known).unwrap());
++    }
++
++    #[test]
++    #[cfg(target_os = "linux")]
++    fn session_cleanup_rediscovers_forked_workers_and_refuses_uncertain_members() {
++        use std::io::BufRead;
++        let directory = tempfile::tempdir().unwrap();
++        let script = directory.path().join("worker.sh");
++        let ready = directory.path().join("ready");
++        let forked = directory.path().join("forked");
++        fs::write(
++            &script,
++            "trap 'sleep 30 & printf \"%s\\n\" \"$!\" > \"$2\"; exit 0' TERM\nprintf ready > \"$1\"\nwhile :; do sleep 1; done\n",
++        )
++        .unwrap();
++        let mut command = Command::new("/bin/sh");
++        command
++            .args([
++                "-c",
++                "/bin/sh \"$1\" \"$2\" \"$3\" & printf '%s\\n' \"$!\"; wait",
++                "aegis-cleanup-supervisor",
++            ])
++            .arg(&script)
++            .arg(&ready)
++            .arg(&forked)
++            .stdout(Stdio::piped());
++        let mut supervisor = test_session_child(command);
++        let mut line = String::new();
++        std::io::BufReader::new(supervisor.child.stdout.take().unwrap())
++            .read_line(&mut line)
++            .unwrap();
++        let worker_pid: u32 = line.trim().parse().unwrap();
++        let deadline = Instant::now() + Duration::from_secs(5);
++        while !ready.exists() {
++            assert!(
++                Instant::now() < deadline,
++                "worker did not install its TERM handler"
++            );
++            std::thread::sleep(Duration::from_millis(2));
++        }
++        let worker = proc_identity("fork-during-withdrawal", worker_pid).unwrap();
++        assert_eq!(worker.session, supervisor.identity.session);
++        assert!(owned_session_members_with(&supervisor.identity, |id, pid| {
++            if pid == worker_pid {
++                return Err(std::io::Error::from(std::io::ErrorKind::PermissionDenied).into());
++            }
++            proc_identity(id, pid)
++        })
++        .is_err());
++        assert!(owned_process(&worker).unwrap());
++        let mut foreign_command = Command::new("/bin/sleep");
++        foreign_command.arg("30");
++        let foreign = test_session_child(foreign_command);
++        supervisor.child.kill().unwrap();
++        supervisor.child.wait().unwrap();
++        stop_process(&supervisor.identity).unwrap();
++        assert!(fs::read_to_string(&forked)
++            .unwrap()
++            .trim()
++            .parse::<u32>()
++            .is_ok());
++        assert!(owned_session_members(&supervisor.identity)
++            .unwrap()
++            .is_empty());
++        assert!(owned_process(&foreign.identity).unwrap());
++    }
++
+     #[test]
+     #[cfg(target_os = "linux")]
+     fn startup_cleanup_refreshes_uid_only_after_immutable_identity_proof() {
+@@ -4313,7 +4757,10 @@
+         let birth = read_birth(directory.path(), &intent).unwrap().unwrap();
+         assert_eq!(birth.pid, child.id());
+         assert_eq!(birth.session, child.id());
+-        assert_eq!(birth.start_time, process_clock(child.id()).unwrap().1);
++        assert_eq!(
++            birth.start_time,
++            process_clock(child.id()).unwrap().start_time
++        );
+         let original = fs::read(&path).unwrap();
+         let mut replaced = original.clone();
+         replaced[48..56].copy_from_slice(&(birth.start_time + 1).to_le_bytes());

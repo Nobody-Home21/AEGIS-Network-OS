@@ -1,0 +1,46 @@
+{
+  "commands": [
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/build-initramfs.py",
+      "--deb-root",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+      "--kernel-version",
+      "6.12.117-aegis06.1",
+      "--kernel-image",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-kernel06/completed-r4/vmlinuz",
+      "--module-root",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-kernel06/completed-r4/modules/lib/modules/6.12.117-aegis06.1",
+      "--kernel-provenance",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-kernel06/completed-r4/BUILD-MANIFEST.json",
+      "--binary",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/bin/aegis",
+      "--suricata",
+      "--engine-root",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root",
+      "--engine-provenance",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engine-package-provenance.json",
+      "--engine-source-origins",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-source-origins.json",
+      "--squid-override-root",
+      "/tmp/aegis-squid-native-build-san2/override-root",
+      "--squid-override-manifest",
+      "/tmp/aegis-squid-native-build-san2/utm-squid-override.json",
+      "--ssh-engine-root",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root",
+      "--ssh-engine-provenance",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engine-package-provenance.json",
+      "--output",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9"
+    ],
+    [
+      "bash",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/build-iso.sh",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9"
+    ]
+  ],
+  "orchestrator_sha256": "f3d2ce53ba041ea9cfa9d7b2a133c9865ca636f9e477d824d50b48e738564c99",
+  "native_squid_manifest_sha256": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782",
+  "runtime_qualified": false
+}

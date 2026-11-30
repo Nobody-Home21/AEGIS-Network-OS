@@ -1,0 +1,35 @@
+{
+  "result": "FAIL",
+  "stage": "Initial ConfirmPolicy after SetUtm activation",
+  "observations": {
+    "native_test": "guest_utm_product_supervisor_gate",
+    "native_exit": 101,
+    "elapsed_test_seconds": 190.79,
+    "exception": "Connection reset by peer (os error 104)",
+    "controller_pid_remained": 602,
+    "exact_pid_readiness_after_failure": "PASS",
+    "confirmed_policy_before_test": "UTM disabled",
+    "failed_state_policy_revision": 3,
+    "failed_state_utm_enabled": true,
+    "failed_state_pending_policy": true,
+    "staging_audit_timestamp": 1795632104,
+    "enforcement_ready_timestamp": 1795632285,
+    "staging_seconds": 181,
+    "loaded_signatures": 3628229,
+    "guest_log_digest_verified": true,
+    "all_345_source_inputs_unchanged": true,
+    "all_reported_native_inputs_unchanged": true
+  },
+  "inferences_under_investigation": [
+    "Two synchronous background policy-lock acquisitions can block both actuator async workers during the offloaded cold startup.",
+    "Lifecycle status probes can also block those workers and retain bounded control admission permits after their clients time out.",
+    "The eight-permit control gate silently closes excess streams, which can cause the observed connection reset. Exact runtime occupancy was not captured."
+  ],
+  "excluded_claims": [
+    "No supervisor native PASS",
+    "No exact gate occupancy observation",
+    "No qualification of signed update or installed persistence from this run"
+  ],
+  "source_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "image_manifest_sha256": "0efa3a363ea947534d6b6a2cc2821d9cb6d99e6f221216782a9d77eb51afeacf"
+}

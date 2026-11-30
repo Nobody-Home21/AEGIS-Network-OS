@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "candidate": 4,
+  "operation": "repeat exact-base incremental image construction",
+  "fresh_buildroot_reproducibility_claimed": false,
+  "controller_sha256": "0ea4b9e928ff0bf22f5b64bcc0b3580c497835902df5d0733e4be4b94636d6e1",
+  "profiles": [
+    {
+      "profile": "engineering",
+      "iso_sha256": "5f4e9edef89eb74d1a693110df8b2f7e2de2df30054ba6e17244fde0dc9a12c2",
+      "iso_bytes": 79185920,
+      "initramfs_sha256": "54cc6d06c568fcbe104627a0c88be45cb935c992151cac013941ef10980ce7b0",
+      "independent_build_directories": [
+        ".validation/m04-engineering-candidate4/aegis-validation-x86_64-bios.iso",
+        ".validation/m04-engineering-candidate4-repeat/aegis-validation-x86_64-bios.iso"
+      ],
+      "embedded_dns_fixture_overlay": {
+        "paths": [
+          "tests/policy-fixtures/default-dnsmasq.conf"
+        ],
+        "base_sha256": "46076d52ae6a6c6776b758ff7bfa987d12a706d31cfbae812623f1e97156cbca",
+        "replacement_sha256": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5",
+        "change": "Remove singleton dhcp-leasefile config override; runtime selects its private lease path explicitly"
+      },
+      "neighbor_announcement_scripts_sha256": {
+        "/etc/init.d/S40aegis": "e95d7485286b2b6e792bef5f6a2abb39471cb6a41275415a6b2f8621a952b33a",
+        "/usr/sbin/aegis-network-monitor": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217"
+      },
+      "byte_identical": true
+    },
+    {
+      "profile": "source",
+      "iso_sha256": "7be3820cc22a9d0a646068b536c13d4994e4928f81c3d96dfc93546956ac754f",
+      "iso_bytes": 84738048,
+      "initramfs_sha256": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958",
+      "independent_build_directories": [
+        ".validation/m04-source-candidate4/aegis-source-x86_64.iso",
+        ".validation/m04-source-candidate4-repeat/aegis-source-x86_64.iso"
+      ],
+      "embedded_dns_fixture_overlay": {
+        "paths": [
+          "tests/policy-fixtures/default-dnsmasq.conf",
+          "tests/policy-fixtures/policy-fixtures/default-dnsmasq.conf"
+        ],
+        "base_sha256": "46076d52ae6a6c6776b758ff7bfa987d12a706d31cfbae812623f1e97156cbca",
+        "replacement_sha256": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5",
+        "change": "Remove singleton dhcp-leasefile config override; runtime selects its private lease path explicitly"
+      },
+      "neighbor_announcement_scripts_sha256": {
+        "/etc/init.d/S40aegis": "e95d7485286b2b6e792bef5f6a2abb39471cb6a41275415a6b2f8621a952b33a",
+        "/usr/sbin/aegis-network-monitor": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217"
+      },
+      "byte_identical": true
+    }
+  ],
+  "all_passed": true
+}

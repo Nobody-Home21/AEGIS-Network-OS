@@ -1,0 +1,57 @@
+{
+  "result": "PASS",
+  "diagnostic_iso_sha256": "488abdfeb729dabc9f23cf7054263b0a243d335be6012ed43277050ef6445efd",
+  "diagnostic_iso_bytes": 17373184,
+  "diagnostic_manifest_sha256": "b0529386570a259566c071f00f67a2648f7a90c59d54ed61ef79ca394c50957f",
+  "complete_file_readback": {
+    "BINDINGS.json": {
+      "bytes": 2929,
+      "mode": "0o644",
+      "sha256": "000f0f6362cb5ca1fa1c153ea1c45b496dd405b1a787c5f720be99ab521888ad"
+    },
+    "reproduce.rs": {
+      "bytes": 10911,
+      "mode": "0o644",
+      "sha256": "59871450c794bb847dfffac9898182da347bcbce90da0030a5143dfa9a5a7d82"
+    },
+    "reproduce": {
+      "bytes": 16971392,
+      "mode": "0o755",
+      "sha256": "d1514258aa9ec6f915952dd1e3e54d191f670ba1be5c5005c9015318c68c3df3"
+    },
+    "expected-reproducer.sha256": {
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "d5fee8ef713d7c1f20b9b68b37d7c6b1b1c86800284603cefb36eb0c56b5a7e7"
+    },
+    "expected-controller.sha256": {
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "4d5063ddcd9987ae050de0f75b30b5989fa9667db9fbbdde575dc8cb60b31b46"
+    },
+    "expected-root.sha256": {
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "d21cbd6ae7ddbe5c58b2eb1c64172eed0b01e3a0977f737197dea5574895cc39"
+    },
+    "run.sh": {
+      "bytes": 2188,
+      "mode": "0o755",
+      "sha256": "8cfda77654349946235efc21ca923797e60457131ae42ef47677ef515e42dfc8"
+    }
+  },
+  "input_bytes_modes_unchanged": true,
+  "readback_command": [
+    "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/xorriso",
+    "-osirrox",
+    "on",
+    "-indev",
+    "/workspace/scratch/b970c68c70bb/control-repro17-media/diagnostic.iso",
+    "-extract",
+    "/",
+    "/workspace/scratch/b970c68c70bb/control-repro17-media/readback"
+  ],
+  "readback_log_sha256": "a6ab9943fe7f75c931ab63767a83d005901196f255a1c889a38f4ae19c796ce1",
+  "private_material_included": false,
+  "product_or_registered_qualification_pass_claimed": false
+}

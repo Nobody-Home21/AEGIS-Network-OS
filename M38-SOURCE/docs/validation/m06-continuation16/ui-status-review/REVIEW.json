@@ -1,0 +1,42 @@
+{
+  "scope": "Independent service/default/protocol audit and two scoped unified-inventory presentation corrections",
+  "source_files_changed": [
+    "web/security-ui.js",
+    "tests/security-m06-dom.cjs"
+  ],
+  "fixed_findings": [
+    {
+      "file": "web/security-ui.js",
+      "finding": "Unified service inventory discarded the DHCP/DNS unexpected_listener flag, showing ordinary disabled state despite a conflicting owned listener.",
+      "change": "Retain the explicit flag; render an error badge and explanation while preserving configured and enabled columns. A shared-role listener without that flag is not called a conflict."
+    },
+    {
+      "file": "web/security-ui.js",
+      "finding": "Enabled WireGuard, tunnel and VRF entries vanished because the unified inventory only listed process services and disabled groups.",
+      "change": "Render each retained kernel entry, including disabled siblings; use unique per-group/index row IDs. Live observations distinguish unknown, not_present, ownership_conflict and owned present. Lab mode remains not_observed. Presence is never described as running or proof of handshake/traffic."
+    }
+  ],
+  "preserved_contracts": [
+    "Independent DHCPv4 and DHCPv6 engines, controls and retained state",
+    "Factory default-off optional services",
+    "Existing current and historical source/native evidence",
+    "No policy mutation or native activation by the detached rendering checks"
+  ],
+  "validation": {
+    "syntax_checks": "node --check passed on both changed files",
+    "diff_whitespace": "git diff --check passed",
+    "detached_rendering": {
+      "passed": 14,
+      "failed": 0,
+      "receipt": "RESULTS.json",
+      "runtime": "Exact jsdom31.0.1; current source JavaScript and application helpers",
+      "scope": "Injected native observations only, separately labeled in security DOM suite"
+    },
+    "full_compiled_dom": "Pending parent fresh-controller build and exact-input qualification"
+  },
+  "remaining_limits": [
+    "No new native socket/process/link/protocol result from this UI scope",
+    "No new boot/installed persistence result",
+    "RouterOS protocol gaps remain explicitly listed in the canonical audit; this scope does not implement them"
+  ]
+}

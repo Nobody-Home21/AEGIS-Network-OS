@@ -1,0 +1,200 @@
+{
+  "kind": "aegis-av-loaded-generation-read-only-review",
+  "reviewed_at": "2026-11-25T11:56:26.000355+00:00",
+  "status": "REVIEW_COMPLETED",
+  "scope": {
+    "source_review": true,
+    "static_ELF_inspection": true,
+    "engine_execution": false,
+    "new_guest_or_scan": false,
+    "new_network_activity_for_this_report": false,
+    "production_changes": false,
+    "not_a_native_validation_case": true
+  },
+  "inputs": {
+    "sources": [
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/utm.rs",
+        "bytes": 142756,
+        "sha256": "fcc5209c8b7c25ca739ffed2b19e677cffe3cd83b46c7623f7ea97eaf03bf708"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/content_scan.rs",
+        "bytes": 49858,
+        "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/extensions.rs",
+        "bytes": 28407,
+        "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/runtime.rs",
+        "bytes": 93989,
+        "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/server.rs",
+        "bytes": 51621,
+        "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_utm.rs",
+        "bytes": 111309,
+        "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/utm.rs",
+        "bytes": 19054,
+        "sha256": "d2a49708a574d554cfdff43914d70d7a3d00ce7c5178dfadd5208a5e347f39b9"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/UTM-PROXY.md",
+        "bytes": 35580,
+        "sha256": "7f486330f9b77a84fcb8ad07f68126771efdb4ee3cd124910c612d6d5ec48d56"
+      }
+    ],
+    "native_ELFs": [
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/sbin/clamd",
+        "bytes": 219488,
+        "sha256": "49b741ba11ba076285458dd437b493dd3c071c935be69211e91766791638c53b"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libclamav.so.12.0.3",
+        "bytes": 12019952,
+        "sha256": "9794e78edc57480804fafb0c2f83957a099ef84c1a314aa96fc336c896be8a6a"
+      }
+    ],
+    "installed_manuals": [
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/share/man/man8/clamd.8.gz",
+        "bytes": 2926,
+        "sha256": "1a41672add62869f77b261de61cbf7cb6176b6fdc4b492949e1de5cf0f9bfb70"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/share/man/man5/clamd.conf.5.gz",
+        "bytes": 8319,
+        "sha256": "8a9cee1f51217afdd2bdd90651594c134344639776ce074395d11b67869c38ad"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/share/man/man5/freshclam.conf.5.gz",
+        "bytes": 3121,
+        "sha256": "7d6cf8b3d2fb1f8bc1b33f4d0eb81febe18efddd66a7e4a12cd50db4063940b4"
+      }
+    ],
+    "image_manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/BUILD-MANIFEST.json",
+      "bytes": 1106678,
+      "sha256": "db15ac12dce5b4392f6fcf6f0ea535778aa1c1fe03057d6be8b4b374a2bfc7c1"
+    },
+    "package_provenance": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engine-package-provenance.json",
+      "bytes": 137166,
+      "sha256": "aa2f96a67b45acdfc8f9d119cd807d26af818b10a9cb91e42f1bf72bad68c815"
+    },
+    "actual_image_file_bindings": {
+      "clamd": [
+        "usr/sbin/clamd"
+      ],
+      "libclamav.so.12.0.3": [
+        "lib/x86_64-linux-gnu/libclamav.so.12"
+      ]
+    },
+    "packages": {
+      "clamav-daemon": {
+        "Package": "clamav-daemon",
+        "Version": "1.4.6+dfsg-1~deb13u1",
+        "Architecture": "amd64",
+        "Filename": "pool/main/c/clamav/clamav-daemon_1.4.6+dfsg-1~deb13u1_amd64.deb",
+        "Size": "229844",
+        "SHA256": "1d21c30dda4f0bbb453d44860e7b6cfb41f06b73b19da231d4fb79a20124c4dd"
+      },
+      "clamav-freshclam": {
+        "Package": "clamav-freshclam",
+        "Version": "1.4.6+dfsg-1~deb13u1",
+        "Architecture": "amd64",
+        "Filename": "pool/main/c/clamav/clamav-freshclam_1.4.6+dfsg-1~deb13u1_amd64.deb",
+        "Size": "172320",
+        "SHA256": "64f97b51e30884f04638a93b43917666c009643cad492eb9970b1a75d7dcda88"
+      },
+      "libclamav12": {
+        "Package": "libclamav12",
+        "Version": "1.4.6+dfsg-1~deb13u1",
+        "Architecture": "amd64",
+        "Filename": "pool/main/c/clamav/libclamav12_1.4.6+dfsg-1~deb13u1_amd64.deb",
+        "Size": "6882440",
+        "SHA256": "0f3cccaf5d425f1e2ffc19469889d02e1a8fa0c79404d6bc7c5b9d4f78e98685"
+      }
+    }
+  },
+  "static_readback": [
+    {
+      "command": [
+        "objdump",
+        "-d",
+        "--no-show-raw-insn",
+        "--start-address=0x15030",
+        "--stop-address=0x1511c",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/sbin/clamd"
+      ],
+      "exit": 0,
+      "output": "clamd-socket-version-static.txt",
+      "sha256": "48dcce24066a926491ab0ac418044e7f5a1e885f6bef3d220471f3fced26376a",
+      "target_executed": false
+    },
+    {
+      "command": [
+        "objdump",
+        "-d",
+        "--no-show-raw-insn",
+        "--start-address=0x16028",
+        "--stop-address=0x16055",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/sbin/clamd"
+      ],
+      "exit": 0,
+      "output": "clamd-version-dispatch-static.txt",
+      "sha256": "d1a5bc79e7dc836647284f2826d2610d91f9cc3413f68b71552c4c2dfa5a0159",
+      "target_executed": false
+    },
+    {
+      "command": [
+        "objdump",
+        "-d",
+        "--no-show-raw-insn",
+        "--disassemble=cl_engine_get_num",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libclamav.so.12.0.3"
+      ],
+      "exit": 0,
+      "output": "libclamav-engine-getter-static.txt",
+      "sha256": "3ad698741597d208d9284114c3a3e22629b1efcc009ebf991bbf15115c30956b",
+      "target_executed": false
+    }
+  ],
+  "findings": {
+    "status_flag": "Always false in the disk-header status helper; it is not a failed engine identity check. The successful full fixture prints it after disabling AV and stopping UTM.",
+    "mandatory_contract": "Fresh scan of every object/member; current socket VERSION must be well formed and age-valid before scan and unchanged/age-valid before accepting clean.",
+    "default_max_age_hours": 72,
+    "allowed_max_age_hours": [
+      1,
+      720
+    ],
+    "future_timestamp_tolerance_seconds": 300,
+    "socket_VERSION_binding": "Exact shipped formatter queries cl_engine_get_num fields8/9 from the current engine pointer. Matching library cases return engine-memory values, not disk-header reads.",
+    "updater": "Daemon NotifyClamd requests reload; one-shot updater sends owned SIGUSR2 and records reload_requested. No Aegis loaded-vs-disk completion acknowledgement.",
+    "reload": "SelfCheck60 and ConcurrentDatabaseReload no; installed native manual specifies blocking scans during non-concurrent reload.",
+    "recovery": "Owned process/pending-start health drives bounded crash recovery. Generation lag alone does not trigger recovery.",
+    "redis": "Version/policy/object-bound clean metadata only; every mandatory request still performs native scans.",
+    "can_scan_with_older_than_disk_loaded_database": true,
+    "can_authorize_clean_when_reported_loaded_database_exceeds_max_age": false,
+    "newest_on_disk_match_gate": false,
+    "all_signature_files_loaded_attestation": false
+  },
+  "limits": [
+    "No update/reload fault-injection or timing experiment was performed.",
+    "A lagging but age-valid engine can still authorize a fresh scan before reload takes effect.",
+    "VERSION does not attest all bytecode/custom files; there is no latest-on-disk equality gate.",
+    "The unavailable upstream source-reader route was not retried; static exact-binary observations are labelled separately from C-source review.",
+    "The successful component gate does not qualify update convergence, every loaded file, or the separate automatic AI coexistence case."
+  ]
+}

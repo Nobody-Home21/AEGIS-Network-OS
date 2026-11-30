@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "durable_immutable_historical_iso_reclamation",
+  "created_utc": "2026-11-25T13:11:36.080142+00:00",
+  "authorization": "Root explicitly authorized exactly the two identified image9 aliases after direct immutable Library metadata verification and local digest/identity/open-FD recheck.",
+  "library_file_id": "libfile_830617da28f88191a34f92b2e8173512",
+  "file_id": "file_000000003e8481f5a1d4899b96a120ac",
+  "bytes": 114405376,
+  "sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+  "successful_upload_receipt": "/workspace/scratch/3f2eeb6a9ba3/aegis-deliverables/checkpoint8-upload-receipt.json",
+  "successful_upload_receipt_sha256": "4daafc0dd26d702b9450fcec3aaf33da1344c3c9dcbb904d5f06c49c2df278a0",
+  "version_from_successful_upload_receipt": 0,
+  "direct_metadata_verification": {
+    "verified_by": "root",
+    "library_file_id": "libfile_830617da28f88191a34f92b2e8173512",
+    "file_id": "file_000000003e8481f5a1d4899b96a120ac",
+    "bytes": 114405376,
+    "version_id": null,
+    "version_was_not_returned_by_direct_metadata": true
+  },
+  "original_aliases": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/aegis-validation-x86_64-bios.iso",
+      "device": 65040,
+      "inode": 710780,
+      "bytes": 114405376,
+      "mode": "0o644",
+      "uid": 1000,
+      "gid": 1000,
+      "nlink_before": 2,
+      "allocated_bytes": 114413568,
+      "sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-deliverables/aegis-0.6-engineering-candidate9.iso",
+      "device": 65040,
+      "inode": 710780,
+      "bytes": 114405376,
+      "mode": "0o644",
+      "uid": 1000,
+      "gid": 1000,
+      "nlink_before": 2,
+      "allocated_bytes": 114413568,
+      "sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3"
+    }
+  ],
+  "open_fds_in_observed_proc_view": [],
+  "unavailable_proc_fd_views": [],
+  "additional_no_use_evidence": "All team guests are stopped; OS queue uses image10 and future image11 only. Root owns source/cache work; no image9 build or guest remains.",
+  "preserved_manifest_sha256": {
+    "IMAGE-MANIFEST.json": "63ea3e7381b50c6dbe0ed6d8b7810a0dffb5fe89fed4301d62a6fdac73adc93c",
+    "BUILD-MANIFEST.json": "1454771359f61be38f0ff67f05e3df72fe58dc987cefe9966e7e3f7a30292a09",
+    "BUILD-INPUTS.json": "344da23c082b5695e2d83701b3df8296f66303b48fc4481c1178f7a93d2ee764",
+    "SOURCE-INPUTS.json": "ce870e895d9fe222c4643cc703c7ea0c804437a8a5125425fbd26912731b7e98"
+  },
+  "restoration": "Materialize the exact Library file identified above, verify114405376B and the recorded SHA256, then restore the original image9 path with mode0644/UID1000/GID1000. Restore the deliverables alias as a hardlink only if needed. Original manifests and every original failed/passing report remain local.",
+  "operation_status": "complete",
+  "completed_utc": "2026-11-25T13:11:36.087569+00:00",
+  "all_exact_aliases_removed": true,
+  "preserved_manifests_reverified_unchanged": true,
+  "free_bytes_before": 184700928,
+  "free_bytes_after": 299114496,
+  "predelete_receipt_sha256": "e9a933bbf31d94358cb152aad605b2b4ffba757848a083a4da7b8934f210e26d"
+}

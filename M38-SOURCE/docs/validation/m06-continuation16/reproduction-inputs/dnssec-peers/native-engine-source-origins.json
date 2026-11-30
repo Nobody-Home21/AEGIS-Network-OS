@@ -1,0 +1,720 @@
+{
+  "schema_version": 1,
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "inrelease_signature_verified": true,
+  "source_archives_downloaded_or_built": false,
+  "scope": "Source package identities and origin directories from the signature-verified binary index; source archive hashes require separate source-index verification.",
+  "packages": {
+    "libacl1": {
+      "binary_package": "libacl1",
+      "binary_version": "2.3.2-2+b1",
+      "binary_sha256": "08074f01e384bc07c0c2d79a58cf4a6523f71cf75d1808101c79617656c9a39d",
+      "source_package": "acl",
+      "source_version": "2.3.2-2",
+      "source_field_in_signed_index": "acl (2.3.2-2)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/a/acl/",
+      "upstream_homepage": "https://savannah.nongnu.org/projects/acl/"
+    },
+    "adduser": {
+      "binary_package": "adduser",
+      "binary_version": "3.152",
+      "binary_sha256": "e50984d2e1ef6300e3fd51303839842189a077b10cb5cadff1923df10c61c493",
+      "source_package": "adduser",
+      "source_version": "3.152",
+      "source_field_in_signed_index": null,
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/a/adduser/",
+      "upstream_homepage": null
+    },
+    "libattr1": {
+      "binary_package": "libattr1",
+      "binary_version": "1:2.5.2-3",
+      "binary_sha256": "606b5ee12ea2786be607a17f40c1fb5e65c76ceaff66665bdf8f8c6c1b71d1fb",
+      "source_package": "attr",
+      "source_version": "1:2.5.2-3",
+      "source_field_in_signed_index": "attr",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/a/attr/",
+      "upstream_homepage": "https://savannah.nongnu.org/projects/attr/"
+    },
+    "libaudit-common": {
+      "binary_package": "libaudit-common",
+      "binary_version": "1:4.0.2-2+deb13u1",
+      "binary_sha256": "b9d32e5ff04fd747aacb7d6b3ebbbbf734ddefb2f1695f0b1b2a4b5e51b1052e",
+      "source_package": "audit",
+      "source_version": "1:4.0.2-2+deb13u1",
+      "source_field_in_signed_index": "audit",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/a/audit/",
+      "upstream_homepage": "https://people.redhat.com/sgrubb/audit/"
+    },
+    "libaudit1": {
+      "binary_package": "libaudit1",
+      "binary_version": "1:4.0.2-2+deb13u1",
+      "binary_sha256": "3d1dd3f031a56f01b747e2acc0e14575212580e6fa63d800c44cb0a31f1edfd7",
+      "source_package": "audit",
+      "source_version": "1:4.0.2-2+deb13u1",
+      "source_field_in_signed_index": "audit",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/a/audit/",
+      "upstream_homepage": "https://people.redhat.com/sgrubb/audit/"
+    },
+    "base-passwd": {
+      "binary_package": "base-passwd",
+      "binary_version": "3.6.7",
+      "binary_sha256": "cf31c6956ab5f65815d9d9ea1615c4f78ecd2893c31119658248a4756cee83e7",
+      "source_package": "base-passwd",
+      "source_version": "3.6.7",
+      "source_field_in_signed_index": null,
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/b/base-passwd/",
+      "upstream_homepage": null
+    },
+    "bind9": {
+      "binary_package": "bind9",
+      "binary_version": "1:9.20.30-1~deb13u1",
+      "binary_sha256": "4954573893452b56c65fceebb76d54ec07209419e8c0ce26367fa23d8cb1778d",
+      "source_package": "bind9",
+      "source_version": "1:9.20.30-1~deb13u1",
+      "source_field_in_signed_index": null,
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/b/bind9/",
+      "upstream_homepage": "https://www.isc.org/downloads/bind/"
+    },
+    "bind9-dnsutils": {
+      "binary_package": "bind9-dnsutils",
+      "binary_version": "1:9.20.30-1~deb13u1",
+      "binary_sha256": "4748611a32351e9300f11d63cb1d1f5572e1d65a7d8a536ef43237005ed14800",
+      "source_package": "bind9",
+      "source_version": "1:9.20.30-1~deb13u1",
+      "source_field_in_signed_index": "bind9",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/b/bind9/",
+      "upstream_homepage": "https://www.isc.org/downloads/bind/"
+    },
+    "bind9-host": {
+      "binary_package": "bind9-host",
+      "binary_version": "1:9.20.30-1~deb13u1",
+      "binary_sha256": "12ccd8cb02d44d588f9f90066caf9943686487e4ab57b16dcecf5824f8b25530",
+      "source_package": "bind9",
+      "source_version": "1:9.20.30-1~deb13u1",
+      "source_field_in_signed_index": "bind9",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/b/bind9/",
+      "upstream_homepage": "https://www.isc.org/downloads/bind/"
+    },
+    "bind9-libs": {
+      "binary_package": "bind9-libs",
+      "binary_version": "1:9.20.30-1~deb13u1",
+      "binary_sha256": "a119e1495ee0499e04fb893a19252c1e6e36c2b19f0a1818d3b7175776433679",
+      "source_package": "bind9",
+      "source_version": "1:9.20.30-1~deb13u1",
+      "source_field_in_signed_index": "bind9",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/b/bind9/",
+      "upstream_homepage": "https://www.isc.org/downloads/bind/"
+    },
+    "bind9-utils": {
+      "binary_package": "bind9-utils",
+      "binary_version": "1:9.20.30-1~deb13u1",
+      "binary_sha256": "5e72f469849318f558cd97f5a8a9be3e4736ae21a46f898d647fc3d9b8f959b7",
+      "source_package": "bind9",
+      "source_version": "1:9.20.30-1~deb13u1",
+      "source_field_in_signed_index": "bind9",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/b/bind9/",
+      "upstream_homepage": "https://www.isc.org/downloads/bind/"
+    },
+    "libbz2-1.0": {
+      "binary_package": "libbz2-1.0",
+      "binary_version": "1.0.8-6",
+      "binary_sha256": "cba4cda04244b5e481bb15524bc3c983a7d1b6f330013b9b381706a2fcb65310",
+      "source_package": "bzip2",
+      "source_version": "1.0.8-6",
+      "source_field_in_signed_index": "bzip2",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/b/bzip2/",
+      "upstream_homepage": "https://sourceware.org/bzip2/"
+    },
+    "libdebconfclient0": {
+      "binary_package": "libdebconfclient0",
+      "binary_version": "0.280",
+      "binary_sha256": "25acadc8b394bc86d05df16e70975e523f8f839a7d8d6d5e22c1cafdcef741aa",
+      "source_package": "cdebconf",
+      "source_version": "0.280",
+      "source_field_in_signed_index": "cdebconf",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/c/cdebconf/",
+      "upstream_homepage": null
+    },
+    "libdb5.3t64": {
+      "binary_package": "libdb5.3t64",
+      "binary_version": "5.3.28+dfsg2-9",
+      "binary_sha256": "18d02510ee78b67e4504ba050176797a200ff24214a7cd318082ab60ad7bf3fc",
+      "source_package": "db5.3",
+      "source_version": "5.3.28+dfsg2-9",
+      "source_field_in_signed_index": "db5.3",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/d/db5.3/",
+      "upstream_homepage": "http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index.html"
+    },
+    "debconf": {
+      "binary_package": "debconf",
+      "binary_version": "1.5.91",
+      "binary_sha256": "1ddc7e6c5925f748eefb7ca811d98e049f18c158bb21fbc7e122262ce6011e49",
+      "source_package": "debconf",
+      "source_version": "1.5.91",
+      "source_field_in_signed_index": null,
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/d/debconf/",
+      "upstream_homepage": null
+    },
+    "dns-root-data": {
+      "binary_package": "dns-root-data",
+      "binary_version": "2025080400~deb13u1",
+      "binary_sha256": "9169fb129cce749d8bce007019c3a7cb66a81455060690aff3ae31238b793bde",
+      "source_package": "dns-root-data",
+      "source_version": "2025080400~deb13u1",
+      "source_field_in_signed_index": null,
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/d/dns-root-data/",
+      "upstream_homepage": "https://data.iana.org/root-anchors/"
+    },
+    "libcom-err2": {
+      "binary_package": "libcom-err2",
+      "binary_version": "1.47.2-3+b12",
+      "binary_sha256": "bd43e020b8fed399db3eebf098111f10fba4c436fff99ccad72cc7e27c9764ec",
+      "source_package": "e2fsprogs",
+      "source_version": "1.47.2-3",
+      "source_field_in_signed_index": "e2fsprogs (1.47.2-3)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/e/e2fsprogs/",
+      "upstream_homepage": "http://e2fsprogs.sourceforge.net"
+    },
+    "libelf1t64": {
+      "binary_package": "libelf1t64",
+      "binary_version": "0.192-4",
+      "binary_sha256": "94497b7e17b6f574a0605b380d454e20d3f01a9c63b70c2a2263f679d30053e1",
+      "source_package": "elfutils",
+      "source_version": "0.192-4",
+      "source_field_in_signed_index": "elfutils",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/e/elfutils/",
+      "upstream_homepage": "https://sourceware.org/elfutils/"
+    },
+    "libfstrm0": {
+      "binary_package": "libfstrm0",
+      "binary_version": "0.6.1-1+b3",
+      "binary_sha256": "e3e4ceaaa408ce08214f3f9747a0cf6ede419cb789ca3966d8e7dcc9d1daf98e",
+      "source_package": "fstrm",
+      "source_version": "0.6.1-1",
+      "source_field_in_signed_index": "fstrm (0.6.1-1)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/f/fstrm/",
+      "upstream_homepage": "https://github.com/farsightsec/fstrm"
+    },
+    "gcc-14-base": {
+      "binary_package": "gcc-14-base",
+      "binary_version": "14.2.0-19",
+      "binary_sha256": "5b6825de4263824b78c4c51f6476414f3b4e89c2ab63e81dc8b9b5501e867cf6",
+      "source_package": "gcc-14",
+      "source_version": "14.2.0-19",
+      "source_field_in_signed_index": "gcc-14",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/g/gcc-14/",
+      "upstream_homepage": "http://gcc.gnu.org/"
+    },
+    "libgcc-s1": {
+      "binary_package": "libgcc-s1",
+      "binary_version": "14.2.0-19",
+      "binary_sha256": "3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150",
+      "source_package": "gcc-14",
+      "source_version": "14.2.0-19",
+      "source_field_in_signed_index": "gcc-14",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/g/gcc-14/",
+      "upstream_homepage": "http://gcc.gnu.org/"
+    },
+    "libstdc++6": {
+      "binary_package": "libstdc++6",
+      "binary_version": "14.2.0-19",
+      "binary_sha256": "ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0",
+      "source_package": "gcc-14",
+      "source_version": "14.2.0-19",
+      "source_field_in_signed_index": "gcc-14",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/g/gcc-14/",
+      "upstream_homepage": "http://gcc.gnu.org/"
+    },
+    "libc6": {
+      "binary_package": "libc6",
+      "binary_version": "2.41-12+deb13u5",
+      "binary_sha256": "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf",
+      "source_package": "glibc",
+      "source_version": "2.41-12+deb13u5",
+      "source_field_in_signed_index": "glibc",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/g/glibc/",
+      "upstream_homepage": "https://www.gnu.org/software/libc/libc.html"
+    },
+    "init-system-helpers": {
+      "binary_package": "init-system-helpers",
+      "binary_version": "1.69~deb13u1",
+      "binary_sha256": "addf78073e1cbc5a5508937e11d2571055e29835e00ee8fab52a66775649378f",
+      "source_package": "init-system-helpers",
+      "source_version": "1.69~deb13u1",
+      "source_field_in_signed_index": null,
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/i/init-system-helpers/",
+      "upstream_homepage": null
+    },
+    "iproute2": {
+      "binary_package": "iproute2",
+      "binary_version": "6.15.0-1",
+      "binary_sha256": "7b2dcade4a83ded723fcab21c5a53c47f29352c9c5e1661a089a1e481b3fb48a",
+      "source_package": "iproute2",
+      "source_version": "6.15.0-1",
+      "source_field_in_signed_index": null,
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/i/iproute2/",
+      "upstream_homepage": "https://wiki.linuxfoundation.org/networking/iproute2"
+    },
+    "libxtables12": {
+      "binary_package": "libxtables12",
+      "binary_version": "1.8.11-2",
+      "binary_sha256": "4de5aa59faef5e98d6ba9f5f521a915be5641f224f597862f8d29e8319e8db16",
+      "source_package": "iptables",
+      "source_version": "1.8.11-2",
+      "source_field_in_signed_index": "iptables",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/i/iptables/",
+      "upstream_homepage": "https://www.netfilter.org/"
+    },
+    "libjemalloc2": {
+      "binary_package": "libjemalloc2",
+      "binary_version": "5.3.0-3",
+      "binary_sha256": "e7d64919e620e8ea46960104efe1e9c977d751e5b610a5d89b0b51aeae9530d7",
+      "source_package": "jemalloc",
+      "source_version": "5.3.0-3",
+      "source_field_in_signed_index": "jemalloc",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/j/jemalloc/",
+      "upstream_homepage": "https://jemalloc.net/"
+    },
+    "libjson-c5": {
+      "binary_package": "libjson-c5",
+      "binary_version": "0.18+ds-1",
+      "binary_sha256": "4fbd5fb4d54c626f05d68abf38a31533fbf1bf4a87068696abe041ee9c974fe0",
+      "source_package": "json-c",
+      "source_version": "0.18+ds-1",
+      "source_field_in_signed_index": "json-c",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/j/json-c/",
+      "upstream_homepage": "https://github.com/json-c/json-c/wiki"
+    },
+    "libkeyutils1": {
+      "binary_package": "libkeyutils1",
+      "binary_version": "1.6.3-6",
+      "binary_sha256": "0b11ad17be0300b63ad4eeb4c6450fed24d34b7b740f23e5363dcb29ee6d5eba",
+      "source_package": "keyutils",
+      "source_version": "1.6.3-6",
+      "source_field_in_signed_index": "keyutils",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/k/keyutils/",
+      "upstream_homepage": "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git"
+    },
+    "libgssapi-krb5-2": {
+      "binary_package": "libgssapi-krb5-2",
+      "binary_version": "1.21.3-5+deb13u1",
+      "binary_sha256": "30847c1fde4240567d7ed3aeab4f655dd591203758b857e85e824045aae70299",
+      "source_package": "krb5",
+      "source_version": "1.21.3-5+deb13u1",
+      "source_field_in_signed_index": "krb5",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/k/krb5/",
+      "upstream_homepage": "https://web.mit.edu/kerberos/"
+    },
+    "libk5crypto3": {
+      "binary_package": "libk5crypto3",
+      "binary_version": "1.21.3-5+deb13u1",
+      "binary_sha256": "7da07ee674b47f1f0be7cc89317c25310086a1f1761217d0f72e6ae2c5a69b84",
+      "source_package": "krb5",
+      "source_version": "1.21.3-5+deb13u1",
+      "source_field_in_signed_index": "krb5",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/k/krb5/",
+      "upstream_homepage": "https://web.mit.edu/kerberos/"
+    },
+    "libkrb5-3": {
+      "binary_package": "libkrb5-3",
+      "binary_version": "1.21.3-5+deb13u1",
+      "binary_sha256": "47d71d6a7f2e59b9bae5f89602397594805113b95889ad18fa703cd53abafc97",
+      "source_package": "krb5",
+      "source_version": "1.21.3-5+deb13u1",
+      "source_field_in_signed_index": "krb5",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/k/krb5/",
+      "upstream_homepage": "https://web.mit.edu/kerberos/"
+    },
+    "libkrb5support0": {
+      "binary_package": "libkrb5support0",
+      "binary_version": "1.21.3-5+deb13u1",
+      "binary_sha256": "3a0acd8b37955c0e102c756b52c97df2a31f67b96453c35dab70df218d309117",
+      "source_package": "krb5",
+      "source_version": "1.21.3-5+deb13u1",
+      "source_field_in_signed_index": "krb5",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/k/krb5/",
+      "upstream_homepage": "https://web.mit.edu/kerberos/"
+    },
+    "libbpf1": {
+      "binary_package": "libbpf1",
+      "binary_version": "1:1.5.0-3",
+      "binary_sha256": "04c96ead3024888d80d08c8d08cc8cf4589f4614627acc69519f87ffb5adc1c2",
+      "source_package": "libbpf",
+      "source_version": "1.5.0-3",
+      "source_field_in_signed_index": "libbpf (1.5.0-3)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libb/libbpf/",
+      "upstream_homepage": null
+    },
+    "libbsd0": {
+      "binary_package": "libbsd0",
+      "binary_version": "0.12.2-2",
+      "binary_sha256": "e5a85986fa6bec3307ab1bc860736b478b331882bc45e17675a7bdf88eecb43a",
+      "source_package": "libbsd",
+      "source_version": "0.12.2-2",
+      "source_field_in_signed_index": "libbsd",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libb/libbsd/",
+      "upstream_homepage": "https://libbsd.freedesktop.org/"
+    },
+    "libcap-ng0": {
+      "binary_package": "libcap-ng0",
+      "binary_version": "0.8.5-4+b1",
+      "binary_sha256": "20a9e4b0619a3eb2566338223bed135dde5a601eaa2f8fdd5f20b94506addcac",
+      "source_package": "libcap-ng",
+      "source_version": "0.8.5-4",
+      "source_field_in_signed_index": "libcap-ng (0.8.5-4)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libc/libcap-ng/",
+      "upstream_homepage": "https://people.redhat.com/sgrubb/libcap-ng"
+    },
+    "libcap2": {
+      "binary_package": "libcap2",
+      "binary_version": "1:2.75-10+deb13u1+b3",
+      "binary_sha256": "89fc4d34fc7a28ad6f0fcd0c561ab253b9dedf6f77f5a000b47c276c8295bf67",
+      "source_package": "libcap2",
+      "source_version": "1:2.75-10+deb13u1",
+      "source_field_in_signed_index": "libcap2 (1:2.75-10+deb13u1)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libc/libcap2/",
+      "upstream_homepage": "https://sites.google.com/site/fullycapable/"
+    },
+    "libcap2-bin": {
+      "binary_package": "libcap2-bin",
+      "binary_version": "1:2.75-10+deb13u1+b3",
+      "binary_sha256": "6404b8ee315ce3eb8e273981650e419ff0e91aed5213d4975a6895f98944ea80",
+      "source_package": "libcap2",
+      "source_version": "1:2.75-10+deb13u1",
+      "source_field_in_signed_index": "libcap2 (1:2.75-10+deb13u1)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libc/libcap2/",
+      "upstream_homepage": "https://sites.google.com/site/fullycapable/"
+    },
+    "libedit2": {
+      "binary_package": "libedit2",
+      "binary_version": "3.1-20250104-1",
+      "binary_sha256": "b002ea172b9c1e34a67bc497c523c67bb74c3f0a4e98113cb083990a1f1d3bfe",
+      "source_package": "libedit",
+      "source_version": "3.1-20250104-1",
+      "source_field_in_signed_index": "libedit",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libe/libedit/",
+      "upstream_homepage": "https://www.thrysoee.dk/editline/"
+    },
+    "libidn2-0": {
+      "binary_package": "libidn2-0",
+      "binary_version": "2.3.8-2",
+      "binary_sha256": "90b039bcdc4578f8e1c4935adf8dbb525e36a164deefdbbb8c45bac347d48278",
+      "source_package": "libidn2",
+      "source_version": "2.3.8-2",
+      "source_field_in_signed_index": "libidn2",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libi/libidn2/",
+      "upstream_homepage": "https://www.gnu.org/software/libidn/#libidn2"
+    },
+    "libmaxminddb0": {
+      "binary_package": "libmaxminddb0",
+      "binary_version": "1.12.2-1",
+      "binary_sha256": "025e1acec95ff56c44c0cb21c4c5fc42eeae323c263900729931ea5a1b95bc21",
+      "source_package": "libmaxminddb",
+      "source_version": "1.12.2-1",
+      "source_field_in_signed_index": "libmaxminddb",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libm/libmaxminddb/",
+      "upstream_homepage": "https://maxmind.github.io/libmaxminddb/"
+    },
+    "libmd0": {
+      "binary_package": "libmd0",
+      "binary_version": "1.1.0-2+b1",
+      "binary_sha256": "7244ec3839b61fac0c1884fe08aaa040f26e8f1f35f1f5d3482eacefd30d1b44",
+      "source_package": "libmd",
+      "source_version": "1.1.0-2",
+      "source_field_in_signed_index": "libmd (1.1.0-2)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libm/libmd/",
+      "upstream_homepage": "https://www.hadrons.org/software/libmd/"
+    },
+    "libmnl0": {
+      "binary_package": "libmnl0",
+      "binary_version": "1.0.5-3",
+      "binary_sha256": "4ec9c1096e0b954e3bdb03a62314ee7f49999045d3d55be3e4ded520ffc9baf5",
+      "source_package": "libmnl",
+      "source_version": "1.0.5-3",
+      "source_field_in_signed_index": "libmnl",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libm/libmnl/",
+      "upstream_homepage": "https://netfilter.org/projects/libmnl/"
+    },
+    "libselinux1": {
+      "binary_package": "libselinux1",
+      "binary_version": "3.8.1-1",
+      "binary_sha256": "68bb8d32bd8d6d7d2f5952a169db03d1484b46ae1e52abccdec42a19dccea5d5",
+      "source_package": "libselinux",
+      "source_version": "3.8.1-1",
+      "source_field_in_signed_index": "libselinux",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libs/libselinux/",
+      "upstream_homepage": "https://github.com/SELinuxProject"
+    },
+    "libsemanage-common": {
+      "binary_package": "libsemanage-common",
+      "binary_version": "3.8.1-1",
+      "binary_sha256": "65375d886749c236bd1da4d9990b7c2469d2fe66019a28e5614f6814376d3dcb",
+      "source_package": "libsemanage",
+      "source_version": "3.8.1-1",
+      "source_field_in_signed_index": "libsemanage",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libs/libsemanage/",
+      "upstream_homepage": "https://selinuxproject.org"
+    },
+    "libsemanage2": {
+      "binary_package": "libsemanage2",
+      "binary_version": "3.8.1-1",
+      "binary_sha256": "f97da7505d17ad3bdd8fc56302256df7e158e5e0d8b02cb766654199cbc406a9",
+      "source_package": "libsemanage",
+      "source_version": "3.8.1-1",
+      "source_field_in_signed_index": "libsemanage",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libs/libsemanage/",
+      "upstream_homepage": "https://selinuxproject.org"
+    },
+    "libsepol2": {
+      "binary_package": "libsepol2",
+      "binary_version": "3.8.1-1",
+      "binary_sha256": "3595d2d3a6d24695e7953f4f00cdfe6974c9242d9a8dfee8998e77fbf7b2ba09",
+      "source_package": "libsepol",
+      "source_version": "3.8.1-1",
+      "source_field_in_signed_index": "libsepol",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libs/libsepol/",
+      "upstream_homepage": "https://selinuxproject.org"
+    },
+    "libtirpc-common": {
+      "binary_package": "libtirpc-common",
+      "binary_version": "1.3.6+ds-1",
+      "binary_sha256": "300f582e2c9151a8d329568c705cadc76252c417147312fe331c4560d2c7a6c3",
+      "source_package": "libtirpc",
+      "source_version": "1.3.6+ds-1",
+      "source_field_in_signed_index": "libtirpc",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libt/libtirpc/",
+      "upstream_homepage": "http://sourceforge.net/projects/libtirpc"
+    },
+    "libtirpc3t64": {
+      "binary_package": "libtirpc3t64",
+      "binary_version": "1.3.6+ds-1",
+      "binary_sha256": "ef4536c09bf5063554310e22d586ae90990100ba66d2fe7c35660e9e658913b6",
+      "source_package": "libtirpc",
+      "source_version": "1.3.6+ds-1",
+      "source_field_in_signed_index": "libtirpc",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libt/libtirpc/",
+      "upstream_homepage": "http://sourceforge.net/projects/libtirpc"
+    },
+    "libunistring5": {
+      "binary_package": "libunistring5",
+      "binary_version": "1.3-2",
+      "binary_sha256": "6dd3490bef06ea1096f32d10766b7e016cf579bfae8451d1b7df15ce05b8aa46",
+      "source_package": "libunistring",
+      "source_version": "1.3-2",
+      "source_field_in_signed_index": "libunistring",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libu/libunistring/",
+      "upstream_homepage": "https://www.gnu.org/software/libunistring/"
+    },
+    "liburcu8t64": {
+      "binary_package": "liburcu8t64",
+      "binary_version": "0.15.2-2",
+      "binary_sha256": "bf6d8fe515004a491947c72af8ce2c015c5f9b4e8d024b81952ee8f372d507e9",
+      "source_package": "liburcu",
+      "source_version": "0.15.2-2",
+      "source_field_in_signed_index": "liburcu",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libu/liburcu/",
+      "upstream_homepage": "https://liburcu.org/"
+    },
+    "libuv1t64": {
+      "binary_package": "libuv1t64",
+      "binary_version": "1.50.0-2",
+      "binary_sha256": "5fec8035002e0c745b64d1c5b3e1dc42790d1a77574315b976cf3e4aab9ddc0a",
+      "source_package": "libuv1",
+      "source_version": "1.50.0-2",
+      "source_field_in_signed_index": "libuv1",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libu/libuv1/",
+      "upstream_homepage": "https://github.com/libuv/libuv"
+    },
+    "libcrypt1": {
+      "binary_package": "libcrypt1",
+      "binary_version": "1:4.4.38-1",
+      "binary_sha256": "0ebc144d662e3197982d1bf3a7b8b35ca845e54c68811de0328b1f0d7c67585c",
+      "source_package": "libxcrypt",
+      "source_version": "1:4.4.38-1",
+      "source_field_in_signed_index": "libxcrypt",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libx/libxcrypt/",
+      "upstream_homepage": null
+    },
+    "libxml2": {
+      "binary_package": "libxml2",
+      "binary_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+      "binary_sha256": "e0c6b63ce4602a036a526f60fe5e6c1586710688058d98fc1001b9b3147b7efd",
+      "source_package": "libxml2",
+      "source_version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+      "source_field_in_signed_index": null,
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libx/libxml2/",
+      "upstream_homepage": "http://xmlsoft.org"
+    },
+    "libzstd1": {
+      "binary_package": "libzstd1",
+      "binary_version": "1.5.7+dfsg-1",
+      "binary_sha256": "2f6a2aeacfc925eba8b00ac9139bc4bfccf8cacb09eb93de067074b26948eef9",
+      "source_package": "libzstd",
+      "source_version": "1.5.7+dfsg-1",
+      "source_field_in_signed_index": "libzstd",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libz/libzstd/",
+      "upstream_homepage": "https://github.com/facebook/zstd"
+    },
+    "liblmdb0": {
+      "binary_package": "liblmdb0",
+      "binary_version": "0.9.31-1+b2",
+      "binary_sha256": "97636442b412a6dff51d23ba74f0cdc12ac1edece661a16c43cba294a98cf543",
+      "source_package": "lmdb",
+      "source_version": "0.9.31-1",
+      "source_field_in_signed_index": "lmdb (0.9.31-1)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/l/lmdb/",
+      "upstream_homepage": "https://symas.com/mdb/"
+    },
+    "libtinfo6": {
+      "binary_package": "libtinfo6",
+      "binary_version": "6.5+20250216-2",
+      "binary_sha256": "8b9f6a7983e9418564e48a627518de4c03917b56efe68d7f3e93bd8fffa1cc10",
+      "source_package": "ncurses",
+      "source_version": "6.5+20250216-2",
+      "source_field_in_signed_index": "ncurses",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/n/ncurses/",
+      "upstream_homepage": "https://invisible-island.net/ncurses/"
+    },
+    "netbase": {
+      "binary_package": "netbase",
+      "binary_version": "6.5",
+      "binary_sha256": "76bafa92947ebd37b0a6f9ec6570412041f56edebc1c66d323731216d318471e",
+      "source_package": "netbase",
+      "source_version": "6.5",
+      "source_field_in_signed_index": null,
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/n/netbase/",
+      "upstream_homepage": null
+    },
+    "libnghttp2-14": {
+      "binary_package": "libnghttp2-14",
+      "binary_version": "1.64.0-1.1+deb13u2",
+      "binary_sha256": "a5c10b427f9dc625754a9f323b07f2a76932a10161888e6e040c8f9448c13f05",
+      "source_package": "nghttp2",
+      "source_version": "1.64.0-1.1+deb13u2",
+      "source_field_in_signed_index": "nghttp2",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/n/nghttp2/",
+      "upstream_homepage": "https://nghttp2.org/"
+    },
+    "libssl3t64": {
+      "binary_package": "libssl3t64",
+      "binary_version": "3.5.9-1~deb13u1",
+      "binary_sha256": "ffefb9af363e0e4592251b2533eb06453c8e470f7772e40263c4b2129251a6d5",
+      "source_package": "openssl",
+      "source_version": "3.5.9-1~deb13u1",
+      "source_field_in_signed_index": "openssl",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/o/openssl/",
+      "upstream_homepage": "https://openssl-library.org"
+    },
+    "openssl-provider-legacy": {
+      "binary_package": "openssl-provider-legacy",
+      "binary_version": "3.5.9-1~deb13u1",
+      "binary_sha256": "67c70904c8d494b4631e136a6bdb692cbb44515757d63c55e7bd1d2016f9f09f",
+      "source_package": "openssl",
+      "source_version": "3.5.9-1~deb13u1",
+      "source_field_in_signed_index": "openssl",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/o/openssl/",
+      "upstream_homepage": "https://openssl-library.org"
+    },
+    "libpam-modules": {
+      "binary_package": "libpam-modules",
+      "binary_version": "1.7.0-5",
+      "binary_sha256": "9679ade117f8775ac0471f48a92652ab8e8dcda4e2ff06de75158cded9cfd83c",
+      "source_package": "pam",
+      "source_version": "1.7.0-5",
+      "source_field_in_signed_index": "pam",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/p/pam/",
+      "upstream_homepage": "http://www.linux-pam.org/"
+    },
+    "libpam-modules-bin": {
+      "binary_package": "libpam-modules-bin",
+      "binary_version": "1.7.0-5",
+      "binary_sha256": "cc72066d008444317738e8e931d6131b301466b4e2dd5ef5baa75fb1a45d61a7",
+      "source_package": "pam",
+      "source_version": "1.7.0-5",
+      "source_field_in_signed_index": "pam",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/p/pam/",
+      "upstream_homepage": "http://www.linux-pam.org/"
+    },
+    "libpam0g": {
+      "binary_package": "libpam0g",
+      "binary_version": "1.7.0-5",
+      "binary_sha256": "4f5bde27d8df2de6ea8990319b42d9974f56a3ba9907ce7296fd0f8964fc9fb1",
+      "source_package": "pam",
+      "source_version": "1.7.0-5",
+      "source_field_in_signed_index": "pam",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/p/pam/",
+      "upstream_homepage": "http://www.linux-pam.org/"
+    },
+    "libpcre2-8-0": {
+      "binary_package": "libpcre2-8-0",
+      "binary_version": "10.46-1~deb13u3",
+      "binary_sha256": "e226f661d918f04daf38cdbc4806b7ed7d6ef95c7eb0ade692fc350e31970040",
+      "source_package": "pcre2",
+      "source_version": "10.46-1~deb13u3",
+      "source_field_in_signed_index": "pcre2",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/p/pcre2/",
+      "upstream_homepage": "https://github.com/PCRE2Project/pcre2"
+    },
+    "libprotobuf-c1": {
+      "binary_package": "libprotobuf-c1",
+      "binary_version": "1.5.1-1",
+      "binary_sha256": "9fa7e6932f620c7155aab365ed277f04cae3e04ac80ee048fb09d1e838738d14",
+      "source_package": "protobuf-c",
+      "source_version": "1.5.1-1",
+      "source_field_in_signed_index": "protobuf-c",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/p/protobuf-c/",
+      "upstream_homepage": "https://github.com/protobuf-c/protobuf-c"
+    },
+    "login.defs": {
+      "binary_package": "login.defs",
+      "binary_version": "1:4.17.4-2",
+      "binary_sha256": "b4bbb8242cbf5588de7aafeb9d578a3dee1db2891f444ab454fd30bd80ccf2b4",
+      "source_package": "shadow",
+      "source_version": "1:4.17.4-2",
+      "source_field_in_signed_index": "shadow",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/s/shadow/",
+      "upstream_homepage": "https://github.com/shadow-maint/shadow"
+    },
+    "passwd": {
+      "binary_package": "passwd",
+      "binary_version": "1:4.17.4-2",
+      "binary_sha256": "c5eaef41c6947d2888fa3462f787a7e02158b997bd0119154283f425ba57b8b8",
+      "source_package": "shadow",
+      "source_version": "1:4.17.4-2",
+      "source_field_in_signed_index": "shadow",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/s/shadow/",
+      "upstream_homepage": "https://github.com/shadow-maint/shadow"
+    },
+    "libsystemd0": {
+      "binary_package": "libsystemd0",
+      "binary_version": "257.13-1~deb13u1",
+      "binary_sha256": "ab0d4127b5e46e6f8c015a1db15a62ba9ae274cdefa150083adf90ada0600ea1",
+      "source_package": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "source_field_in_signed_index": "systemd",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/s/systemd/",
+      "upstream_homepage": "https://systemd.io"
+    },
+    "liblzma5": {
+      "binary_package": "liblzma5",
+      "binary_version": "5.8.1-1+deb13u2",
+      "binary_sha256": "b38acab30f295bf1066a6632e31cbd0a1980f2924b38040cda131d5dea5384ec",
+      "source_package": "xz-utils",
+      "source_version": "5.8.1-1+deb13u2",
+      "source_field_in_signed_index": "xz-utils",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/x/xz-utils/",
+      "upstream_homepage": "https://tukaani.org/xz/"
+    },
+    "zlib1g": {
+      "binary_package": "zlib1g",
+      "binary_version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+      "binary_sha256": "8c27c342230503b73dfde629642c3b352e87b554e06d60cf58772f236a305ceb",
+      "source_package": "zlib",
+      "source_version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+      "source_field_in_signed_index": "zlib",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/z/zlib/",
+      "upstream_homepage": "http://zlib.net/"
+    }
+  }
+}

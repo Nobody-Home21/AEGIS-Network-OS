@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T12:36:58.777471+00:00",
+  "status": "PASS_READ_ONLY_ARGUMENT_SCOPE_REVIEW",
+  "preparation_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-lifecycle-queue/PREPARATION.json",
+    "bytes": 21603,
+    "sha256": "9424f979cc6afabd3327aa672df56a1049408c19302e391876df52771bacfb7c"
+  },
+  "scope": "Static argparse and finite scope mapping of six prepared external guest invocations; no helper execution, test repetition, guest, network, mount or signing-key read",
+  "queue": [
+    {
+      "name": "core_retry4",
+      "all_argv_flags_defined": true,
+      "required_options_present": true,
+      "choice_values_supported": true,
+      "firmware": null,
+      "native_status": "PENDING",
+      "source": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/services-topology-check.py",
+        "bytes": 67464,
+        "sha256": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd"
+      }
+    },
+    {
+      "name": "immutable_root_mutation_refusal",
+      "all_argv_flags_defined": true,
+      "required_options_present": true,
+      "choice_values_supported": true,
+      "firmware": null,
+      "native_status": "PENDING",
+      "source": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/squashfs-rejection-check.py",
+        "bytes": 8142,
+        "sha256": "c70ec932a8b905fd4cb1cbfb3b1f042d648d17a423a96b90bcdff49a91d13a33"
+      }
+    },
+    {
+      "name": "installed_bios_legacy",
+      "all_argv_flags_defined": true,
+      "required_options_present": true,
+      "choice_values_supported": true,
+      "firmware": "bios",
+      "native_status": "PENDING",
+      "source": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/installer-boot-check.py",
+        "bytes": 86518,
+        "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+      }
+    },
+    {
+      "name": "installed_uefi_legacy",
+      "all_argv_flags_defined": true,
+      "required_options_present": true,
+      "choice_values_supported": true,
+      "firmware": "uefi",
+      "native_status": "PENDING",
+      "source": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/installer-boot-check.py",
+        "bytes": 86518,
+        "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+      }
+    },
+    {
+      "name": "qa_ab_restore_bios",
+      "all_argv_flags_defined": true,
+      "required_options_present": true,
+      "choice_values_supported": true,
+      "firmware": "bios",
+      "native_status": "PENDING",
+      "source": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/update-lifecycle-check.py",
+        "bytes": 40598,
+        "sha256": "8ee5dd509edc1d7e6425153d79f6042e5e7348c4b6b63b52de7503500442b788"
+      }
+    },
+    {
+      "name": "qa_ab_restore_uefi",
+      "all_argv_flags_defined": true,
+      "required_options_present": true,
+      "choice_values_supported": true,
+      "firmware": "uefi",
+      "native_status": "PENDING",
+      "source": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/update-lifecycle-check.py",
+        "bytes": 40598,
+        "sha256": "8ee5dd509edc1d7e6425153d79f6042e5e7348c4b6b63b52de7503500442b788"
+      }
+    }
+  ],
+  "lightweight_bound_inputs_rechecked": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/services-topology-check.py",
+      "bytes": 67464,
+      "sha256": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/core-m05-inspection-selftest.sh",
+      "bytes": 23181,
+      "sha256": "60271d90e143e04e949aa235274bb0dc56407aa65e4a08ad07ccd17d3f4af1a3"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/product-dns-peer.sh",
+      "bytes": 4395,
+      "sha256": "872d858a62e5ab179fa9ec920ece88d6e7050ed892819582b316b1996dcf2ddf"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/squashfs-rejection-check.py",
+      "bytes": 8142,
+      "sha256": "c70ec932a8b905fd4cb1cbfb3b1f042d648d17a423a96b90bcdff49a91d13a33"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/installer-boot-check.py",
+      "bytes": 86518,
+      "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/update-lifecycle-check.py",
+      "bytes": 40598,
+      "sha256": "8ee5dd509edc1d7e6425153d79f6042e5e7348c4b6b63b52de7503500442b788"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/restore-extension-fixture.py",
+      "bytes": 27573,
+      "sha256": "c3dd17a0578e5b9bc5704ef3bb243b2b44ff56ce90be8be722746065a50e0220"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-restore-extension-fixture/RESULTS.json",
+      "bytes": 6129,
+      "sha256": "ec7719f7d114cbec0d227f13ba15b5e1a19f44d7c0ed989b47ebbe2931f56542"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-restore-extension-fixture/INDEPENDENT-REVIEW.json",
+      "bytes": 6647,
+      "sha256": "9e1779c2bbdbb0ee05e33d509b51f51137b035e41858f040aae852738b3985f3"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-restore-source-coverage/RESULTS.json",
+      "bytes": 4222,
+      "sha256": "b6417f417c8791c5759a3b7e3ba083e9aa3d872caa48ee5c7097d9865e784360"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-qa10-independent/RESULTS.json",
+      "bytes": 6702,
+      "sha256": "1a280dd1745e01a2b7d18124a226ddde51d0db4c6ed88b2e2536e8c08dea5929"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-buildroot-feasibility/RESULTS.json",
+      "bytes": 26122,
+      "sha256": "40658f19b6d13bf3b0b0c16ad26d507f489e7ab49a0b3f57990d7636d519f48d"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/RESULTS.json",
+      "bytes": 9332,
+      "sha256": "76d4612ade50b66ed13fff737725c88dcc513bdb01319ee542ee77c86dea7ccb"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/INDEPENDENT-REVIEW.json",
+      "bytes": 4222,
+      "sha256": "cbc30829ba10625e1e7a8eb9412fb09872fc973ef02047eb4ccbe8f97428feaa"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-base/QA-DERIVATION.json",
+      "bytes": 1366,
+      "sha256": "418b26a044e3a9d389f553a305043b02486b8db864223476adb0676f6b428c27"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-601/QA-DERIVATION.json",
+      "bytes": 1599,
+      "sha256": "9b933d5cbccfbcfd0340c387c6c56228b4f6c4e15010ff175921d6f66ab06ad9"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-602/QA-DERIVATION.json",
+      "bytes": 1599,
+      "sha256": "fb0861cd4ce332f0b454751faf0a0e74352fd8fc435516a3a2971ece69b23e6d"
+    }
+  ],
+  "input_inventory_count": 42,
+  "large_runtime_artifact_bytes_rehashed_by_this_review": false,
+  "bound_runtime_artifact_identity_source": "The prepared42-input receipt plus already independent image10/QA10 protected-root readback; actual per-gate harness must freeze and recheck its own inputs at execution.",
+  "conclusions": [
+    "Core retry invokes the complete engineering topology/core path, explicit current controller/version and all required probes; separate IPv4/IPv6 inspection mapping remains in the reviewed parent.",
+    "Immutable-root negative test uses the exact image10 payload directory and its unchanged early-bootstrap pin; it is separate from normal boot/persistence.",
+    "Both BIOS and UEFI installer invocations include every state/topology/core/extension/SSH flag, the real supplied CSV, pinned SSH roots and legacy0.4 media. Neither diagnostic early-return option is present.",
+    "Both QA firmware invocations use generation4 base/601/602 payload directories, extension restoration and pinned SSH roots; the original A/B and wrong-passphrase controls remain in the already-reviewed helper.",
+    "Private signing-key path is an execution input only. It is not included in the public42-input hash inventory, and its file was not read, hashed or copied during this review.",
+    "Prepared output roots are distinct for BIOS/UEFI and installer/QA; core retains its timestamped result subdirectories.",
+    "One-guest sequential lease and resource reservations are explicitly planning controls, not observed runtime upper bounds."
+  ],
+  "limits": [
+    "All six queue results remain pending. Argument validity and read-only source review establish no native success.",
+    "No extension restore claim is widened beyond the independent fixture review: no provider secret, nonempty memory, peer handshake, absent native host-key recovery or active scan claim.",
+    "Source591/DOM218 and historical native outcomes remain unchanged."
+  ]
+}

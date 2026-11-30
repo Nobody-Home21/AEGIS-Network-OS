@@ -1,0 +1,64 @@
+{
+  "agent_reference_confirmations": {
+    "proxy_tls_review": "No current task, guest or Cargo reference to candidate3",
+    "qualification_review": "No active/planned reference; image11 foundation is image10"
+  },
+  "bytes": 107319296,
+  "current_image_qualification_changed": false,
+  "download_result_sha256": "d4b49db30b25066a4a3e5b7c50e694368be9da36b8e8b0475d8020cba41c95b3",
+  "file_id": "file_000000008a1081f68900db311703ff8a",
+  "historical_outcomes_unchanged": true,
+  "library_file_id": "libfile_33b0abd201308191bc4cb7f343da53cd",
+  "library_filename": "aegis-0.6-candidate3-unqualified.iso",
+  "library_version": 0,
+  "local_paths_before_removal": [
+    {
+      "bytes": 107319296,
+      "device": 65040,
+      "inode": 577049,
+      "links": 2,
+      "mode": 420,
+      "mtime_ns": 1795587684078368412,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-deliverables/aegis-0.6-candidate3-unqualified.iso",
+      "sha256": "f9b4e518280f001218f1ede9e2667f842582b263e8348864f781f6bf012dbc57"
+    },
+    {
+      "bytes": 107319296,
+      "device": 65040,
+      "inode": 577049,
+      "links": 2,
+      "mode": 420,
+      "mtime_ns": 1795587684078368412,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate3/aegis-validation-x86_64-bios.iso",
+      "sha256": "f9b4e518280f001218f1ede9e2667f842582b263e8348864f781f6bf012dbc57"
+    },
+    {
+      "bytes": 107319296,
+      "device": 65040,
+      "inode": 577595,
+      "links": 1,
+      "mode": 384,
+      "mtime_ns": 1795619588573239943,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-restoration-checks/candidate3-20261125/materialized/aegis-0.6-candidate3-unqualified.iso",
+      "sha256": "f9b4e518280f001218f1ede9e2667f842582b263e8348864f781f6bf012dbc57"
+    }
+  ],
+  "materialized_xattrs_verified": true,
+  "no_open_reference_observation": {
+    "descriptors_examined": 6,
+    "matching_descriptors": [],
+    "unreadable_pids": [],
+    "visible_processes": 2
+  },
+  "recorded_at": "2026-11-25T15:14:32.243441+00:00",
+  "remote_full_byte_readback_verified": true,
+  "request_sha256": "b61285fa471ea5510d918eb3d1c25dad9b79672b1c96f2bbd3bd7dd80ec7648a",
+  "restoration": "Materialize the pinned file_id with its exact filename and Library ID into a fresh directory. Require this byte length and SHA before reuse; restore historical mode0644 if required. Do not interpret candidate3 as a qualified current image.",
+  "root_authorization": "Exact remote readback, then only the two obsolete candidate3 aliases and temporary verification copy",
+  "runner_sha256": "3f3a4cbb40cd9a3e7400891600b1bf55fad16b8a770656c7de1ca339ec5e8a8e",
+  "schema_version": 1,
+  "scope": "Historical unqualified candidate3 only; no image10, SAN2, active cache or current source/test artifact is removed",
+  "sha256": "f9b4e518280f001218f1ede9e2667f842582b263e8348864f781f6bf012dbc57",
+  "status": "VERIFIED_BEFORE_LOCAL_RECLAMATION",
+  "workspace_available_before_bytes": 118427648
+}

@@ -1,0 +1,200 @@
+{
+  "result": "PASS",
+  "passed": 22,
+  "failed": 0,
+  "cases": [
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "success",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "bounded busy reads recover",
+      "result": "PASS",
+      "attempts": 4,
+      "delays": [
+        50,
+        100,
+        150
+      ],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "exhausted busy read fails",
+      "result": "PASS",
+      "attempts": 4,
+      "delays": [
+        50,
+        100,
+        150
+      ],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "different status fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "different error fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "POST is never replayed",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "PUT is never replayed",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "DELETE is never replayed",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "other GET route fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "invalid JSON fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "console-m04-dom.cjs",
+      "case": "transport failure fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "success",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "bounded busy reads recover",
+      "result": "PASS",
+      "attempts": 4,
+      "delays": [
+        50,
+        100,
+        150
+      ],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "exhausted busy read fails",
+      "result": "PASS",
+      "attempts": 4,
+      "delays": [
+        50,
+        100,
+        150
+      ],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "different status fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "different error fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "POST is never replayed",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "PUT is never replayed",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "DELETE is never replayed",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "other GET route fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "invalid JSON fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    },
+    {
+      "suite": "core-m05-dom.cjs",
+      "case": "transport failure fails once",
+      "result": "PASS",
+      "attempts": 1,
+      "delays": [],
+      "script_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+    }
+  ],
+  "scope": "Synthetic control of the exact diagnostic observer; no native or UI qualification."
+}

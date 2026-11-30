@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "corpus_id": "aegis-synthetic-pcap-v1",
+  "synthetic": true,
+  "scope": "Harmless offline HTTP/DNS signature and reassembly regression; not real threat coverage",
+  "rules_sha256": "673a519263f294fe8f608a8367daa46ac6b3d9a68e79c843f9d2dfa2c70f5b6e",
+  "config_sha256": "e13b308b60e944ce8cec2fd2c13291fbfb1dd06a503a1a4c752e07c4504c9dfa",
+  "signature_ids": [
+    9901001,
+    9901002,
+    9901003
+  ],
+  "cases": [
+    {
+      "id": "http_benign",
+      "file": "http_benign.pcap",
+      "sha256": "cb9de774dc5210af4ccdc6ed546fbfcccf1010861226cf6931537531c2761baa",
+      "packets": 10,
+      "label": "benign_control",
+      "expected_sids": []
+    },
+    {
+      "id": "http_uri_marker",
+      "file": "http_uri_marker.pcap",
+      "sha256": "2c900dbbe80b84c01073f4964f8438706ca411736f9770c27feb677657ddaa3c",
+      "packets": 10,
+      "label": "synthetic_marker",
+      "expected_sids": [
+        9901001
+      ]
+    },
+    {
+      "id": "http_uri_segmented",
+      "file": "http_uri_segmented.pcap",
+      "sha256": "2de9baaf641dbdc9f7da82e73c7324d26e94cc4596e18f8b90d5108ba3cae211",
+      "packets": 11,
+      "label": "synthetic_marker",
+      "expected_sids": [
+        9901001
+      ]
+    },
+    {
+      "id": "http_uri_out_of_order",
+      "file": "http_uri_out_of_order.pcap",
+      "sha256": "dcb4c189077e809add0b204a09b1f7aa7a2eb3aeb71684928c74f35f4461fa2f",
+      "packets": 11,
+      "label": "synthetic_marker",
+      "expected_sids": [
+        9901001
+      ]
+    },
+    {
+      "id": "http_uri_normalized",
+      "file": "http_uri_normalized.pcap",
+      "sha256": "845f49c2b772de3acbe2a3e5d278e8d0a32d344a5b09261328c2cf63429812af",
+      "packets": 10,
+      "label": "synthetic_marker",
+      "expected_sids": [
+        9901001
+      ]
+    },
+    {
+      "id": "http_uri_near_miss",
+      "file": "http_uri_near_miss.pcap",
+      "sha256": "64487a52bf8eac55e3dc1a29f897ab1c34a2f034af1383d2653cb1b0f747a4b8",
+      "packets": 10,
+      "label": "benign_control",
+      "expected_sids": []
+    },
+    {
+      "id": "http_query_near_miss",
+      "file": "http_query_near_miss.pcap",
+      "sha256": "7b7ce368d33bca276b1ac726a1f6698b7cfbb15e4e8ec0fe391271e564f65c58",
+      "packets": 10,
+      "label": "benign_control",
+      "expected_sids": []
+    },
+    {
+      "id": "http_header_marker",
+      "file": "http_header_marker.pcap",
+      "sha256": "f3d8983790e201beebe1c7703eceefff25a2b4af1fc26c5b57533b17636e5098",
+      "packets": 10,
+      "label": "synthetic_marker",
+      "expected_sids": [
+        9901002
+      ]
+    },
+    {
+      "id": "http_header_casefold",
+      "file": "http_header_casefold.pcap",
+      "sha256": "669bb4f64619d7760687570f79e037b17f40a81a2785a3e41027a66818a27717",
+      "packets": 10,
+      "label": "synthetic_marker",
+      "expected_sids": [
+        9901002
+      ]
+    },
+    {
+      "id": "http_header_near_miss",
+      "file": "http_header_near_miss.pcap",
+      "sha256": "79c687e9a54bbca54ff06a9fed89afba11526b65f5f6ee1e702e720b1bc8f50d",
+      "packets": 10,
+      "label": "benign_control",
+      "expected_sids": []
+    },
+    {
+      "id": "dns_benign",
+      "file": "dns_benign.pcap",
+      "sha256": "c775a460fd661da72aee97bf1ac6bf7e01cbeff9fc78922148c0489045425cb8",
+      "packets": 1,
+      "label": "benign_control",
+      "expected_sids": []
+    },
+    {
+      "id": "dns_marker",
+      "file": "dns_marker.pcap",
+      "sha256": "269baf7ee6634e27c9c51405587991a3ad8ee11b07b41fd9865a88a71f904a0b",
+      "packets": 1,
+      "label": "synthetic_marker",
+      "expected_sids": [
+        9901003
+      ]
+    },
+    {
+      "id": "dns_casefold",
+      "file": "dns_casefold.pcap",
+      "sha256": "fa0d6f4f63cffc24a7e92e9805e0f0825b11f6ade7ab5e935389893190e689f2",
+      "packets": 1,
+      "label": "synthetic_marker",
+      "expected_sids": [
+        9901003
+      ]
+    },
+    {
+      "id": "http_two_markers",
+      "file": "http_two_markers.pcap",
+      "sha256": "b7680c97bde7878eba4ca11f1ef78e4c9d2bc94debcb504edc444fe88b6b3801",
+      "packets": 10,
+      "label": "synthetic_marker",
+      "expected_sids": [
+        9901001,
+        9901002
+      ]
+    }
+  ]
+}

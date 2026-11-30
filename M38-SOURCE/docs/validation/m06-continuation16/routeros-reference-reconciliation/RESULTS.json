@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "result": "STATIC_REFERENCE_RECONCILIATION_PASS",
+  "recorded_at_utc": "2026-11-25T17:50:14.941541+00:00",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/b970c68c70bb/recovered-reference/install-image-7.24.img",
+      "bytes": 134217728,
+      "sha256": "7f8fee513d4572e11ee8427d517e01ee81272c7daadf7bfd62a50648e4f5abaa"
+    },
+    {
+      "path": "/workspace/scratch/b970c68c70bb/recovered-reference/routeros-7.24 (1).npk",
+      "bytes": 20709974,
+      "sha256": "f9547619cf5351e130061833a023ff3f18950522ed4d18a7fc8f06b07acf1df2"
+    },
+    {
+      "path": "/workspace/scratch/b970c68c70bb/recovered-reference/routeros-7.24 (1)(1).npk",
+      "bytes": 20709974,
+      "sha256": "f9547619cf5351e130061833a023ff3f18950522ed4d18a7fc8f06b07acf1df2"
+    }
+  ],
+  "inputs_unchanged": true,
+  "inspector": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/routeros-reference-reconciliation/reconcile-reference.py",
+    "bytes": 20532,
+    "sha256": "94be14638f89a4a5b2ac3b1665a7414b796929ae3ec0b04524c00cfe46bde8c0"
+  },
+  "existing_metadata_reader": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/scripts/inspect-npk.py",
+    "bytes": 17825,
+    "sha256": "94a7ae2d2458c49441f34dccd4b7c146037e2cdb891c9ec535505fa848875c45"
+  },
+  "mtools": {
+    "mdir": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/mtools",
+      "bytes": 214336,
+      "sha256": "0fcd90361bb5077f1289342f6e7713f98269847dbda25d6f1657018f42c53e85"
+    },
+    "mcopy": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/mtools",
+      "bytes": 214336,
+      "sha256": "0fcd90361bb5077f1289342f6e7713f98269847dbda25d6f1657018f42c53e85"
+    }
+  },
+  "image_live_file_count": 23,
+  "image_live_directory_count": 2,
+  "image_package_count": 15,
+  "distinct_package_sha256_count": 15,
+  "external_npk_count": 2,
+  "external_distinct_package_count": 1,
+  "additional_package_contents_beyond_external_system": 14,
+  "filesystem_entry_count_sum_not_union": 4588,
+  "entry_kinds_sum_not_union": {
+    "directory": 672,
+    "file": 3449,
+    "symlink": 467
+  },
+  "regular_file_bytes_hashed": 136688608,
+  "program_metadata_entries": 1381,
+  "system_image_external_full_stream_equal": true,
+  "system_historical_filesystem_metadata_equal": true,
+  "bounds": {
+    "npk_bytes": 67108864,
+    "individual_file_decoded_bytes": 33554432,
+    "per_package_file_decoded_bytes": 134217728,
+    "aggregate_file_decoded_bytes": 268435456
+  },
+  "limits": {
+    "vendor_code_executed": false,
+    "vendor_code_imported": false,
+    "filesystem_mounted": false,
+    "decoded_vendor_files_saved": false,
+    "symlink_targets_followed": false,
+    "vendor_signatures_authenticated": false,
+    "runtime_features_qualified": false
+  }
+}

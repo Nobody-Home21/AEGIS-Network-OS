@@ -1,0 +1,48 @@
+{
+  "result": "PASS_SCOPED_INDEPENDENT_REVIEW",
+  "reviewed_receipt_sha256": "c0165aeb4112460182872dbc6ea381f478551c0a177aba1f1b10d02180ee1956",
+  "input_records_rehashed": 9,
+  "registered_methods_independently_executed": 18,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/test-update-lifecycle.py"
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "4fed1ebde1bc244d99116bdf8d97ddbc02035586a7143e597821df5ab1065f03",
+  "original_check_asts_unchanged": 34,
+  "original_helper_asts_unchanged": [
+    "read_identity",
+    "read_root_identity",
+    "validate_identity",
+    "repack_identity",
+    "candidate_identities",
+    "stop",
+    "authenticated",
+    "request",
+    "call",
+    "upload",
+    "wan_blocked"
+  ],
+  "backup_format_source_binding": {
+    "src/backup.rs": "2d3ab9a646d16a709ebc9adf2f303899ce9f8dac8c6be84b40eacffd6e2f1be8",
+    "src/updates.rs": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c",
+    "appliance/buildroot/board/x86_64/overlay/etc/aegis/release.json": "7c70e29948e1bab87546af72c532d91c8adf3f7cecf6db56fd98e5c35f39954e"
+  },
+  "findings": [
+    "Exact stored value and removed marker are observed through authenticated API exports, never direct-bank access.",
+    "Only selected provider entry bytes are decoded from hexadecimal; its digest and exact registry revision are checked before comparison.",
+    "The entire42-byte header is GCM AAD; KDF iteration count is pinned and bounded before derivation.",
+    "Invalid archive and metadata errors are fixed messages without submitted values.",
+    "Ticket deletion runs in finally on malformed chunk handling and uses only this export ticket.",
+    "Restore-source saved bytes are verified before restore; restart/activation/disk-only boot/rollback call the same exact-value observer.",
+    "All original34 lifecycle check-call ASTs and11 baseline helper ASTs remain unchanged.",
+    "Registered controls are synthetic; actualproduct API, cipher compatibility and native persistence remain pendingimage11."
+  ],
+  "prior_review_harness_attempt": {
+    "exit": 1,
+    "reason": "A review assertion incorrectly expected literal state_schema:4 in backup.rs. Source correctly obtains it through Release::current in updates.rs; the corrected review traces that indirection and the release JSON. No product test was run by that attempt."
+  },
+  "scope": "Read-only source/contract review and synthetic host controls; no native persistence or external-provider inference result."
+}

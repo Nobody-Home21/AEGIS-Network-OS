@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+    "diagnostic_iso": "2fb01b41ef8b5c06c0f00597b1c0edee6dc5e5d7ee1d7fafb4c55b6dac96d4b5",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "passed": true,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "fixture_script": "utm-tls-identity.sh",
+  "network_mode": "no virtual network interfaces",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06.1",
+    "root": "af1fbb331b6317a375f24632d01fbb2f0fd94fd5b50cd26bb6e5316b31e4dc17"
+  },
+  "outcome": {
+    "exit": "0",
+    "bytes": "10275",
+    "digest": "afb932214c2e1c7cda14a9826f8bb9069fdd36639209a680f4c5cb07b8083dd5"
+  },
+  "compressed_log": {
+    "bytes": "1939",
+    "digest": "9bf5a7a763b3962a10b94093d4fcc243c9046baf59b9152274da1b00e98c50f2"
+  },
+  "guest_log_sha256": "afb932214c2e1c7cda14a9826f8bb9069fdd36639209a680f4c5cb07b8083dd5",
+  "guest_log": "utm-tls-identity-run1.guest.log",
+  "inputs_unchanged": true
+}

@@ -1,0 +1,100 @@
+{
+  "busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+  "hook_sha256": "6b7aace011a70d18dc62bf5b41077fee847305e111a99d4010f8c84b8508f976",
+  "passed": 23,
+  "checks": [
+    {
+      "test": "DHCP LAN host with dotted mask",
+      "result": "PASS"
+    },
+    {
+      "test": "DHCP WAN host with numeric prefix",
+      "result": "PASS"
+    },
+    {
+      "test": "Fallback LAN host",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject subnet network address",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject subnet broadcast address",
+      "result": "PASS"
+    },
+    {
+      "test": "First /31 peer remains usable",
+      "result": "PASS"
+    },
+    {
+      "test": "Second /31 peer remains usable",
+      "result": "PASS"
+    },
+    {
+      "test": "Host route remains usable",
+      "result": "PASS"
+    },
+    {
+      "test": "Smallest prefix arithmetic",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject 0/8 address",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject loopback address",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject link-local address",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject multicast address",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject reserved high address",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject invalid octet",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject ambiguous leading zero",
+      "result": "PASS"
+    },
+    {
+      "test": "Contiguous non-byte mask",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject noncontiguous mask",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject oversized prefix",
+      "result": "PASS"
+    },
+    {
+      "test": "On-link DHCP gateway",
+      "result": "PASS"
+    },
+    {
+      "test": "Reject off-link DHCP gateway",
+      "result": "PASS"
+    },
+    {
+      "test": "Peer gateway on /31",
+      "result": "PASS"
+    },
+    {
+      "test": "Different host excluded from /32",
+      "result": "PASS"
+    }
+  ],
+  "host_network_operations": false
+}

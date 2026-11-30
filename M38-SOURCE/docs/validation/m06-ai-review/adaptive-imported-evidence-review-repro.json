@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "read-only-integration-review-reproducer",
+  "controller_sha256": "463ff35935dd4ca031a1b653508b4b343cde4fe9877203ddaa92a3317cfa46c8",
+  "lab_only": true,
+  "host_network_configuration_changed": false,
+  "native_packet_enforcement_executed": false,
+  "http_import_accepted": 2,
+  "evidence_sources": [
+    "operator_import"
+  ],
+  "automatic_provider_calls": 1,
+  "explicit_analysis_request_sent": false,
+  "explicit_proposal_request_sent": false,
+  "automatic_status": "active",
+  "provider_id": "diagnostic-local",
+  "action": "block_host",
+  "target": "192.168.50.25",
+  "learned_patterns": 0,
+  "finding": "Fresh operator_import evidence excluded by local/adaptive playbooks is nevertheless admitted by automatic provider inference and the shared action broker."
+}

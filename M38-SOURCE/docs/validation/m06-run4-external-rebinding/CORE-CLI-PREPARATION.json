@@ -1,0 +1,37 @@
+{
+  "actual_run4_inputs": null,
+  "comparison_count": 7,
+  "created_utc": "2026-11-25T16:07:35.384918+00:00",
+  "invocation_options": [
+    "--source-dir",
+    "--source-manifest-sha256",
+    "--controller-sha256",
+    "--output",
+    "--execute"
+  ],
+  "native_execution": false,
+  "original_generator_preserved": {
+    "bytes": 8106,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-composite-generation/generator-as-used.py",
+    "sha256": "268818294bda952fff632b7883f7d00c854cfd5fb47decfb780cf6260ea892ee"
+  },
+  "output": "fresh external directory supplied at execution",
+  "qualified_controller_execution": false,
+  "repository_goldens_written": false,
+  "requires_actual_final_manifest_and_controller": true,
+  "requires_complete_matching_source_pass": true,
+  "result": "PREPARED_SYNTAX_ONLY_NOT_EXECUTED",
+  "retains_complete_byte_comparison": true,
+  "schema_version": 1,
+  "scope": "New read-only comparison utility; every historical result and golden remains unchanged. A mismatch preserves output/diff and refuses PASS.",
+  "script": {
+    "bytes": 7958,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-run4-external-rebinding/compare-core-cli.py",
+    "sha256": "1baaa4e20d50ce41bbf1614d43a436c018ff0400adb441048968b66846de23ac"
+  },
+  "validator": {
+    "bytes": 25030,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+    "sha256": "d284257066f8a190dfac86dda3e06dc4bc193cd556d41b9f9f28c1e1bc6e3d4e"
+  }
+}

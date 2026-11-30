@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "scope": "Exact7.6 source-profile patch application and byte identity only; no native binary or userland build",
+  "checks": [
+    "Unpatched source rejected",
+    "Versioned patch applies with zero fuzz",
+    "Exact corrected source verified",
+    "Same-length modified corrected source rejected"
+  ],
+  "upstream_archive_sha256": "852178fdc37c5b0786a934fc990c7d2fffc82acf19b2284be209b96431d25992",
+  "patch_sha256": "2634f3886e58a4919f1a0f89ad39b9af59c0ef0498a9b87ef475399dbcb08d2e",
+  "patched_source_sha256": "880864ad11e19134f0491726f3ef586dc82eb491318e64dc0fe3150c04d84e0f",
+  "verifier_sha256": "faf508b577350fdbbfff5c8b2feb823ea6fba6ca371a77617a20798584d396f5",
+  "apply_stdout": "patching file src/ssl/support.cc",
+  "upstream_typed_ip_san_support_present": true,
+  "upstream_dns_san_precedence_corrected": true,
+  "raw_openssl_chain_callback_unchanged": true,
+  "generic_acl_name_matcher_unchanged": true,
+  "native_squid_7_6_built": false
+}

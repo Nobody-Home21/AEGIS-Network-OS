@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Host read-only command stubs for actual shell namespace guards; no native traffic qualification",
+  "host_network_operations": false,
+  "capture_sha256": "27decf08c2d35f5de8574e535152c0d249ec1a02db4a4b43e8d461d3794b0059",
+  "capture_source": "candidate7/advanced-pd-run1.guest.log before fixture topology creation",
+  "checks": 132,
+  "scripts": [
+    {
+      "path": "appliance/validation/core-m05-network-selftest.sh",
+      "sha256": "4cb0b49eaec3c0c080c0e360f0161d496ed0494a4830353da6aaafe71010a68e",
+      "cases": [
+        {
+          "case": "captured_all_inert_defaults",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_only",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_tunl0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_gre0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_gretap0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_erspan0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_sit0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_ip6tnl0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_ip6gre0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "generated_permanent_hardware_address_varies",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "empty",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "unknown_device",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "duplicate_lo",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "duplicate_tunnel",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "missing_lo",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "duplicate_index",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "unknown_extra_field",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_0",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_1",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_2",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_3",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_5",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_7",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_8",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_9",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_10",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_11",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_12",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_13",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_14",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_15",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_16",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_17",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_18",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_19",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_20",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_21",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_22",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_23",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_up",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_addresses4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_addresses6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_routes4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_routes6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_tables",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_uid",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_marker",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_self",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_init",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_links",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_up",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_addresses4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_addresses6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_routes4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_routes6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_tables",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_0",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_1",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_2",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_3",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_5",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_7",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        }
+      ]
+    },
+    {
+      "path": "appliance/validation/core-m05-services-selftest.sh",
+      "sha256": "f83111c7bd4294723054d7edfcd191e6470a3a6b3c7e6348b712875827c5ff60",
+      "cases": [
+        {
+          "case": "captured_all_inert_defaults",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_only",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_tunl0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_gre0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_gretap0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_erspan0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_sit0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_ip6tnl0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "loopback_with_ip6gre0@NONE:",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "generated_permanent_hardware_address_varies",
+          "expected": "accept",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "empty",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "unknown_device",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "duplicate_lo",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "duplicate_tunnel",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "missing_lo",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "duplicate_index",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "unknown_extra_field",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_0",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_1",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_2",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_3",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_5",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_7",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_8",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_9",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_10",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_11",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_12",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_13",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_14",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_15",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_16",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_17",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_18",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_19",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_20",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_21",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_22",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "configured_or_type_mutation_23",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_up",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_addresses4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_addresses6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_routes4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_routes6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "nonempty_tables",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_uid",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_marker",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_self",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_init",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_links",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_up",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_addresses4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_addresses6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_routes4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_routes6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "failed_read_tables",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_0",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_1",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_2",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_3",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_4",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_5",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_6",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        },
+        {
+          "case": "identity_refusal_7",
+          "expected": "reject",
+          "passed": true,
+          "only_allowed_read_commands": true
+        }
+      ]
+    }
+  ]
+}

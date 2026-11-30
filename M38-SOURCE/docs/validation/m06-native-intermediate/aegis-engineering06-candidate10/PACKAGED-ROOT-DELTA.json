@@ -1,0 +1,29 @@
+{
+  "scope": "Complete actual SquashFS inode metadata and regular-byte readback, not only builder source paths",
+  "previous_image_sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+  "previous_root_sha256": "af1fbb331b6317a375f24632d01fbb2f0fd94fd5b50cd26bb6e5316b31e4dc17",
+  "new_root_sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+  "added": [
+    "usr/sbin/bridge"
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "path": "usr/sbin",
+      "before": {
+        "mode": "drwxr-xr-x",
+        "owner": "0/0",
+        "size_or_device": "665",
+        "timestamp": "1970-01-01 00:00:00"
+      },
+      "after": {
+        "mode": "drwxr-xr-x",
+        "owner": "0/0",
+        "size_or_device": "679",
+        "timestamp": "1970-01-01 00:00:00"
+      }
+    }
+  ],
+  "previous_entries": 4732,
+  "current_entries": 4733
+}

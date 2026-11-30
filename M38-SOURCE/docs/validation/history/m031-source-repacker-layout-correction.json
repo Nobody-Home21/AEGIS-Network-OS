@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "failure_preserved": true,
+  "original_harness_sha256": "bf52d1829ab4f72f1a53e7f1258c3ef827fa8831db82bfeaba03e3e6d5b7ee98",
+  "revised_harness_sha256": "0a8ff15b513fef9399b3c4a0ee8dbc1528ba10a4f48d75272fbc8f8f16a7df6f",
+  "attempt_result": "REJECTED: strict unrelated payload audit stopped construction",
+  "attempted_changed_regular_files": [
+    "/boot/SHA256SUMS",
+    "/boot/grub/eltorito.img",
+    "/boot/initramfs.gz"
+  ],
+  "unexpected_payload": "/boot/grub/eltorito.img",
+  "boot_info_table_byte_differences": [
+    {
+      "offset": 8,
+      "before": 48,
+      "after": 16
+    },
+    {
+      "offset": 12,
+      "before": 61,
+      "after": 34
+    }
+  ],
+  "boot_info_table_before": [
+    48,
+    61,
+    148314,
+    3524061744
+  ],
+  "boot_info_table_attempt": [
+    16,
+    34,
+    148314,
+    3524061744
+  ],
+  "boot_code_bytes_excluding_table_identical": true,
+  "boot_code_sha256_excluding_table": "29b25fc20acee3779cfa2d6d9d6f23e891736a40d2422f6de4b8ef855f912bcd",
+  "checksum_computed": 3524061744,
+  "both_table_checksums_valid": true,
+  "cause": "The source baseline already uses an emulated xorriso session. Applying the engineering single-session convention moved the GRUB image and PVD; xorriso correctly rewrote its layout table.",
+  "resolution": "Preserve source replay defaults and explicitly retain emulated-session support. No payload-audit exception was added.",
+  "probe_changed_regular_files": [
+    "/boot/SHA256SUMS",
+    "/boot/initramfs.gz"
+  ],
+  "probe_bootloader_bytes_identical": true,
+  "probe_bootloader_lba_unchanged": true,
+  "runtime_approval": false,
+  "final_media": "Final media must be reconstructed by the revised full script and audited separately."
+}

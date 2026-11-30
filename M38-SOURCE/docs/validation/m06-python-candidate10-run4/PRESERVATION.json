@@ -1,0 +1,272 @@
+{
+  "actual_squashfs_metadata_checks": 4,
+  "copied_files": [
+    {
+      "bytes": 15025,
+      "destination": "RESULTS.json",
+      "mode": 420,
+      "sha256": "e2bd18fb425e710d317cdb1bfbd6124bb98803dcfc37e439d311d0b37be933a4",
+      "source": "/tmp/aegis-python-candidate10-run4/RESULTS.json"
+    },
+    {
+      "bytes": 75049,
+      "destination": "inputs-after.json",
+      "mode": 420,
+      "sha256": "9308ab00a7ac51b6a9e16009a648765c36f2f38db8b21318330eee64733e31c7",
+      "source": "/tmp/aegis-python-candidate10-run4/inputs-after.json"
+    },
+    {
+      "bytes": 75049,
+      "destination": "inputs-before.json",
+      "mode": 420,
+      "sha256": "9308ab00a7ac51b6a9e16009a648765c36f2f38db8b21318330eee64733e31c7",
+      "source": "/tmp/aegis-python-candidate10-run4/inputs-before.json"
+    },
+    {
+      "bytes": 37928,
+      "destination": "namespace-guards.json",
+      "mode": 420,
+      "sha256": "b251a38e579375713cb5659c9de568ad24b441047c2775b9f75e5a2f7140b2b4",
+      "source": "/tmp/aegis-python-candidate10-run4/namespace-guards.json"
+    },
+    {
+      "bytes": 391,
+      "destination": "namespace-guards.log",
+      "mode": 420,
+      "sha256": "9cde77f3f1d30e9fe4718a66849da7927ddcfd46ef36a424fd5581e3db1022f5",
+      "source": "/tmp/aegis-python-candidate10-run4/namespace-guards.log"
+    },
+    {
+      "bytes": 1632,
+      "destination": "plan.json",
+      "mode": 420,
+      "sha256": "568cfd732e2d8db02420df1c199b5a1d4fd79aa5da7c4ae52e762cd1c4b9fab8",
+      "source": "/tmp/aegis-python-candidate10-run4/plan.json"
+    },
+    {
+      "bytes": 2054,
+      "destination": "squashfs-ownership/RESULTS.json",
+      "mode": 420,
+      "sha256": "a1439bd92a5afe61db1804f189461496cd55c4c26d70d09c2873df734582766e",
+      "source": "/tmp/aegis-python-candidate10-run4/squashfs-ownership/RESULTS.json"
+    },
+    {
+      "bytes": 1003,
+      "destination": "squashfs-ownership/fixed-root.build.log",
+      "mode": 420,
+      "sha256": "323b7e1ff3021b05f0210d700278a40036db185d8494f944276166c644dc2107",
+      "source": "/tmp/aegis-python-candidate10-run4/squashfs-ownership/fixed-root.build.log"
+    },
+    {
+      "bytes": 389,
+      "destination": "squashfs-ownership/fixed-root.metadata.txt",
+      "mode": 420,
+      "sha256": "c627032eea285195b47dafab3ade839d2818f9ac9a45c20e70576918bc5ce112",
+      "source": "/tmp/aegis-python-candidate10-run4/squashfs-ownership/fixed-root.metadata.txt"
+    },
+    {
+      "bytes": 4096,
+      "destination": "squashfs-ownership/fixed-root.squashfs",
+      "mode": 420,
+      "sha256": "e780695f1a4b0e28f80e57530d8d0f17235b24a2c8649f99f820cb861a722a5b",
+      "source": "/tmp/aegis-python-candidate10-run4/squashfs-ownership/fixed-root.squashfs"
+    },
+    {
+      "bytes": 1043,
+      "destination": "squashfs-ownership/inherited-root-control.build.log",
+      "mode": 420,
+      "sha256": "db0ac824dd9a4e12f7f3475a76e2770e987b9185f1ff5510518ebcde62ff5694",
+      "source": "/tmp/aegis-python-candidate10-run4/squashfs-ownership/inherited-root-control.build.log"
+    },
+    {
+      "bytes": 389,
+      "destination": "squashfs-ownership/inherited-root-control.metadata.txt",
+      "mode": 420,
+      "sha256": "75917e68774f398f5d32dedf88f9bf51c5bb90518bd78365468f07da80f73de3",
+      "source": "/tmp/aegis-python-candidate10-run4/squashfs-ownership/inherited-root-control.metadata.txt"
+    },
+    {
+      "bytes": 4096,
+      "destination": "squashfs-ownership/inherited-root-control.squashfs",
+      "mode": 420,
+      "sha256": "0d35d2124eca56c89b0b61a3405483723132313865efdf3ca441961cf6976da4",
+      "source": "/tmp/aegis-python-candidate10-run4/squashfs-ownership/inherited-root-control.squashfs"
+    },
+    {
+      "bytes": 32,
+      "destination": "squashfs-ownership.log",
+      "mode": 420,
+      "sha256": "f88b8a00e9381fac26068cf6deb0edfec22b9533ca2fa1c386019b47cbc3bd9e",
+      "source": "/tmp/aegis-python-candidate10-run4/squashfs-ownership.log"
+    },
+    {
+      "bytes": 1514,
+      "destination": "test-arp-observations.log",
+      "mode": 420,
+      "sha256": "41f6195e47292c5e51e0c705c653607feec0a08a3f1a7786c3fa325d37829b77",
+      "source": "/tmp/aegis-python-candidate10-run4/test-arp-observations.log"
+    },
+    {
+      "bytes": 1551,
+      "destination": "test-core-image.log",
+      "mode": 420,
+      "sha256": "8a3d60129b5c5c1f05625ba42dfa28b3173fd8e2674f59ec7b5155e51c06df62",
+      "source": "/tmp/aegis-python-candidate10-run4/test-core-image.log"
+    },
+    {
+      "bytes": 1762,
+      "destination": "test-core-services-stop.log",
+      "mode": 420,
+      "sha256": "358ec801e2192705bbcca405d39e510086ab4cc7fd60c083a4bebccc3878bc38",
+      "source": "/tmp/aegis-python-candidate10-run4/test-core-services-stop.log"
+    },
+    {
+      "bytes": 615,
+      "destination": "test-detection-stats.log",
+      "mode": 420,
+      "sha256": "a10c839464e7e8eefa700adc23e416169f4851e8ec1a9ac4a153b2f037256537",
+      "source": "/tmp/aegis-python-candidate10-run4/test-detection-stats.log"
+    },
+    {
+      "bytes": 559,
+      "destination": "test-diagnostic-console.log",
+      "mode": 420,
+      "sha256": "81a14839f6dfd51559b91859fa44cacb50b2cf02c09536654d236cc7c2b3bbde",
+      "source": "/tmp/aegis-python-candidate10-run4/test-diagnostic-console.log"
+    },
+    {
+      "bytes": 1075,
+      "destination": "test-installer-credentials.log",
+      "mode": 420,
+      "sha256": "e76a42e1e40728a6deedd9212cac47437c45861a96eb296e303535f11d6c8114",
+      "source": "/tmp/aegis-python-candidate10-run4/test-installer-credentials.log"
+    },
+    {
+      "bytes": 712,
+      "destination": "test-installer-ssh.log",
+      "mode": 420,
+      "sha256": "f928a55167fef059c82b31fedcf9b2f7e2d85f65ad1cbbaa0495e738b99340c4",
+      "source": "/tmp/aegis-python-candidate10-run4/test-installer-ssh.log"
+    },
+    {
+      "bytes": 1556,
+      "destination": "test-milestone-image.log",
+      "mode": 420,
+      "sha256": "3190b51509f000473528669bb1f7fc4aa2844a8ea847fedee42ece73647f845d",
+      "source": "/tmp/aegis-python-candidate10-run4/test-milestone-image.log"
+    },
+    {
+      "bytes": 410,
+      "destination": "test-native-squid-override.log",
+      "mode": 420,
+      "sha256": "e5c4e535a47a416db2139ec0c47384b3ed472ea5c08490f9154f8162c6e57894",
+      "source": "/tmp/aegis-python-candidate10-run4/test-native-squid-override.log"
+    },
+    {
+      "bytes": 2559,
+      "destination": "test-network-announcements.log",
+      "mode": 420,
+      "sha256": "281b59bab1589ff2434c469288ba21ad08fc13b73aaa17b5693011b3c4a7023f",
+      "source": "/tmp/aegis-python-candidate10-run4/test-network-announcements.log"
+    },
+    {
+      "bytes": 2277,
+      "destination": "test-pack-update.log",
+      "mode": 420,
+      "sha256": "ffd7583c119e76d6207206ea36094d557609aaf3ca83bd844ab082385e10cf32",
+      "source": "/tmp/aegis-python-candidate10-run4/test-pack-update.log"
+    },
+    {
+      "bytes": 1276,
+      "destination": "test-qualify-source.log",
+      "mode": 420,
+      "sha256": "6164c3f45799cce02bd48d0c3b7bcdac669178ce1660b8de685d34929d398a51",
+      "source": "/tmp/aegis-python-candidate10-run4/test-qualify-source.log"
+    },
+    {
+      "bytes": 1512,
+      "destination": "test-services-ipv6-probe.log",
+      "mode": 420,
+      "sha256": "8edb37150e7fa1bd59ea6cb72df4d83820c0c3e25a9b1e644d3ca2d36885b068",
+      "source": "/tmp/aegis-python-candidate10-run4/test-services-ipv6-probe.log"
+    },
+    {
+      "bytes": 744,
+      "destination": "test-services-readiness.log",
+      "mode": 420,
+      "sha256": "95be045604852f0ab958ec391ae8a873cdb7127fd44b90b4e4f97e717ec285e5",
+      "source": "/tmp/aegis-python-candidate10-run4/test-services-readiness.log"
+    },
+    {
+      "bytes": 1268,
+      "destination": "test-services-resolver.log",
+      "mode": 420,
+      "sha256": "660d2b7acd73ec8bcf32734dfd1ff97de187e3d3c59491498ea0ae77c9ee19ae",
+      "source": "/tmp/aegis-python-candidate10-run4/test-services-resolver.log"
+    },
+    {
+      "bytes": 1048,
+      "destination": "test-squid-support.log",
+      "mode": 420,
+      "sha256": "9196e330b17e4f07b88d6c518f7e3200ec6d4300fac7a2e17883099ebbeb91b9",
+      "source": "/tmp/aegis-python-candidate10-run4/test-squid-support.log"
+    },
+    {
+      "bytes": 3386,
+      "destination": "test-update-lifecycle.log",
+      "mode": 420,
+      "sha256": "9dc7d7d1f78c1a881bcfe275182d4b484931b732ac0b550380a1e0d2b265c886",
+      "source": "/tmp/aegis-python-candidate10-run4/test-update-lifecycle.log"
+    },
+    {
+      "bytes": 9444,
+      "destination": "runner-as-used.py",
+      "mode": 420,
+      "sha256": "754fe7b5a75dd0523f018f1d2cb04547fb217abf6a4c12fa77875bc1def9f899",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-python-candidate10/run-final-python-regressions.py"
+    },
+    {
+      "bytes": 82075,
+      "destination": "frozen-inputs.json",
+      "mode": 420,
+      "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea",
+      "source": "/tmp/aegis-source-candidate10-run4/frozen-inputs.json"
+    },
+    {
+      "bytes": 2011,
+      "destination": "driver.log",
+      "mode": 420,
+      "sha256": "1e56194e97e58cee96eae67d5e2f0ea7c837f435f7a94c8b767921dd6e305bbf",
+      "source": "/tmp/aegis-python-candidate10-run4.driver.log"
+    }
+  ],
+  "full_byte_mode_readback": true,
+  "historical_run3_records_modified": false,
+  "namespace_guard_cases": 219,
+  "native_or_full_source_pass_inferred": false,
+  "original_result": {
+    "bytes": 15025,
+    "mode": 420,
+    "path": "/tmp/aegis-python-candidate10-run4/RESULTS.json",
+    "sha256": "e2bd18fb425e710d317cdb1bfbd6124bb98803dcfc37e439d311d0b37be933a4"
+  },
+  "preserved_at": "2026-11-25T16:09:33.143748+00:00",
+  "registered_methods": 138,
+  "result": "PASS",
+  "runner": {
+    "bytes": 9444,
+    "mode": 420,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-python-candidate10/run-final-python-regressions.py",
+    "sha256": "754fe7b5a75dd0523f018f1d2cb04547fb217abf6a4c12fa77875bc1def9f899"
+  },
+  "schema_version": 1,
+  "scope": "Exact public matching Python run4 evidence and executable runner preservation; no guest, controller, Cargo or native network execution.",
+  "source_inputs_rechecked_unchanged": 343,
+  "source_manifest": {
+    "bytes": 82075,
+    "mode": 420,
+    "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.json",
+    "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea"
+  },
+  "source_originals_unchanged": true
+}

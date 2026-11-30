@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T13:12:40.127992+00:00",
+  "result": "FAIL",
+  "case": "guest_utm_product_supervisor_gate",
+  "seconds": 109.04,
+  "native_exit": 101,
+  "input_identities": {
+    "appliance_iso": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+    "diagnostic_iso": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "rootfs_sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+  "inputs_unchanged": true,
+  "observations": {
+    "state": {
+      "generation": 4,
+      "policy_revision": 3,
+      "utm_enabled": true,
+      "pending_policy": null
+    },
+    "numeric_pid_observations": {
+      "controller": 600,
+      "supervisor": 573,
+      "web": 626,
+      "same_initial_and_final_numeric_pids": true,
+      "birth_identity_not_recorded_by_initial_pid_file_probe": true
+    },
+    "exact_current_pid_readiness_exit": 0,
+    "policy_stage_commit_timestamp": 1795611939,
+    "policy_confirm_commit_timestamp": 1795611939,
+    "initial_proxy_listener": "192.168.0.240:41359",
+    "cache_log_sequence": [
+      "13:05:38 accepting",
+      "13:05:39 reconfiguring and closing",
+      "13:05:39 accepting again"
+    ],
+    "failed_operation": "First proxied clean HTTPS fetch after successful stage and confirmation",
+    "failure": "TCP connection refused while creating the proxy tunnel",
+    "clamd": "Loaded3628229signatures and opened socket; no clean first-object delivery established by this case",
+    "freshclam": "External updater DNS failure is visible in the isolated guest and is not a signature-delivery qualification."
+  },
+  "source_path": {
+    "extensions::transition": "utm::apply waits initial endpoints; transition then calls sync_actions with reload=true whenever UTM is enabled.",
+    "utm::sync_actions": "Writes containment files and unconditionally sends owned SIGHUP; there is no post-reconfigure listener readiness wait in this function.",
+    "Runtime::confirm_policy": "commits network=false; the observed HUP is consistent with the preceding stage transition, not a second confirmation apply.",
+    "attribution_limit": "This establishes an observed asynchronous listener-reconfiguration boundary. It does not prove a daemon crash or failed policy commit, and does not retroactively assign the original run1 reset to the same cause."
+  },
+  "audit_scope": "Bounded authenticated guest-exported public projections; full audit-chain cryptographic verification was not performed by the wrapper.",
+  "unreached": [
+    "Successful initial scanned LAN request",
+    "Actual S40 restart",
+    "Guarded restart initialization interval",
+    "Post-restart native service/client recovery",
+    "TLS-disabled CONNECT management-boundary assertion"
+  ],
+  "public_evidence": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-r5-run2-failed/NATIVE-RESULT.json",
+      "bytes": 3342,
+      "sha256": "b128b780b90d28c48436c1f4e82772a7640dc124961fa079690f65e5e04d59b6"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-r5-run2-failed/native.guest.log",
+      "bytes": 10732,
+      "sha256": "6f1bdda467b465f46e92a8a5c8284db8eb4ea7f3c77029a9ecad2b988c650109"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-r5-run2-failed/DIAGNOSTIC-MANIFEST.json",
+      "bytes": 3094,
+      "sha256": "674d85f36eb12a7b2c59551654f0bd4d1606b5a637c301ac0c42ce8c46a6c92d"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-r5-run2-failed/DIAGNOSTIC-LINEAGE.json",
+      "bytes": 2604,
+      "sha256": "996d853bf5b2f18f0aed570976df827e93c3b027ec10bb2439723de3d806386b"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-r5-run2-failed/utm-supervisor.sh",
+      "bytes": 12793,
+      "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5"
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/extensions.rs",
+      "bytes": 28407,
+      "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/utm.rs",
+      "bytes": 142756,
+      "sha256": "fcc5209c8b7c25ca739ffed2b19e677cffe3cd83b46c7623f7ea97eaf03bf708"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/runtime.rs",
+      "bytes": 93989,
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_utm.rs",
+      "bytes": 111309,
+      "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+    }
+  ],
+  "counts_added_to_source_591": false
+}

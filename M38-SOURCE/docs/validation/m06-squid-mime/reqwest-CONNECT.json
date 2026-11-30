@@ -1,0 +1,10 @@
+{
+  "package": "reqwest",
+  "version": "0.12.28",
+  "path": "src/connect.rs",
+  "source_sha256": "cbe71704db6ea7ca1c83e7753c90aa9ff60a80f8d8c8ec2e795db054534caa42",
+  "source_bytes": 69982,
+  "excerpt_line_start": 791,
+  "excerpt_line_end": 889,
+  "finding": "Both HTTPS CONNECT paths return tls_info:false, so successful verified proxied responses lack peer-certificate response extensions. Diagnostic observation must use an independent strict native TLS verifier; product dependency is unchanged."
+}

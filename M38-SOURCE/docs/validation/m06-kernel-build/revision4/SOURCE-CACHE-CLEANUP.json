@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "purpose": "Remove a fully verified reproducible extracted source cache after final patched kernel and native packet proof",
+  "deleted_cache": "/tmp/aegis-kernel06-complete-r2/linux-6.12.117",
+  "source_archive": "/workspace/scratch/3f2eeb6a9ba3/aegis-kernel06/linux-6.12.117.tar.xz",
+  "source_archive_sha256": "74e99aa5e60e242e0a165fed8cb2ea0d054bf7a401f01861d403d75733456613",
+  "patch_catalog_sha256": "8e20ea85b296625f9fb988216370b9ed996884be0dd64509517317f0941bc824",
+  "source_patches": [
+    {
+      "path": "appliance/buildroot/patches/linux/0001-aegis-rtnetlink-apply-alias-during-newlink.patch",
+      "sha256": "7ae0ff57a1227e69c7daac36af52975a68149974385220d69314d1a342d1a292",
+      "kind": "aegis-local-behavior-patch",
+      "upstream_backport": false,
+      "files": {
+        "net/core/rtnetlink.c": {
+          "upstream_sha256": "b3742c0a847093638dfb7aff326c3f98513199d028696b50a2a04dd3c64332bc",
+          "patched_sha256": "5778f7d1881720e28d9b5771a858c29fc4ae5ab8cee21c33cccfa1e3064c0fad"
+        }
+      }
+    }
+  ],
+  "regular_files_verified": 86653,
+  "symbolic_links_verified": 62,
+  "symlink_comparison": "normalized relative text plus resolved target confined to the source tree; matches tarfile data-filter normalization",
+  "regular_bytes": 1488937377,
+  "allocated_regular_bytes": 1695154176,
+  "verified_file_ledger_sha256": "19dd77f31adf16e94a2317d2b84d9412d42774ed4c1950ecb3074fb0d4f349b3",
+  "extra_paths": 0,
+  "retained_kernel_sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+  "retained_configuration_sha256": "409deaf1cef577f16c6785c422d962f7b19a2ee13bc0b5dbee60ca082e80e8dd",
+  "retained_completed_manifest_sha256": "3b23459c0c57d329cd7e9776e4fd95ae9174e33de190563bab36943864cd883c",
+  "reconstruction": [
+    "Extract the exact retained Linux archive into a new dedicated directory.",
+    "Run appliance/buildroot/board/x86_64/verify-kernel-patches.py with --source-dir pointing to linux-6.12.117, --mode apply and a new verification receipt.",
+    "Use build-kernel06.py without --resume for a full fresh rebuild; the removed extraction is not an incremental source tree."
+  ],
+  "removal_completed": true
+}

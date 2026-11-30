@@ -1,0 +1,738 @@
+{
+  "cases": [
+    {
+      "case": "eve-lifecycle-probes-long",
+      "client_runtime": "separate current-thread",
+      "credential_logged": false,
+      "eve_background_enabled": true,
+      "held_connection_resets": 0,
+      "held_health_deadlines": 33,
+      "held_health_ok": 0,
+      "held_health_transport_errors": 0,
+      "hold_released_ms": 170012,
+      "lifecycle_style_probes": true,
+      "live_enforcement": false,
+      "observations": [
+        {
+          "credential_logged": false,
+          "elapsed_ms": 150,
+          "exact_pid_checked": true,
+          "expected_health_identity": true,
+          "operation": "Health",
+          "outcome": "response",
+          "outer_deadline_ms": 2000,
+          "phase": "baseline",
+          "started_ms": 22,
+          "status": 200
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 41,
+          "exact_pid_checked": false,
+          "live_enforcement": false,
+          "operation": "Status",
+          "outcome": "response",
+          "outer_deadline_ms": 2000,
+          "phase": "baseline",
+          "started_ms": 176,
+          "status": 200
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 4
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 2007
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 5005
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 7008
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 10005
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 12007
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 15006
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2021,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 17007
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 20062
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 22064
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 25062
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 27064
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 30062
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 32065
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 35062
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 37064
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 40063
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 42065
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 45063
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 47065
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 50064
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 52067
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 55064
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2003,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 57067
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2007,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 60071
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 62079
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 65071
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 67074
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 70071
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 72074
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2000,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 75072
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 77073
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 80072
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 82074
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 85072
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 87074
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 90073
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 92076
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 95074
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 97076
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2004,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 100074
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 102078
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 105074
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2005,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 107077
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2004,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 110079
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2003,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 112084
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 115079
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2003,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 117082
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2006,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 120089
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2003,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 122095
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 125088
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2003,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 127091
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2003,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 130089
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2005,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 132092
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2004,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 135089
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 137094
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2003,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 140090
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 142093
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 145090
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2006,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 147092
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2001,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 150091
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 152093
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2003,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 155091
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 157095
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2006,
+          "exact_pid_checked": false,
+          "operation": "Status",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 160092
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2002,
+          "exact_pid_checked": false,
+          "operation": "Health",
+          "outcome": "client_deadline",
+          "outer_deadline_ms": 2000,
+          "phase": "lock_held",
+          "started_ms": 162098
+        },
+        {
+          "confirmed": true,
+          "credential_logged": false,
+          "elapsed_ms": 125,
+          "exact_pid_checked": false,
+          "operation": "ConfirmPolicy",
+          "outcome": "response",
+          "outer_deadline_ms": 155000,
+          "phase": "after_release",
+          "started_ms": 170080,
+          "status": 200
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 12,
+          "exact_pid_checked": true,
+          "expected_health_identity": true,
+          "operation": "Health",
+          "outcome": "response",
+          "outer_deadline_ms": 2000,
+          "phase": "after_release",
+          "started_ms": 170206,
+          "status": 200
+        }
+      ],
+      "post_release_confirmed": true,
+      "post_release_exact_pid_health": true,
+      "server_async_workers": 2,
+      "server_connection_slots": 8,
+      "source_deadlines_modified": false,
+      "temporary_state_removed": true
+    }
+  ],
+  "kind": "scratch-qualified-rlib-control-starvation-reproducer-long",
+  "live_networking_or_appliance_state": false,
+  "product_source_edited": false,
+  "production_or_qa_credentials_read": false,
+  "schema_version": 1
+}

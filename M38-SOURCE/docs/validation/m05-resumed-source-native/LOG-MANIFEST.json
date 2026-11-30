@@ -1,0 +1,36 @@
+{
+  "source_gate": "source-20261125T052400Z-e06e6a",
+  "logs": [
+    {
+      "file": "native-services.log",
+      "bytes": 9500,
+      "sha256": "6e2d8e6464ee4abb79c411ea8fb3290dd3f4ab9d0ded84a3a342392e3874f28b",
+      "already_sanitized_by_gate": true
+    },
+    {
+      "file": "core-network.log",
+      "bytes": 18374,
+      "sha256": "4adaaa1ca83d1d38f0dcba473e03c51a71aeffd04a22f760728a667f05415267",
+      "already_sanitized_by_gate": true
+    },
+    {
+      "file": "core-services.log",
+      "bytes": 8546,
+      "sha256": "45880262e9450253738725fd6cc2559a86716c66983e0a5142706b9831f81cb1",
+      "already_sanitized_by_gate": true
+    },
+    {
+      "file": "core-inspection.log",
+      "bytes": 4357,
+      "sha256": "454c999fb8c7864b2114e7b537f2744863aaa120d1479f563a59221255dc2ff3",
+      "already_sanitized_by_gate": true
+    },
+    {
+      "file": "product-dns-peer.log",
+      "bytes": 491,
+      "sha256": "5ffcbdf769f3202955a2fffaa9adc366f32d2aa2b36acba5f13f3b7e63b4478f",
+      "already_sanitized_by_gate": true
+    }
+  ],
+  "private_packet_capture_included": false
+}

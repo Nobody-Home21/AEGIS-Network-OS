@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NOT_EXECUTED",
+  "recorded_at": "2026-11-25T13:43:10.673074+00:00",
+  "fresh_output": "/tmp/aegis-engineering06-candidate11",
+  "reason": "The measured workspace capacity would leave insufficient margin for expanded staging, immutable root, kernel and ISO; the fresh temporary output is approved and the existing wrapper accepts it without source changes.",
+  "current_capacity_observation": {
+    "workspace": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3",
+      "available_bytes": 433696768
+    },
+    "tmp": {
+      "path": "/tmp",
+      "available_bytes": 2084605952
+    }
+  },
+  "planning_estimates_not_measured_new_build": {
+    "output_steady_bytes_approximate": 420000000,
+    "iso_temporary_tree_bytes_approximate": 115000000,
+    "expanded_root_bytes_approximate": 205000000
+  },
+  "builder": {
+    "path": "docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+    "sha256": "46cca6b5d8597d269a8153f9691053f0259da2234df403cfba6baa7c6bcc7c13"
+  },
+  "execution_requirements": [
+    "Final fresh source10 run2 complete release-profile PASS, exact final frozen manifest and controller receipt",
+    "Matching final Python result and source-input readback",
+    "Fresh resource check after source diagnostics preservation and coordinated build-cache reclamation",
+    "No parallel guest or heavyweight build",
+    "Full packaged root inventory comparison and exact preserved kernel/native closure"
+  ],
+  "source_run1_disposition": "Scoped frozen Rust/Python/DOM outcomes retained separately; image11 must not use source10-run1 after the pending DOM test-only correction.",
+  "queue": [
+    "Complete final source and Python/DOM gates",
+    "Build/read back image11 and preserve expanded root",
+    "Run fresh product-supervisor diagnostic first on its exact medium",
+    "Derive fresh public-only QA11 base600/601/602 during an explicit guest-idle interval",
+    "Complete separately bound final native and BIOS/UEFI installed/QA lifecycle gates"
+  ],
+  "safety_scope": [
+    "No source change, image assembly, signing operation or guest launch was performed by this preparation",
+    "Private signing material remains outside all output artifacts and media",
+    "All original image10 failures and unfinished historical QA10 preparation remain preserved"
+  ]
+}

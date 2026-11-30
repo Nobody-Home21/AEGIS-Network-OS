@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-local-kernel-patches",
+  "catalog_sha256": "8e20ea85b296625f9fb988216370b9ed996884be0dd64509517317f0941bc824",
+  "upstream_version": "6.12.117",
+  "source_archive_sha256": "74e99aa5e60e242e0a165fed8cb2ea0d054bf7a401f01861d403d75733456613",
+  "kernel_localversion": "-aegis06.1",
+  "patches": [
+    {
+      "path": "appliance/buildroot/patches/linux/0001-aegis-rtnetlink-apply-alias-during-newlink.patch",
+      "sha256": "7ae0ff57a1227e69c7daac36af52975a68149974385220d69314d1a342d1a292",
+      "kind": "aegis-local-behavior-patch",
+      "upstream_backport": false,
+      "files": {
+        "net/core/rtnetlink.c": {
+          "upstream_sha256": "b3742c0a847093638dfb7aff326c3f98513199d028696b50a2a04dd3c64332bc",
+          "patched_sha256": "5778f7d1881720e28d9b5771a858c29fc4ae5ab8cee21c33cccfa1e3064c0fad"
+        }
+      }
+    }
+  ],
+  "exact_patched_sources_verified": true,
+  "upstream_backport_claimed": false,
+  "runtime_qualified": false
+}

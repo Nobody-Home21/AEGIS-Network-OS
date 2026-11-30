@@ -1,0 +1,13 @@
+#!/bin/sh
+# Retained as a discoverable compatibility entry; no enrollment is needed.
+set -eu
+if [ "${1:-}" = --help ] || [ "$#" = 0 ]; then
+    echo 'AEGIS configures physical interfaces automatically at first boot.'
+    echo 'NIC0 is WAN and NIC1 is LAN; a single NIC is LAN.'
+    echo 'Use the web console Network page to rename, enable, address or assign roles.'
+    echo 'Use aegis-console-info to display the current management address.'
+    exit 0
+fi
+echo 'The old two-argument enrollment file is no longer authoritative.' >&2
+echo 'Use Network settings in the web console; changes include timed rollback.' >&2
+exit 2

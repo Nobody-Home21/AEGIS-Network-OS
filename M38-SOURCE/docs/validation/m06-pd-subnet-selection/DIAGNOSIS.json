@@ -1,0 +1,10 @@
+{
+  "scope": "Diagnostic-only Kea local IPv6 subnet selection correction; no Aegis production change",
+  "failure_log_sha256": "ad941d52be11c583439799c07a6db6e7ec664fada0bda55f2514f50b684ee67d",
+  "source_before_sha256": "23b457b4875c271a9cfa05a7ac3e4a3ab8a422a3fd17afe34c3db4a387718c99",
+  "source_after_sha256": "56fda83208252ad167c2789ec2ddff72605ceaf2754c8210d870d844be137c71",
+  "reference": "https://kea.readthedocs.io/en/kea-2.6.3/arm/dhcp6-srv.html#ipv6-subnet-selection",
+  "observed": "Kea received dhcpcd link-local SOLICIT on pwan and sent6 real link-local ADVERTISEs with no-subnet status; dhcpcd received and reported those status messages.",
+  "change": "Bind the existing diagnostic subnet6 allocation entry to interface pwan; sockets, address/prefix pools, client settings and success assertions unchanged.",
+  "native_result_after_change": "not_run"
+}

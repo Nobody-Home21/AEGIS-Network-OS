@@ -1,0 +1,69 @@
+{
+  "added_ordinary_parser_tests": [
+    "recursive_dns_options_require_complete_live_router_advertisements",
+    "advertised_local_dns_reply_requires_question_owner_and_exact_answer"
+  ],
+  "before": {
+    "bytes": 104569,
+    "path": "/tmp/aegis-native-ipv6-dns-proposal/before-native_advanced_services.rs",
+    "sha256": "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05"
+  },
+  "bounds": {
+    "additional_native_ignored_cases": 0,
+    "information_reply": "existing four sends/twelve seconds/4097-byte sentinel/64 datagrams",
+    "local_dns": "three UDP queries/six seconds/250ms receive/513-byte sentinel; connected actual link-local target, exact transaction/question/owner/class/A answer; no upstream query",
+    "native_processes": "reuse existing Fixture-owned DNS/DHCPv6 startup/stop/drop and product-compiled firewall; distinct process and socket inventories",
+    "ra_dns": "four solicitations/eight seconds/250ms receive/4097-byte sentinel/128 packets; strict option bounds and positive RDNSS lifetime"
+  },
+  "existing_information_parser_controls_extended": [
+    "empty expected DNS requires option23 absent, never an empty option",
+    "existing explicit DNS value and all identity/no-IA controls retained"
+  ],
+  "format": {
+    "arguments": [
+      "--edition",
+      "2021",
+      "/tmp/aegis-native-ipv6-dns-proposal/native_advanced_services.rs"
+    ],
+    "exit_code": 0,
+    "program": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustfmt"
+  },
+  "ignored_case_count_after": 1,
+  "ignored_case_count_before": 1,
+  "limits": [
+    "No shared repository source was edited.",
+    "No Cargo, rustc, guest, socket or native protocol test was executed to prepare this proposal.",
+    "S40 UID/argv/install persistence qualification remains a separate external gate.",
+    "The DNS parser intentionally supports only the fixed diagnostic local A answer, not a general DNS resolver."
+  ],
+  "new_native_stages": [
+    "DNS enabled and lan0 listed: actual DHCPv6 option23 and source-bound RA RDNSS equal observed non-tentative LAN link-local, then actual local DNS A query to that advertised scoped address",
+    "DNS disabled but lan0 retained: correlated live DHCPv6 reply contains no option23; source-bound live RA retains stateless flags/autonomous prefix but contains no RDNSS",
+    "DNS enabled on ospf0 only: same absent option23/RDNSS controls on lan0 while separate DNS and IPv6 engines stay live"
+  ],
+  "observed_at": "2026-11-25T15:58:48.977184+00:00",
+  "original_family_function_byte_identical": true,
+  "patch": {
+    "bytes": 21177,
+    "path": "/tmp/aegis-native-ipv6-dns-proposal/proposed.diff",
+    "sha256": "664637fa0b4814b83d8a36b3530319b51316fca3d6b109cf6c62281fe8ea0f31"
+  },
+  "preserved_eight_family_stages": [
+    "families-both",
+    "families-v4-disabled",
+    "families-v6-disabled",
+    "families-dhcpv6-without-ra",
+    "families-stateless-without-ra",
+    "families-ra-only",
+    "families-disabled",
+    "families-restored"
+  ],
+  "proposed": {
+    "bytes": 122450,
+    "path": "/tmp/aegis-native-ipv6-dns-proposal/native_advanced_services.rs",
+    "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37"
+  },
+  "repository_file_unchanged": true,
+  "result": "PROPOSED_SCRATCH_ONLY_FORMATTED_NOT_COMPILED_OR_NATIVE_TESTED",
+  "schema_version": 1
+}

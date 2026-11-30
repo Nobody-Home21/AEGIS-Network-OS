@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "Exact qualified controller compiler in private lab state; no host nft apply or guest readback",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "compiled_sha256": "23ff71c1589dcd8805b61f11c1d90db938b1ab1fefbc4eab4473bd7445580633",
+  "one_ipv4_database": true,
+  "ipv6_database": null,
+  "scope_interface": "lan0",
+  "interface_substitution": "High-level product policy rejects reserved lo; using existing default LAN affects only interface match, not single-family comment contract",
+  "origin": "192.0.2.44",
+  "emitted_geo_rules": [
+    "    oifname { \"lan0\" } ip daddr @blocked counter drop comment \"geo:proxy-origin:blocked\""
+  ],
+  "previous_fixture_selector": "geo:proxy-origin:blocked:ipv4",
+  "expected_fixture_selector": "geo:proxy-origin:blocked",
+  "original_guest_readback_available": false,
+  "host_network_changes": false
+}

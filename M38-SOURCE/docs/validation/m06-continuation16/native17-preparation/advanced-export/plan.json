@@ -1,0 +1,249 @@
+{
+  "files": {
+    "conntrackd.conf": "General {\n HashSize 32768\n HashLimit 131072\n LockFile /workspace/scratch/b970c68c70bb/native17/advanced-export/conntrackd.lock\n UNIX {\n Path /workspace/scratch/b970c68c70bb/native17/advanced-export/conntrackd.sock\n Backlog 20\n }\n Syslog on\n Systemd off\n}\nSync {\n Mode FTFW {\n DisableExternalCache Off\n }\n UDP {\n IPv4_address 198.51.100.1\n IPv4_Destination_Address 198.51.100.2\n Port 3780\n Interface dmz0\n Checksum on\n }\n}\n",
+    "dhcpcd.conf": "noipv4\nnoipv6rs\nnohook resolv.conf,hostname,ntp.conf\nallowinterfaces lan0 wan0\ninterface wan0\n ipv6rs\n ia_na 42\n ia_pd 42 lan0/1/64\ninterface lan0\n noipv6rs\n\n",
+    "frr.conf": "frr defaults traditional\nhostname aegis\nlog stdout\nip prefix-list p0_in seq 10 permit 203.0.113.0/24\nip prefix-list p0_in seq 100000 deny 0.0.0.0/0 le 32\nip prefix-list p0_out seq 10 permit 198.51.100.0/24\nip prefix-list p0_out seq 100000 deny 0.0.0.0/0 le 32\nrouter bgp 65001\n bgp router-id 192.0.2.1\n no bgp default ipv4-unicast\n neighbor 192.0.2.2 remote-as 65002\n address-family ipv4 unicast\n  network 198.51.100.0/24\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 prefix-list p0_in in\n  neighbor 192.0.2.2 prefix-list p0_out out\n  neighbor 192.0.2.2 maximum-prefix 100\n exit-address-family\n address-family ipv6 unicast\n exit-address-family\nexit\n\nfrr defaults traditional\nhostname aegis\nlog stdout\ninterface lan0\n ip ospf area 0.0.0.0\n ip ospf cost 10\n ip ospf passive\nexit\nrouter ospf\n ospf router-id 192.0.2.1\nexit\n\nfrr defaults traditional\nhostname aegis\nlog stdout\ninterface lan0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 10\nexit\nrouter ospf6\n ospf6 router-id 192.0.2.1\nexit\n",
+    "keepalived.conf": "global_defs {\n router_id AEGIS\n vrrp_version 3\n enable_script_security\n script_user root\n}\nvrrp_instance AEGIS_HA {\n state BACKUP\n interface wan0\n virtual_router_id 42\n priority 120\n advert_int 1\n nopreempt\n unicast_src_ip 192.0.2.1\n unicast_peer {\n 192.0.2.2\n }\n virtual_ipaddress {\n 192.0.2.254/24\n }\n notify_master \"/usr/bin/aegis advanced-ha-transition --config /workspace/scratch/b970c68c70bb/native17/advanced-export/conntrackd.conf --state master\"\n notify_backup \"/usr/bin/aegis advanced-ha-transition --config /workspace/scratch/b970c68c70bb/native17/advanced-export/conntrackd.conf --state backup\"\n notify_fault \"/usr/bin/aegis advanced-ha-transition --config /workspace/scratch/b970c68c70bb/native17/advanced-export/conntrackd.conf --state fault\"\n}\n",
+    "routing/bgpd.conf": "frr defaults traditional\nhostname aegis\nlog stdout\nip prefix-list p0_in seq 10 permit 203.0.113.0/24\nip prefix-list p0_in seq 100000 deny 0.0.0.0/0 le 32\nip prefix-list p0_out seq 10 permit 198.51.100.0/24\nip prefix-list p0_out seq 100000 deny 0.0.0.0/0 le 32\nrouter bgp 65001\n bgp router-id 192.0.2.1\n no bgp default ipv4-unicast\n neighbor 192.0.2.2 remote-as 65002\n address-family ipv4 unicast\n  network 198.51.100.0/24\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 prefix-list p0_in in\n  neighbor 192.0.2.2 prefix-list p0_out out\n  neighbor 192.0.2.2 maximum-prefix 100\n exit-address-family\n address-family ipv6 unicast\n exit-address-family\nexit\n",
+    "routing/ospf6d.conf": "frr defaults traditional\nhostname aegis\nlog stdout\ninterface lan0\n ipv6 ospf6 area 0.0.0.0\n ipv6 ospf6 cost 10\nexit\nrouter ospf6\n ospf6 router-id 192.0.2.1\nexit\n",
+    "routing/ospfd.conf": "frr defaults traditional\nhostname aegis\nlog stdout\ninterface lan0\n ip ospf area 0.0.0.0\n ip ospf cost 10\n ip ospf passive\nexit\nrouter ospf\n ospf router-id 192.0.2.1\nexit\n",
+    "routing/zebra.conf": "frr defaults traditional\nhostname aegis\nlog stdout\n",
+    "syslog-ng.conf": "@version: 4.8\nsource aegis { file(\"/var/lib/aegis/controller/audit.jsonl\" follow-freq(1) flags(no-parse)); };\ndestination remote { network(\"logs.example\" port(6514) transport(\"tls\") persist-name(\"aegis-audit-export\") tls(peer-verify(required-trusted) ca-dir(\"/etc/ssl/certs\") sni(yes)) disk-buffer(disk-buf-size(67108864) reliable(yes) dir(\"/workspace/scratch/b970c68c70bb/native17/advanced-export/syslog-buffer\"))); };\nlog { source(aegis); destination(remote); flags(flow-control); };\n",
+    "time/chrony.conf": "driftfile /workspace/scratch/b970c68c70bb/native17/advanced-export/time/state/chrony.drift\nntsdumpdir /workspace/scratch/b970c68c70bb/native17/advanced-export/time/state/nts\npidfile /workspace/scratch/b970c68c70bb/native17/advanced-export/time/state/chrony.pid\nbindcmdaddress /workspace/scratch/b970c68c70bb/native17/advanced-export/time/state/chrony.sock\nrtcsync\ncmdport 0\nmakestep 1 3\nserver time.example iburst nts\nallow 192.168.50.0/24\n"
+  },
+  "commands": [],
+  "services": [
+    {
+      "id": "chrony",
+      "binary": "/usr/sbin/chronyd",
+      "arguments": [
+        "-n",
+        "-u",
+        "aegis-time",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/time/chrony.conf"
+      ],
+      "check": [
+        "-p",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/time/chrony.conf"
+      ]
+    },
+    {
+      "id": "prefix-delegation",
+      "binary": "/usr/sbin/dhcpcd",
+      "arguments": [
+        "-B",
+        "-6",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/dhcpcd.conf"
+      ],
+      "check": []
+    },
+    {
+      "id": "zebra",
+      "binary": "/usr/lib/frr/zebra",
+      "arguments": [
+        "-u",
+        "aegis-routing",
+        "-g",
+        "aegis-routing",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/zebra.conf",
+        "-i",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zebra.pid",
+        "-z",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zserv.api",
+        "--vty_socket",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state",
+        "-P",
+        "0"
+      ],
+      "check": [
+        "-C",
+        "-u",
+        "aegis-routing",
+        "-g",
+        "aegis-routing",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/zebra.conf",
+        "-i",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zebra.pid",
+        "-z",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zserv.api",
+        "--vty_socket",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state",
+        "-P",
+        "0"
+      ]
+    },
+    {
+      "id": "bgpd",
+      "binary": "/usr/lib/frr/bgpd",
+      "arguments": [
+        "-u",
+        "aegis-routing",
+        "-g",
+        "aegis-routing",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/bgpd.conf",
+        "-i",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/bgpd.pid",
+        "-z",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zserv.api",
+        "--vty_socket",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state",
+        "-P",
+        "0"
+      ],
+      "check": [
+        "-C",
+        "-u",
+        "aegis-routing",
+        "-g",
+        "aegis-routing",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/bgpd.conf",
+        "-i",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/bgpd.pid",
+        "-z",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zserv.api",
+        "--vty_socket",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state",
+        "-P",
+        "0"
+      ]
+    },
+    {
+      "id": "ospfd",
+      "binary": "/usr/lib/frr/ospfd",
+      "arguments": [
+        "-u",
+        "aegis-routing",
+        "-g",
+        "aegis-routing",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/ospfd.conf",
+        "-i",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/ospfd.pid",
+        "-z",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zserv.api",
+        "--vty_socket",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state",
+        "-P",
+        "0"
+      ],
+      "check": [
+        "-C",
+        "-u",
+        "aegis-routing",
+        "-g",
+        "aegis-routing",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/ospfd.conf",
+        "-i",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/ospfd.pid",
+        "-z",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zserv.api",
+        "--vty_socket",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state",
+        "-P",
+        "0"
+      ]
+    },
+    {
+      "id": "ospf6d",
+      "binary": "/usr/lib/frr/ospf6d",
+      "arguments": [
+        "-u",
+        "aegis-routing",
+        "-g",
+        "aegis-routing",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/ospf6d.conf",
+        "-i",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/ospf6d.pid",
+        "-z",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zserv.api",
+        "--vty_socket",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state",
+        "-P",
+        "0"
+      ],
+      "check": [
+        "-C",
+        "-u",
+        "aegis-routing",
+        "-g",
+        "aegis-routing",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/ospf6d.conf",
+        "-i",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/ospf6d.pid",
+        "-z",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state/zserv.api",
+        "--vty_socket",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/routing/state",
+        "-P",
+        "0"
+      ]
+    },
+    {
+      "id": "conntrackd",
+      "binary": "/usr/sbin/conntrackd",
+      "arguments": [
+        "-C",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/conntrackd.conf"
+      ],
+      "check": []
+    },
+    {
+      "id": "keepalived",
+      "binary": "/usr/sbin/keepalived",
+      "arguments": [
+        "--dont-fork",
+        "--log-console",
+        "--use-file",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/keepalived.conf",
+        "--pid",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/keepalived.pid",
+        "--vrrp_pid",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/vrrp.pid"
+      ],
+      "check": [
+        "--config-test",
+        "--use-file",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/keepalived.conf"
+      ]
+    },
+    {
+      "id": "audit-export",
+      "binary": "/usr/sbin/syslog-ng",
+      "arguments": [
+        "-F",
+        "-e",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/syslog-ng.conf",
+        "--persist-file",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/syslog.persist",
+        "--pidfile",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/syslog.pid",
+        "--control",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/syslog.ctl"
+      ],
+      "check": [
+        "-s",
+        "-f",
+        "/workspace/scratch/b970c68c70bb/native17/advanced-export/syslog-ng.conf"
+      ]
+    }
+  ],
+  "capabilities": [
+    "NTS time client and scoped NTP server",
+    "DHCPv6 prefix delegation",
+    "BGP and OSPF native engines",
+    "VRRP address election",
+    "conntrack FTFW synchronization",
+    "TLS audit export"
+  ]
+}

@@ -1,0 +1,528 @@
+--- before/tests/native_advanced_services.rs
++++ after/tests/native_advanced_services.rs
+@@ -7,7 +7,7 @@
+ use anyhow::{bail, ensure, Context, Result};
+ use serde_json::{json, Value};
+ use std::{
+-    collections::BTreeMap,
++    collections::{BTreeMap, BTreeSet},
+     fs,
+     io::{Read, Seek, SeekFrom, Write},
+     net::{Ipv4Addr, Ipv6Addr, SocketAddrV6, UdpSocket},
+@@ -1079,13 +1079,15 @@
+     }
+     Ok(result)
+ }
+-fn start_dnsmasq(f: &mut Fixture, p: &Policy, name: &str) -> Result<usize> {
+-    apply_service_firewall(&p.advanced, p)?;
++#[derive(Debug, Default)]
++struct DnsmasqServices {
++    core: Option<usize>,
++    ipv6: Option<usize>,
++}
++
++fn start_dnsmasq_instance(f: &mut Fixture, text: &str, name: &str) -> Result<usize> {
+     let config = f.work.join(format!("{name}.conf"));
+-    fs::write(
+-        &config,
+-        aegis::policy::compile_dnsmasq(p).map_err(anyhow::Error::msg)?,
+-    )?;
++    fs::write(&config, text)?;
+     let lease = f.work.join(format!("{name}.leases"));
+     let pid = f.work.join(format!("{name}.pid"));
+     // dnsmasq's optional long arguments must be attached to the option;
+@@ -1117,6 +1119,433 @@
+     Ok(process)
+ }
+ 
++fn start_dnsmasq(f: &mut Fixture, p: &Policy, name: &str) -> Result<DnsmasqServices> {
++    let core = aegis::policy::compile_dnsmasq(p).map_err(anyhow::Error::msg)?;
++    let ipv6 = aegis::policy::compile_dhcpv6(p).map_err(anyhow::Error::msg)?;
++    apply_service_firewall(&p.advanced, p)?;
++    let mut processes = DnsmasqServices::default();
++    if aegis::extensions::dnsmasq_required(p) {
++        processes.core = Some(start_dnsmasq_instance(f, &core, &format!("{name}-core"))?);
++    }
++    if aegis::extensions::dhcpv6_required(p) {
++        processes.ipv6 = Some(start_dnsmasq_instance(f, &ipv6, &format!("{name}-ipv6"))?);
++    }
++    Ok(processes)
++}
++
++fn stop_dnsmasq(f: &mut Fixture, processes: &DnsmasqServices) -> Result<()> {
++    for index in [processes.core, processes.ipv6].into_iter().flatten() {
++        f.stop(index)?;
++    }
++    Ok(())
++}
++
++fn udp_socket_inventory() -> Result<Vec<(u8, u16, u64)>> {
++    let mut sockets = Vec::new();
++    for (family, path) in [(4, "/proc/net/udp"), (6, "/proc/net/udp6")] {
++        let text = fs::read_to_string(path)?;
++        ensure!(
++            text.len() <= 65536,
++            "UDP diagnostic inventory exceeds its bound"
++        );
++        for line in text.lines().skip(1).filter(|line| !line.trim().is_empty()) {
++            let fields = line.split_whitespace().collect::<Vec<_>>();
++            ensure!(fields.len() >= 10, "malformed UDP diagnostic row");
++            let (_, port) = fields[1].rsplit_once(':').context("UDP port absent")?;
++            sockets.push((family, u16::from_str_radix(port, 16)?, fields[9].parse()?));
++        }
++    }
++    Ok(sockets)
++}
++
++fn owned_udp_ports(f: &mut Fixture, process: usize) -> Result<BTreeSet<(u8, u16)>> {
++    let child = &mut f.processes[process].child;
++    ensure!(
++        child.try_wait()?.is_none(),
++        "selected dnsmasq instance exited"
++    );
++    let mut inodes = BTreeSet::<u64>::new();
++    for entry in fs::read_dir(format!("/proc/{}/fd", child.id()))? {
++        let target = match fs::read_link(entry?.path()) {
++            Ok(target) => target,
++            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
++            Err(error) => return Err(error.into()),
++        };
++        if let Some(inode) = target
++            .to_str()
++            .and_then(|target| target.strip_prefix("socket:["))
++            .and_then(|target| target.strip_suffix(']'))
++        {
++            inodes.insert(inode.parse()?);
++        }
++    }
++    Ok(udp_socket_inventory()?
++        .into_iter()
++        .filter(|(_, _, inode)| inodes.contains(inode))
++        .map(|(family, port, _)| (family, port))
++        .collect())
++}
++
++fn require_family_listeners(
++    f: &mut Fixture,
++    instances: &DnsmasqServices,
++    v4: bool,
++    v6: bool,
++    ra: bool,
++) -> Result<()> {
++    ensure!(
++        instances.core.is_some() == v4,
++        "IPv4 instance selection mismatch"
++    );
++    ensure!(
++        instances.ipv6.is_some() == (v6 || ra),
++        "IPv6 instance selection mismatch"
++    );
++    if let (Some(core), Some(ipv6)) = (instances.core, instances.ipv6) {
++        ensure!(
++            f.processes[core].child.id() != f.processes[ipv6].child.id(),
++            "DHCP families unexpectedly share one native process"
++        );
++    }
++    wait_for("separate family UDP listeners", 5, || {
++        let core = instances
++            .core
++            .map(|index| owned_udp_ports(f, index))
++            .transpose()?
++            .unwrap_or_default();
++        let ipv6 = instances
++            .ipv6
++            .map(|index| owned_udp_ports(f, index))
++            .transpose()?
++            .unwrap_or_default();
++        ensure!(
++            !core.iter().any(|(_, port)| *port == 547),
++            "core instance opened DHCPv6"
++        );
++        ensure!(
++            !ipv6.iter().any(|(_, port)| matches!(*port, 53 | 67)),
++            "IPv6 instance opened DNS or DHCPv4"
++        );
++        if !v6 {
++            ensure!(
++                !ipv6.iter().any(|(_, port)| *port == 547),
++                "RA-only instance opened UDP547"
++            );
++        }
++        Ok(core.iter().any(|(_, port)| *port == 67) == v4
++            && ipv6.iter().any(|(_, port)| *port == 547) == v6)
++    })?;
++    let sockets = udp_socket_inventory()?;
++    for (port, enabled) in [(67, v4), (547, v6)] {
++        ensure!(
++            sockets.iter().any(|(_, observed, _)| *observed == port) == enabled,
++            "namespace UDP{port} inventory differs from enabled service"
++        );
++    }
++    println!("PASS family listeners dhcpv4={v4} dhcpv6={v6} ra={ra} separate_owned_processes=1");
++    Ok(())
++}
++
++fn require_no_dhcp_offer(namespace: &str, ipv6: bool) -> Result<()> {
++    let namespace = namespace.to_owned();
++    thread::spawn(move || -> Result<()> {
++        enter(&namespace)?;
++        let socket = UdpSocket::bind(if ipv6 { "[::]:546" } else { "0.0.0.0:68" })?;
++        socket.set_read_timeout(Some(Duration::from_millis(250)))?;
++        bind_device(socket.as_raw_fd(), "plan")?;
++        let (request, destination) = if ipv6 {
++            let name = std::ffi::CString::new("plan")?;
++            let index = unsafe { libc::if_nametoindex(name.as_ptr()) };
++            ensure!(index > 0, "IPv6 negative-control interface absent");
++            let mut request = vec![1, 0xae, 0x61, 0x7f];
++            v6_option(&mut request, 1, &[0, 3, 0, 1, 2, 0xae, 0x61, 1, 2, 3]);
++            let mut ia = [0u8; 12];
++            ia[..4].copy_from_slice(&77u32.to_be_bytes());
++            v6_option(&mut request, 3, &ia);
++            v6_option(&mut request, 8, &[0, 0]);
++            (
++                request,
++                std::net::SocketAddr::V6(SocketAddrV6::new("ff02::1:2".parse()?, 547, 0, index)),
++            )
++        } else {
++            socket.set_broadcast(true)?;
++            let links: Value =
++                serde_json::from_slice(&ip(&["-j", "link", "show", "dev", "plan"])?)?;
++            let hardware = links[0]["address"]
++                .as_str()
++                .context("DHCP4 control MAC absent")?
++                .split(':')
++                .map(|part| u8::from_str_radix(part, 16))
++                .collect::<std::result::Result<Vec<_>, _>>()?;
++            ensure!(hardware.len() == 6, "DHCP4 control MAC is not Ethernet");
++            let mut request = vec![0u8; 240];
++            request[..3].copy_from_slice(&[1, 1, 6]);
++            request[4..8].copy_from_slice(&0x4ae61b7fu32.to_be_bytes());
++            request[10] = 0x80;
++            request[28..34].copy_from_slice(&hardware);
++            request[236..240].copy_from_slice(&[99, 130, 83, 99]);
++            request.extend_from_slice(&[53, 1, 1, 255]);
++            request.resize(300, 0);
++            (request, "255.255.255.255:67".parse()?)
++        };
++        let start = Instant::now();
++        let mut next_send = start;
++        let mut sent = 0;
++        let mut received = 0;
++        let mut data = [0u8; 4096];
++        while start.elapsed() < Duration::from_secs(3) {
++            if Instant::now() >= next_send {
++                ensure!(
++                    socket.send_to(&request, destination)? == request.len(),
++                    "truncated DHCP probe"
++                );
++                sent += 1;
++                next_send = Instant::now() + Duration::from_millis(500);
++            }
++            let n = match socket.recv(&mut data) {
++                Ok(n) => n,
++                Err(error)
++                    if matches!(
++                        error.kind(),
++                        std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
++                    ) =>
++                {
++                    continue
++                }
++                Err(error) => return Err(error.into()),
++            };
++            received += 1;
++            ensure!(
++                received <= 64,
++                "negative DHCP control exceeded packet bound"
++            );
++            let correlated = if ipv6 {
++                n >= 4 && matches!(data[0], 2 | 7) && data[1..4] == request[1..4]
++            } else {
++                n >= 240
++                    && data[0] == 2
++                    && data[4..8] == request[4..8]
++                    && data[28..34] == request[28..34]
++                    && data[236..240] == [99, 130, 83, 99]
++            };
++            ensure!(
++                !correlated,
++                "disabled DHCP family answered a correlated request"
++            );
++        }
++        ensure!(
++            sent >= 3,
++            "negative DHCP control sent insufficient requests"
++        );
++        println!(
++            "PASS disabled DHCP{} actual_requests={sent} correlated_answers=0",
++            if ipv6 { 6 } else { 4 }
++        );
++        Ok(())
++    })
++    .join()
++    .map_err(|_| anyhow::anyhow!("negative DHCP client thread failed"))?
++}
++
++fn require_no_router_advertisement(namespace: &str) -> Result<()> {
++    let namespace = namespace.to_owned();
++    thread::spawn(move || -> Result<()> {
++        enter(&namespace)?;
++        let (socket, index) = icmp6_socket("plan")?;
++        let timeout = libc::timeval {
++            tv_sec: 0,
++            tv_usec: 250000,
++        };
++        ensure!(
++            unsafe {
++                libc::setsockopt(
++                    socket.0,
++                    libc::SOL_SOCKET,
++                    libc::SO_RCVTIMEO,
++                    (&timeout as *const libc::timeval).cast(),
++                    std::mem::size_of_val(&timeout) as u32,
++                )
++            } == 0,
++            "RA negative-control receive bound failed"
++        );
++        let start = Instant::now();
++        let mut next_send = start;
++        let mut sent = 0;
++        let mut received = 0;
++        while start.elapsed() < Duration::from_secs(3) {
++            if Instant::now() >= next_send {
++                raw_send(
++                    socket.0,
++                    index,
++                    "ff02::2".parse()?,
++                    &[133, 0, 0, 0, 0, 0, 0, 0],
++                )?;
++                sent += 1;
++                next_send = Instant::now() + Duration::from_millis(500);
++            }
++            let mut data = [0u8; 4096];
++            let n = unsafe { libc::recv(socket.0, data.as_mut_ptr().cast(), data.len(), 0) };
++            if n < 0 {
++                let error = std::io::Error::last_os_error();
++                if matches!(
++                    error.kind(),
++                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
++                ) {
++                    continue;
++                }
++                return Err(error.into());
++            }
++            received += 1;
++            ensure!(received <= 128, "RA negative control exceeded packet bound");
++            ensure!(
++                n < 16 || data[0] != 134,
++                "disabled RA service answered router solicitation"
++            );
++        }
++        ensure!(
++            sent >= 3,
++            "negative RA control sent insufficient solicitations"
++        );
++        println!("PASS disabled RA actual_solicitations={sent} advertisements=0");
++        Ok(())
++    })
++    .join()
++    .map_err(|_| anyhow::anyhow!("negative RA thread failed"))?
++}
++
++fn test_dhcp_family_switches(f: &mut Fixture, client: &str, base: &Policy) -> Result<()> {
++    let mut p = base.clone();
++    p.dns.enabled = false;
++    p.dns.client_enabled = Some(false);
++    p.advanced.dhcp_relay.clear();
++    p.dhcp = vec![aegis::policy::DhcpPool {
++        interface: "lan0".into(),
++        start: "192.168.50.100".into(),
++        end: "192.168.50.120".into(),
++        lease_seconds: 120,
++        gateway: "192.168.50.1".into(),
++        dns_servers: vec!["192.168.50.1".into()],
++        domain_name: None,
++        ntp_servers: vec![],
++        classless_routes: vec![],
++    }];
++    p.advanced.ipv6[0].mode = RaMode::Stateful;
++    p.dhcpv4_enabled = Some(true);
++    p.advanced.dhcpv6_enabled = Some(true);
++    p.advanced.router_advertisements_enabled = Some(true);
++    let retained = (
++        p.dhcp.clone(),
++        p.dhcp_reservations.clone(),
++        p.advanced.ipv6.clone(),
++    );
++    let positive4 = |client: &str| -> Result<()> {
++        let address = dhcp4_exchange(client)?;
++        ensure!(
++            (u32::from(Ipv4Addr::new(192, 168, 50, 100))
++                ..=u32::from(Ipv4Addr::new(192, 168, 50, 120)))
++                .contains(&u32::from(address)),
++            "retained IPv4 pool changed"
++        );
++        Ok(())
++    };
++    let positive6 = |client: &str| -> Result<()> {
++        ensure!(
++            dhcp6_exchange(client)?.segments()[..4] == [0x2001, 0xdb8, 0x50, 0],
++            "retained IPv6 prefix changed"
++        );
++        Ok(())
++    };
++    let both = start_dnsmasq(f, &p, "families-both")?;
++    require_family_listeners(f, &both, true, true, true)?;
++    positive4(client)?;
++    positive6(client)?;
++    stop_dnsmasq(f, &both)?;
++
++    p.dhcpv4_enabled = Some(false);
++    let v6 = start_dnsmasq(f, &p, "families-v4-disabled")?;
++    require_family_listeners(f, &v6, false, true, true)?;
++    require_no_dhcp_offer(client, false)?;
++    positive6(client)?;
++    stop_dnsmasq(f, &v6)?;
++
++    p.dhcpv4_enabled = Some(true);
++    p.advanced.dhcpv6_enabled = Some(false);
++    p.advanced.router_advertisements_enabled = Some(false);
++    let v4 = start_dnsmasq(f, &p, "families-v6-disabled")?;
++    require_family_listeners(f, &v4, true, false, false)?;
++    positive4(client)?;
++    require_no_dhcp_offer(client, true)?;
++    require_no_router_advertisement(client)?;
++    stop_dnsmasq(f, &v4)?;
++
++    p.dhcpv4_enabled = Some(false);
++    p.advanced.dhcpv6_enabled = Some(true);
++    let without_ra = start_dnsmasq(f, &p, "families-dhcpv6-without-ra")?;
++    require_family_listeners(f, &without_ra, false, true, false)?;
++    positive6(client)?;
++    require_no_router_advertisement(client)?;
++    stop_dnsmasq(f, &without_ra)?;
++
++    p.advanced.dhcpv6_enabled = Some(false);
++    p.advanced.router_advertisements_enabled = Some(true);
++    let ra_only = start_dnsmasq(f, &p, "families-ra-only")?;
++    require_family_listeners(f, &ra_only, false, false, true)?;
++    let ra = router_advertisement(client)?;
++    ensure!(
++        ra[5] & 0xc0 == 0,
++        "RA-only mode advertised an enabled DHCPv6 server"
++    );
++    ensure!(
++        advertised_prefixes(&ra)?
++            .iter()
++            .any(
++                |(prefix, autonomous)| prefix.segments()[..4] == [0x2001, 0xdb8, 0x50, 0]
++                    && *autonomous
++            ),
++        "RA-only prefix missing"
++    );
++    require_no_dhcp_offer(client, true)?;
++    stop_dnsmasq(f, &ra_only)?;
++
++    p.advanced.router_advertisements_enabled = Some(false);
++    let disabled = start_dnsmasq(f, &p, "families-disabled")?;
++    require_family_listeners(f, &disabled, false, false, false)?;
++    require_no_router_advertisement(client)?;
++    ensure!(
++        retained
++            == (
++                p.dhcp.clone(),
++                p.dhcp_reservations.clone(),
++                p.advanced.ipv6.clone()
++            ),
++        "disable switches discarded configured pools or IPv6 rows"
++    );
++
++    p.dhcpv4_enabled = Some(true);
++    p.advanced.dhcpv6_enabled = Some(true);
++    p.advanced.router_advertisements_enabled = Some(true);
++    let restored = start_dnsmasq(f, &p, "families-restored")?;
++    require_family_listeners(f, &restored, true, true, true)?;
++    positive4(client)?;
++    positive6(client)?;
++    ensure!(
++        router_advertisement(client)?[5] & 0x80 != 0,
++        "stateful RA did not resume"
++    );
++    ensure!(
++        retained
++            == (
++                p.dhcp.clone(),
++                p.dhcp_reservations.clone(),
++                p.advanced.ipv6.clone()
++            ),
++        "re-enable changed retained configuration"
++    );
++    stop_dnsmasq(f, &restored)?;
++    println!("PASS independent DHCPv4/DHCPv6/RA switches, retained configuration, separate socket ownership and resumed native leases");
++    Ok(())
++}
++
+ fn test_dhcp_and_ra(
+     f: &mut Fixture,
+     server: &str,
+@@ -1147,6 +1576,9 @@
+     let mut p = p.clone();
+     p.dhcp.clear();
+     p.dns.enabled = false;
++    p.dns.client_enabled = Some(false);
++    p.advanced.dhcpv6_enabled = Some(true);
++    p.advanced.router_advertisements_enabled = Some(true);
+     p.advanced.dhcp_relay.push(DhcpRelay {
+         interface: "lan0".into(),
+         local_address: "192.168.50.1".into(),
+@@ -1178,7 +1610,7 @@
+         "DHCPv6 lease outside selected /64"
+     );
+     for (mode, other) in [(RaMode::Slaac, false), (RaMode::Stateless, true)] {
+-        f.stop(dns)?;
++        stop_dnsmasq(f, &dns)?;
+         p.advanced.ipv6[0].mode = mode;
+         dns = start_dnsmasq(f, &p, if other { "stateless" } else { "slaac" })?;
+         let ra = router_advertisement(client).context("SLAAC/stateless router advertisement")?;
+@@ -1200,11 +1632,12 @@
+             "SLAAC prefix missing autonomous bit"
+         );
+     }
+-    f.stop(dns)?;
++    stop_dnsmasq(f, &dns)?;
+     f.stop(peer)?;
+     println!(
+         "PASS real DHCP relay DORA, stateful DHCPv6 lease and SLAAC/stateless RA flags/prefixes"
+     );
++    test_dhcp_family_switches(f, client, &p)?;
+     Ok(())
+ }
+ 
+@@ -1452,6 +1885,9 @@
+     let mut p = p.clone();
+     p.dhcp.clear();
+     p.dns.enabled = false;
++    p.dns.client_enabled = Some(false);
++    p.advanced.dhcpv6_enabled = Some(true);
++    p.advanced.router_advertisements_enabled = Some(true);
+     p.advanced.prefix_delegation.push(PrefixDelegation {
+         uplink: "wan0".into(),
+         iaid: 42,
+@@ -1497,7 +1933,7 @@
+                 ),
+             "delegated /64 did not reach downstream RA"
+         );
+-        f.stop(dns)?;
++        stop_dnsmasq(f, &dns)?;
+         ensure!(
+             fs::read_dir(Path::new(PRODUCT_ROOT).join("dhcpcd-state"))?
+                 .filter_map(|e| e.ok())
+@@ -2136,7 +2572,7 @@
+     if let Some(case) = case {
+         println!("AEGIS_NATIVE_ADVANCED_SERVICE_CASE_PASS case={case} full_suite=0");
+     } else {
+-        println!("AEGIS_NATIVE_ADVANCED_SERVICES_PASS nts=1 bgp=1 ospf=1 dhcp_relay=1 dhcpv6=1 ra_modes=1 prefix_delegation=1 persistent_pd_identity=1 vrrp_promotion=1 conntrack_replication_commit=1 product_firewall=1 tls_audit_durable=1");
++        println!("AEGIS_NATIVE_ADVANCED_SERVICES_PASS nts=1 bgp=1 ospf=1 dhcp_relay=1 dhcpv6=1 ra_modes=1 independent_family_switches=1 ra_only_no_udp547=1 prefix_delegation=1 persistent_pd_identity=1 vrrp_promotion=1 conntrack_replication_commit=1 product_firewall=1 tls_audit_durable=1");
+     }
+     Ok(())
+ }

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "intermediate_pure_contract": {
+    "path": "docs/validation/m06-restore-extension-fixture/PURE-CONTRACT.json",
+    "sha256": "90e11e1a3b61977a215c824e9173411ddf60184ffb1854c4045c1e3a5253c444",
+    "bytes": 1925
+  },
+  "intermediate_scope": "Preserved first parser/schema proof before strict native Geo protocol/interface and catalog-error checks were added. It does not bind the final helper bytes.",
+  "current_preparation": {
+    "path": "docs/validation/m06-restore-extension-fixture/RESULTS.json",
+    "sha256": "ec7719f7d114cbec0d227f13ba15b5e1a19f44d7c0ed989b47ebbe2931f56542",
+    "bytes": 6129
+  },
+  "current_scope": "Final RESULTS.json independently reruns both CSV imports and the typed policy check, all11 registered unit methods, and pins the final helper and unchanged46 production inputs. Native execution is pending.",
+  "helper": {
+    "path": "appliance/validation/restore-extension-fixture.py",
+    "sha256": "c3dd17a0578e5b9bc5704ef3bb243b2b44ff56ce90be8be722746065a50e0220",
+    "bytes": 27573
+  }
+}

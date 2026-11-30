@@ -1,0 +1,58 @@
+PASS h2: TLS negotiated actual HTTP/2
+PASS tls: TLS connection verifies the fixture CA and hostname
+PASS http1: Browser-shaped login issues a session
+PASS http1: Same-origin authenticated status is available
+PASS http1: Same-origin authenticated mutation reaches the controller
+PASS http1: Origin acceptance does not replace authentication
+PASS http1: Non-browser authenticated API access remains available
+PASS http1: DNS host case is compared canonically
+PASS http1: Request host case is compared canonically
+PASS http1: Explicit HTTPS default port equals an omitted default port
+PASS http1: Omitted request default port equals explicit origin default port
+PASS http1: Different origin host is rejected
+PASS http1: Different origin port is rejected
+PASS http1: HTTP origin cannot address an HTTPS listener
+PASS http1: Opaque null origin is rejected
+PASS http1: Origin URL with a path is rejected
+PASS http1: Origin URL with user information is rejected
+PASS http1: Space-separated origin list is rejected
+PASS http1: Comma-separated origin list is rejected
+PASS http1: Duplicate Origin fields are rejected
+PASS http1: Cross-site fetch metadata is rejected
+PASS http1: Same-site cross-origin fetch metadata is rejected
+PASS http1: Cross-site request without Origin is rejected
+PASS http1: Same-site request without Origin is rejected
+PASS http1: Forwarded headers cannot authorize a foreign origin
+PASS http1: Cross-origin credentials cannot create a browser session
+PASS http1: Same-origin logout succeeds
+PASS http1: Logout revokes the issued session
+PASS h2: Browser-shaped login issues a session
+PASS h2: Same-origin authenticated status is available
+PASS h2: Same-origin authenticated mutation reaches the controller
+PASS h2: Origin acceptance does not replace authentication
+PASS h2: Non-browser authenticated API access remains available
+PASS h2: DNS host case is compared canonically
+PASS h2: Request host case is compared canonically
+PASS h2: Explicit HTTPS default port equals an omitted default port
+PASS h2: Omitted request default port equals explicit origin default port
+PASS h2: Matching optional Host and :authority are accepted
+PASS h2: Different origin host is rejected
+PASS h2: Different origin port is rejected
+PASS h2: HTTP origin cannot address an HTTPS listener
+PASS h2: Opaque null origin is rejected
+PASS h2: Origin URL with a path is rejected
+PASS h2: Origin URL with user information is rejected
+PASS h2: Space-separated origin list is rejected
+PASS h2: Comma-separated origin list is rejected
+PASS h2: Duplicate Origin fields are rejected
+PASS h2: Cross-site fetch metadata is rejected
+PASS h2: Same-site cross-origin fetch metadata is rejected
+PASS h2: Cross-site request without Origin is rejected
+PASS h2: Same-site request without Origin is rejected
+PASS h2: Forwarded headers cannot authorize a foreign origin
+PASS h2: Conflicting Host and :authority are rejected
+PASS h2: Forged HTTP/2 :scheme cannot override the TLS listener
+PASS h2: Cross-origin credentials cannot create a browser session
+PASS h2: Same-origin logout succeeds
+PASS h2: Logout revokes the issued session
+{"completed":true,"passed":57,"failed":0,"failure":null}

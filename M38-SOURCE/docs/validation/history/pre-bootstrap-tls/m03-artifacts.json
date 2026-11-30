@@ -1,0 +1,47 @@
+{
+  "engineering": {
+    "iso": {
+      "file": "aegis-validation-x86_64-bios.iso",
+      "bytes": 78745600,
+      "sha256": "0eef6c80e4f32365e853413495699bf4ccace3a6e2d24d8b445fc5151c6ad92e"
+    },
+    "kernel": {
+      "file": "vmlinuz",
+      "bytes": 12171200,
+      "sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed"
+    },
+    "initramfs": {
+      "file": "aegis-validation-initramfs.cpio.gz",
+      "bytes": 45659300,
+      "sha256": "0e884a40605062b6cac0b704c4a2efa7ac69b56ad4b4e45dfaf77f675d7ec3a5"
+    }
+  },
+  "source_base": {
+    "iso": {
+      "file": "aegis-source-x86_64.iso",
+      "bytes": 84541440,
+      "sha256": "92f2057a8d097905fae94e03d40456ea457cd9a05b14e2776d33519af9da4985"
+    },
+    "kernel": {
+      "file": "vmlinuz",
+      "bytes": 14939136,
+      "sha256": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c"
+    },
+    "initramfs": {
+      "file": "initramfs.gz",
+      "bytes": 47836008,
+      "sha256": "66e75b7a3339cfa7dfdd2175a0d58ffc0e7882216a68ed81b41f5b310a24bdd9"
+    },
+    "fresh_buildroot_rebuild": false,
+    "base_iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58"
+  },
+  "controller": {
+    "bytes": 5713968,
+    "sha256": "35a7dffdd63b57c1d3a199a5ce7a14ef84fe9593b219311ac625389814b39d37",
+    "rustc": "1.100.0",
+    "target": "x86_64-unknown-linux-gnu",
+    "profile": "release",
+    "version": "0.3.0",
+    "sequence": 300
+  }
+}

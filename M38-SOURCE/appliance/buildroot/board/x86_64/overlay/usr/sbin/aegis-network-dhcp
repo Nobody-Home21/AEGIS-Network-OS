@@ -1,0 +1,120 @@
+#!/bin/sh
+# DHCP data are untrusted. Parse only bounded address fields, never shell text.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+ip_binary=/sbin/ip
+[ ! -x /usr/sbin/ip ] || ip_binary=/usr/sbin/ip
+ipcmd() { "$ip_binary" "$@"; }
+run=/run/aegis
+printf '%s\n' "${interface:-}" | grep -Eq '^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,14}$' || exit 1
+config="$run/dhcp/$interface.conf"
+[ -f "$config" ] || exit 1
+role=lan
+metric=200
+fallback=''
+while read -r kind value extra; do
+    [ -z "$extra" ] || exit 1
+    case "$kind" in role) role=$value;; metric) metric=$value;; fallback) fallback=$value;; *) exit 1;; esac
+done <"$config"
+printf '%s\n' "$metric" | grep -Eq '^[0-9]{1,5}$' || exit 1
+[ "$metric" -ge 1 ] && [ "$metric" -le 65535 ] || exit 1
+mkdir -p "$run/leases"
+umask 077
+observation="$run/leases/$interface.json"
+# Serialize address mutation with effective-policy capture/final activation.
+# The client itself never inherits this lock; only this bounded hook owns it.
+exec 6>"$run/network-lease.guard"
+flock 6
+# Only the first advertised gateway is used and is passed as one argument.
+valid_ipv4() {
+    printf '%s\n' "$1" | awk -F. 'NF!=4 {exit 1} {for(i=1;i<=4;i++) if($i!~/^[0-9]+$/ || length($i)>3 || $i<0 || $i>255 || (length($i)>1 && substr($i,1,1)=="0")) exit 1}'
+}
+valid_host() {
+    valid_ipv4 "$1" || return 1
+    printf '%s\n' "$1" | awk -F. '$1==0 || $1==127 || $1>=224 || ($1==169 && $2==254) {exit 1}'
+}
+prefix_length() {
+    case "$1" in
+      *.*)
+        valid_ipv4 "$1" || return 1
+        printf '%s\n' "$1" | awk -F. '{zero=0;prefix=0;for(i=1;i<=4;i++)for(bit=128;bit>=1;bit/=2){one=int($i/bit)%2;if(one&&zero)exit 1;if(one)prefix++;else zero=1;} print prefix}' ;;
+      *) printf '%s\n' "$1" | grep -Eq '^([0-9]|[12][0-9]|3[0-2])$' || return 1; printf '%s\n' "$1" ;;
+    esac
+}
+valid_subnet_host() {
+    # Minimal BusyBox awk may omit libm/exponentiation. Doubling requires only
+    # its core arithmetic and is exact across the complete IPv4 range.
+    printf '%s\n' "$1" | awk -F. -v prefix="$2" '{address=$1*16777216+$2*65536+$3*256+$4;size=1;for(bit=prefix;bit<32;bit++)size*=2;network=int(address/size)*size;if(prefix<31&&(address==network||address==network+size-1))exit 1}'
+}
+same_subnet() {
+    printf '%s\n' "$1" | awk -F. -v other="$2" -v prefix="$3" '{a=$1*16777216+$2*65536+$3*256+$4;split(other,o,".");b=o[1]*16777216+o[2]*65536+o[3]*256+o[4];size=1;for(bit=prefix;bit<32;bit++)size*=2;exit int(a/size)!=int(b/size)}'
+}
+reject_lease() {
+    sysctl -w net.ipv4.ip_forward=0 net.ipv6.conf.all.forwarding=0 >/dev/null
+    printf '%s\n' "$interface" >"$run/network-reconcile.request"
+    exit 1
+}
+write_observation() {
+    {
+        printf '{"interface":"%s","address":"%s","router":"%s","dns":[' "$interface" "$address" "$gateway"
+        count=0
+        if [ "$source" = dhcp ]; then
+            for server in ${dns:-}; do
+                valid_host "$server" || continue
+                [ "$count" -lt 4 ] || break
+                [ "$count" = 0 ] || printf ','
+                printf '"%s"' "$server"
+                count=$((count+1))
+            done
+        fi
+        printf '],"source":"%s"}\n' "$source"
+    } >"$observation.new"
+}
+gateway=''
+case "${1:-}" in
+  deconfig|nak)
+    address=''; source=unbound
+    if [ -n "$fallback" ] && [ ! -f "$run/network-configuring" ]; then
+        address=$fallback; source=fallback
+    fi ;;
+  bound|renew)
+    valid_host "${ip:-}" || reject_lease
+    netmask=${mask:-${subnet:-255.255.255.0}}
+    prefix=$(prefix_length "$netmask") || reject_lease
+    valid_subnet_host "$ip" "$prefix" || reject_lease
+    address="$ip/$prefix"; source=dhcp
+    for offered in ${router:-}; do
+        valid_host "$offered" || continue
+        valid_subnet_host "$offered" "$prefix" || continue
+        same_subnet "$ip" "$offered" "$prefix" || continue
+        [ "$offered" != "$ip" ] || continue
+        gateway=$offered
+        break
+    done ;;
+  *) exit 0 ;;
+esac
+write_observation
+current=$(ipcmd -o -4 address show dev "$interface" scope global | awk '{print $4}')
+if [ "$current" = "$address" ] && cmp -s "$observation.new" "$observation"; then
+    # Normal renewal of the same observation does not flush addresses, disturb
+    # forwarding, or restart management services.
+    rm -f "$observation.new"
+    exit 0
+fi
+# Disable forwarding before the first address/route mutation, under the same
+# fence used by S40 activation. Never erase this request at the end of startup.
+sysctl -w net.ipv4.ip_forward=0 net.ipv6.conf.all.forwarding=0 >/dev/null
+printf '%s\n' "$interface" >"$run/network-reconcile.request"
+ipcmd address flush dev "$interface" scope global
+ipcmd route del default dev "$interface" metric "$metric" 2>/dev/null || true
+[ -z "$address" ] || ipcmd address replace "$address" dev "$interface"
+if [ -n "$gateway" ]; then
+    # A rejected router option must not discard an otherwise usable lease.
+    if ! ipcmd route replace default via "$gateway" dev "$interface" metric "$metric"; then
+        gateway=''
+        write_observation
+    fi
+fi
+chmod 0600 "$observation.new"
+mv "$observation.new" "$observation"

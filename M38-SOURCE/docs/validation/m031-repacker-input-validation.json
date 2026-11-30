@@ -1,0 +1,28 @@
+{
+  "harness_sha256": "0a8ff15b513fef9399b3c4a0ee8dbc1528ba10a4f48d75272fbc8f8f16a7df6f",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "Unchanged controller cannot be presented as a hotfix",
+      "result": "PASS",
+      "observed": "Every enumerated replacement must change its content"
+    },
+    {
+      "check": "Compatibility changes are rejected",
+      "result": "PASS",
+      "observed": "Hotfix changes compatibility or state identity: compatibility"
+    },
+    {
+      "check": "Unexpected target sequence is rejected",
+      "result": "PASS",
+      "observed": "Expected the 0.3.1 sequence 301 hotfix identity"
+    },
+    {
+      "check": "Traversal record paths are rejected",
+      "result": "PASS",
+      "observed": "Unsafe or ambiguous newc path"
+    }
+  ],
+  "image_built": false
+}

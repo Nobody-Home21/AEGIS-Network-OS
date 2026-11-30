@@ -1,0 +1,66 @@
+{
+  "reason": "Restore only patch-list metadata removed with completed build intermediates; original preserved log and pinned Buildroot patches are the evidence.",
+  "build_log_sha256": "7a86587728b0d89afe66966a003b5eb6ca63f088d4b417f5ad017b551982b02f",
+  "restored": [
+    {
+      "package": "gcc-final-15.3.0",
+      "exact_log_stage": ">>> gcc-final 15.3.0 Patching",
+      "patches": []
+    },
+    {
+      "package": "host-gcc-initial-15.3.0",
+      "exact_log_stage": ">>> host-gcc-initial 15.3.0 Patching",
+      "patches": [
+        {
+          "path": "package/gcc/15.3.0/0001-disable-split-stack-for-non-thread-builds.patch",
+          "sha256": "7f163c9d5e7eb73bace2b6e84dbaa81817cd30df913e0eb5eb9a58ba981a4b46"
+        },
+        {
+          "path": "package/gcc/15.3.0/0002-gcc-config-microblaze-fix-ira-for-GCC15.patch",
+          "sha256": "57cb26080b4db65177b347bad9073dcb07975c08de1b2f7a4f4d739ad8ae4c17"
+        },
+        {
+          "path": "package/gcc/15.3.0/0003-PR-rtl-optimization-123833-Use-of-insn-attributes-in.patch",
+          "sha256": "fcce3779f380785c961ec2c36d2e3f1ba230123b2032dc46d3a294a02fa731a5"
+        },
+        {
+          "path": "package/gcc/15.3.0/0004-microblaze-add-Linux-signal-frame-unwinding-support.patch",
+          "sha256": "7b0e576c35ab75657a7504593fb7dde38829cb4e5f49212b45213c658fb8c0ef"
+        }
+      ]
+    },
+    {
+      "package": "host-gcc-final-15.3.0",
+      "exact_log_stage": ">>> host-gcc-final 15.3.0 Patching",
+      "patches": [
+        {
+          "path": "package/gcc/15.3.0/0001-disable-split-stack-for-non-thread-builds.patch",
+          "sha256": "7f163c9d5e7eb73bace2b6e84dbaa81817cd30df913e0eb5eb9a58ba981a4b46"
+        },
+        {
+          "path": "package/gcc/15.3.0/0002-gcc-config-microblaze-fix-ira-for-GCC15.patch",
+          "sha256": "57cb26080b4db65177b347bad9073dcb07975c08de1b2f7a4f4d739ad8ae4c17"
+        },
+        {
+          "path": "package/gcc/15.3.0/0003-PR-rtl-optimization-123833-Use-of-insn-attributes-in.patch",
+          "sha256": "fcce3779f380785c961ec2c36d2e3f1ba230123b2032dc46d3a294a02fa731a5"
+        },
+        {
+          "path": "package/gcc/15.3.0/0004-microblaze-add-Linux-signal-frame-unwinding-support.patch",
+          "sha256": "7b0e576c35ab75657a7504593fb7dde38829cb4e5f49212b45213c658fb8c0ef"
+        }
+      ]
+    },
+    {
+      "package": "linux-headers-6.12.117",
+      "exact_log_stage": ">>> linux-headers 6.12.117 Patching",
+      "patches": []
+    },
+    {
+      "package": "host-rust-bin-1.97.1",
+      "exact_log_stage": ">>> host-rust-bin 1.97.1 Patching",
+      "patches": []
+    }
+  ],
+  "binary_or_image_changes": false
+}

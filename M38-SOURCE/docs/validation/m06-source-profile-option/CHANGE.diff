@@ -1,0 +1,58 @@
+--- before
++++ after
+@@ -5,6 +5,8 @@
+ Use --execute only after the source owners have released a stable snapshot.
+ Outputs must be a new directory outside the repository. Native ignored tests
+ are inventoried and preserved, never run or counted as host passes.
++The host test profile is explicit in every receipt; --test-profile release
++executes the same complete target and doctest inventory using optimized builds.
+ """
+ import argparse
+ from collections import Counter
+@@ -293,8 +295,10 @@
+     cargo = Path(shutil.which(args.cargo) or args.cargo).resolve(strict=True)
+     rustc, rustdoc = cargo.with_name("rustc"), cargo.with_name("rustdoc")
+     environment.update(RUSTC=str(rustc), RUSTDOC=str(rustdoc))
++    test_profile_flags = ["--release"] if args.test_profile == "release" else []
+     report = {"schema_version": 1, "result": "INCOMPLETE", "started_at": utc(),
+               "scope": "Optimized controller and serial host Rust target matrix from one frozen input set",
++              "test_profile": args.test_profile,
+               "native_execution": False, "native_ignored_tests_are_passes": False,
+               "expected_controller_sha256": args.expected_controller_sha256,
+               "repository": str(root), "commands": [], "targets": [],
+@@ -364,7 +368,8 @@
+         write_json(output / "controller.json", {"controller": report["controller"],
+                    "frozen_manifest_sha256": report["frozen_manifest_sha256"], "source_matrix_complete": False})
+         print("CONTROLLER_READY " + json.dumps(report["controller"]), flush=True)
+-        build = command([cargo, "test", "--locked", "--offline", "--all-targets", "--no-run",
++        build = command([cargo, "test", "--locked", "--offline", *test_profile_flags,
++                         "--all-targets", "--no-run",
+                          "--message-format=json"], "test-build", args.build_timeout)
+         require_success(build)
+         artifacts = cargo_artifacts((output / build["stdout"]["path"]).read_text(), root / "Cargo.toml", True)
+@@ -400,7 +405,7 @@
+             report["targets"].append(entry)
+             write_json(output / "source-results.json", report)
+             unchanged("after-" + slug)
+-        doc_run = command([cargo, "test", "--locked", "--offline", "--doc", "--",
++        doc_run = command([cargo, "test", "--locked", "--offline", *test_profile_flags, "--doc", "--",
+                            "--test-threads=1", "--color=never"], "doctests", args.test_timeout)
+         doc = {"target": "doc:" + docs[0]["name"], "command_receipt": "doctests.command.json"}
+         try:
+@@ -458,6 +463,8 @@
+     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
+     parser.add_argument("--output", type=Path)
+     parser.add_argument("--cargo", default="cargo")
++    parser.add_argument("--test-profile", choices=("debug", "release"), default="debug",
++                        help="Cargo profile for the complete host test and doctest matrix (default: debug)")
+     parser.add_argument("--expected-controller-sha256")
+     parser.add_argument("--build-timeout", type=int, default=1800)
+     parser.add_argument("--test-timeout", type=int, default=300)
+@@ -467,6 +474,7 @@
+         parser.error("--expected-controller-sha256 must be exactly 64 lowercase hexadecimal characters")
+     if not args.execute:
+         print(json.dumps({"mode": "plan_only", "inputs_frozen": False, "commands_executed": False,
++                          "test_profile": args.test_profile,
+                           "steps": ["capture input manifest and source archive", "record Cargo/rustc/rustdoc identities",
+                                     "read Cargo target metadata", "build and preserve optimized aegis",
+                                     "build all test targets without executing ignored diagnostics",

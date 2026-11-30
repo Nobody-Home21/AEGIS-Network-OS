@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T13:25:19.439686+00:00",
+  "result": "PASS_SCOPED_READ_ONLY_SOURCE_REVIEW",
+  "reviewed_inputs": [
+    {
+      "path": "src/utm.rs",
+      "bytes": 143779,
+      "sha256": "223993e4ada180192426830b02b1456779b7b7d66971f90f4dd94f8274237775"
+    },
+    {
+      "path": "src/utm_reload.rs",
+      "bytes": 28863,
+      "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+    },
+    {
+      "path": "src/extensions.rs",
+      "bytes": 28549,
+      "sha256": "223c1c5a444b6b362e4d9a7ac5944b2d01615423a8b515ac6385cab4dbf9e0ee"
+    }
+  ],
+  "blocking_findings": [],
+  "reviewer": "qualification_review",
+  "scope": "Owned process, private intent/acknowledgement, readiness observation, no-op and crash recovery boundaries. No Cargo or native process execution.",
+  "findings": [
+    {
+      "area": "Authority",
+      "finding": "Reload receipt is a private ordinary bounded file; it records the complete existing OwnedProcess plus runtime directory, endpoint, policy and typed Squid configuration digests. Receipts do not independently grant signal authority: journal equality, current executable/process identity and pidfd identity checks remain required."
+    },
+    {
+      "area": "Kernel listener observation",
+      "finding": "Readiness intersects descriptor socket inodes before/after bounded per-process TCP/TCP6 inventory, requires LISTEN and the fixed proxy UID, rejects duplicate or unexpected endpoint listeners, and brackets the inventory with exact process identity checks. Native spawning already uses setuid(PROXY_UID) before exec; it does not rely on Squid retaining root for this socket-owner check."
+    },
+    {
+      "area": "No-op",
+      "finding": "Matching binding, desired/current ACL bytes, acknowledgement digest and current listener inode avoid SIGHUP. Changed broker expiry metadata may still be atomically updated without unnecessarily closing the proxy listener."
+    },
+    {
+      "area": "Crash ordering",
+      "finding": "A durable private pending intent precedes either containment-file replacement or pidfd SIGHUP. Any file, signal, observation, timeout or final binding error retains the pending state and previous acknowledgement; readiness reports recovery pending. A replacement acknowledgement is written only after a different owned LISTEN inode and exact intent/config/ACL/content rechecks."
+    },
+    {
+      "area": "Recovery",
+      "finding": "apply detects interrupted startup/reload before rewriting generated files. Withdrawal validates receipt membership in the journal and the original typed config for a pending reload, then uses the existing bounded exact-owned process/session cleanup. Malformed receipt failures do not skip withdrawal of other proven processes and are not silently discarded."
+    },
+    {
+      "area": "Publication and health",
+      "finding": "Removal of pending/applied records follows successful withdrawal and syncs the runtime directory. Reload completion syncs removal of the pending record after the applied receipt. services_degraded observes both startup/reload pending states, including when the desired policy disables UTM, and checks acknowledged proxy readiness when enabled."
+    }
+  ],
+  "concrete_limits": [
+    "The single-process pinned Squid reload source contract is independently owned/reviewed by root; this review does not extend acknowledgement to arbitrary/SMP Squid.",
+    "A distinct listener inode is an observed completed-reload boundary, not a guarantee that a service can never fail immediately afterward; subsequent health observation remains necessary.",
+    "An inode that happens to be reused is conservatively refused by the replacement test and times out; it cannot be accepted merely because it equals the pre-signal inode.",
+    "Six prepared inline controls and planned native no-op/changed-ACL/interrupted-reload controls have not been executed by this reviewer. Native supervisor success remains pending the new exact controller/image."
+  ],
+  "production_files_modified": false,
+  "cargo_executed": false,
+  "guest_executed": false
+}

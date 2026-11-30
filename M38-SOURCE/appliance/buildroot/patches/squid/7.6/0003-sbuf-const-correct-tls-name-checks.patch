@@ -1,0 +1,36 @@
+--- a/src/ssl/support.cc
++++ b/src/ssl/support.cc
+@@ -291,24 +291,28 @@
+         ip->toStr(address, sizeof(address));
+         return X509_check_ip_asc(&cert, address, 0) == 1;
+     }
+ 
+     // A DNS SAN takes precedence over CN; only full-label wildcards are valid.
+-    if (const auto domain = host.domainName())
+-        return X509_check_host(&cert, domain->c_str(), domain->length(),
++    if (const auto domain = host.domainName()) {
++        SBuf name(*domain); // Squid 7.6 c_str() requires mutable storage.
++        return X509_check_host(&cert, name.c_str(), name.length(),
+                                X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS, nullptr) == 1;
++    }
+     return false;
+ }
+ 
+ /// Check the TLS connection identity without reinterpreting certificate names.
+ static bool
+ checkTlsServerIdentity(X509 &cert, const SBuf &server)
+ {
+     // Preserve SBuf length: an embedded NUL must not select a truncated identity.
+-    if (server.length() != strnlen(server.c_str(), 256))
+-        return false;
+-    const auto identity = Ssl::NormalizeTlsIdentity(server.c_str());
++    SBuf name(server); // Do not modify the caller's TLS identity.
++    const char *serverName = name.c_str();
++    if (server.length() != strnlen(serverName, 256))
++        return false;
++    const auto identity = Ssl::NormalizeTlsIdentity(serverName);
+     if (identity.kind == Ssl::TlsIdentityKind::Invalid)
+         return false;
+     if (identity.kind == Ssl::TlsIdentityKind::Ip)
+         return X509_check_ip_asc(&cert, identity.name.c_str(), 0) == 1;
+     return X509_check_host(&cert, identity.name.c_str(), identity.name.size(),

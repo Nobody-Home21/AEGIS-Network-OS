@@ -1,0 +1,268 @@
+async fn guest_clamd_cold_load_profile() -> Result<()> {
+    use std::os::{
+        fd::{AsRawFd, FromRawFd, OwnedFd},
+        unix::{fs::PermissionsExt, process::CommandExt},
+    };
+    ensure!(
+        std::env::var("AEGIS_NATIVE_GUEST").as_deref() == Ok("1"),
+        "explicit native guest acknowledgement required"
+    );
+    aegis::maintenance::require_appliance()?;
+    ensure!(
+        fs::read_link("/proc/self/ns/net")? != fs::read_link("/proc/1/ns/net")?,
+        "initial network namespace forbidden"
+    );
+    ensure!(
+        fs::read_to_string("/proc/cmdline")?
+            .split_whitespace()
+            .any(|v| v == "aegis.ephemeral=1"),
+        "disposable ephemeral guest required"
+    );
+    native("/usr/sbin/ip", &["link", "set", "lo", "up"])?;
+    let root = PathBuf::from(format!(
+        "/var/lib/aegis/clamd-profile-{}",
+        std::process::id()
+    ));
+    ensure!(!root.exists(), "profile path already exists");
+    fs::create_dir(&root)?;
+    fs::set_permissions(&root, fs::Permissions::from_mode(0o711))?;
+    let paths = UtmPaths {
+        data: root.join("data"),
+        run: PathBuf::from(format!("/run/aegis-clamd-profile-{}", std::process::id())),
+    };
+    let mut config = UtmConfig::default();
+    config.enabled = true;
+    config.antivirus.max_object_bytes = 16 * 1024;
+    config.antivirus.max_expanded_bytes = 64 * 1024;
+    config.antivirus.max_archive_depth = 4;
+    utm::write_compiled(&config, &paths)?;
+    let signatures = PathBuf::from(std::env::var("AEGIS_UTM_SIGNATURES")?);
+    ensure!(
+        signatures.is_absolute(),
+        "absolute signed database fixture required"
+    );
+    for name in ["main.cvd", "daily.cvd", "bytecode.cvd"] {
+        let source = signatures.join(name);
+        let metadata = fs::symlink_metadata(&source)?;
+        ensure!(
+            metadata.is_file()
+                && !metadata.file_type().is_symlink()
+                && metadata.len() > 512
+                && metadata.len() <= 256 * 1024 * 1024,
+            "invalid signed diagnostic database"
+        );
+        let destination = paths.data.join("signatures").join(name);
+        fs::copy(source, &destination)?;
+        owner(&destination, utm::SCANNER_UID)?;
+        println!("PROFILE signed_database={name} bytes={}", metadata.len());
+    }
+    let service = utm::service_plan(&config, &paths)?
+        .into_iter()
+        .find(|s| s.name == "clamd")
+        .context("native clamd plan missing")?;
+    let output = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(paths.run.join("clamd-startup.stderr"))?;
+    let mut command = std::process::Command::new(&service.executable);
+    command
+        .args(&service.arguments)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::from(output.try_clone()?))
+        .stderr(std::process::Stdio::from(output))
+        .env_clear()
+        .env("PATH", "/usr/sbin:/usr/bin:/sbin:/bin")
+        .env("LC_ALL", "C")
+        .env("TZ", "UTC");
+    unsafe {
+        command.pre_exec(|| {
+            if libc::setsid() < 0
+                || libc::setgroups(0, std::ptr::null()) != 0
+                || libc::setgid(utm::SCANNER_UID) != 0
+                || libc::setuid(utm::SCANNER_UID) != 0
+                || libc::prctl(libc::PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0
+            {
+                return Err(std::io::Error::last_os_error());
+            }
+            libc::umask(0o077);
+            let files = libc::rlimit {
+                rlim_cur: 4096,
+                rlim_max: 4096,
+            };
+            let core = libc::rlimit {
+                rlim_cur: 0,
+                rlim_max: 0,
+            };
+            if libc::setrlimit(libc::RLIMIT_NOFILE, &files) != 0
+                || libc::setrlimit(libc::RLIMIT_CORE, &core) != 0
+            {
+                return Err(std::io::Error::last_os_error());
+            }
+            Ok(())
+        });
+    }
+    let started = std::time::Instant::now();
+    let mut child = command.spawn()?;
+    let descriptor = unsafe { libc::syscall(libc::SYS_pidfd_open, child.id(), 0) } as i32;
+    if descriptor < 0 {
+        let _ = child.kill();
+        let _ = child.wait();
+        return Err(std::io::Error::last_os_error().into());
+    }
+    struct ChildGuard {
+        child: std::process::Child,
+        descriptor: OwnedFd,
+    }
+    impl Drop for ChildGuard {
+        fn drop(&mut self) {
+            for signal in [libc::SIGTERM, libc::SIGKILL] {
+                unsafe {
+                    libc::syscall(
+                        libc::SYS_pidfd_send_signal,
+                        self.descriptor.as_raw_fd(),
+                        signal,
+                        std::ptr::null::<libc::siginfo_t>(),
+                        0,
+                    );
+                }
+                let mut event = libc::pollfd {
+                    fd: self.descriptor.as_raw_fd(),
+                    events: libc::POLLIN,
+                    revents: 0,
+                };
+                if unsafe { libc::poll(&mut event, 1, 1000) } > 0 {
+                    let _ = self.child.wait();
+                    break;
+                }
+            }
+        }
+    }
+    let mut guard = ChildGuard {
+        child,
+        descriptor: unsafe { OwnedFd::from_raw_fd(descriptor) },
+    };
+    let mut next_sample = 0;
+    let outcome = async {
+        loop {
+            let elapsed = started.elapsed().as_secs();
+            if elapsed >= next_sample {
+                let status = fs::read_to_string(format!("/proc/{}/status", guard.child.id()))?;
+                let stat = fs::read_to_string(format!("/proc/{}/stat", guard.child.id()))?;
+                let fields = stat
+                    .rsplit_once(") ")
+                    .context("invalid clamd profile stat")?
+                    .1
+                    .split_whitespace()
+                    .collect::<Vec<_>>();
+                let fields_json = status
+                    .lines()
+                    .filter_map(|line| line.split_once(':'))
+                    .filter(|(key, _)| {
+                        [
+                            "State",
+                            "VmRSS",
+                            "VmSize",
+                            "Threads",
+                            "Uid",
+                            "Gid",
+                            "NoNewPrivs",
+                        ]
+                        .contains(key)
+                    })
+                    .map(|(key, value)| (key.to_owned(), Value::String(value.trim().to_owned())))
+                    .collect::<serde_json::Map<_, _>>();
+                println!(
+                    "PROFILE elapsed_seconds={elapsed} user_ticks={} system_ticks={} status={}",
+                    fields.get(11).unwrap_or(&"?"),
+                    fields.get(12).unwrap_or(&"?"),
+                    Value::Object(fields_json)
+                );
+                next_sample = elapsed + 15;
+            }
+            if let Some(status) = guard.child.try_wait()? {
+                anyhow::bail!("native clamd exited during cold load: {status}");
+            }
+            if paths.clamd_socket().exists() {
+                let identity = content_scan::engine_identity(&paths, &config).await?;
+                println!(
+                    "PASS native full-database cold start elapsed_millis={} engine={}",
+                    started.elapsed().as_millis(),
+                    serde_json::to_string(&identity)?
+                );
+                break;
+            }
+            ensure!(
+                elapsed < 240,
+                "native full-database cold load exceeded diagnostic240-second bound"
+            );
+            tokio::time::sleep(Duration::from_millis(200)).await;
+        }
+        for (name, bytes, expected) in [
+            ("clean", CLEAN.to_vec(), content_scan::Verdict::Clean),
+            ("eicar", EICAR.to_vec(), content_scan::Verdict::Malware),
+            (
+                "zip_clean",
+                base64::engine::general_purpose::STANDARD.decode(ZIP_CLEAN)?,
+                content_scan::Verdict::Clean,
+            ),
+            (
+                "zip_eicar",
+                base64::engine::general_purpose::STANDARD.decode(ZIP_EICAR)?,
+                content_scan::Verdict::Malware,
+            ),
+            (
+                "encrypted_zip",
+                base64::engine::general_purpose::STANDARD.decode(ENCRYPTED_ZIP)?,
+                content_scan::Verdict::Unscannable,
+            ),
+            (
+                "expansion_zip",
+                base64::engine::general_purpose::STANDARD.decode(EXPANSION_ZIP)?,
+                content_scan::Verdict::LimitExceeded,
+            ),
+        ] {
+            let file = root.join(format!("harmless-profile-{name}"));
+            fs::write(&file, bytes)?;
+            let result = content_scan::scan_file(
+                &config,
+                &paths,
+                &file,
+                &content_scan::ObjectContext::default(),
+            )
+            .await?;
+            ensure!(
+                result.verdict == expected,
+                "native standalone scan outcome {name}: {}",
+                serde_json::to_string(&result)?
+            );
+            if name == "zip_clean" {
+                ensure!(
+                    result
+                        .reason
+                        .contains("1 independently expanded archive members scanned"),
+                    "native archive member was not independently scanned"
+                );
+            }
+            println!(
+                "PASS native standalone full-database scan {name} {}",
+                serde_json::to_string(&result)?
+            );
+        }
+        Ok(())
+    }
+    .await;
+    for filename in [
+        paths.run.join("clamd/clamd.log"),
+        paths.run.join("clamd-startup.stderr"),
+    ] {
+        if let Ok(bytes) = utm::read_regular(&filename, 2 * 1024 * 1024) {
+            let start = bytes.len().saturating_sub(8192);
+            println!(
+                "PROFILE bounded_native_log={}\n{}",
+                filename.file_name().unwrap().to_string_lossy(),
+                String::from_utf8_lossy(&bytes[start..])
+            );
+        }
+    }
+    outcome
+}

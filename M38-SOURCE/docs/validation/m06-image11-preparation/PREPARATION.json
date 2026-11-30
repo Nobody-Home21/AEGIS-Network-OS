@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T13:27:52.851202+00:00",
+  "status": "PREPARED_NOT_BUILT",
+  "wrapper_sha256": "46cca6b5d8597d269a8153f9691053f0259da2234df403cfba6baa7c6bcc7c13",
+  "wrapper_bytes": 20483,
+  "source_snapshot": "pending fresh source10 completed release-profile qualification",
+  "source_delta_allowances": [],
+  "requires_exact_manifest_controller_archive_and_passed_matrix": true,
+  "uses_complete_source_scope_from_hash_verified_qualifier": true,
+  "builder_commands_equal_image10_except_controller_and_output_paths": true,
+  "root_readback": "Complete image10 and image11 metadata/regular-byte inventories; preserves full delta and refuses changes beyond /usr/bin/aegis",
+  "unchanged_foundation": {
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-kernel06/completed-r4/BUILD-MANIFEST.json": "3b23459c0c57d329cd7e9776e4fd95ae9174e33de190563bab36943864cd883c",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-kernel06/completed-r4/vmlinuz": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engine-package-provenance.json": "aa2f96a67b45acdfc8f9d119cd807d26af818b10a9cb91e42f1bf72bad68c815",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engine-package-provenance.json": "980d5743f6c7b57807dac464b24cf5d140380b3808614f4abb9130b25908d33d",
+    "/tmp/aegis-squid-native-build-san2/utm-squid-override.json": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782"
+  },
+  "controls": [
+    {
+      "label": "plan",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+        "--source-dir",
+        "/tmp/aegis-source-candidate10-not-yet-frozen",
+        "--source-manifest-sha256",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--controller-sha256",
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "--output",
+        "/tmp/aegis-engineering06-candidate11-prepared"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f51edd4e329b26cb38df6a249653155dd324ba5f68dea40308b3d17c97c5b2fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "unsupported_delta_flag",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+        "--source-dir",
+        "/tmp/aegis-source-candidate10-not-yet-frozen",
+        "--source-manifest-sha256",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--controller-sha256",
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "--output",
+        "/tmp/aegis-engineering06-candidate11-prepared",
+        "--allow-source-delta",
+        "src/utm.rs"
+      ],
+      "exit_code": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d1a7ebc1e0a98d27b68b40846b6d0346809dffab691044214fdb6c5df2b139d2"
+    },
+    {
+      "label": "old_frozen_source_refused",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+        "--source-dir",
+        "/tmp/aegis-source-candidate9-run3",
+        "--source-manifest-sha256",
+        "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c",
+        "--controller-sha256",
+        "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+        "--output",
+        "/tmp/aegis-engineering06-candidate11-prepared",
+        "--check-only"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "09435a1553081827e95373044f717bbcf415136ec8bd420d1de672018401b6e0"
+    }
+  ],
+  "build_or_guest_executed": false,
+  "output_directory_created": false,
+  "expanded_root_retained_for_fresh_QA11": true,
+  "old_QA10_used_for_QA11": false,
+  "limits": [
+    "No input-freeze, binary or image11 identity has been claimed.",
+    "The production-only intermediate controller is not accepted as the final source-qualified image input.",
+    "Actual image11 native/install/QA qualification follows construction with fresh exact bindings."
+  ]
+}

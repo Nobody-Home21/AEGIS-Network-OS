@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "suite": "Final-image management origin regression",
+  "label": "engineering",
+  "expected_version": "0.3.1",
+  "started_utc": "20261124T213333Z",
+  "inputs_before": {
+    "iso": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m031-engineering/aegis-validation-x86_64-bios.iso",
+      "bytes": 78743552,
+      "sha256": "2b2e033221593e107710f3e19223f28d1954bbee6f3aa8a2f4d937877e230e10"
+    },
+    "controller": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/target/release/aegis",
+      "bytes": 5717128,
+      "sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091"
+    },
+    "driver": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/appliance/validation/origin-boot-check.py",
+      "bytes": 28254,
+      "sha256": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+    },
+    "vga_helpers": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/appliance/validation/boot-check.py",
+      "bytes": 32627,
+      "sha256": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f"
+    },
+    "protocol_suite": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/tests/http-origin-regression.cjs",
+      "bytes": 21619,
+      "sha256": "484f442a6b03c820a1d939d54d4ac504a9b70dcfefebbf22b681bd69219beb58"
+    },
+    "fixture_ca": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/tests/ai_test_ca.pem",
+      "bytes": 1164,
+      "sha256": "af88d39d47b2b5e296f63141e4bc786db66159047d791499b4aad8876ee5dc30"
+    },
+    "fixture_leaf": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/tests/ai_test_server.pem",
+      "bytes": 1208,
+      "sha256": "784ae6e3309b87fc4b6add8303a9d37291296f39f375724c2394a1d044e83bda"
+    },
+    "fixture_key": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/tests/ai_test_server.key",
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025"
+    }
+  },
+  "probe_fixture_sha256": "3fede5554b9a4ae4346219ec630f01a2b0bf8b99d7a3fdac0d9a9999350a95c7",
+  "boot": {
+    "firmware": "bios",
+    "entry": "untouched default",
+    "serial_device": false,
+    "writable_disk": false,
+    "nic_count": 2,
+    "default_boot_input": false,
+    "host_network_changes": false,
+    "qemu_and_node_share_parent_namespace": true
+  },
+  "scope": "Final ISO through its unprivileged HTTPS frontend and typed actuator IPC; 57 browser-protocol cases, not a rendered-browser or packet-engine qualification.",
+  "checks": [
+    {
+      "test": "Untouched default ISO visibly reaches the local VGA login prompt",
+      "result": "PASS"
+    },
+    {
+      "test": "Visible console identifies the shared administrator account",
+      "result": "PASS"
+    },
+    {
+      "test": "Untouched startup negotiates the LAN address and announces HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Unauthenticated console does not reveal an administrator bearer token",
+      "result": "PASS"
+    },
+    {
+      "test": "Automatic HTTPS health endpoint reports the expected release",
+      "result": "PASS"
+    },
+    {
+      "test": "Embedded web UI is available before console authentication",
+      "result": "PASS"
+    },
+    {
+      "test": "Unauthenticated management API still requires credentials",
+      "result": "PASS"
+    },
+    {
+      "test": "Served certificate covers both the DHCP LAN address and test DNS endpoint",
+      "result": "PASS"
+    },
+    {
+      "test": "Served certificate is a TLS-server end entity",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual HTTPS frontend runs as UID/GID 65531 without capabilities",
+      "result": "PASS"
+    },
+    {
+      "test": "Separate actuator retains the privileged controller identity",
+      "result": "PASS"
+    },
+    {
+      "test": "Default shell observes separate web and actuator processes with the typed IPC socket",
+      "result": "PASS"
+    },
+    {
+      "test": "Both running guest executables match the supplied release controller hash",
+      "result": "PASS"
+    },
+    {
+      "test": "Console-observed certificate fingerprint matches the pinned network certificate",
+      "result": "PASS"
+    },
+    {
+      "test": "Requested initial administrator credentials authenticate over verified HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Protocol target is the actual live appliance controller at the expected release",
+      "result": "PASS"
+    },
+    {
+      "test": "Isolated guest starts in Observe mode with no containment or pending policy changes",
+      "result": "PASS"
+    },
+    {
+      "test": "NIC0 is WAN and NIC1 is LAN in the final-image default setup",
+      "result": "PASS"
+    },
+    {
+      "test": "Management settings restrict the acquired DHCP address to the LAN identity",
+      "result": "PASS"
+    },
+    {
+      "test": "WAN cannot establish management TLS while LAN HTTPS remains healthy",
+      "result": "PASS"
+    },
+    {
+      "test": "All 57 browser-protocol checks pass through the real frontend and actuator IPC",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual TLS negotiates HTTP/1.1 and HTTP/2 with browser-style authority and no Host",
+      "result": "PASS"
+    },
+    {
+      "test": "Protocol mutations restore the initial freeze setting and preserve Observe/no-actions policy",
+      "result": "PASS"
+    },
+    {
+      "test": "Both running guest executable hashes remain unchanged",
+      "result": "PASS"
+    },
+    {
+      "test": "Pinned public certificate fixture remains unchanged",
+      "result": "PASS"
+    },
+    {
+      "test": "ISO, controller, harnesses and protocol fixtures remain byte-identical",
+      "result": "PASS"
+    }
+  ],
+  "completed": true,
+  "success": true,
+  "failure": null,
+  "credentials_retained": false,
+  "screenshots_retained": false,
+  "phase": "complete",
+  "transport": {
+    "endpoint": "https://aegis.local:35857",
+    "connect_host": "127.0.0.1",
+    "connect_port": 35857,
+    "guest_lan": "192.168.77.10",
+    "guest_https_port": 8443,
+    "external_and_internal_ports_differ": true
+  },
+  "tls": {
+    "trust_bootstrap": "Anonymous public certificate retrieval from the isolated guest",
+    "credential_requests_require_verification": true,
+    "hostname_verification": [
+      "192.168.77.10",
+      "aegis.local"
+    ],
+    "served_der_sha256": "639f90dbdfa3f930747de705657739c278a44a66d1921fa7294039310a0d291a",
+    "public_ca_sha256": "74eddf124163e936597a47d922b411b4f44c0d08986e4dbc1c473f5701a05e09"
+  },
+  "process_boundary": {
+    "identities": {
+      "web_pid": "573",
+      "web_Uid": "65531,65531,65531,65531",
+      "web_Gid": "65531,65531,65531,65531",
+      "web_CapPrm": "0000000000000000",
+      "web_CapEff": "0000000000000000",
+      "web_CapAmb": "0000000000000000",
+      "web_NoNewPrivs": "1",
+      "controller_pid": "511",
+      "controller_Uid": "0,0,0,0",
+      "controller_Gid": "0,0,0,0",
+      "controller_CapPrm": "000001ffffffffff",
+      "controller_CapEff": "000001ffffffffff",
+      "controller_CapAmb": "0000000000000000",
+      "controller_NoNewPrivs": "0"
+    },
+    "roles": {
+      "web_command": "1",
+      "controller_command": "1",
+      "control_socket": "1",
+      "console": "/dev/tty1"
+    },
+    "binary_hashes_before": {
+      "web_sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091",
+      "controller_sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091"
+    },
+    "binary_hashes_after": {
+      "web_sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091",
+      "controller_sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091"
+    }
+  },
+  "appliance_before": {
+    "version": "0.3.1",
+    "execution_mode": "appliance",
+    "live_enforcement": true,
+    "autonomy_mode": "observe",
+    "active_actions": 0,
+    "pending_policy": null,
+    "frozen": false,
+    "policy_revision": 2
+  },
+  "protocol_result": {
+    "success": true,
+    "completed": true,
+    "passed": 57,
+    "failed": 0,
+    "total": 57,
+    "failure": null,
+    "negotiated_protocols": {
+      "http1": "1.1",
+      "http2": "h2"
+    },
+    "http2_browser_request_sends_host_header": false
+  },
+  "appliance_after": {
+    "version": "0.3.1",
+    "execution_mode": "appliance",
+    "live_enforcement": true,
+    "autonomy_mode": "observe",
+    "active_actions": 0,
+    "pending_policy": null,
+    "frozen": false,
+    "policy_revision": 2
+  },
+  "qemu_exit": 0,
+  "inputs_after": {
+    "iso": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m031-engineering/aegis-validation-x86_64-bios.iso",
+      "bytes": 78743552,
+      "sha256": "2b2e033221593e107710f3e19223f28d1954bbee6f3aa8a2f4d937877e230e10"
+    },
+    "controller": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/target/release/aegis",
+      "bytes": 5717128,
+      "sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091"
+    },
+    "driver": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/appliance/validation/origin-boot-check.py",
+      "bytes": 28254,
+      "sha256": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+    },
+    "vga_helpers": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/appliance/validation/boot-check.py",
+      "bytes": 32627,
+      "sha256": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f"
+    },
+    "protocol_suite": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/tests/http-origin-regression.cjs",
+      "bytes": 21619,
+      "sha256": "484f442a6b03c820a1d939d54d4ac504a9b70dcfefebbf22b681bd69219beb58"
+    },
+    "fixture_ca": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/tests/ai_test_ca.pem",
+      "bytes": 1164,
+      "sha256": "af88d39d47b2b5e296f63141e4bc786db66159047d791499b4aad8876ee5dc30"
+    },
+    "fixture_leaf": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/tests/ai_test_server.pem",
+      "bytes": 1208,
+      "sha256": "784ae6e3309b87fc4b6add8303a9d37291296f39f375724c2394a1d044e83bda"
+    },
+    "fixture_key": {
+      "file": "/workspace/scratch/5a846f06f2fa/aegis-network-os/tests/ai_test_server.key",
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025"
+    }
+  },
+  "passed": 26,
+  "failed": 0
+}

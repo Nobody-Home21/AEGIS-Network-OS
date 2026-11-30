@@ -1,0 +1,16 @@
+test_defaults_pack_signed_generation_three_from_sequence_500_to_501 (__main__.StateGenerationBoundary.test_defaults_pack_signed_generation_three_from_sequence_500_to_501) ... ok
+test_exact_generation_transitions_are_not_packable (__main__.StateGenerationBoundary.test_exact_generation_transitions_are_not_packable) ... ok
+test_explicit_historical_generation_one_bundle_remains_packable (__main__.StateGenerationBoundary.test_explicit_historical_generation_one_bundle_remains_packable) ... ok
+test_explicit_historical_generation_two_bundle_remains_packable (__main__.StateGenerationBoundary.test_explicit_historical_generation_two_bundle_remains_packable) ... ok
+test_explicit_same_generation_boundary_sequences_remain_packable (__main__.StateGenerationBoundary.test_explicit_same_generation_boundary_sequences_remain_packable) ... ok
+test_generation_three_rejects_sources_below_500_without_replacing_output (__main__.StateGenerationBoundary.test_generation_three_rejects_sources_below_500_without_replacing_output) ... ok
+test_generation_two_rejects_sources_below_400_without_replacing_output (__main__.StateGenerationBoundary.test_generation_two_rejects_sources_below_400_without_replacing_output) ... ok
+test_incorrect_generation_labels_rejected_in_every_sequence_band (__main__.StateGenerationBoundary.test_incorrect_generation_labels_rejected_in_every_sequence_band) ... ok
+test_invalid_sequence_order_and_unsigned_64_bit_bounds_rejected (__main__.StateGenerationBoundary.test_invalid_sequence_order_and_unsigned_64_bit_bounds_rejected) ... ok
+test_legacy_bundles_cannot_silently_inherit_current_defaults (__main__.StateGenerationBoundary.test_legacy_bundles_cannot_silently_inherit_current_defaults) ... ok
+test_unknown_state_generations_rejected (__main__.StateGenerationBoundary.test_unknown_state_generations_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.557s
+
+OK

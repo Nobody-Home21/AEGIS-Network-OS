@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "controller_sha256": "ba3d1d2cce4d6192f1bdbaf81b12caed3d0d7fd6e62d620b3ebf73a675c058c7",
+  "controller_bytes": 9039576,
+  "passed": 218,
+  "failed": 0,
+  "production_inputs_unchanged_since_release_build": true,
+  "build_receipt": "../m06-build-candidate8/BUILD-MANIFEST.json",
+  "suites": [
+    {
+      "path": "browser-smoke-dom/dom-results.json",
+      "passed": 106,
+      "failed": 0,
+      "sha256": "c6506f47c0b9c8549b6c2f76e53482379b995fb552e91caf61f39e432d325323"
+    },
+    {
+      "path": "console-m04-dom/dom-results.json",
+      "passed": 53,
+      "failed": 0,
+      "sha256": "a4b7bb2f0c3fbafd0c1b11a033795fffb13cebd510a44ad4b1f7b69870903314"
+    },
+    {
+      "path": "core-m05-dom/dom-results.json",
+      "passed": 24,
+      "failed": 0,
+      "sha256": "de28a948e37f79f2a8d1e293c4e012f291433e97cc263a402871191c954060dc"
+    },
+    {
+      "path": "security-m06-dom/results.json",
+      "passed": 35,
+      "failed": 0,
+      "sha256": "6ec5b29f797157d52dc259dec3c6e4e97fa11990a9ab6ce9b00a75fe60bcb521"
+    }
+  ],
+  "logs": [
+    {
+      "path": "browser-smoke-dom.log",
+      "bytes": 1459,
+      "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b",
+      "exit_code": 0
+    },
+    {
+      "path": "console-m04-dom.log",
+      "bytes": 162,
+      "sha256": "1a013052364d205036c728192e69e96f56d61156d0737fdf7c871e834ed657a9",
+      "exit_code": 0
+    },
+    {
+      "path": "core-m05-dom.log",
+      "bytes": 159,
+      "sha256": "e8af4be73fd5c9ce95742277afc0182637d09ffedc651a9715d235d12696a6eb",
+      "exit_code": 0
+    },
+    {
+      "path": "security-m06-dom.log",
+      "bytes": 150,
+      "sha256": "a0ae9d43f2a7522cadcabb00c7067da8c12965e93839d61bac45d2039186a048",
+      "exit_code": 0
+    }
+  ],
+  "scope": "Embedded application served by the exact optimized controller8, actual local lab HTTP API and isolated worker. No host/native packet enforcement.",
+  "limitations": [
+    "No rendered pixels or responsive geometry",
+    "No real-browser CSP or native file-picker validation",
+    "Native dialog methods are shimmed",
+    "Provider protocol fixtures do not measure model quality",
+    "Native appliance enforcement and installed persistence are separate gates"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "cargo_or_guest_started": false,
+  "compiler_contract": {
+    "configuration_mutation": false,
+    "default_eligibility": "Enabled eligible IPv6 row and dns.enabled && dns.listen_interfaces contains that exact interface",
+    "default_option": "dhcp-option=tag:av6_N,option6:dns-server,[fe80::]",
+    "explicit_servers": "Existing exact option rendering remains unchanged regardless of LAN DNS mode.",
+    "schema_or_process_identity_changes": false,
+    "server_port": "IPv6 process remains port=0 with no DNS listener.",
+    "signature": "dnsmasq_ipv6(&AdvancedConfig, &DnsConfig)"
+  },
+  "files": {
+    "src/advanced.rs": {
+      "after": {
+        "bytes": 182163,
+        "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc"
+      },
+      "before": {
+        "bytes": 181611,
+        "sha256": "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7"
+      }
+    },
+    "src/policy.rs": {
+      "after": {
+        "bytes": 100130,
+        "sha256": "e592fb342bd8cac29e38b82243c93e28004b28cd17b9c2ba14c212f9cee7a01e"
+      },
+      "before": {
+        "bytes": 100094,
+        "sha256": "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57"
+      }
+    },
+    "tests/advanced.rs": {
+      "after": {
+        "bytes": 23948,
+        "sha256": "c213f4192da89d9d57f67e2a717d4b535f19820f64474a69fcae7f616ac82701"
+      },
+      "before": {
+        "bytes": 23940,
+        "sha256": "890596c790c7a50665a16168f40f538e81037c2cdeb4ca59799886357b9b465a"
+      }
+    },
+    "tests/services_independent.rs": {
+      "after": {
+        "bytes": 18223,
+        "sha256": "96de560890c8fda1fe1e44a44a8c3f19ed83ef58ecc15700e75606229a64c7d0"
+      },
+      "before": {
+        "bytes": 13080,
+        "sha256": "8e941502c1036df30fb7d5a5e616502851049df007f259392dc9319b743b8205"
+      }
+    }
+  },
+  "formatting": {
+    "edition": "2021",
+    "result": "PASS",
+    "tool": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustfmt"
+  },
+  "frozen_source_files_unchanged": true,
+  "new_ordinary_test_methods": [
+    "empty_ipv6_dns_default_requires_core_dns_on_the_same_interface",
+    "explicit_ipv6_dns_is_preserved_when_router_dns_is_off_or_unlisted",
+    "automatic_ipv6_dns_stays_scoped_to_each_tagged_interface"
+  ],
+  "ordinary_case_scope": [
+    "All3 modes and DHCPv6/RA switches with LAN DNS on/off, row listed/unlisted, router-only resolver on/off and disabled rows.",
+    "Exact configured external server ordering survives LAN DNS off/unlisted.",
+    "Per-interface tags prevent a listener on one interface from enabling DNS advertisement on another."
+  ],
+  "patch": {
+    "bytes": 7282,
+    "sha256": "6b6cd74a618c9148082d0a4d16757d5127976f20f2147d0c4a0749d2b6fb49fe"
+  },
+  "primary_proof": "Proxy exact signed-source review at /tmp/aegis-dnsmasq-option-review-y9b_jhg6: explicit fe80:: substituted from actual receiving/output interface link-local address for DHCPv6 and RA, independently of DNS port.",
+  "requires_clean_boundary_and_new_full_source_gate": true,
+  "schema_version": 1,
+  "scope": "Restore empty-list automatic DHCPv6 DNS and RA RDNSS only where the separate core LAN DNS service is enabled and lists the row interface.",
+  "status": "PROPOSED_NOT_APPLIED_OR_EXECUTED",
+  "test_execution": "NOT_RUN"
+}

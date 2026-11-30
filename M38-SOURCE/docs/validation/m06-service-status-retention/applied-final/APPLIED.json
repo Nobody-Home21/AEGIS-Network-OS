@@ -1,0 +1,59 @@
+{
+  "cargo_started": false,
+  "created_at": "2026-11-25T14:54:05.949931+00:00",
+  "files": [
+    {
+      "final": {
+        "bytes": 181611,
+        "mode": 420,
+        "sha256": "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7"
+      },
+      "format_changed": false,
+      "path": "src/advanced.rs"
+    },
+    {
+      "final": {
+        "bytes": 35697,
+        "mode": 420,
+        "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5"
+      },
+      "format_changed": false,
+      "path": "src/services.rs"
+    },
+    {
+      "final": {
+        "bytes": 106231,
+        "mode": 420,
+        "sha256": "536505477d294bf3e0d7a9f87a288947f17dbae70d74aaaa5ac8a9d63fd94232"
+      },
+      "format_changed": false,
+      "path": "src/runtime.rs"
+    },
+    {
+      "final": {
+        "bytes": 9440,
+        "mode": 420,
+        "sha256": "3b4a40104632664642d6be8ebc621c2aeac97b0053f8b1688a7b86ecada90e11"
+      },
+      "format_changed": false,
+      "path": "tests/services_optional_defaults.rs"
+    }
+  ],
+  "format_check_exit": 0,
+  "format_command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustfmt",
+    "--edition",
+    "2021",
+    "src/advanced.rs",
+    "src/services.rs",
+    "src/runtime.rs",
+    "tests/services_optional_defaults.rs"
+  ],
+  "format_exit": 0,
+  "native_execution": false,
+  "previous_scope_preserved": "docs/validation/m06-independent-dhcp-services/run2-passed/PRESERVATION.json",
+  "result": "APPLIED_AND_FORMATTED",
+  "schema_version": 1,
+  "scope": "Approved post-scope2 optional default-off, configured/eligible status, protected omitted-global retention, six ordinary regression methods",
+  "source_gate_pending": true
+}

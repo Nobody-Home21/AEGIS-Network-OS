@@ -1,0 +1,62 @@
+--- initial/optical-isolation.py
++++ revision2/optical-isolation.py
+@@ -61,6 +61,7 @@
+         self.old_password, self.new_password, self.live_password = old_password, new_password, live_password
+         self.clock, self.sleep = clock, sleep
+         self.started, self.deadline = clock(), clock() + 2700
++        self.active_seconds = 0.0
+         self.path = Path(output) / 'engineering-optical-isolation.json'
+         if self.path.exists() or self.path.is_symlink():
+             raise RuntimeError('An unused optical supplement report path is required')
+@@ -86,6 +87,8 @@
+ 
+     def save(self):
+         self.report['elapsed_seconds'] = round(self.clock() - self.started, 3)
++        self.report['active_supplement_seconds'] = round(self.active_seconds, 3)
++        self.report['active_supplement_budget_seconds'] = 2700
+         data = (json.dumps(self.report, indent=2, sort_keys=True) + '\n').encode()
+         if len(data) > 128 * 1024:
+             raise RuntimeError('Public optical supplement report exceeded its bound')
+@@ -112,6 +115,11 @@
+ 
+     @contextlib.contextmanager
+     def step(self, name):
++        active_start = self.clock()
++        # The unchanged installer and pinned0.4 stages run between these calls.
++        # They retain their own bounds and do not consume this extra scope's
++        # cumulative execution budget.
++        self.deadline = active_start + max(0.0, 2700 - self.active_seconds)
+         self.stage = name
+         self.save()
+         try:
+@@ -124,6 +132,9 @@
+             self.save()
+             raise RuntimeError('Engineering optical isolation failed in ' + name
+                                + ' (' + type(error).__name__ + ')') from None
++        finally:
++            self.active_seconds += max(0.0, self.clock() - active_start)
++            self.save()
+ 
+     def login(self, api, password, *, factory):
+         code, result = api('/api/auth/login', 'POST', {'username': 'admin', 'password': password})
+--- initial/test-optical-isolation.py
++++ revision2/test-optical-isolation.py
+@@ -288,6 +288,18 @@
+         with self.assertRaises(RuntimeError): self.subject.check(True, 'late observation')
+         with self.assertRaises(RuntimeError): Fixture(self.directory.name)
+ 
++    def test_original_intervening_installer_time_does_not_consume_additional_budget(self):
++        ticks = [self.subject.started]
++        self.subject.clock = lambda: ticks[0]
++        self.subject.reverse()
++        ticks[0] += 10000
++        self.subject.new_disk_returned(**self.fixture.returned())
++        self.subject.forward()
++        result = self.subject.finish(parent_failure=None, inputs_unchanged=True)
++        self.assertEqual(result['result'], 'PASS')
++        self.assertEqual(self.subject.report['active_supplement_seconds'], 0)
++        self.assertEqual(self.subject.report['elapsed_seconds'], 10000)
++
+ 
+ if __name__ == '__main__':
+     unittest.main(verbosity=2)

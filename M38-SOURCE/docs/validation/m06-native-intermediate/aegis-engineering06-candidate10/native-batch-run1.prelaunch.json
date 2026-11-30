@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Prelaunch identity/resource check; not a native result",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+      "bytes": 114470912,
+      "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/aegis-native09-batch-fixture1.iso",
+      "bytes": 191272960,
+      "sha256": "35904e7e383aa444822f8568d43b14e0a50b2fd5cb94a0aed82f35f538121520"
+    }
+  ],
+  "memory_mib": 4096,
+  "mem_available_kib": 4920252,
+  "tmp_free_bytes": 1744080896,
+  "workspace_free_bytes": 374243328,
+  "existing_qemu": []
+}

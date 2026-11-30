@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/target/release/build/aegis-network-os/49eb93cc645a09a3/out/geo_qos-49eb93cc645a09a3",
+    "--list",
+    "--format=pretty"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-geo_qos-list",
+  "seconds": 0.008,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795631812618886324,
+    "path": "test-geo_qos-list.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1845,
+    "mode": 420,
+    "mtime_ns": 1795631812622886122,
+    "path": "test-geo_qos-list.stdout.log",
+    "sha256": "46282c88e62e6275d9dc396e05352118cc79db878ce674573f1643498228a5b7"
+  }
+}

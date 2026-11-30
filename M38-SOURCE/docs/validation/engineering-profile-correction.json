@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "operation": "reviewed-profile-only-initramfs-correction",
+  "input_initramfs_sha256": "eb31da6fa5308ffc51fe532b2786d40d7d70784917dc57d238060abb1b68a505",
+  "output_initramfs_sha256": "886fbe0df8ee5b657fff3dea847641c88732bdb06840fc11098956d6f3ed1b0a",
+  "input_bytes": 45504304,
+  "output_bytes": 45504197,
+  "compression_level": 6,
+  "archive_entries_including_trailer": 1859,
+  "changed_entries": [
+    {
+      "path": "/etc/profile",
+      "before_bytes": 542,
+      "after_bytes": 690,
+      "before_sha256": "0b5e037e7ab64d4460df5c1dbc8d591b4d074eb5178d37a1650b15e705b2d45d",
+      "after_sha256": "74b8c2af256257c22d3615bcb26024548066199f7500103a79f45b71d20d2523",
+      "metadata_unchanged_except_content_size": true
+    }
+  ],
+  "unchanged_entries": 1858,
+  "all_other_entries_byte_identical": true,
+  "qualification": "Exact artifact boot and logout regression gates required separately"
+}

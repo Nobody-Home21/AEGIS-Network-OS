@@ -1,0 +1,265 @@
+--- docs/validation/m06-managed-family-lifecycle-supplement/run-managed-family-core.py
++++ docs/validation/m06-continuation16/run-managed-family-core.py
+@@ -2,7 +2,8 @@
+ """Bind one external family supplement to the unchanged core guest harness.
+ 
+ The default only prints a plan. --check-only verifies inputs without a guest;
+---execute requires a complete source PASS and an exact image11 composition.
++--execute requires a complete source PASS and an exact engineering12 composition.
++The historical family helper and every original core assertion stay unchanged.
+ """
+ import argparse
+ import ast
+@@ -16,10 +17,22 @@
+ import sys
+ 
+ 
+-REPO = Path('/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os')
++REPO = Path(__file__).resolve().parents[3]
+ HARNESS = 'appliance/validation/services-topology-check.py'
+ LAUNCHER = 'appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis'
+ HELPER_NAME = 'managed-family-lifecycle.py'
++HISTORICAL = REPO / 'docs/validation/m06-managed-family-lifecycle-supplement'
++HISTORICAL_WRAPPER_SHA256 = '570373568c85b042d98a2359455ccb135c188e492af108c004817ffe761d8973'
++HELPER_SHA256 = 'efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf'
++BUILDER = 'appliance/validation/derive-engineering-continuation.py'
++BUILDER_SHA256 = 'c4f00db0e4f2c389b9a72c17a57791f4f34b802537c0b04e698a7033d3dc7a39'
++IMAGE_FILES = {
++    'aegis-validation-x86_64-bios.iso', 'vmlinuz', 'aegis-validation-initramfs.cpio.gz',
++    'rootfs.squashfs', 'root-staging.cpio.gz', 'BUILD-MANIFEST.json',
++    'immutable-root/BUILD-MANIFEST.json', 'SOURCE-INPUTS.json', 'SOURCE-RESULTS.json',
++    'CONTROLLER-INPUT.json', 'ENGINEERING-RELEASE.json', 'PACKAGED-ROOT-DELTA.json',
++    'BOOTSTRAP-PIN-READBACK.json', 'image10-root-inventory.json', 'engineering12-root-inventory.json',
++}
+ 
+ 
+ def sha(path):
+@@ -94,7 +107,7 @@
+     return result
+ 
+ 
+-def core_arguments(argv):
++def core_arguments(argv, tool_root):
+     """Pin the execution profile while leaving all original required flags intact."""
+     required = {'--tool-root', '--iso', '--controller', '--services-probe', '--dns-query-probe',
+                 '--output-dir', '--label', '--expected-version', '--core-services-probe', '--memory-mib'}
+@@ -120,9 +133,99 @@
+         raise RuntimeError('The supplement requires one 4096 MiB engineering core guest')
+     if values['--expected-version'] != '0.6.0' or values.get('--vcpus', '2') not in ('1', '2'):
+         raise RuntimeError('Explicit version or CPU profile differs from the reviewed core gate')
+-    if Path(values['--tool-root']).resolve() != REPO.parents[1] / 'aegis-tools/debian-root':
+-        raise RuntimeError('The exact retained native tool root is required')
++    if Path(values['--tool-root']).resolve() != Path(tool_root).resolve():
++        raise RuntimeError('The explicitly bound recovered native tool root is required')
+     return values
++
++
++def verify_image(image, manifest, source, args, builder, result, controller):
++    """Bind the new composition to exact source receipts and its full native root."""
++    if (manifest.get('kind') != 'aegis-0.6-engineering12-continuation-image'
++            or manifest.get('source_qualification_frozen_manifest_sha256') != args.source_manifest_sha256
++            or manifest.get('source_archive_sha256') != sha(source / 'frozen-inputs.tar.gz')
++            or manifest.get('controller_sha256') != controller['sha256']
++            or manifest.get('source_test_profile') != 'release'
++            or manifest.get('source_delta_allowances') != []
++            or manifest.get('source_counts') != {key: result[key] for key in ('passed', 'failed', 'ignored', 'suite_results')}
++            or manifest.get('source_counts', {}).get('failed') != 0
++            or manifest.get('build_sources_unchanged') is not True
++            or manifest.get('release') != builder.RELEASE
++            or manifest.get('allowed_root_changes') != list(builder.ALLOWED_CHANGES)
++            or manifest.get('builder_sha256') != BUILDER_SHA256
++            or manifest.get('baseline_iso_sha256') != builder.BASE_ISO_SHA256
++            or manifest.get('baseline_manifest_sha256') != builder.BASE_MANIFEST_SHA256
++            or manifest.get('baseline_inventory_sha256') != builder.BASE_INVENTORY_SHA256
++            or manifest.get('native_packages_rebuilt') is not False
++            or manifest.get('disposable_qa_trust_embedded') is not False):
++        raise RuntimeError('Matching engineering12 composition with no source allowances is required')
++    files = manifest.get('files', {})
++    if set(files) != IMAGE_FILES:
++        raise RuntimeError('Complete engineering12 artifact inventory is required')
++    for name in sorted(files):
++        builder.safe_relative(name)
++        path = image / name
++        if any((image / parent).is_symlink() for parent in Path(name).parents):
++            raise RuntimeError('Image artifact has a symlink ancestor')
++        if builder.identity(path) != files[name]:
++            raise RuntimeError('Image artifact differs from the exact composition: ' + name)
++    for original, copied in (('frozen-inputs.json', 'SOURCE-INPUTS.json'),
++                             ('source-results.json', 'SOURCE-RESULTS.json'),
++                             ('controller.json', 'CONTROLLER-INPUT.json')):
++        if builder.identity(source / original) != files[copied]:
++            raise RuntimeError('Image source receipt differs from qualification: ' + copied)
++    if (image / 'ENGINEERING-RELEASE.json').read_bytes() != builder.RELEASE_BYTES:
++        raise RuntimeError('Engineering12 release bytes changed')
++    if files['vmlinuz'] != builder.BASE_FILES['vmlinuz']:
++        raise RuntimeError('Preserved native kernel identity changed')
++    foundation, previous = builder.load_foundation(REPO)
++    if builder.json_read(image / 'image10-root-inventory.json') != previous:
++        raise RuntimeError('Complete inherited native inventory differs')
++    if (manifest.get('native_engine_packages') != foundation['native_engine_packages']
++            or manifest.get('native_ssh_packages') != foundation['native_ssh_packages']):
++        raise RuntimeError('Preserved native package closure differs')
++    current = builder.json_read(image / 'engineering12-root-inventory.json')
++    replacements = {'usr/bin/aegis': controller,
++                    'etc/init.d/S40aegis': builder.identity(REPO / LAUNCHER),
++                    'etc/aegis/release.json': files['ENGINEERING-RELEASE.json']}
++    delta = builder.verify_root_delta(previous, current, replacements)
++    if builder.json_read(image / 'PACKAGED-ROOT-DELTA.json') != delta:
++        raise RuntimeError('Exact three-path root delta differs from its evidence')
++    pin = builder.json_read(image / 'BOOTSTRAP-PIN-READBACK.json')
++    if pin != {'result': 'PASS', 'changed_entries': ['etc/aegis/rootfs.sha256'],
++               'all_other_bootstrap_entries_unchanged': True,
++               'rootfs_sha256': files['rootfs.squashfs']['sha256']}:
++        raise RuntimeError('Bootstrap root-pin evidence differs')
++    build = builder.json_read(image / 'BUILD-MANIFEST.json')
++    if (build.get('kind') != 'engineering-validation-initramfs'
++            or build.get('construction') != 'exact-immutable-root-continuation'
++            or build.get('native_packages_rebuilt') is not False
++            or build.get('controller_sha256') != controller['sha256']
++            or build.get('input_initramfs_sha256') != files['root-staging.cpio.gz']['sha256']
++            or build.get('allowed_root_changes') != list(builder.ALLOWED_CHANGES)):
++        raise RuntimeError('Retained engineering12 root staging has no matching receipt')
++    if manifest.get('tools') != builder.tool_inputs(args.tool_root.resolve()):
++        raise RuntimeError('Recovered assembly tool identity or location changed')
++    return current
++
++
++def runtime_paths(tool_root):
++    """Freeze the recovered guest executable, firmware and supplied shared libraries."""
++    tools = Path(tool_root).resolve()
++    names = ['usr/bin/qemu-system-x86_64', 'usr/bin/busybox',
++             'usr/share/seabios/bios-256k.bin', 'usr/share/seabios/vgabios-stdvga.bin']
++    paths = {}
++    for name in names:
++        path = tools / name
++        ordinary(path)
++        paths['managed_family_runtime_' + name] = path
++    directory = tools / 'usr/lib/x86_64-linux-gnu'
++    if not directory.is_dir() or directory.is_symlink():
++        raise RuntimeError('Recovered runtime library directory is missing or indirect')
++    for path in sorted(directory.rglob('*')):
++        if path.is_file() and not path.is_symlink():
++            ordinary(path)
++            paths['managed_family_runtime_' + path.relative_to(tools).as_posix()] = path
++    return paths
+ 
+ 
+ def verify(args, argv):
+@@ -146,7 +249,7 @@
+         if stat.S_IMODE(info.st_mode) != row['mode'] or info.st_mtime_ns != row['mtime_ns']:
+             raise RuntimeError('Frozen source metadata differs: ' + name)
+         paths[name] = path
+-    if not {HARNESS, LAUNCHER, 'scripts/qualify-source.py'} <= set(paths):
++    if not {HARNESS, LAUNCHER, 'scripts/qualify-source.py', BUILDER} <= set(paths):
+         raise RuntimeError('Complete source binding is missing required inputs')
+     scope = load(paths['scripts/qualify-source.py'], 'managed_family_frozen_scope')
+     if set(paths) != {path.relative_to(REPO).as_posix() for path in scope.input_paths(REPO)}:
+@@ -156,6 +259,8 @@
+     result = json.loads(source_result_path.read_text())
+     controller_receipt = json.loads((source / 'controller.json').read_text())
+     controller = ordinary(source / 'bin/aegis')
++    if controller['sha256'] != args.controller_sha256:
++        raise RuntimeError('Explicit qualified controller identity differs')
+     if (result.get('result') != 'PASS' or result.get('failed') != 0
+             or result.get('test_profile') != 'release'
+             or result.get('all_inputs_unchanged') is not True
+@@ -167,23 +272,18 @@
+             or controller_receipt.get('frozen_manifest_sha256') != args.source_manifest_sha256
+             or controller_receipt.get('controller', {}).get('sha256') != controller['sha256']):
+         raise RuntimeError('A complete unchanged matching source PASS is required')
++    if ordinary(paths[BUILDER])['sha256'] != BUILDER_SHA256:
++        raise RuntimeError('Frozen engineering12 verification implementation changed')
++    builder = load(paths[BUILDER], 'managed_family_engineering12_binding')
++    checked_frozen, checked_result = builder.verify_source(
++        REPO, source, args.source_manifest_sha256, args.controller_sha256)
++    if checked_frozen != frozen or checked_result != result:
++        raise RuntimeError('Qualification changed while source binding was checked')
+     image_manifest_path = image / 'IMAGE-MANIFEST.json'
+     if ordinary(image_manifest_path)['sha256'] != args.image_manifest_sha256:
+         raise RuntimeError('Final image composition identity differs')
+     manifest = json.loads(image_manifest_path.read_text())
+-    if (manifest.get('kind') != 'aegis-0.6-engineering-candidate11-image-composition'
+-            or manifest.get('source_qualification_frozen_manifest_sha256') != args.source_manifest_sha256
+-            or manifest.get('source_results_sha256') != sha(source_result_path)
+-            or manifest.get('controller_sha256') != controller['sha256']
+-            or manifest.get('source_test_profile') != 'release'
+-            or manifest.get('source_delta_allowances') != []
+-            or manifest.get('source_counts', {}).get('failed') != 0
+-            or manifest.get('build_sources_unchanged') is not True):
+-        raise RuntimeError('Matching image11 composition with no source allowances is required')
+-    for name in ('candidate11-root-inventory.json', 'rootfs.squashfs',
+-                 'aegis-validation-x86_64-bios.iso', 'PACKAGED-ROOT-DELTA.json'):
+-        ordinary(image / name, manifest['files'][name])
+-    inventory = json.loads((image / 'candidate11-root-inventory.json').read_text())
++    inventory = verify_image(image, manifest, source, args, builder, result, controller)
+     identities = {'controller': controller['sha256'], 'launcher': sha(paths[LAUNCHER])}
+     for path, key in (('usr/bin/aegis', 'controller'), ('etc/init.d/S40aegis', 'launcher'),
+                       ('usr/sbin/dnsmasq', 'dnsmasq')):
+@@ -195,10 +295,12 @@
+         if key in identities and row['sha256'] != identities[key]:
+             raise RuntimeError('Packaged runtime identity differs: ' + path)
+         identities[key] = row['sha256']
+-    helper = Path(__file__).with_name(HELPER_NAME)
+-    if ordinary(helper)['sha256'] != args.helper_sha256:
++    helper = HISTORICAL / HELPER_NAME
++    if ordinary(HISTORICAL / 'run-managed-family-core.py')['sha256'] != HISTORICAL_WRAPPER_SHA256:
++        raise RuntimeError('Historical managed-family wrapper changed')
++    if args.helper_sha256 != HELPER_SHA256 or ordinary(helper)['sha256'] != HELPER_SHA256:
+         raise RuntimeError('External family supplement identity differs')
+-    values = core_arguments(argv)
++    values = core_arguments(argv, args.tool_root)
+     if (Path(values['--iso']).resolve() != image / 'aegis-validation-x86_64-bios.iso'
+             or Path(values['--controller']).resolve() != source / 'bin/aegis'):
+         raise RuntimeError('Original core argv points to an unbound image or controller')
+@@ -208,20 +310,35 @@
+         'managed_family_source_manifest': frozen_path,
+         'managed_family_source_result': source_result_path,
+         'managed_family_image_manifest': image_manifest_path,
+-        'managed_family_root_inventory': image / 'candidate11-root-inventory.json'}, {
++        'managed_family_root_inventory': image / 'engineering12-root-inventory.json',
++        'managed_family_source_archive': source / 'frozen-inputs.tar.gz',
++        'managed_family_source_controller_receipt': source / 'controller.json',
++        'managed_family_continuation_builder': paths[BUILDER],
++        'managed_family_historical_wrapper': HISTORICAL / 'run-managed-family-core.py',
++        **{'managed_family_image_' + name: image / name for name in sorted(IMAGE_FILES)},
++        **{'managed_family_frozen_source_' + name: path for name, path in paths.items()},
++        **{'managed_family_assembly_tool_' + name: Path(record['resolved'])
++           for name, record in manifest['tools'].items()},
++        **runtime_paths(args.tool_root)}, {
+             'source_manifest_sha256': args.source_manifest_sha256,
+             'source_results_sha256': sha(source_result_path),
+             'image_manifest_sha256': args.image_manifest_sha256,
+             'helper_sha256': args.helper_sha256,
+             'wrapper_sha256': sha(Path(__file__).resolve()),
+             'original_harness_sha256': sha(paths[HARNESS]),
+-            'source_inputs': len(rows), 'source_delta_allowances': []}
++            'source_inputs': len(rows), 'source_delta_allowances': [],
++            'controller_sha256': args.controller_sha256,
++            'engineering_release': builder.RELEASE, 'tool_root': str(args.tool_root.resolve()),
++            'historical_helper_unchanged': True, 'source_gate_reused': BUILDER_SHA256}
++
+ 
+ 
+ def main():
+-    parser = argparse.ArgumentParser(description=__doc__)
++    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+     parser.add_argument('--source-dir', type=Path, required=True)
+     parser.add_argument('--source-manifest-sha256', required=True)
++    parser.add_argument('--controller-sha256', required=True)
++    parser.add_argument('--tool-root', type=Path, required=True)
+     parser.add_argument('--image-dir', type=Path, required=True)
+     parser.add_argument('--image-manifest-sha256', required=True)
+     parser.add_argument('--helper-sha256', required=True)
+@@ -232,10 +349,10 @@
+     parser.add_argument('core_argv', nargs=argparse.REMAINDER)
+     args = parser.parse_args()
+     argv = args.core_argv[1:] if args.core_argv[:1] == ['--'] else args.core_argv
+-    for value in (args.source_manifest_sha256, args.image_manifest_sha256, args.helper_sha256):
++    for value in (args.source_manifest_sha256, args.controller_sha256, args.image_manifest_sha256, args.helper_sha256):
+         if not re.fullmatch(r'[0-9a-f]{64}', value):
+             parser.error('Expected input digests must be 64 lowercase hexadecimal characters')
+-    core_arguments(argv)
++    core_arguments(argv, args.tool_root)
+     if not args.execute and not args.check_only:
+         print(json.dumps({'mode': 'plan_only', 'guest_started': False,
+                           'requires_complete_source_pass': True, 'source_delta_allowances': [],

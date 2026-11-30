@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T12:32:37.725614+00:00",
+  "result": "PASS",
+  "scope": "Independent authenticated output, exact-byte embedded receipt, source-assertion, media and unchanged-runtime review of one native automatic cross-sensor coexistence case; no new guest or host network action",
+  "case": "test:native_coexistence::guest_adaptive_utm_geo_qos_ips_coexistence",
+  "seconds": 166.52,
+  "image": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "bytes": 114470912,
+    "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+  },
+  "rootfs_sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+  "kernel": "6.12.117-aegis06.1",
+  "controller": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/bin/aegis",
+    "bytes": 9053272,
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "diagnostic_iso": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture4.iso",
+    "bytes": 148451328,
+    "sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04"
+  },
+  "diagnostic_binary": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-geo-selectors-r2/native-coexistence",
+    "bytes": 3584520,
+    "sha256": "55d612e00e6dd734cfea557f8234dd4a037152919cf947c77d0fdb15e186514b"
+  },
+  "diagnostic_profile": "release diagnostic replacement; ordinary frozen source/test profile receipt remains separate",
+  "diagnostic_source": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_coexistence.rs",
+    "bytes": 49806,
+    "sha256": "61d8e1de517d444148761fa3450a0e94d6b607966a52df9ef3bcef560efc9682"
+  },
+  "records": {
+    "receipt": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coexistence-image10-r4/NATIVE-RESULT.json",
+      "bytes": 1221,
+      "sha256": "d9b1900f2870cd645206600910802a7dc87b4a515400a056b4c7828a83dcc1e6"
+    },
+    "log": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coexistence-image10-r4/native.guest.log",
+      "bytes": 8189,
+      "sha256": "a4aed339910f5778fed29cfc85c5ff930a20f917511a883e794ed527d4909cc3"
+    },
+    "diagnostic_manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coexistence-image10-r4/DIAGNOSTIC-MANIFEST.json",
+      "bytes": 3092,
+      "sha256": "3f3eddff875bfb29534add1fc13982f368c096853263043b09790bfa65b3691e"
+    },
+    "diagnostic_lineage": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coexistence-image10-r4/DIAGNOSTIC-LINEAGE.json",
+      "bytes": 1909,
+      "sha256": "2f151ed41a83690ebb47ce2b09d7605c160da1c195a76653934e67d4e4d1b5ac"
+    },
+    "wrapper": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coexistence-image10-r4/coexistence.sh",
+      "bytes": 5008,
+      "sha256": "30d6edd0598b70227bace075139f6837f7e75149682eb940e77608cb393964ea"
+    },
+    "exact_native_test_log": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coexistence-image10-r4/native-test.log",
+      "bytes": 2236,
+      "sha256": "789b4081e87d7f36fbc7edb1e19776cea0d5d6576ea01ced71ff32394feff43a"
+    },
+    "exact_embedded_qualification": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coexistence-image10-r4/NATIVE-QUALIFICATION.json",
+      "bytes": 5465,
+      "sha256": "f03d2f983264f31f4f1d804614fb6645c71f77b21d0f7224631088ed58b60aeb"
+    },
+    "source_snapshot": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coexistence-image10-r4/native_coexistence.rs",
+      "bytes": 49806,
+      "sha256": "61d8e1de517d444148761fa3450a0e94d6b607966a52df9ef3bcef560efc9682"
+    }
+  },
+  "all46_production_inputs_unchanged": true,
+  "independent_checks": {
+    "outer_guest_log_digest_and_bytes": true,
+    "embedded_original_test_log_digest_and_bytes": true,
+    "embedded_original_qualification_digest": true,
+    "embedded_receipt_bytes_reserialized": false,
+    "actual_av_evidence_id_recomputed_from_canonical_scan_record": "av-d213bb39a881f63699d002b07cbe141c",
+    "action_exactly_binds_both_native_sensor_ids": true,
+    "suricata_allowed_alert_semantics_checked": true,
+    "raw_original_eve_byte_id_check": "Executed exact-source Rust fixture checked the ID against original EVE bytes in the guest; the retained structured event is not claimed to preserve original EVE serialization.",
+    "complete_three_signed_CVD_manifest_hashes_match": true,
+    "guarded_private_mount_and_network_wrapper_completed": true
+  },
+  "observed_response": {
+    "action": "block_host",
+    "target": "192.168.50.100",
+    "zone": "lan",
+    "maximum_active_actions": 1,
+    "duration_seconds": 20,
+    "trigger_to_observed_action_millis": 1023,
+    "trigger_returned_complete_clean_response": true,
+    "kernel_set_absence_after_scheduled_expiry_millis": 1623,
+    "routed_clean_after_scheduled_expiry_millis": 1755,
+    "fresh_scanned_proxy_delivery_after_scheduled_expiry_millis": 2194,
+    "actuator_running_during_expiry": true
+  },
+  "completed_observations": [
+    "Two distinct real clients and strict TLS origin positive controls before activation.",
+    "ClamAV blocked the EICAR object without original bytes; one AV observation alone produced no action.",
+    "A real routed Suricata allowed alert plus the real AV record entered production source readers and the local proposal broker, creating one scoped20-second host containment action without injected evidence or manual action records.",
+    "Native timed set excluded the benign client; actual routed and proxy requests increased their respective containment counters.",
+    "Benign direct/proxied traffic stayed usable while country output denial and actual HTB/FQ-CoDel bytes/classification remained active without queue reset.",
+    "Synchronous IPS blocked its separate harmless diagnostic drop marker, and Squid/ClamAV/FreshClam/ICAP/Redis remained owned and running.",
+    "Wall-clock expiry removed authoritative action and native set; routed delivery and subsequently reconciled proxy delivery recovered, with a new clean ClamAV scan despite a Redis metadata hit."
+  ],
+  "limits": [
+    "Exactly one IPv4 diagnostic incident and one named ignored case; neither individual assertions nor timings increase source591 counts.",
+    "Observed1023ms response and post-expiry observations are measurements on this guest, not universal latency or line-rate guarantees.",
+    "Declared20-second policy duration is distinct from later sampled kernel absence and asynchronous Squid ACL reconciliation. The actuator was running throughout; an actuator-outage cleanup guarantee was not tested.",
+    "Packet IPS inspected the routed diagnostic HTTP path. Decrypted explicit-proxy objects were inspected by ClamAV/ICAP; no decrypted Suricata claim.",
+    "No external-model quality, automatic generated-code mitigation, emerging-exploit detection breadth, persistent learned-memory/export, installed-disk or firmware claim.",
+    "The existing pre-Rust wrapper failure and transport-only invocation failure remain separately retained."
+  ],
+  "source591_unchanged": true,
+  "new_guest_executed_by_reviewer": false
+}

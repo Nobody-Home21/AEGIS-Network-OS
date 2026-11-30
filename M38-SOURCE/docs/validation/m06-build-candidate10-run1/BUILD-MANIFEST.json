@@ -1,0 +1,593 @@
+{
+  "build_helper": {
+    "bytes": 4691,
+    "mode": 420,
+    "mtime_ns": 1795613038170112772,
+    "sha256": "f8d8897576447506bd737fee42f9d1e85ff5aada3d4e9d1ec77923659974b632"
+  },
+  "candidate": 10,
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "cargo-version",
+      "seconds": 0.115,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "mtime_ns": 1795613038384145771,
+        "path": "cargo-version.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 338,
+        "mode": 420,
+        "mtime_ns": 1795613038448146526,
+        "path": "cargo-version.stdout.log",
+        "sha256": "43dfd9b07c0d268f1436e3229aa614fbf3349f3e848cde0b66cf6ade8918f693"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "rustc-version",
+      "seconds": 0.065,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "mtime_ns": 1795613038736149922,
+        "path": "rustc-version.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 198,
+        "mode": 420,
+        "mtime_ns": 1795613038768150300,
+        "path": "rustc-version.stdout.log",
+        "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustdoc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "rustdoc-version",
+      "seconds": 0.064,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "mtime_ns": 1795613038804962871,
+        "path": "rustdoc-version.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 202,
+        "mode": 420,
+        "mtime_ns": 1795613038844151196,
+        "path": "rustdoc-version.stdout.log",
+        "sha256": "13a2de209fdb1d33ecdd590c9e705ff4e0af5be9d69019cf1de5932468c25042"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--release",
+        "--bin",
+        "aegis",
+        "--message-format=json"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "release-build",
+      "seconds": 136.349,
+      "stderr": {
+        "bytes": 162,
+        "mode": 420,
+        "mtime_ns": 1795613175201757481,
+        "path": "release-build.stderr.log",
+        "sha256": "3083691dded1f27ac4e20773253a5fdf30eb7aed9da082d9583bdd10dd6dc2f2"
+      },
+      "stdout": {
+        "bytes": 182970,
+        "mode": 420,
+        "mtime_ns": 1795613175201757481,
+        "path": "release-build.stdout.log",
+        "sha256": "26472886b372870729b6c1b602d57110a37047147caf0e347bec9867572bd154"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-candidate10-build-run1/bin/aegis",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "controller-version",
+      "seconds": 0.004,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "mtime_ns": 1795613175297758610,
+        "path": "controller-version.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 12,
+        "mode": 420,
+        "mtime_ns": 1795613175301758657,
+        "path": "controller-version.stdout.log",
+        "sha256": "87819f4a8981cf0f9fdc1baea88e63658dbbefa98ff6f1344bb3967854f049e7"
+      }
+    }
+  ],
+  "controller": {
+    "bytes": 9200144,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-candidate10-build-run1/bin/aegis",
+    "sha256": "562c79193c4d4fe4daff80065947a74f0bae1069b72de6e79adb780432c23ff2",
+    "version_output": "aegis 0.6.0"
+  },
+  "external_cargo_configs": [
+    {
+      "path": "/.cargo/config",
+      "present": false
+    },
+    {
+      "path": "/.cargo/config.toml",
+      "present": false
+    },
+    {
+      "path": "/workspace/.cargo/config",
+      "present": false
+    },
+    {
+      "path": "/workspace/.cargo/config.toml",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/.cargo/config",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/.cargo/config.toml",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/.cargo/config",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/.cargo/config.toml",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home/config",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home/config.toml",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/.cargo/config",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/.cargo/config.toml",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/.cargo/config",
+      "present": false
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/.cargo/config.toml",
+      "present": false
+    }
+  ],
+  "external_configs_unchanged": true,
+  "final_changed_paths": [],
+  "finished_at": "2026-11-25T13:26:15.310331+00:00",
+  "inputs": [
+    {
+      "bytes": 50306,
+      "mode": 420,
+      "mtime_ns": 1795585204749273505,
+      "path": "Cargo.lock",
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+    },
+    {
+      "bytes": 1475,
+      "mode": 420,
+      "mtime_ns": 1795585200453924834,
+      "path": "Cargo.toml",
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+    },
+    {
+      "bytes": 2263,
+      "mode": 420,
+      "mtime_ns": 1795584008858068393,
+      "path": "config/example-policy.json",
+      "sha256": "7255beef97fb2d03c4526bed5f0694e1b61884527451c0035f8a95f82e3f69aa"
+    },
+    {
+      "bytes": 1499,
+      "mode": 420,
+      "mtime_ns": 1795584008858117516,
+      "path": "config/providers.example.json",
+      "sha256": "9897bc956c834b0d79c015805fc0044456e68a78464ccd51b837f1419a4bd849"
+    },
+    {
+      "bytes": 32156,
+      "mode": 420,
+      "mtime_ns": 1795592815154810128,
+      "path": "src/adaptive.rs",
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+    },
+    {
+      "bytes": 178124,
+      "mode": 420,
+      "mtime_ns": 1795601469312285762,
+      "path": "src/advanced.rs",
+      "sha256": "dd2394bdd64b0c93207a9f3516d8bb7e15e3f0629fa7be2050679fcb0e2bdd09"
+    },
+    {
+      "bytes": 33955,
+      "mode": 420,
+      "mtime_ns": 1795612981899482270,
+      "path": "src/ai.rs",
+      "sha256": "14e5977c1efe1eeebc014bcb21ac4cf85aea293fdc4637ff2ee869073a6b50b4"
+    },
+    {
+      "bytes": 31272,
+      "mode": 420,
+      "mtime_ns": 1795590532103565015,
+      "path": "src/appliance_status.rs",
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+    },
+    {
+      "bytes": 28122,
+      "mode": 420,
+      "mtime_ns": 1795590127798772462,
+      "path": "src/archive_inspect.rs",
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+    },
+    {
+      "bytes": 12238,
+      "mode": 420,
+      "mtime_ns": 1795590127802772500,
+      "path": "src/archive_inspect_tests.rs",
+      "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302"
+    },
+    {
+      "bytes": 24606,
+      "mode": 420,
+      "mtime_ns": 1795612982187485666,
+      "path": "src/assessment.rs",
+      "sha256": "17005bc7736b745d1c32e1e5c27b1e51a27dad557cd529662418e2491cb84b8a"
+    },
+    {
+      "bytes": 27252,
+      "mode": 420,
+      "mtime_ns": 1795584008903001113,
+      "path": "src/auth.rs",
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+    },
+    {
+      "bytes": 91773,
+      "mode": 420,
+      "mtime_ns": 1795612982211485950,
+      "path": "src/backup.rs",
+      "sha256": "2d3ab9a646d16a709ebc9adf2f303899ce9f8dac8c6be84b40eacffd6e2f1be8"
+    },
+    {
+      "bytes": 25204,
+      "mode": 420,
+      "mtime_ns": 1795584008903567361,
+      "path": "src/bridge_vlan.rs",
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+    },
+    {
+      "bytes": 49858,
+      "mode": 420,
+      "mtime_ns": 1795590250728064067,
+      "path": "src/content_scan.rs",
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+    },
+    {
+      "bytes": 30980,
+      "mode": 420,
+      "mtime_ns": 1795612626223298782,
+      "path": "src/control.rs",
+      "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+    },
+    {
+      "bytes": 10762,
+      "mode": 420,
+      "mtime_ns": 1795584008903789553,
+      "path": "src/dashboard.rs",
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+    },
+    {
+      "bytes": 47821,
+      "mode": 420,
+      "mtime_ns": 1795584008903988361,
+      "path": "src/detection.rs",
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+    },
+    {
+      "bytes": 28549,
+      "mode": 420,
+      "mtime_ns": 1795612613635151104,
+      "path": "src/extensions.rs",
+      "sha256": "223c1c5a444b6b362e4d9a7ac5944b2d01615423a8b515ac6385cab4dbf9e0ee"
+    },
+    {
+      "bytes": 9245,
+      "mode": 420,
+      "mtime_ns": 1795585023767106821,
+      "path": "src/frontend.rs",
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+    },
+    {
+      "bytes": 45272,
+      "mode": 420,
+      "mtime_ns": 1795588923136948051,
+      "path": "src/geo.rs",
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+    },
+    {
+      "bytes": 41926,
+      "mode": 420,
+      "mtime_ns": 1795586901517019400,
+      "path": "src/granular_firewall.rs",
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+    },
+    {
+      "bytes": 674,
+      "mode": 420,
+      "mtime_ns": 1795612434873084926,
+      "path": "src/lib.rs",
+      "sha256": "193a2fa46c4b5591252599e6725615c536840a66817eb02cf8f6d5b71db7a2b7"
+    },
+    {
+      "bytes": 27735,
+      "mode": 420,
+      "mtime_ns": 1795612982615490714,
+      "path": "src/main.rs",
+      "sha256": "483073f5800c69444b3fbeed2eee9cda136a090ae218373491e8df5e873dcd02"
+    },
+    {
+      "bytes": 30416,
+      "mode": 420,
+      "mtime_ns": 1795590532247566794,
+      "path": "src/maintenance.rs",
+      "sha256": "00a9771ba1f5d8f538ecff3ba75c282d028b85d10cc55e15734522495fd4901d"
+    },
+    {
+      "bytes": 113998,
+      "mode": 420,
+      "mtime_ns": 1795590532291567337,
+      "path": "src/network.rs",
+      "sha256": "ef6102f2c574a19d74dfc42a9b6bc63742dcb6f2a7abb2c41bb87df9adb6c43e"
+    },
+    {
+      "bytes": 10904,
+      "mode": 420,
+      "mtime_ns": 1795584008905096179,
+      "path": "src/origin.rs",
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+    },
+    {
+      "bytes": 98153,
+      "mode": 420,
+      "mtime_ns": 1795597098077020399,
+      "path": "src/policy.rs",
+      "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e"
+    },
+    {
+      "bytes": 40021,
+      "mode": 420,
+      "mtime_ns": 1795612981887482129,
+      "path": "src/provider_credentials.rs",
+      "sha256": "88ba2170ba4064695af022fc6cccf1469b9644ffd74c826c9f34090e907188b1"
+    },
+    {
+      "bytes": 68694,
+      "mode": 420,
+      "mtime_ns": 1795590588500250732,
+      "path": "src/qos.rs",
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+    },
+    {
+      "bytes": 53299,
+      "mode": 420,
+      "mtime_ns": 1795584008905756017,
+      "path": "src/qualification.rs",
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+    },
+    {
+      "bytes": 40031,
+      "mode": 420,
+      "mtime_ns": 1795584008906016116,
+      "path": "src/routing.rs",
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+    },
+    {
+      "bytes": 101756,
+      "mode": 420,
+      "mtime_ns": 1795612982447488733,
+      "path": "src/runtime.rs",
+      "sha256": "ccbabf5a58814f16b3761d2e49a56288752183c6dafc5723a043c52947da6505"
+    },
+    {
+      "bytes": 21146,
+      "mode": 420,
+      "mtime_ns": 1795584008906581813,
+      "path": "src/sensor.rs",
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+    },
+    {
+      "bytes": 54442,
+      "mode": 420,
+      "mtime_ns": 1795612982467488969,
+      "path": "src/server.rs",
+      "sha256": "4894def2fe0375844b0b598203de68989fb3e62d7a1425c5de720bc5953d30f4"
+    },
+    {
+      "bytes": 22127,
+      "mode": 420,
+      "mtime_ns": 1795586590165356687,
+      "path": "src/services.rs",
+      "sha256": "367c45fcc33dc2121de7511e85ad8dc0bd927e7b2cce3e3aa6dd6132f3422054"
+    },
+    {
+      "bytes": 31755,
+      "mode": 420,
+      "mtime_ns": 1795597369276243715,
+      "path": "src/ssh.rs",
+      "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7"
+    },
+    {
+      "bytes": 10682,
+      "mode": 420,
+      "mtime_ns": 1795597121611567921,
+      "path": "src/ssh_scope.rs",
+      "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5"
+    },
+    {
+      "bytes": 6420,
+      "mode": 420,
+      "mtime_ns": 1795584008907038396,
+      "path": "src/storage.rs",
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    {
+      "bytes": 30206,
+      "mode": 420,
+      "mtime_ns": 1795584008907167510,
+      "path": "src/telemetry.rs",
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "bytes": 68327,
+      "mode": 420,
+      "mtime_ns": 1795590532431569067,
+      "path": "src/updates.rs",
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+    },
+    {
+      "bytes": 143779,
+      "mode": 420,
+      "mtime_ns": 1795612724432450555,
+      "path": "src/utm.rs",
+      "sha256": "223993e4ada180192426830b02b1456779b7b7d66971f90f4dd94f8274237775"
+    },
+    {
+      "bytes": 28863,
+      "mode": 420,
+      "mtime_ns": 1795612972731374218,
+      "path": "src/utm_reload.rs",
+      "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+    },
+    {
+      "bytes": 15130,
+      "mode": 420,
+      "mtime_ns": 1795590532459569413,
+      "path": "src/worker.rs",
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641"
+    },
+    {
+      "bytes": 18717,
+      "mode": 420,
+      "mtime_ns": 1795584008954978959,
+      "path": "web/app.css",
+      "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4"
+    },
+    {
+      "bytes": 159885,
+      "mode": 420,
+      "mtime_ns": 1795612626955307374,
+      "path": "web/app.js",
+      "sha256": "63890c8b1a8614fa4d504c8b8ca8a3813597707334ef1c81b81440598f619ad6"
+    },
+    {
+      "bytes": 8224,
+      "mode": 420,
+      "mtime_ns": 1795585612517195866,
+      "path": "web/index.html",
+      "sha256": "d1f8c9767dfca1aaf36c61692d8d6f52474967c40fab8a24a28f04ad17cd5814"
+    },
+    {
+      "bytes": 52138,
+      "mode": 420,
+      "mtime_ns": 1795597376086414113,
+      "path": "web/security-ui.js",
+      "sha256": "ba749a051996baf0a22b069dba7c7c4cea5c293f7179d00ea83053aab259846f"
+    }
+  ],
+  "production_archive": {
+    "bytes": 476923,
+    "mode": 420,
+    "mtime_ns": 1795613038384145771,
+    "sha256": "7ee0abce8f50e0469c6e89391fea85a52151cc5327e7ce22221a441d9e39593e"
+  },
+  "production_inputs_unchanged": true,
+  "schema_version": 1,
+  "scope": "Release build bound to unchanged Cargo/Rust/web/config inputs; native diagnostics and the complete source/DOM suites are separate gates",
+  "shared_helper": {
+    "bytes": 26048,
+    "mode": 420,
+    "mtime_ns": 1795613038170170318,
+    "sha256": "87cf1fce2fe3b4e5d9b7c783da3d752629a5a0f6f7ea74e05d5ffb50845df6b9"
+  },
+  "started_at": "2026-11-25T13:23:58.168744+00:00",
+  "status": "BUILT",
+  "toolchain": {
+    "cargo": {
+      "bytes": 36100400,
+      "mode": 493,
+      "mtime_ns": 1795584098811574723,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+      "sha256": "84d55d77232a921da96bcf2e1f78532ef5c5221803aae4448d9e220d48ebd808",
+      "version": "cargo 1.100.0 (3acc79c0c 2026-11-05)\nrelease: 1.100.0\ncommit-hash: 3acc79c0c841844675bc53a605922dbfc441e750\ncommit-date: 2026-11-05\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Debian 13.0.0 (trixie) [64-bit]\n"
+    },
+    "rustc": {
+      "bytes": 647568,
+      "mode": 493,
+      "mtime_ns": 1795584093484008256,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustc",
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+      "version": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n"
+    },
+    "rustdoc": {
+      "bytes": 12867704,
+      "mode": 493,
+      "mtime_ns": 1795584093519523852,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustdoc",
+      "sha256": "e4caf2a2cb59463219d5f0db3d6bfd1dc48416d1278764d48f291b4d43cca410",
+      "version": "rustdoc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustdoc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n"
+    }
+  }
+}

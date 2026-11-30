@@ -1,0 +1,1546 @@
+use crate::{
+    ai::ProviderConfig,
+    auth::{AuthError, AuthService},
+    network::NetworkConfig,
+    policy::{Evidence, Policy, Proposal},
+    runtime::{self, Runtime},
+    storage,
+    telemetry::EveTail,
+};
+use anyhow::{bail, Result};
+use axum::{
+    extract::{ConnectInfo, DefaultBodyLimit, Path, Request, State},
+    http::{header, HeaderValue, StatusCode},
+    middleware::{self, Next},
+    response::{Html, IntoResponse, Response},
+    routing::{get, post, put},
+    Json, Router,
+};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::{net::SocketAddr, path::PathBuf, sync::Arc, time::Duration};
+
+#[derive(Clone)]
+pub struct AppState {
+    pub runtime: Runtime,
+    pub assessment: crate::assessment::Assessment,
+    token_digest: [u8; 32],
+    auth: AuthService,
+    https: bool,
+    monitor: Arc<crate::dashboard::Monitor>,
+}
+impl AppState {
+    pub fn new(runtime: Runtime, token: &str) -> Self {
+        use sha2::Digest;
+        Self {
+            assessment: crate::assessment::Assessment::new(runtime.directory()),
+            auth: AuthService::new(runtime.directory(), runtime.is_live()),
+            https: runtime.is_live(),
+            monitor: Arc::new(crate::dashboard::Monitor::default()),
+            runtime,
+            token_digest: sha2::Sha256::digest(token.as_bytes()).into(),
+        }
+    }
+
+    /// Network listeners must bind origin checks to their actual transport,
+    /// independently of whether firewall enforcement is live or simulated.
+    pub fn with_https(mut self, https: bool) -> Self {
+        self.https = https;
+        self
+    }
+}
+
+#[derive(Debug)]
+pub struct ApiError(pub String);
+impl From<anyhow::Error> for ApiError {
+    fn from(e: anyhow::Error) -> Self {
+        Self(e.to_string())
+    }
+}
+impl IntoResponse for ApiError {
+    fn into_response(self) -> Response {
+        (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            Json(json!({"error":self.0})),
+        )
+            .into_response()
+    }
+}
+type ApiResult = std::result::Result<Json<Value>, ApiError>;
+
+impl IntoResponse for AuthError {
+    fn into_response(self) -> Response {
+        let status = match self {
+            Self::Invalid => StatusCode::UNAUTHORIZED,
+            Self::RateLimited => StatusCode::TOO_MANY_REQUESTS,
+            Self::Busy | Self::Unavailable => StatusCode::SERVICE_UNAVAILABLE,
+            Self::InvalidPassword => StatusCode::UNPROCESSABLE_ENTITY,
+            Self::Conflict => StatusCode::CONFLICT,
+        };
+        let mut response = (status, Json(json!({"error":self.message()}))).into_response();
+        if matches!(self, Self::RateLimited) {
+            response
+                .headers_mut()
+                .insert(header::RETRY_AFTER, HeaderValue::from_static("60"));
+        }
+        response
+    }
+}
+
+fn same_origin(s: &AppState, request: &Request) -> bool {
+    crate::origin::same_origin(request, s.https)
+}
+
+fn bearer(request: &Request) -> &str {
+    request
+        .headers()
+        .get(header::AUTHORIZATION)
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.strip_prefix("Bearer "))
+        .unwrap_or("")
+}
+
+async fn authenticate(State(s): State<Arc<AppState>>, request: Request, next: Next) -> Response {
+    use sha2::Digest;
+    let token = bearer(&request);
+    let got: [u8; 32] = sha2::Sha256::digest(token.as_bytes()).into();
+    let equal = got
+        .iter()
+        .zip(s.token_digest)
+        .fold(0u8, |acc, (a, b)| acc | (*a ^ b))
+        == 0;
+    if token.len() != 64 || (!equal && !s.auth.authenticate(token)) {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Administrator authentication required"})),
+        )
+            .into_response();
+    }
+    if !same_origin(&s, &request) {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({"error":"Cross-origin requests are not permitted"})),
+        )
+            .into_response();
+    }
+    next.run(request).await
+}
+
+async fn headers(request: Request, next: Next) -> Response {
+    let mut r = next.run(request).await;
+    let h = r.headers_mut();
+    h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    h.insert(
+        "x-content-type-options",
+        HeaderValue::from_static("nosniff"),
+    );
+    h.insert("referrer-policy", HeaderValue::from_static("no-referrer"));
+    h.insert("content-security-policy",HeaderValue::from_static("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"));
+    h.insert(
+        "permissions-policy",
+        HeaderValue::from_static("camera=(), microphone=(), geolocation=()"),
+    );
+    r
+}
+
+pub fn router(state: Arc<AppState>) -> Router {
+    let api = Router::new()
+        .route("/auth/status", get(auth_status))
+        .route("/auth/logout", post(logout))
+        .route(
+            "/auth/password",
+            post(change_password).layer(DefaultBodyLimit::max(2048)),
+        )
+        .route("/status", get(status))
+        .route("/dashboard", get(dashboard_get))
+        .route("/system/installation", get(installation_get))
+        .route("/services", get(services_get).put(services_put))
+        .route("/extensions", get(extensions_get))
+        .route("/geo", get(geo_get).put(geo_put))
+        .route("/geo/import", post(geo_import))
+        .route("/geo/delete", post(geo_delete))
+        .route("/qos", get(qos_get).put(qos_put))
+        .route("/utm", get(utm_get).put(utm_put))
+        .route("/utm/ca", get(utm_ca_get))
+        .route("/utm/ca/generate", post(utm_ca_generate))
+        .route("/utm/ca/import", post(utm_ca_import))
+        .route("/utm/signatures/update", post(utm_signatures_update))
+        .route("/advanced", get(advanced_get).put(advanced_put))
+        .route("/advanced/secret", post(advanced_secret))
+        .route("/ssh", get(ssh_get).put(ssh_put))
+        .route("/inspection", put(inspection_put))
+        .route("/qualification", get(qualification_status))
+        .route("/qualification/corpus", get(qualification_corpus))
+        .route("/qualification/replay", post(qualification_replay))
+        .route("/qualification/run", post(qualification_run))
+        .route("/qualification/cancel", post(qualification_cancel))
+        .route("/network", get(network_get).put(network_put))
+        .route("/network/confirm", post(network_confirm))
+        .route("/network/rollback", post(network_rollback))
+        .route("/snapshot", get(snapshot))
+        .route("/policy", get(policy_get).put(policy_put))
+        .route("/policy/confirm", post(confirm))
+        .route("/firewall", get(firewall))
+        .route("/connections", get(connections))
+        .route("/evidence", post(evidence))
+        .route("/proposals", post(proposal))
+        .route("/actions/{id}/activate", post(activate))
+        .route("/actions/{id}/withdraw", post(withdraw))
+        .route("/actions/{id}/feedback", post(feedback))
+        .route("/autonomy/freeze", post(freeze))
+        .route("/providers", put(providers))
+        .route("/providers/catalog", get(provider_catalog))
+        .route(
+            "/providers/credentials",
+            get(provider_credentials).put(store_provider_credential),
+        )
+        .route(
+            "/providers/credentials/remove",
+            post(remove_provider_credential),
+        )
+        .route("/ai/analyze", post(analyze))
+        .route("/audit", get(audit))
+        .route("/detection", get(detection_status))
+        .route("/detection/sources", put(detection_sources))
+        .route(
+            "/detection/stage",
+            post(detection_stage).layer(DefaultBodyLimit::max(2 * 1024 * 1024)),
+        )
+        .route("/detection/activate", post(detection_activate))
+        .route("/detection/rollback", post(detection_rollback))
+        .route("/detection/fetch", post(detection_fetch))
+        .route("/detection/sensor", post(detection_sensor))
+        .route("/updates", get(updates_status))
+        .route("/updates/upload", post(update_upload))
+        .route(
+            "/updates/chunk",
+            post(update_chunk).layer(DefaultBodyLimit::max(600 * 1024)),
+        )
+        .route("/updates/download", post(update_download))
+        .route("/updates/delete", post(update_delete))
+        .route("/updates/stage", post(update_stage))
+        .route("/updates/arm", post(update_arm))
+        .route("/updates/cancel", post(update_cancel))
+        .route(
+            "/backup/export",
+            post(backup_export).layer(DefaultBodyLimit::max(2048)),
+        )
+        .route(
+            "/backup/inspect",
+            post(backup_inspect).layer(DefaultBodyLimit::max(4096)),
+        )
+        .route(
+            "/backup/restore",
+            post(backup_restore).layer(DefaultBodyLimit::max(4096)),
+        )
+        .route("/backup/commit", post(backup_commit))
+        .route("/backup/cancel", post(backup_cancel))
+        .route_layer(middleware::from_fn_with_state(state.clone(), authenticate));
+    Router::new()
+        .route("/api/auth/login", post(login))
+        .route(
+            "/",
+            get(|| async { Html(include_str!("../web/index.html")) }),
+        )
+        .route(
+            "/app.js",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+                    include_str!("../web/app.js"),
+                )
+            }),
+        )
+        .route(
+            "/security-ui.js",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+                    include_str!("../web/security-ui.js"),
+                )
+            }),
+        )
+        .route(
+            "/app.css",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
+                    include_str!("../web/app.css"),
+                )
+            }),
+        )
+        .route(
+            "/healthz",
+            get(|| async {
+                Json(json!({"service":"aegis","status":"running","version":crate::VERSION}))
+            }),
+        )
+        .nest("/api", api)
+        .layer(DefaultBodyLimit::max(256 * 1024))
+        .layer(middleware::from_fn(headers))
+        .with_state(state)
+}
+
+async fn status(State(s): State<Arc<AppState>>) -> ApiResult {
+    let mut value = s.runtime.status()?;
+    value["authentication"] = serde_json::to_value(s.auth.status()).map_err(anyhow::Error::from)?;
+    Ok(Json(value))
+}
+
+async fn dashboard_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    let value = tokio::task::spawn_blocking(move || {
+        let mut value = s
+            .monitor
+            .snapshot(s.runtime.directory(), s.runtime.is_live());
+        value["installation"] =
+            crate::appliance_status::snapshot(s.runtime.is_live(), s.runtime.directory());
+        value
+    })
+    .await
+    .map_err(|_| ApiError("Dashboard observation did not complete".into()))?;
+    Ok(Json(value))
+}
+async fn installation_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    let value = tokio::task::spawn_blocking(move || {
+        crate::appliance_status::snapshot(s.runtime.is_live(), s.runtime.directory())
+    })
+    .await
+    .map_err(|_| ApiError("Installation observation did not complete".into()))?;
+    Ok(Json(value))
+}
+async fn extensions_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || {
+            crate::extensions::status(rt.directory(), &rt.snapshot()?.policy, rt.is_live())
+        })
+        .await
+        .map_err(|_| ApiError("Extension observation failed".into()))??,
+    ))
+}
+async fn geo_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || {
+            crate::extensions::geo_status(rt.directory(), &rt.snapshot()?.policy, rt.is_live())
+        })
+        .await
+        .map_err(|_| ApiError("Geo observation failed".into()))??,
+    ))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct GeoImport {
+    upload_id: String,
+    #[serde(default)]
+    family: Option<crate::geo::GeoFamily>,
+}
+async fn geo_import(State(s): State<Arc<AppState>>, Json(v): Json<GeoImport>) -> ApiResult {
+    admin_task(s, "geo_import_requested", move |s| {
+        let manager = update_manager(s)?;
+        let bytes = manager.read_upload(&v.upload_id, crate::geo::MAX_UPLOAD_BYTES as u64)?;
+        let summary = crate::geo::import_csv(s.runtime.directory(), &bytes, v.family)?;
+        manager.delete_upload(&v.upload_id)?;
+        Ok(json!({"database":summary,"activated":false}))
+    })
+    .await
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct GeoDelete {
+    sha256: String,
+    expected_revision: u64,
+}
+async fn geo_delete(State(s): State<Arc<AppState>>, Json(v): Json<GeoDelete>) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || rt.delete_geo_database(&v.sha256, v.expected_revision))
+            .await
+            .map_err(|_| ApiError("Country database removal did not complete".into()))??,
+    ))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ConfigInput<T> {
+    expected_revision: u64,
+    config: T,
+}
+async fn geo_put(
+    State(s): State<Arc<AppState>>,
+    Json(v): Json<ConfigInput<crate::geo::GeoConfig>>,
+) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || {
+            let mut p = rt.snapshot()?.policy;
+            p.geo = v.config;
+            rt.replace_policy(p, v.expected_revision)
+        })
+        .await
+        .map_err(|_| ApiError("Geo policy transaction failed".into()))??,
+    ))
+}
+async fn qos_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || {
+            let p = rt.snapshot()?.policy;
+            crate::qos::status(&p.qos, &crate::extensions::interfaces(&p), rt.is_live())
+        })
+        .await
+        .map_err(|_| ApiError("QoS observation failed".into()))??,
+    ))
+}
+async fn qos_put(
+    State(s): State<Arc<AppState>>,
+    Json(v): Json<ConfigInput<crate::qos::QosConfig>>,
+) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || {
+            let mut p = rt.snapshot()?.policy;
+            p.qos = v.config;
+            rt.replace_policy(p, v.expected_revision)
+        })
+        .await
+        .map_err(|_| ApiError("QoS transaction failed".into()))??,
+    ))
+}
+async fn utm_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(tokio::task::spawn_blocking(move||->Result<Value>{let p=rt.snapshot()?.policy;let paths=crate::extensions::utm_paths(rt.directory(),rt.is_live());Ok(json!({"config":p.utm,"coverage":crate::extensions::protection_coverage(&p),"status":crate::utm::status(&p.utm,&paths,rt.is_live()),"ca":crate::utm::ca_status(&crate::extensions::utm_authority(rt.directory())),"signature_update": storage::read_bounded(&rt.directory().join("utm-signature-job.json"),16384).ok().and_then(|b|serde_json::from_slice::<Value>(&b).ok()),"recent_scans":crate::content_scan::evidence_tail(&paths,64).unwrap_or_default()}))}).await.map_err(|_|ApiError("UTM observation failed".into()))??))
+}
+async fn utm_put(
+    State(s): State<Arc<AppState>>,
+    Json(v): Json<ConfigInput<crate::utm::UtmConfig>>,
+) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || {
+            let mut p = rt.snapshot()?.policy;
+            p.utm = v.config;
+            rt.replace_policy(p, v.expected_revision)
+        })
+        .await
+        .map_err(|_| ApiError("UTM transaction failed".into()))??,
+    ))
+}
+async fn utm_ca_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    let paths = crate::extensions::utm_authority(s.runtime.directory());
+    let status = crate::utm::ca_status(&paths);
+    let certificate = crate::utm::read_regular(&paths.ca_cert(), crate::utm::MAX_CA_BYTES as u64)
+        .ok()
+        .and_then(|v| String::from_utf8(v).ok());
+    Ok(Json(json!({"status":status,"certificate_pem":certificate})))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CaGenerate {
+    validity_days: u16,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CaImport {
+    certificate_pem: String,
+    private_key_pem: String,
+}
+async fn utm_ca_generate(State(s): State<Arc<AppState>>, Json(v): Json<CaGenerate>) -> ApiResult {
+    let enabled = s.runtime.snapshot()?.policy.utm.enabled;
+    if enabled {
+        return Err(ApiError(
+            "Disable UTM and confirm before rotating its inspection CA".into(),
+        ));
+    }
+    admin_task(s, "utm_ca_generation_requested", move |s| {
+        crate::utm::generate_ca(
+            &crate::extensions::utm_authority(s.runtime.directory()),
+            v.validity_days,
+        )
+    })
+    .await
+}
+async fn utm_ca_import(State(s): State<Arc<AppState>>, Json(v): Json<CaImport>) -> ApiResult {
+    if s.runtime.snapshot()?.policy.utm.enabled {
+        return Err(ApiError(
+            "Disable UTM and confirm before rotating its inspection CA".into(),
+        ));
+    }
+    admin_task(s, "utm_ca_import_requested", move |s| {
+        crate::utm::import_ca(
+            &crate::extensions::utm_authority(s.runtime.directory()),
+            v.certificate_pem.as_bytes(),
+            v.private_key_pem.as_bytes(),
+        )
+    })
+    .await
+}
+static SIGNATURE_UPDATE_ACTIVE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+async fn utm_signatures_update(State(s): State<Arc<AppState>>) -> ApiResult {
+    if !s.runtime.is_live() {
+        return Err(ApiError(
+            "Signature downloads run on the dedicated appliance".into(),
+        ));
+    }
+    let config = s.runtime.snapshot()?.policy.utm;
+    s.runtime
+        .administrative("utm_signature_update_requested", || {
+            SIGNATURE_UPDATE_ACTIVE
+                .compare_exchange(
+                    false,
+                    true,
+                    std::sync::atomic::Ordering::SeqCst,
+                    std::sync::atomic::Ordering::SeqCst,
+                )
+                .map_err(|_| anyhow::anyhow!("a signature update is already running"))?;
+            Ok(())
+        })?;
+    let paths = crate::extensions::utm_paths(s.runtime.directory(), true);
+    let receipt = s.runtime.directory().join("utm-signature-job.json");
+    if let Err(e) = storage::atomic_json(
+        &receipt,
+        &json!({"state":"running","started_at":runtime::now()}),
+    ) {
+        SIGNATURE_UPDATE_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
+        return Err(e.into());
+    }
+    tokio::task::spawn_blocking(move || {
+        struct Reset;
+        impl Drop for Reset {
+            fn drop(&mut self) {
+                SIGNATURE_UPDATE_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
+            }
+        }
+        let _reset = Reset;
+        let result = crate::utm::update_signatures(&config, &paths);
+        let outcome = match result {
+            Ok(value) => {
+                let completed = value
+                    .get("completed")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(true);
+                let state = if completed {
+                    "complete"
+                } else if value.get("state").and_then(Value::as_str) == Some("busy") {
+                    "busy"
+                } else {
+                    "requested"
+                };
+                json!({"state":state,"observed_at":runtime::now(),"completed":completed,"result":value})
+            }
+            Err(error) => {
+                json!({"state":"failed","completed_at":runtime::now(),"error":error.to_string()})
+            }
+        };
+        let _ = storage::atomic_json(&receipt, &outcome);
+    });
+    Ok(Json(json!({"started":true,"state":"running"})))
+}
+async fn ssh_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || {
+            let policy = rt.snapshot()?.policy;
+            crate::ssh::status(rt.directory(), &policy, rt.is_live())
+        })
+        .await
+        .map_err(|_| ApiError("SSH service observation failed".into()))??,
+    ))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SshInput {
+    expected_revision: u64,
+    enabled: bool,
+    config: crate::ssh::SshConfig,
+}
+async fn ssh_put(State(s): State<Arc<AppState>>, Json(v): Json<SshInput>) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || {
+            rt.configure_ssh(v.enabled, v.config, v.expected_revision)
+        })
+        .await
+        .map_err(|_| ApiError("SSH service transaction failed".into()))??,
+    ))
+}
+
+async fn advanced_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || {
+            let p = rt.snapshot()?.policy;
+            crate::advanced::status(
+                &p.advanced,
+                &p,
+                &crate::extensions::advanced_paths(rt.directory(), rt.is_live()),
+                rt.is_live(),
+            )
+        })
+        .await
+        .map_err(|_| ApiError("Operational service observation failed".into()))??,
+    ))
+}
+async fn advanced_put(
+    State(s): State<Arc<AppState>>,
+    Json(v): Json<ConfigInput<crate::advanced::AdvancedConfig>>,
+) -> ApiResult {
+    let rt = s.runtime.clone();
+    Ok(Json(
+        tokio::task::spawn_blocking(move || rt.configure_advanced(v.config, v.expected_revision))
+            .await
+            .map_err(|_| ApiError("Operational service transaction failed".into()))??,
+    ))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AdvancedSecret {
+    id: String,
+    value: String,
+}
+async fn advanced_secret(
+    State(s): State<Arc<AppState>>,
+    Json(v): Json<AdvancedSecret>,
+) -> ApiResult {
+    admin_task(s, "network_secret_import_requested", move |s| {
+        crate::advanced::store_secret(
+            &crate::extensions::advanced_authority(s.runtime.directory()),
+            &v.id,
+            &v.value,
+        )?;
+        Ok(json!({"stored":true,"id":v.id}))
+    })
+    .await
+}
+
+async fn services_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    Ok(Json(s.runtime.services_status()?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ServicesInput {
+    expected_revision: u64,
+    dns: crate::policy::DnsConfig,
+    dhcp: Vec<crate::policy::DhcpPool>,
+    #[serde(default)]
+    dhcp_reservations: Vec<crate::policy::DhcpReservation>,
+}
+async fn services_put(State(s): State<Arc<AppState>>, Json(v): Json<ServicesInput>) -> ApiResult {
+    Ok(Json(s.runtime.configure_services(
+        v.dns,
+        v.dhcp,
+        v.dhcp_reservations,
+        v.expected_revision,
+    )?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct InspectionInput {
+    expected_revision: u64,
+    ips: crate::policy::IpsConfig,
+}
+async fn inspection_put(
+    State(s): State<Arc<AppState>>,
+    Json(v): Json<InspectionInput>,
+) -> ApiResult {
+    Ok(Json(
+        s.runtime.configure_inspection(v.ips, v.expected_revision)?,
+    ))
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LoginInput {
+    username: String,
+    password: String,
+}
+async fn login(State(s): State<Arc<AppState>>, request: Request) -> Response {
+    if !same_origin(&s, &request) {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({"error":"Cross-origin requests are not permitted"})),
+        )
+            .into_response();
+    }
+    if !request
+        .headers()
+        .get(header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|v| {
+            v.split(';')
+                .next()
+                .is_some_and(|kind| kind.trim() == "application/json")
+        })
+    {
+        return (
+            StatusCode::UNSUPPORTED_MEDIA_TYPE,
+            Json(json!({"error":"JSON is required"})),
+        )
+            .into_response();
+    }
+    let peer = request
+        .extensions()
+        .get::<ConnectInfo<SocketAddr>>()
+        .map(|p| p.0.ip())
+        .unwrap_or(std::net::IpAddr::V4(std::net::Ipv4Addr::LOCALHOST));
+    let body = match axum::body::to_bytes(request.into_body(), 2048).await {
+        Ok(body) => body,
+        Err(_) => {
+            return (
+                StatusCode::PAYLOAD_TOO_LARGE,
+                Json(json!({"error":"Sign-in request is too large"})),
+            )
+                .into_response()
+        }
+    };
+    let value: LoginInput = match serde_json::from_slice(&body) {
+        Ok(value) => value,
+        Err(_) => {
+            return (
+                StatusCode::UNPROCESSABLE_ENTITY,
+                Json(json!({"error":"Expected username and password"})),
+            )
+                .into_response()
+        }
+    };
+    match s.auth.login(peer, value.username, value.password).await {
+        Ok(value) => Json(value).into_response(),
+        Err(error) => error.into_response(),
+    }
+}
+async fn auth_status(State(s): State<Arc<AppState>>) -> Response {
+    Json(s.auth.status()).into_response()
+}
+async fn logout(State(s): State<Arc<AppState>>, request: Request) -> Response {
+    s.auth.logout(bearer(&request));
+    Json(json!({"logged_out":true})).into_response()
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PasswordInput {
+    current_password: String,
+    new_password: String,
+}
+async fn change_password(
+    State(s): State<Arc<AppState>>,
+    Json(value): Json<PasswordInput>,
+) -> Response {
+    if s.runtime
+        .note_security_event("admin_password_change_requested")
+        .is_err()
+    {
+        return (
+            StatusCode::SERVICE_UNAVAILABLE,
+            Json(
+                json!({"error":"Password change is blocked because audit storage is unavailable"}),
+            ),
+        )
+            .into_response();
+    }
+    match s
+        .auth
+        .change_password(value.current_password, value.new_password)
+        .await
+    {
+        Ok(()) => {
+            let audit_recorded = s
+                .runtime
+                .note_security_event("admin_password_changed")
+                .is_ok();
+            let warning = (!audit_recorded).then_some("The password changed, but audit storage failed and further configuration changes are blocked. Sign in with the new password to inspect recovery.");
+            Json(json!({"changed":true,"sign_in_required":true,"shared_console_password":s.auth.status().shared_console_password,"audit_recorded":audit_recorded,"warning":warning})).into_response()
+        }
+        Err(error) => error.into_response(),
+    }
+}
+async fn network_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    Ok(Json(s.runtime.network_status()?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NetworkUpdate {
+    expected_revision: u64,
+    config: NetworkConfig,
+}
+async fn network_put(
+    State(s): State<Arc<AppState>>,
+    Json(value): Json<NetworkUpdate>,
+) -> ApiResult {
+    Ok(Json(
+        s.runtime
+            .stage_network(value.config, value.expected_revision)?,
+    ))
+}
+async fn network_confirm(State(s): State<Arc<AppState>>, Json(value): Json<Confirm>) -> ApiResult {
+    Ok(Json(s.runtime.confirm_network(&value.id)?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct EmptyInput {}
+async fn network_rollback(State(s): State<Arc<AppState>>, Json(_): Json<EmptyInput>) -> ApiResult {
+    Ok(Json(s.runtime.rollback_network()?))
+}
+async fn snapshot(State(s): State<Arc<AppState>>) -> ApiResult {
+    Ok(Json(
+        serde_json::to_value(s.runtime.snapshot()?).map_err(anyhow::Error::from)?,
+    ))
+}
+async fn policy_get(State(s): State<Arc<AppState>>) -> ApiResult {
+    Ok(Json(
+        serde_json::to_value(s.runtime.snapshot()?.policy).map_err(anyhow::Error::from)?,
+    ))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PolicyUpdate {
+    expected_revision: u64,
+    policy: Policy,
+}
+async fn policy_put(State(s): State<Arc<AppState>>, Json(v): Json<PolicyUpdate>) -> ApiResult {
+    Ok(Json(
+        s.runtime.replace_policy(v.policy, v.expected_revision)?,
+    ))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Confirm {
+    id: String,
+}
+async fn confirm(State(s): State<Arc<AppState>>, Json(v): Json<Confirm>) -> ApiResult {
+    Ok(Json(s.runtime.confirm(&v.id)?))
+}
+async fn firewall(State(s): State<Arc<AppState>>) -> ApiResult {
+    Ok(Json(
+        json!({"ruleset":s.runtime.export_nft()?,"live_enforcement":s.runtime.is_live()}),
+    ))
+}
+async fn connections(State(s): State<Arc<AppState>>) -> ApiResult {
+    Ok(Json(s.runtime.connections()?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct EvidenceInput {
+    events: Vec<Evidence>,
+}
+async fn evidence(State(s): State<Arc<AppState>>, Json(mut v): Json<EvidenceInput>) -> ApiResult {
+    if s.runtime.is_live() {
+        for e in &mut v.events {
+            e.source = "operator_import".into();
+        }
+    }
+    Ok(Json(s.runtime.ingest(v.events)?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ProposalInput {
+    proposal: Proposal,
+    #[serde(default)]
+    apply: bool,
+}
+async fn proposal(State(s): State<Arc<AppState>>, Json(v): Json<ProposalInput>) -> ApiResult {
+    Ok(Json(s.runtime.record_proposal(v.proposal, None, v.apply)?))
+}
+async fn activate(State(s): State<Arc<AppState>>, Path(id): Path<String>) -> ApiResult {
+    Ok(Json(s.runtime.activate(&id)?))
+}
+async fn withdraw(State(s): State<Arc<AppState>>, Path(id): Path<String>) -> ApiResult {
+    Ok(Json(s.runtime.withdraw(&id)?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FeedbackInput {
+    label: String,
+    note: String,
+}
+async fn feedback(
+    State(s): State<Arc<AppState>>,
+    Path(id): Path<String>,
+    Json(v): Json<FeedbackInput>,
+) -> ApiResult {
+    Ok(Json(s.runtime.feedback(&id, &v.label, &v.note)?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Freeze {
+    frozen: bool,
+}
+async fn freeze(State(s): State<Arc<AppState>>, Json(v): Json<Freeze>) -> ApiResult {
+    Ok(Json(s.runtime.set_frozen(v.frozen)?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ProviderInput {
+    providers: Vec<ProviderConfig>,
+    expected_generation: u64,
+}
+async fn providers(State(s): State<Arc<AppState>>, Json(v): Json<ProviderInput>) -> ApiResult {
+    Ok(Json(
+        s.runtime
+            .set_providers(v.providers, v.expected_generation)?,
+    ))
+}
+async fn provider_catalog() -> Json<Value> {
+    Json(
+        json!({"implemented":[{"id":"ollama","name":"Ollama native"},{"id":"openai_compatible","name":"OpenAI / llama.cpp / compatible endpoint"},{"id":"anthropic","name":"Anthropic Messages"},{"id":"gemini","name":"Google Gemini"}],"not_yet_implemented":["Amazon Bedrock native authentication","automatic Entra token refresh"],"automatic_provider_failover":false}),
+    )
+}
+
+async fn provider_credentials(State(s): State<Arc<AppState>>) -> ApiResult {
+    Ok(Json(s.runtime.provider_credentials_status()?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ProviderCredentialInput {
+    reference: String,
+    value: String,
+    expected_generation: u64,
+    expected_credential_revision: u64,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RemoveProviderCredentialInput {
+    reference: String,
+    expected_generation: u64,
+    expected_credential_revision: u64,
+}
+async fn store_provider_credential(
+    State(s): State<Arc<AppState>>,
+    input: std::result::Result<
+        Json<ProviderCredentialInput>,
+        axum::extract::rejection::JsonRejection,
+    >,
+) -> ApiResult {
+    // Rejection details can contain unexpected submitted strings. This surface
+    // never echoes any part of an invalid credential-bearing request.
+    let Json(v) = input.map_err(|_| ApiError("Invalid provider credential request".into()))?;
+    let result = tokio::task::spawn_blocking(move || {
+        s.runtime.set_provider_credential(
+            &v.reference,
+            Some(&v.value),
+            v.expected_generation,
+            v.expected_credential_revision,
+        )
+    })
+    .await
+    .map_err(|_| ApiError("Provider credential operation did not complete".into()))??;
+    Ok(Json(result))
+}
+async fn remove_provider_credential(
+    State(s): State<Arc<AppState>>,
+    input: std::result::Result<
+        Json<RemoveProviderCredentialInput>,
+        axum::extract::rejection::JsonRejection,
+    >,
+) -> ApiResult {
+    let Json(v) =
+        input.map_err(|_| ApiError("Invalid provider credential removal request".into()))?;
+    let result = tokio::task::spawn_blocking(move || {
+        s.runtime.set_provider_credential(
+            &v.reference,
+            None,
+            v.expected_generation,
+            v.expected_credential_revision,
+        )
+    })
+    .await
+    .map_err(|_| ApiError("Provider credential operation did not complete".into()))??;
+    Ok(Json(result))
+}
+
+async fn qualification_status(State(s): State<Arc<AppState>>) -> ApiResult {
+    let mut value = s.assessment.status(&s.runtime)?;
+    let snapshot = s.runtime.snapshot()?;
+    value["providers"] = serde_json::to_value(
+        snapshot
+            .providers
+            .iter()
+            .map(crate::qualification::provider_binding)
+            .collect::<std::result::Result<Vec<_>, _>>()
+            .map_err(anyhow::Error::msg)?,
+    )
+    .map_err(anyhow::Error::from)?;
+    Ok(Json(value))
+}
+async fn qualification_corpus(State(s): State<Arc<AppState>>) -> ApiResult {
+    let policy = s.runtime.snapshot()?.policy;
+    let corpus = crate::qualification::built_in_corpus(&policy, runtime::now())
+        .map_err(anyhow::Error::msg)?;
+    Ok(Json(
+        json!({"corpus":corpus,"policy":policy,"live_actions_applied":0}),
+    ))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ReplayInput {
+    expected_revision: u64,
+    #[serde(default)]
+    corpus: Option<crate::qualification::ReplayCorpus>,
+    #[serde(default)]
+    observations: Option<Vec<crate::qualification::CaseObservation>>,
+}
+async fn qualification_replay(
+    State(s): State<Arc<AppState>>,
+    Json(v): Json<ReplayInput>,
+) -> ApiResult {
+    Ok(Json(s.assessment.replay(
+        &s.runtime,
+        v.expected_revision,
+        v.corpus,
+        v.observations,
+    )?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct QualificationRun {
+    expected_revision: u64,
+    provider_id: String,
+    expected_provider_hash: String,
+}
+async fn qualification_run(
+    State(s): State<Arc<AppState>>,
+    Json(v): Json<QualificationRun>,
+) -> ApiResult {
+    Ok(Json(
+        s.assessment
+            .start_provider(
+                &s.runtime,
+                &v.provider_id,
+                v.expected_revision,
+                &v.expected_provider_hash,
+            )
+            .await?,
+    ))
+}
+async fn qualification_cancel(State(s): State<Arc<AppState>>, Json(v): Json<Confirm>) -> ApiResult {
+    Ok(Json(s.assessment.cancel(&v.id)?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Analyze {
+    provider_id: String,
+    #[serde(default)]
+    auto_apply: bool,
+}
+async fn analyze(State(s): State<Arc<AppState>>, Json(v): Json<Analyze>) -> ApiResult {
+    Ok(Json(
+        run_analysis(&s.runtime, &v.provider_id, v.auto_apply, false).await?,
+    ))
+}
+async fn audit(State(s): State<Arc<AppState>>) -> ApiResult {
+    Ok(Json(json!({"records":s.runtime.audit_tail()?})))
+}
+
+fn detection_store(s: &AppState) -> crate::detection::DetectionStore {
+    crate::detection::DetectionStore::new(s.runtime.directory(), s.runtime.is_live())
+}
+async fn detection_status(State(s): State<Arc<AppState>>) -> ApiResult {
+    Ok(Json(detection_store(&s).status()?))
+}
+async fn detection_sources(
+    State(s): State<Arc<AppState>>,
+    Json(value): Json<crate::detection::SourcesInput>,
+) -> ApiResult {
+    Ok(Json(
+        s.runtime
+            .administrative("detection_sources_requested", || {
+                detection_store(&s).save_sources(value)
+            })?,
+    ))
+}
+async fn detection_stage(
+    State(s): State<Arc<AppState>>,
+    Json(value): Json<crate::detection::CandidateInput>,
+) -> ApiResult {
+    Ok(Json(
+        s.runtime.administrative("detection_stage_requested", || {
+            detection_store(&s).stage(value)
+        })?,
+    ))
+}
+async fn detection_activate(
+    State(s): State<Arc<AppState>>,
+    Json(value): Json<crate::detection::ActivateInput>,
+) -> ApiResult {
+    Ok(Json(
+        s.runtime
+            .administrative("detection_activate_requested", || {
+                detection_store(&s).activate(value)
+            })?,
+    ))
+}
+async fn detection_rollback(
+    State(s): State<Arc<AppState>>,
+    Json(value): Json<crate::detection::RevisionInput>,
+) -> ApiResult {
+    Ok(Json(
+        s.runtime
+            .administrative("detection_rollback_requested", || {
+                detection_store(&s).rollback(value)
+            })?,
+    ))
+}
+async fn detection_fetch(
+    State(s): State<Arc<AppState>>,
+    Json(value): Json<crate::detection::FetchInput>,
+) -> ApiResult {
+    s.runtime
+        .administrative("detection_fetch_requested", || Ok(()))?;
+    // Fetch is a staged, non-enforcing operation; its own revision check runs
+    // again after the bounded download, without holding the policy lock.
+    Ok(Json(detection_store(&s).fetch(value).await?))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SensorInput {
+    enabled: bool,
+    expected_policy_revision: u64,
+}
+async fn detection_sensor(
+    State(s): State<Arc<AppState>>,
+    Json(value): Json<SensorInput>,
+) -> ApiResult {
+    Ok(Json(s.runtime.configure_sensor(
+        value.enabled,
+        value.expected_policy_revision,
+    )?))
+}
+
+async fn admin_task(
+    s: Arc<AppState>,
+    event: &'static str,
+    work: impl FnOnce(&AppState) -> Result<Value> + Send + 'static,
+) -> ApiResult {
+    let value = tokio::task::spawn_blocking(move || s.runtime.administrative(event, || work(&s)))
+        .await
+        .map_err(|_| ApiError("Administrative operation did not complete".into()))??;
+    Ok(Json(value))
+}
+fn update_manager(s: &AppState) -> Result<crate::updates::Manager> {
+    crate::updates::Manager::open(s.runtime.directory(), s.runtime.is_live())
+}
+async fn updates_status(State(s): State<Arc<AppState>>) -> ApiResult {
+    let mut value = update_manager(&s)?.status()?;
+    value["restore"] = crate::backup::restore_status(s.runtime.directory())?;
+    value["health"] = if s.runtime.is_live() {
+        storage::read_bounded(
+            std::path::Path::new("/run/aegis/lifecycle-health.json"),
+            16384,
+        )
+        .ok()
+        .and_then(|v| serde_json::from_slice(&v).ok())
+        .unwrap_or(Value::Null)
+    } else {
+        Value::Null
+    };
+    value["operation_result"] = if s.runtime.is_live() {
+        storage::read_bounded(
+            std::path::Path::new("/run/aegis/lifecycle-operation-result.json"),
+            16384,
+        )
+        .ok()
+        .and_then(|v| serde_json::from_slice(&v).ok())
+        .unwrap_or(Value::Null)
+    } else {
+        Value::Null
+    };
+    Ok(Json(value))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct UploadInput {
+    expected_bytes: u64,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ChunkInput {
+    id: String,
+    offset: u64,
+    data_hex: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DownloadInput {
+    id: String,
+    offset: u64,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct UploadStage {
+    upload_id: String,
+    expected_generation: u64,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct UpdateAction {
+    id: String,
+    expected_generation: u64,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct BackupPassword {
+    passphrase: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct BackupInput {
+    upload_id: String,
+    passphrase: String,
+}
+async fn update_upload(State(s): State<Arc<AppState>>, Json(v): Json<UploadInput>) -> ApiResult {
+    admin_task(s, "artifact_upload_requested", move |s| {
+        update_manager(s)?.begin_upload(v.expected_bytes)
+    })
+    .await
+}
+async fn update_chunk(State(s): State<Arc<AppState>>, Json(v): Json<ChunkInput>) -> ApiResult {
+    if v.data_hex.len() > crate::updates::MAX_CHUNK * 2 {
+        return Err(ApiError("Upload chunk exceeds limit".into()));
+    }
+    let bytes = hex::decode(&v.data_hex)
+        .map_err(|_| ApiError("Upload chunk must be hexadecimal bytes".into()))?;
+    // The ticket is private and administrator-authenticated; bytes do not alter
+    // configuration and are independently verified before any activation.
+    Ok(Json(
+        update_manager(&s)?.append_upload(&v.id, v.offset, &bytes)?,
+    ))
+}
+async fn update_download(
+    State(s): State<Arc<AppState>>,
+    Json(v): Json<DownloadInput>,
+) -> ApiResult {
+    Ok(Json(update_manager(&s)?.download_chunk(&v.id, v.offset)?))
+}
+async fn update_delete(State(s): State<Arc<AppState>>, Json(v): Json<Confirm>) -> ApiResult {
+    update_manager(&s)?.delete_upload(&v.id)?;
+    Ok(Json(json!({"deleted":true})))
+}
+async fn update_stage(State(s): State<Arc<AppState>>, Json(v): Json<UploadStage>) -> ApiResult {
+    admin_task(s, "image_update_stage_requested", move |s| {
+        if crate::backup::restore_status(s.runtime.directory())?["pending"] == true {
+            bail!("finish or cancel the configuration restore first");
+        }
+        update_manager(s)?.stage(&v.upload_id, v.expected_generation)
+    })
+    .await
+}
+fn reboot_outcome(s: &AppState, mut result: Value) -> Result<Value> {
+    if result["requires_reboot"] == true && s.runtime.is_live() {
+        match crate::maintenance::queue(crate::maintenance::SystemOperation::Reboot {}) {
+            Ok(()) => result["reboot_scheduled"] = json!(true),
+            Err(_) => {
+                result["reboot_scheduled"] = json!(false);
+                result["warning"]=json!("Boot selection was saved, but automatic restart could not be queued. Inspect status and reboot from the local console.");
+            }
+        }
+    }
+    Ok(result)
+}
+async fn update_arm(State(s): State<Arc<AppState>>, Json(v): Json<UpdateAction>) -> ApiResult {
+    admin_task(s, "image_update_activation_requested", move |s| {
+        reboot_outcome(
+            s,
+            update_manager(s)?.activate(&v.id, v.expected_generation)?,
+        )
+    })
+    .await
+}
+async fn update_cancel(State(s): State<Arc<AppState>>, Json(v): Json<UpdateAction>) -> ApiResult {
+    admin_task(s, "image_update_cancellation_requested", move |s| {
+        let result = update_manager(s)?.cancel(&v.id, v.expected_generation)?;
+        if s.runtime.is_live() && result["requires_reboot"] == false {
+            let _ = crate::maintenance::cancel_queued_reboot();
+        }
+        reboot_outcome(s, result)
+    })
+    .await
+}
+async fn backup_export(State(s): State<Arc<AppState>>, Json(v): Json<BackupPassword>) -> ApiResult {
+    admin_task(s, "encrypted_backup_requested", move |s| {
+        let data = crate::backup::export_encrypted(s.runtime.directory(), &v.passphrase)?;
+        let mut result = update_manager(s)?.store_download(&data)?;
+        result["filename"] = json!(format!("aegis-configuration-{}.aegisbak", runtime::now()));
+        Ok(result)
+    })
+    .await
+}
+async fn backup_inspect(State(s): State<Arc<AppState>>, Json(v): Json<BackupInput>) -> ApiResult {
+    admin_task(s, "backup_inspection_requested", move |s| {
+        let data = update_manager(s)?.read_upload(&v.upload_id, crate::backup::MAX_BACKUP_BYTES)?;
+        Ok(serde_json::to_value(crate::backup::inspect_encrypted(
+            &data,
+            &v.passphrase,
+        )?)?)
+    })
+    .await
+}
+async fn backup_restore(State(s): State<Arc<AppState>>, Json(v): Json<BackupInput>) -> ApiResult {
+    admin_task(s, "configuration_restore_stage_requested", move |s| {
+        if !update_manager(s)?.status()?["pending"].is_null() {
+            bail!("finish or cancel the image update before restoring configuration");
+        }
+        let data = update_manager(s)?.read_upload(&v.upload_id, crate::backup::MAX_BACKUP_BYTES)?;
+        let summary = crate::backup::stage_restore(
+            s.runtime.directory(),
+            &data,
+            &v.passphrase,
+            s.runtime.is_live(),
+        )?;
+        Ok(serde_json::to_value(summary)?)
+    })
+    .await
+}
+async fn backup_commit(State(s): State<Arc<AppState>>, Json(v): Json<Confirm>) -> ApiResult {
+    admin_task(s,"configuration_restore_commit_requested",move|s| {
+        let status=crate::backup::restore_status(s.runtime.directory())?;
+        if status["id"]!=v.id || status["phase"]!="staged" {bail!("restore identity or phase changed");}
+        if !s.runtime.is_live() {return Ok(json!({"restart_scheduled":false,"lab_only":true,"message":"Lab restore is staged. Stop the lab service and use the restore-commit CLI to apply it."}));}
+        crate::maintenance::queue(crate::maintenance::SystemOperation::RestoreCommit{id:v.id})?;
+        Ok(json!({"restart_scheduled":true,"message":"Configuration restore queued. Reconnect using the restored address, certificate and administrator password."}))
+    }).await
+}
+async fn backup_cancel(State(s): State<Arc<AppState>>, Json(v): Json<Confirm>) -> ApiResult {
+    admin_task(s, "configuration_restore_cancel_requested", move |s| {
+        crate::backup::cancel_restore(s.runtime.directory(), &v.id)?;
+        Ok(json!({"cancelled":true}))
+    })
+    .await
+}
+
+pub async fn run_analysis(
+    rt: &Runtime,
+    provider_id: &str,
+    apply: bool,
+    automatic: bool,
+) -> Result<Value> {
+    let _permit = rt
+        .inference_gate
+        .clone()
+        .try_acquire_owned()
+        .map_err(|_| anyhow::anyhow!("an analysis is already running"))?;
+    let (provider, policy, evidence) = rt.reserve_inference(provider_id, automatic)?;
+    let provider_hash = storage::digest(&serde_json::to_vec(&provider)?);
+    let resolved = match crate::provider_credentials::resolve(rt.directory(), &provider) {
+        Ok(value) => value,
+        Err(_) => {
+            let message = "provider credential is unavailable, invalid, or removed";
+            let _ = rt.note_inference_error(provider_id, message);
+            bail!("{message}");
+        }
+    };
+    let credential = resolved.value.as_deref();
+    let learned = rt.snapshot()?.adaptive_memory.context(&evidence);
+    match crate::worker::propose_isolated_with_context(
+        &provider,
+        &policy,
+        &evidence,
+        credential,
+        runtime::now(),
+        &learned,
+    )
+    .await
+    {
+        Ok(mut p) => {
+            // Identity is minted by the controller; model-supplied IDs cannot collide
+            // with or overwrite another decision. Evidence/revision remain validated.
+            p.id = runtime::new_id("ai");
+            let result = rt.record_proposal_bound_credential(
+                p,
+                Some(provider_id.into()),
+                apply,
+                Some(&provider_hash),
+                Some(resolved.revision),
+            );
+            if result.is_err() {
+                let _ = rt.note_inference_error(provider_id, "provider response no longer matches current authority or could not be committed");
+            }
+            result
+        }
+        Err(e) => {
+            let _ = rt.note_inference_error(provider_id, &e);
+            bail!("{e}")
+        }
+    }
+}
+
+pub async fn serve(
+    rt: Runtime,
+    listen: SocketAddr,
+    tls: Option<(PathBuf, PathBuf)>,
+    eve: Option<PathBuf>,
+) -> Result<()> {
+    if tls.is_none() && !listen.ip().is_loopback() {
+        bail!("non-loopback management requires --tls-cert and --tls-key");
+    }
+    let token = runtime::read_token(rt.directory())?;
+    let app = router(Arc::new(
+        AppState::new(rt.clone(), &token).with_https(tls.is_some()),
+    ));
+    spawn_background(rt.clone(), eve);
+    println!(
+        "AEGIS {} | {} | {}://{}",
+        crate::VERSION,
+        if rt.is_live() {
+            "LIVE APPLIANCE"
+        } else {
+            "LAB: no host firewall changes"
+        },
+        if tls.is_some() { "https" } else { "http" },
+        listen
+    );
+    println!(
+        "Read the administrator token from {}",
+        rt.directory().join("token").display()
+    );
+    if let Some((cert, key)) = tls {
+        let _ = rustls::crypto::ring::default_provider().install_default();
+        let config = axum_server::tls_rustls::RustlsConfig::from_pem_file(cert, key).await?;
+        let handle = axum_server::Handle::new();
+        let shutdown = handle.clone();
+        tokio::spawn(async move {
+            let _ = tokio::signal::ctrl_c().await;
+            shutdown.graceful_shutdown(Some(Duration::from_secs(5)));
+        });
+        axum_server::bind_rustls(listen, config)
+            .handle(handle)
+            .serve(app.into_make_service_with_connect_info::<SocketAddr>())
+            .await?;
+    } else {
+        let listener = tokio::net::TcpListener::bind(listen).await?;
+        axum::serve(
+            listener,
+            app.into_make_service_with_connect_info::<SocketAddr>(),
+        )
+        .with_graceful_shutdown(async {
+            let _ = tokio::signal::ctrl_c().await;
+        })
+        .await?;
+    }
+    Ok(())
+}
+
+/// Root actuator (or isolated lab server) owns all maintenance and inference.
+pub fn spawn_background(rt: Runtime, eve: Option<PathBuf>) {
+    let maintenance = rt.clone();
+    tokio::spawn(async move {
+        let mut timer = tokio::time::interval(Duration::from_secs(1));
+        loop {
+            timer.tick().await;
+            let r = maintenance.clone();
+            let _ = tokio::task::spawn_blocking(move || {
+                if let Err(e) = r.tick(runtime::now()) {
+                    eprintln!("maintenance failed: {e}");
+                }
+            })
+            .await;
+        }
+    });
+    if let Some(path) = eve {
+        let ingest = rt.clone();
+        tokio::spawn(async move {
+            let mut tail = EveTail::new(path);
+            let mut timer = tokio::time::interval(Duration::from_secs(2));
+            loop {
+                timer.tick().await;
+                match tail.poll() {
+                    Ok((events, dropped)) => {
+                        let last_source = events.iter().map(|e| e.timestamp).max().unwrap_or(0);
+                        let count = events.len();
+                        let error = if events.is_empty() {
+                            None
+                        } else {
+                            ingest.ingest(events).err().map(|e| e.to_string())
+                        };
+                        let lost = dropped + if error.is_some() { count } else { 0 };
+                        let _ = ingest.note_telemetry(
+                            tail.file_present(),
+                            tail.backlog_bytes(),
+                            lost,
+                            if error.is_none() { last_source } else { 0 },
+                            error,
+                            tail.health(runtime::now()),
+                        );
+                    }
+                    Err(e) => {
+                        let _ = ingest.note_telemetry(
+                            tail.file_present(),
+                            tail.backlog_bytes(),
+                            0,
+                            0,
+                            Some(e.to_string()),
+                            tail.health(runtime::now()),
+                        );
+                    }
+                }
+            }
+        });
+    }
+    let supervisor = rt.clone();
+    tokio::spawn(async move {
+        let mut timer = tokio::time::interval(Duration::from_secs(15));
+        loop {
+            timer.tick().await;
+            let r = supervisor.clone();
+            let _ = tokio::task::spawn_blocking(move || {
+                if r.is_live() {
+                    if let Ok(snapshot) = r.snapshot() {
+                        let paths = crate::extensions::utm_paths(r.directory(), true);
+                        if let Err(error) = crate::utm::maintain_logs(&snapshot.policy.utm, &paths)
+                        {
+                            eprintln!("Owned proxy log maintenance failed: {error}");
+                        }
+                    }
+                }
+                r.reconcile_services()
+            })
+            .await;
+        }
+    });
+    let content = rt.clone();
+    tokio::spawn(async move {
+        let mut timer = tokio::time::interval(Duration::from_secs(1));
+        loop {
+            timer.tick().await;
+            let r = content.clone();
+            let _ = tokio::task::spawn_blocking(move || -> Result<()> {
+                if !r.snapshot()?.policy.utm.enabled {
+                    return Ok(());
+                }
+                let rows = crate::content_scan::evidence_tail(
+                    &crate::extensions::utm_paths(r.directory(), r.is_live()),
+                    64,
+                )
+                .unwrap_or_default();
+                let events = crate::adaptive::content_evidence(&rows, runtime::now());
+                if !events.is_empty() {
+                    r.ingest(events)?;
+                }
+                Ok(())
+            })
+            .await;
+        }
+    });
+    // A stalled or slow provider cannot delay the local response playbook.
+    let reflex = rt.clone();
+    tokio::spawn(async move {
+        let mut timer = tokio::time::interval(Duration::from_secs(1));
+        loop {
+            timer.tick().await;
+            let r = reflex.clone();
+            let _ = tokio::task::spawn_blocking(move || r.local_defense()).await;
+        }
+    });
+    let autonomous = rt.clone();
+    tokio::spawn(async move {
+        let mut timer = tokio::time::interval(Duration::from_secs(5));
+        loop {
+            timer.tick().await;
+            if let Ok(s) = autonomous.snapshot() {
+                if s.policy.ai.mode == "autonomous" && !s.frozen && s.pending_policy.is_none() {
+                    if let Some(p) = s.providers.first() {
+                        let _ = run_analysis(&autonomous, &p.id, true, true).await;
+                    }
+                }
+            }
+        }
+    });
+}

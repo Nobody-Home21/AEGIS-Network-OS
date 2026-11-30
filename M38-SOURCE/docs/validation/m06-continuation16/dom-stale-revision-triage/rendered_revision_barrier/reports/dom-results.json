@@ -1,0 +1,449 @@
+{
+  "generated_at": "2026-11-25T18:03:55.260Z",
+  "engine": "jsdom 31.0.1",
+  "input": "Embedded HTML and JavaScript served by the running controller; real lab API and isolated worker",
+  "binary_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "binary_bytes": 9301560,
+  "live_enforcement": false,
+  "results": [
+    {
+      "test": "Management service starts in a private temporary lab state",
+      "result": "PASS"
+    },
+    {
+      "test": "Running binary embeds the exact current HTML and both JavaScript modules",
+      "result": "PASS"
+    },
+    {
+      "test": "Management response supplies a restrictive CSP",
+      "result": "PASS"
+    },
+    {
+      "test": "Invalid administrator password leaves protected workspace hidden",
+      "result": "PASS"
+    },
+    {
+      "test": "Successful login clears the password input",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator session is not written to browser storage",
+      "result": "PASS"
+    },
+    {
+      "test": "Lab enforcement status is explicit",
+      "result": "PASS"
+    },
+    {
+      "test": "Lock control is outside the sidebar hidden by mobile CSS",
+      "result": "PASS"
+    },
+    {
+      "test": "Startup display shows the configured management endpoint",
+      "result": "PASS"
+    },
+    {
+      "test": "Startup metadata renders as escaped literal text",
+      "result": "PASS"
+    },
+    {
+      "test": "Network view marks the lab boundary without inventing a DHCP lease",
+      "result": "PASS"
+    },
+    {
+      "test": "Initial-password notice provides a voluntary password change action",
+      "result": "PASS"
+    },
+    {
+      "test": "Password update clears credential fields and closes the modal",
+      "result": "PASS"
+    },
+    {
+      "test": "Old default password no longer authenticates",
+      "result": "PASS"
+    },
+    {
+      "test": "Default-password notice disappears after a real password change",
+      "result": "PASS"
+    },
+    {
+      "test": "Password is stored as the shared salted hash, without plaintext",
+      "result": "PASS"
+    },
+    {
+      "test": "Every configured physical-interface identity has a management control",
+      "result": "PASS"
+    },
+    {
+      "test": "Initial interface roles and LAN-only web management are explicit",
+      "result": "PASS"
+    },
+    {
+      "test": "Interface form stages actual rename, MTU and addressing while preserving MAC identity",
+      "result": "PASS"
+    },
+    {
+      "test": "Interface label is safely escaped",
+      "result": "PASS"
+    },
+    {
+      "test": "Connectivity confirmation commits the staged network settings",
+      "result": "PASS"
+    },
+    {
+      "test": "Lab network changes reconcile the actual policy interface and subnet",
+      "result": "PASS"
+    },
+    {
+      "test": "Committed network changes visibly retain the server audit warning",
+      "result": "PASS"
+    },
+    {
+      "test": "WAN selection is disabled until explicitly permitted",
+      "result": "PASS"
+    },
+    {
+      "test": "Explicit WAN selection persists through the real management-settings API",
+      "result": "PASS"
+    },
+    {
+      "test": "Rollback restores the prior interface name",
+      "result": "PASS"
+    },
+    {
+      "test": "Lab fixture button ingests two explicitly labeled records",
+      "result": "PASS"
+    },
+    {
+      "test": "Untrusted evidence renders as literal text without injected markup",
+      "result": "PASS"
+    },
+    {
+      "test": "Periodic refresh preserves an edited inline policy form",
+      "result": "PASS"
+    },
+    {
+      "test": "Autonomy policy is staged and confirmed through the UI",
+      "result": "PASS"
+    },
+    {
+      "test": "Manual form produces an actual compiled nftables rule on the renamed interface",
+      "result": "PASS"
+    },
+    {
+      "test": "Manual evaluation position inserts the new rule before the broad default allow",
+      "result": "PASS"
+    },
+    {
+      "test": "Manual rule name is safely escaped in the table",
+      "result": "PASS"
+    },
+    {
+      "test": "Compiled preview displays real compiler output",
+      "result": "PASS"
+    },
+    {
+      "test": "Provider form persists a real loopback Ollama configuration",
+      "result": "PASS"
+    },
+    {
+      "test": "Isolated worker calls the configured local model endpoint once",
+      "result": "PASS"
+    },
+    {
+      "test": "Untrusted model reasoning is safely escaped",
+      "result": "PASS"
+    },
+    {
+      "test": "Reviewed action activates with bounded lifetime and zone in lab mode",
+      "result": "PASS"
+    },
+    {
+      "test": "False-positive feedback withdraws and suppresses the exact action",
+      "result": "PASS"
+    },
+    {
+      "test": "Learning view displays feedback safely",
+      "result": "PASS"
+    },
+    {
+      "test": "Qualification workspace distinguishes answer-key fixtures, provider runs, and live enforcement",
+      "result": "PASS"
+    },
+    {
+      "test": "Reference check evaluates actual replay machinery without calling a provider or authorizing a live action",
+      "result": "PASS"
+    },
+    {
+      "test": "Passing reference scores are explicitly identified as fixtures rather than model performance",
+      "result": "PASS"
+    },
+    {
+      "test": "Report download preserves the evaluated identity and original live policy mode",
+      "result": "PASS"
+    },
+    {
+      "test": "Evaluated corpus download matches the report canonical SHA-256 including its exact reference timestamps",
+      "result": "PASS"
+    },
+    {
+      "test": "Current corpus download contains bounded independently labeled synthetic cases",
+      "result": "PASS"
+    },
+    {
+      "test": "Strict saved-response rejection leaves the prior report intact and the correction dialog open",
+      "result": "PASS"
+    },
+    {
+      "test": "Saved responses retain transport errors, missing cases and actionable misses instead of scoring them as successes",
+      "result": "PASS"
+    },
+    {
+      "test": "Rejected replay target text is escaped while its false-positive attempt remains visible",
+      "result": "PASS"
+    },
+    {
+      "test": "Reference and supplied-response replay preserve live policy, evidence, proposals, actions, feedback and baselines",
+      "result": "PASS"
+    },
+    {
+      "test": "Provider evaluation review explains case disclosure, bounded duration and absent enforcement",
+      "result": "PASS"
+    },
+    {
+      "test": "Independent isolated-worker requests omit answer labels and retain the protocol fixture’s deliberate actionable abstention as a failure",
+      "result": "PASS"
+    },
+    {
+      "test": "Measured provider observations are distinguished from the reference-check report",
+      "result": "PASS"
+    },
+    {
+      "test": "Provider qualification consumes its request budget without adding live evidence, decisions or firewall actions",
+      "result": "PASS"
+    },
+    {
+      "test": "A real provider configuration change visibly invalidates the previous report binding",
+      "result": "PASS"
+    },
+    {
+      "test": "Active qualification disables overlapping provider and reference jobs in the UI",
+      "result": "PASS"
+    },
+    {
+      "test": "Cancellation records the attempted case separately from unsent cases and sends no later requests",
+      "result": "PASS"
+    },
+    {
+      "test": "Cancelling a real isolated-worker fixture request preserves all defended live state",
+      "result": "PASS"
+    },
+    {
+      "test": "A lab without a sensor source displays unavailable statistics and unknown counters instead of healthy zeroes",
+      "result": "PASS"
+    },
+    {
+      "test": "An opened sensor source without valid samples remains explicitly unmeasured",
+      "result": "PASS"
+    },
+    {
+      "test": "Fresh statistics show totals and interval deltas while unsupported counters and unverified authority remain unknown",
+      "result": "PASS"
+    },
+    {
+      "test": "An old running-sensor observation cannot display verified queue ownership or restrictions",
+      "result": "PASS"
+    },
+    {
+      "test": "Fresh explicit runtime fixtures expose queue ownership and restart history without changing the lab appliance",
+      "result": "PASS"
+    },
+    {
+      "test": "Detected loss retains separate cumulative and interval counters and safely escapes problem text",
+      "result": "PASS"
+    },
+    {
+      "test": "Stale statistics retain historical totals without inventing a current loss interval",
+      "result": "PASS"
+    },
+    {
+      "test": "Detection workspace distinguishes stored rules from live sensor enforcement",
+      "result": "PASS"
+    },
+    {
+      "test": "Staging validates selected SIDs without installing the candidate",
+      "result": "PASS"
+    },
+    {
+      "test": "Detection labels render as escaped text",
+      "result": "PASS"
+    },
+    {
+      "test": "Activation writes only enabled signatures into isolated lab state",
+      "result": "PASS"
+    },
+    {
+      "test": "Lab activation never claims real packet inspection",
+      "result": "PASS"
+    },
+    {
+      "test": "Rollback restores the exact earlier managed ruleset",
+      "result": "PASS"
+    },
+    {
+      "test": "Source editor preserves HTTPS and explicit private-network consent",
+      "result": "PASS"
+    },
+    {
+      "test": "Disabled trusted sources cannot be fetched through the UI",
+      "result": "PASS"
+    },
+    {
+      "test": "Update workspace identifies simulated lab storage, missing trust, and absent live health monitoring",
+      "result": "PASS"
+    },
+    {
+      "test": "Stale health cannot display as healthy and operation errors are escaped",
+      "result": "PASS"
+    },
+    {
+      "test": "An armed candidate exposes a concrete cancellation review after restart failure",
+      "result": "PASS"
+    },
+    {
+      "test": "Cancelling a booted trial explains the required rollback and restart",
+      "result": "PASS"
+    },
+    {
+      "test": "Export downloads multiple bounded encrypted chunks without exposing the passphrase or stored credential",
+      "result": "PASS"
+    },
+    {
+      "test": "Successful export clears the passphrase input",
+      "result": "PASS"
+    },
+    {
+      "test": "Inspection shows credential/network consequences without staging a restore",
+      "result": "PASS"
+    },
+    {
+      "test": "Staged restore preserves the running policy until a separate commit",
+      "result": "PASS"
+    },
+    {
+      "test": "Restore cancellation clears the candidate without persisting browser secrets",
+      "result": "PASS"
+    },
+    {
+      "test": "overview workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "firewall workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "network workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "defense workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "detection workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "qualification workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "evidence workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "learning workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "providers workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "audit workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "updates workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "settings workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "rules firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "nat firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "raw firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "mangle firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "service_ports firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "address_lists firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "Freeze control persists the autonomous-action freeze",
+      "result": "PASS"
+    },
+    {
+      "test": "Resume control removes the autonomous-action freeze",
+      "result": "PASS"
+    },
+    {
+      "test": "Logout clears protected DOM content and a stale refresh cannot repopulate it",
+      "result": "PASS"
+    },
+    {
+      "test": "Lock hides console and clears credential input",
+      "result": "PASS"
+    },
+    {
+      "test": "Automatic authenticated refresh stops after lock",
+      "result": "PASS"
+    },
+    {
+      "test": "DOM runtime completed without JavaScript errors",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "failure": null,
+  "limitations": [
+    "DOM integration only: no real browser rendered pixels or mobile geometry.",
+    "Dialog showModal/close and structuredClone use minimal compatibility shims.",
+    "File selection and download use DOM shims; native picker, save dialog, and browser Blob URL behavior are not tested.",
+    "CSP headers are checked structurally; browser CSP enforcement is not tested.",
+    "The model response is an explicitly labeled local protocol fixture, not a real LLM quality evaluation.",
+    "Startup metadata escaping uses an explicit status fixture; actual boot behavior is validated separately in QEMU.",
+    "Network audit-warning presentation uses an explicit response fixture after a real successful confirmation; storage fault behavior is validated separately.",
+    "Update restart-failure, recovery-phase and stale-health presentation use an explicit response fixture; actual boot recovery is validated in disposable guests.",
+    "Sensor statistics and runtime-authority presentation use explicitly injected UI response fixtures; these do not establish packet capture, loss, or confinement on the host.",
+    "Qualification provider runs use a deterministic loopback protocol fixture that abstains or holds a response for cancellation; no real-model quality is measured.",
+    "Live firewall enforcement is disabled; host networking is never changed."
+  ]
+}

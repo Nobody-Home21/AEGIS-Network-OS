@@ -1,0 +1,33 @@
+AEGIS 0.5 notice bundle rebuild
+
+Run from the AEGIS project root with Python 3.11 or later. Keep all original
+input files; the output directory contains the baseline lock and build record.
+The m05 tools directory supplies exact crate archives, Debian packages, and
+kernel configuration/build/provenance inputs. No downloads or host changes occur.
+
+python3 scripts/package-core-notices.py \
+  --baseline ../aegis-0.4.0-release/aegis-0.4.0-notices.tar.gz \
+  --baseline-lock .validation/m05-notices/baseline-0.4.0-Cargo.lock \
+  --tools-root ../.tools/m05-build \
+  --controller target/release/aegis \
+  --controller-sha256 b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e \
+  --controller-build-record .validation/m05-notices/controller-build-record.json \
+  --image-audits .validation/m05-images \
+  --output-dir .validation/m05-notices
+
+The original baseline lock was read from restored git revision f088ca88:
+  git show f088ca88:Cargo.lock
+Its SHA-256 matches both the original INDEX.json and PROVENANCE.json:
+  262e1fa1bdb12e706b05fe0ae4ce06f7b433d9b69fa255255a6970170519d4d2
+
+The compressed result is deterministic for the same input bytes. The builder
+performs two independent tar/gzip serializations and one complete readback.
+The separate independent-notices-readback.json additionally records a full
+manifest/baseline comparison and five archive-rejection cases. These are
+integrity checks; this is not a complete corresponding-source distribution or
+a blanket license-compliance review.
+
+The final delivery also repeats the entire builder in a separate final-repeat
+output directory. Both independently built archives and audit reports must be
+byte-identical. The final readback additionally hashes the actual canonical
+ISO files and compares them with the embedded image audits and source pointers.

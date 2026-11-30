@@ -1,0 +1,16 @@
+# username uid group gid password home shell groups comment
+# admin (UID0) is provisioned locked by post-build; S41 initializes its saved hash.
+aegis-ai 65532 aegis-ai 65532 ! - /bin/false - AEGIS unprivileged AI proposal worker
+aegis-web 65531 aegis-web 65531 ! - /bin/false - AEGIS unprivileged management frontend
+aegis-sensor 65530 aegis-sensor 65530 ! - /bin/false - AEGIS inspection service
+aegis-rulecheck 65533 aegis-rulecheck 65533 ! - /bin/false - AEGIS signature validator
+aegis-proxy 65520 aegis-proxy 65520 ! - /bin/false - AEGIS filtering proxy
+aegis-scan 65521 aegis-scan 65521 ! - /bin/false - AEGIS malware inspection
+aegis-redis 65522 aegis-redis 65522 ! - /bin/false - AEGIS policy lookup cache
+aegis-icap 65523 aegis-icap 65523 ! - /bin/false - AEGIS complete-object adaptation
+aegis-time 65524 aegis-time 65524 ! - /bin/false - AEGIS time service
+aegis-routing 65525 aegis-routing 65525 ! - /bin/false frrvty AEGIS routing protocols
+dhcpcd 65526 dhcpcd 65526 ! /var/empty/dhcpcd /bin/false - DHCP client privilege separation
+_dhcpcd 65527 _dhcpcd 65527 ! /var/empty/dhcpcd /bin/false - Debian DHCP client privilege separation
+aegis-vty 65528 frrvty 65528 ! - /bin/false - AEGIS routing control group
+sshd 65529 sshd 65529 ! /var/empty /bin/false - AEGIS SSH privilege separation

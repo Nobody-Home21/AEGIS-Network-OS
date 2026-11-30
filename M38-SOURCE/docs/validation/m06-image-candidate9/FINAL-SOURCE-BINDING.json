@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "Bind the unchanged immutable image to the final diagnostic-only source refreeze; no new runtime claim",
+  "image_manifest_sha256": "63ea3e7381b50c6dbe0ed6d8b7810a0dffb5fe89fed4301d62a6fdac73adc93c",
+  "construction_source_manifest_sha256": "ce870e895d9fe222c4643cc703c7ea0c804437a8a5125425fbd26912731b7e98",
+  "final_source_manifest_sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c",
+  "construction_inputs": 326,
+  "final_inputs": 326,
+  "changed_inputs": [
+    {
+      "path": "tests/console-m04-dom.cjs",
+      "construction": {
+        "bytes": 16340,
+        "mode": 420,
+        "mtime_ns": 1795588404329022361,
+        "path": "tests/console-m04-dom.cjs",
+        "sha256": "1afba19f3eb689c99cb7a20f14e7aa45492c5046672b8c93ad38f8119fd81124"
+      },
+      "qualification": {
+        "bytes": 16605,
+        "mode": 420,
+        "mtime_ns": 1795602295422553515,
+        "path": "tests/console-m04-dom.cjs",
+        "sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+      }
+    },
+    {
+      "path": "tests/core-m05-dom.cjs",
+      "construction": {
+        "bytes": 13452,
+        "mode": 420,
+        "mtime_ns": 1795588509585225608,
+        "path": "tests/core-m05-dom.cjs",
+        "sha256": "d917c4b316e8ede584244ce6a10abc40332c97f1be3c4810ebe49af23550ead3"
+      },
+      "qualification": {
+        "bytes": 13717,
+        "mode": 420,
+        "mtime_ns": 1795602295422961747,
+        "path": "tests/core-m05-dom.cjs",
+        "sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61"
+      }
+    }
+  ],
+  "all_production_and_image_build_inputs_identical": true,
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "final_source_results_are_reported_separately": true
+}

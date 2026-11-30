@@ -1,0 +1,29 @@
+#!/bin/sh
+# Reapply appliance hardening without changing the policy's forwarding choice.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+[ "$#" -eq 0 ] || exit 2
+[ "$(id -u)" = 0 ] || exit 1
+[ "$(cat /etc/aegis/appliance 2>/dev/null)" = AEGIS-DEDICATED-APPLIANCE ] || exit 1
+
+# Forwarding is owned by the policy transaction. Linux changes accept_redirects
+# when forwarding changes, so this helper is also called after those changes.
+while IFS= read -r setting || [ -n "$setting" ]; do
+    case "$setting" in
+        ''|\#*|net.ipv4.ip_forward=*|net.ipv6.conf.all.forwarding=*) continue;;
+    esac
+    sysctl -w "$setting" >/dev/null
+done < /etc/sysctl.conf
+
+# all/default do not retroactively replace each already discovered interface's
+# values. Explicitly apply the same restriction to every current interface.
+for directory in /proc/sys/net/ipv4/conf/*; do
+    [ -d "$directory" ] || continue
+    printf '0\n' > "$directory/accept_redirects"
+    printf '0\n' > "$directory/send_redirects"
+done
+for directory in /proc/sys/net/ipv6/conf/*; do
+    [ -d "$directory" ] || continue
+    printf '0\n' > "$directory/accept_redirects"
+done

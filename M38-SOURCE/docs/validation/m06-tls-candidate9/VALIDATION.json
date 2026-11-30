@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "scope": "Real Squid SAN2 TLS bump through the source-matching UTM compiler/lifecycle in the immutable candidate9 BIOS guest; no antivirus/full-pipeline/product-supervisor claim",
+  "test_seconds": 25.14,
+  "memory_mib": 4096,
+  "native_assertions": {
+    "antivirus_scope": "separate full pipeline gate",
+    "certificate_verification_disabled": false,
+    "direct_secondary_ip_sans": 2,
+    "native_identity_rejections": 5,
+    "passed": true,
+    "untrusted_chain_rejection": true,
+    "valid_bumped_identities": 4
+  },
+  "controller": {
+    "bytes": 9053272,
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "native_fixture": {
+    "bytes": 30115968,
+    "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a"
+  },
+  "appliance_iso_sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+  "rootfs_sha256": "af1fbb331b6317a375f24632d01fbb2f0fd94fd5b50cd26bb6e5316b31e4dc17",
+  "diagnostic_iso_sha256": "2fb01b41ef8b5c06c0f00597b1c0edee6dc5e5d7ee1d7fafb4c55b6dac96d4b5",
+  "squid_override_manifest_sha256": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782",
+  "squid_program_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+  "immutable_native_inputs_unchanged": true,
+  "final_source_binding": "Final source9-run3 production controller and native_utm diagnostic are byte-identical to frozen source9-run2 used to build the image/diagnostic medium. The only intervening source changes were two unrelated DOM observer helpers, separately qualified by source9-run3.",
+  "privacy": "Only public leaf certificates and handshake summaries are logged. Raw OpenSSL session output is hashed; session keys/tickets and private keys are excluded.",
+  "cases": [
+    "Direct strict secondary IPv4 and IPv6 SAN controls",
+    "Bumped secondary IPv4 SAN, secondary IPv6 SAN, DNS SAN and complete-label wildcard: exact57-byte HTTP200 body plus independent inspection-CA-only verification",
+    "IP matching only CN or DNS SAN rejected",
+    "Contradictory DNS SAN overrides matching CN",
+    "Wildcard cannot cross two labels or match the bare domain",
+    "Partial wildcard rejected",
+    "Untrusted origin certificate chain rejected"
+  ],
+  "negative_http_leakage": "All five native name negatives observed upstream domain-mismatch failure and zero original HTTP requests.",
+  "files": {
+    "IMAGE-MANIFEST.json": {
+      "bytes": 18912,
+      "sha256": "63ea3e7381b50c6dbe0ed6d8b7810a0dffb5fe89fed4301d62a6fdac73adc93c"
+    },
+    "NATIVE-RESULT.json": {
+      "bytes": 1223,
+      "sha256": "24a55ddfb88fd9dc0f97c32dd09ae65fc72e720e2af6da3ef4b9a86547da25d6"
+    },
+    "FINAL-SOURCE-INPUTS.json": {
+      "bytes": 77926,
+      "sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c"
+    },
+    "DIAGNOSTIC-MANIFEST.json": {
+      "bytes": 699,
+      "sha256": "fe0780bdc9b824f9feda6dcc667d500c8e2bd7e30215204c7659ad77cdcd91f2"
+    },
+    "FINAL-CONTROLLER.json": {
+      "bytes": 450,
+      "sha256": "858cf4c404c8c058152851463c8adcd77da8481916615137abde3cc3f9042aa5"
+    },
+    "native.guest.log": {
+      "bytes": 10275,
+      "sha256": "afb932214c2e1c7cda14a9826f8bb9069fdd36639209a680f4c5cb07b8083dd5"
+    }
+  }
+}

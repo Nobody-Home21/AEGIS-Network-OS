@@ -1,0 +1,74 @@
+# AEGIS policy revision 1. Atomic replacement of AEGIS-owned tables only.
+add table inet aegis
+delete table inet aegis
+table inet aegis {
+  chain raw_prerouting {
+    type filter hook prerouting priority raw; policy accept;
+    iifname "lan0" fib daddr type local ip6 saddr fd42:50::/64 tcp dport 8443 counter return comment "protected:management-raw"
+    iifname "lan0" ip6 hoplimit 255 icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } icmpv6 code 0 counter return comment "protected:management-nd-raw"
+  }
+  chain mangle_prerouting {
+    type filter hook prerouting priority mangle; policy accept;
+  }
+  chain mangle_forward {
+    type filter hook forward priority mangle; policy accept;
+  }
+  chain mangle_output {
+    type route hook output priority mangle; policy accept;
+  }
+  chain mangle_postrouting {
+    type filter hook postrouting priority mangle; policy accept;
+  }
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iifname "lo" accept
+    ct state invalid counter drop
+    iifname != { "lan0" } tcp dport 8443 counter drop comment "protected:management-ingress"
+    iifname "lan0" ip6 saddr fd42:50::/64 tcp dport 8443 counter accept comment "protected:management"
+    tcp dport 8443 counter drop comment "protected:management-source"
+    tcp dport 22 counter drop comment "protected:ssh-source"
+    ct state established accept
+    ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } accept
+    meta l4proto 58 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } accept
+  }
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state invalid counter drop
+    iifname "lan0" oifname "wan0" meta nfproto ipv6 ip6 saddr fd42:50::/64 counter accept comment "manual:lan-internet6"
+    ct state established accept
+    ct state related meta l4proto { 1, 58 } accept
+  }
+  chain output {
+    type filter hook output priority filter; policy accept;
+    oifname "lan0" ip6 daddr fd42:50::/64 ct direction reply tcp sport 8443 counter accept comment "protected:management-reply"
+    oifname "lan0" ip6 hoplimit 255 icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } icmpv6 code 0 counter accept comment "protected:management-nd-reply"
+  }
+  chain ips {
+    type filter hook forward priority 10; policy accept;
+    iifname { "lan0" } queue num 0 bypass
+    iifname != { "lan0" } oifname { "lan0" } queue num 0 bypass
+  }
+}
+add table ip aegis_nat
+delete table ip aegis_nat
+table ip aegis_nat {
+  chain prerouting {
+    type nat hook prerouting priority dstnat; policy accept;
+  }
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+  }
+}
+# AEGIS Geo policy v1
+# management-sha256 693d5fae8b01222be833e922e47fcac82acdf907379039d6a7f9773d4ef0dcac
+add table inet aegis_geo
+delete table inet aegis_geo
+table inet aegis_geo {
+  comment "aegis:geo:v1"
+}
+# AEGIS queue classification v1
+add table inet aegis_qos
+delete table inet aegis_qos
+table inet aegis_qos {
+  comment "aegis:qos:v1"
+}

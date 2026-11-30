@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-11-25T12:18:31.379423+00:00",
+  "command": [
+    "python3",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+    "--tool-root",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+    "--iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "--fixture-iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture3.iso",
+    "--fixture-script",
+    "ssh-native.sh",
+    "--memory-mib",
+    "4096",
+    "--timeout",
+    "900",
+    "--output",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/managed-ssh-run1.json"
+  ],
+  "memory_available_kib": 6708796,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "534827ec005ed0483b908d1619d0ea4d1691b61a7e492b06db7c17abfe716267",
+  "scope": "Existing managed SSH authentication/scope/restore selector on final image10; sequential after completed TLS under the explicit OS lease"
+}

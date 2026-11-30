@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "scope": "Signed Debian index and7 additional package hashes;10 ELF programs resolved by pinned target loader. Actual managed SSH authentication, rejection and persistence gates remain pending.",
+  "guest_authentication_tested": false,
+  "files": {
+    "RUNTIME-VERIFICATION.json": {
+      "bytes": 16952,
+      "sha256": "5a15388f94a0459da3e4dffaeb0ab5c2cfb9da34b02bca04e09d44e29e276342"
+    },
+    "engine-package-provenance.json": {
+      "bytes": 6485,
+      "sha256": "980d5743f6c7b57807dac464b24cf5d140380b3808614f4abb9130b25908d33d"
+    },
+    "native-engine-source-origins.json": {
+      "bytes": 3820,
+      "sha256": "7018f16e485cebb658aa979c21d3b24608f2a15548da8a6190f92bc77fd23a44"
+    },
+    "native-ssh-packages.json": {
+      "bytes": 2869,
+      "sha256": "ac7114d452aff132d6a37b3e3f16386cc60a6dfce91b3962e8ec6eddb6ed6cfc"
+    }
+  }
+}

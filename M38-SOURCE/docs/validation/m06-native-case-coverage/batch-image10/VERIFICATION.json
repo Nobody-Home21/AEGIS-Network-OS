@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Independent exact-byte per-component extraction, exact named test and image/ELF/medium binding;9ignored cases and2separate native compiler/capacity gates",
+  "parent_report": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/NATIVE-RESULT.json",
+    "bytes": 1208,
+    "sha256": "24149ac6ab347311206fcff584841a31392a712e4e7105cb078e6f57ba36485d"
+  },
+  "parent_log": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/native.guest.log",
+    "bytes": 13556,
+    "sha256": "d9ada14e177ba8ab82c1d294dffdb967d3b809ab9f8f3333a0f7fa57fe6e13ce"
+  },
+  "os_extraction_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/EXTRACTION-RESULTS.json",
+    "bytes": 3078,
+    "sha256": "e19137402d3a51a47aeec767dd585d3df168f2966d83adb334ac34ca3b21ab76"
+  },
+  "diagnostic_manifest": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/DIAGNOSTIC-MANIFEST.json",
+    "bytes": 377991,
+    "sha256": "7ab45a308efdab88fdc66862552c355515e3926deb735c3b3b6fbb2a520c017a"
+  },
+  "components": [
+    {
+      "name": "control",
+      "exit": 0,
+      "seconds": 1.42,
+      "bytes": 1067,
+      "sha256": "15f8c9b0ac739476ae694da8794e315388bfeb00bad02328a97da33730bdb371",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/control.log"
+    },
+    {
+      "name": "granular-readback",
+      "exit": 0,
+      "seconds": 0.97,
+      "bytes": 2802,
+      "sha256": "164be5a01e90227dcae0497ec9ba1c0378d0836baea717720208ae2d968d3dee",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/granular-readback.log"
+    },
+    {
+      "name": "granular-packets",
+      "exit": 0,
+      "seconds": 0.45,
+      "bytes": 310,
+      "sha256": "457349d4441247b73494725cedb985c9cf3e9065d446150964089a842e402e0c",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/granular-packets.log"
+    },
+    {
+      "name": "geo-qos-links",
+      "exit": 0,
+      "seconds": 24.46,
+      "bytes": 2746,
+      "sha256": "58694f3fb9e80ab501ac6cafd37d4bc4667403c26679897db00540256f736a54",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/geo-qos-links.log"
+    },
+    {
+      "name": "geo-management",
+      "exit": 0,
+      "seconds": 41.52,
+      "bytes": 1025,
+      "sha256": "f056f0307ecd50f376504028c187987a5ed0669dedc95f2f8ff3e66330bc5cee",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/geo-management.log"
+    },
+    {
+      "name": "dnssec",
+      "exit": 0,
+      "seconds": 3.65,
+      "bytes": 960,
+      "sha256": "f63be99aa9f2c1beb251c9ecd20403663b1828b7e810ae704c2112833818d1f6",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/dnssec.log"
+    },
+    {
+      "name": "supplied-country-database",
+      "exit": 0,
+      "seconds": 32.61,
+      "bytes": 2632,
+      "sha256": "cdbfe30fdadfdfccd5fa2fb1ede176b7cca9f326cc656a9272b40bf08ab099fd",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/supplied-country-database.log"
+    }
+  ],
+  "named_cases_verified": [
+    "test:control_boundary::actual_unix_transport_requires_peer_identity_and_a_separate_session",
+    "test:control_boundary::frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+    "test:control_boundary::readiness_probe_rejects_a_different_live_actuator_pid",
+    "test:control_boundary::socket_substitution_and_oversized_frames_do_not_mutate_state",
+    "test:control_boundary::unknown_unix_peer_is_disconnected_before_parsing_a_request",
+    "test:native_utm::guest_granular_mark_copy_gate",
+    "test:native_geo_qos_advanced::guest_geo_qos_advanced_packet_gate",
+    "test:native_geo_management::guest_geo_management_preserves_exact_administration_without_acl_bypass",
+    "test:native_dnssec::guest_dnssec_valid_and_bogus_answers"
+  ],
+  "named_case_count": 9,
+  "other_gate_count": 2,
+  "controller_unchanged_and_exact_pid_ready": true,
+  "inputs_unchanged": true,
+  "no_original_source_pass_count_changed": true,
+  "dnssec_scope": {
+    "checks": 6,
+    "dnsmasq_sha256": "55550c2547fd5d3508519d817a7ef623c2075edc8840aa77567703dffa7dd788",
+    "fixture_anchor": "ephemeral diagnostic zone only",
+    "no_connection_to_answer_addresses": true,
+    "product_anchors_unchanged": true,
+    "rebind_guard_unchanged": true,
+    "result": "PASS",
+    "zone": "secure.aegis.test"
+  },
+  "limits": [
+    "Atomic oversized-alias negative proves iproute2 client rejection, not a raw oversized kernel NLA test.",
+    "Geo/QoS proof is isolated packet/configuration/ownership behavior, not production line-rate performance.",
+    "DNSSEC uses an ephemeral diagnostic trust anchor with unchanged product anchors/rebinding guard.",
+    "Actual full supplied CSV native capacity is separate from packet enforcement; no CSV is added to the production image.",
+    "The full UTM image10 failure and all unexecuted cases remain unchanged."
+  ]
+}

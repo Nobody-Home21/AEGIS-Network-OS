@@ -1,0 +1,20 @@
+{
+  "scope": "Positive live immutable-root prototypes; not final0.6 release qualification",
+  "base_controller": "unchanged frozen0.5",
+  "bios_pass_report": "bios-boot-bios.json",
+  "uefi_pass_report": "uefi-boot-uefi-run6.json",
+  "uefi_previous_failures": "Framebuffer OCR transport and framing defects; retained separately",
+  "proves": [
+    "actual read-only SquashFS mount",
+    "kernel rejects OS root writes",
+    "bootstrap digest matches exact payload",
+    "explicit writable runtime and live state",
+    "no persistent overlay",
+    "unchanged source inputs"
+  ],
+  "does_not_prove": [
+    "0.6 exact-image installation or persistence",
+    "Secure Boot",
+    "continuous per-block verification"
+  ]
+}

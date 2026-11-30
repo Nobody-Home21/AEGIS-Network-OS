@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "artifact": {
+    "name": "aegis-0.6-candidate10-native-diagnostics-r4.iso",
+    "bytes": 148451328,
+    "sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+    "library_file_id": "libfile_9ef96f81de1c81919a3b794bcda83dfd",
+    "file_id": "file_00000000f95c81f5ab1599161eb7a9cc",
+    "version": 0
+  },
+  "local_aliases_reclaimed": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture4.iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-deliverables/aegis-0.6-candidate10-native-diagnostics-r4.iso"
+  ],
+  "local_identity": [
+    65040,
+    576606
+  ],
+  "bytes_reclaimed": 148451328,
+  "no_observed_open_fds": true,
+  "proxy_owner_confirmed_no_queued_use": true,
+  "metadata_version_id": null,
+  "version_authority": "Version0 comes from the original successful upload receipt; current metadata reported null version_id.",
+  "original_upload_receipt_sha256": "bcb4e23e6ea2247ed4df6c6bbef0c2a9cc19c82d04db9c08a3566b8d29c7d3de",
+  "original_durable_receipt_sha256": "5e4fa58a3037f59e31de754359bcee3f2df05b2ad1967bdd99d6ec813d22700e",
+  "preserved_inputs_sha256": {
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-diagnostic-r4-durable/RESTORATION.json": "5e4fa58a3037f59e31de754359bcee3f2df05b2ad1967bdd99d6ec813d22700e",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.iso": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+  },
+  "restore": "Materialize immutable file_id with library_file_id, verify exact byte count and SHA256, and use retained original media manifest.",
+  "scope": "Only two inactive local ISO aliases were reclaimed; original native results and manifests, R5 media, image10 and component sources are retained. No new product pass."
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "External diagnostic source before provider credential API/backup comparison extension; no product source or native execution",
+  "inputs": [
+    {
+      "path": "appliance/validation/restore-extension-fixture.py",
+      "bytes": 27573,
+      "sha256": "c3dd17a0578e5b9bc5704ef3bb243b2b44ff56ce90be8be722746065a50e0220",
+      "preserved": "restore-extension-fixture.py.before"
+    },
+    {
+      "path": "appliance/validation/update-lifecycle-check.py",
+      "bytes": 40598,
+      "sha256": "8ee5dd509edc1d7e6425153d79f6042e5e7348c4b6b63b52de7503500442b788",
+      "preserved": "update-lifecycle-check.py.before"
+    },
+    {
+      "path": "appliance/validation/test-update-lifecycle.py",
+      "bytes": 11574,
+      "sha256": "49f67f8927e881fda64256b3eeceedcecfd05f7d9db2fb8f5a6be43d8ef4fa8e",
+      "preserved": "test-update-lifecycle.py.before"
+    }
+  ]
+}

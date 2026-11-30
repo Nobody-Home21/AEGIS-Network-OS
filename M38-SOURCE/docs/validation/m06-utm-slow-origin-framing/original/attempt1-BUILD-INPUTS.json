@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustc",
+    "--edition=2021",
+    "-C",
+    "panic=abort",
+    "-C",
+    "debuginfo=0",
+    "-L",
+    "dependency=/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/tokio/4215f94cb46d0f62/out",
+    "/tmp/aegis-slow-origin-framing-run1/probe.rs",
+    "-o",
+    "/tmp/aegis-slow-origin-framing-run1/probe",
+    "--extern",
+    "tokio=/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/tokio/4215f94cb46d0f62/out/libtokio-4215f94cb46d0f62.rlib",
+    "--extern",
+    "tower=/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/tower/8f4c2f04d639bdca/out/libtower-8f4c2f04d639bdca.rlib",
+    "--extern",
+    "http_body_util=/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/http-body-util/f8a0fa66f8e11d8b/out/libhttp_body_util-f8a0fa66f8e11d8b.rlib",
+    "--extern",
+    "serde_json=/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/serde_json/4d2bb789cbb04321/out/libserde_json-4d2bb789cbb04321.rlib",
+    "--extern",
+    "axum=/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/axum/8c72d127863bc323/out/libaxum-8c72d127863bc323.rlib"
+  ],
+  "dependencies": {
+    "tokio": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/tokio/4215f94cb46d0f62/out/libtokio-4215f94cb46d0f62.rlib",
+      "sha256": "48757ff0e2dbed4eb60c48def4ecd4cb941c1a98158a7248de06aecc7bae92a3"
+    },
+    "tower": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/tower/8f4c2f04d639bdca/out/libtower-8f4c2f04d639bdca.rlib",
+      "sha256": "103f8b20950df0201864598cecd9ff25871e057da32c37abb2f112748d3175ec"
+    },
+    "http_body_util": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/http-body-util/f8a0fa66f8e11d8b/out/libhttp_body_util-f8a0fa66f8e11d8b.rlib",
+      "sha256": "e6ce5ac2f6645dce239c435204eb87a18d97b0be5931588b0e4a9cb3a8e34f19"
+    },
+    "serde_json": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/serde_json/4d2bb789cbb04321/out/libserde_json-4d2bb789cbb04321.rlib",
+      "sha256": "5bb2b552e73963e73074cca83c07e1856a230c1703d3f2317f799d6507bc542d"
+    },
+    "axum": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/axum/8c72d127863bc323/out/libaxum-8c72d127863bc323.rlib",
+      "sha256": "b377a53d5ff9e9871e84340cc49209642b04b085a2223a4f128fe210f30735f8"
+    }
+  }
+}

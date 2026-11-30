@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Independent QA12 derivation preparation review and inert guard rerun; no native qualification",
+  "files": {
+    "prepare-qa12.py": {
+      "bytes": 33468,
+      "sha256": "29d9c3bd179a6c2a6ceaf0b29271679f9350f2cf967358fcf5b4eba1266991a1"
+    },
+    "test-qa12-derivation.py": {
+      "bytes": 35739,
+      "sha256": "b0b269777c53e3d2ff7b2163134bbaa098d195d0ef3c63811aab3d82412988e1"
+    },
+    "qa12-command-recipes.sh": {
+      "bytes": 3056,
+      "sha256": "ac0242cf22f3d6791a2debf103ffd70f109bd2d1014237c1476243341de8b53b"
+    },
+    "QA12-PREPARATION.md": {
+      "bytes": 9192,
+      "sha256": "b3e2eaefd23959b911f78f3948de4812794790dd29aa0a9c3a4516b82b8896e9"
+    }
+  },
+  "independent_test_run": {
+    "command": "python3 -B docs/validation/m06-continuation16/test-qa12-derivation.py",
+    "tests": 22,
+    "exit_code": 0,
+    "seconds": 0.098,
+    "result": "PASS"
+  },
+  "recipe_checks": {
+    "bash_syntax": "PASS",
+    "inert_argument_capture_cases": 6,
+    "result": "PASS",
+    "underlying_commands_executed": false
+  },
+  "reviewed_guards": [
+    "Complete qualified source and matching production-image guard with no deltas/exemptions",
+    "Pinned existing lower deriver, squashfs builder, ISO builder and lifecycle sources",
+    "Strict pinned public trust and canonical independent601/602 identities",
+    "No private signing-key argument in derivation; no actual key contents accessed during review",
+    "Full4733-record staging equality and exact fullnewc/bootstrap reproduction checks",
+    "Execute path also requires unchanged compressed root reproduction before any QA descendants",
+    "Only publictrust/base or publictrust+identity/candidate packaged changes; no metadata/path additions",
+    "All candidates independently derive from the same production root; all real kernels preserved",
+    "Actual root and bootstrap readback; baseISO11-file contract and exact payload checksum readback",
+    "Final payload, alias, receipt and ISO rehash against saved identities",
+    "Fresh external outputs forbidden inside repo/source/image/public/tool roots",
+    "Before/after source,image,public,assembly andhost-tool bindings"
+  ],
+  "resolved_findings": [
+    "Added final derivative/receipt rehash and ISO comparison against saved validated payloads so simultaneous artifact substitution cannot leave a stale PASS",
+    "Added selected tool root to protected output ancestry"
+  ],
+  "image_or_guest_executed": false,
+  "actual_signing_key_contents_read": false,
+  "source_files_edited": false,
+  "remaining_gate": "Wait for final qualified engineering12 and explicit image-ready/resource message; actual derivation and BIOS/UEFI signed-update/restore results remain pending."
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "result": "PASS_READ_ONLY_REVIEW",
+  "observed_at": "2026-11-25T15:10:44.784395+00:00",
+  "source_ready_sha256": "470188776d525ff2397b1cb50bb21d4581f867ab58424deeba05f75eac11fb2c",
+  "patch_sha256": "20a1a443657378849b4735fd7391851e5973372a0946755999ac74ef4ef933bc",
+  "files": [
+    {
+      "path": "src/runtime.rs",
+      "before_sha256": "536505477d294bf3e0d7a9f87a288947f17dbae70d74aaaa5ac8a9d63fd94232",
+      "after_sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904",
+      "bytes": 106695
+    },
+    {
+      "path": "src/server.rs",
+      "before_sha256": "82e2370cf77917bd144b38af82c3985177450e1f88d84f1606757117c97435b6",
+      "after_sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d",
+      "bytes": 55257
+    },
+    {
+      "path": "tests/utm_policy_integration.rs",
+      "before_sha256": "2c48b5eab17b9d7a331aeefa7687044e0a88fdda4602cc7c5447f27f61d4d8b2",
+      "after_sha256": "badeb699d3f05bc1023383b80dce90f141d5ebebc2f101dc8d08e7fb2ea63348",
+      "bytes": 28274
+    }
+  ],
+  "checks": [
+    {
+      "name": "Original lock, pending/mutation/UTM/detection guards and audit body are byte-identical except passing the already-locked policy",
+      "result": "PASS"
+    },
+    {
+      "name": "CA callback performs no nested Runtime.snapshot and only uses supplied policy plus lock-free directory accessor",
+      "result": "PASS"
+    },
+    {
+      "name": "Existing administrative callers preserve the original zero-argument API and serialization via delegation",
+      "result": "PASS"
+    },
+    {
+      "name": "Pre-lock UTM check is supplemented by the unchanged serialized disabled-UTM guard",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual authenticated router regression covers saved47-day default, explicit30-day override, retained preference, native-derived certificate validity and public digest",
+      "result": "PASS"
+    },
+    {
+      "name": "Authentication, pending confirmation and enabled-UTM controls reject generation, preserving absent or prior CA as applicable",
+      "result": "PASS"
+    },
+    {
+      "name": "Owned child scenario has75-second request/210-second outer bounds, temporary0700 state, private process group and kill/reap on timeout",
+      "result": "PASS"
+    },
+    {
+      "name": "Tokio blocking-pool shutdown is bounded and nested test output cannot inflate ordinary suite counts",
+      "result": "PASS"
+    }
+  ],
+  "additional_callback_review": "Current server admin_task callbacks, signature reservation, detection closures and assessment installation paths reviewed for immediate Runtime.inner reentry; none found in reviewed source.",
+  "execution": {
+    "cargo": false,
+    "native_engine": false,
+    "guest": false,
+    "tests_executed": 0
+  },
+  "limitations": [
+    "This is source/diff review only, not a passed executable API or full source gate.",
+    "The new regression has not been executed by this reviewer.",
+    "The previous frozen source/DOM deadlock outcome remains retained."
+  ],
+  "no_blocking_findings": true
+}

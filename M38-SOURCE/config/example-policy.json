@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "hostname": "aegis",
+  "interfaces": [
+    {
+      "name": "wan0",
+      "zone": "wan",
+      "addresses": [],
+      "dhcp_client": true
+    },
+    {
+      "name": "lan0",
+      "zone": "lan",
+      "addresses": [
+        "192.168.50.1/24"
+      ],
+      "dhcp_client": false
+    }
+  ],
+  "management": {
+    "interface": "lan0",
+    "networks": [
+      "192.168.50.0/24"
+    ],
+    "https_port": 8443,
+    "ssh_enabled": false
+  },
+  "rules": [
+    {
+      "id": "lan-internet",
+      "name": "LAN to internet",
+      "chain": "forward",
+      "action": "accept",
+      "family": "ip",
+      "source": "192.168.50.0/24",
+      "destination": "",
+      "in_interface": "lan0",
+      "out_interface": "wan0",
+      "protocol": "any",
+      "source_ports": [],
+      "destination_ports": [],
+      "log": false,
+      "enabled": true
+    }
+  ],
+  "nat": [
+    {
+      "id": "wan-masquerade",
+      "kind": "masquerade",
+      "source": "192.168.50.0/24",
+      "destination": "",
+      "in_interface": "",
+      "out_interface": "wan0",
+      "protocol": "any",
+      "destination_port": null,
+      "to_address": "",
+      "to_port": null,
+      "enabled": true
+    }
+  ],
+  "address_lists": [],
+  "raw": [],
+  "mangle": [],
+  "service_ports": [],
+  "ai": {
+    "mode": "observe",
+    "allowed_zones": [
+      "lan"
+    ],
+    "protected_networks": [
+      "192.168.50.1/32"
+    ],
+    "max_duration_seconds": 900,
+    "max_active_actions": 128,
+    "evidence_max_age_seconds": 300,
+    "min_severity": 7,
+    "required_evidence_count": 2
+  },
+  "dns": {
+    "enabled": true,
+    "listen_interfaces": [
+      "lan0"
+    ],
+    "upstream_servers": [
+      "1.1.1.1",
+      "9.9.9.9"
+    ],
+    "local_domain": "home.arpa",
+    "local_records": [
+      {
+        "name": "aegis.home.arpa",
+        "address": "192.168.50.1"
+      }
+    ],
+    "dnssec": false
+  },
+  "dhcp": [
+    {
+      "interface": "lan0",
+      "start": "192.168.50.100",
+      "end": "192.168.50.199",
+      "lease_seconds": 43200,
+      "gateway": "192.168.50.1",
+      "dns_servers": [
+        "192.168.50.1"
+      ]
+    }
+  ],
+  "ips": {
+    "enabled": false,
+    "interfaces": [
+      "lan0"
+    ],
+    "queue_num": 0,
+    "fail_open": false
+  },
+  "dhcpv4_enabled": true,
+  "advanced": {
+    "dhcpv6_enabled": false,
+    "router_advertisements_enabled": false
+  }
+}

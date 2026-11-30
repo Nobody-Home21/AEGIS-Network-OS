@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "kind": "source-kernel-and-full-module-rebuild",
+  "kernel_version": "6.12.117-aegis05",
+  "kernel_source_url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.117.tar.xz",
+  "kernel_source_sha256": "74e99aa5e60e242e0a165fed8cb2ea0d054bf7a401f01861d403d75733456613",
+  "source_patches": [],
+  "base_config_sha256": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2",
+  "configuration_sha256": "db01c08414d443c282476c429d7add201d3f56f12c02664b405f3ce5663fdc5d",
+  "configuration_changes": [
+    {
+      "symbol": "CONFIG_AS_VERSION",
+      "before": "24501",
+      "after": "24400"
+    },
+    {
+      "symbol": "CONFIG_BRIDGE_VLAN_FILTERING",
+      "before": "n",
+      "after": "y"
+    },
+    {
+      "symbol": "CONFIG_CC_HAS_COUNTED_BY",
+      "before": "y",
+      "after": "absent"
+    },
+    {
+      "symbol": "CONFIG_CC_VERSION_TEXT",
+      "before": "\"x86_64-buildroot-linux-gnu-gcc.br_real (Buildroot 2026.08.2) 15.3.0\"",
+      "after": "\"gcc (Debian 14.2.0-19) 14.2.0\""
+    },
+    {
+      "symbol": "CONFIG_GCC_PLUGINS",
+      "before": "n",
+      "after": "absent"
+    },
+    {
+      "symbol": "CONFIG_GCC_VERSION",
+      "before": "150300",
+      "after": "140200"
+    },
+    {
+      "symbol": "CONFIG_LD_VERSION",
+      "before": "24501",
+      "after": "24400"
+    },
+    {
+      "symbol": "CONFIG_LOCALVERSION",
+      "before": "\"\"",
+      "after": "\"-aegis05\""
+    },
+    {
+      "symbol": "CONFIG_NETFILTER_FAMILY_BRIDGE",
+      "before": "absent",
+      "after": "y"
+    },
+    {
+      "symbol": "CONFIG_NFT_BRIDGE_META",
+      "before": "absent",
+      "after": "y"
+    },
+    {
+      "symbol": "CONFIG_NFT_BRIDGE_REJECT",
+      "before": "absent",
+      "after": "n"
+    },
+    {
+      "symbol": "CONFIG_NF_TABLES_BRIDGE",
+      "before": "n",
+      "after": "y"
+    },
+    {
+      "symbol": "CONFIG_RUSTC_HAS_UNNECESSARY_TRANSMUTES",
+      "before": "y",
+      "after": "absent"
+    },
+    {
+      "symbol": "CONFIG_RUSTC_LLVM_VERSION",
+      "before": "220106",
+      "after": "0"
+    },
+    {
+      "symbol": "CONFIG_RUSTC_VERSION",
+      "before": "109701",
+      "after": "0"
+    }
+  ],
+  "kernel_sha256": "28b54c6a7546b0674d1988d141cd05fc59566844bc35492e5bf505d72739b314",
+  "kernel_bytes": 14885888,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "compiler_deviation": {
+    "previous": "Buildroot 2026.08.2 GCC 15.3.0",
+    "current": "Debian host GCC 14.2.0-19",
+    "reason": "Original Buildroot toolchain is not retained; rebuilt kernel and ALL selected loadable modules together under a distinct ABI release."
+  },
+  "builder_sha256": "bf8d6f5d02630a73b34ff9fa890431631a260db8c08876f725e3d36fb4e0c3dc",
+  "source_date_epoch": "1795564800",
+  "build_identity": {
+    "KBUILD_BUILD_USER": "aegis",
+    "KBUILD_BUILD_HOST": "aegis-core-0.5",
+    "KBUILD_BUILD_TIMESTAMP": "Wed Nov 25 00:00:00 UTC 2026",
+    "KBUILD_BUILD_VERSION": "1"
+  },
+  "modules": [
+    {
+      "path": "kernel/drivers/thermal/intel/x86_pkg_temp_thermal.ko",
+      "bytes": 24160,
+      "sha256": "91b8ce7f36101dd43c3d371ca1d88aaeb4616fb0ef1a3ab9fb8059493d21ac94"
+    },
+    {
+      "path": "kernel/fs/efivarfs/efivarfs.ko",
+      "bytes": 51096,
+      "sha256": "1ffa1e24c8ea313f226881c6e6e4ddfbdd0c4f6d571db4bdd1fd259df73a8179"
+    },
+    {
+      "path": "kernel/net/ipv4/netfilter/iptable_nat.ko",
+      "bytes": 12088,
+      "sha256": "35bc2ed30d04bde642b8eb64e276e208b309da00633e598f3b4a0fb7dc5b200d"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_LOG.ko",
+      "bytes": 9440,
+      "sha256": "5adbb5d7fecec59efa967dca5c69c04d87987d19d57843b17c7b76ba68abcac1"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_MASQUERADE.ko",
+      "bytes": 9776,
+      "sha256": "4cc2dd8271aa5123d379f52ed9a53414f5f61493e4d0dc94ff8170a3045eeef8"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_addrtype.ko",
+      "bytes": 13312,
+      "sha256": "332810ac88cbea73414b122a0ea5cad656c2419fe27e2fe3a35787de3c5c09db"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_mark.ko",
+      "bytes": 8568,
+      "sha256": "aaf08a22e723e29332109a6b8433d329b1eb5fc179735b13581e09338cddc7e4"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_nat.ko",
+      "bytes": 14656,
+      "sha256": "21a130c731cdbb2b36a27423e49c2b73b160e97f042edf2d1d5e23451fc2e4e1"
+    },
+    {
+      "path": "modules.alias",
+      "bytes": 528,
+      "sha256": "82f455c048dd421fbe922c66fc351e28dd3c737e54383fc1175dc5d43734e10b"
+    },
+    {
+      "path": "modules.alias.bin",
+      "bytes": 1104,
+      "sha256": "3a8225ca975f9a5a675770816752c60ac5a42d52d29de568681742edc9cdaa65"
+    },
+    {
+      "path": "modules.builtin",
+      "bytes": 13389,
+      "sha256": "a1c424fe0ca932d9b7271217075e1cb1cbb3ee59a4ec79dcb776a253e35284ad"
+    },
+    {
+      "path": "modules.builtin.alias.bin",
+      "bytes": 13494,
+      "sha256": "d02ce615e66a9ced2c156e7e2ad3b30de55cb38e6deaad797e33e996abd60e59"
+    },
+    {
+      "path": "modules.builtin.bin",
+      "bytes": 16524,
+      "sha256": "7bba6a4317d8c48304fc098e56e860825e64571203938ea916923c9534b2b2f0"
+    },
+    {
+      "path": "modules.builtin.modinfo",
+      "bytes": 135894,
+      "sha256": "e964c368d0df57af7c6fb77daf65ba81ce5abfc6fd6c7f6f70fa108376d624f1"
+    },
+    {
+      "path": "modules.dep",
+      "bytes": 301,
+      "sha256": "b113e2e30c27ddd4a09060413a87cfbefe4f172d73e0b1b691f2ca94d2e85bd0"
+    },
+    {
+      "path": "modules.dep.bin",
+      "bytes": 915,
+      "sha256": "0bd3a2b0c46593d33cceddbdb4cf4b0076c6395a53d2b8d98bd39f421e9a9c79"
+    },
+    {
+      "path": "modules.devname",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "modules.order",
+      "bytes": 293,
+      "sha256": "a5c58a0aa6d8d3e45904b2848cc21a01f88c3494c736f4b3d380416c370cdd6e"
+    },
+    {
+      "path": "modules.softdep",
+      "bytes": 89,
+      "sha256": "778c2d3d94892091a4f7324f11ee41d3b2fcaace467bf14a446820bcab6990ff"
+    },
+    {
+      "path": "modules.symbols",
+      "bytes": 49,
+      "sha256": "e1d07394350b0dc9be149c69080c47fb1faf4d88fabb900387b6016e6fff3976"
+    },
+    {
+      "path": "modules.symbols.bin",
+      "bytes": 12,
+      "sha256": "87b6e280f77dbc7f4d6708f6d83aa23dac73185bc345bd7c98e5f619fc78ec37"
+    },
+    {
+      "path": "modules.weakdep",
+      "bytes": 55,
+      "sha256": "a1fffe1059d8150b5d402b3f284f507025a8d4b5881810cb17b3fda8b8ab9304"
+    }
+  ],
+  "all_selected_loadable_modules_rebuilt": true,
+  "old_module_tree_reuse_permitted": false,
+  "runtime_qualified": false,
+  "elapsed_seconds": 438.51,
+  "configuration_validation": {
+    "result": "PASS",
+    "required_symbol_count": 118,
+    "requested_fragment_differences": [],
+    "performed_after_build": true,
+    "validator_sha256": "37d3fa572c96c413ac6b0d0b81b0f2a63bc069ae81349f5564193d4df27446a7",
+    "fragment_sha256": "c073cd9c9ae2b605d895fbba1803ac6a5274042f37b5f36a9c521eb6d9656a0c",
+    "report_sha256": "e2bfced27153ea2dff57fa4e40fbf3096b6459626cfc2057d7520cf41d6886e7"
+  },
+  "host_toolchain_verification": {
+    "schema_version": 1,
+    "purpose": "Verify already-used host kernel compiler bytes against official signed Debian package index; no compiler PATH change",
+    "debian_index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+    "index_inrelease_signature_verified": true,
+    "packages": [
+      {
+        "Package": "binutils-x86-64-linux-gnu",
+        "Version": "2.44-3",
+        "Filename": "pool/main/b/binutils/binutils-x86-64-linux-gnu_2.44-3_amd64.deb",
+        "Size": "1013844",
+        "SHA256": "e6741ce95ff0f7a131c8d9faa3528ccbbc453078bbc62a97da81340ed7462c53"
+      },
+      {
+        "Package": "cpp-14-x86-64-linux-gnu",
+        "Version": "14.2.0-19",
+        "Filename": "pool/main/g/gcc-14/cpp-14-x86-64-linux-gnu_14.2.0-19_amd64.deb",
+        "Size": "11047460",
+        "SHA256": "ef274b5379f5f97fc71619d39ecc84d039d3e184570d207b909c90afaa5d79e0"
+      },
+      {
+        "Package": "gcc-14-x86-64-linux-gnu",
+        "Version": "14.2.0-19",
+        "Filename": "pool/main/g/gcc-14/gcc-14-x86-64-linux-gnu_14.2.0-19_amd64.deb",
+        "Size": "21389968",
+        "SHA256": "a17ef039f1ba482051c3efb5c2c24070002e60dd0bd09fd456ec31481a11b725"
+      },
+      {
+        "Package": "make",
+        "Version": "4.4.1-2",
+        "Filename": "pool/main/m/make-dfsg/make_4.4.1-2_amd64.deb",
+        "Size": "463104",
+        "SHA256": "70a9709e665383b06068ccd423d62ea191b65355f318a25565dbf324b254cec6"
+      }
+    ],
+    "file_comparisons": [
+      {
+        "host_path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "host_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "official_package_file_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "identical": true
+      },
+      {
+        "host_path": "/usr/bin/x86_64-linux-gnu-as",
+        "host_sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9",
+        "official_package_file_sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9",
+        "identical": true
+      },
+      {
+        "host_path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "host_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+        "official_package_file_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+        "identical": true
+      },
+      {
+        "host_path": "/usr/bin/make",
+        "host_sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+        "official_package_file_sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+        "identical": true
+      },
+      {
+        "host_path": "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1",
+        "host_sha256": "02675980109a4a5496cddf67d5286de57942759edc830deaa525e36f9a2a0291",
+        "official_package_file_sha256": "02675980109a4a5496cddf67d5286de57942759edc830deaa525e36f9a2a0291",
+        "identical": true
+      }
+    ],
+    "all_compared_toolchain_bytes_match": true
+  },
+  "host_toolchain_versions": {
+    "gcc": {
+      "version": "gcc (Debian 14.2.0-19) 14.2.0",
+      "executable": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+    },
+    "ld": {
+      "version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "executable": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b"
+    },
+    "as": {
+      "version": "GNU assembler (GNU Binutils for Debian) 2.44",
+      "executable": "/usr/bin/x86_64-linux-gnu-as",
+      "sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9"
+    },
+    "make": {
+      "version": "GNU Make 4.4.1",
+      "executable": "/usr/bin/make",
+      "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7"
+    },
+    "installed_package_versions": []
+  },
+  "build_log_sha256": "688e93a641ffbd8bd1822446e997f13c1ea39861665ac1347e46af1d1f4cfa83",
+  "raw_builder_report_sha256": "fe3bf3a3a58c9814529158a1a0f039e6c1de80c062133984fb60b2e21a808910",
+  "elapsed_seconds_scope": "Successful resumed attempt; same configuration/compiler objects from prerequisite-recovery attempts were retained; this is not the total recovery wall time.",
+  "build_prerequisite_recovery": [
+    "Scoped Bison required an explicit M4 path; resolved before kernel compilation.",
+    "Scoped libssl-dev initially lacked its matching shared libcrypto runtime; restored exact libssl3t64, then resumed the same source/config/compiler build."
+  ],
+  "module_file_count": 8
+}

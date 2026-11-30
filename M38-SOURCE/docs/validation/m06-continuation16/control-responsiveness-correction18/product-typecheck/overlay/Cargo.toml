@@ -1,0 +1,59 @@
+[package]
+name = "aegis-network-os"
+version = "0.6.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Compact autonomous firewall controller and appliance foundation"
+license = "Apache-2.0"
+
+[lib]
+name = "aegis"
+path = "src/lib.rs"
+
+[[bin]]
+name = "aegis"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22.1"
+flate2 = { version = "=1.1.11", default-features = false, features = ["rust_backend"] }
+anyhow = "1"
+axum = "0.8"
+clap = { version = "4", features = ["derive"] }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+hex = "0.4"
+fs2 = "0.4"
+libc = "0.2"
+ipnet = { version = "2", features = ["serde"] }
+rand = "0.9"
+ring = "0.17"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+axum-server = { version = "0.7", features = ["tls-rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pemfile = "2"
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+opt-level = "s"
+
+# Keep local engineering builds bounded on appliance builders.
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false

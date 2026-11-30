@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T12:52:32.859696+00:00",
+  "status": "PASS_COMPLETED_PUBLIC_EVIDENCE_REVIEW",
+  "scope": "Independent exact public-report/log preservation and count/scope verification of core image10 retry4; no new guest, native test or private packet-capture access",
+  "completion_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-candidate10-retry4/COMPLETION-VERIFICATION.json",
+    "bytes": 2870,
+    "sha256": "47089cd122c15b496660b8970277ea32ffe5fb45b6e4c798dc274e39a058b60f"
+  },
+  "parent_report": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-candidate10-retry4/services-topology-results.json",
+    "bytes": 19887,
+    "sha256": "0db99672e02e4d9f87978c7d0ec2f1812d1b5912c83f73e8da6634e7c6206dfa"
+  },
+  "all11_preserved_record_size_and_hash_bindings_match": true,
+  "outer_passed": 63,
+  "five_child_groups": {
+    "outer": 63,
+    "legacy_native_services": 70,
+    "core_network": 69,
+    "core_services": 52,
+    "core_inspection": 32,
+    "core_inspection6": 32
+  },
+  "each_child_success_marker_occurs_once": true,
+  "ipv4_ipv6_markers_distinct": true,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "diagnostic_media_sha256": "62207df7b220d634370b06d3fce5a42ef2b36f0f9e5b1978abab414b7135fd03",
+  "diagnostic_media_scope": "The independently hashed preserved archive/restoration receipt binds the owner's exact30-file extraction to completed parent inputs. This reviewer did not repeat ISO extraction or claim an additional native check.",
+  "limits": [
+    "Diskless engineering BIOS core/HTTP/API/native child validation; installed persistence, firmware lifecycle and full source-userland build remain separate.",
+    "IPv4 andIPv6 isolated child Suricata/NFQUEUE efficacy passed; these child scripts explicitly state production sensor supervision was not tested.",
+    "Core routing, DNS/UDP bridge and filtered-bridge admission observations are separate from physical-LAN DHCP and libslirp UDP-forwarding qualification, which the parent explicitly does not claim.",
+    "Prior failed core attempts, including the actual padded IPv6 EVE representation failure, remain unchanged historical evidence.",
+    "These63 outer and five child suites are outside the20 ignored Rust case inventory and add no counts to frozen source591 or DOM218."
+  ],
+  "private_lan_capture_read_or_copied": false,
+  "new_guest_executed": false
+}

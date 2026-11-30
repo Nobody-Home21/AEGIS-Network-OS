@@ -1,0 +1,40 @@
+Subject: [AEGIS LOCAL PATCH] rtnetlink: apply interface alias within NEWLINK
+
+AEGIS records a unique alias before creating an owned interface. Linux6.12.117
+accepts IFLA_IFALIAS in a creation request but does not install it. Applying a
+second SETLINK would leave a process-interruption window without ownership.
+
+Set the requested alias after the device has registered, while the existing
+RTNL operation remains locked, before configuration and the final ACK. Alias
+allocation/length errors use the existing out_unregister path. This avoids
+allocating alias storage on the early, unregistered free_netdev path.
+
+This is an AEGIS-local behavior patch, not an upstream backport. It does not
+promise that earlier registration notifications already carry the alias.
+Kernel/API atomicity is measured at completed RTM_NEWLINK and subsequent
+RTNL-serialized readback, with the device still down until configured.
+
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -3643,10 +3643,21 @@
+ 	if (err < 0) {
+ 		free_netdev(dev);
+ 		goto out;
+ 	}
+ 
++	/* AEGIS: keep the ownership alias in the same RTM_NEWLINK operation.
++	 * Apply it after registration so an allocation failure follows the
++	 * existing registered-device teardown path, before configuration/ACK.
++	 */
++	if (tb[IFLA_IFALIAS]) {
++		err = dev_set_alias(dev, nla_data(tb[IFLA_IFALIAS]),
++				    nla_len(tb[IFLA_IFALIAS]));
++		if (err < 0)
++			goto out_unregister;
++	}
++
+ 	err = rtnl_configure_link(dev, ifm, portid, nlh);
+ 	if (err < 0)
+ 		goto out_unregister;
+ 	if (link_net) {
+ 		err = dev_change_net_namespace(dev, dest_net, ifname);

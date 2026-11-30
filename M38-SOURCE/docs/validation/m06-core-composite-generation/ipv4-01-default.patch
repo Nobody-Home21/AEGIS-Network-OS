@@ -1,0 +1,19 @@
+--- original/tests/policy-fixtures/01-default.nft
++++ native/ipv4/01-default.nft
+@@ -58,3 +58,16 @@
+     oifname "wan0" ip saddr 192.168.50.0/24 counter masquerade comment "nat:wan-masquerade"
+   }
+ }
++# AEGIS Geo policy v1
++# management-sha256 aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7
++add table inet aegis_geo
++delete table inet aegis_geo
++table inet aegis_geo {
++  comment "aegis:geo:v1"
++}
++# AEGIS queue classification v1
++add table inet aegis_qos
++delete table inet aegis_qos
++table inet aegis_qos {
++  comment "aegis:qos:v1"
++}

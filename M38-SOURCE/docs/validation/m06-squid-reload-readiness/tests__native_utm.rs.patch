@@ -1,0 +1,190 @@
+--- before/tests/native_utm.rs
++++ after/tests/native_utm.rs
+@@ -1333,6 +1333,7 @@
+     operation: aegis::control::Operation,
+     body: Value,
+ ) -> Result<Value> {
++    let operation_name = format!("{operation:?}");
+     let client = aegis::control::Client {
+         socket: "/run/aegis-control/control.sock".into(),
+         expected_uid: 0,
+@@ -1345,13 +1346,28 @@
+             operation,
+             body,
+         })
+-        .await?;
++        .await
++        .with_context(|| format!("protected product {operation_name} request failed"))?;
+     ensure!(
+         response.status == 200,
+-        "protected product operation returned HTTP {}",
++        "protected product {operation_name} returned HTTP {}",
+         response.status
+     );
+     Ok(response.body)
++}
++
++fn proxy_activation(paths: &UtmPaths) -> Result<Value> {
++    let receipt: Value = serde_json::from_slice(&aegis::storage::read_bounded(
++        &paths.run.join("proxy-applied.json"),
++        64 * 1024,
++    )?)?;
++    ensure!(
++        receipt["version"] == 1
++            && receipt["generation"].as_u64().is_some_and(|v| v > 0)
++            && receipt["listener_inode"].as_u64().is_some_and(|v| v > 0),
++        "missing acknowledged native proxy activation"
++    );
++    Ok(receipt)
+ }
+ 
+ async fn product_confirm(credential: &str, response: &Value) -> Result<()> {
+@@ -1513,6 +1529,10 @@
+         "product API activation did not deliver a scanned clean response"
+     );
+     latest(&paths, "clean")?;
++    ensure!(
++        proxy_activation(&paths)?["generation"] == 1,
++        "initial empty containment unexpectedly reloaded the product listener"
++    );
+     println!("PASS protected CA import, enabled UTM policy, explicit confirmation and real LAN proxy traffic");
+     let started = std::time::Instant::now();
+     let restart = tokio::task::spawn_blocking(|| {
+@@ -1607,6 +1627,10 @@
+     ensure!(
+         state["config"]["enabled"] == true,
+         "confirmed UTM policy was not restored"
++    );
++    ensure!(
++        state["status"]["proxy_readiness"]["ready"] == true,
++        "product readiness did not acknowledge the exact owned proxy listener"
+     );
+     aegis::maintenance::probe_management_https(
+         &controller.join("tls/server.crt"),
+@@ -2574,6 +2598,24 @@
+         "actual Squid origin IP metadata was not observed"
+     );
+     println!("PASS TLS interception with trusted enterprise origin and inspection CA");
++    let initial_activation = proxy_activation(&paths)?;
++    for _ in 0..3 {
++        utm::sync_actions(&paths, &[], &[], aegis::runtime::now(), true)?;
++        ensure!(
++            proxy_activation(&paths)? == initial_activation
++                && !utm::reload_recovery_pending(&paths),
++            "unchanged containment replaced the listener acknowledgement"
++        );
++    }
++    let unchanged_client = proxy_client(&config, &paths)?;
++    let (status, body) = fetch(&unchanged_client, trusted.port, "clean").await?;
++    ensure!(
++        status == 200
++            && body == CLEAN
++            && utm::status(&config, &paths, true)["proxy_readiness"]["ready"] == true,
++        "unchanged containment interrupted the acknowledged native proxy listener"
++    );
++    println!("PASS repeated no-op containment preserves listener inode/generation and immediate inspected delivery");
+     {
+         use tokio::io::{AsyncReadExt, AsyncWriteExt};
+         let before = content_scan::evidence_tail(&paths, 256)?.len();
+@@ -2838,16 +2880,81 @@
+         created_at: now,
+         expires_at: now + 60,
+     };
++    let before_reload = proxy_activation(&paths)?;
+     utm::sync_actions(&paths, &[], &[action], now, true)?;
+-    tokio::time::sleep(Duration::from_secs(1)).await;
+     let denied = proxy_client(&config, &paths)?;
++    // A connection refusal cannot count as an acknowledged ACL denial. This
++    // first request after sync must reach the real listener and receive its
++    // HTTP denial; the existing HTTPS containment control follows unchanged.
++    let denied_http = denied
++        .get(format!("http://127.0.0.1:{}/clean", trusted.port))
++        .send()
++        .await?;
++    let denied_status = denied_http.status().as_u16();
++    let denied_body = denied_http.bytes().await?;
++    ensure!(
++        denied_status == 403 && denied_body.len() <= 128 * 1024,
++        "changed containment did not immediately return the native HTTP denial"
++    );
++    blocked(denied_status, &denied_body)?;
+     match fetch(&denied, trusted.port, "clean").await {
+         Ok((status, bytes)) => blocked(status, &bytes)?,
+         Err(_) => {}
+     }
++    let denied_activation = proxy_activation(&paths)?;
++    ensure!(
++        denied_activation["generation"].as_u64()
++            == before_reload["generation"]
++                .as_u64()
++                .and_then(|n| n.checked_add(1))
++            && denied_activation["listener_inode"] != before_reload["listener_inode"]
++            && !utm::reload_recovery_pending(&paths),
++        "changed ACL was not acknowledged by a new owned listener"
++    );
+     utm::sync_actions(&paths, &[], &[], now + 1, true)?;
+-    tokio::time::sleep(Duration::from_secs(1)).await;
+-    println!("PASS native Squid client containment reload and expiry removal");
++    let cleared_client = proxy_client(&config, &paths)?;
++    let (status, body) = fetch(&cleared_client, trusted.port, "clean").await?;
++    ensure!(
++        status == 200 && body == CLEAN,
++        "acknowledged containment removal did not immediately restore inspected delivery"
++    );
++    let cleared_activation = proxy_activation(&paths)?;
++    ensure!(
++        cleared_activation["generation"].as_u64()
++            == denied_activation["generation"]
++                .as_u64()
++                .and_then(|n| n.checked_add(1))
++            && cleared_activation["listener_inode"] != denied_activation["listener_inode"]
++            && !utm::reload_recovery_pending(&paths),
++        "containment removal did not acknowledge its replacement listener"
++    );
++    println!("PASS native Squid changed-ACL listener acknowledgement, immediate denial and immediate inspected reallow");
++
++    // Simulate interruption after durable reload intent but before signaling.
++    // This private diagnostic receipt grants no process authority: recovery
++    // must also validate the original typed config and exact ownership journal.
++    let acl = aegis::storage::read_bounded(&paths.run.join("ai-acls.conf"), 2 * 1024 * 1024)?;
++    let content = aegis::storage::read_bounded(
++        &paths.run.join("ai-content-containment.json"),
++        2 * 1024 * 1024,
++    )?;
++    aegis::storage::atomic_json(
++        &paths.run.join("proxy-reload-pending.json"),
++        &json!({
++            "version":1,
++            "binding":cleared_activation["binding"],
++            "acl_digest":aegis::storage::digest(&acl),
++            "content_digest":aegis::storage::digest(&content),
++            "previous_listener_inode":cleared_activation["listener_inode"],
++            "generation":cleared_activation["generation"].as_u64().and_then(|n|n.checked_add(1)).context("activation generation exhausted")?,
++            "nonce":hex::encode(rand::random::<[u8;32]>())
++        }),
++    )?;
++    ensure!(
++        utm::reload_recovery_pending(&paths)
++            && utm::status(&config, &paths, true)["proxy_readiness"]["ready"] == false,
++        "interrupted reload incorrectly reported an acknowledged listener"
++    );
+     utm::apply(&config, &paths)?;
+     let restarted = proxy_client(&config, &paths)?;
+     let (status, bytes) = fetch(&restarted, trusted.port, "clean").await?;
+@@ -2856,7 +2963,15 @@
+         "restart with existing evidence failed"
+     );
+     latest(&paths, "clean")?;
+-    println!("PASS owned restart with preserved inspection evidence");
++    ensure!(
++        !utm::reload_recovery_pending(&paths)
++            && proxy_activation(&paths)?["binding"]["process"]
++                != cleared_activation["binding"]["process"],
++        "owned restart did not withdraw the interrupted proxy generation"
++    );
++    println!(
++        "PASS interrupted reload owned recovery and restart with preserved inspection evidence"
++    );
+     config.antivirus.enabled = false;
+     config.cache.enabled = true;
+     config.cache.disk_mib = 64;

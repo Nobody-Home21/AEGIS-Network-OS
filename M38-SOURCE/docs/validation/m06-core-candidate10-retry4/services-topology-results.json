@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "profile": "engineering",
+  "inputs": {
+    "iso": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+    "controller": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+    "harness": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd",
+    "vga_helpers": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "console_helpers": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809",
+    "network_helpers": "a134ec1b9e1dedc7871cabc0a041045dacaa9f04972f126e0870d0858b4bc66e",
+    "arp_headers_helper": "c7b567991dd09d8342e6e25f2cba659baa00c4d36e520f752b117e47f503adce",
+    "services_probe_source": "8b022c956571b8308514539c83240338e00ce840f637ae65783c4563f4575ae2",
+    "busybox": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "services-probe": "8a4d18aa590014c462c27d0f54985e5d19f39ccd2a26db2d263eb7e3910feee6",
+    "services-m04-selftest.sh": "b4c71e09d5121c652ac2eb3f8e1a1ecd598103f340640b05a0236dc75d21b4c3",
+    "dns-query-probe": "74e36c16b6607411c224842c13fbe7751b0bd56fab9b0aa6d396eb04317e5c81",
+    "product-dns-peer.sh": "872d858a62e5ab179fa9ec920ece88d6e7050ed892819582b316b1996dcf2ddf",
+    "core-cli-composite-generation.json": "f262287e3b867c3f945750eed194fd61b47e7314ce4f12131f1fdd167b2fc733",
+    "fixtures/07-services-protocols.json": "2f1074ecc8639d5e9f0cbb766fd9ea068d96f76b5aa948d362565078a9beb21e",
+    "fixtures/07-services-protocols.nft": "9c40ce21fb1de33073e7a6eee772c6fd1ff996a1b144f35570d9b4dafad31a27",
+    "fixtures/07-services-protocols.dnsmasq.conf": "e4721662b8573be400c75ec73a1349399571c24890e82758e9f43c75724fb3c4",
+    "fixtures/07-services-protocols.actions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "core-services-probe": "6ec0c09bf8bbd4b0c7101919b8ee3e027aa2117dc3439d7bc6c34bce17e92b1a",
+    "core-m05-network-selftest.sh": "4cb0b49eaec3c0c080c0e360f0161d496ed0494a4830353da6aaafe71010a68e",
+    "core-m05-services-selftest.sh": "f83111c7bd4294723054d7edfcd191e6470a3a6b3c7e6348b712875827c5ff60",
+    "core-m05-inspection-selftest.sh": "60271d90e143e04e949aa235274bb0dc56407aa65e4a08ad07ccd17d3f4af1a3",
+    "fixtures/dns-advanced.json": "c9767cc2945033ff0cb9573d1553c50a1cda2390001d14e03045af8f6fdef80b",
+    "fixtures/dns-client-only.json": "d19b70a0b7930eb3ee238e4b0369a548fd788f6569bc0d2470ff3468db7c551f",
+    "fixtures/dns-lan-only.json": "1edf35e66af33d058a551fdd60b17854ea40d683b772f6595c7cb6ed4103842e",
+    "fixtures/dns-disabled.json": "7bed3fa2d656e46f1190d46ae0675ee7685d95827556322f05b5ce916bfb8c2e",
+    "inspection4/01-default.json": "7255beef97fb2d03c4526bed5f0694e1b61884527451c0035f8a95f82e3f69aa",
+    "inspection4/01-default.nft": "035242ca6ae8812c64b657fd2545f294f81bfb08bb29acbf2185884d281bd2d7",
+    "inspection4/03-features-ips-closed.json": "3df0d219d57fe64e12cdb229ffae139d069431ca93274f4fc9d41a5049f32dad",
+    "inspection4/03-features-ips-closed.nft": "7c05f7c592d6fb2bcedc7da3be1d8e4ac2fafbba96d78bbf43f7708b6e3a3250",
+    "inspection4/04-features-ips-bypass.json": "aa89e555466926e265a400445c6e9c70f5a9546e884c3df8efe9263eac49f76a",
+    "inspection4/04-features-ips-bypass.nft": "fa4d64e14348ba072f5b403b5a97bed1333ee19ac9dfae6a9bd26e983099c0bc",
+    "inspection6/01-default.json": "d0fc318469e22ab6b8da3cabf992719f14b1b10986aaec4cda1e550bd8f834e7",
+    "inspection6/01-default.nft": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c",
+    "inspection6/03-features-ips-closed.json": "685f130ad3e26b85d21c86fefd99b855ab66cce83817aeb97211a09cde86a920",
+    "inspection6/03-features-ips-closed.nft": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957",
+    "inspection6/04-features-ips-bypass.json": "77ae846eccc0b19ba1982efd9755499297b1370bcac2f2a525ebbfead6451161",
+    "inspection6/04-features-ips-bypass.nft": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef",
+    "dns_query_probe_source": "ec1fe231437f51071258a0034725495de80a7f8ae6a43fce77125e9397be0b8e",
+    "core_services_probe_source": "63a3c8fd6806004742448ce16824de728bf3a9d047a14fb9f660493e554eb1d9"
+  },
+  "checks": [
+    {
+      "test": "Default boot visibly reaches local VGA login without a serial console",
+      "result": "PASS"
+    },
+    {
+      "test": "Frozen expected controller serves automatic LAN HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Default WAN cannot establish a management TLS session",
+      "result": "PASS"
+    },
+    {
+      "test": "Diskless runtime reports nonpersistent storage",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA shell observes the exact frozen controller executable",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native network change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native service change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "API-configured LAN DNS record and TTL are served over actual external DNS/TCP",
+      "result": "PASS"
+    },
+    {
+      "test": "Operator route/NAT disable preferences are committed before topology migration",
+      "result": "PASS"
+    },
+    {
+      "test": "Kernel bridge owns the management address and physical LAN is an address-free member",
+      "result": "PASS"
+    },
+    {
+      "test": "Kernel VLAN has the configured tag, parent and IPv4 prefix",
+      "result": "PASS"
+    },
+    {
+      "test": "The exact applied topology transaction has enough confirmation time for the bounded console probe",
+      "result": "PASS"
+    },
+    {
+      "test": "Kernel sysfs confirms AEGIS ownership, valid STP timers and forwarding convergence",
+      "result": "PASS"
+    },
+    {
+      "test": "Custom DHCP pool, reservation and manual DNS scope transfer unchanged to the bridge",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual management and DNS/TCP traffic traverse the configured bridge",
+      "result": "PASS"
+    },
+    {
+      "test": "Disabled generated route/NAT and logging preferences survive the bridge MAC identity change",
+      "result": "PASS"
+    },
+    {
+      "test": "The exact topology transaction retains a bounded window for real product UDP DNS and peer cleanup",
+      "result": "PASS"
+    },
+    {
+      "test": "Real UDP DNS crosses the product LAN bridge with exact record/TTL and diagnostic peer cleanup",
+      "result": "PASS"
+    },
+    {
+      "test": "Reviewed product BusyBox emits exactly one peer ARP and completes within the three-second diagnostic allowance",
+      "result": "PASS"
+    },
+    {
+      "test": "Explicit rollback deletes candidate logical interfaces and restores physical LAN management",
+      "result": "PASS"
+    },
+    {
+      "test": "Product rollback announces the restored physical MAC once and recovers HTTPS without diagnostic repair",
+      "result": "PASS"
+    },
+    {
+      "test": "Rollback restores the exact custom DHCP pool, reservation and manual DNS scope",
+      "result": "PASS"
+    },
+    {
+      "test": "WAN management remains closed through topology apply and rollback",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native network change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "Acquiring an upstream LAN lease suppresses the server while retaining its custom pool",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native network change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "Returning to static LAN restores the retained custom DHCP range and lease options",
+      "result": "PASS"
+    },
+    {
+      "test": "Unconfirmed DNS candidate changes actual service responses",
+      "result": "PASS"
+    },
+    {
+      "test": "Service rollback restores the prior actual DNS response",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native service change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "Explicit server disable clears retained pools and does not resurrect DHCP during restart",
+      "result": "PASS"
+    },
+    {
+      "test": "Native DNS/DHCP/cache/protocol/range/redirect packet assertions pass under this exact kernel",
+      "result": "PASS"
+    },
+    {
+      "test": "Native 802.1Q traffic fails for mismatched tags and passes with matching VLAN37 tags and packet counters",
+      "result": "PASS"
+    },
+    {
+      "test": "Product DNS remains healthy after isolated diagnostic namespaces exit",
+      "result": "PASS"
+    },
+    {
+      "test": "Product WAN management remains closed after native tests",
+      "result": "PASS"
+    },
+    {
+      "test": "Independent protocol-242 route is present before AEGIS reconciliation",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native network change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "API-configured IPv4 and IPv6 routes are installed and exactly observed",
+      "result": "PASS"
+    },
+    {
+      "test": "Unknown route with AEGIS reserved protocol remains externally owned",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native network change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "Removing configured routes removes only exact owned selectors and preserves the foreign route",
+      "result": "PASS"
+    },
+    {
+      "test": "Independent route fixture cleans up its exact selector",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native service change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "S40 starts the dedicated loopback resolver when LAN DNS and DHCP are disabled",
+      "result": "PASS"
+    },
+    {
+      "test": "Dedicated resolver answers a real loopback DNS query and system resolver configuration is explicit",
+      "result": "PASS"
+    },
+    {
+      "test": "Router-only DNS mode returns no DNS response over the physical LAN",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native service change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "LAN-only DNS mode serves the physical LAN after supervised restart",
+      "result": "PASS"
+    },
+    {
+      "test": "LAN-only DNS mode excludes loopback UDP responses and TCP listeners",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native service change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual product bridge verifies explicit VLAN membership, zero ambient PVID and access admission guard",
+      "result": "PASS"
+    },
+    {
+      "test": "Exact product-generated bridge admission artifact is frozen for isolated packet tests",
+      "result": "PASS"
+    },
+    {
+      "test": "Unconfirmed filtered-bridge change restores original addressing and topology",
+      "result": "PASS"
+    },
+    {
+      "test": "Rollback removes the obsolete owned VLAN admission table",
+      "result": "PASS"
+    },
+    {
+      "test": "Core network packet assertions pass under the exact shipped kernel",
+      "result": "PASS"
+    },
+    {
+      "test": "Access-port packet fixture binds to the exact product-generated admission rules",
+      "result": "PASS"
+    },
+    {
+      "test": "Core services packet assertions pass under the exact shipped kernel",
+      "result": "PASS"
+    },
+    {
+      "test": "Core inspection packet assertions pass under the exact shipped kernel",
+      "result": "PASS"
+    },
+    {
+      "test": "IPv4 inspection is explicitly selected and independently recorded",
+      "result": "PASS"
+    },
+    {
+      "test": "Core inspection6 packet assertions pass under the exact shipped kernel",
+      "result": "PASS"
+    },
+    {
+      "test": "The separate IPv6 inspection receipt identifies its actual selected packet family",
+      "result": "PASS"
+    },
+    {
+      "test": "Product shared DNS remains healthy after core packet fixtures",
+      "result": "PASS"
+    },
+    {
+      "test": "WAN management remains closed after core qualification",
+      "result": "PASS"
+    }
+  ],
+  "observations": {
+    "last_network_pending": {
+      "deadline": 1795610971,
+      "id": "network-9859951261793adc",
+      "phase": "applied"
+    },
+    "topology_transaction": {
+      "commit_id": "network-47fb8e474d0ab9fe",
+      "pending_deadline": 1795610721,
+      "staged_deadline": 1795610887,
+      "confirmation_starts_when_ready": true,
+      "applied_deadline": 1795610721,
+      "remaining_seconds_before_console_probe": 119.85,
+      "remaining_scope": "host monotonic allowance from the first applied receipt; the guest deadline remains authoritative"
+    },
+    "topology": {
+      "inventory": [
+        {
+          "addresses": [],
+          "carrier": true,
+          "device_path": "/sys/devices/pci0000:00/0000:00:04.0/virtio1",
+          "id": "52:54:00:12:34:02",
+          "ifindex": 6,
+          "kind": "ethernet",
+          "mac": "52:54:00:12:34:02",
+          "master": "br-probe",
+          "mtu": 1500,
+          "name": "lan0",
+          "operstate": "up",
+          "parent": null,
+          "vlan_id": null
+        },
+        {
+          "addresses": [
+            "192.168.77.10/24"
+          ],
+          "carrier": true,
+          "device_path": "~aegis-logical",
+          "id": "bridge-probe",
+          "ifindex": 14,
+          "kind": "bridge",
+          "mac": "02:ce:31:7a:00:9a",
+          "master": null,
+          "mtu": 1500,
+          "name": "br-probe",
+          "operstate": "up",
+          "parent": null,
+          "vlan_id": null
+        },
+        {
+          "addresses": [
+            "192.168.37.1/24"
+          ],
+          "carrier": true,
+          "device_path": "~aegis-logical",
+          "id": "vlan-probe",
+          "ifindex": 15,
+          "kind": "vlan",
+          "mac": "02:28:1d:d5:6f:39",
+          "master": null,
+          "mtu": 1500,
+          "name": "vlan37",
+          "operstate": "up",
+          "parent": "br-probe",
+          "vlan_id": 37
+        }
+      ],
+      "sysfs": {
+        "bridge_alias": "aegis-managed:bridge-probe",
+        "vlan_alias": "aegis-managed:vlan-probe",
+        "fd": "400",
+        "hello": "100",
+        "age": "600",
+        "stp": "1",
+        "forward": "3"
+      }
+    },
+    "product_udp_dns": {
+      "transport": "guest veth peer through the configured LAN bridge",
+      "server": "192.168.77.10",
+      "client": "192.168.77.250",
+      "record": "m04-runtime.home.arpa",
+      "address": "198.51.100.42",
+      "ttl": 60,
+      "cleanup_confirmed": true
+    },
+    "shipped_arping_c1": {
+      "scope": "temporary peer namespace; announces only its own .250 address",
+      "binary": "/bin/busybox",
+      "binary_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+      "expected_binary_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+      "arguments": [
+        "arping",
+        "-q",
+        "-U",
+        "-c",
+        "1",
+        "-w",
+        "1",
+        "-I",
+        "dnspeer0",
+        "-s",
+        "192.168.77.250",
+        "192.168.77.250"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.03,
+      "completion_allowance_seconds": 3.0,
+      "timing_scope": "one-second applet deadline plus two seconds for emulated execution; no performance qualification",
+      "frames": [
+        {
+          "packet_index": 1050,
+          "capture_seconds": 1795628646.417578,
+          "destination_mac": "ff:ff:ff:ff:ff:ff",
+          "source_mac": "9a:b6:06:7c:16:43",
+          "vlan": null,
+          "operation": 1,
+          "sender_mac": "9a:b6:06:7c:16:43",
+          "sender_ip": "192.168.77.250",
+          "target_mac": "ff:ff:ff:ff:ff:ff",
+          "target_ip": "192.168.77.250"
+        }
+      ],
+      "appliance_address_announced_by_diagnostic": false
+    },
+    "product_rollback_arp": {
+      "after_packet": 1064,
+      "restored_mac": "52:54:00:12:34:02",
+      "address": "192.168.77.10",
+      "frames": [
+        {
+          "packet_index": 1137,
+          "capture_seconds": 1795628658.081007,
+          "destination_mac": "ff:ff:ff:ff:ff:ff",
+          "source_mac": "52:54:00:12:34:02",
+          "vlan": null,
+          "operation": 1,
+          "sender_mac": "52:54:00:12:34:02",
+          "sender_ip": "192.168.77.10",
+          "target_mac": "ff:ff:ff:ff:ff:ff",
+          "target_ip": "192.168.77.10"
+        }
+      ],
+      "external_https_recovered": true,
+      "diagnostic_repair_performed": false
+    },
+    "native_exit_status": 0,
+    "native_passed_assertions": 70,
+    "native_log": "native-services.log",
+    "native_checks": 70,
+    "core_product_bridge_rules_sha256": "05c58e8762454841f3a7063bf93aa3712554799ced6f3e2794bbd23096193214",
+    "core_admission_source_hash_matched": true,
+    "core_network": {
+      "exit": 0,
+      "passed_assertions": 69,
+      "log": "core-network.log"
+    },
+    "core_services": {
+      "exit": 0,
+      "passed_assertions": 52,
+      "log": "core-services.log"
+    },
+    "core_inspection": {
+      "exit": 0,
+      "passed_assertions": 32,
+      "log": "core-inspection.log"
+    },
+    "core_inspection6": {
+      "exit": 0,
+      "passed_assertions": 32,
+      "log": "core-inspection6.log"
+    },
+    "isolated_suricata_nfqueue_exercised": true,
+    "inspection_scope": "Shipped controller compiler, kernel and Suricata in a pristine child namespace, using separate harmless fixed IPv4 and IPv6 HTTP packet cases. Does not qualify product sensor UID, supervision, broad detection efficacy or performance."
+  },
+  "core_checks_enabled": true,
+  "expected_version": "0.6.0",
+  "serial_device": false,
+  "writable_disk": false,
+  "startup_keyboard_input": false,
+  "host_network_changes": false,
+  "failure": null,
+  "phase": "Running isolated core packet qualification: inspection6",
+  "suricata_nfqueue_exercised": true,
+  "logical_rename_exercised": false,
+  "automatic_deadline_rollback_exercised": false,
+  "topology_cold_boot_exercised": false,
+  "external_product_dns_transport": "tcp",
+  "product_dhcp_physical_lan_wire_exercised": false,
+  "isolated_namespace_native_fixture_passed": true,
+  "product_dns_udp_bridge_exercised": true,
+  "passive_lan_capture": {
+    "raw_capture_public": false,
+    "guest_corrective_announcement": false,
+    "comparison_clock": "packet sequence; no cross-clock wall-time comparison",
+    "headers_file": "arp-headers.json",
+    "headers_sha256": "58a9f7d7ecf0c20ab271dd548d4a14bddccc91991b7e7757d3f773491c35ecc0",
+    "complete_packets": 5690,
+    "payloads_included": false
+  },
+  "emulator": {
+    "accelerator": "tcg",
+    "virtual_cpus": 2,
+    "thread_mode": "default",
+    "cpu_model": "max",
+    "memory_mib": 4096
+  },
+  "host_forwarded_udp_qualified": false,
+  "host_forwarded_udp_note": "Earlier frozen-image diagnostics returned correct guest-local DNS but timed out through libslirp UDP forwarding; preserved separately as a transport limitation.",
+  "product_sensor_supervision_exercised": false,
+  "core_qualified": true,
+  "completed": true,
+  "inputs_unchanged": true,
+  "success": true,
+  "passed": 63,
+  "scope": "Exact BIOS ISO; real HTTPS service/topology transactions, external DNS/TCP and product DNS/UDP through a temporary client on the configured LAN bridge; separate dnsmasq/nftables packet assertions in an isolated guest namespace; passive product rollback ARP and shipped one-frame ARP in the temporary peer. No diagnostic announcement repairs the appliance address. Suricata/NFQUEUE efficacy, hardware, throughput, logical rename, deadline-triggered rollback and cold-boot persistence are separate gates. Core extension: product route ownership, resolver process and packet bindings, filtered bridge apply/rollback; isolated DNS/DHCP option wire checks and Linux topology with exact product-generated access admission rules."
+}

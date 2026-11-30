@@ -1,0 +1,48 @@
+{
+  "result": "STALE_REVISION_FIXTURE_RACE_CONFIRMED",
+  "recorded_at_utc": "2026-11-25T18:04:56.137289+00:00",
+  "original_frozen_gate": "../dom-current/RESULTS.json",
+  "original_frozen_gate_result": "FAIL",
+  "original_frozen_gate_passed_assertions": 235,
+  "original_gate_modified": false,
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "frozen_manifest_sha256": "861219817bdc88cb2bee5e8f48b2f885c21cf58415a6b2f9d4ba4d7af54890b5",
+  "frozen_source_inputs_unchanged": 345,
+  "frozen_test_modified": false,
+  "product_code_modified": false,
+  "diagnostic_runs": [
+    {
+      "mode": "original_wait",
+      "exit_code": 1,
+      "passed_assertions": 71,
+      "failure": "Error: Timed out: Trusted source saved; last API error: PUT /api/detection/sources: 422 {\"error\":\"detection revision changed; refresh before saving\"}\n    at waitFor (/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/browser-smoke-dom.cjs:57:9)\n    at async /workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/browser-smoke-dom.cjs:623:3",
+      "javascript_errors": [],
+      "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+      "diagnostic_only": true
+    },
+    {
+      "mode": "rendered_revision_barrier",
+      "exit_code": 0,
+      "passed_assertions": 106,
+      "failure": null,
+      "javascript_errors": [],
+      "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+      "diagnostic_only": true
+    }
+  ],
+  "cause": "The test polls server-side rollback completion, then an already-true DOM predicate allows a new source mutation before the UI asynchronous refresh reaches the new detection revision. The API correctly refuses stale revision 5 after committing revision 6.",
+  "minimal_fix": "Keep the direct post-rollback detection observation, and wait until the rendered Rules revision equals its revision before opening the next mutation form. Do not retry mutations or alter server concurrency checks.",
+  "patch": {
+    "path": "APPLY-AFTER-FREEZE16.patch",
+    "applied": false,
+    "before_sha256": "deeae0455da81d4faa4a82b3a804281478596be4f72d27b70cfb94cc5ed4dbf3",
+    "proposed_sha256": "fc4ff3906d625c226ba9b795601786d162bccfa2123a74281281f1bc7147321f",
+    "sha256": "76e4f618fa0f88556c04aa71112b166764295bc10939fd17ac72e2384ecb7f44"
+  },
+  "limits": [
+    "Latency probes deliberately delay UI GET delivery and are diagnostic fixtures.",
+    "The successful transformed test is not an original-frozen-suite pass.",
+    "Final source qualification and bound DOM run must be repeated after the authorized test-only patch and new freeze.",
+    "No browser pixels, CSP enforcement, host packet enforcement or guest execution is established."
+  ]
+}

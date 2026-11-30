@@ -1,0 +1,154 @@
+diff --git a/tests/security-m06-dom.cjs b/tests/security-m06-dom.cjs
+index 2a817e4..ee410fa 100644
+--- a/tests/security-m06-dom.cjs
++++ b/tests/security-m06-dom.cjs
+@@ -8,9 +8,64 @@ const work=fs.mkdtempSync(path.join(os.tmpdir(),'aegis-m06-ui-'));
+ const out=process.env.AEGIS_UI_REPORT_DIR||path.join(root,'docs/validation/m06-security-dom');fs.mkdirSync(out,{recursive:true});
+ const checks=[],errors=[];let service,dom,base,token;
+ const delay=ms=>new Promise(r=>setTimeout(r,ms));
+-function check(ok,name){if(!ok)throw new Error(name);checks.push({name,result:'PASS'});}
++function check(ok,name,scope='actual_controller_workflow'){if(!ok)throw new Error(name);checks.push({name,result:'PASS',scope});}
+ async function until(fn,message){for(let n=0;n<240;n++){if(await fn())return;if(errors.length)throw new Error(errors.join('; '));await delay(30);}throw new Error(`${message}: ${dom?.window.document.querySelector('#toast')?.textContent||''}`);}
+ async function api(route,method='GET',body){for(let attempt=0;attempt<20;attempt++){const r=await fetch(base+'/api'+route,{method,headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const v=await r.json();if(r.ok)return v;if(method==='GET'&&route==='/network'&&r.status===422&&v.error==='network settings are busy; retry'){await delay(30);continue;}throw new Error(`${route}: ${JSON.stringify(v)}`);}throw new Error(`${route}: read-only status remained busy beyond the polling budget`);}
++// The live-only states below are injected into a detached renderer using the
++// shipped module and the application's own helpers. They verify presentation,
++// not native processes, sockets, kernel ownership, or protocol exchanges.
++async function checkNativeServiceRendering(factory,context,policy,services,document){
++ const scope='injected_native_observation_rendering',verify=(ok,name)=>check(ok,name,scope);
++ const p=structuredClone(policy),core=structuredClone(services);
++ p.advanced.wireguard=[{name:'wg-status',enabled:true}];
++ p.advanced.tunnels=[{name:'gre-status',kind:'gre',enabled:true}];
++ p.advanced.vrfs=[{name:'vrf-status',enabled:true}];
++ const state={snapshot:{policy:p},services:core,status:{live_enforcement:false},page:'services',token:'detached-status-fixture'};
++ const native={live:false,services:[],interfaces:[]};
++ const workspace=factory({...context,state,api:async route=>{
++   if(route==='/advanced')return native;
++   if(route==='/utm')return {status:{services:[]}};
++   if(route==='/ssh')return {service:{state:'not_observed'}};
++   throw new Error(`Unexpected detached status request: ${route}`);
++ }});
++ const panel=document.createElement('section');
++ const render=async()=>{await workspace.load();panel.innerHTML=workspace.pages.services();};
++ const row=id=>{const found=panel.querySelector(`[data-observed-service="${id}"]`);if(!found)throw new Error(`Missing detached service row: ${id}`);return found;};
++ const cells=id=>[...row(id).querySelectorAll('td')].map(cell=>cell.textContent.trim());
++ const ids=['kernel-wireguard-0','kernel-tunnels-0','kernel-vrfs-0'];
++ await render();
++ verify(ids.every(id=>cells(id)[1]==='Yes'&&cells(id)[2]==='Yes'&&cells(id)[3]==='not observed'&&!row(id).querySelector('.badge.good')),'Configured enabled kernel services stay visible without invented lab observations');
++ state.status.live_enforcement=true;native.live=true;
++ p.advanced.time={enabled:true,servers:[{host:'time.example',nts:true}]};native.services=[{id:'chrony',state:'running',installed:true,pid:4321}];
++ native.interfaces=[{name:'wg-status',kind:'wireguard',present:true,owned:true},{name:'gre-status',kind:'gre',present:false,owned:false},{name:'vrf-status',kind:'vrf',present:true,owned:false}];
++ await render();
++ verify(cells(ids[0])[3]==='present'&&!row(ids[0]).querySelector('.badge.good')&&cells(ids[0])[4].includes('handshakes'),'Owned interface presence does not claim a running VPN or successful traffic');
++ verify(cells(ids[1])[3]==='not present','Missing enabled kernel interfaces remain visible as not present');
++ verify(cells(ids[2])[3]==='ownership conflict'&&Boolean(row(ids[2]).querySelector('.badge.bad')),'A same-named unowned interface is a visible ownership conflict');
++ const inventoryIds=[...panel.querySelectorAll('[data-observed-service]')].map(item=>item.dataset.observedService);
++ verify(inventoryIds.length===new Set(inventoryIds).size&&ids.every(id=>inventoryIds.includes(id))&&cells('chrony')[3]==='running','Kernel entries coexist with configured process rows without identifier collisions');
++ delete native.interfaces[0].owned;await render();
++ verify(cells(ids[0])[3]==='unknown','Incomplete kernel ownership observations remain unknown');
++ delete native.interfaces[0].kind;await render();
++ verify(cells(ids[0])[3]==='unknown','Missing interface kind is unknown rather than an invented ownership conflict');
++ native.interfaces[0]={name:'wg-status',kind:'gre',present:true,owned:true};await render();
++ verify(cells(ids[0])[3]==='ownership conflict','An unexpected interface kind cannot satisfy the configured kernel service');
++ p.dns.enabled=false;
++ for(const key of ['dns_service','dhcpv4','dhcpv6','dhcpv4_relay','dhcpv6_relay'])core[key]={...core[key],configured:true,enabled:false,state:'disabled',unexpected_listener:true,process_listener_present:true,detail:'Configuration retained.'};
++ await render();
++ verify(['dns','dhcpv4','dhcpv6','dhcpv4_relay','dhcpv6_relay'].every(id=>cells(id)[1]==='Yes'&&cells(id)[2]==='No'&&cells(id)[3]==='unexpected listener'&&row(id).querySelector('.badge.bad')&&cells(id)[4].includes('conflicts')),'Disabled DNS and DHCP-family listeners remain visible as conflicts in the unified inventory');
++ core.dhcpv4.unexpected_listener=false;await render();
++ verify(cells('dhcpv4')[3]==='disabled'&&!row('dhcpv4').querySelector('.badge.bad'),'A shared relay socket does not invent a disabled local DHCP server conflict');
++ p.advanced.tunnels[0].enabled=false;native.interfaces=native.interfaces.filter(item=>item.name!=='gre-status');await render();
++ verify(cells(ids[1])[1]==='Yes'&&cells(ids[1])[2]==='No'&&cells(ids[1])[3]==='disabled','Disabled kernel entries retain a separate configured row alongside enabled entries');
++ p.advanced.wireguard.push({name:'wg-retained',enabled:false});p.advanced.ipv6=[{interface:'lan-retained',mode:'stateful',enabled:true}];p.advanced.dhcpv6_enabled=false;core.dhcpv6.unexpected_listener=false;await render();
++ verify(cells('kernel-wireguard-1')[1]==='Yes'&&cells('kernel-wireguard-1')[2]==='No'&&cells('dhcpv6')[1]==='Yes'&&cells('dhcpv6')[2]==='No'&&cells('dhcpv6')[3]==='disabled'&&p.advanced.ipv6[0].enabled,'Disabled activation retains child configuration in the service inventory');
++ p.advanced.wireguard.push({name:'wg-status',enabled:false});await render();
++ const retainedIds=[...panel.querySelectorAll('[data-observed-service]')].map(item=>item.dataset.observedService);
++ verify(retainedIds.length===new Set(retainedIds).size&&cells('kernel-wireguard-2')[3]==='disabled','A retained disabled duplicate name has its own row and cannot borrow active sibling state');
++ native.live=false;delete native.interfaces;await render();
++ verify([ids[0],ids[2]].every(id=>cells(id)[3]==='unknown'),'Unavailable live kernel observations retain enabled entries with unknown status');
++}
+ (async()=>{
+  const initialized=spawnSync(binary,['init','--state-dir',work],{encoding:'utf8'});if(initialized.status)throw new Error(initialized.stderr);token=fs.readFileSync(path.join(work,'token'),'utf8').trim();
+  const listener=http.createServer();await new Promise(r=>listener.listen(0,'127.0.0.1',r));const port=listener.address().port;await new Promise(r=>listener.close(r));base=`http://127.0.0.1:${port}`;
+@@ -19,7 +74,8 @@ async function api(route,method='GET',body){for(let attempt=0;attempt<20;attempt
+  const [html,script,security]=await Promise.all(['','/app.js','/security-ui.js'].map(async route=>(await fetch(base+route)).text()));
+  const virtualConsole=new VirtualConsole();virtualConsole.on('jsdomError',e=>errors.push(e.message));dom=new JSDOM(html,{url:base,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole});
+  const w=dom.window,d=w.document;w.structuredClone=structuredClone;w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.fetch=(url,options)=>fetch(new URL(url,base),options);w.setInterval=()=>1;w.matchMedia=()=>({matches:false});
+- w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'));};w.eval(security);w.eval(script);
++ w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'));};w.eval(security);
++ const securityFactory=w.createSecurityWorkspace;let securityContext;w.createSecurityWorkspace=context=>{securityContext=context;return securityFactory(context);};w.eval(script);
+  const one=selector=>{const e=d.querySelector(selector);if(!e)throw new Error(`Missing ${selector}`);return e;};
+  const click=s=>one(s).click(),fill=(s,v)=>{one(s).value=String(v);one(s).dispatchEvent(new w.Event('input',{bubbles:true}));one(s).dispatchEvent(new w.Event('change',{bubbles:true}));};
+  const tick=(s,v=true)=>{one(s).checked=v;one(s).dispatchEvent(new w.Event('change',{bubbles:true}));};const submit=s=>one(s).dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+@@ -29,6 +85,7 @@ async function api(route,method='GET',body){for(let attempt=0;attempt<20;attempt
+  fill('#password','aegis');submit('#login-form');await until(()=>!one('#app').hidden&&text().includes('System dashboard'),'Login');
+  const initial=(await api('/snapshot')).policy,wan=initial.interfaces.find(i=>i.zone==='wan'),lan=initial.interfaces.find(i=>i.zone==='lan');
+  check(Boolean(w.createSecurityWorkspace),'Security module is loaded by the actual server');
++ await checkNativeServiceRendering(securityFactory,securityContext,initial,await api('/services'),d);
+  nav('geo');await until(()=>text().includes('No database selected'),'Geo status');check(text().includes('All countries are allowed by default'),'Default country policy is explicitly allow');
+  click('[data-action="geo-upload"]');const csv='"16777216","16777471","US","United States"\n"16777472","16777727","GB","United Kingdom"\n"16777728","16777983","FR","France"\n';
+  const file=new File([csv],'operator-selected-country-file.csv',{type:'text/csv'});Object.defineProperty(one('#geo-upload-form [name="file"]'),'files',{value:[file],configurable:true});submit('#geo-upload-form');
+@@ -114,5 +171,5 @@ click('[data-action="utm-ca-generate"]');await until(()=>d.querySelector('#utm-c
+  check((await api('/providers/credentials')).credential_revision===4&&one('#provider-credential-form [name="value"]').value==='','Conflicting edit cannot overwrite a newer value and clears the entered password');one('#modal').close();
+  nav('learning');check(text().includes('pattern')&&text().includes('feedback'),'Learning page exposes persistent pattern feedback');
+  check(errors.length===0,'No JavaScript runtime errors');
+- fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({binary_sha256:require('node:crypto').createHash('sha256').update(fs.readFileSync(binary)).digest('hex'),checks,errors,scope:'Actual local controller HTTP API and shipped JavaScript; lab enforcement',limitations:['No rendered pixels or responsive geometry','No actual browser CSP execution','Native dialog methods shimmed','Native network enforcement tested separately']},null,2));console.log(JSON.stringify({passed:checks.length,report:path.join(out,'results.json')}));
++ fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({binary_sha256:require('node:crypto').createHash('sha256').update(fs.readFileSync(binary)).digest('hex'),checks,errors,scope:'Actual local controller HTTP API and shipped JavaScript; lab enforcement; separately labeled injected native-status rendering checks',limitations:['No rendered pixels or responsive geometry','No actual browser CSP execution','Native dialog methods shimmed','Injected native observations verify rendering only','Native network enforcement tested separately']},null,2));console.log(JSON.stringify({passed:checks.length,report:path.join(out,'results.json')}));
+ })().catch(error=>{console.error(error.stack);if(dom)fs.writeFileSync(path.join(out,'failure.txt'),dom.window.document.body.textContent);fs.writeFileSync(path.join(out,'failure-results.json'),JSON.stringify({checks,errors},null,2));process.exitCode=1;}).finally(()=>{if(dom)dom.window.close();if(service)service.kill('SIGTERM');setTimeout(()=>process.exit(process.exitCode||0),100);});
+diff --git a/web/security-ui.js b/web/security-ui.js
+index 41fdb06..0a5e415 100644
+--- a/web/security-ui.js
++++ b/web/security-ui.js
+@@ -107,7 +107,12 @@ window.createSecurityWorkspace = function (ctx) {
+   }
+   const advancedNames={time:'Authenticated time service',dhcp_relay:'DHCP relay',ipv6:'IPv6 RA and DHCPv6',prefix_delegation:'IPv6 prefix delegation',wireguard:'WireGuard VPNs',tunnels:'GRE, IPIP, SIT and VXLAN tunnels',vrfs:'Virtual routing instances',routing:'BGP and OSPF routing',ha:'High availability',logging:'Remote audit logging'};
+   function observedServiceTable(rows){
+-    return rows.length?table(['Service','Configured','Enabled','Observed state','PID / detail'],rows.map(row=>`<tr data-observed-service="${esc(row.id||row.label)}"><td>${esc(row.label||row.id)}</td><td>${esc(row.configured===true?'Yes':row.configured===false?'No':row.configured??'Unknown')}</td><td>${esc(row.enabled===true?'Yes':row.enabled===false?'No':row.enabled??'Unknown')}</td><td>${badge(row.state||'unknown',row.state==='running'?'good':'neutral')}</td><td>${esc(row.pid??'—')}<small>${esc(row.detail||'')}</small></td></tr>`)):empty('No service observations','Refresh to obtain current service state.');
++    return rows.length?table(['Service','Configured','Enabled','Observed state','PID / detail'],rows.map(row=>{
++      const state=row.unexpected_listener===true?'unexpected_listener':row.state||'unknown';
++      const detail=row.unexpected_listener===true?`An observed protocol listener conflicts with this service's saved activation state. ${row.detail||''}`:row.detail||'';
++      const tone=['unexpected_listener','unexpected_running','ownership_conflict'].includes(state)?'bad':state==='running'?'good':'neutral';
++      return `<tr data-observed-service="${esc(row.id||row.label)}"><td>${esc(row.label||row.id)}</td><td>${esc(row.configured===true?'Yes':row.configured===false?'No':row.configured??'Unknown')}</td><td>${esc(row.enabled===true?'Yes':row.enabled===false?'No':row.enabled??'Unknown')}</td><td>${badge(state,tone)}</td><td>${esc(row.pid??'—')}<small>${esc(detail)}</small></td></tr>`;
++    })):empty('No service observations','Refresh to obtain current service state.');
+   }
+   function optionalConfigured(key,value){
+     if(Array.isArray(value))return value.length>0;
+@@ -130,13 +135,13 @@ window.createSecurityWorkspace = function (ctx) {
+   }
+   function servicesPage(){
+     const policy=state.snapshot.policy,core=state.services||{},live=state.status.live_enforcement,utm=data.utm?.status,advanced=data.advanced,rows=[];
+-    const add=(id,label,configured,enabled,observed,detail='')=>rows.push({id,label,configured,enabled,state:!enabled?(observed?.unexpected?'unexpected_running':'disabled'):observed?.state||(live?'unknown':'not_observed'),pid:observed?.pid,detail:observed?.detail||observed?.reason||detail});
++    const add=(id,label,configured,enabled,observed,detail='')=>rows.push({id,label,configured,enabled,state:!enabled?(observed?.unexpected?'unexpected_running':'disabled'):observed?.state||(live?'unknown':'not_observed'),unexpected_listener:observed?.unexpected_listener===true,pid:observed?.pid,detail:observed?.detail||observed?.reason||detail});
+     add('management','Management console/API',true,true,{state:'running'},'This authenticated management request completed.');
+     add('management-ssh','SSH management',policy.management.ssh.authorized_keys.length>0||policy.management.ssh.password_authentication,policy.management.ssh_enabled,data.ssh?.service,'Awaiting the SSH-specific owned listener observation.');
+     add('dns','LAN DNS server',core.dns_service?.configured??policy.dns.listen_interfaces.length>0,policy.dns.enabled,core.dns_service,'Awaiting the DNS-specific listener observation.');
+     add('system_dns','Router DNS resolver',true,policy.dns.client_enabled??policy.dns.enabled,core.system_dns);
+     for(const [id,label] of [['dhcpv4','DHCPv4 server'],['dhcpv6','DHCPv6 server'],['router_advertisements','IPv6 router advertisements'],['dhcpv4_relay','DHCPv4 relay'],['dhcpv6_relay','DHCPv6 relay']]){
+-      const value=core[id];rows.push({id,label,configured:value?.configured??'Unknown',enabled:value?.enabled??'Unknown',state:value?.state||'unknown',pid:value?.pid,detail:value?.detail||'Awaiting family-specific observation.'});
++      const value=core[id];rows.push({id,label,configured:value?.configured??'Unknown',enabled:value?.enabled??'Unknown',state:value?.state||'unknown',unexpected_listener:value?.unexpected_listener===true,pid:value?.pid,detail:value?.detail||'Awaiting family-specific observation.'});
+     }
+     add('suricata','Suricata IDS / IPS',policy.ips.interfaces.length>0,policy.ips.enabled,state.detection?.sensor?{...state.detection.sensor,state:state.detection.sensor.status}:null,'Routed inspection; review sensor counters and rule acknowledgement.');
+     const c=policy.utm;
+@@ -147,8 +152,24 @@ window.createSecurityWorkspace = function (ctx) {
+       add(id,label,true,Boolean(enabled),observed,id==='freshclam'?`${c.antivirus.update_checks_per_day??12} checks/day configured; manual updates remain separate.`:'Exact owned native process observation.');
+     }
+     for(const row of advanced?.services||[])if(row.id!=='management-ssh')rows.push({...row,label:row.id,configured:true,enabled:true,detail:'Owned process state; protocol and peer health require their own observations.'});
++    const kernelGroups={wireguard:'WireGuard',tunnels:'Tunnel',vrfs:'VRF'};
++    for(const [key,label] of Object.entries(kernelGroups))for(const [index,entry] of (policy.advanced[key]||[]).entries()){
++      const enabled=entry.enabled!==false,kind=key==='wireguard'?'wireguard':key==='vrfs'?'vrf':entry.kind;
++      const observed=enabled&&live&&advanced?.live===true?advanced.interfaces?.find(row=>row.name===entry.name):null;
++      let state,detail;
++      if(!enabled){state='disabled';detail='Configuration is retained; this interface entry is disabled.';}
++      else if(!live){state='not_observed';detail='Lab mode does not inspect kernel interfaces.';}
++      else if(!observed||observed.kind!==kind||typeof observed.present!=='boolean'||typeof observed.owned!=='boolean'||(!observed.present&&observed.owned)){
++        state=observed&&typeof observed.kind==='string'&&observed.kind!==kind?'ownership_conflict':'unknown';detail='A matching kernel interface and its ownership could not be established.';
++      }
++      else if(!observed.present){state='not_present';detail='The configured kernel interface was not observed.';}
++      else if(!observed.owned){state='ownership_conflict';detail='An interface with this name exists, but AEGIS ownership was not established.';}
++      else{state='present';detail='Owned kernel interface present. Link readiness, VPN handshakes and traffic delivery require separate observations.';}
++      rows.push({id:`kernel-${key}-${index}`,label:`${label} · ${entry.name}`,configured:true,enabled,state,detail});
++    }
+     for(const [key,label] of Object.entries(advancedNames)){
+       const config=policy.advanced[key],enabled=Array.isArray(config)?config.some(row=>row.enabled!==false):Boolean(config?.enabled);
++      if(Object.hasOwn(kernelGroups,key)&&config.length)continue;
+       if(!enabled)rows.push({id:'optional-'+key,label,configured:optionalConfigured(key,config),enabled:false,state:'disabled',detail:'Enable after configuration; saved settings are retained.'});
+     }
+     return heading('Service status','Saved configuration, enable switches, and observed runtime state are separate. Optional services remain on demand.',`<button data-action="navigate" data-page="advanced">Configure optional services</button>`)+`<section class="panel">${observedServiceTable(rows)}<p class="notice">Lab mode does not inspect host daemons or listeners. Firewall, country access, and QoS are kernel policy features with their own configuration pages. No process-running badge certifies every protocol or peer.</p></section>`;

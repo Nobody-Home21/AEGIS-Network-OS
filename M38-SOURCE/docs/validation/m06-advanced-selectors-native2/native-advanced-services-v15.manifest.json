@@ -1,0 +1,210 @@
+{
+  "fixture": "native-advanced-services-v15",
+  "binary": {
+    "path": "/tmp/aegis-advanced-services-native/native-advanced-services-v15",
+    "bytes": 14532976,
+    "sha256": "8c79b234a3268cb7477d84433977ac8d7d2b3c74154bedff19b7739da9a2d579"
+  },
+  "native_execution": "not_run_at_manifest_creation",
+  "scope": "Diagnostic Kea2.6.3 subnet6 interface binding for direct link-local PD client; product and all success assertions unchanged from current source",
+  "source_inputs": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+    },
+    {
+      "path": "src/adaptive.rs",
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+    },
+    {
+      "path": "src/advanced.rs",
+      "sha256": "227e21e7cd7c867d7f5e6be1dd9b98377f21a57dee0735ea5c6e67945e1ccb09"
+    },
+    {
+      "path": "src/ai.rs",
+      "sha256": "bdf057046f56a85ffb1ec4701db5b410a9393bf79e4e39c98659a4bd8584eb73"
+    },
+    {
+      "path": "src/appliance_status.rs",
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+    },
+    {
+      "path": "src/archive_inspect.rs",
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+    },
+    {
+      "path": "src/archive_inspect_tests.rs",
+      "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302"
+    },
+    {
+      "path": "src/assessment.rs",
+      "sha256": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16"
+    },
+    {
+      "path": "src/auth.rs",
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+    },
+    {
+      "path": "src/backup.rs",
+      "sha256": "6abed6f71ba3598e856c5d7efffeb98aeccb15ec26d6a3f8d61b442c83c80448"
+    },
+    {
+      "path": "src/bridge_vlan.rs",
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+    },
+    {
+      "path": "src/content_scan.rs",
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+    },
+    {
+      "path": "src/control.rs",
+      "sha256": "4e25f00cb45e97b0e80b3c33f04500cc895a5154ab3e0bb93046084a37e4f287"
+    },
+    {
+      "path": "src/dashboard.rs",
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+    },
+    {
+      "path": "src/detection.rs",
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+    },
+    {
+      "path": "src/extensions.rs",
+      "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+    },
+    {
+      "path": "src/frontend.rs",
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+    },
+    {
+      "path": "src/geo.rs",
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+    },
+    {
+      "path": "src/granular_firewall.rs",
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "4bc52b103776631ec6b61db634a48a24158773f64693f23fcf72ff5b8a78c010"
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034"
+    },
+    {
+      "path": "src/maintenance.rs",
+      "sha256": "00a9771ba1f5d8f538ecff3ba75c282d028b85d10cc55e15734522495fd4901d"
+    },
+    {
+      "path": "src/network.rs",
+      "sha256": "ef6102f2c574a19d74dfc42a9b6bc63742dcb6f2a7abb2c41bb87df9adb6c43e"
+    },
+    {
+      "path": "src/origin.rs",
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+    },
+    {
+      "path": "src/policy.rs",
+      "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e"
+    },
+    {
+      "path": "src/qos.rs",
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+    },
+    {
+      "path": "src/qualification.rs",
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+    },
+    {
+      "path": "src/routing.rs",
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+    },
+    {
+      "path": "src/runtime.rs",
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+    },
+    {
+      "path": "src/sensor.rs",
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+    },
+    {
+      "path": "src/server.rs",
+      "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+    },
+    {
+      "path": "src/services.rs",
+      "sha256": "367c45fcc33dc2121de7511e85ad8dc0bd927e7b2cce3e3aa6dd6132f3422054"
+    },
+    {
+      "path": "src/ssh.rs",
+      "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7"
+    },
+    {
+      "path": "src/ssh_scope.rs",
+      "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5"
+    },
+    {
+      "path": "src/storage.rs",
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    {
+      "path": "src/telemetry.rs",
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "path": "src/updates.rs",
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+    },
+    {
+      "path": "src/utm.rs",
+      "sha256": "2265a605c984b85018180ab601facb2c6d9458c79b8a6a2da2ad35f17acf7500"
+    },
+    {
+      "path": "src/worker.rs",
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641"
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "sha256": "56fda83208252ad167c2789ec2ddff72605ceaf2754c8210d870d844be137c71"
+    }
+  ],
+  "source_inputs_unchanged": true,
+  "fixture_source": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v15.rs",
+    "bytes": 80088,
+    "sha256": "56fda83208252ad167c2789ec2ddff72605ceaf2754c8210d870d844be137c71"
+  },
+  "source_archive": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v15-source.tar.gz",
+    "bytes": 404903,
+    "sha256": "ba90cf62d9d21400748b7af7d7202da5cd36f73b78c0b223b954e070350badbb"
+  },
+  "build_log": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v15.build.jsonl",
+    "bytes": 187776,
+    "sha256": "78ce4be9b82986d4a8bf05fe1bba71117e1a733f94200bb16b9f2671423e2e89"
+  },
+  "build_stderr": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v15.build.stderr",
+    "bytes": 161,
+    "sha256": "2f5c4f18e31dff7137c44d72e12691c04725106d6f6e5a8d7c0b71283d616f4c"
+  },
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--test",
+    "native_advanced_services",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "reference": "https://kea.readthedocs.io/en/kea-2.6.3/arm/dhcp6-srv.html#ipv6-subnet-selection",
+  "failure_receipt": "pd-v14-subnet-selection/DIAGNOSIS.json",
+  "compatibility": "PD/audit selectors do not invoke shipped-controller notification helpers. HA requires a controller matching this SSH-bearing private policy and receipt schema."
+}

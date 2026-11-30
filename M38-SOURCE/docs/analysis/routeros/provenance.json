@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source_name": "routeros-7.24 (1).npk",
+  "source_bytes": 20709974,
+  "source_sha256": "f9547619cf5351e130061833a023ff3f18950522ed4d18a7fc8f06b07acf1df2",
+  "preserved_metadata": {
+    "inventory.json": {
+      "sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e",
+      "original_bytes_preserved": true
+    },
+    "assessment.json": {
+      "sha256": "ae76806fa1b0e58bc8b7f64f6a12e724f00c64ccbb5eb84e449810d053a336ff",
+      "original_bytes_preserved": true
+    }
+  },
+  "original_analysis_parser_sha256": "44a9a5bdad33a3e62d0f4aa946f940a307c7db027b52dd715e997ee3c3058b9e",
+  "portable_parser": {
+    "path": "scripts/inspect-npk.py",
+    "sha256": "94a7ae2d2458c49441f34dccd4b7c146037e2cdb891c9ec535505fa848875c45",
+    "requires": [
+      "--input",
+      "--output-dir"
+    ],
+    "changes": [
+      "Remove hardcoded input/output locations",
+      "Bound input reads and require a regular nonsymlink input",
+      "Bound section count, cumulative zlib decode and embedded ELF markers",
+      "Reject multiple filesystem sections outside this profile",
+      "Count selected strings without retaining string arrays",
+      "Write metadata atomically and reject replacement of input"
+    ],
+    "scope": "Observed NPK record and XZ SquashFS4 profile, not a general firmware importer"
+  },
+  "reproduction": {
+    "inventory_byte_identical": true,
+    "inventory_sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e",
+    "negative_parser_regressions": "scripts/test-inspect-npk.py",
+    "negative_parser_regressions_passed": true
+  },
+  "inspection_limits": {
+    "firmware_executed": false,
+    "filesystem_mounted": false,
+    "decoded_vendor_files_saved": false,
+    "vendor_code_incorporated": false,
+    "signature_authenticated": false,
+    "runtime_capabilities_qualified": false
+  }
+}

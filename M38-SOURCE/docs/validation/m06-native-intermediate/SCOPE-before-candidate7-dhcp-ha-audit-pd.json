@@ -1,0 +1,42 @@
+{
+  "schema_version": 6,
+  "scope": "Intermediate engineering-image diagnostics. Original failed or interrupted run outcomes are preserved. Passing subcases and independent readback analysis do not convert a failed aggregate gate to a pass.",
+  "image_provenance": "Debian signed-package userland plus source-built Linux 6.12.117; these are not the frozen 0.5 source or engineering inputs and not a fully source-built 0.6 userland.",
+  "observed_passing_subcases": [
+    "Geo IPv4 same-flow denial/reallow, IPv6 and simultaneous dual-family enforcement, uncovered-family unknown controls",
+    "Actual granular nft check and apply; semantic readback with 13 chains, 2 named sets, 34 rules; three UDP masked/full-width mark-copy cases",
+    "NTS-KE certificate validation and authenticated time samples",
+    "Squid native generated configuration preflight after helper closure correction",
+    "ClamAV full signed-database cold start at 94,986 ms; clean/EICAR/encrypted-ZIP verdicts",
+    "Geo administration gate: exact authorized IPv4/IPv6/ND and source/interface restrictions survive raw DROP, NOTRACK, DNAT and granular-output policies",
+    "After independent archive enforcement: full signed ClamAV readiness97,309ms; raw clean/EICAR, benign ZIP independently scanned members, ZIP EICAR, encryptedZIP denial and expansionZIP LimitExceeded",
+    "After constrained FQ-CoDel observation normalization: unchanged QoS reapply, foreign-qdisc refusal, VLAN PCP egress/ingress and bounded TX queue checks pass before advanced-link initialization",
+    "Candidate6 actual local control boundary passes all five root/non-root transport checks; unknown-peer case runs as nobody",
+    "Candidate6 with local kernel4: complete unchanged Geo/QoS/advanced packet gate passes in24.55s, including WireGuard handshake+payload, GRE payload, VRF routing, ownership-safe disable and interrupted native link creation recovery",
+    "Actual supplied13,825,304-byte CSV parsed inside Aegis:284,067rows/245countries; native nft check/apply/readback proves78,062 intervals for123country selection,7,621 for all245, and exact restored-default digest with0blocked intervals",
+    "Candidate6/kernel4 DNSSEC gate completes six checks: valid AD, bogus SERVFAIL without answer, signed NXDOMAIN, validated cache, authoritative reachability and signed-private-answer rebinding protection.",
+    "Candidate7 immutable-root negative gate proves exact ordinary optical root payload was read and hashed, rejects one byte flip with explicit digest-mismatch reason, enters recovery without product init, and preserves all original inputs (five checks).",
+    "Candidate7 real UTM startup verifies protected /dev/shm and all five owned native processes; verified-origin TLS bump delivers scanned clean content, unauthenticated ICAP is rejected, and Redis hits still trigger mandatory fresh scanning.",
+    "Candidate7 advanced peer gate proves NTS-KE authenticated time, bidirectional BGP learned routes with native Established JSON readback, and OSPF route exchange before the later DHCP fixture receive failure."
+  ],
+  "remaining_failures_at_this_checkpoint": [
+    "Candidate7 full UTM gate stops at numeric secondary-origin TLS certificate validation: unmodified Squid6.13 ignores GEN_IPADD when matching the origin name. A strict source-built IP SAN correction is being prepared; no TLS validation has been disabled and no full UTM or supervisor pass is claimed.",
+    "Candidate7 full advanced services-v8 gate reaches DHCP4 receive EAGAIN after one DISCOVER around Kea readiness. Test-only bounded protocol readiness/retransmission correction v9 is prepared; original failed aggregate is preserved.",
+    "Candidate7 PD-only services-v8 observes real Kea SOLICIT and ADVERTISE, then fails to bind its diagnostic RA link-local source. Exact fresh child link state and peer logs are preserved; product versus fixture cause remains under investigation.",
+    "Final patched-image UTM packet/product-supervisor, complete advanced peer suite, installed persistence and QA-only signed A/B gates remain pending."
+  ],
+  "qualification_boundary": "Final 0.6 native aggregate, product restart, installed persistence and signed A/B lifecycle gates remain separate. Frozen 0.5 milestone pass reports are stored in m05-resumed directories.",
+  "resolved_intermediate_failures": [
+    "TC ingress action pipeline now explicitly continues and actual IPv4/IPv6 selected IFB byte deltas pass",
+    "Candidate4 FRR account membership corrected; candidate5b peers exchange BGP/OSPF routes before fixture reaches missing vtysh",
+    "Diagnostic management PATH resolution corrected; unchanged fixture then passes",
+    "Standalone scan guard closes the observed Clam archive-size bypass; full proxy-delivery gate remains separate",
+    "Matching vtysh and conntrack are packaged in candidate6; complete routing/HA peer gate still pending",
+    "Preserved all original ISO bytes; redundant external payload files removed only after direct ISO extraction and exact hash comparison, with per-image restoration receipts",
+    "Local kernel patch installs ownership alias during completed NEWLINK; unchanged full v8 passes. Initial shell oversized-alias negative case failed because iproute2 rejected in userspace before its incorrectly expected RTNETLINK status; corrected fixture labels this boundary explicitly.",
+    "Common immutable init mounts and verifies /dev/shm before native engines; candidate7 real UTM startup passes this boundary and progresses into scanned TLS delivery.",
+    "DNSSEC diagnostic answers now use public address literals without contacting them, and an explicit signed-private-answer case confirms the unchanged product rebinding guard.",
+    "FRR vtysh configuration and dynamically loaded PAM helper closure are packaged; candidate7 reaches and passes native BGP JSON/OSPF routing assertions.",
+    "First SquashFS rejection run observed the correct digest mismatch but its wrapper sampled before the subsequent recovery message. The bounded wrapper now waits for both and the unchanged corruption case passes."
+  ]
+}

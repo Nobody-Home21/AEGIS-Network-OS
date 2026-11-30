@@ -1,0 +1,90 @@
+--- run4-planning/CASE-INVENTORY-PLAN.json
++++ run4-planning/revision2/CASE-INVENTORY-PLAN.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": 2,
+-  "recorded_at": "2026-11-25T16:11:54.156079+00:00",
++  "recorded_at": "2026-11-25T16:14:30.874954+00:00",
+   "status": "RUN4_SOURCE_SCAN_PLAN_READY_FULL_SOURCE_AND_NATIVE_PENDING",
+   "inventory_method": "Current Rust ignore annotations scanned as source only; exact compiled all/ignored --list is mandatory after complete run4 PASS.",
+   "source_files": [
+@@ -1353,9 +1353,9 @@
+     "guest": false
+   },
+   "prior_revision": {
+-    "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN.json",
+-    "bytes": 40013,
+-    "sha256": "809dd18cfacc7b9683d814c4aba3061d77a9f2d43e8713942bb07c87ec341dcc",
++    "path": "docs/validation/m06-native-media-candidate11/run4-planning/CASE-INVENTORY-PLAN.json",
++    "bytes": 67973,
++    "sha256": "d5d8e2b28de2133cb0edb5345abbacca9d471eaad51dc7229c08bdea6c5e1eb9",
+     "mode": 420
+   },
+   "implementation_source_bindings": [
+@@ -1708,7 +1708,12 @@
+     "frozen_input_verification": "All current paths/bytes/modes/mtime values match the actual run4 snapshot at planning time.",
+     "full_source_result": "PENDING",
+     "compiled_case_reconciliation": "PENDING",
+-    "controller": null,
++    "controller": {
++      "path": "/tmp/aegis-source-candidate10-run4/bin/aegis",
++      "bytes": 9300664,
++      "sha256": "1d94dd4831c9907f816b4f9b2ca6f5ba3b142f306e3c2f5eaf73f5a82edc5332",
++      "mode": 493
++    },
+     "ordinary_source_counts": null,
+     "native_results": "PENDING",
+     "no_historical_pass_inheritance": true,
+@@ -1718,7 +1723,26 @@
+       "Release opt_level=s, debug_assertions=false and test=true for each preserved diagnostic",
+       "Exact preserved ordinary mode0755 executable bytes/hash from this final source run",
+       "Actual compiled all/ignored --list names must match the20-case plan and source report before any native scheduling"
+-    ]
++    ],
++    "production_build_observation": {
++      "scope": "OPTIMIZED_PRODUCTION_BUILD_ONLY_FULL_SOURCE_PENDING",
++      "source_controller_receipt": "/tmp/aegis-source-candidate10-run4/controller.json",
++      "preserved_observed_receipt": {
++        "path": "docs/validation/m06-native-media-candidate11/run4-planning/revision2/controller-at-production-build.json",
++        "bytes": 357,
++        "sha256": "66ae351910b5a99b85e2fdc0c770538f8d08c127fe421bc7bbfceda72fc55a54",
++        "mode": 420
++      },
++      "controller": {
++        "path": "/tmp/aegis-source-candidate10-run4/bin/aegis",
++        "bytes": 9300664,
++        "sha256": "1d94dd4831c9907f816b4f9b2ca6f5ba3b142f306e3c2f5eaf73f5a82edc5332",
++        "mode": 493
++      },
++      "version_output": "aegis 0.6.0",
++      "source_matrix_complete_at_observation": false,
++      "elf_executed_by_reviewer": false
++    }
+   },
+   "historical_run3": {
+     "source_directory": "/tmp/aegis-source-candidate10-run3",
+@@ -1860,7 +1884,12 @@
+     "version": "0.6.0-engineering11",
+     "path_when_constructed": "/tmp/aegis-engineering06-candidate11",
+     "manifest": null,
+-    "controller": null,
++    "controller": {
++      "path": "/tmp/aegis-source-candidate10-run4/bin/aegis",
++      "bytes": 9300664,
++      "sha256": "1d94dd4831c9907f816b4f9b2ca6f5ba3b142f306e3c2f5eaf73f5a82edc5332",
++      "mode": 493
++    },
+     "result": "PENDING",
+     "historical_results_inherited": false
+   },
+@@ -1881,6 +1910,8 @@
+       "--plan-sha256",
+       "--expected-controller-sha256",
+       "--output"
+-    ]
+-  }
++    ],
++    "controller_sha256_argument": "1d94dd4831c9907f816b4f9b2ca6f5ba3b142f306e3c2f5eaf73f5a82edc5332"
++  },
++  "revision": "run4-controller-binding-2"
+ }

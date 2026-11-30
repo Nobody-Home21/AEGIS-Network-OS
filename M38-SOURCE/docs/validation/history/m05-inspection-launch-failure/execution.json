@@ -1,0 +1,13 @@
+{
+  "result": "FAIL",
+  "process_exit_code": 1,
+  "inputs_unchanged": true,
+  "workflow_passes": 57,
+  "native_legacy_passed": 70,
+  "core_network_passed": 69,
+  "core_services_passed": 52,
+  "inspection_passes_before_failure": 17,
+  "failure": "HTTP fixture process identity unavailable; guarded cleanup fails rather than signalling an unidentified process. Sensor not started; this run does not qualify IDS/IPS.",
+  "diagnosis_status": "Launch-chain diagnosis pending; product controller and image bytes remain frozen.",
+  "raw_capture_published": false
+}

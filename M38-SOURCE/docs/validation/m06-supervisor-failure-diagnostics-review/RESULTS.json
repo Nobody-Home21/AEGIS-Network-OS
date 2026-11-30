@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T13:00:42.622464+00:00",
+  "result": "PASS",
+  "scope": "Independent read-only source review plus inert shell/text controls for the R5 failure-only diagnostic wrapper. This does not execute or qualify the native product-supervisor case.",
+  "wrapper": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/utm-supervisor-selftest.sh",
+    "bytes": 12793,
+    "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5"
+  },
+  "original_wrapper": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-run1-failed/utm-supervisor.sh",
+    "bytes": 949,
+    "sha256": "b81264e959fa7cf039a20ac27394e4fa6b6e1c7666a5d58d31a54045d49db826"
+  },
+  "native_fixture": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-slow-fixture-r3/native-utm",
+    "bytes": 5538120,
+    "sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74"
+  },
+  "controller": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/bin/aegis",
+    "bytes": 9053272,
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "original_native_arguments": [
+    "guest_utm_product_supervisor_gate",
+    "--exact",
+    "--ignored",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "original_guards_exports_preserved": true,
+  "success_path_extra_operations": "Four bounded numeric PID-file observations only; no additional RPC, mutation, engine invocation, or diagnostic capture before/after a successful native case.",
+  "failure_path_exit_preserved": [
+    0,
+    101
+  ],
+  "failure_diagnostics_error_does_not_override_native_exit": true,
+  "native_timeouts_assertions_binary_unchanged": true,
+  "initial_review": {
+    "receipt": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt1/PRESERVATION.json",
+      "bytes": 1983,
+      "sha256": "21552932eab1c7e3f6c26ea5265c9ce45c032d5a1baf50f0b2077947b27ecd6c"
+    },
+    "additional_explicit_PrivateKey_label_control": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt1/LOG-PRIVATEKEY-LABEL-RESULTS.json",
+      "bytes": 708,
+      "sha256": "4865a0d835c879af380fdf1f65e1de976870b71f4abb9e6e54da0dd0e7c82f46"
+    },
+    "findings": [
+      "Exact BusyBox awk truncated NUL-bearing metadata and logs; host awk did not.",
+      "The original private.key label pattern missed contiguous PrivateKey before a short synthetic Base64 value."
+    ],
+    "actual_secrets_read_or_exported": false
+  },
+  "corrections": [
+    "One bounded head stream passes through NUL-to-SOH normalization into the parser. Its extra sentinel byte remains subject to the byte limit.",
+    "The bounded log tail normalizes NUL to a control byte before existing control-byte refusal.",
+    "The private.?key label includes contiguous PrivateKey."
+  ],
+  "independent_controls": {
+    "pass": 60,
+    "fail": 0,
+    "runtimes": [
+      "host /bin/sh and awk",
+      "exact shipped BusyBox sh/awk/head/tr/timeout"
+    ],
+    "complete_functions_exercised": true,
+    "separate_shell_syntax_checks": {
+      "host": 0,
+      "shipped_busybox": 0
+    },
+    "receipt": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/RESULTS.json",
+      "bytes": 28383,
+      "sha256": "06fc29fadf2a81295b0e9d22462e33e9dfacfb971b64ba6890b3378261b517cf"
+    }
+  },
+  "public_projection_contract": {
+    "state": [
+      "generation",
+      "policy.revision",
+      "policy.utm.enabled",
+      "frozen",
+      "pending_policy object/null",
+      "pending_policy.deadline when object"
+    ],
+    "audit": [
+      "sequence",
+      "timestamp",
+      "selected fixed event enum",
+      "selected fixed operation enum",
+      "numeric generation"
+    ],
+    "record_source": "src/storage.rs Audit::append; src/runtime.rs Snapshot and Runtime::commit",
+    "audit_chain_cryptographically_verified": false,
+    "unselected_arbitrary_values_printed": false,
+    "json_validation_limits": "Plain ASCII keys, no duplicates/path aliases, bounded depth/tokens/bytes/lines. Conservative refusal may omit malformed, ambiguous, or oversized diagnostic observations."
+  },
+  "output_bounds": {
+    "metadata_input_bytes_per_file": 262144,
+    "audit_files": 2,
+    "selected_records_per_audit_file": 256,
+    "maximum_selected_audit_line_bytes": 178,
+    "maximum_audit_projection_bytes": 91136,
+    "fixed_log_files": 13,
+    "tail_bytes_per_log": 4096,
+    "conservative_combined_diagnostic_plaintext_upper_bound_bytes": 158997,
+    "runner_plaintext_limit_bytes": 262144,
+    "scope": "Conservative failure-diagnostic output bound; original native-case output is separate and unchanged. Timeout/size refusal does not become a successful product result."
+  },
+  "production_binding": {
+    "reference": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-reuse-candidate10/RESULTS.json",
+      "bytes": 29596,
+      "sha256": "c092e10ba5f957a5814a1498fcd78036c4485ee80deec25057eb0f65963484b2"
+    },
+    "unchanged_input_count": 46,
+    "unchanged_inputs": [
+      {
+        "path": "Cargo.lock",
+        "bytes": 50306,
+        "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+      },
+      {
+        "path": "Cargo.toml",
+        "bytes": 1475,
+        "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+      },
+      {
+        "path": "config/example-policy.json",
+        "bytes": 2263,
+        "sha256": "7255beef97fb2d03c4526bed5f0694e1b61884527451c0035f8a95f82e3f69aa"
+      },
+      {
+        "path": "config/providers.example.json",
+        "bytes": 1499,
+        "sha256": "9897bc956c834b0d79c015805fc0044456e68a78464ccd51b837f1419a4bd849"
+      },
+      {
+        "path": "src/adaptive.rs",
+        "bytes": 32156,
+        "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+      },
+      {
+        "path": "src/advanced.rs",
+        "bytes": 178124,
+        "sha256": "dd2394bdd64b0c93207a9f3516d8bb7e15e3f0629fa7be2050679fcb0e2bdd09"
+      },
+      {
+        "path": "src/ai.rs",
+        "bytes": 33948,
+        "sha256": "bdf057046f56a85ffb1ec4701db5b410a9393bf79e4e39c98659a4bd8584eb73"
+      },
+      {
+        "path": "src/appliance_status.rs",
+        "bytes": 31272,
+        "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+      },
+      {
+        "path": "src/archive_inspect.rs",
+        "bytes": 28122,
+        "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+      },
+      {
+        "path": "src/archive_inspect_tests.rs",
+        "bytes": 12238,
+        "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302"
+      },
+      {
+        "path": "src/assessment.rs",
+        "bytes": 23621,
+        "sha256": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16"
+      },
+      {
+        "path": "src/auth.rs",
+        "bytes": 27252,
+        "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+      },
+      {
+        "path": "src/backup.rs",
+        "bytes": 88354,
+        "sha256": "6abed6f71ba3598e856c5d7efffeb98aeccb15ec26d6a3f8d61b442c83c80448"
+      },
+      {
+        "path": "src/bridge_vlan.rs",
+        "bytes": 25204,
+        "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+      },
+      {
+        "path": "src/content_scan.rs",
+        "bytes": 49858,
+        "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+      },
+      {
+        "path": "src/control.rs",
+        "bytes": 29678,
+        "sha256": "4e25f00cb45e97b0e80b3c33f04500cc895a5154ab3e0bb93046084a37e4f287"
+      },
+      {
+        "path": "src/dashboard.rs",
+        "bytes": 10762,
+        "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+      },
+      {
+        "path": "src/detection.rs",
+        "bytes": 47821,
+        "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+      },
+      {
+        "path": "src/extensions.rs",
+        "bytes": 28407,
+        "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+      },
+      {
+        "path": "src/frontend.rs",
+        "bytes": 9245,
+        "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+      },
+      {
+        "path": "src/geo.rs",
+        "bytes": 45272,
+        "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+      },
+      {
+        "path": "src/granular_firewall.rs",
+        "bytes": 41926,
+        "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+      },
+      {
+        "path": "src/lib.rs",
+        "bytes": 644,
+        "sha256": "4bc52b103776631ec6b61db634a48a24158773f64693f23fcf72ff5b8a78c010"
+      },
+      {
+        "path": "src/main.rs",
+        "bytes": 23338,
+        "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034"
+      },
+      {
+        "path": "src/maintenance.rs",
+        "bytes": 30416,
+        "sha256": "00a9771ba1f5d8f538ecff3ba75c282d028b85d10cc55e15734522495fd4901d"
+      },
+      {
+        "path": "src/network.rs",
+        "bytes": 113998,
+        "sha256": "ef6102f2c574a19d74dfc42a9b6bc63742dcb6f2a7abb2c41bb87df9adb6c43e"
+      },
+      {
+        "path": "src/origin.rs",
+        "bytes": 10904,
+        "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+      },
+      {
+        "path": "src/policy.rs",
+        "bytes": 98153,
+        "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e"
+      },
+      {
+        "path": "src/qos.rs",
+        "bytes": 68694,
+        "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+      },
+      {
+        "path": "src/qualification.rs",
+        "bytes": 53299,
+        "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+      },
+      {
+        "path": "src/routing.rs",
+        "bytes": 40031,
+        "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+      },
+      {
+        "path": "src/runtime.rs",
+        "bytes": 93989,
+        "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+      },
+      {
+        "path": "src/sensor.rs",
+        "bytes": 21146,
+        "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+      },
+      {
+        "path": "src/server.rs",
+        "bytes": 51621,
+        "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+      },
+      {
+        "path": "src/services.rs",
+        "bytes": 22127,
+        "sha256": "367c45fcc33dc2121de7511e85ad8dc0bd927e7b2cce3e3aa6dd6132f3422054"
+      },
+      {
+        "path": "src/ssh.rs",
+        "bytes": 31755,
+        "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7"
+      },
+      {
+        "path": "src/ssh_scope.rs",
+        "bytes": 10682,
+        "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5"
+      },
+      {
+        "path": "src/storage.rs",
+        "bytes": 6420,
+        "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+      },
+      {
+        "path": "src/telemetry.rs",
+        "bytes": 30206,
+        "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+      },
+      {
+        "path": "src/updates.rs",
+        "bytes": 68327,
+        "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+      },
+      {
+        "path": "src/utm.rs",
+        "bytes": 142756,
+        "sha256": "fcc5209c8b7c25ca739ffed2b19e677cffe3cd83b46c7623f7ea97eaf03bf708"
+      },
+      {
+        "path": "src/worker.rs",
+        "bytes": 15130,
+        "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641"
+      },
+      {
+        "path": "web/app.css",
+        "bytes": 18717,
+        "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4"
+      },
+      {
+        "path": "web/app.js",
+        "bytes": 156340,
+        "sha256": "f1792e791e46a68a18fd80c148496b9300ca00bc6c9624f80f2d8b47e1c5ca8d"
+      },
+      {
+        "path": "web/index.html",
+        "bytes": 8224,
+        "sha256": "d1f8c9767dfca1aaf36c61692d8d6f52474967c40fab8a24a28f04ad17cd5814"
+      },
+      {
+        "path": "web/security-ui.js",
+        "bytes": 52138,
+        "sha256": "ba749a051996baf0a22b069dba7c7c4cea5c293f7179d00ea83053aab259846f"
+      }
+    ],
+    "production_or_runtime_image_mutations": false
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/run.py",
+      "bytes": 12664,
+      "sha256": "f7bd1c20427d9b0844974e1ee2fd397c6494f74043f4bfb55d0d975290be2ba9"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/wrapper.sh",
+      "bytes": 12793,
+      "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/metadata.awk",
+      "bytes": 7066,
+      "sha256": "5e0230ae1b90f7263afec40436ab331243e15b9865fa8af31e0cdf0651d5360a"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/logs.awk",
+      "bytes": 972,
+      "sha256": "851a3dbc3be05e79bde39b0ea8d4b8f9f031edc972b752e68b2faf17538d8be5"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/json_fields.sh",
+      "bytes": 11255,
+      "sha256": "d88a77ffdec83514915dfe82db598756006127843a1d2f076d9dc73e29dd3508"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/safe_log.sh",
+      "bytes": 11247,
+      "sha256": "ac4c51e97b3fd5afd4beb92f874a3d0ea4595583c5e144b94b903486ce805e00"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/CASES.json",
+      "bytes": 432363,
+      "sha256": "77b93b67e0203a71a5d3e5d19ad40257e628d11b30f17ba41c7ce2d0ae5ca589"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/RESULTS.json",
+      "bytes": 28383,
+      "sha256": "06fc29fadf2a81295b0e9d22462e33e9dfacfb971b64ba6890b3378261b517cf"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/attempt2/host-box",
+      "bytes": 20,
+      "sha256": "7f812349eb1017d2122230d2daf3592fc5952efee881ffc42585d876687a97ee"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-supervisor-failure-diagnostics-review/WRAPPER.diff",
+      "bytes": 12472,
+      "sha256": "15641b28046d71b8b1baf2d0ddfb6fbd27552f553d220ed24ce73549b9ac9a40"
+    }
+  ],
+  "native_case_status": "The authenticated image10 run1 remains FAIL with connection reset. R5 is prepared diagnostic follow-up only; no retry outcome is inferred."
+}

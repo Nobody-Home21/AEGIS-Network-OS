@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-11-25T00:24:53.484535+00:00",
+  "command": "python3 appliance/validation/test-arp-observations.py",
+  "passed": 3,
+  "failed": 0,
+  "exit_code": 0,
+  "log_sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033",
+  "source_records": [
+    {
+      "path": "appliance/validation/arp-observations.py",
+      "sha256": "c7b567991dd09d8342e6e25f2cba659baa00c4d36e520f752b117e47f503adce"
+    },
+    {
+      "path": "appliance/validation/test-arp-observations.py",
+      "sha256": "ee34adacfb5d2bd8612ba467050d5c252b467fddca051f79bab0518014499c4d"
+    }
+  ],
+  "scope": "Offline synthetic Ethernet/ARP header parser checks; no network packets sent"
+}

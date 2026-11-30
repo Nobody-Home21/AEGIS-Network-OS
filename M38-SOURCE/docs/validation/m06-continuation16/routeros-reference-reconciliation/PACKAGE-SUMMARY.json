@@ -1,0 +1,333 @@
+{
+  "packages": [
+    {
+      "image_path": "/1.npk",
+      "package_name": "calea",
+      "source_bytes": 24721,
+      "source_sha256": "3084b250babd7223735f13334898feb2b4c64fe9a793ab1664fdf52d17af4600",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 7,
+      "entry_kinds": {
+        "directory": 5,
+        "file": 2
+      },
+      "program_inventory_count": 2,
+      "regular_file_bytes_hashed": 51018
+    },
+    {
+      "image_path": "/2.npk",
+      "package_name": "container",
+      "source_bytes": 1163409,
+      "source_sha256": "7c2752d58c2b8fc962afd8b12675806cacb636a6d89a75f0db38aa29f5b55bf4",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 280,
+      "entry_kinds": {
+        "directory": 42,
+        "file": 237,
+        "symlink": 1
+      },
+      "program_inventory_count": 235,
+      "regular_file_bytes_hashed": 4264361
+    },
+    {
+      "image_path": "/3.npk",
+      "package_name": "dude",
+      "source_bytes": 1409169,
+      "source_sha256": "29f7bdd56ed844b0811d483729fcdbd35a54be8b16f6a161bd669bb562af60ab",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 157,
+      "entry_kinds": {
+        "directory": 12,
+        "file": 144,
+        "symlink": 1
+      },
+      "program_inventory_count": 4,
+      "regular_file_bytes_hashed": 6671366
+    },
+    {
+      "image_path": "/4.npk",
+      "package_name": "gps",
+      "source_bytes": 24721,
+      "source_sha256": "3659cb99ded87c39f402a302821cee2a92e2f4fc131915bcfa6f17aa844d3a2f",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 13,
+      "entry_kinds": {
+        "directory": 8,
+        "file": 4,
+        "symlink": 1
+      },
+      "program_inventory_count": 3,
+      "regular_file_bytes_hashed": 47991
+    },
+    {
+      "image_path": "/5.npk",
+      "package_name": "iot",
+      "source_bytes": 589969,
+      "source_sha256": "d59f962dbdcb73c2a5a85ec0a3a0465ac96188abcc06bb82f171d18a42c40a49",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 23,
+      "entry_kinds": {
+        "directory": 9,
+        "file": 13,
+        "symlink": 1
+      },
+      "program_inventory_count": 12,
+      "regular_file_bytes_hashed": 1367195
+    },
+    {
+      "image_path": "/6.npk",
+      "package_name": "netinstall",
+      "source_bytes": 77969,
+      "source_sha256": "9f9c71c929d658167add11572367eddc73dcda8e7a746604aff0dcedc1388c39",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 12,
+      "filesystem_entries": 13,
+      "entry_kinds": {
+        "directory": 8,
+        "file": 4,
+        "symlink": 1
+      },
+      "program_inventory_count": 3,
+      "regular_file_bytes_hashed": 149239
+    },
+    {
+      "image_path": "/7.npk",
+      "package_name": "openflow",
+      "source_bytes": 82065,
+      "source_sha256": "9c65deda5798e8ce4e643da9dc6b52cc74c81aadbe0db764032ee7aee237879e",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 12,
+      "filesystem_entries": 19,
+      "entry_kinds": {
+        "directory": 12,
+        "file": 6,
+        "symlink": 1
+      },
+      "program_inventory_count": 4,
+      "regular_file_bytes_hashed": 215603
+    },
+    {
+      "image_path": "/8.npk",
+      "package_name": "option",
+      "source_bytes": 2007185,
+      "source_sha256": "49097885b0f0473703f3fc8dd651943ac4212117f54bf86074a01e68678a2730",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 419,
+      "entry_kinds": {
+        "directory": 5,
+        "symlink": 410,
+        "file": 4
+      },
+      "program_inventory_count": 411,
+      "regular_file_bytes_hashed": 4793208
+    },
+    {
+      "image_path": "/9.npk",
+      "package_name": "python3",
+      "source_bytes": 16994449,
+      "source_sha256": "62a9ef902fb911ac8ca3078219dc7d06adb8707dfa5445b281908dd4da038226",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 2529,
+      "entry_kinds": {
+        "directory": 202,
+        "symlink": 8,
+        "file": 2319
+      },
+      "program_inventory_count": 58,
+      "regular_file_bytes_hashed": 56285629
+    },
+    {
+      "image_path": "/10.npk",
+      "package_name": "rose-storage",
+      "source_bytes": 5251217,
+      "source_sha256": "964ebd1e386425646c1f5f5201db4e761d57fd2d7fe06687dff1fcc10632996f",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 117,
+      "entry_kinds": {
+        "directory": 38,
+        "file": 75,
+        "symlink": 4
+      },
+      "program_inventory_count": 76,
+      "regular_file_bytes_hashed": 15456692
+    },
+    {
+      "image_path": "/11.npk",
+      "package_name": "system",
+      "source_bytes": 20709974,
+      "source_sha256": "f9547619cf5351e130061833a023ff3f18950522ed4d18a7fc8f06b07acf1df2",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 13,
+      "filesystem_entries": 893,
+      "entry_kinds": {
+        "directory": 276,
+        "symlink": 35,
+        "file": 582
+      },
+      "program_inventory_count": 540,
+      "regular_file_bytes_hashed": 42676559
+    },
+    {
+      "image_path": "/12.npk",
+      "package_name": "tr069-client",
+      "source_bytes": 159889,
+      "source_sha256": "12c16080c3cabfa7429c346b73856b6f62bbcc52e471483aac24c5264c7d62e0",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 15,
+      "entry_kinds": {
+        "directory": 8,
+        "file": 6,
+        "symlink": 1
+      },
+      "program_inventory_count": 5,
+      "regular_file_bytes_hashed": 421078
+    },
+    {
+      "image_path": "/13.npk",
+      "package_name": "ups",
+      "source_bytes": 37009,
+      "source_sha256": "27e940824621812958b9272f5478a2b9ce60e3a675747db8f277a2770d150f82",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 14,
+      "entry_kinds": {
+        "directory": 8,
+        "file": 5,
+        "symlink": 1
+      },
+      "program_inventory_count": 4,
+      "regular_file_bytes_hashed": 92773
+    },
+    {
+      "image_path": "/14.npk",
+      "package_name": "user-manager",
+      "source_bytes": 413841,
+      "source_sha256": "fd0afea3bbce77720984d8affc00712fe685cd8ef9ebcb783c56907afb590047",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 11,
+      "filesystem_entries": 44,
+      "entry_kinds": {
+        "directory": 20,
+        "file": 23,
+        "symlink": 1
+      },
+      "program_inventory_count": 4,
+      "regular_file_bytes_hashed": 894375
+    },
+    {
+      "image_path": "/15.npk",
+      "package_name": "wireless",
+      "source_bytes": 1151121,
+      "source_sha256": "cf369a70644b21efcc5eb2830ba16b4590ad8c57503a4501efa1e9ebeb546827",
+      "version_bytes_hex": "00661807",
+      "architecture_labels": [
+        "i386"
+      ],
+      "channel_labels": [
+        "stable"
+      ],
+      "section_count": 12,
+      "filesystem_entries": 45,
+      "entry_kinds": {
+        "directory": 19,
+        "file": 25,
+        "symlink": 1
+      },
+      "program_inventory_count": 20,
+      "regular_file_bytes_hashed": 3301521
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "candidate": 5,
+  "report": "m04-engineering-installer-bios.json",
+  "report_sha256": "ee34b2e3c212d02664c9594f5cdca1c295ff2415cab955a5355f7dbdd1766b6a",
+  "process_result": {
+    "exit_code": 0,
+    "duration_seconds": 373.759,
+    "log_sha256": "5d040531bef98fe0e17393dfb34f856317f918aecbb8599489428a840928d4d3"
+  },
+  "invocation": {
+    "arguments": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-u",
+      "appliance/validation/installer-boot-check.py",
+      "--tool-root",
+      "/workspace/scratch/5a846f06f2fa/.tools/appliance/debian-root",
+      "--image-dir",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m04-engineering-candidate5",
+      "--output",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m04-engineering-candidate5-install-bios-01",
+      "--firmware",
+      "bios",
+      "--vcpus",
+      "1",
+      "--verify-state",
+      "--verify-topology",
+      "--legacy-iso",
+      "/workspace/scratch/5a846f06f2fa/aegis-0.3.1-release/aegis-0.3.1-validation-x86_64.iso"
+    ]
+  },
+  "source_record_sha256": {
+    "process-result.json": "b7e465870752e46c7b45cd563169ab37574da3fe6a9831987ffe73a3aba01666",
+    "invocation.json": "d613553b8f7a3ad137ba30757d29ef40fe9785d9503904a80f4c930d8f7fcf79"
+  },
+  "scope_review": {
+    "exact_final_iso": "4347f6c817d3556cd05d7ee8fb9acacf750e704f95efd8348116308352488172",
+    "inputs_unchanged": true,
+    "full_qualification": true,
+    "passed": 88,
+    "startup_keyboard_input": false,
+    "serial_device": false,
+    "failure_console_diagnostics": false,
+    "legacy_storage_preservation_checked": true,
+    "temporary_disks_and_screenshots_removed": true,
+    "scope": "BIOS appliance; disposable QEMU virtio disks only; no host device or mount"
+  },
+  "claim_limit": "One serialized BIOS virtio guest fixture including legacy-media preservation; no general hardware, UEFI, load or power-failure qualification"
+}

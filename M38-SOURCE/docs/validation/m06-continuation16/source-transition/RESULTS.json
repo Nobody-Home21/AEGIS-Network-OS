@@ -1,0 +1,45 @@
+{
+  "result": "PASS",
+  "completed_at": "2026-11-25T18:39:37.059813+00:00",
+  "qualification16_source": {
+    "passed": 664,
+    "failed": 0,
+    "ignored": 20,
+    "targets": 40,
+    "all_inputs_unchanged": true
+  },
+  "qualification17_source": {
+    "passed": 664,
+    "failed": 0,
+    "ignored": 20,
+    "targets": 40,
+    "all_inputs_unchanged": true,
+    "source_results_sha256": "4ded6280a18c83a61adcf9f5bc9f8ae4ed2c0b932279903c63115acde66e52f7"
+  },
+  "final_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "test_only_commit": "51df038544d975e1cbb35b06451af3234eae2ae8",
+  "changed_frozen_paths": [
+    "tests/browser-smoke-dom.cjs"
+  ],
+  "frozen_input_count": 345,
+  "environment_identical": true,
+  "toolchain_identities_identical": true,
+  "all_source_target_counts_identical": true,
+  "fresh_dom": {
+    "result": "PASS",
+    "passed_assertions": 270,
+    "failed_suites": 0,
+    "suite_counts": {
+      "browser-smoke-dom": 106,
+      "console-m04-dom": 53,
+      "core-m05-dom": 43,
+      "security-m06-dom": 68
+    },
+    "controller_unchanged": true,
+    "frozen_inputs_unchanged": 345
+  },
+  "original_failed_dom_gate_preserved": true,
+  "native_execution_by_this_handoff": false,
+  "ignored_native_checks_not_counted_as_passes": true
+}

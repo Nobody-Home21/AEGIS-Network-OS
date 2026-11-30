@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-24",
+  "revision": "Unattended installation, administrator login and automatic interface management",
+  "artifact_kind": "Debian-kernel BIOS engineering appliance with persistent unattended disk installation",
+  "production_release": false,
+  "full_buildroot_image_produced": false,
+  "buildroot": {
+    "version": "2026.08.2",
+    "kernel_source_version": "6.12.117",
+    "config_resolved": true,
+    "host_dependencies_passed": true,
+    "full_build_started": true,
+    "stop_stage": "host-gcc-initial 15.3.0 compilation",
+    "stopped_by_interrupt": true,
+    "process_exit_status": 130
+  },
+  "artifacts": {
+    "bios_iso": {
+      "bytes": 46862336,
+      "sha256": "ca1b26313442d82a873d626558b03a8778b993dff8394deebfc8dbff75e5b4d2"
+    },
+    "initramfs": {
+      "bytes": 34151698,
+      "sha256": "dbcff8fda57f769549dba3885345086c578be61614e0e67f4edc5b4cd4dc8fdb"
+    },
+    "kernel": {
+      "bytes": 12171200,
+      "sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed"
+    },
+    "controller": {
+      "bytes": 4593776,
+      "sha256": "dedca33625e57696b4cd1e245ecf078f189cfbcb95f9df6f7c87242d9ffdc6b0"
+    }
+  },
+  "tests": {
+    "rust_passed": 127,
+    "release_dom_passed": 60,
+    "target_busybox_dhcp_parser_passed": 23,
+    "network_scenarios": 7,
+    "network_checks_passed": 125,
+    "installer_checks_passed": 28,
+    "console_vga_https_checks_passed": 31,
+    "console_network_restart_checks_passed": 70,
+    "kernel_packet_sensor_worker_checks_passed": 52,
+    "all_vm_report_iso_hashes_match": true,
+    "actual_iso_boot_chain": "SeaBIOS -> ISOLINUX default entry -> Linux -> tty1 getty/login; serial disabled; no boot keypress",
+    "disk_only_cold_boot": true,
+    "changed_administrator_password_persisted": true,
+    "saved_network_and_controller_settings_persisted": true,
+    "duplicate_existing_state_management_fail_closed": true,
+    "carrier_up_delayed_wan_dhcp_recovery": true,
+    "corrupted_filesystem_failure_injected": false,
+    "root_worker": {
+      "uid": 65532,
+      "gid": 65532,
+      "effective_capabilities": 0,
+      "permitted_capabilities": 0,
+      "ambient_capabilities": 0,
+      "no_new_privs": true,
+      "model_endpoint": "Explicit in-guest Ollama protocol fixture",
+      "decision": "abstain"
+    },
+    "inline_ids_ips": "Real Suricata NFQUEUE listener; ordinary HTTP passes, harmless IDS marker alerts and passes, harmless IPS marker drops; EVE imported"
+  },
+  "measurements": {
+    "vm_memory_mib": 768,
+    "virtual_cpus": 2,
+    "kernel_mem_total_kib": 730244,
+    "fresh_mem_available_kib": 538412,
+    "controller_fresh_rss_kib": 6824,
+    "retained_evidence_records": 288,
+    "retained_state_bytes": 1224565,
+    "controller_retained_state_rss_kib": 13756,
+    "retained_state_mem_available_kib": 537500,
+    "suricata_test_sensor_rss_kib": 41588,
+    "sensor_active_mem_available_kib": 503308,
+    "minimum_ram_tested": false,
+    "model_weights_included": false
+  },
+  "provenance": {
+    "pinned_debian_input_archives": 175,
+    "host_unknown_elf_inputs": 0,
+    "licenses_preserved": true,
+    "manifest": "appliance/validation/debian-packages.json",
+    "source_acquisition": "appliance/validation/fetch-deps.py --sources"
+  },
+  "logs": {
+    "combined_guest": "docs/validation/iso-vga-boot.log",
+    "external_vga": "docs/validation/vga-boot-results.json",
+    "network": "docs/validation/network-results.json",
+    "installer": "docs/validation/installer-results.json",
+    "target_parser": "docs/validation/dhcp-parser.json",
+    "credentials_redacted": true,
+    "screenshots_delivered": false
+  },
+  "limits": [
+    "BIOS engineering installer is qualified here only on disposable QEMU virtio disks",
+    "Buildroot UEFI source image remains unfinished",
+    "A duplicate-state fault was tested; a separate corrupt/unmountable-filesystem fault was not injected",
+    "No full power-loss, disk-full, throughput, sustained-load, hardware/VMware, HA, Secure Boot or signed A/B update qualification",
+    "Harmless test signatures and local protocol fixtures do not measure production detection or model quality",
+    "DOM test does not establish rendered-browser geometry, accessibility/focus or browser CSP enforcement"
+  ]
+}

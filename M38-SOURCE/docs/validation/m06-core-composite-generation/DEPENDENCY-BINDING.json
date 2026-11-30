@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-25T10:44:44.167119+00:00",
+  "result": "PASS_DIAGNOSTIC_DEPENDENCY_BINDING",
+  "scope": "Supplemental diagnostic-only media-path and complete-CLI-golden changes after final source9-run3; no source-matrix rerun or native pass is claimed",
+  "base_source_result": {
+    "path": "/tmp/aegis-source-candidate9-run3/source-results.json",
+    "bytes": 335151,
+    "sha256": "c2a9d3b6efb6c2041e871c9c27757f2adc305a1eb83c567134112432829ea4c4"
+  },
+  "base_source_manifest": {
+    "path": "/tmp/aegis-source-candidate9-run3/frozen-inputs.json",
+    "bytes": 77926,
+    "sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c"
+  },
+  "prior_media_path_binding": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-media-path-binding/RESULTS.json",
+    "bytes": 9510,
+    "sha256": "fe8fb7bee13fb3cdd1eb65e8e84104797b5f55881516fa098ff97fdcf6331e02"
+  },
+  "generation_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/fixtures/core-cli-composite/GENERATION.json",
+    "bytes": 17308,
+    "sha256": "f262287e3b867c3f945750eed194fd61b47e7314ce4f12131f1fdd167b2fc733"
+  },
+  "mapping_scoped_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/core-composite-mapping-correction/RESULTS.json",
+    "bytes": 3669,
+    "sha256": "c2c7bf3cd0141480946bd68d686a56c9cefb20a372fe07015036a1b246f13c99"
+  },
+  "input_comparison": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-composite-generation/INPUT-COMPARISON.json",
+    "bytes": 79007,
+    "sha256": "df83ecb5b4e85ebb0e3ab1d679eab13d6f7eb2702859faad3bfa5123b7eea265"
+  },
+  "unchanged_original_inputs": 324,
+  "changed_original_diagnostic_files": [
+    "appliance/validation/product-dns-peer.sh",
+    "appliance/validation/services-topology-check.py"
+  ],
+  "new_diagnostic_files": [
+    "appliance/validation/fixtures/core-cli-composite/GENERATION.json",
+    "appliance/validation/fixtures/core-cli-composite/ipv4/01-default.nft",
+    "appliance/validation/fixtures/core-cli-composite/ipv4/03-features-ips-closed.nft",
+    "appliance/validation/fixtures/core-cli-composite/ipv4/04-features-ips-bypass.nft",
+    "appliance/validation/fixtures/core-cli-composite/ipv4/07-services-protocols.nft",
+    "appliance/validation/fixtures/core-cli-composite/ipv6/01-default.nft",
+    "appliance/validation/fixtures/core-cli-composite/ipv6/03-features-ips-closed.nft",
+    "appliance/validation/fixtures/core-cli-composite/ipv6/04-features-ips-bypass.nft"
+  ],
+  "compiled_and_embedded_ui_inputs_unchanged": true,
+  "production_image_build_inputs_unchanged": true,
+  "original_policies_and_main_table_goldens_unchanged": true,
+  "child_comparison_and_packet_scripts_unchanged": true,
+  "reviewed_media_mapping": [
+    {
+      "media_path": "fixtures/07-services-protocols.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv4/07-services-protocols.nft",
+      "bytes": 5413,
+      "sha256": "9c40ce21fb1de33073e7a6eee772c6fd1ff996a1b144f35570d9b4dafad31a27"
+    },
+    {
+      "media_path": "inspection4/01-default.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv4/01-default.nft",
+      "bytes": 3031,
+      "sha256": "035242ca6ae8812c64b657fd2545f294f81bfb08bb29acbf2185884d281bd2d7"
+    },
+    {
+      "media_path": "inspection4/03-features-ips-closed.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv4/03-features-ips-closed.nft",
+      "bytes": 5150,
+      "sha256": "7c05f7c592d6fb2bcedc7da3be1d8e4ac2fafbba96d78bbf43f7708b6e3a3250"
+    },
+    {
+      "media_path": "inspection4/04-features-ips-bypass.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv4/04-features-ips-bypass.nft",
+      "bytes": 5164,
+      "sha256": "fa4d64e14348ba072f5b403b5a97bed1333ee19ac9dfae6a9bd26e983099c0bc"
+    },
+    {
+      "media_path": "inspection6/01-default.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv6/01-default.nft",
+      "bytes": 2939,
+      "sha256": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c"
+    },
+    {
+      "media_path": "inspection6/03-features-ips-closed.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv6/03-features-ips-closed.nft",
+      "bytes": 3106,
+      "sha256": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957"
+    },
+    {
+      "media_path": "inspection6/04-features-ips-bypass.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv6/04-features-ips-bypass.nft",
+      "bytes": 3120,
+      "sha256": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef"
+    }
+  ],
+  "review_findings": [
+    "The seven complete CLI outputs are separate diagnostic files. Existing Rust main-table goldens and all original JSON remain byte-identical to final source9-run3.",
+    "Four IPv4 complete outputs retain the exact main prefix plus the reviewed 345-byte disabled Geo/QoS resets. Three IPv6 originals already match the complete CLI output.",
+    "The parent maps only the intended .nft sources, retains original JSON/DNS/action inputs, hashes the generation receipt, and explicitly selects independent IPv4 and IPv6 media directories.",
+    "Every child compiler-output cmp remains unchanged. No compiler output is stripped and no arbitrary suffix is accepted.",
+    "Neither new fixture directory nor the parent diagnostic harness is a controller/UI compilation or production image payload input. The original 591 source and 218 DOM results remain scoped to their historical input manifests.",
+    "The original Python snapshot receipt remains historical. The current parent mapping has a separate 23-method scoped pass; repeats are not added to the original 113 count."
+  ],
+  "native_retry_result": "PENDING; requires separate exact image/controller/harness/diagnostic-medium receipt",
+  "source_distribution_note": "A future source ZIP/checkpoint must include this diagnostic delta and recompute its distribution manifest; no unchanged controller or image rebuild is needed."
+}

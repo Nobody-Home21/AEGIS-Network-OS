@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "release": "0.2.0",
+  "description": "Collected upstream/build sources and accompanying notices",
+  "archive": "aegis-0.2.0-corresponding-sources.tar.gz",
+  "stream_bytes": 846334053,
+  "stream_sha256": "387972b0b7f3caf0d4cddb8f8ea0dc15486de8da0c3ad4a23fc1af73504c6ffa",
+  "maximum_part_bytes": 402653184,
+  "parts": [
+    {
+      "name": "aegis-0.2.0-corresponding-sources.tar.gz.part-001",
+      "bytes": 402653184,
+      "sha256": "0802901fe6f33bace67475e1ce215c32c040f2072fe63827a6c9816fd7ba004a"
+    },
+    {
+      "name": "aegis-0.2.0-corresponding-sources.tar.gz.part-002",
+      "bytes": 402653184,
+      "sha256": "6c2dba010ab5602e626ec9b70ee8809510c33492428eb0f024ab859a7f890736"
+    },
+    {
+      "name": "aegis-0.2.0-corresponding-sources.tar.gz.part-003",
+      "bytes": 41027685,
+      "sha256": "fb2f489eda0641bc8971f91404cfcbbba0773dcbc4bd9e79a38c7b80f1679699"
+    }
+  ],
+  "hardlinks_preserved": true,
+  "stored_parts_hashes_verified": true,
+  "stored_gzip_tar_integrity_verified": true,
+  "tar_entries": 561,
+  "tar_hardlinks": 21,
+  "source_image_hashes": {
+    "aegis-x86_64.iso": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58",
+    "bzImage": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c",
+    "rootfs.cpio.gz": "1bcbdfdb45a8c4d3beea1ea24206853e13c6b85d31df945071f1b4f4ce5b798e",
+    "kernel.config": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2",
+    "buildroot.config": "87780439e2bd15d495e2eaee95738aa11db18ab845417fbe956debee56d251bd",
+    "kernel-configuration-check.json": "6b0445a8ac1d170ad7c63e89a06104c3d34cca1f6c7f31473323eeb9f4111e56",
+    "profile-correction.json": "27e8efee3303c69f5f0cd7ff23f5d26d7101e3c36eeef4b8462a9f0d95653dd3",
+    "sensor-metadata-correction.json": "16a8d06b4b0911858df4a6cf99a3b1e43a00a8f466c8bcd40243f8ce4be47334"
+  },
+  "collection_warnings": [
+    "WARNING: the Buildroot source code has not been saved",
+    "WARNING: no hash file for LICENSE"
+  ],
+  "complete_redistribution_review_claimed": false
+}

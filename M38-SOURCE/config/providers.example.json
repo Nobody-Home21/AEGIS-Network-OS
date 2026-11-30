@@ -1,0 +1,53 @@
+[
+  {
+    "id": "local-ollama",
+    "kind": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "SET_MODEL_ID",
+    "allow_insecure_http": true,
+    "timeout_seconds": 30,
+    "max_response_bytes": 131072,
+    "max_evidence_items": 64,
+    "max_output_tokens": 2048,
+    "structured_output": true
+  },
+  {
+    "id": "lan-llamacpp",
+    "kind": "openai_compatible",
+    "base_url": "https://models.example.internal/v1",
+    "model": "SET_MODEL_ALIAS",
+    "api_key_env": "AEGIS_LLAMACPP_API_KEY",
+    "ca_certificate": "/etc/aegis/certificates/model-root-ca.pem",
+    "openai_token_parameter": "max_tokens"
+  },
+  {
+    "id": "openai",
+    "kind": "openai_compatible",
+    "base_url": "https://api.openai.com/v1",
+    "model": "SET_MODEL_ID",
+    "api_key_env": "AEGIS_OPENAI_API_KEY",
+    "openai_token_parameter": "max_completion_tokens"
+  },
+  {
+    "id": "azure-openai",
+    "kind": "openai_compatible",
+    "base_url": "https://SET_RESOURCE.openai.azure.com/openai/v1",
+    "model": "SET_DEPLOYMENT_NAME",
+    "api_key_env": "AEGIS_AZURE_BEARER_TOKEN",
+    "openai_token_parameter": "max_completion_tokens"
+  },
+  {
+    "id": "anthropic",
+    "kind": "anthropic",
+    "base_url": "https://api.anthropic.com/v1",
+    "model": "SET_MODEL_ID",
+    "api_key_env": "AEGIS_ANTHROPIC_API_KEY"
+  },
+  {
+    "id": "gemini",
+    "kind": "gemini",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "SET_MODEL_ID",
+    "api_key_env": "AEGIS_GEMINI_API_KEY"
+  }
+]

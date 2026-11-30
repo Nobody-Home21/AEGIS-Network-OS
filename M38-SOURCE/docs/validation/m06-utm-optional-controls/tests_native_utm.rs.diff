@@ -1,0 +1,12 @@
+--- tests/native_utm.rs.before
++++ tests/native_utm.rs
+@@ -1626,6 +1626,9 @@
+     config.proxy.tls.enabled = true;
+     config.proxy.tls.upstream_ca_certificates_pem = vec![fs::read_to_string(origin_ca.ca_cert())?];
+     config.redis.enabled = true;
++    // This selector explicitly covers updater process restoration as well as
++    // scanning; automatic update networking is otherwise disabled by default.
++    config.antivirus.automatic_updates = true;
+     let change = product_call(
+         &credential,
+         Operation::SetUtm,

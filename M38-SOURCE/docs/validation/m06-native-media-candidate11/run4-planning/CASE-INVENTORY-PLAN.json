@@ -1,0 +1,1886 @@
+{
+  "schema": 2,
+  "recorded_at": "2026-11-25T16:11:54.156079+00:00",
+  "status": "RUN4_SOURCE_SCAN_PLAN_READY_FULL_SOURCE_AND_NATIVE_PENDING",
+  "inventory_method": "Current Rust ignore annotations scanned as source only; exact compiled all/ignored --list is mandatory after complete run4 PASS.",
+  "source_files": [
+    {
+      "path": "tests/advanced.rs",
+      "bytes": 23948,
+      "sha256": "c213f4192da89d9d57f67e2a717d4b535f19820f64474a69fcae7f616ac82701",
+      "mode": 420
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "bytes": 13501,
+      "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274",
+      "mode": 420
+    },
+    {
+      "path": "tests/geo_qos.rs",
+      "bytes": 32477,
+      "sha256": "2cc0546168c74b70630c17d5075b2e07bd69be967fa815fc15397ee2c942589f",
+      "mode": 420
+    },
+    {
+      "path": "tests/granular_firewall.rs",
+      "bytes": 18853,
+      "sha256": "4962c1bbb36018954988a64f154ba8d5e6b6a1dc41f7a5ae75e137b391040dce",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "bytes": 122450,
+      "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_coexistence.rs",
+      "bytes": 49852,
+      "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_dnssec.rs",
+      "bytes": 19787,
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_geo_management.rs",
+      "bytes": 27478,
+      "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_geo_qos_advanced.rs",
+      "bytes": 41955,
+      "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_ssh.rs",
+      "bytes": 33114,
+      "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_utm.rs",
+      "bytes": 121754,
+      "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44",
+      "mode": 420
+    },
+    {
+      "path": "tests/utm.rs",
+      "bytes": 23996,
+      "sha256": "603331e099bedd94e5e52c3e6c1c9ae00c9227ef0a56e32920b0bcda7e088f88",
+      "mode": 420
+    }
+  ],
+  "source_annotation_count": 20,
+  "native_cases": 16,
+  "preparation_or_import_cases": 4,
+  "required_preserved_harnesses": [
+    "test:advanced",
+    "test:control_boundary",
+    "test:geo_qos",
+    "test:granular_firewall",
+    "test:native_advanced_services",
+    "test:native_coexistence",
+    "test:native_dnssec",
+    "test:native_geo_management",
+    "test:native_geo_qos_advanced",
+    "test:native_ssh",
+    "test:native_utm",
+    "test:utm"
+  ],
+  "historical_ledger": {
+    "path": "docs/validation/m06-native-case-coverage/RESULTS.json",
+    "bytes": 183308,
+    "sha256": "e9db0bbc1779c551b906ffc103b4992ae6cdfeecee193f3d482d043c424cf568"
+  },
+  "cases": [
+    {
+      "target": "test:advanced",
+      "case": "export_native_parser_fixtures",
+      "source_file": "tests/advanced.rs",
+      "source_ignore_line": 559,
+      "ignore_reason": "requires explicit AEGIS_ADVANCED_FIXTURES destination for native syntax checks",
+      "category": "host_preparation",
+      "owner": "root",
+      "mapped_gate": "Advanced configuration export",
+      "priority": "FRESH_PREPARATION_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified advanced ELF>",
+        "export_native_parser_fixtures",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": null,
+      "wrapper_selection": null,
+      "required_environment_variable": "AEGIS_ADVANCED_FIXTURES",
+      "fresh_executable": {
+        "from_final_source_target": "test:advanced",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "NOT_APPLICABLE",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "NOT_APPLICABLE",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": false,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "readiness_probe_rejects_a_different_live_actuator_pid",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 249,
+      "ignore_reason": "requires AF_UNIX support; run in the independent appliance guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC exact actuator readiness identity",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "readiness_probe_rejects_a_different_live_actuator_pid",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e",
+        "mode": 493
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 278,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC peer and session boundary",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e",
+        "mode": 493
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 303,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC unknown peer refusal as nobody",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e",
+        "mode": 493
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "socket_substitution_and_oversized_frames_do_not_mutate_state",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 316,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC socket and oversized-frame refusal",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "socket_substitution_and_oversized_frames_do_not_mutate_state",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e",
+        "mode": 493
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 354,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC frontend origin and body limits",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified control_boundary ELF>",
+        "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "bytes": 1295,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e",
+        "mode": 493
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:control_boundary",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:geo_qos",
+      "case": "supplied_ip2location_database_full_import",
+      "source_file": "tests/geo_qos.rs",
+      "source_ignore_line": 795,
+      "ignore_reason": "requires explicitly supplied uploaded IP2Location CSV path",
+      "category": "host_dataset_import",
+      "owner": "root",
+      "mapped_gate": "Supplied full Geo database import",
+      "priority": "FRESH_PREPARATION_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified geo_qos ELF>",
+        "supplied_ip2location_database_full_import",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": null,
+      "wrapper_selection": null,
+      "required_environment_variable": "AEGIS_GEO_CSV",
+      "fresh_executable": {
+        "from_final_source_target": "test:geo_qos",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "NOT_APPLICABLE",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "NOT_APPLICABLE",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": false,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:granular_firewall",
+      "case": "export_native_fixture",
+      "source_file": "tests/granular_firewall.rs",
+      "source_ignore_line": 563,
+      "ignore_reason": "exports actual compiler output; set AEGIS_GRANULAR_QA_DIR",
+      "category": "host_preparation",
+      "owner": "qualification_review",
+      "mapped_gate": "Granular configuration export",
+      "priority": "FRESH_PREPARATION_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified granular_firewall ELF>",
+        "export_native_fixture",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": null,
+      "wrapper_selection": null,
+      "required_environment_variable": "AEGIS_GRANULAR_QA_DIR",
+      "fresh_executable": {
+        "from_final_source_target": "test:granular_firewall",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "NOT_APPLICABLE",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "NOT_APPLICABLE",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": false,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_advanced_services",
+      "case": "guest_operational_services_peer_gate",
+      "source_file": "tests/native_advanced_services.rs",
+      "source_ignore_line": 3052,
+      "ignore_reason": "dedicated guest, diagnostic Kea root, pristine child namespace and private mounts only",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Advanced operational peer aggregate",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_advanced_services ELF>",
+        "guest_operational_services_peer_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/advanced-services-native-selftest.sh",
+        "bytes": 1021,
+        "sha256": "87e1f5d124b58347daefe190b028e60355a7d677014edc51d281f1a4813ba8fd",
+        "mode": 493
+      },
+      "wrapper_selection": "Wrapper runs --ignored; this target has exactly one current ignored case. Require the final executable inventory to confirm that invariant.",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_advanced_services",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_coexistence",
+      "case": "guest_adaptive_utm_geo_qos_ips_coexistence",
+      "source_file": "tests/native_coexistence.rs",
+      "source_ignore_line": 850,
+      "ignore_reason": "exact final controller, complete signed CVDs, real Suricata and isolated disposable appliance namespace required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "Adaptive UTM/Geo/QoS/IPS coexistence",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_coexistence ELF>",
+        "guest_adaptive_utm_geo_qos_ips_coexistence",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/coexistence-native-selftest.sh",
+        "bytes": 5008,
+        "sha256": "30d6edd0598b70227bace075139f6837f7e75149682eb940e77608cb393964ea",
+        "mode": 420
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_coexistence",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_dnssec",
+      "case": "guest_dnssec_valid_and_bogus_answers",
+      "source_file": "tests/native_dnssec.rs",
+      "source_ignore_line": 553,
+      "ignore_reason": "requires dedicated appliance and pristine child network namespace",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "DNSSEC valid and bogus answers",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_dnssec ELF>",
+        "guest_dnssec_valid_and_bogus_answers",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/dnssec-native-selftest.sh",
+        "bytes": 533,
+        "sha256": "b253a21ae60acf800a085b7a31417e4efd7d63beef6ad9e85d12034f8ba47202",
+        "mode": 493
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_dnssec",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_geo_management",
+      "case": "guest_geo_management_preserves_exact_administration_without_acl_bypass",
+      "source_file": "tests/native_geo_management.rs",
+      "source_ignore_line": 327,
+      "ignore_reason": "dedicated marked appliance guest and pristine child network namespace only",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Geo protected management packet gate",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_geo_management ELF>",
+        "guest_geo_management_preserves_exact_administration_without_acl_bypass",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/geo-management-native-selftest.sh",
+        "bytes": 409,
+        "sha256": "312b11900d7aaef80c9aafd82f712234fb071f5c7fd6f68fc9f0d61167ec6243",
+        "mode": 493
+      },
+      "wrapper_selection": "Wrapper runs --ignored; this target has exactly one current ignored case. Require the final executable inventory to confirm that invariant.",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_geo_management",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_geo_qos_advanced",
+      "case": "guest_geo_qos_advanced_packet_gate",
+      "source_file": "tests/native_geo_qos_advanced.rs",
+      "source_ignore_line": 446,
+      "ignore_reason": "dedicated appliance guest in a pristine child network namespace only",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Geo/QoS and virtual-link packet gate",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_geo_qos_advanced ELF>",
+        "guest_geo_qos_advanced_packet_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/geo-qos-native-selftest.sh",
+        "bytes": 590,
+        "sha256": "43b56a7f2a0b1688b26b292c8d2ce6ae596fbcf0dbe622a6d1e70203157eca2d",
+        "mode": 493
+      },
+      "wrapper_selection": "Wrapper runs --ignored; this target has exactly one current ignored case. Require the final executable inventory to confirm that invariant.",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_geo_qos_advanced",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_ssh",
+      "case": "guest_managed_ssh_authentication_scope_and_restore",
+      "source_file": "tests/native_ssh.rs",
+      "source_ignore_line": 852,
+      "ignore_reason": "dedicated disposable appliance guest, native OpenSSH/cgroup2 and fresh child network namespace only",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "Managed SSH and owned-session lifecycle",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_ssh ELF>",
+        "guest_managed_ssh_authentication_scope_and_restore",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/ssh-native-selftest.sh",
+        "bytes": 1085,
+        "sha256": "f3e6f8a71637d210a49065a394e249a7078f62204a47edf818f769e563af9c28",
+        "mode": 420
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_ssh",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_identity_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1146,
+      "ignore_reason": "dedicated appliance child namespace and exact source-built Squid SAN correction required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "Strict TLS origin identity",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_utm_tls_identity_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/utm-tls-identity-selftest.sh",
+        "bytes": 4347,
+        "sha256": "180b500ae1e8e9b069f91cee0b4e722bda857d0639aafcd2ce969a390dafc114",
+        "mode": 420
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_product_supervisor_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1524,
+      "ignore_reason": "dedicated ephemeral guest with isolated NICs, signed CVD diagnostic medium and actual product supervisor required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "UTM product-supervisor lifecycle",
+      "priority": "FIRST_NATIVE_HISTORICAL_FAILURE",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_utm_product_supervisor_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/utm-supervisor-selftest.sh",
+        "bytes": 12793,
+        "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5",
+        "mode": 420
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "FAIL",
+        "image10": "FAIL",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_granular_mark_copy_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1870,
+      "ignore_reason": "dedicated appliance child namespace and actual nftables kernel required",
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Granular mark-copy packet gate",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_granular_mark_copy_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/final-native-batch.sh",
+        "bytes": 3575,
+        "sha256": "a7c8e671e02d81a375664da420137355a6e2c77e1597eac44821f8bdb08f420a",
+        "mode": 493
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_clamd_cold_load_profile",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2337,
+      "ignore_reason": "disposable appliance guest, complete signed CVD medium and isolated child namespace required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "ClamAV complete-signature cold load",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_clamd_cold_load_profile",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/utm-clamd-coldload-selftest.sh",
+        "bytes": 619,
+        "sha256": "8b43ec5f61b9af872b4c4d8cfdc9ae417dd9ade4ab738fbb60f5fc1eba936f25",
+        "mode": 493
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_antivirus_redis_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2608,
+      "ignore_reason": "real appliance, installed native engines, isolated child network namespace and verified CVD medium required",
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "UTM TLS/AV/Redis packet pipeline",
+      "priority": "FRESH_NATIVE_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified native_utm ELF>",
+        "guest_utm_tls_antivirus_redis_gate",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": {
+        "path": "appliance/validation/utm-native-selftest.sh",
+        "bytes": 1892,
+        "sha256": "3e51bbd00c83efeef9e3f07f384e301b0649be420b68f43a73c02f61bb108e66",
+        "mode": 420
+      },
+      "wrapper_selection": "Exact named selector is present in the actual wrapper",
+      "required_environment_variable": null,
+      "fresh_executable": {
+        "from_final_source_target": "test:native_utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "PENDING",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "PASS",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": true,
+      "fresh_case_result": "PENDING"
+    },
+    {
+      "target": "test:utm",
+      "case": "export_native_qa_fixture",
+      "source_file": "tests/utm.rs",
+      "source_ignore_line": 599,
+      "ignore_reason": "exports a native QA fixture; requires AEGIS_UTM_QA_DIR",
+      "category": "host_preparation",
+      "owner": "root",
+      "mapped_gate": "UTM configuration export",
+      "priority": "FRESH_PREPARATION_REQUIRED",
+      "direct_exact_argv_template": [
+        "<fresh qualified utm ELF>",
+        "export_native_qa_fixture",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "wrapper": null,
+      "wrapper_selection": null,
+      "required_environment_variable": "AEGIS_UTM_QA_DIR",
+      "fresh_executable": {
+        "from_final_source_target": "test:utm",
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "profile": {
+          "opt_level": "s",
+          "debug_assertions": false
+        }
+      },
+      "new_source_result": "PENDING",
+      "new_image_result": "NOT_APPLICABLE",
+      "historical_result": {
+        "case": "PASS",
+        "image10": "NOT_APPLICABLE",
+        "inherited": false
+      },
+      "ordinary_source_pass_credit": 0,
+      "native_enforcement_requires_actual_named_case": false,
+      "fresh_case_result": "PENDING"
+    }
+  ],
+  "source_and_artifact_requirements": [
+    "Complete PASS, failed=0 and complete expected target/doctest inventory",
+    "Every frozen input unchanged; controller/result/manifest/archive digest readback",
+    "Release opt_level=s, debug_assertions=false and test=true for each preserved diagnostic",
+    "Exact preserved ordinary mode0755 executable bytes/hash from this final source run",
+    "Actual compiled all/ignored --list names must match the20-case plan and source report before any native scheduling",
+    "Bind exact new controller/image/root/kernel/media identities for every native result; no interrupted/failed/historical artifact substitution.",
+    "Preserve all failed and infrastructure attempts separately; source ignored counts never become ordinary test passes."
+  ],
+  "priority_and_sequence": [
+    "Run the four pure preparation/import cases with fresh binaries, preserving private generated CA outputs outside deliverables",
+    "Prioritize guest_utm_product_supervisor_gate because both historical image10 attempts failed and new reload/readiness behavior must be exercised",
+    "Use fresh short TLS identity and full Advanced family gate early; only the full Advanced sequence counts as its named aggregate",
+    "The seven-entry OS batch covers nine named ignored native cases plus two separately counted compiler/capacity gates",
+    "Run full UTM pipeline, automatic coexistence, managed SSH and dedicated complete-CVD cold profile separately; root/OS may reorder independent gates for resources",
+    "One guest at a time. No competing Cargo/link during a6GiB engine guest without coordinated capacity"
+  ],
+  "new_family_coverage": {
+    "full_gate": "guest_operational_services_peer_gate",
+    "nested_helper": "test_dhcp_family_switches",
+    "currently_implemented_stages": 11,
+    "new_ignored_cases": 0,
+    "planned_marker_fields": [
+      "independent_family_switches=1",
+      "ra_only_no_udp547=1",
+      "stateless_no_ra_information=1",
+      "ipv6_empty_dns_default=1",
+      "ipv6_dns_suppression=1",
+      "advertised_link_local_dns_query=1"
+    ],
+    "stateless_without_ra_information_exchange": "Applied source retains the original stateless-without-RA Information-Request/Reply, exact DNS option and no-IA/no-RA controls; fresh full-source and native results remain pending.",
+    "scope_limit": "Fixture-owned generated configs do not substitute for final S40 UID/argv/API startup proof.",
+    "original_switch_stage_count": 8,
+    "original_switch_stages": [
+      "families-both",
+      "families-v4-disabled",
+      "families-v6-disabled",
+      "families-dhcpv6-without-ra",
+      "families-stateless-without-ra",
+      "families-ra-only",
+      "families-disabled",
+      "families-restored"
+    ],
+    "dns_default_stage_count": 3,
+    "total_family_and_dns_stages": 11,
+    "dns_default_extension": {
+      "nested_helper": "test_ipv6_dns_defaults",
+      "source": {
+        "path": "tests/native_advanced_services.rs",
+        "bytes": 122450,
+        "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37",
+        "mode": 420
+      },
+      "compiler_source": {
+        "path": "src/advanced.rs",
+        "bytes": 182163,
+        "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc",
+        "mode": 420
+      },
+      "compiler_contract": "Separate port=0 IPv6 engine; empty DNS defaults to tagged [fe80::] only when core LAN DNS is enabled and listens on the exact interface. Explicit DNS servers are unchanged.",
+      "stages": [
+        {
+          "stage": "default-on",
+          "core_dns_enabled": true,
+          "exact_ipv6_interface_listed": true,
+          "expected": [
+            "Correlated DHCPv6 Information-Reply option23 equals actual router link-local",
+            "Source-bound live RA with expected autonomous prefix and same RDNSS",
+            "Actual UDP53 query to advertised scoped link-local returns the exact fixture local A record"
+          ],
+          "native_result": "PENDING"
+        },
+        {
+          "stage": "default-dns-off",
+          "core_dns_enabled": false,
+          "exact_ipv6_interface_listed": true,
+          "expected": [
+            "Positive correlated Information-Reply with option23 absent",
+            "Source-bound live RA/prefix continues with RDNSS absent",
+            "Independent DHCPv6/RA process remains present; core DNS absent"
+          ],
+          "native_result": "PENDING"
+        },
+        {
+          "stage": "default-interface-unlisted",
+          "core_dns_enabled": true,
+          "exact_ipv6_interface_listed": false,
+          "expected": [
+            "Positive correlated Information-Reply with option23 absent",
+            "Source-bound live RA/prefix continues with RDNSS absent",
+            "Core DNS runs on another configured interface; separate IPv6 engine remains present"
+          ],
+          "native_result": "PENDING"
+        }
+      ],
+      "new_stage_count": 3,
+      "new_ordinary_parser_tests": [
+        "recursive_dns_options_require_complete_live_router_advertisements",
+        "advertised_local_dns_reply_requires_question_owner_and_exact_answer"
+      ],
+      "ordinary_parser_tests_in_target": [
+        "information_reply_validation_requires_identity_dns_and_no_address_allocation",
+        "recursive_dns_options_require_complete_live_router_advertisements",
+        "advertised_local_dns_reply_requires_question_owner_and_exact_answer"
+      ],
+      "new_ignored_cases": 0,
+      "native_result": "PENDING",
+      "bounds": {
+        "information_request": {
+          "attempts": 4,
+          "seconds": 12,
+          "received_bytes": 4097,
+          "accepted_bytes_max": 4096,
+          "packets_max": 64
+        },
+        "router_advertisement": {
+          "solicitations": 4,
+          "seconds": 8,
+          "receive_ms": 250,
+          "received_bytes": 4097,
+          "accepted_bytes_max": 4096,
+          "packets_max": 128
+        },
+        "local_dns_query": {
+          "attempts": 3,
+          "seconds": 6,
+          "receive_ms": 250,
+          "received_bytes": 513,
+          "accepted_bytes_max": 512
+        }
+      },
+      "limits": [
+        "Server identifier presence/shape is checked; equality to a pre-known server DUID is not claimed.",
+        "Only the positive default-on stage queries the actual advertised resolver; suppression stages require positive DHCPv6/RA packets with DNS options absent.",
+        "Fixture-owned foreground processes do not establish S40 nobody UID, protected API status or reboot persistence. Separate product lifecycle supplements remain required."
+      ],
+      "application_evidence": [
+        {
+          "path": "docs/validation/m06-run3-corrective-scope/native-dns-application/APPLIED.json",
+          "bytes": 584,
+          "sha256": "982b7b955173d2f3c44bbf2857ae6ccd138a9694d3d041d662f99ac4b1357f04",
+          "mode": 420
+        },
+        {
+          "path": "docs/validation/m06-run3-corrective-scope/native-dns-application/PROPOSAL.json",
+          "bytes": 3342,
+          "sha256": "0f20dd1c39a7faba941aaa3e0a55dac2ef5b9e092a2f09b56c297c290d1873e3",
+          "mode": 420
+        }
+      ]
+    },
+    "ordinary_parser_tests_in_target": [
+      "information_reply_validation_requires_identity_dns_and_no_address_allocation",
+      "recursive_dns_options_require_complete_live_router_advertisements",
+      "advertised_local_dns_reply_requires_question_owner_and_exact_answer"
+    ],
+    "new_ordinary_parser_tests_in_run4": 2,
+    "compiled_and_native_result": "PENDING"
+  },
+  "ha_wireguard_source_coverage": {
+    "target": "test:advanced_ha_wg",
+    "ordinary_cases": 4,
+    "ignored_cases": 0,
+    "combined_native_WG_HA_proof": false,
+    "limits": "Separate WireGuard payload and physical-interface HA native cases plus source validation do not establish encrypted HA failover or split-brain/flow continuity.",
+    "source": {
+      "path": "tests/advanced_ha_wg.rs",
+      "bytes": 5483,
+      "sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8",
+      "mode": 420
+    },
+    "fresh_source_result": "PENDING"
+  },
+  "additional_required_gates_outside_20": [
+    {
+      "name": "Granular compiler semantic/application readback",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "granular-readback",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "Supplied full-CSV native CLI/nft capacity",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "supplied-csv-capacity",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "Core product topology/DNS/DHCP/IPv4+IPv6 IPS aggregate",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "core-packets",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "New family S40 exact UID/argv/listener/status startup and service transaction",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "managed-family-s40",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false,
+      "external_supplement": "managed_family_s40"
+    },
+    {
+      "name": "Immutable-root rejection",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "immutable-root",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "BIOS installer with existing flags/legacy/WAN-SSH assertions",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "installer-bios",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false,
+      "preserved_original_assertion_statements": 85,
+      "executing_wrapper": "docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py"
+    },
+    {
+      "name": "UEFI installer with existing flags/legacy/WAN-SSH assertions",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "installer-uefi",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false,
+      "preserved_original_assertion_statements": 85,
+      "executing_wrapper": "docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py"
+    },
+    {
+      "name": "BIOS QA A/B update/rollback plus API-only backup/restore/cold-boot and synthetic credential lifecycle",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "qa-bios",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "UEFI QA A/B update/rollback plus API-only backup/restore/cold-boot and synthetic credential lifecycle",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "qa-uefi",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "gate_id": "optical-isolation-bios",
+      "name": "BIOS both-direction engineering optical isolation and cold return",
+      "status": "PENDING_NEW_IMAGE",
+      "result": "PENDING",
+      "run_with": "installer-bios",
+      "external_supplement": "optical_isolation",
+      "scope": "Exact old/new protected release and immutable-root identity, transient RAM DNS/password writes, unchanged full disk bytes, old/new disk-only cold return.",
+      "additional_boots": 4,
+      "ignored_case_credit": 0,
+      "ordinary_source_pass_credit": 0,
+      "historical_passes_inherited": false
+    },
+    {
+      "gate_id": "installed-family-bios",
+      "name": "BIOS installed independent-family configuration and S40 identity across existing disk-only reboot",
+      "status": "PENDING_NEW_IMAGE",
+      "result": "PENDING",
+      "run_with": "installer-bios",
+      "external_supplement": "installed_family",
+      "scope": "Separate VLAN38 with retained disabled DHCPv4 pool and active DHCPv6/RA; exact API configuration, S40 UID/argv/config/executable/lease-path status and distinct boot UUID.",
+      "limits": "No issued IPv4/IPv6 lease or DHCP/RA packet continuity through reboot is claimed. Original positive topology/routes/DNS checks remain exercised.",
+      "additional_boots": 0,
+      "ignored_case_credit": 0,
+      "ordinary_source_pass_credit": 0,
+      "historical_passes_inherited": false
+    },
+    {
+      "gate_id": "optical-isolation-uefi",
+      "name": "UEFI both-direction engineering optical isolation and cold return",
+      "status": "PENDING_NEW_IMAGE",
+      "result": "PENDING",
+      "run_with": "installer-uefi",
+      "external_supplement": "optical_isolation",
+      "scope": "Exact old/new protected release and immutable-root identity, transient RAM DNS/password writes, unchanged full disk bytes, old/new disk-only cold return.",
+      "additional_boots": 4,
+      "ignored_case_credit": 0,
+      "ordinary_source_pass_credit": 0,
+      "historical_passes_inherited": false
+    },
+    {
+      "gate_id": "installed-family-uefi",
+      "name": "UEFI installed independent-family configuration and S40 identity across existing disk-only reboot",
+      "status": "PENDING_NEW_IMAGE",
+      "result": "PENDING",
+      "run_with": "installer-uefi",
+      "external_supplement": "installed_family",
+      "scope": "Separate VLAN38 with retained disabled DHCPv4 pool and active DHCPv6/RA; exact API configuration, S40 UID/argv/config/executable/lease-path status and distinct boot UUID.",
+      "limits": "No issued IPv4/IPv6 lease or DHCP/RA packet continuity through reboot is claimed. Original positive topology/routes/DNS checks remain exercised.",
+      "additional_boots": 0,
+      "ignored_case_credit": 0,
+      "ordinary_source_pass_credit": 0,
+      "historical_passes_inherited": false
+    }
+  ],
+  "preparation_disclosure": [
+    "The initial mapping check refused a wrapper that invokes --ignored without a literal case name; review confirmed Geo-management/Geo-QoS/Advanced each currently contain exactly one ignored case. Final compiled inventory must reconfirm this instead of assuming an exact-name wrapper.",
+    "No generated CA/private token/signing material is copied into the plan.",
+    "The supplied CSV and full signed CVD/peer payloads stay external diagnostics, not hardcoded production assets.",
+    "Run3 ended FAIL652/2/20ignored; its successful component targets do not qualify its artifacts for this final native plan.",
+    "The13 additional gate entries describe scopes; optical/installed-family entries are composed into their existing BIOS/UEFI installer flows and are not additional ignored Rust cases."
+  ],
+  "execution": {
+    "source_scan": true,
+    "frozen_source_readback": true,
+    "cargo": false,
+    "compiled_harness_listing": false,
+    "exporter": false,
+    "image": false,
+    "guest": false
+  },
+  "prior_revision": {
+    "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN.json",
+    "bytes": 40013,
+    "sha256": "809dd18cfacc7b9683d814c4aba3061d77a9f2d43e8713942bb07c87ec341dcc",
+    "mode": 420
+  },
+  "implementation_source_bindings": [
+    {
+      "path": "Cargo.lock",
+      "bytes": 50306,
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c",
+      "mode": 420
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 1475,
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d",
+      "mode": 420
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "bytes": 27406,
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e",
+      "mode": 493
+    },
+    {
+      "path": "config/example-policy.json",
+      "bytes": 2383,
+      "sha256": "aa540075cbc2909f4532388f7ae0a5872c780f5fe91cbed1df668505b80045d2",
+      "mode": 420
+    },
+    {
+      "path": "config/providers.example.json",
+      "bytes": 1499,
+      "sha256": "9897bc956c834b0d79c015805fc0044456e68a78464ccd51b837f1419a4bd849",
+      "mode": 420
+    },
+    {
+      "path": "src/adaptive.rs",
+      "bytes": 32156,
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8",
+      "mode": 420
+    },
+    {
+      "path": "src/advanced.rs",
+      "bytes": 182163,
+      "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc",
+      "mode": 420
+    },
+    {
+      "path": "src/ai.rs",
+      "bytes": 33955,
+      "sha256": "14e5977c1efe1eeebc014bcb21ac4cf85aea293fdc4637ff2ee869073a6b50b4",
+      "mode": 420
+    },
+    {
+      "path": "src/appliance_status.rs",
+      "bytes": 31272,
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8",
+      "mode": 420
+    },
+    {
+      "path": "src/archive_inspect.rs",
+      "bytes": 28122,
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f",
+      "mode": 420
+    },
+    {
+      "path": "src/archive_inspect_tests.rs",
+      "bytes": 12238,
+      "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302",
+      "mode": 420
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 24606,
+      "sha256": "17005bc7736b745d1c32e1e5c27b1e51a27dad557cd529662418e2491cb84b8a",
+      "mode": 420
+    },
+    {
+      "path": "src/auth.rs",
+      "bytes": 27252,
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9",
+      "mode": 420
+    },
+    {
+      "path": "src/backup.rs",
+      "bytes": 91761,
+      "sha256": "9bb35db4dca53f105c490c2fc217b530135d5bcf73541a908549adcf16a15923",
+      "mode": 420
+    },
+    {
+      "path": "src/bridge_vlan.rs",
+      "bytes": 25204,
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47",
+      "mode": 420
+    },
+    {
+      "path": "src/content_scan.rs",
+      "bytes": 49858,
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8",
+      "mode": 420
+    },
+    {
+      "path": "src/control.rs",
+      "bytes": 30980,
+      "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab",
+      "mode": 420
+    },
+    {
+      "path": "src/dashboard.rs",
+      "bytes": 10762,
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145",
+      "mode": 420
+    },
+    {
+      "path": "src/detection.rs",
+      "bytes": 47821,
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d",
+      "mode": 420
+    },
+    {
+      "path": "src/extensions.rs",
+      "bytes": 29019,
+      "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292",
+      "mode": 420
+    },
+    {
+      "path": "src/frontend.rs",
+      "bytes": 9245,
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5",
+      "mode": 420
+    },
+    {
+      "path": "src/geo.rs",
+      "bytes": 45272,
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b",
+      "mode": 420
+    },
+    {
+      "path": "src/granular_firewall.rs",
+      "bytes": 41926,
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88",
+      "mode": 420
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 674,
+      "sha256": "193a2fa46c4b5591252599e6725615c536840a66817eb02cf8f6d5b71db7a2b7",
+      "mode": 420
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 28447,
+      "sha256": "604fc1999032ca7c4bb1b8fccb62635100883c06d5e011145ff26f1cc0613968",
+      "mode": 420
+    },
+    {
+      "path": "src/maintenance.rs",
+      "bytes": 30774,
+      "sha256": "4141875368ba412afb42b3e9877a8305da852e9d12f3fddf01673bf2dd29fb76",
+      "mode": 420
+    },
+    {
+      "path": "src/network.rs",
+      "bytes": 114258,
+      "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e",
+      "mode": 420
+    },
+    {
+      "path": "src/origin.rs",
+      "bytes": 10904,
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672",
+      "mode": 420
+    },
+    {
+      "path": "src/policy.rs",
+      "bytes": 100130,
+      "sha256": "e592fb342bd8cac29e38b82243c93e28004b28cd17b9c2ba14c212f9cee7a01e",
+      "mode": 420
+    },
+    {
+      "path": "src/provider_credentials.rs",
+      "bytes": 40021,
+      "sha256": "88ba2170ba4064695af022fc6cccf1469b9644ffd74c826c9f34090e907188b1",
+      "mode": 420
+    },
+    {
+      "path": "src/qos.rs",
+      "bytes": 68694,
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234",
+      "mode": 420
+    },
+    {
+      "path": "src/qualification.rs",
+      "bytes": 53299,
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277",
+      "mode": 420
+    },
+    {
+      "path": "src/routing.rs",
+      "bytes": 40031,
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583",
+      "mode": 420
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 106695,
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904",
+      "mode": 420
+    },
+    {
+      "path": "src/sensor.rs",
+      "bytes": 21146,
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062",
+      "mode": 420
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 55257,
+      "sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d",
+      "mode": 420
+    },
+    {
+      "path": "src/services.rs",
+      "bytes": 35697,
+      "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5",
+      "mode": 420
+    },
+    {
+      "path": "src/services/native.rs",
+      "bytes": 12275,
+      "sha256": "e3bb4d24f66aff177bfa201ea10ba3a22062576bbf5dd04ccf2c600af0f2e09b",
+      "mode": 420
+    },
+    {
+      "path": "src/services/recovery.rs",
+      "bytes": 11167,
+      "sha256": "45e76e01dc6fd3fb4ebdd2508d50da57a7028822789590583ba68dacaaabbfe5",
+      "mode": 420
+    },
+    {
+      "path": "src/ssh.rs",
+      "bytes": 31755,
+      "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7",
+      "mode": 420
+    },
+    {
+      "path": "src/ssh_scope.rs",
+      "bytes": 10682,
+      "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5",
+      "mode": 420
+    },
+    {
+      "path": "src/storage.rs",
+      "bytes": 6420,
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf",
+      "mode": 420
+    },
+    {
+      "path": "src/telemetry.rs",
+      "bytes": 30206,
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7",
+      "mode": 420
+    },
+    {
+      "path": "src/updates.rs",
+      "bytes": 68327,
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c",
+      "mode": 420
+    },
+    {
+      "path": "src/utm.rs",
+      "bytes": 146539,
+      "sha256": "09b6e82352fb3d9e09e7f9238bcd536736a04a7b79fd7670e3f3005afa914908",
+      "mode": 420
+    },
+    {
+      "path": "src/utm_reload.rs",
+      "bytes": 28863,
+      "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81",
+      "mode": 420
+    },
+    {
+      "path": "src/worker.rs",
+      "bytes": 15130,
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641",
+      "mode": 420
+    },
+    {
+      "path": "tests/advanced_ha_wg.rs",
+      "bytes": 5483,
+      "sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8",
+      "mode": 420
+    },
+    {
+      "path": "tests/provider_credentials.rs",
+      "bytes": 17258,
+      "sha256": "cfcec3e8c7ebcec944df35bc697b92490c8e41a41a8844d8e1c51923dce7d33e",
+      "mode": 420
+    },
+    {
+      "path": "tests/services_independent.rs",
+      "bytes": 18327,
+      "sha256": "09c39ea85728b302f3fb4eb3873286dfe3b5be670468fddbc090fd05e66cbf89",
+      "mode": 420
+    },
+    {
+      "path": "tests/services_optional_defaults.rs",
+      "bytes": 9440,
+      "sha256": "3b4a40104632664642d6be8ebc621c2aeac97b0053f8b1688a7b86ecada90e11",
+      "mode": 420
+    },
+    {
+      "path": "web/app.css",
+      "bytes": 18717,
+      "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4",
+      "mode": 420
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 169640,
+      "sha256": "7b4d391d4e10dc1034111e72e89e4cf38b3aa66b7428b3e871ae1fd096d6f999",
+      "mode": 420
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 8431,
+      "sha256": "86e9d93af430fcc6109ac9ec56c32dac1cda94350f4b75cdbc1574b049cc541f",
+      "mode": 420
+    },
+    {
+      "path": "web/security-ui.js",
+      "bytes": 61493,
+      "sha256": "114704a97725ed3f512785d37e01e79d41ee05d2f2fcc08e1762f937e82348be",
+      "mode": 420
+    }
+  ],
+  "source_qualification": {
+    "source_directory": "/tmp/aegis-source-candidate10-run4",
+    "frozen_manifest": {
+      "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea",
+      "mode": 420
+    },
+    "source_archive": {
+      "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.tar.gz",
+      "bytes": 21500748,
+      "sha256": "b9f41b37695e2a72a4ee908fb520e98db932f362651c56c3ec4b05e94b0e5c92",
+      "mode": 420
+    },
+    "frozen_input_count": 343,
+    "frozen_input_verification": "All current paths/bytes/modes/mtime values match the actual run4 snapshot at planning time.",
+    "full_source_result": "PENDING",
+    "compiled_case_reconciliation": "PENDING",
+    "controller": null,
+    "ordinary_source_counts": null,
+    "native_results": "PENDING",
+    "no_historical_pass_inheritance": true,
+    "required_guards": [
+      "Complete PASS, failed=0 and complete expected target/doctest inventory",
+      "Every frozen input unchanged; controller/result/manifest/archive digest readback",
+      "Release opt_level=s, debug_assertions=false and test=true for each preserved diagnostic",
+      "Exact preserved ordinary mode0755 executable bytes/hash from this final source run",
+      "Actual compiled all/ignored --list names must match the20-case plan and source report before any native scheduling"
+    ]
+  },
+  "historical_run3": {
+    "source_directory": "/tmp/aegis-source-candidate10-run3",
+    "status": "FAIL",
+    "passed": 652,
+    "failed": 2,
+    "ignored": 20,
+    "all_inputs_unchanged": true,
+    "report": {
+      "path": "/tmp/aegis-source-candidate10-run3/source-results.json",
+      "bytes": 367356,
+      "sha256": "a77b6d9395a22292bfff8c93ad1bbc268f88d18c011ebba3965ac663e0b77798",
+      "mode": 420
+    },
+    "frozen_manifest": {
+      "path": "/tmp/aegis-source-candidate10-run3/frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40",
+      "mode": 420
+    },
+    "completed_controller_record": {
+      "path": "/tmp/aegis-source-candidate10-run3/controller.json",
+      "bytes": 452,
+      "sha256": "af35ebfff4ebccf79b5adf9126d2519727da91e22d68ab6d2143e5e9bc9bc6cf",
+      "mode": 420
+    },
+    "qualified_for_native_reuse": false,
+    "outcomes_inherited": false
+  },
+  "current_image_wrapper_reviews": [
+    {
+      "path": "docs/validation/m06-engineering-release-isolation/WRAPPER-READY.json",
+      "bytes": 3172,
+      "sha256": "ae370674024750d9774523cc4462d3919dd63a242f034b64ffeb0697db64e132",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-engineering-release-isolation/INDEPENDENT-REVIEW.json",
+      "bytes": 4509,
+      "sha256": "fae32c53fd28d3708561451e0a640246315e8784e277447067c57e52a5b403e0",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+      "bytes": 25030,
+      "sha256": "d284257066f8a190dfac86dda3e06dc4bc193cd556d41b9f9f28c1e1bc6e3d4e",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-image11-preparation/derive-final11-qa.py",
+      "bytes": 10169,
+      "sha256": "5e0bd2072eee7c34932963383d85e3f59d3de0367f376e932069f88fe37c6524",
+      "mode": 493
+    }
+  ],
+  "external_supplement_bindings": {
+    "managed_family_s40": [
+      {
+        "path": "docs/validation/m06-managed-family-lifecycle-supplement/PREPARATION.json",
+        "bytes": 5050,
+        "sha256": "f012f2b09a6ed0acadec6350606e3a9b1d69c29e6482f77713dfb82f6a771360",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-managed-family-lifecycle-supplement/INDEPENDENT-REVIEW.json",
+        "bytes": 4171,
+        "sha256": "68b0613f0e4c5904a156a5b80b021f2cf9a2ffc793941af77914743f811d9e87",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-managed-family-lifecycle-supplement/managed-family-lifecycle.py",
+        "bytes": 30127,
+        "sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-managed-family-lifecycle-supplement/run-managed-family-core.py",
+        "bytes": 15631,
+        "sha256": "570373568c85b042d98a2359455ccb135c188e492af108c004817ffe761d8973",
+        "mode": 420
+      }
+    ],
+    "installed_family": [
+      {
+        "path": "docs/validation/m06-installed-family-persistence/PREPARATION.json",
+        "bytes": 4180,
+        "sha256": "d6aff23a03f92a726c4bf498718259177db565dfc7b10fea74284bd31706c572",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-installed-family-persistence/INDEPENDENT-REVIEW.json",
+        "bytes": 7396,
+        "sha256": "c7901af7871ca86b3c4856fe026eef199b8808d505ca467ee0bf5dc1513c055a",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-installed-family-persistence/installed-family-persistence.py",
+        "bytes": 29539,
+        "sha256": "9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py",
+        "bytes": 11249,
+        "sha256": "65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe",
+        "mode": 420
+      }
+    ],
+    "optical_isolation": [
+      {
+        "path": "docs/validation/m06-engineering-optical-supplement/revision2/PREPARATION.json",
+        "bytes": 2333,
+        "sha256": "e6499a41a7acfadb2b5921f97bf669c39bf13e2dfae1f11734d41e238cc208e9",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-engineering-optical-supplement/revision2/INDEPENDENT-REVIEW.json",
+        "bytes": 5869,
+        "sha256": "b1af28d2f32a8180c70ef020c069f604fe808a4f021b744bde55231a37f0ec01",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-engineering-optical-supplement/revision2/optical-isolation.py",
+        "bytes": 24168,
+        "sha256": "55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986",
+        "mode": 420
+      }
+    ],
+    "run4_rebinding": [
+      {
+        "path": "docs/validation/m06-run4-external-rebinding/INVENTORY.json",
+        "bytes": 30234,
+        "sha256": "9f4d26b01faa40bfff9a95b54fd44b1a0e2474a3ad70920f8a5751982b879ab8",
+        "mode": 420
+      }
+    ]
+  },
+  "final_image": {
+    "version": "0.6.0-engineering11",
+    "path_when_constructed": "/tmp/aegis-engineering06-candidate11",
+    "manifest": null,
+    "controller": null,
+    "result": "PENDING",
+    "historical_results_inherited": false
+  },
+  "reconciliation_runner": {
+    "prepared_copy": {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/reconcile.py",
+      "bytes": 12440,
+      "sha256": "d99693dbbdbf2bde9ae8d7111a3b61920ed1767505572f0a1880ad7c026b4ccf",
+      "mode": 420
+    },
+    "private_execution_path": "/tmp/aegis-native11-case-reconcile-run4.py",
+    "status": "PREPARED_NOT_EXECUTED",
+    "requires_complete_source_pass_before_any_elf": true,
+    "required_arguments": [
+      "--source-dir",
+      "--source-manifest-sha256",
+      "--plan",
+      "--plan-sha256",
+      "--expected-controller-sha256",
+      "--output"
+    ]
+  }
+}

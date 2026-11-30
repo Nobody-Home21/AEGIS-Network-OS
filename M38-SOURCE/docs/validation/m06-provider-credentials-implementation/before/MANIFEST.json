@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T13:12:14.798732+00:00",
+  "scope": "Pre-change public source/documentation snapshot for root-approved provider credential implementation; no private runtime state, environment values or keys were read. Checkpoint12 separately preserves original complete inputs.",
+  "entries": [
+    {
+      "path": "src/ai.rs",
+      "bytes": 33948,
+      "sha256": "bdf057046f56a85ffb1ec4701db5b410a9393bf79e4e39c98659a4bd8584eb73"
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 93989,
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 51621,
+      "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+    },
+    {
+      "path": "src/control.rs",
+      "bytes": 29678,
+      "sha256": "4e25f00cb45e97b0e80b3c33f04500cc895a5154ab3e0bb93046084a37e4f287"
+    },
+    {
+      "path": "src/backup.rs",
+      "bytes": 88354,
+      "sha256": "6abed6f71ba3598e856c5d7efffeb98aeccb15ec26d6a3f8d61b442c83c80448"
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 23338,
+      "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034"
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 23621,
+      "sha256": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 156340,
+      "sha256": "f1792e791e46a68a18fd80c148496b9300ca00bc6c9624f80f2d8b47e1c5ca8d"
+    },
+    {
+      "path": "tests/ai_runtime.rs",
+      "bytes": 21395,
+      "sha256": "27186c4bddb47071cd6b1ae219d55556e39ba051d76f9bbe2cd7e2d9e3150569"
+    },
+    {
+      "path": "tests/ai_tls.rs",
+      "bytes": 13616,
+      "sha256": "c25f81dcb5122a3c6f8cd0ba12bc6f257f9ae3a32a3035e5505c2a5fc81b9892"
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "bytes": 13501,
+      "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274"
+    },
+    {
+      "path": "README.md",
+      "bytes": 48341,
+      "sha256": "4174d7848cad8cc5c8add02b76f8f213e06ab1ef21a56ce282daf7e361a790b4"
+    },
+    {
+      "path": "docs/AI-OPERATIONS.md",
+      "bytes": 30144,
+      "sha256": "94a77099d2f87fb1963eba9d7a45fc68f837e9fc71d63b8c5e9152d0be230dbd"
+    },
+    {
+      "path": "docs/THREAT-MODEL.md",
+      "bytes": 37808,
+      "sha256": "c3a4ce42c073727813d0fffd429aea5f5fb5685d94b27095a9b1a2c90c002bd4"
+    },
+    {
+      "path": "docs/UPDATES.md",
+      "bytes": 19587,
+      "sha256": "0f72aa30091705582fb5e462ec58c00147a013618a4cef6c1c6f5e44be0ac4b7"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "aegis-supervisor-failure-only-wrapper-review-candidate",
+  "recorded_at": "2026-11-25T12:56:29.901438+00:00",
+  "status": "48 inert controls passed; independent review pending; no new guest invoked",
+  "wrapper_sha256": "1c6b8462aef5e580d5a63918163dc64b7ca6ee3f15329d4bbf952f867cb71882",
+  "original_native_case_and_exit_preserved": true,
+  "production_compile_inputs_unchanged": 44,
+  "files": [
+    {
+      "path": "PRODUCTION-UNCHANGED.json",
+      "bytes": 6840,
+      "sha256": "48e2bdd695008c9650104d1e9a619071935fbfd1305d15a0dd165949fefc78c1"
+    },
+    {
+      "path": "control-attempt1/RESULTS.json",
+      "bytes": 12067,
+      "sha256": "c8c334335f5697df8bbd8f913b1f0ebbebda92b7ecf9ec0678b8148bd4184279"
+    },
+    {
+      "path": "control-attempt1/logs.awk",
+      "bytes": 721,
+      "sha256": "9c8e157453955d5e730792ccc4a8537408c728f9c7de5888706c507cfcc91a38"
+    },
+    {
+      "path": "control-attempt1/metadata.awk",
+      "bytes": 5502,
+      "sha256": "2a0fd8de559991c7a5fb5597c75525e952af1a5a29c5e239af2a11d6b455a8c0"
+    },
+    {
+      "path": "control-attempt1/wrapper.sh",
+      "bytes": 12084,
+      "sha256": "c15a22b95786a1bda08cd1064e131dc1e98896e814c68460725e1adf29181c2a"
+    },
+    {
+      "path": "control-attempt2/CASES.json",
+      "bytes": 339522,
+      "sha256": "d97b97b2b060dc3b75d8fb58c7b974f653bc46dd9c6fa31430e2a4469748d5bd"
+    },
+    {
+      "path": "control-attempt2/RESULTS.json",
+      "bytes": 12665,
+      "sha256": "f66cf7c3ef6ae4e14e37a848b0e3879ad3e552b4a4c6ad5c9a84a7a77484514e"
+    },
+    {
+      "path": "control-attempt2/logs.awk",
+      "bytes": 971,
+      "sha256": "2e0448f9616babb1bb2aa136fb7fce4eea00674e9e5214738b93d6986f770aaa"
+    },
+    {
+      "path": "control-attempt2/metadata.awk",
+      "bytes": 5502,
+      "sha256": "2a0fd8de559991c7a5fb5597c75525e952af1a5a29c5e239af2a11d6b455a8c0"
+    },
+    {
+      "path": "control-attempt2/wrapper.sh",
+      "bytes": 12334,
+      "sha256": "1c6b8462aef5e580d5a63918163dc64b7ca6ee3f15329d4bbf952f867cb71882"
+    },
+    {
+      "path": "wrapper.before.sh",
+      "bytes": 949,
+      "sha256": "b81264e959fa7cf039a20ac27394e4fa6b6e1c7666a5d58d31a54045d49db826"
+    },
+    {
+      "path": "wrapper.review-candidate.diff",
+      "bytes": 12004,
+      "sha256": "cae7cf21a2490d77ddc751299dfea03f04f432b8ada1140e14767ceeac79fb51"
+    },
+    {
+      "path": "wrapper.review-candidate.sh",
+      "bytes": 12334,
+      "sha256": "1c6b8462aef5e580d5a63918163dc64b7ca6ee3f15329d4bbf952f867cb71882"
+    }
+  ]
+}

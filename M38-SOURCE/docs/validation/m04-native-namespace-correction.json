@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "scope": "Fixture-only acceptance of a verified inert namespace baseline; no product/image changes",
+  "previous_fixture_sha256": "61345302f8e311428db73fd7131fe27455e01f7a58475a8d6eed5e6c6c6cf90b",
+  "fixture_sha256": "cfeae509d3cc1fedbfea0a028c29e3aa01d3edb5a741ed064f958a45132e940a",
+  "test_source_sha256": "1b3ca581c38ef6f78ede982dc30c5b4478d4ce84740bcc8e18d2208627a35331",
+  "diff_sha256": "e2bd2ea16b3e3be376b9f5c292350dd09944d7c1339fbfcc6f418c25875325a3",
+  "source_inventory_record": "m04-source-namespace-observation.json",
+  "source_inventory_sha256": "7d6b064a2bb725a71cf07be3bca3816629545466e6fd8171ad06d21f4b518e9f",
+  "offline_regressions": {
+    "passed": 6,
+    "failed": 0,
+    "accepted_baseline_cases": 2,
+    "negative_cases": 41,
+    "host_network_mutations": false,
+    "log_sha256": "a60d2db169dccc2fb42577e02e03e6217ad8a452880d2b5439a4107a68b368c3"
+  },
+  "shell_syntax_passed": true,
+  "python_test_syntax_passed": true,
+  "remaining_native_fixture_byte_identical": true,
+  "native_assertions_changed": false,
+  "acceptance": "Dedicated appliance; valid child namespace distinct from PID1; exactly down loopback, optionally observed down NOARP sit0 with actual SIT/ip6ip any endpoints; no UP links, addresses or routes in any table; no failed inventory command",
+  "interfaces_modified_by_baseline_guard": false,
+  "unknown_or_configured_interfaces_rejected": true,
+  "production_changed": false,
+  "guest_executed_after_correction": false,
+  "controller_sha256": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+  "native_harness_sha256": "a92fc3f7bde093ce5773c4893728323bd71aabca2cb3ec01376baef2bfbd4841",
+  "source_iso_sha256": "cab86b4ec7a55fd4352dc69c394583e774529d113129b2626a536bd8d9eb5de0",
+  "engineering_iso_sha256": "4347f6c817d3556cd05d7ee8fb9acacf750e704f95efd8348116308352488172",
+  "receipt_runner": {
+    "path": ".validation/m04-native-baseline-correction/run-native-profile.py",
+    "sha256": "3dda26b4c4d9cd7cd8bed7f179f925997cb031c038ea7af272ad9b9ae3e90005",
+    "syntax_passed": true,
+    "bookkeeping_only": true,
+    "artifacts": [
+      "services-topology-results.json",
+      "native-services.log",
+      "native-status.txt",
+      "arp-headers.json",
+      "product-dns-peer.log"
+    ],
+    "scope": "One actual invocation/observed process exit/log hash; preserve original artifacts and bind their hashes in per-profile execution.json; no retry"
+  },
+  "independent_review": {
+    "reviewer": "root",
+    "blocking_findings": 0,
+    "fixture_sha256": "cfeae509d3cc1fedbfea0a028c29e3aa01d3edb5a741ed064f958a45132e940a",
+    "test_sha256": "1b3ca581c38ef6f78ede982dc30c5b4478d4ce84740bcc8e18d2208627a35331",
+    "scope": [
+      "Exact observed inert SIT baseline and isolated-shell regression cases reviewed",
+      "Child namespace and all inventory read checks fail closed",
+      "No link/address/route mutation in baseline guard; all70 packet assertions retained",
+      "Durable one-run execution/artifact receipt runner reviewed without blocker"
+    ]
+  }
+}

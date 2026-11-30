@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagnostic_only": true,
+  "guest_executed": false,
+  "qualification_pass": false,
+  "purpose": "Observe exact product ip output and actual fresh-child namespace inventory after the source native prerequisite failure",
+  "source_failure_report_sha256": "7a26f69e1f40f1a5767a46e91df36a12cfbc40eec6a30f514afcde022c33850a",
+  "driver_files": [
+    {
+      "path": ".validation/m04-namespace-diagnostic/namespace-readonly-check.py",
+      "bytes": 15053,
+      "sha256": "2abd051769acdbe162bcfb2d16f2c1ec2a5d870e6042fefac308c6365d984451"
+    },
+    {
+      "path": ".validation/m04-namespace-diagnostic/namespace-observe.sh",
+      "bytes": 3163,
+      "sha256": "39eac7e92cae4fdd9ef70394a88d7438dc1872db37732687d69624d29e1bcfe2"
+    },
+    {
+      "path": ".validation/m04-namespace-diagnostic/test-namespace-observation.py",
+      "bytes": 5532,
+      "sha256": "f10c552809ae2f1acdb09073d82ba68e114a8dd8ff704fe90617389e9c5f3e3c"
+    }
+  ],
+  "input_files": {
+    "source_iso": {
+      "path": ".validation/m04-source-candidate5/aegis-source-x86_64.iso",
+      "sha256": "cab86b4ec7a55fd4352dc69c394583e774529d113129b2626a536bd8d9eb5de0"
+    },
+    "controller": {
+      "path": "target/release/aegis",
+      "sha256": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6"
+    },
+    "native_harness_unchanged": {
+      "path": "appliance/validation/services-topology-check.py",
+      "sha256": "a92fc3f7bde093ce5773c4893728323bd71aabca2cb3ec01376baef2bfbd4841"
+    },
+    "native_fixture_guard_unchanged": {
+      "path": "appliance/validation/services-m04-selftest.sh",
+      "sha256": "61345302f8e311428db73fd7131fe27455e01f7a58475a8d6eed5e6c6c6cf90b"
+    },
+    "vga_helpers": {
+      "path": "appliance/validation/boot-check.py",
+      "sha256": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f"
+    },
+    "console_helpers": {
+      "path": "appliance/validation/origin-boot-check.py",
+      "sha256": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+    },
+    "diagnostic_busybox": {
+      "path": "/workspace/scratch/5a846f06f2fa/.tools/appliance/debian-root/usr/bin/busybox",
+      "sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd"
+    }
+  },
+  "driver_patch_sha256": "effb99f473f70337093b38a4ff0f49d6cfedb1140c11d11cd0eaf18388a03fb6",
+  "offline_tests": {
+    "passed": 6,
+    "failed": 0,
+    "log_sha256": "637ab2445e88d4d2df660f1a6b3a26b5da981bc7f96b0db69a14f728b3e81876",
+    "actual_emitted_frames_measured": 25,
+    "maximum_actual_frame_length_including_newline": 493,
+    "framed_commands_shell_syntax_checked": 25,
+    "full_diagnostic_script_shell_syntax_checked": true,
+    "coverage": "Exact frame-emitter lengths/syntax; archive completeness, traversal/symlink/duplicate/status/size rejection; isolation/cleanup/executable-identity rejection; invalid argument/no-frame behavior"
+  },
+  "commands": {
+    "namespace_changes": [
+      "Create one uniquely named m04-observe child namespace",
+      "Remove that same namespace"
+    ],
+    "inventory": [
+      "Parent/self/PID1 namespace identities",
+      "Product ip resolved target, SHA256, version",
+      "ip -o link show stdout/stderr/exit",
+      "ip -d -o and -j -d link show",
+      "IPv4/IPv6 JSON address inventories",
+      "IPv4/IPv6 JSON routes in all tables",
+      "/proc/self/net/dev"
+    ],
+    "read_command_budget_seconds": 8,
+    "child_observation_budget_seconds": 120,
+    "outer_console_observation_budget_seconds": 200,
+    "individual_stdout_stderr_limit_bytes": 32768,
+    "compressed_capture_limit_bytes": 16384,
+    "expanded_capture_limit_bytes": 131072,
+    "transport": "Read-only diagnostic CD and bounded VGA/base64 frames; no HTTP transport",
+    "outer_budget_note": "Allows the 120-second child bound plus up to 48 seconds for parent identity, creation and deletion captures, with transport margin; no retry."
+  },
+  "packet_generators_run": false,
+  "link_address_route_firewall_changes": false,
+  "product_configuration_changes": false,
+  "normal_boot_note": "Normal appliance startup networking may occur; no diagnostic packet probe is generated",
+  "known_hypothesis": "Source kernel fallback tunnel devices are unproven until captured; existing native namespace guard is not relaxed",
+  "independent_review": {
+    "reviewer": "root",
+    "blocking_findings": 0,
+    "driver_sha256": "2abd051769acdbe162bcfb2d16f2c1ec2a5d870e6042fefac308c6365d984451",
+    "scope": [
+      "Dedicated disposable guest and verified controller identity",
+      "Only one new child namespace created and removed; no explicit link/address/route/firewall changes or packet generator",
+      "Bounded commands/output/archive parsing and short VGA transport",
+      "Unsupported inventory options remain visible as nonzero command statuses; no qualification inferred"
+    ]
+  }
+}

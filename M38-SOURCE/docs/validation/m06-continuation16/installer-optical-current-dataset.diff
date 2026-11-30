@@ -1,0 +1,96 @@
+--- run-installer-optical-isolation.py
++++ run-installer-optical-current-dataset.py
+@@ -1,5 +1,7 @@
+ #!/usr/bin/env python3
+-"""Run the unchanged full installer with separately bound optical observations.
++"""Run engineering12/current-dataset installer and optical observations.
++
++This separate diagnostic input profile does not reproduce the unavailable original CSV.
+ 
+ Default is plan-only. --check-only does not start a guest. --execute requires a
+ complete, unchanged release-profile source PASS and exact engineering12 composition.
+@@ -35,6 +37,19 @@
+ NEW_RELEASE_SHA256 = hashlib.sha256(NEW_RELEASE_BYTES).hexdigest()
+ HELPER = REPO / 'docs/validation/m06-engineering-optical-supplement/revision2/optical-isolation.py'
+ HELPER_SHA256 = '55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986'
++ORIGINAL_INPUT_PROFILE = HERE / 'run-installer-optical-isolation.py'
++ORIGINAL_INPUT_PROFILE_SHA256 = '9db9466486d5cb2e4aab5610ff4b3d2d4de9f80fdd0b156431217cd7e535cb4f'
++CURRENT_CSV_IDENTITY = {'bytes': 14072081, 'sha256': '9b207eedfff757c9e58d6d5655424ca0ad4af86e69a78148f9384029e37ea714'}
++DATASET_PROFILE = {
++    'name': 'engineering12-current-dataset',
++    'diagnostic_input_only': True,
++    'original_dataset_available': False,
++    'original_dataset_reproduced': False,
++    'original_dataset': {'bytes': 13825304, 'sha256': '4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428'},
++    'selected_dataset': CURRENT_CSV_IDENTITY,
++    'logical_runtime_assertions_changed': False,
++    'scope': 'Installed persistence and optical/family supplements with a separately pinned current provider CSV; not an original-dataset reproduction or native capacity qualification',
++}
+ IMAGE_FILES = (
+     'aegis-validation-x86_64-bios.iso', 'vmlinuz', 'aegis-validation-initramfs.cpio.gz', 'rootfs.squashfs',
+     'root-staging.cpio.gz', 'BUILD-MANIFEST.json', 'immutable-root/BUILD-MANIFEST.json',
+@@ -116,6 +131,8 @@
+         report['scope'] += '; separately bound two-way image10/engineering12 optical isolation, with original cold-boot callback reused once'
+     else:
+         report['engineering_optical_isolation'] = {'result': 'NOT_REACHED'}
++    report['dataset_profile'] = OPTICAL_BINDINGS['dataset_profile']
++    report['scope'] += '; engineering12/current-dataset profile with a separately pinned provider CSV; original dataset unavailable and not reproduced'
+ """ + finish
+     result = source
+     for anchor, replacement in (
+@@ -300,6 +317,13 @@
+     return paths
+ 
+ 
++def dataset_identity(path):
++    actual = ordinary(path)
++    if actual != CURRENT_CSV_IDENTITY:
++        raise RuntimeError('Current-dataset profile requires its exact CSV size and SHA-256')
++    return {**DATASET_PROFILE, 'input': {'path': str(path.resolve()), **actual}}
++
++
+ def verify(args, argv):
+     source, image = args.source_dir.resolve(), args.image_dir.resolve()
+     values = installer_arguments(argv, args)
+@@ -308,6 +332,9 @@
+     current, previous, inventory, bound = verify_image(image, source, args, validator, frozen, results)
+     if ordinary(HISTORICAL_WRAPPER)['sha256'] != HISTORICAL_WRAPPER_SHA256:
+         raise RuntimeError('Historical optical wrapper changed')
++    if ordinary(ORIGINAL_INPUT_PROFILE)['sha256'] != ORIGINAL_INPUT_PROFILE_SHA256:
++        raise RuntimeError('Frozen original-dataset optical profile changed')
++    bound['original_dataset_optical_profile'] = ORIGINAL_INPUT_PROFILE
+     bound.update({'optical_wrapper': Path(__file__).resolve(), 'optical_source_validator': VALIDATOR,
+                   'optical_source_manifest': source / 'frozen-inputs.json',
+                   'optical_source_results': source / 'source-results.json',
+@@ -332,16 +359,19 @@
+             or Path(values.get('--initramfs', image / names[1])).resolve() != image / names[1]):
+         raise RuntimeError('Original installer argv does not select the exact bound new payloads')
+     legacy, supplied = Path(values['--legacy-iso']), Path(values['--geo-csv'])
+-    if (ordinary(legacy)['sha256'] != '4347f6c817d3556cd05d7ee8fb9acacf750e704f95efd8348116308352488172'
+-            or ordinary(supplied)['sha256'] != '4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428'):
+-        raise RuntimeError('Original pinned0.4 or supplied CSV bytes changed')
++    if ordinary(legacy)['sha256'] != '4347f6c817d3556cd05d7ee8fb9acacf750e704f95efd8348116308352488172':
++        raise RuntimeError('Original pinned0.4 ISO bytes changed')
++    dataset = dataset_identity(supplied)
++    bound['current_dataset_csv'] = supplied
+     bound.update(runtime_tool_paths(args))
+     identities = {'old_release': OLD_RELEASE, 'new_release': NEW_RELEASE,
+                   'old_root': previous['files']['rootfs.squashfs']['sha256'],
+                   'new_root': current['files']['rootfs.squashfs']['sha256'],
+                   'old_initramfs': previous['files'][names[1]]['sha256'],
+                   'new_initramfs': current['files'][names[1]]['sha256']}
+-    bindings = {'source_manifest_sha256': args.source_manifest_sha256,
++    bindings = {'dataset_profile': dataset,
++                'original_input_profile_wrapper_sha256': ORIGINAL_INPUT_PROFILE_SHA256,
++                'source_manifest_sha256': args.source_manifest_sha256,
+                 'source_results_sha256': sha(source / 'source-results.json'),
+                 'source_inputs': len(rows), 'source_target_count': results['suite_results'], 'source_delta_allowances': [],
+                 'controller_sha256': args.controller_sha256,
+@@ -388,6 +418,7 @@
+             parser.error('Every expected digest must contain64 lowercase hexadecimal characters')
+     if not args.execute and not args.check_only:
+         print(json.dumps({'mode': 'plan_only', 'guest_started': False,
++                          'dataset_profile': DATASET_PROFILE,
+                           'requires_complete_source_pass': True, 'source_delta_allowances': [],
+                           'additional_guest_boots': 4, 'additional_sparse_disk_mib': 4096,
+                           'original_installer_argv': argv, 'optical_isolation_qualified': False}, indent=2))

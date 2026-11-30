@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "kind": "complete-selected-kernel-and-module-rebuild",
+  "kernel_version": "6.12.117-aegis06",
+  "source_archive_sha256": "74e99aa5e60e242e0a165fed8cb2ea0d054bf7a401f01861d403d75733456613",
+  "base_configuration_sha256": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2",
+  "fragment_sha256": "d156010c4030cf0921f1c687808aa828bf9261148c219d6c4952c60482ca00ea",
+  "configuration_sha256": "925794fdf580346a98005396ba49462aae9f983cdde9856a92c8754084c8e868",
+  "kernel_sha256": "ac79dae8e2b7dc3d99f3c04d4d068951cda5730f48b53b1b8d74bef7781eff04",
+  "kernel_bytes": 15197184,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "builder_sha256": "54ff9f020530d3f2dc193967e5e480d33c34f9afee2dbf1b43a81badfc8dc31f",
+  "all_selected_modules_rebuilt": true,
+  "incremental_from_manifest_sha256": "6ada56a53fe19764927c257210685c137352ad9f41cfff63bb544ab0d6ece179",
+  "modules": [
+    {
+      "path": "kernel/drivers/thermal/intel/x86_pkg_temp_thermal.ko",
+      "bytes": 24160,
+      "sha256": "1fb09de28fc3aef7367f7a5b3c99d361c6641183262de0b910846cee6362c99c"
+    },
+    {
+      "path": "kernel/fs/efivarfs/efivarfs.ko",
+      "bytes": 51096,
+      "sha256": "3727b63f5fa34209656450c684c76a0ca2058561aa0aeca51890989eaec7a482"
+    },
+    {
+      "path": "kernel/net/ipv4/netfilter/iptable_nat.ko",
+      "bytes": 12088,
+      "sha256": "6dad056d778fd7e34941e1f3aee909f12d1b96da73173278ca7b0a277fb64909"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_LOG.ko",
+      "bytes": 9440,
+      "sha256": "fde6b3399b197669a94e539381226173354df8946f8e6420fcf76f3a02dc5d6a"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_MASQUERADE.ko",
+      "bytes": 9776,
+      "sha256": "adee2d3ed8a654cc3b6e0d0118c222cfb218ea7294b7783834a0be201cafb4ae"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_addrtype.ko",
+      "bytes": 13312,
+      "sha256": "4c3862216316fb582396ef95d26cca5030d029ca06b53339d84e8fc95ec45834"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_mark.ko",
+      "bytes": 8568,
+      "sha256": "d5b74b84817cc6a181a53d6526569452547d20d45eac41154267ec28e281d584"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_nat.ko",
+      "bytes": 14656,
+      "sha256": "893ef92a357eda3fd72f76e8b22f4148af20dcce17272e439ea9aafe186aa818"
+    },
+    {
+      "path": "modules.alias",
+      "bytes": 528,
+      "sha256": "82f455c048dd421fbe922c66fc351e28dd3c737e54383fc1175dc5d43734e10b"
+    },
+    {
+      "path": "modules.alias.bin",
+      "bytes": 1104,
+      "sha256": "3a8225ca975f9a5a675770816752c60ac5a42d52d29de568681742edc9cdaa65"
+    },
+    {
+      "path": "modules.builtin",
+      "bytes": 14449,
+      "sha256": "a778810f32104d64ddb0bf36cb22a002cff4fa20aca452ee57218982d0a51e94"
+    },
+    {
+      "path": "modules.builtin.alias.bin",
+      "bytes": 16141,
+      "sha256": "2a66aa63c7c0b05fa94e2787c27fa2b7b53a6c1fc53293e9bcfdca76d9e7a690"
+    },
+    {
+      "path": "modules.builtin.bin",
+      "bytes": 17646,
+      "sha256": "188b68b820887a445cfe0ddeaa8fd950d951e802f54f7198fa6c304ca861aa43"
+    },
+    {
+      "path": "modules.builtin.modinfo",
+      "bytes": 143850,
+      "sha256": "16a9b0f203a555b990b14770a1c0cf7db77b5b149e7b1ae75d999d5c608ccb1e"
+    },
+    {
+      "path": "modules.dep",
+      "bytes": 301,
+      "sha256": "b113e2e30c27ddd4a09060413a87cfbefe4f172d73e0b1b691f2ca94d2e85bd0"
+    },
+    {
+      "path": "modules.dep.bin",
+      "bytes": 915,
+      "sha256": "0bd3a2b0c46593d33cceddbdb4cf4b0076c6395a53d2b8d98bd39f421e9a9c79"
+    },
+    {
+      "path": "modules.devname",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "modules.order",
+      "bytes": 293,
+      "sha256": "a5c58a0aa6d8d3e45904b2848cc21a01f88c3494c736f4b3d380416c370cdd6e"
+    },
+    {
+      "path": "modules.softdep",
+      "bytes": 89,
+      "sha256": "778c2d3d94892091a4f7324f11ee41d3b2fcaace467bf14a446820bcab6990ff"
+    },
+    {
+      "path": "modules.symbols",
+      "bytes": 49,
+      "sha256": "e1d07394350b0dc9be149c69080c47fb1faf4d88fabb900387b6016e6fff3976"
+    },
+    {
+      "path": "modules.symbols.bin",
+      "bytes": 12,
+      "sha256": "87b6e280f77dbc7f4d6708f6d83aa23dac73185bc345bd7c98e5f619fc78ec37"
+    },
+    {
+      "path": "modules.weakdep",
+      "bytes": 55,
+      "sha256": "a1fffe1059d8150b5d402b3f284f507025a8d4b5881810cb17b3fda8b8ab9304"
+    }
+  ],
+  "runtime_qualified": false,
+  "elapsed_seconds": 48.28
+}

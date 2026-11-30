@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-11-25T17:38:48.563571+00:00",
+  "controller_sha256": "1d94dd4831c9907f816b4f9b2ca6f5ba3b142f306e3c2f5eaf73f5a82edc5332",
+  "scope": "pre-fix executable reproduction; not a post-fix validation result",
+  "lab_only": true,
+  "external_requests": false,
+  "host_firewall_changed": false,
+  "deployment_credentials_read": false,
+  "steps": [
+    {
+      "operation": "configure_new_reference_at_full_history",
+      "http_status": 200,
+      "generation": 2
+    },
+    {
+      "operation": "remove_credential",
+      "http_status": 422,
+      "error": "provider credential history is full; reuse an existing reference; removed-reference safeguards are never silently discarded"
+    },
+    {
+      "operation": "remove_provider",
+      "http_status": 422,
+      "error": "invalid provider credential registry"
+    },
+    {
+      "operation": "export_overcommitted_backup",
+      "http_status": 200,
+      "bytes": 24383
+    },
+    {
+      "operation": "inspect_overcommitted_backup",
+      "http_status": 200,
+      "phase": "validated",
+      "file_count": 4,
+      "includes_provider_secrets": true
+    },
+    {
+      "operation": "stage_overcommitted_backup",
+      "http_status": 200,
+      "phase": "staged"
+    },
+    {
+      "operation": "commit_overcommitted_backup_with_writers_stopped",
+      "exit_code": 0
+    }
+  ],
+  "restored_inventory": {
+    "historical_entries": 128,
+    "configured_references": 1,
+    "history_and_configured_union": 129,
+    "missing_removal_capacity_confirmed": true
+  },
+  "result": "CONFIRMED_PRE_FIX_CONFIGURATION_AND_RESTORE_ADMISSION_DEFECT"
+}

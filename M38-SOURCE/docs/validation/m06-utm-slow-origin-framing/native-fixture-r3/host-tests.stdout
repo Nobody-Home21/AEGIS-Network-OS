@@ -1,0 +1,16 @@
+
+running 8 tests
+test child_namespace_guard_rejects_unknown_or_configured_links ... ok
+test guest_clamd_cold_load_profile ... ignored, disposable appliance guest, complete signed CVD medium and isolated child namespace required
+test guest_granular_mark_copy_gate ... ignored, dedicated appliance child namespace and actual nftables kernel required
+test guest_utm_product_supervisor_gate ... ignored, dedicated ephemeral guest with isolated NICs, signed CVD diagnostic medium and actual product supervisor required
+test guest_utm_tls_antivirus_redis_gate ... ignored, real appliance, installed native engines, isolated child network namespace and verified CVD medium required
+test guest_utm_tls_identity_gate ... ignored, dedicated appliance child namespace and exact source-built Squid SAN correction required
+test pinned_reqwest_connect_ipv6_server_name_reproduction ... ok
+test slow_origin_wire_holds_its_terminal_chunk_and_bounds_cancelled_requests ... PASS slow-origin wire {"chunked_only":true,"held_250ms":true,"initial_bytes":57,"mode":"release","terminal_chunk":true}
+PASS slow-origin wire {"chunked_only":true,"held_250ms":true,"initial_bytes":57,"mode":"cancel","terminal_chunk":false}
+PASS slow-origin wire {"chunked_only":true,"held_250ms":true,"initial_bytes":57,"mode":"timeout","terminal_chunk":false}
+ok
+
+test result: ok. 3 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 2.01s
+

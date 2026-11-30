@@ -1,0 +1,422 @@
+{
+  "image_path": "/6.npk",
+  "source_bytes": 77969,
+  "source_sha256": "9f9c71c929d658167add11572367eddc73dcda8e7a746604aff0dcedc1388c39",
+  "package_name": "netinstall",
+  "version_bytes_hex": "00661807",
+  "supplied_media_filename_version_label": "7.24",
+  "architecture_labels": [
+    "i386"
+  ],
+  "channel_labels": [
+    "stable"
+  ],
+  "embedded_description_labels": [
+    "Netinstall between RouterBOARDs"
+  ],
+  "section_count": 12,
+  "sections": [
+    {
+      "type": 25,
+      "header_offset": 8,
+      "payload_offset": 14,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "type": 1,
+      "header_offset": 14,
+      "payload_offset": 20,
+      "bytes": 36,
+      "sha256": "e0f1da32a7abc075862b5c2c1098fa900c0fd5b570c83722db611ba5875f0625",
+      "package_name": "netinstall",
+      "version_bytes_hex": "00661807"
+    },
+    {
+      "type": 24,
+      "header_offset": 56,
+      "payload_offset": 62,
+      "bytes": 6,
+      "sha256": "f379ccb92b9116442dc65bdc35648a85d3786b34779db7f704a901fa07b00cb6",
+      "text": "stable"
+    },
+    {
+      "type": 16,
+      "header_offset": 68,
+      "payload_offset": 74,
+      "bytes": 4,
+      "sha256": "dcfe83f89f01bf7858bac6f03be1c14a5d03eef68b7d24116d5a80111445189c",
+      "text": "i386"
+    },
+    {
+      "type": 2,
+      "header_offset": 78,
+      "payload_offset": 84,
+      "bytes": 31,
+      "sha256": "55f39d0439271452de3ef6fe2e8c7b5a4dd8a9f86ae1dc24e7321ce7a02a7b9c",
+      "text": "Netinstall between RouterBOARDs"
+    },
+    {
+      "type": 23,
+      "header_offset": 115,
+      "payload_offset": 121,
+      "bytes": 40,
+      "sha256": "1585d38640c3962aa4b8555f80508357651eb476f7867767d84ea91f725effc6",
+      "text": "a7fc91c7e0bc9d4241bbc9d53ad4e878849280a8"
+    },
+    {
+      "type": 3,
+      "header_offset": 161,
+      "payload_offset": 167,
+      "bytes": 34,
+      "sha256": "8e2d870de11f5ad7835c304d79ba49d3b81422a53e59658cd728995b443aa62c"
+    },
+    {
+      "type": 19,
+      "header_offset": 201,
+      "payload_offset": 207,
+      "bytes": 34,
+      "sha256": "734865b39fd8fb87e67906afea9b7c69bf4c60857c87f6aa25f5ca85b43960e9"
+    },
+    {
+      "type": 22,
+      "header_offset": 241,
+      "payload_offset": 247,
+      "bytes": 3843,
+      "sha256": "3cb38a58052e6f9c8d79eb901613e23b87d26d2d6392f52fc696b45591ae8de0"
+    },
+    {
+      "type": 21,
+      "header_offset": 4090,
+      "payload_offset": 4096,
+      "bytes": 73728,
+      "sha256": "8d888067833afe7f4467643c3de9c4eda8f59bc2847b07ca68d50f3f0396cec3"
+    },
+    {
+      "type": 9,
+      "header_offset": 77824,
+      "payload_offset": 77830,
+      "bytes": 132,
+      "sha256": "3983b514c23d2815cad1fb03c09d52383e61a4868f73c8eb4f9a13ebec4c03e5"
+    },
+    {
+      "type": 16,
+      "header_offset": 77962,
+      "payload_offset": 77968,
+      "bytes": 1,
+      "sha256": "a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c",
+      "text": "I"
+    }
+  ],
+  "squashfs_superblock": {
+    "magic": 1936814952,
+    "inode_count": 13,
+    "mkfs_time": 1787045197,
+    "block_size": 262144,
+    "fragment_count": 1,
+    "compression": 4,
+    "block_log": 18,
+    "flags": 704,
+    "id_count": 1,
+    "major": 4,
+    "minor": 0,
+    "root_inode": 407,
+    "bytes_used": 71902,
+    "id_table": 71894,
+    "xattr_table": 18446744073709551615,
+    "inode_table": 71280,
+    "directory_table": 71522,
+    "fragment_table": 71778,
+    "export_table": 71880
+  },
+  "filesystem_entries": 13,
+  "inode_refs_seen": 13,
+  "entry_kinds": {
+    "directory": 8,
+    "file": 4,
+    "symlink": 1
+  },
+  "regular_file_bytes_hashed": 149239,
+  "metadata_decoded_bytes": 767,
+  "filesystem_inventory": [
+    {
+      "path": "/",
+      "inode_ref": 407,
+      "inode_number": 13,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698013,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 276,
+      "bytes": 39,
+      "nlink": 4,
+      "parent_inode": 14
+    },
+    {
+      "path": "/home",
+      "inode_ref": 183,
+      "inode_number": 1,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698013,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 128,
+      "bytes": 26,
+      "nlink": 3,
+      "parent_inode": 13
+    },
+    {
+      "path": "/home/web",
+      "inode_ref": 151,
+      "inode_number": 2,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698013,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 102,
+      "bytes": 29,
+      "nlink": 3,
+      "parent_inode": 1
+    },
+    {
+      "path": "/home/web/webfig",
+      "inode_ref": 119,
+      "inode_number": 3,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698013,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 0,
+      "bytes": 105,
+      "nlink": 2,
+      "parent_inode": 2
+    },
+    {
+      "path": "/home/web/webfig/netinstaller-4f2d8e3884e8.jg.gz",
+      "inode_ref": 0,
+      "inode_number": 4,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698012,
+      "kind": "file",
+      "bytes": 4951,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "6ec4b52b3f0816f1fe44e2180d38735009c3ed1046739018284933afdb172c81",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/netinstaller.info",
+      "inode_ref": 32,
+      "inode_number": 5,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698012,
+      "kind": "file",
+      "bytes": 115,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 4951,
+      "block_list_offset": 32,
+      "sha256": "3a62bd03eacd26ecf956eeab66c5d80e8535f598584bd93528986e41f2be2ad1",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/netinstaller.jg.gz",
+      "inode_ref": 64,
+      "inode_number": 6,
+      "inode_type": 3,
+      "mode_octal": "0o777",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698013,
+      "kind": "symlink",
+      "bytes": 31,
+      "target": "netinstaller-4f2d8e3884e8.jg.gz"
+    },
+    {
+      "path": "/nova",
+      "inode_ref": 375,
+      "inode_number": 7,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698012,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 242,
+      "bytes": 37,
+      "nlink": 4,
+      "parent_inode": 13
+    },
+    {
+      "path": "/nova/bin",
+      "inode_ref": 247,
+      "inode_number": 8,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698016,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 151,
+      "bytes": 33,
+      "nlink": 2,
+      "parent_inode": 7
+    },
+    {
+      "path": "/nova/bin/netinstall",
+      "inode_ref": 215,
+      "inode_number": 9,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698016,
+      "kind": "file",
+      "bytes": 120768,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 5066,
+      "block_list_offset": 32,
+      "sha256": "c97d36bc167f302159ae4221d81e73d1fb708fb68da2b1ee7f520193747e167f",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/lib",
+      "inode_ref": 343,
+      "inode_number": 10,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698012,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 215,
+      "bytes": 30,
+      "nlink": 3,
+      "parent_inode": 7
+    },
+    {
+      "path": "/nova/lib/console",
+      "inode_ref": 311,
+      "inode_number": 11,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698012,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 181,
+      "bytes": 37,
+      "nlink": 2,
+      "parent_inode": 10
+    },
+    {
+      "path": "/nova/lib/console/1308622848.mem",
+      "inode_ref": 279,
+      "inode_number": 12,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698012,
+      "kind": "file",
+      "bytes": 23405,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 125834,
+      "block_list_offset": 32,
+      "sha256": "a222bdf0263a10a622d9c672095d6003f7aac9b83666504fd6308d55e870ace8",
+      "header_kind": "other"
+    }
+  ],
+  "program_inventory": [
+    {
+      "path": "/home/web/webfig/netinstaller.info",
+      "kind": "file",
+      "bytes": 115,
+      "mode_octal": "0o755",
+      "sha256": "3a62bd03eacd26ecf956eeab66c5d80e8535f598584bd93528986e41f2be2ad1",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/netinstall",
+      "kind": "file",
+      "bytes": 120768,
+      "mode_octal": "0o755",
+      "sha256": "c97d36bc167f302159ae4221d81e73d1fb708fb68da2b1ee7f520193747e167f",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/lib/console/1308622848.mem",
+      "kind": "file",
+      "bytes": 23405,
+      "mode_octal": "0o755",
+      "sha256": "a222bdf0263a10a622d9c672095d6003f7aac9b83666504fd6308d55e870ace8",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    }
+  ],
+  "program_inventory_count": 3,
+  "limits": {
+    "signature_authenticated": false,
+    "vendor_code_executed": false,
+    "vendor_code_imported": false,
+    "decoded_vendor_files_saved": false,
+    "filesystem_mounted": false,
+    "runtime_features_qualified": false,
+    "symlink_targets_followed": false
+  }
+}

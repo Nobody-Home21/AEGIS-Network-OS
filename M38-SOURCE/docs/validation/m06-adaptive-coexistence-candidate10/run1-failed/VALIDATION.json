@@ -1,0 +1,61 @@
+{
+  "kind": "aegis-native-adaptive-coexistence-attempt",
+  "recorded_at": "2026-11-25T12:15:51.159337+00:00",
+  "status": "FAIL",
+  "product_image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "diagnostic_medium_sha256": "534827ec005ed0483b908d1619d0ea4d1691b61a7e492b06db7c17abfe716267",
+  "native_fixture_sha256": "55d612e00e6dd734cfea557f8234dd4a037152919cf947c77d0fdb15e186514b",
+  "production_controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "guest_log_sha256": "45bb31259e17208b098ec8bcf3077af17654374d2685aed6b4f4d8c456cf57d5",
+  "receipt_sha256": "cf579d3a102aafdb924fac4762fccbd4ce41de00b1acceadc5580e4fa2da5894",
+  "inputs_unchanged": true,
+  "runner_exit": 1,
+  "guest_script_exit": 1,
+  "failure": "mount: can't read '/etc/fstab': No such file or directory",
+  "last_stage": "shell wrapper setup before native Rust executable invocation",
+  "native_test_executed": false,
+  "automatic_AI_coexistence_qualified": false,
+  "diagnosis_scope": "The wrapper first executes BusyBox mount -o rprivate / inside its new mount/network namespaces. The exact first mount command is under source review; this result does not establish a product data-plane defect.",
+  "files": [
+    {
+      "path": "adaptive-coexistence-run1.guest.log",
+      "bytes": 58,
+      "sha256": "45bb31259e17208b098ec8bcf3077af17654374d2685aed6b4f4d8c456cf57d5"
+    },
+    {
+      "path": "adaptive-coexistence-run1.json",
+      "bytes": 2793,
+      "sha256": "cf579d3a102aafdb924fac4762fccbd4ce41de00b1acceadc5580e4fa2da5894"
+    },
+    {
+      "path": "adaptive-coexistence-run1.launch.json",
+      "bytes": 1198,
+      "sha256": "c3445425eddf585c44f9708bc2a7fd821fbefd19e8050d62316de6549382a714"
+    },
+    {
+      "path": "aegis-native10-utm-fixture3.lineage.json",
+      "bytes": 3429,
+      "sha256": "6fb70c0dcf7690fc170b85704af7313dc7ba0cad3c9e30fd321156ae478e7ecc"
+    },
+    {
+      "path": "aegis-native10-utm-fixture3.manifest.json",
+      "bytes": 3092,
+      "sha256": "015cac645b8119a3a20440cdb88d6342ceea6d126a1351c289637ea5bb285eef"
+    },
+    {
+      "path": "coexistence-native-selftest.before.sh",
+      "bytes": 4487,
+      "sha256": "90a65cf847dff0ea9effe532a038c1e24d1a2d4705eee6f45015f5686dda16a0"
+    },
+    {
+      "path": "native_coexistence.rs",
+      "bytes": 49806,
+      "sha256": "61d8e1de517d444148761fa3450a0e94d6b607966a52df9ef3bcef560efc9682"
+    },
+    {
+      "path": "post-advanced-coexistence-handoff.json",
+      "bytes": 980,
+      "sha256": "a5e0068606f4d664c87862445c58b22bf0cff836df93031a72767cb90252f5a7"
+    }
+  ]
+}

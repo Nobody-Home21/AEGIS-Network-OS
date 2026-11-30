@@ -1,0 +1,37 @@
+--- a/src/advanced.rs
++++ b/src/advanced.rs
+@@ -720,16 +720,33 @@
+                 bail!("HA virtual-address family mismatch")
+             }
+         }
+         if h.state_sync {
+-            require_iface(&h.sync_interface)?;
++            let sync_wireguard = c
++                .wireguard
++                .iter()
++                .find(|w| w.enabled && w.name == h.sync_interface);
++            if !interface(&h.sync_interface)
++                || (!names.contains(h.sync_interface.as_str()) && sync_wireguard.is_none())
++            {
++                bail!("state-sync interface must be configured or an enabled managed WireGuard interface")
++            }
+             let a = address(&h.sync_local)?;
+             let b = address(&h.sync_peer)?;
+             if a == b || !a.is_ipv4() || !b.is_ipv4() {
+                 bail!("state synchronization requires distinct IPv4 peers")
+             }
+             if !assigned(&h.sync_interface, a) {
+                 bail!("state-sync source must be assigned on sync interface")
++            }
++            if sync_wireguard.is_some_and(|w| {
++                !w.peers.iter().any(|peer| {
++                    peer.allowed_ips
++                        .iter()
++                        .any(|prefix| prefix.parse::<IpNet>().is_ok_and(|n| n.contains(&b)))
++                })
++            }) {
++                bail!("state-sync peer must be covered by the WireGuard peer allowed prefixes")
+             }
+         }
+     }
+     if c.logging.enabled

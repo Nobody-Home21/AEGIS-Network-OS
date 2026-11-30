@@ -1,0 +1,11 @@
+{
+  "issue": "First final-image attempt stopped at the console observation because the awk probe lacked its closing shell quote. The guest reached a continuation prompt.",
+  "scope": "Validation driver only; before browser-protocol checks or test mutations",
+  "original_driver_sha256": "af44d3f3cedab4f625099831137fa22ffa1e4a6a44d6cc67b9908518aa2b4140",
+  "corrected_driver_sha256": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809",
+  "framed_probes_shell_syntax_checked": 4,
+  "probe_execution_on_host": false,
+  "product_or_image_changed": false,
+  "failed_attempt": "m031-engineering-origin-probe-attempt/origin-boot-results.json",
+  "engineering_retry": "../m031-engineering-origin-boot-results.json"
+}

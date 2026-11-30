@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -14,7 +14,7 @@
+ SUITES = [('browser-smoke-dom', 'dom-results.json', 106),
+           ('console-m04-dom', 'dom-results.json', 53),
+           ('core-m05-dom', 'dom-results.json', 24),
+-          ('security-m06-dom', 'results.json', 35)]
++          ('security-m06-dom', 'results.json', 44)]
+ 
+ 
+ def digest(path):

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-managed-ssh-native-component-qualification",
+  "passed": true,
+  "scope": "Current linked SSH modules and real packaged OpenSSH/cgroup2 on immutable engineering native2 image; final-controller API, supervisor and installed-disk persistence remain separate gates.",
+  "original_failure_preserved": "ssh-native-run1.json",
+  "passing_guest": "ssh-native-run2.json",
+  "elapsed_seconds": 98.73,
+  "diagnostic_correction": {
+    "early_eof": {
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    "retained_input": {
+      "exit_code": 0,
+      "stdout_bytes": 322,
+      "stderr_bytes": 0,
+      "protocol_version": 3
+    },
+    "product_ssh_configuration_changed": false
+  },
+  "passed_controls": [
+    "bootstrap password SSH refusal",
+    "invalid EC point preflight preserves active generation",
+    "Ed25519/RSA-SHA2-3072/ECDSA-P256 authentication on IPv4",
+    "Ed25519 authentication on IPv6",
+    "root username and wrong-key refusal with benign control",
+    "closed native forwarding configuration and actual remote-forward refusal",
+    "complete native SFTP VERSION3 handshake and PTY",
+    "disable kills listener and detached setsid descendant",
+    "supported shared-password rotation, new-password success and old-password refusal",
+    "encrypted backup restores exact host private/public identity and policy with strict pinned relogin",
+    "known inode-bound startup scope recovers incomplete birth",
+    "unrecorded occupied scope refuses adoption/cleanup; exact recorded ownership remains usable"
+  ],
+  "files": {
+    "native-ssh-v2-build.log": {
+      "bytes": 629,
+      "sha256": "e30af5f3545bc00321ec303fbaef98619746ad5fec0225abf7bf82d9fc63459f"
+    },
+    "native-ssh-v2-source.tar.gz": {
+      "bytes": 492521,
+      "sha256": "b5a1f2c184e129a5a2de004b716a4067eb2064277298bfca8d3d0af80e83ce09"
+    },
+    "native-ssh-v2.json": {
+      "bytes": 9126,
+      "sha256": "d81101739c70919d4318267e2cf990c2ae800d2d459b752bf57cbf4dc71a35ac"
+    },
+    "ssh-native-run1.guest.log": {
+      "bytes": 5097,
+      "sha256": "a167ca220af0821ad20e1672db776e0765dad00184da02ca6dcdac7aded369ac"
+    },
+    "ssh-native-run1.json": {
+      "bytes": 3251,
+      "sha256": "e0075f23e5a5a44a6f9c67cf9ea707af871a02a5e55e115ed563c9664d0c7fc3"
+    },
+    "ssh-native-run2.guest.log": {
+      "bytes": 2038,
+      "sha256": "4771dae151bac6fef3a66a326a1c60db61e08f9748caf9211cb42f244d21d2cf"
+    },
+    "ssh-native-run2.json": {
+      "bytes": 1209,
+      "sha256": "984698a0658a22893a569e5a37689a68fd76c2dfe2db6dcf2f05dcef02afc4ad"
+    }
+  }
+}

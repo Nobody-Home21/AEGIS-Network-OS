@@ -1,0 +1,35 @@
+{
+  "status": "no_concrete_correctness_blocker_found",
+  "review_kind": "read_only_static_native_regression_review",
+  "patch_sha256": "57727c73ac4aff418087f4f0185a8b75935a842804ddf688029b459bd73f708d",
+  "canonical_native_test_preserved_as_exact_prefix": true,
+  "wrapper_only_appends_new_selector_and_updates_count": true,
+  "git_apply_check_exit_code": 0,
+  "real_transport": "control::serve and Client over AF_UNIX, with peer UID and expected PID checking",
+  "fixture_enforcement": "explicit Runtime apply=false; inert nft path; no autonomous inference",
+  "server_async_workers": 2,
+  "probe_runtime": "separate OS thread with active current-thread Tokio driver",
+  "held_probe_connections_upper_bound": 3,
+  "admission_capacity": 8,
+  "holder_watchdog_seconds": 20,
+  "expected_old_source_failure": "Health cannot dispatch while the two async workers are synchronously held by Runtime waiters; fixture crosses both EVE and autonomy intervals.",
+  "cleanup_review": [
+    "Holder is released and joined before evaluating the expected held-health failure.",
+    "Earlier Result errors drop the release sender, making the holder receive fail and release the Runtime mutex.",
+    "Driver sends stop after returning from the inner Result closure; a panic drops the stop sender, also waking the server.",
+    "The driver is joined before normal server-runtime destruction.",
+    "Twenty-second independent holder timeout bounds lock retention even if release logic fails."
+  ],
+  "preserved_native_ignored_registrations": 5,
+  "new_native_ignored_registrations": 1,
+  "native_wrapper_checks_after_patch": 6,
+  "limitations": [
+    "Static reasoning plus author metadata-only typecheck; regression execution still pending.",
+    "Two cancelled client waits do not independently instrument server admission; the actual Health response is the acceptance observation.",
+    "Test proves actual library transport responsiveness and post-release lab confirmation, not native UTM enforcement.",
+    "At most three held probe connections deliberately excludes eight-slot saturation; exact first-attempt UTM confirmation under lifecycle cadence remains required.",
+    "The fixture has a short lock hold and does not cross the 150-second Status execution deadline."
+  ],
+  "source_edited": false,
+  "tests_or_guests_executed": false
+}

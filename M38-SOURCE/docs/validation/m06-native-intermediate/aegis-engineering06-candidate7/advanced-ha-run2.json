@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "a379bd1dd0b3cb9ead584d9b56d27fb3735cc35e65660ed4a7e578f80d61eca6",
+    "diagnostic_iso": "25fb30ef21cf855a519b1ab9a2044fbb0f90624a3d95eb181a2bfe40c93d6868",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "fixture_script": "ha.sh",
+  "network_mode": "no virtual network interfaces",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06.1",
+    "root": "c90093b59c0672b7009c14d4709516dadd58e0b5d1f12fd8b17e76c1becab847"
+  },
+  "outcome": {
+    "exit": "101",
+    "bytes": "20452",
+    "digest": "e2802bf7dee5f335fb9384483306d3c732df1d7deda66bf5475b522ba2afb4e5"
+  },
+  "compressed_log": {
+    "bytes": "3040",
+    "digest": "46ac854aac218afef4469404d571bd3a76cf2c1fa3629f28f794414a87323724"
+  },
+  "guest_log_sha256": "e2802bf7dee5f335fb9384483306d3c732df1d7deda66bf5475b522ba2afb4e5",
+  "guest_log": "advanced-ha-run2.guest.log",
+  "inputs_unchanged": true,
+  "failure": "Native diagnostic failed or an input changed",
+  "console_diagnostic": "yLOpD/8MvoNR izKMws + i8inZxXeFGsZkKWIXKO?g SVDPOKNaZyYJqRRh1 ikIA4FWKgsDTtCuhzTOl Imr4F3\npHiCJ laSWkUPhGSAXGQPROSWEg/c+X1AXUSak iGean jFBF \u201c-MkKVUhxEehhcpGubCR23y jtRoL jxye1iLs j\nuy? pORKvw jryU/3y/OnGh2wyKix6qPcmKZQeKA7EETakxGYboRb6BgV12ZQuPxzu2zTSW?7IwkKttLPtwy68-\nbSIGtHZYPP?WgghkcpyppomHWQHDvYOZxwEf ywDLK+GWaSWIDIFnAgT4 IAHSWtuBCSR4zfNxRPQqmJS5\nz5XgUYqaPREirBdW2ZR7 47118 jdwCaeIBs INxvaoGyGIUTUOUasYCLasaviTOobhidrsL3:\nAEGIS_ORIGIN_END_30ea0629\n\n[REDACTED CONSOLE CREDENTIAL]# printf \"AEGIS_ORIGIN_BEGIN_#s\\n\u2019 ece82385: printf \u2018data=\": dd if=/run-aeg\nis-native.log.gz bs=1 skip=2304 count=766 2>/dev-null | openssl base64 -A; print\nfF \u20193\u20193 printf *\\nAEGIS_ORIGIN_END_%s\\n\u2019 ece82385\n\nAEGIS_ORIGIN_BEGIN_ece\u00e92385\ndata=F8uzbSdnysgpObNuc 17g4 j22mhl bysb2xsvWbWW jB/oL9J6 jL4tts lL ba jl8aVGamnPzRaf Orns\nKKLZUQuu 1 1FA42 Ya 1 t46QBE7uLV7OmKNgp lukcHSa0AMpSxZawNMxvu/stNT 1] pyFhgapdqDSWxiWx/3C\nc+fg4nwrJo9v7 143U13PpGunn j?zGuwAiOzf BD jl4+GPAeSxXdrGisa+9I6ViLkcudH3VIMspf xyacqM jj\nQOf XbFeTLixXpGXi jubmhbhZ2ugGf abf Rexs/b14xhH+C301dkJxbhgqQ7senSsgn8ilg jZDNIOLHDs lgTr\nDQvuaiNFKihlwgsG9bsSp\u00e9hipwl532ya/uabN93 jxxP?VOugOedD 7 DXIEF YGSxBXAL eBf LGWz3cbhvxXbpo\n=7Upm/SsDFDUgsd-yt iEWevoLFCaEXxOYkANGYHOL [6XddcLuOmF 3nbC? TvhO jyvx3iwm?64TddcLuOm\n?64RHcC81 laumxp iZGgmCWURKUSSKolbqh2mF LOMWUK? ives TpQmvuSXCH? jaJhWlUL6-7ONPqpBldblsZ\nad?5qWbh-YYKUHgSP iFC60o0/0pTo4f ypF lcOoP IMkuMrSyVzuw/F 4 +ue9z TRoovxsgY jC+W818zevpM6\nUCaYaSeSof WGyRt LBL IP2Z jy? f y9As TXxpO98O1xPME BOZp1tobRMxRW6coC+/UrequoM69FLUWemduTp\nIMhvPTZ1 mF P4GKAMMy6unTLozZ? icND?g/JmuToce?r\u00e94hik2+kOas [bOhMUng3cPEZI tUbaD4rVOOhOg\nILuVoUOzHhms+Memdd I? qtUus TkbW1ZVRSULO+ ID+TURx j-7xUd ?MUubLke?f GYsef OEdSLYDANX6/mcur\nINEEpO4tFpcnb/J6FXPorGuU 1cSC 1WOQDYqLOWd+pgzU9JPs06/5+mBYo1 IgkK6Ny l8cRHsbH?/ArzGk\nMX6hx11GsmCKX+x9403 1 LSEBAAA=R=:;\n\nAEGIS_ORIGIN_END_ece\u00e92385\n\n[REDACTED CONSOLE CREDENTIAL] _\n"
+}

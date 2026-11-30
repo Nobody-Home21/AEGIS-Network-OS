@@ -1,0 +1,11 @@
+--- frozen-original-dataset-runtime
++++ engineering12-current-dataset-runtime
+@@ -1358,6 +1358,8 @@
+         report['scope'] += '; separately bound two-way image10/engineering12 optical isolation, with original cold-boot callback reused once'
+     else:
+         report['engineering_optical_isolation'] = {'result': 'NOT_REACHED'}
++    report['dataset_profile'] = OPTICAL_BINDINGS['dataset_profile']
++    report['scope'] += '; engineering12/current-dataset profile with a separately pinned provider CSV; original dataset unavailable and not reproduced'
+     if family_session is not None:
+         report['installed_family_persistence'] = family_session.finish(
+             parent_failure=failure, inputs_unchanged=inputs_unchanged)

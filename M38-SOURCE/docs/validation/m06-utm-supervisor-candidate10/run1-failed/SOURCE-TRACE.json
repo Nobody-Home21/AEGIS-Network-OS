@@ -1,0 +1,53 @@
+{
+  "scope": "Read-only source trace, no fault attribution or retry",
+  "first_error_interval": [
+    "inspection CA generation/import",
+    "origin CA/certificate/listener setup",
+    "SetUtm IPC",
+    "ConfirmPolicy IPC",
+    "controller PID observation",
+    "initial proxy client/fetch and clean-event observation"
+  ],
+  "after_last_exported_positive_marker": "signed diagnostic databases staged outside controller bank",
+  "before_next_success_marker": "protected CA import, enabled UTM policy, explicit confirmation and real LAN proxy traffic",
+  "timeouts_seconds": {
+    "SetUtm_dispatch": 600,
+    "SetUtm_client_response": 605,
+    "CAImport_ConfirmPolicy_dispatch": 150,
+    "CAImport_ConfirmPolicy_client_response": 155,
+    "control_frame_io": 8,
+    "post_enforcement_policy_confirmation_window": 90
+  },
+  "nominal_timeout_proven": false,
+  "first_failing_operation_identified": false,
+  "source_bindings": [
+    {
+      "path": "tests/native_utm.rs",
+      "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+    },
+    {
+      "path": "src/control.rs",
+      "sha256": "4e25f00cb45e97b0e80b3c33f04500cc895a5154ab3e0bb93046084a37e4f287"
+    },
+    {
+      "path": "src/server.rs",
+      "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+    },
+    {
+      "path": "src/runtime.rs",
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+    },
+    {
+      "path": "src/storage.rs",
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise",
+      "sha256": "025f03659ddfca3bd7b9935d5b023e4905bde63cb42be60db99240042e1ba0aa"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217"
+    }
+  ]
+}

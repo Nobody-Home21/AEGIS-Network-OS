@@ -1,0 +1,411 @@
+CONSOLE PASS 1: test /dev/tty1 = /dev/tty1
+CONSOLE PASS 2: test 0 = 0
+CONSOLE PASS 3: test admin = admin
+CONSOLE PASS 4: no serial kernel console or getty
+CONSOLE PASS 5: grep -q ^tty1::respawn:.*getty /etc/inittab
+CONSOLE PASS 6: test 1 = 1
+CONSOLE PASS 7: test 0 = 0
+CONSOLE PASS 8: test ! -f /run/aegis/setup-mode
+CONSOLE PASS 9: test ! -L /var/log
+CONSOLE PASS 10: test 0 = 0
+CONSOLE PASS 11: test 755 = 755
+CONSOLE PASS 12: test ! -L /var/lib
+CONSOLE PASS 13: test /var/lib/aegis = /var/lib/aegis
+CONSOLE PASS 14: test 0 = 0
+CONSOLE PASS 15: test 755 = 755
+CONSOLE PASS 16: grep -qw aegis.ephemeral=1 /proc/cmdline
+STATE STORAGE: canonical live directory; persistent mounts require the separate installed-disk gate.
+CONSOLE PASS 17: test -s /var/lib/aegis/controller/network.json
+CONSOLE PASS 18: grep -Eq "mode"[[:space:]]*:[[:space:]]*"router" /run/aegis/startup.json
+CONSOLE PASS 19: test ! -e /var/lib/aegis/controller/admin-default-password
+CONSOLE PASS 20: test ! -e /run/aegis/console-bootstrap-password
+CONSOLE PASS 21: changed password is not displayed by the login banner
+CONSOLE PASS 22: test 600 = 600
+CONSOLE PASS 23: test 600 = 600
+CONSOLE PASS 24: test 600 = 600
+CONSOLE PASS 25: shadow_matches
+CONSOLE PASS 26: root_locked
+CONSOLE PASS 27: test wan0 = wan0
+CONSOLE PASS 28: test lan0 = lan0
+CONSOLE PASS 29: grep -q state UP /run/verify/wan-before
+CONSOLE PASS 30: test -s /run/aegis/dnsmasq.pid
+CONSOLE PASS 31: test -s /run/aegis/udhcpc-wan0.pid
+CONSOLE PASS 32: test -s /run/aegis/udhcpc-lan0.pid
+CONSOLE PASS 33: grep -q "source":"dhcp" /run/aegis/leases/lan0.json
+CONSOLE PASS 34: test -s /run/aegis/dnsmasq.conf
+CONSOLE PASS 35: DHCP-acquired LAN has no competing local DHCP pool
+CONSOLE PASS 36: bootstrap guard removed after validated automatic startup
+table inet aegis_access {
+	chain input {
+		type filter hook input priority -320; policy accept;
+		iifname "lo" accept
+		iifname "lan0" tcp dport 8443 accept
+		tcp dport 8443 drop
+	}
+}
+CONSOLE PASS 37: nft list table inet aegis_access
+CONSOLE PASS 38: grep -q 192.168.77.10/24 /run/verify/lan-after
+CONSOLE PASS 39: grep -q 10.0.2. /run/verify/wan-after
+QEMU WAN route table (restricted user networking):
+10.0.2.0/24 dev wan0 proto kernel scope link src 10.0.2.15 
+192.168.77.0/24 dev lan0 proto kernel scope link src 192.168.77.10 
+CONSOLE PASS 40: grep -q dev wan0 /run/verify/wan-route
+Server:		192.168.77.10
+Address:	192.168.77.10:53
+
+Name:	aegis.home.arpa
+Address: 192.168.77.10
+
+Non-authoritative answer:
+
+CONSOLE PASS 41: nslookup aegis.home.arpa 192.168.77.10
+372
+CONSOLE PASS 42: pidof dnsmasq
+CONSOLE PASS 43: test 1 = 1
+468 440
+CONSOLE PASS 44: pidof aegis
+CONSOLE PASS 45: test 401 = 401
+CONSOLE PASS 46: /usr/bin/curl --silent --fail --max-time 3 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header https://192.168.77.10:8443/api/status -o /run/authenticated.json
+CONSOLE PASS 47: grep -q "live_enforcement":true /run/authenticated.json
+CONSOLE PASS 48: grep -q "execution_mode":"appliance" /run/authenticated.json
+CONSOLE PASS 49: grep -q "mode":"router" /run/authenticated.json
+CONSOLE PASS 50: test 700 = 700
+CONSOLE PASS 51: test 600 = 600
+CONSOLE PASS 52: test 600 = 600
+CONSOLE PASS 53: cmp /var/lib/aegis/controller/console-password.hash /run/aegis/verify-console-hash
+CONSOLE PASS 54: grep -q lock\|another /run/second-broker.log
+CONSOLE PASS 55: grep -Eq ^Uid:[[:space:]]+0[[:space:]]+0[[:space:]]+0[[:space:]]+0$ /proc/440/status
+CONSOLE PASS 56: grep -Eq ^Uid:[[:space:]]+65531[[:space:]]+65531[[:space:]]+65531[[:space:]]+65531$ /proc/468/status
+CONSOLE PASS 57: grep -Eq ^Gid:[[:space:]]+65531[[:space:]]+65531[[:space:]]+65531[[:space:]]+65531$ /proc/468/status
+CONSOLE PASS 58: grep -Eq ^CapEff:[[:space:]]+0+$ /proc/468/status
+CONSOLE PASS 59: grep -Eq ^CapPrm:[[:space:]]+0+$ /proc/468/status
+CONSOLE PASS 60: grep -Eq ^CapAmb:[[:space:]]+0+$ /proc/468/status
+CONSOLE PASS 61: grep -Eq ^NoNewPrivs:[[:space:]]+1$ /proc/468/status
+CONSOLE PASS 62: thread_boundaries
+CONSOLE PASS 63: test 2 = 2
+CONSOLE PASS 64: test 1 = 1
+CONSOLE PASS 65: redirect_hardening
+CONSOLE PASS 66: test 750 = 750
+CONSOLE PASS 67: test 660 = 660
+BOUNDARY PASS: UID65531 cannot read administrator credentials or authoritative state
+BOUNDARY PASS: UID65531 cannot modify system configuration
+BOUNDARY PASS: permitted IPC peer still needs independent administrator authentication
+BOUNDARY PASS: forged administrator credential cannot mutate policy
+BOUNDARY PASS: unknown command and operation fields are rejected
+BOUNDARY PASS: oversized IPC frame is rejected before allocation
+BOUNDARY PASS: UID65531 NFT_MSG_GETTABLE receives kernel EPERM without CAP_NET_ADMIN
+BOUNDARY DIAGNOSTIC: /dev/null char=true mode=666 uid=0 gid=0 rdev=259 read_errno=None
+CONSOLE PASS 68: /run/verify/control-probe web
+BOUNDARY PASS: UID65532 cannot read administrator credentials or authoritative state
+BOUNDARY PASS: UID65532 cannot modify system configuration
+BOUNDARY PASS: inference UID65532 cannot connect to privileged IPC
+CONSOLE PASS 69: /run/verify/control-probe worker
+FOOTPRINT: automatic routed startup before retained-evidence load, sensor disabled (KiB)
+MemTotal:         730280 kB
+MemAvailable:     589744 kB
+Name:	aegis
+VmRSS:	    7248 kB
+CONTROLLER FILE LIMIT: durable state and audit writes are not log-limited
+Max file size             unlimited            unlimited            bytes     
+CONSOLE PASS 70: awk /^Max file size/ {if($4=="unlimited" && $5=="unlimited") ok=1} END {exit !ok} /proc/440/limits
+CONSOLE PASS 71: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 72: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 73: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 74: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 75: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 76: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 77: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 78: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 79: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 80: test 1224565 -gt 1048576
+RETAINED_STATE_BYTES=1224565
+RETAINED_EVIDENCE_RECORDS=288
+CONSOLE PASS 81: /usr/bin/curl --silent --fail --max-time 3 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header https://192.168.77.10:8443/api/status -o /run/large-state-status.json
+CONSOLE PASS 82: grep -q "evidence_count":288 /run/large-state-status.json
+udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.77.10, server 192.168.77.254
+udhcpc: lease of 192.168.77.10 obtained from 192.168.77.254, lease time 86400
+udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.0.2.15, server 10.0.2.2
+udhcpc: lease of 10.0.2.15 obtained from 10.0.2.2, lease time 86400
+dnsmasq: syntax check OK.
+CONSOLE PASS 83: /etc/init.d/S40aegis restart
+CONSOLE PASS 84: test 1 = 1
+CONSOLE PASS 85: test 1883 != 440
+CONSOLE PASS 86: test 1 = 1
+CONSOLE PASS 87: grep -q "live_enforcement":true /run/restarted.json
+CONSOLE PASS 88: cmp /var/lib/aegis/controller/console-password.hash /run/aegis/verify-console-hash
+CONSOLE PASS 89: test ! -e /var/lib/aegis/controller/admin-default-password
+CONSOLE PASS 90: shadow_matches
+CONSOLE PASS 91: root_locked
+CONSOLE PASS 92: test 1224565 -gt 1048576
+CONSOLE PASS 93: grep -q "evidence_count":288 /run/restarted.json
+FOOTPRINT: restarted appliance with retained state, sensor disabled (KiB)
+MemTotal:         730280 kB
+MemAvailable:     581116 kB
+Name:	aegis
+VmRSS:	    6980 kB
+Name:	aegis
+VmRSS:	   13160 kB
+DETECTION PASS 1: test 422 = 422
+DETECTION PASS 2: test -s /run/aegis-detection-test/observer-ready
+BOUNDARY OBSERVED: actual Suricata -T process runs with UID65533
+DETECTION PASS 3: wait 1943
+DETECTION PASS 4: test -s /run/aegis-detection-test/validator-identity
+DETECTION PASS 5: grep -Eq ^CapEff:[[:space:]]+0+$ /run/aegis-detection-test/validator-identity
+DETECTION PASS 6: grep -Eq ^CapPrm:[[:space:]]+0+$ /run/aegis-detection-test/validator-identity
+DETECTION PASS 7: grep -Eq ^CapAmb:[[:space:]]+0+$ /run/aegis-detection-test/validator-identity
+DETECTION PASS 8: grep -Eq ^NoNewPrivs:[[:space:]]+1$ /run/aegis-detection-test/validator-identity
+DETECTION PASS 9: grep -q "engine":"suricata_test" /run/aegis-detection-test/staged
+DETECTION PASS 10: api POST detection/activate /run/aegis-detection-test/activate /run/aegis-detection-test/activated
+DETECTION PASS 11: sensor_change true
+DETECTION PASS 12: hardening_ready 2303
+DETECTION PASS 13: grep -Eq ^Uid:[[:space:]]+65530[[:space:]]+65530[[:space:]]+65530[[:space:]]+65530$ /proc/2303/status
+DETECTION PASS 14: grep -Eq ^Gid:[[:space:]]+65530[[:space:]]+65530[[:space:]]+65530[[:space:]]+65530$ /proc/2303/status
+DETECTION PASS 15: grep -Eq ^CapEff:[[:space:]]+0*801000$ /proc/2303/status
+DETECTION PASS 16: grep -Eq ^CapPrm:[[:space:]]+0*801000$ /proc/2303/status
+DETECTION PASS 17: grep -Eq ^CapInh:[[:space:]]+0+$ /proc/2303/status
+DETECTION PASS 18: grep -Eq ^CapBnd:[[:space:]]+0+$ /proc/2303/status
+DETECTION PASS 19: grep -Eq ^CapAmb:[[:space:]]+0+$ /proc/2303/status
+DETECTION PASS 20: grep -Eq ^NoNewPrivs:[[:space:]]+1$ /proc/2303/status
+DETECTION PASS 21: awk /^Max processes/ {found=($3==0 && $4==0)} END {exit !found} /proc/2303/limits
+DETECTION PASS 22: grep -q "queue_socket_owned":true /run/aegis-detection-test/authority
+DETECTION PASS 23: grep -q "no_new_privs":true /run/aegis-detection-test/authority
+DETECTION PASS 24: reject_wrong_queue
+SENSOR AUTHORITY: pinned Suricata NFQUEUE retains CAP_NET_ADMIN and CAP_SYS_NICE.
+Uid:	65530	65530	65530	65530
+Gid:	65530	65530	65530	65530
+CapInh:	[REDACTED CONSOLE CREDENTIAL]
+CapPrm:	[REDACTED CONSOLE CREDENTIAL]
+CapEff:	[REDACTED CONSOLE CREDENTIAL]
+CapBnd:	[REDACTED CONSOLE CREDENTIAL]
+CapAmb:	[REDACTED CONSOLE CREDENTIAL]
+NoNewPrivs:	1
+{"pid":2303,"start_ticks":8443,"threads":6,"uid":65530,"gid":65530,"no_new_privs":true,"cap_effective":"[REDACTED CONSOLE CREDENTIAL]","cap_permitted":"[REDACTED CONSOLE CREDENTIAL]","cap_bounding":"[REDACTED CONSOLE CREDENTIAL]","cap_ambient":"[REDACTED CONSOLE CREDENTIAL]","process_creation_limit":0,"queue_num":0,"queue_peer_portid":2303,"queue_depth":0,"queue_kernel_dropped":0,"queue_user_dropped":0,"queue_socket_owned":true,"network_namespace":"appliance (NFQUEUE network authority retained)"}
+DETECTION PASS 25: test 0 = 0
+DETECTION PASS 26: test 750 = 750
+DETECTION PASS 27: current_rules [REDACTED CONSOLE CREDENTIAL]
+SENSOR LIVE STATS before_restart: actual EVE SHA256=[REDACTED CONSOLE CREDENTIAL] decoded_packets=0 missing_counters=4 source_epoch=1
+{"assessment":"baseline","backlog_bytes":0,"clock_anomaly":false,"deltas":{"capture_errors":null,"capture_kernel_drops":null,"capture_kernel_ifdrops":null,"capture_kernel_packets":null,"decoder_bytes":null,"decoder_packets":null,"ips_nfq_errors":null,"tcp_reassembly_gaps":null},"discarding_oversized_line":false,"epoch_started_at":1795546263,"evidence_limited_total":0,"file_present":true,"interval_seconds":null,"last_poll_at":1795546273,"last_reader_error":null,"last_reset_reason":"first_open","last_stats_problem":null,"last_stats_received_at":1795546273,"last_stats_source_at":1795546271,"loss_observation":"unknown","partial_line_bytes":0,"receive_age_seconds":2,"rejected_records_total":0,"rejections_since_valid_stats":0,"sample_sha256":"[REDACTED CONSOLE CREDENTIAL]","sensor_uptime_seconds":10,"source_age_seconds":4,"source_epoch":1,"stale_after_seconds":35,"stats_duplicate_records_total":0,"stats_out_of_order_total":0,"stats_records_rejected_total":0,"totals":{"capture_errors":null,"capture_kernel_drops":null,"capture_kernel_ifdrops":null,"capture_kernel_packets":null,"decoder_bytes":0,"decoder_packets":0,"ips_nfq_errors":0,"tcp_reassembly_gaps":0},"valid_samples_in_epoch":1}
+
+DETECTION PASS 28: live_stats 0 0 before_restart
+DETECTION PASS 29: kill -STOP 2303
+DETECTION PASS 30: sensor_restarted
+DETECTION PASS 31: hardening_ready 2992
+DETECTION PASS 32: current_rules [REDACTED CONSOLE CREDENTIAL]
+DETECTION PASS 33: grep -q "hardening_verified":true /run/aegis/sensor-status.json
+SENSOR LIVE STATS after_restart: actual EVE SHA256=[REDACTED CONSOLE CREDENTIAL] decoded_packets=0 missing_counters=4 source_epoch=2
+{"assessment":"baseline","backlog_bytes":0,"clock_anomaly":false,"deltas":{"capture_errors":null,"capture_kernel_drops":null,"capture_kernel_ifdrops":null,"capture_kernel_packets":null,"decoder_bytes":null,"decoder_packets":null,"ips_nfq_errors":null,"tcp_reassembly_gaps":null},"discarding_oversized_line":false,"epoch_started_at":1795546285,"evidence_limited_total":0,"file_present":true,"interval_seconds":null,"last_poll_at":1795546295,"last_reader_error":null,"last_reset_reason":"file_replaced","last_stats_problem":null,"last_stats_received_at":1795546295,"last_stats_source_at":1795546294,"loss_observation":"unknown","partial_line_bytes":0,"receive_age_seconds":1,"rejected_records_total":0,"rejections_since_valid_stats":0,"sample_sha256":"[REDACTED CONSOLE CREDENTIAL]","sensor_uptime_seconds":10,"source_age_seconds":2,"source_epoch":2,"stale_after_seconds":35,"stats_duplicate_records_total":0,"stats_out_of_order_total":0,"stats_records_rejected_total":0,"totals":{"capture_errors":null,"capture_kernel_drops":null,"capture_kernel_ifdrops":null,"capture_kernel_packets":null,"decoder_bytes":0,"decoder_packets":0,"ips_nfq_errors":0,"tcp_reassembly_gaps":0},"valid_samples_in_epoch":1}
+
+DETECTION PASS 34: live_stats 1 1795546271 after_restart
+DETECTION PASS 35: test 2 -gt 1
+DETECTION PASS 36: test 1795546294 -gt 1795546271
+DETECTION PASS 37: api POST detection/stage /run/aegis-detection-test/second /run/aegis-detection-test/staged
+DETECTION PASS 38: api POST detection/activate /run/aegis-detection-test/activate /run/aegis-detection-test/activated
+DETECTION PASS 39: test [REDACTED CONSOLE CREDENTIAL] != [REDACTED CONSOLE CREDENTIAL]
+DETECTION PASS 40: current_rules [REDACTED CONSOLE CREDENTIAL]
+DETECTION PASS 41: test 3509 != 2992
+DETECTION PASS 42: api POST detection/rollback /run/aegis-detection-test/rollback /run/aegis-detection-test/rolled-back
+DETECTION PASS 43: current_rules [REDACTED CONSOLE CREDENTIAL]
+DETECTION PASS 44: sensor_change false
+DETECTION PASS 45: test ! -s /run/aegis/sensor.pid
+AEGIS_DETECTION_CHECKS=45
+AEGIS_DETECTION_GUEST_PASS
+CONSOLE PASS 94: /run/verify/detection-check
+nftables v1.1.4 (Commodore Bullmoose #5)
+PASS 1: nft --version
+FOOTPRINT: initialized guest before packet tests (KiB)
+MemTotal:         730280 kB
+MemAvailable:     581572 kB
+dnsmasq: syntax check OK.
+PASS 2: dnsmasq --test --conf-file=/tests/policy-fixtures/default-dnsmasq.conf
+PASS 3: nft -c -f /tests/policy-fixtures/01-default.nft
+PASS 4: nft -f /tests/policy-fixtures/01-default.nft
+PASS 5: nft -f /tests/policy-fixtures/01-default.nft
+PASS 6: nft -c -f /tests/policy-fixtures/02-containment-dualstack.nft
+PASS 7: nft -f /tests/policy-fixtures/02-containment-dualstack.nft
+PASS 8: nft -f /tests/policy-fixtures/02-containment-dualstack.nft
+PASS 9: nft -c -f /tests/policy-fixtures/03-features-ips-closed.nft
+PASS 10: nft -f /tests/policy-fixtures/03-features-ips-closed.nft
+PASS 11: nft -f /tests/policy-fixtures/03-features-ips-closed.nft
+PASS 12: nft -c -f /tests/policy-fixtures/04-features-ips-bypass.nft
+PASS 13: nft -f /tests/policy-fixtures/04-features-ips-bypass.nft
+PASS 14: nft -f /tests/policy-fixtures/04-features-ips-bypass.nft
+PASS 15: nft -c -f /tests/policy-fixtures/05-notrack.nft
+PASS 16: nft -f /tests/policy-fixtures/05-notrack.nft
+PASS 17: nft -f /tests/policy-fixtures/05-notrack.nft
+PASS 18: nft -c -f /tests/policy-fixtures/06-helpers.nft
+PASS 19: nft -f /tests/policy-fixtures/06-helpers.nft
+PASS 20: nft -f /tests/policy-fixtures/06-helpers.nft
+PASS 21: nft -f /tests/policy-fixtures/01-default.nft
+net.ipv4.ip_forward = 1
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+64 bytes from 192.0.2.2: seq=0 ttl=63 time=12.880 ms
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 12.880/12.880/12.880 ms
+PASS 22: /usr/sbin/ip netns exec client ping -c 1 -W 2 192.0.2.2
+PING 192.168.50.100 (192.168.50.100): 56 data bytes
+
+--- 192.168.50.100 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 23: unsolicited WAN-to-LAN denied
+PASS 24: nft -f /tests/policy-fixtures/03-features-ips-closed.nft
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 25: NFQUEUE without listener fails closed
+PASS 26: nft -f /tests/policy-fixtures/04-features-ips-bypass.nft
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+64 bytes from 192.0.2.2: seq=0 ttl=63 time=1.416 ms
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.416/1.416/1.416 ms
+PASS 27: /usr/sbin/ip netns exec client ping -c 1 -W 2 192.0.2.2
+PASS 28: nft -f /tests/policy-fixtures/02-containment-dualstack.nft
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 29: scoped host containment blocks routed traffic
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 30: kernel set timeout initially enforces containment
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+64 bytes from 192.0.2.2: seq=0 ttl=63 time=0.633 ms
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.633/0.633/0.633 ms
+PASS 31: /usr/sbin/ip netns exec client ping -c 1 -W 2 192.0.2.2
+PASS 32: nft -f /tests/policy-fixtures/01-default.nft
+Server:		192.168.50.1
+Address:	192.168.50.1:53
+
+Name:	aegis.home.arpa
+Address: 192.168.50.1
+
+Non-authoritative answer:
+
+PASS 33: /usr/sbin/ip netns exec client nslookup aegis.home.arpa 192.168.50.1
+udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.50.120, server 192.168.50.1
+udhcpc: lease of 192.168.50.120 obtained from 192.168.50.1, lease time 43200
+PASS 34: /usr/sbin/ip netns exec client udhcpc -f -q -n -t 3 -T 2 -i client0 -s /run/dhcp-check
+PASS 35: test -s /run/dhcp-acquired
+DHCP_ADDRESS=192.168.50.120
+i: suricata: This is Suricata version 8.0.7 RELEASE running in SYSTEM mode
+i: suricata: Configuration provided was successfully loaded. Exiting.
+PASS 36: suricata -T -c /tests/suricata.yaml
+FOOTPRINT: active inline sensor before HTTP fixture traffic (KiB)
+MemTotal:         730280 kB
+MemAvailable:     558848 kB
+Name:	Suricata-Main
+VmRSS:	   31756 kB
+PASS 37: nft -f /tests/policy-fixtures/03-features-ips-closed.nft
+ordinary allowed page
+PASS 38: /usr/sbin/ip netns exec client /usr/bin/curl --fail --silent --max-time 4 http://192.0.2.2:8080/index.html
+harmless IDS fixture
+PASS 39: /usr/sbin/ip netns exec client /usr/bin/curl --fail --silent --max-time 4 http://192.0.2.2:8080/aegis-ids-test
+PASS 40: Suricata drops harmless IPS marker in real forwarded HTTP flow
+PASS 41: grep -q "signature_id":1000001 /var/log/suricata/eve.json
+PASS 42: grep -q "signature_id":1000002 /var/log/suricata/eve.json
+PASS 43: nft -f /tests/policy-fixtures/01-default.nft
+Initialized /run/controller-check. Administrator token: /run/controller-check/token
+PASS 44: aegis init --state-dir /run/controller-check
+PASS: typed policy, firewall and DNS/DHCP validation
+PASS 45: aegis check --config /run/controller-check/policy.json
+PASS 46: aegis compile --state-dir /run/controller-check --output /run/controller.nft
+PASS 47: nft -c -f /run/controller.nft
+Expiration and recovery completed
+PASS 48: aegis expire --state-dir /run/controller-check --apply
+Imported 2 source-timestamped events
+PASS 49: aegis ingest-eve --state-dir /run/controller-check --file /var/log/suricata/eve.json
+FOOTPRINT: live controller, inline sensor stopped (KiB)
+MemTotal:         730280 kB
+MemAvailable:     570436 kB
+Name:	aegis
+VmRSS:	    7336 kB
+Uid:	65532	65532	65532	65532
+Gid:	65532	65532	65532	65532
+CapPrm:	[REDACTED CONSOLE CREDENTIAL]
+CapEff:	[REDACTED CONSOLE CREDENTIAL]
+CapAmb:	[REDACTED CONSOLE CREDENTIAL]
+NoNewPrivs:	1
+PASS: root broker -> UID/GID65532; zero effective/permitted/ambient capabilities; no_new_privs; mock abstention preserved
+WORKER PASS: root-private CA remains unreadable to UID65532; bounded CA input enables verified HTTPS and preserves zero-capability abstention
+Terminated
+Terminated
+PASS 50: /run/verify/worker-selftest
+table inet aegis {
+	chain raw_prerouting {
+		type filter hook prerouting priority raw; policy accept;
+	}
+
+	chain mangle_prerouting {
+		type filter hook prerouting priority mangle; policy accept;
+	}
+
+	chain mangle_forward {
+		type filter hook forward priority mangle; policy accept;
+	}
+
+	chain mangle_output {
+		type route hook output priority mangle; policy accept;
+	}
+
+	chain mangle_postrouting {
+		type filter hook postrouting priority mangle; policy accept;
+	}
+
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname != "lan0" tcp dport 8443 counter packets 0 bytes 0 drop comment "protected:management-ingress"
+		iifname "lan0" ip saddr 192.168.50.0/24 tcp dport 8443 counter packets 0 bytes 0 accept comment "protected:management"
+		ct state established accept
+		ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } accept
+		icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } accept
+		iifname "wan0" udp sport 67 udp dport 68 accept
+		iifname "lan0" udp dport 53 accept
+		iifname "lan0" tcp dport 53 accept
+		iifname "lan0" udp sport 68 udp dport 67 accept
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state invalid counter packets 0 bytes 0 drop
+		iifname "lan0" oifname "wan0" ip saddr 192.168.50.0/24 counter packets 3 bytes 236 accept comment "manual:lan-internet"
+		ct state established accept
+		ct state related meta l4proto { icmp, ipv6-icmp } accept
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+PASS 51: nft list table inet aegis
+table ip aegis_nat {
+	chain prerouting {
+		type nat hook prerouting priority dstnat; policy accept;
+	}
+
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "wan0" ip saddr 192.168.50.0/24 counter packets 0 bytes 0 masquerade comment "nat:wan-masquerade"
+	}
+}
+PASS 52: nft list table ip aegis_nat
+AEGIS_KERNEL_CHECKS=52
+AEGIS_CONSOLE_GUEST_CHECKS=94
+AEGIS_CONSOLE_GUEST_PASS

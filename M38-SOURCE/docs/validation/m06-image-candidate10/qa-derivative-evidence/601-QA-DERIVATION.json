@@ -1,0 +1,39 @@
+{
+  "kind": "qa-only-public-trust-derivative",
+  "must_not_deploy": true,
+  "private_signing_material_included": false,
+  "baseline": {
+    "iso_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+    "rootfs_sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+    "initramfs_sha256": "d89b99396680e09952feae30dbfd2fe2f469693635e6b9c2a9af37cab9db8d6f",
+    "full_archive_sha256": "df34de5513b47599d6d7316c80d2437ee945879ef2693af7b775e6826a2c3e0c",
+    "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "changes": [
+    {
+      "path": "etc/aegis/update-trust.json",
+      "before_sha256": "f806a74c563a31b351cb284cec7278505068dfc6b5b12c0fa4008ff36c186c2f",
+      "after_sha256": "8df754473b763a44a050da0ebdc66b27269fe44711945014ebd46dc79a8eac0d"
+    },
+    {
+      "path": "etc/aegis/release.json",
+      "before_sha256": "7c70e29948e1bab87546af72c532d91c8adf3f7cecf6db56fd98e5c35f39954e",
+      "after_sha256": "ff85ed37d98e66c18faa49e47452b0ceec79956bb2d86623e576097feeaa498c"
+    }
+  ],
+  "files": {
+    "vmlinuz": {
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+      "bytes": 15197184
+    },
+    "initramfs.gz": {
+      "sha256": "70850907887fa7fb240a148698f41241f499f0f9410546518d5be39a44f844be",
+      "bytes": 2388528
+    },
+    "rootfs.squashfs": {
+      "sha256": "d2999f7d32fc14bce86be2c100db279a8554214ccdc5400dea56acfbc2e72d6a",
+      "bytes": 75968512
+    }
+  },
+  "builder_sha256": "6559758f0c78c77e6e647be5090829df86c0207baf70e494d8cafef829a57fc6"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scope": "Two diagnostic observer waits proposed after the frozen source run1; no production change",
+  "applied": false,
+  "before_sha256": "981b8ddb2cfdd3cc2e88ed1f25d5f790ed52aa34b664297a011d4630c899410c",
+  "proposed_sha256": "b90b1f3657a185345fa66afee2934a230cc19dbbe401e0a288363360fab9c942",
+  "diff_sha256": "bd188d9e600f9807ee055d45b634c3cd567522cc537ea0b155332d1792b597d5",
+  "authorizing_message": "Root approved both waits and restricted application until run1 completes.",
+  "changes": [
+    {
+      "boundary": "Add provider click \u2192 form fill",
+      "evidence": "Original run1 threw Missing #provider-form; click handler awaits security.click before addProvider opens the form.",
+      "correction": "Wait for the visible modal containing #provider-form."
+    },
+    {
+      "boundary": "Credential removal \u2192 rendered badge assertion",
+      "evidence": "Production handler closes the modal before awaiting refresh; the prior API-only wait could observe committed credentials before UI refresh.",
+      "correction": "The existing bounded wait also requires the visible removed badge; later assertion remains unchanged."
+    }
+  ],
+  "all_mutations_and_later_assertions_preserved": true,
+  "original_failed_receipts_unchanged": true,
+  "frozen_source_unchanged": true
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "release": "0.3.1",
+  "sequence": 301,
+  "controller": {
+    "bytes": 5717128,
+    "sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091"
+  },
+  "host_validation": "m031-host-validation.json",
+  "controller_source_binding_still_matches": true,
+  "images": [
+    {
+      "profile": "engineering",
+      "iso_sha256": "2b2e033221593e107710f3e19223f28d1954bbee6f3aa8a2f4d937877e230e10",
+      "iso_bytes": 78743552,
+      "image_audit": "m031-engineering-final-harness-image-hotfix.json",
+      "appliance_report": "m031-engineering-origin-boot-results.json",
+      "protocol_report": "m031-engineering-http-origin-results.json",
+      "appliance_checks_passed": 26,
+      "protocol_checks_passed": 57,
+      "failed": 0,
+      "firmware": "BIOS",
+      "serial_device": false,
+      "writable_disk": false,
+      "qemu_exit": 0,
+      "all_input_hashes_unchanged": true,
+      "controller_matches_release": true
+    },
+    {
+      "profile": "source",
+      "iso_sha256": "4be96b8d24c0ef85aa9b860be88288b5371d07c71a0f276153d2ee6c1100592e",
+      "iso_bytes": 84541440,
+      "image_audit": "m031-source-image-hotfix.json",
+      "appliance_report": "m031-source-origin-boot-results.json",
+      "protocol_report": "m031-source-http-origin-results.json",
+      "appliance_checks_passed": 26,
+      "protocol_checks_passed": 57,
+      "failed": 0,
+      "firmware": "BIOS",
+      "serial_device": false,
+      "writable_disk": false,
+      "qemu_exit": 0,
+      "all_input_hashes_unchanged": true,
+      "controller_matches_release": true
+    }
+  ],
+  "notice_audit": "m031-notice-audit.json",
+  "notice_package_audit": "m031-notice-package-audit.json",
+  "scope": "Focused correction of browser origin enforcement in both management servers; unchanged dependency closure and retained system base",
+  "limitations": [
+    "Four AF_UNIX-dependent host tests were explicitly ignored, not counted as passes.",
+    "Protocol checks use real verified TLS and HTTP/2 but are not rendered-browser tests.",
+    "Current guest runs use default BIOS, two NICs and no writable disk; the broader old installation, UEFI, packet, model and update campaigns remain historical.",
+    "The media are incremental audited controller replacements on verified 0.3 bases, not fresh complete Buildroot builds.",
+    "No old-key-signed update bundle or newly verified installed-disk migration is supplied."
+  ],
+  "retained_history": [
+    "history/m031-origin-baseline.json",
+    "history/m031-rust-initial-version-fixture.log",
+    "history/m031-origin-probe-correction.json",
+    "history/m031-repacker-layout-correction.json",
+    "history/m031-source-repacker-layout-correction.json",
+    "history/m031-engineering-unpinned-node-dates.json",
+    "history/m031-origin-harness-correction.json"
+  ]
+}

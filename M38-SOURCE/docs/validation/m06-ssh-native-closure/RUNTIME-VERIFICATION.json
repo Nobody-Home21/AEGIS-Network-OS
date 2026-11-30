@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Signature-verified additional OpenSSH packages and actual target-loader closure; login/session qualification remains pending guest execution.",
+  "package_provenance_sha256": "980d5743f6c7b57807dac464b24cf5d140380b3808614f4abb9130b25908d33d",
+  "loader_sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+  "version": "OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.9 29 Sep 2026",
+  "programs": {
+    "usr/sbin/sshd": {
+      "bytes": 568224,
+      "sha256": "379c5c895b2728e249acd62417cc1388245af3da2ed1cba2e407deae40c32f9d",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007f1f6d343000)\n\tlibselinux.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libselinux.so.1 (0x00007f1f6d27b000)\n\tlibcrypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f1f6cc00000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007f1f6ca0c000)\n\tlibpcre2-8.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007f1f6c95d000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007f1f6d345000)\n\tlibz.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f1f6d259000)\n\tlibzstd.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f1f6c893000)\n"
+    },
+    "usr/lib/openssh/sshd-session": {
+      "bytes": 1122368,
+      "sha256": "22644ab3c1a193b15061851eef5475d02d5ccd492351599bccbf526a55e16a9a",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007f456ad2b000)\n\tlibcrypt.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcrypt.so.1 (0x00007f456abd2000)\n\tlibwrap.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libwrap.so.0 (0x00007f456abc6000)\n\tlibaudit.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libaudit.so.1 (0x00007f456ab8a000)\n\tlibpam.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libpam.so.0 (0x00007f456ab76000)\n\tlibselinux.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libselinux.so.1 (0x00007f456ab42000)\n\tlibgssapi_krb5.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007f456aaec000)\n\tlibkrb5.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007f456aa14000)\n\tlibcom_err.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007f456aa0e000)\n\tlibcrypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f456a200000)\n\tlibz.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f456a9ec000)\n\tlibwtmpdb.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/lib/x86_64-linux-gnu/libwtmpdb.so.0 (0x00007f456a9e5000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007f456a00c000)\n\tlibcap-ng.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcap-ng.so.0 (0x00007f456a9dd000)\n\tlibpcre2-8.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007f456a92c000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007f456ad2d000)\n\tlibk5crypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007f456a8fe000)\n\tlibkrb5support.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007f456a8f0000)\n\tlibkeyutils.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007f456a8e9000)\n\tlibresolv.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libresolv.so.2 (0x00007f456a8d8000)\n\tlibzstd.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f4569f42000)\n\tlibsqlite3.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/lib/x86_64-linux-gnu/libsqlite3.so.0 (0x00007f4569dc2000)\n\tlibm.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007f4569cd2000)\n"
+    },
+    "usr/lib/openssh/sshd-auth": {
+      "bytes": 1076640,
+      "sha256": "2b1ca22b077b106a6fb02ed229c13b9311f392267bea2e4d42933934e3c06afa",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007f42da3da000)\n\tlibcrypt.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcrypt.so.1 (0x00007f42da28c000)\n\tlibaudit.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libaudit.so.1 (0x00007f42da250000)\n\tlibpam.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libpam.so.0 (0x00007f42da23e000)\n\tlibselinux.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libselinux.so.1 (0x00007f42da208000)\n\tlibgssapi_krb5.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007f42da1b2000)\n\tlibkrb5.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007f42da0da000)\n\tlibcom_err.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007f42da0d4000)\n\tlibcrypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f42d9a00000)\n\tlibz.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f42da0b2000)\n\tlibwtmpdb.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/lib/x86_64-linux-gnu/libwtmpdb.so.0 (0x00007f42da0ab000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007f42d980c000)\n\tlibcap-ng.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcap-ng.so.0 (0x00007f42da0a3000)\n\tlibpcre2-8.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007f42d975d000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007f42da3dc000)\n\tlibk5crypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007f42da073000)\n\tlibkrb5support.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007f42da065000)\n\tlibkeyutils.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007f42da05e000)\n\tlibresolv.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libresolv.so.2 (0x00007f42da04d000)\n\tlibzstd.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f42d9693000)\n\tlibsqlite3.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/lib/x86_64-linux-gnu/libsqlite3.so.0 (0x00007f42d9513000)\n\tlibm.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007f42d9423000)\n"
+    },
+    "usr/lib/openssh/sftp-server": {
+      "bytes": 162000,
+      "sha256": "58ac747f13c7e765066c2a3c1396e5094ab014062d4fc67317ff583d264185df",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007fe4c11f8000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007fe4c0fd4000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007fe4c11fa000)\n"
+    },
+    "usr/lib/openssh/ssh-sk-helper": {
+      "bytes": 387440,
+      "sha256": "9655fac146313b8352bf125057085120dd5f9f3e5726381d89e3a19e712ffd67",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007fe231c76000)\n\tlibfido2.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/lib/x86_64-linux-gnu/libfido2.so.1 (0x00007fe231bd6000)\n\tlibcrypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007fe231400000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007fe23120c000)\n\tlibcbor.so.0.10 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/lib/x86_64-linux-gnu/libcbor.so.0.10 (0x00007fe231bc4000)\n\tlibudev.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libudev.so.1 (0x00007fe231b7f000)\n\tlibz.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007fe231b5f000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007fe231c78000)\n\tlibzstd.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007fe231a95000)\n\tlibcap.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcap.so.2 (0x00007fe231a89000)\n"
+    },
+    "usr/bin/ssh": {
+      "bytes": 1047584,
+      "sha256": "af3b04ec5653755032fc18ad02445e4e51170e75d8bac4265647d423caa9a83e",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007f4462fea000)\n\tlibselinux.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libselinux.so.1 (0x00007f4462eab000)\n\tlibgssapi_krb5.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007f4462e55000)\n\tlibcrypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f4462800000)\n\tlibz.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f44627e0000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007f44625ec000)\n\tlibpcre2-8.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007f446253d000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007f4462fec000)\n\tlibkrb5.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007f4462465000)\n\tlibk5crypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007f4462437000)\n\tlibcom_err.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007f4462e4b000)\n\tlibkrb5support.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007f4462e3d000)\n\tlibzstd.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f446236d000)\n\tlibkeyutils.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007f4462366000)\n\tlibresolv.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libresolv.so.2 (0x00007f4462355000)\n"
+    },
+    "usr/bin/ssh-keygen": {
+      "bytes": 567744,
+      "sha256": "4a16f170f7c80d6643d3ffada36d396c9d7b1d63238a218628e37af38d6107c0",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007f1b0ca90000)\n\tlibselinux.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libselinux.so.1 (0x00007f1b0c9c8000)\n\tlibcrypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f1b0c200000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007f1b0c00c000)\n\tlibpcre2-8.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007f1b0c917000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007f1b0ca92000)\n\tlibz.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f1b0c8f7000)\n\tlibzstd.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f1b0bf42000)\n"
+    },
+    "usr/bin/ssh-keyscan": {
+      "bytes": 588256,
+      "sha256": "0a17e9f79c816a13c174747c8a7a89bf0f0c04ca9977181be59932762db596dc",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007fa7a526f000)\n\tlibselinux.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libselinux.so.1 (0x00007fa7a51a1000)\n\tlibcrypto.so.3 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007fa7a4a00000)\n\tlibz.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007fa7a5181000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007fa7a480c000)\n\tlibpcre2-8.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007fa7a50d0000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007fa7a5271000)\n\tlibzstd.so.1 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007fa7a4742000)\n"
+    },
+    "usr/bin/scp": {
+      "bytes": 227968,
+      "sha256": "bde7f8e3badea00a86faa4522efcac312dafe6fae5bf3d9dcd6d5beb4de036e9",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007fb2dc108000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007fb2dbed2000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007fb2dc10a000)\n"
+    },
+    "usr/bin/sftp": {
+      "bytes": 240224,
+      "sha256": "82db87c4c00f6c817eb771b8a273bf81d35107f70c2bdb6c6af75a5f85c81e29",
+      "mode": "0o755",
+      "loader_exit": 0,
+      "rpath_or_runpath": false,
+      "loader_output": "\tlinux-vdso.so.1 (0x00007fb0b54b0000)\n\tlibedit.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libedit.so.2 (0x00007fb0b542e000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007fb0b523a000)\n\tlibtinfo.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libtinfo.so.6 (0x00007fb0b5204000)\n\tlibbsd.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libbsd.so.0 (0x00007fb0b51ec000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007fb0b54b2000)\n\tlibmd.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libmd.so.0 (0x00007fb0b51dd000)\n"
+    }
+  }
+}

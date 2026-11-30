@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "archive": "sources/aegis-0.2.0/aegis-0.2.0.tar.gz",
+  "archive_sha256": "d81b3da7b271bd735966cd3d7ab943f40cf9457991bae0ba1287953676b19924",
+  "entries": 14168,
+  "regular_files": 14168,
+  "allowed_top_level_inputs": [
+    ".cargo",
+    "Cargo.lock",
+    "Cargo.toml",
+    "LICENSE",
+    "NOTICE",
+    "src",
+    "vendor",
+    "web"
+  ],
+  "unexpected_top_level_inputs": [],
+  "private_key_markers_outside_vendor": [],
+  "private_validation_state_or_generated_keys_included": false,
+  "public_upstream_key_markers": [
+    {
+      "path": "aegis-0.2.0/vendor/axum-server-0.7.3/examples/self-signed-certs/key.pem",
+      "sha256": "941548c329b6da4fb6db560ab804e56b87a592bc3d1919aab16074f9ed2bab29",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/axum-server-0.7.3/examples/self-signed-certs/reload/key.pem",
+      "sha256": "b9f50591900de4b0d61dec39d9c8f5b6bfaa150d8f257a2bdd97c51163938d43",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/reqwest-0.12.28/src/tls.rs",
+      "sha256": "73afedbf9e144a8c66dad7706bc37c6a73ff185eff1ee8654d158e57a0a8cbd6",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/rustls-pemfile-2.2.0/src/lib.rs",
+      "sha256": "a034313b16e626e0ac4d5d851f1c1356d8fc2264a5b8ba9a8067242a0f8bd45d",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/rustls-pemfile-2.2.0/src/tests.rs",
+      "sha256": "c2112826ecb7a4e2956f3eaa5c9ac82cff56be81110e963578389f87a5045009",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/rustls-pemfile-2.2.0/tests/data/nistp256key.pem",
+      "sha256": "925e85506092acc867873d5b0c0df9183b66872e28013158cdcf5edeef655896",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/rustls-pemfile-2.2.0/tests/data/nistp256key.pkcs8.pem",
+      "sha256": "fc69068da446ba4aa484b728e10d8af0eb1a7e6cd8b6dcdae329713237d596d7",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/rustls-pemfile-2.2.0/tests/data/rsa1024.pkcs1.pem",
+      "sha256": "78762a98bf0b7719c467137f329b4a3b62c2ef9a70f47b115d6a7181172ae15e",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/rustls-pemfile-2.2.0/tests/data/rsa1024.pkcs8.pem",
+      "sha256": "aaa1df8a578ed0a2ccf1f840a9c2cc22daa6cbef96d280ee1547aeddc855689b",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/rustls-pemfile-2.2.0/tests/data/zen.pem",
+      "sha256": "78c2412aa511e6f45cebf70baff761123e8a6d2948333a108f01f2e72ef41eac",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    },
+    {
+      "path": "aegis-0.2.0/vendor/rustls-pemfile-2.2.0/tests/data/zen2.pem",
+      "sha256": "9e97700e02752bb0ff469598369b5f81765f17ef97cb84648bfb428b3259c4cb",
+      "classification": "Unmodified upstream example/test fixture or parser source; Cargo vendor checksum verified"
+    }
+  ],
+  "scope": "Curated AEGIS archive only; upstream package archives are preserved as collected"
+}

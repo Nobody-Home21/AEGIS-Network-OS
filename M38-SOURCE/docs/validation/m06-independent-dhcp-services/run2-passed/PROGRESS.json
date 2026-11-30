@@ -1,0 +1,489 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--lib",
+        "services::",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "services-library",
+      "seconds": 209.562,
+      "stderr": {
+        "bytes": 280,
+        "mode": 420,
+        "mtime_ns": 1795617591929724429,
+        "path": "services-library.stderr.log",
+        "sha256": "c93fb41cbd6059915f9a27b7b19015a37dfd1c05bb24acfbc7d6e0ab2c267351"
+      },
+      "stdout": {
+        "bytes": 1079,
+        "mode": 420,
+        "mtime_ns": 1795617592000000384,
+        "path": "services-library.stdout.log",
+        "sha256": "80b4938b881c5952930fd5018c4ecb20a78e396db7a51447ffd02b1758c4418a"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 222,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 10
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "services_independent",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "services_independent",
+      "seconds": 291.512,
+      "stderr": {
+        "bytes": 304,
+        "mode": 420,
+        "mtime_ns": 1795617883489156198,
+        "path": "services_independent.stderr.log",
+        "sha256": "a71b51e2b322bb94bd8a46302188c761f52978663abd282e5aedebf7ea68a2ed"
+      },
+      "stdout": {
+        "bytes": 800,
+        "mode": 420,
+        "mtime_ns": 1795617883505987937,
+        "path": "services_independent.stdout.log",
+        "sha256": "fa4e810a2481ba6f8e9546322de705a7e0240efbfdb08a7dd1d5118eb3af9b02"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 8
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "services_policy",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "services_policy",
+      "seconds": 60.366,
+      "stderr": {
+        "bytes": 294,
+        "mode": 420,
+        "mtime_ns": 1795617943833865631,
+        "path": "services_policy.stderr.log",
+        "sha256": "12cf2abe4067014d495e845bfe4aa41ff295ad4de8fa5bf91bfad06b1f459c25"
+      },
+      "stdout": {
+        "bytes": 2587,
+        "mode": 420,
+        "mtime_ns": 1795617943879525822,
+        "path": "services_policy.stdout.log",
+        "sha256": "c71cab5a157cdc6d1e1aad7f53080cfab39803ed4727908f22649dab858d72df"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 29
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "advanced",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "advanced",
+      "seconds": 24.326,
+      "stderr": {
+        "bytes": 280,
+        "mode": 420,
+        "mtime_ns": 1795617968206152476,
+        "path": "advanced.stderr.log",
+        "sha256": "ebcc1554bcd9d76560d0bc55f3222c1714145e6fad8ec427b6f37f025ef5bbca"
+      },
+      "stdout": {
+        "bytes": 1520,
+        "mode": 420,
+        "mtime_ns": 1795617968222604508,
+        "path": "advanced.stdout.log",
+        "sha256": "bc95c0fee310c9dac1cc0e7bb1785938c923f4bdc6af49cec232a0b29009207c"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 1,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 17
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "advanced_ha_wg",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "advanced_ha_wg",
+      "seconds": 15.503,
+      "stderr": {
+        "bytes": 292,
+        "mode": 420,
+        "mtime_ns": 1795617983714335114,
+        "path": "advanced_ha_wg.stderr.log",
+        "sha256": "39ddab4d133ee196b084d42d5eb2470a25dda7a5278e9d1fbb3489220b9ee8a4"
+      },
+      "stdout": {
+        "bytes": 428,
+        "mode": 420,
+        "mtime_ns": 1795617983714335114,
+        "path": "advanced_ha_wg.stdout.log",
+        "sha256": "4463e3ab25285a041b0d9b963ea8d57d343739f07e2f8da8cc35c1aa85df8508"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 4
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "network_topology",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "network_topology",
+      "seconds": 42.794,
+      "stderr": {
+        "bytes": 296,
+        "mode": 420,
+        "mtime_ns": 1795618026482838589,
+        "path": "network_topology.stderr.log",
+        "sha256": "a73a4f04adca01a146d113940c680fffdcdbe4c946c9390d25f00c5a3428c49d"
+      },
+      "stdout": {
+        "bytes": 1173,
+        "mode": 420,
+        "mtime_ns": 1795618026512239541,
+        "path": "network_topology.stdout.log",
+        "sha256": "5bd5c6a93f836f996d25f397af16aa230d0903e646847c16e0170e7d30dca838"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 12
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "runtime_defense",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "runtime_defense",
+      "seconds": 37.459,
+      "stderr": {
+        "bytes": 294,
+        "mode": 420,
+        "mtime_ns": 1795618063855277709,
+        "path": "runtime_defense.stderr.log",
+        "sha256": "82e4630f823516db493becd66ccf64088f8e9ccf5857a74e136acf1163c4c62a"
+      },
+      "stdout": {
+        "bytes": 1415,
+        "mode": 420,
+        "mtime_ns": 1795618063943873280,
+        "path": "runtime_defense.stdout.log",
+        "sha256": "04e36c22aeacfd9623d44797d34172cb41cfe7c31b244dd55b2f48b95e3c0c93"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 17
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "utm_policy_integration",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "utm_policy_integration",
+      "seconds": 81.193,
+      "stderr": {
+        "bytes": 308,
+        "mode": 420,
+        "mtime_ns": 1795618145152234427,
+        "path": "utm_policy_integration.stderr.log",
+        "sha256": "fc69235a0df8453441452848ec9ebd8489ad29f3341f991c47716fb2c8028c77"
+      },
+      "stdout": {
+        "bytes": 950,
+        "mode": 420,
+        "mtime_ns": 1795618145178797957,
+        "path": "utm_policy_integration.stdout.log",
+        "sha256": "0bc9cac3f77b04b2ccf297cab1a22b82299233f8da14058b0247960ede97e1a2"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 10
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "utm",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "utm",
+      "seconds": 22.65,
+      "stderr": {
+        "bytes": 270,
+        "mode": 420,
+        "mtime_ns": 1795618167052492176,
+        "path": "utm.stderr.log",
+        "sha256": "9d75424c78c2c0711a4d20ebdadade44379ab0d4adc603faa83bc9b6caba1eac"
+      },
+      "stdout": {
+        "bytes": 1724,
+        "mode": 420,
+        "mtime_ns": 1795618167765947092,
+        "path": "utm.stdout.log",
+        "sha256": "3fdf9585a0725497d6dcdeba9ec529cf76bf3b7ebb1068fef5ecf65f96f21378"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 1,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 24
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "operational_api",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "operational_api",
+      "seconds": 79.268,
+      "stderr": {
+        "bytes": 294,
+        "mode": 420,
+        "mtime_ns": 1795618246953441616,
+        "path": "operational_api.stderr.log",
+        "sha256": "78f9ca9098fa1feae92fd6c2e5ef04aa0652bd8b88d4d9a7dc9a044cd344f55c"
+      },
+      "stdout": {
+        "bytes": 992,
+        "mode": 420,
+        "mtime_ns": 1795618247103208371,
+        "path": "operational_api.stdout.log",
+        "sha256": "432622f1dedf5f16826daba9d248a1caed07c1d99b8bc4c107ff580bd1f8c322"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 11
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "native_advanced_services",
+        "--no-run"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "native-family-compile-only",
+      "seconds": 30.704,
+      "stderr": {
+        "bytes": 312,
+        "mode": 420,
+        "mtime_ns": 1795618277809827134,
+        "path": "native-family-compile-only.stderr.log",
+        "sha256": "10eb68ea7794126373b63aa992ff983d7d21757b4d7d673bae9042b9e4851dd8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "mtime_ns": 1795618247133542561,
+        "path": "native-family-compile-only.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "test_summaries": []
+    }
+  ],
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_HOME": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_TERM_COLOR": "never",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTC": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustc",
+    "RUSTDOC": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustdoc",
+    "RUST_BACKTRACE": "1",
+    "RUST_TEST_THREADS": "1",
+    "TMPDIR": "/tmp"
+  },
+  "full_source_qualification": false,
+  "inputs_before": {
+    "bytes": 79640,
+    "mode": 420,
+    "mtime_ns": 1795617382402456735,
+    "sha256": "b2749a23dc6b36f63c4f134a26e8249268efa1c501703645dd3fec1da0089e9e"
+  },
+  "native_execution": false,
+  "profile": "release",
+  "result": "INCOMPLETE",
+  "schema_version": 1,
+  "scope": "Independent DHCP family, managed status and recovery changes; scoped host execution only",
+  "source_archive": {
+    "bytes": 21488208,
+    "mode": 420,
+    "mtime_ns": 1795617382395258466,
+    "sha256": "c430d32c2e9e60d835de06f2e1967623f0f1407f8976768260d12c0c5ea2121c"
+  },
+  "started_at": "2026-11-25T14:36:22.402569+00:00"
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "inrelease_signature_verified": true,
+  "source_archives_downloaded_or_built": false,
+  "scope": "Source package identities and origin directories from the signature-verified binary index; source archive hashes require separate source-index verification.",
+  "packages": {
+    "libcbor0.10": {
+      "binary_package": "libcbor0.10",
+      "binary_version": "0.10.2-2",
+      "binary_sha256": "2457686e375dcb7567ba01da6638a0711e2a55725d084d65de44dd11bb1f52e2",
+      "source_package": "libcbor",
+      "source_version": "0.10.2-2",
+      "source_field_in_signed_index": "libcbor",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libc/libcbor/",
+      "upstream_homepage": "https://github.com/PJK/libcbor"
+    },
+    "libfido2-1": {
+      "binary_package": "libfido2-1",
+      "binary_version": "1.15.0-1+b1",
+      "binary_sha256": "094fc0fe20c652be848ab2a8b3793eb03bc4327140ebd232145356352004e6c0",
+      "source_package": "libfido2",
+      "source_version": "1.15.0-1",
+      "source_field_in_signed_index": "libfido2 (1.15.0-1)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libf/libfido2/",
+      "upstream_homepage": "https://developers.yubico.com/libfido2/"
+    },
+    "openssh-client": {
+      "binary_package": "openssh-client",
+      "binary_version": "1:10.0p1-7+deb13u4",
+      "binary_sha256": "8fff343654f86c3b3266f94cd338c7b4da2e386da029327815118ea00bce03b9",
+      "source_package": "openssh",
+      "source_version": "1:10.0p1-7+deb13u4",
+      "source_field_in_signed_index": "openssh",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/o/openssh/",
+      "upstream_homepage": "https://www.openssh.com/"
+    },
+    "openssh-server": {
+      "binary_package": "openssh-server",
+      "binary_version": "1:10.0p1-7+deb13u4",
+      "binary_sha256": "b4a02524fd2be375624d917ee8102a16567e9e8dd786b41c35e22360cdd37f9d",
+      "source_package": "openssh",
+      "source_version": "1:10.0p1-7+deb13u4",
+      "source_field_in_signed_index": "openssh",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/o/openssh/",
+      "upstream_homepage": "https://www.openssh.com/"
+    },
+    "openssh-sftp-server": {
+      "binary_package": "openssh-sftp-server",
+      "binary_version": "1:10.0p1-7+deb13u4",
+      "binary_sha256": "28a82485438fafc8d6a7552ab61cac827338c16f39e3790d6ebcc146d452e542",
+      "source_package": "openssh",
+      "source_version": "1:10.0p1-7+deb13u4",
+      "source_field_in_signed_index": "openssh",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/o/openssh/",
+      "upstream_homepage": "https://www.openssh.com/"
+    },
+    "libsqlite3-0": {
+      "binary_package": "libsqlite3-0",
+      "binary_version": "3.46.1-7+deb13u2",
+      "binary_sha256": "0a459adaffd901109f7811ab65f58e7a957b4907d05539cf3d1184efdcde0468",
+      "source_package": "sqlite3",
+      "source_version": "3.46.1-7+deb13u2",
+      "source_field_in_signed_index": "sqlite3",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/s/sqlite3/",
+      "upstream_homepage": "https://www.sqlite.org/"
+    },
+    "libwtmpdb0": {
+      "binary_package": "libwtmpdb0",
+      "binary_version": "0.73.0-3+deb13u1",
+      "binary_sha256": "8d6bc1c961d734da58b2d4c35b0a3cd6ad2fe81655bd982c655a97c2255b1c9b",
+      "source_package": "wtmpdb",
+      "source_version": "0.73.0-3+deb13u1",
+      "source_field_in_signed_index": "wtmpdb",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/w/wtmpdb/",
+      "upstream_homepage": "https://github.com/thkukuk/wtmpdb/"
+    }
+  }
+}

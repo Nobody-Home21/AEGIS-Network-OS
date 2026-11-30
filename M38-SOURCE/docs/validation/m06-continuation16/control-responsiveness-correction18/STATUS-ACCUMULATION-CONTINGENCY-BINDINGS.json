@@ -1,0 +1,83 @@
+{
+  "kind": "read_only_contingency_design_not_implementation",
+  "source18_manifest_sha256": "2ee311975902052a2d4d99dc4cd82349cb6e369ccbac601e6725aa967e87ad81",
+  "note": {
+    "path": "/workspace/scratch/b970c68c70bb/control-fix18/STATUS-ACCUMULATION-CONTINGENCY.md",
+    "sha256": "52cff3b88e90841baee500743cb239f9c4da101cc67f77be495df15f83e87ba1",
+    "bytes": 7935
+  },
+  "reviewed_source_inputs": [
+    {
+      "bytes": 106695,
+      "mode": 420,
+      "mtime_ns": 1795628001339458559,
+      "path": "src/runtime.rs",
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904"
+    },
+    {
+      "bytes": 56374,
+      "mode": 420,
+      "mtime_ns": 1795633967905726608,
+      "path": "src/server.rs",
+      "sha256": "cfe582623f0a3afdf804af5b4e40b4e4f6ef6bd8c1684fefb71b8a5fbbed7b95"
+    },
+    {
+      "bytes": 43951,
+      "mode": 420,
+      "mtime_ns": 1795633967905687077,
+      "path": "src/control.rs",
+      "sha256": "13c7f187457f5fb4fce563c3778030918bc607d55353398649b80d6bf67b86f2"
+    },
+    {
+      "bytes": 30774,
+      "mode": 420,
+      "mtime_ns": 1795628001336789109,
+      "path": "src/maintenance.rs",
+      "sha256": "4141875368ba412afb42b3e9877a8305da852e9d12f3fddf01673bf2dd29fb76"
+    },
+    {
+      "bytes": 27252,
+      "mode": 420,
+      "mtime_ns": 1795628001332663353,
+      "path": "src/auth.rs",
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+    },
+    {
+      "bytes": 30206,
+      "mode": 420,
+      "mtime_ns": 1795628001340945093,
+      "path": "src/telemetry.rs",
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "bytes": 6420,
+      "mode": 420,
+      "mtime_ns": 1795628001340791939,
+      "path": "src/storage.rs",
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    {
+      "bytes": 169640,
+      "mode": 420,
+      "mtime_ns": 1795628001396031409,
+      "path": "web/app.js",
+      "sha256": "7b4d391d4e10dc1034111e72e89e4cf38b3aa66b7428b3e871ae1fd096d6f999"
+    },
+    {
+      "bytes": 22517,
+      "mode": 420,
+      "mtime_ns": 1795633967907022337,
+      "path": "tests/control_boundary.rs",
+      "sha256": "816f9b6fa9661367bba43e3a76b4c3e7e3cc1d6a5fd9379d1a9a68d29fbe14a1"
+    },
+    {
+      "bytes": 6987,
+      "mode": 493,
+      "mtime_ns": 1795628000232012258,
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217"
+    }
+  ],
+  "source_written": false,
+  "tests_executed": false
+}

@@ -1,0 +1,109 @@
+{
+  "result": "FAIL",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "controller_bytes": 9053272,
+  "frozen_manifest_sha256": "ce870e895d9fe222c4643cc703c7ea0c804437a8a5125425fbd26912731b7e98",
+  "source_run": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2",
+  "runner_sha256": "3a401f912610c6cbcfd95fd96f866e769507860ec9917317951049e0284c60c2",
+  "node": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "version": "v24.22.3"
+  },
+  "suites": [
+    {
+      "name": "core-m05-dom",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/core-m05-dom.cjs"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 1.816,
+      "result": "FAIL",
+      "error": "[Errno 2] No such file or directory: '/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-dom-candidate9-run1/core-m05-dom/dom-results.json'"
+    },
+    {
+      "name": "console-m04-dom",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/console-m04-dom.cjs"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.122,
+      "path": "console-m04-dom/dom-results.json",
+      "sha256": "f74f37e0b3df6ed5e7666d7a843237b790755bf80a382dd5b479678988ce788d",
+      "passed": 53,
+      "failed": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "security-m06-dom",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/security-m06-dom.cjs"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.623,
+      "path": "security-m06-dom/results.json",
+      "sha256": "cb0642b0f64fe3d0256733a2dcb95164036d3737184f7bdc601de3ada158f11c",
+      "passed": 35,
+      "failed": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "browser-smoke-dom",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/browser-smoke-dom.cjs"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 5.529,
+      "path": "browser-smoke-dom/dom-results.json",
+      "sha256": "44332cb1fc416071c948c215c8bba5e2dc5640d0f93f61c1b95406a9fa17fc93",
+      "passed": 106,
+      "failed": 0,
+      "result": "PASS"
+    }
+  ],
+  "logs": [
+    {
+      "path": "core-m05-dom.log",
+      "bytes": 470,
+      "sha256": "541a5e6c1bdca27d5fc9c49e017e5435b0330a7b08b1c08b9953e7ee07f26f40",
+      "exit_code": 1
+    },
+    {
+      "path": "console-m04-dom.log",
+      "bytes": 148,
+      "sha256": "ba4980e15ae84ccbfa1f4ccad4a48691c12bc56a030eb0c52f32198bb7290b14",
+      "exit_code": 0
+    },
+    {
+      "path": "security-m06-dom.log",
+      "bytes": 136,
+      "sha256": "4a7eaa2d680d4f368631d79dbafef9ae6efb68371fdbc091842a90234db6a796",
+      "exit_code": 0
+    },
+    {
+      "path": "browser-smoke-dom.log",
+      "bytes": 1459,
+      "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b",
+      "exit_code": 0
+    }
+  ],
+  "scope": "Exact embedded application, real local controller lab API and isolated worker.",
+  "limitations": [
+    "No rendered pixels or responsive geometry",
+    "No real-browser CSP or native file-picker validation",
+    "Native dialog methods are shimmed",
+    "Provider protocol fixtures do not measure model quality",
+    "Native packet enforcement and installed persistence are separate gates"
+  ],
+  "all_frozen_inputs_unchanged": true,
+  "passed": 194,
+  "failed": 0
+}

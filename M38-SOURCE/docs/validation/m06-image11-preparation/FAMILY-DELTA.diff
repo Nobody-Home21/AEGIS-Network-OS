@@ -1,0 +1,69 @@
+--- before
++++ after
+@@ -210,12 +210,13 @@
+     return entries
+ 
+ 
+-def compare_roots(previous, current, expected_controller):
++def compare_roots(previous, current, expected_controller, expected_init):
+     added, removed = sorted(set(current) - set(previous)), sorted(set(previous) - set(current))
+     changed = [{'path': path, 'before': previous[path], 'after': current[path]}
+                for path in sorted(set(previous) & set(current)) if previous[path] != current[path]]
+-    controller_only = not added and not removed and [item['path'] for item in changed] == ['usr/bin/aegis']
+-    for name in ('', 'usr', 'usr/bin'):
++    expected_paths = ['etc/init.d/S40aegis', 'usr/bin/aegis']
++    expected_only = not added and not removed and [item['path'] for item in changed] == expected_paths
++    for name in ('', 'etc', 'etc/init.d', 'usr', 'usr/bin'):
+         row = current[name]
+         if row['mode'] != 'drwxr-xr-x' or row['owner'] != '0/0':
+             raise RuntimeError('Unsafe immutable controller ancestry: ' + name)
+@@ -223,12 +224,19 @@
+     if (controller['sha256'] != expected_controller or controller['owner'] != '0/0'
+             or controller['mode'] != '-rwxr-xr-x'):
+         raise RuntimeError('Packaged controller identity or authority is incorrect')
++    init = current['etc/init.d/S40aegis']
++    if (init['sha256'] != expected_init or init['owner'] != '0/0'
++            or init['mode'] != '-rwxr-xr-x'):
++        raise RuntimeError('Packaged family-service launcher identity or authority is incorrect')
+     bridge = current['usr/sbin/bridge']
+     if bridge['sha256'] != BRIDGE_SHA256 or bridge['owner'] != '0/0' or bridge['mode'] != '-rwxr-xr-x':
+         raise RuntimeError('Signed bridge closure changed')
+     return {'added': added, 'removed': removed, 'changed': changed,
+             'previous_entries': len(previous), 'current_entries': len(current),
+-            'only_expected_controller_changed': controller_only}
++            'expected_changed_paths': expected_paths,
++            'expected_sha256': {'usr/bin/aegis': expected_controller,
++                                'etc/init.d/S40aegis': expected_init},
++            'only_expected_runtime_files_changed': expected_only}
+ 
+ 
+ def main():
+@@ -306,14 +314,16 @@
+     if old_inventory != saved_inventory:
+         raise RuntimeError('Reconstructed image10 inventory differs from its preserved receipt')
+     new_inventory = root_inventory(output / 'rootfs.squashfs', 'candidate11', output, environment)
+-    delta = compare_roots(old_inventory, new_inventory, args.controller_sha256)
++    init_source = 'appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis'
++    expected_init = next(row['sha256'] for row in rows if row['path'] == init_source)
++    delta = compare_roots(old_inventory, new_inventory, args.controller_sha256, expected_init)
+     write_json(output / 'PACKAGED-ROOT-DELTA.json', {
+         'scope': 'Full actual SquashFS inode metadata and regular-byte readback',
+         'previous_image_manifest_sha256': PREVIOUS_MANIFEST,
+         'previous_root_sha256': digest(PREVIOUS / 'rootfs.squashfs'),
+         'new_root_sha256': digest(output / 'rootfs.squashfs'), **delta})
+-    if not delta['only_expected_controller_changed']:
+-        raise RuntimeError('Actual packaged change exceeds the expected controller replacement; review retained full delta')
++    if not delta['only_expected_runtime_files_changed']:
++        raise RuntimeError('Actual packaged change exceeds the exact controller and family-service launcher replacements; review retained full delta')
+     if (identity(output / 'root/usr/bin/aegis')['sha256'] != args.controller_sha256
+             or digest(output / 'vmlinuz') != FOUNDATION[KERNEL / 'vmlinuz']):
+         raise RuntimeError('Expanded controller or packaged kernel changed')
+@@ -325,7 +335,7 @@
+              'immutable-root/BUILD-MANIFEST.json', 'PACKAGED-ROOT-DELTA.json',
+              'candidate10-root-inventory.json', 'candidate11-root-inventory.json']
+     report = {'schema_version': 4, 'kind': 'aegis-0.6-engineering-candidate11-image-composition',
+-        'scope': 'Fresh controller10 with unchanged signed native closure, local kernel r4 and source-built Squid SAN2',
++        'scope': 'Fresh qualified controller and family-service launcher with unchanged signed native closure, local kernel r4 and source-built Squid SAN2',
+         'provenance': 'Engineering image; not a completed expanded Buildroot source-userland build',
+         'files': {name: identity(output / name) for name in paths},
+         'controller_sha256': args.controller_sha256,

@@ -1,0 +1,157 @@
+CONSOLE PASS 1: test /dev/tty1 = /dev/tty1
+CONSOLE PASS 2: test 0 = 0
+CONSOLE PASS 3: test admin = admin
+CONSOLE PASS 4: no serial kernel console or getty
+CONSOLE PASS 5: grep -q ^tty1::respawn:.*getty /etc/inittab
+CONSOLE PASS 6: test 1 = 1
+CONSOLE PASS 7: test 0 = 0
+CONSOLE PASS 8: test ! -f /run/aegis/setup-mode
+CONSOLE PASS 9: test ! -L /var/log
+CONSOLE PASS 10: test 0 = 0
+CONSOLE PASS 11: test 755 = 755
+CONSOLE PASS 12: test ! -L /var/lib
+CONSOLE PASS 13: test /var/lib/aegis = /var/lib/aegis
+CONSOLE PASS 14: test 0 = 0
+CONSOLE PASS 15: test 755 = 755
+CONSOLE PASS 16: grep -qw aegis.ephemeral=1 /proc/cmdline
+STATE STORAGE: canonical live directory; persistent mounts require the separate installed-disk gate.
+CONSOLE PASS 17: test -s /var/lib/aegis/controller/network.json
+CONSOLE PASS 18: grep -Eq "mode"[[:space:]]*:[[:space:]]*"router" /run/aegis/startup.json
+CONSOLE PASS 19: test ! -e /var/lib/aegis/controller/admin-default-password
+CONSOLE PASS 20: test ! -e /run/aegis/console-bootstrap-password
+CONSOLE PASS 21: changed password is not displayed by the login banner
+CONSOLE PASS 22: test 600 = 600
+CONSOLE PASS 23: test 600 = 600
+CONSOLE PASS 24: test 600 = 600
+CONSOLE PASS 25: shadow_matches
+CONSOLE PASS 26: root_locked
+CONSOLE PASS 27: test wan0 = wan0
+CONSOLE PASS 28: test lan0 = lan0
+CONSOLE PASS 29: grep -q state UP /run/verify/wan-before
+CONSOLE PASS 30: test -s /run/aegis/dnsmasq.pid
+CONSOLE PASS 31: test -s /run/aegis/udhcpc-wan0.pid
+CONSOLE PASS 32: test -s /run/aegis/udhcpc-lan0.pid
+CONSOLE PASS 33: grep -q "source":"dhcp" /run/aegis/leases/lan0.json
+CONSOLE PASS 34: test -s /run/aegis/dnsmasq.conf
+CONSOLE PASS 35: DHCP-acquired LAN has no competing local DHCP pool
+CONSOLE PASS 36: bootstrap guard removed after validated automatic startup
+table inet aegis_access {
+	chain input {
+		type filter hook input priority -320; policy accept;
+		iifname "lo" accept
+		iifname "lan0" tcp dport 8443 accept
+		tcp dport 8443 drop
+	}
+}
+CONSOLE PASS 37: nft list table inet aegis_access
+CONSOLE PASS 38: grep -q 192.168.77.10/24 /run/verify/lan-after
+CONSOLE PASS 39: grep -q 10.0.2. /run/verify/wan-after
+QEMU WAN route table (restricted user networking):
+10.0.2.0/24 dev wan0 proto kernel scope link src 10.0.2.15 
+192.168.77.0/24 dev lan0 proto kernel scope link src 192.168.77.10 
+CONSOLE PASS 40: grep -q dev wan0 /run/verify/wan-route
+Server:		192.168.77.10
+Address:	192.168.77.10:53
+
+Name:	aegis.home.arpa
+Address: 192.168.77.10
+
+Non-authoritative answer:
+
+CONSOLE PASS 41: nslookup aegis.home.arpa 192.168.77.10
+374
+CONSOLE PASS 42: pidof dnsmasq
+CONSOLE PASS 43: test 1 = 1
+484 450
+CONSOLE PASS 44: pidof aegis
+CONSOLE PASS 45: test 401 = 401
+CONSOLE PASS 46: /usr/bin/curl --silent --fail --max-time 3 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header https://192.168.77.10:8443/api/status -o /run/authenticated.json
+CONSOLE PASS 47: grep -q "live_enforcement":true /run/authenticated.json
+CONSOLE PASS 48: grep -q "execution_mode":"appliance" /run/authenticated.json
+CONSOLE PASS 49: grep -q "mode":"router" /run/authenticated.json
+CONSOLE PASS 50: test 700 = 700
+CONSOLE PASS 51: test 600 = 600
+CONSOLE PASS 52: test 600 = 600
+CONSOLE PASS 53: cmp /var/lib/aegis/controller/console-password.hash /run/aegis/verify-console-hash
+CONSOLE PASS 54: grep -q lock\|another /run/second-broker.log
+CONSOLE PASS 55: grep -Eq ^Uid:[[:space:]]+0[[:space:]]+0[[:space:]]+0[[:space:]]+0$ /proc/450/status
+CONSOLE PASS 56: grep -Eq ^Uid:[[:space:]]+65531[[:space:]]+65531[[:space:]]+65531[[:space:]]+65531$ /proc/484/status
+CONSOLE PASS 57: grep -Eq ^Gid:[[:space:]]+65531[[:space:]]+65531[[:space:]]+65531[[:space:]]+65531$ /proc/484/status
+CONSOLE PASS 58: grep -Eq ^CapEff:[[:space:]]+0+$ /proc/484/status
+CONSOLE PASS 59: grep -Eq ^CapPrm:[[:space:]]+0+$ /proc/484/status
+CONSOLE PASS 60: grep -Eq ^CapAmb:[[:space:]]+0+$ /proc/484/status
+CONSOLE PASS 61: grep -Eq ^NoNewPrivs:[[:space:]]+1$ /proc/484/status
+CONSOLE PASS 62: thread_boundaries
+CONSOLE PASS 63: test 2 = 2
+CONSOLE PASS 64: test 1 = 1
+CONSOLE PASS 65: redirect_hardening
+CONSOLE PASS 66: test 750 = 750
+CONSOLE PASS 67: test 660 = 660
+BOUNDARY PASS: UID65531 cannot read administrator credentials or authoritative state
+BOUNDARY PASS: UID65531 cannot modify system configuration
+BOUNDARY PASS: permitted IPC peer still needs independent administrator authentication
+BOUNDARY PASS: forged administrator credential cannot mutate policy
+BOUNDARY PASS: unknown command and operation fields are rejected
+BOUNDARY PASS: oversized IPC frame is rejected before allocation
+BOUNDARY PASS: UID65531 NFT_MSG_GETTABLE receives kernel EPERM without CAP_NET_ADMIN
+BOUNDARY DIAGNOSTIC: /dev/null char=true mode=666 uid=0 gid=0 rdev=259 read_errno=None
+CONSOLE PASS 68: /run/verify/control-probe web
+BOUNDARY PASS: UID65532 cannot read administrator credentials or authoritative state
+BOUNDARY PASS: UID65532 cannot modify system configuration
+BOUNDARY PASS: inference UID65532 cannot connect to privileged IPC
+CONSOLE PASS 69: /run/verify/control-probe worker
+FOOTPRINT: automatic routed startup before retained-evidence load, sensor disabled (KiB)
+MemTotal:         730280 kB
+MemAvailable:     591288 kB
+Name:	aegis
+VmRSS:	    7016 kB
+CONTROLLER FILE LIMIT: durable state and audit writes are not log-limited
+Max file size             unlimited            unlimited            bytes     
+CONSOLE PASS 70: awk /^Max file size/ {if($4=="unlimited" && $5=="unlimited") ok=1} END {exit !ok} /proc/450/limits
+CONSOLE PASS 71: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 72: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 73: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 74: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 75: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 76: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 77: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 78: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 79: /usr/bin/curl --silent --fail --max-time 5 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header -H Content-Type: application/json --data-binary @/run/retained-evidence.json https://192.168.77.10:8443/api/evidence -o /run/evidence-result.json
+CONSOLE PASS 80: test 1224565 -gt 1048576
+RETAINED_STATE_BYTES=1224565
+RETAINED_EVIDENCE_RECORDS=288
+CONSOLE PASS 81: /usr/bin/curl --silent --fail --max-time 3 --cacert /var/lib/aegis/controller/tls/server.crt -H @/run/normal-auth.header https://192.168.77.10:8443/api/status -o /run/large-state-status.json
+CONSOLE PASS 82: grep -q "evidence_count":288 /run/large-state-status.json
+udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.77.10, server 192.168.77.254
+udhcpc: lease of 192.168.77.10 obtained from 192.168.77.254, lease time 86400
+udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.0.2.15, server 10.0.2.2
+udhcpc: lease of 10.0.2.15 obtained from 10.0.2.2, lease time 86400
+dnsmasq: syntax check OK.
+CONSOLE PASS 83: /etc/init.d/S40aegis restart
+CONSOLE PASS 84: test 1 = 1
+CONSOLE PASS 85: test 1834 != 450
+CONSOLE PASS 86: test 1 = 1
+CONSOLE PASS 87: grep -q "live_enforcement":true /run/restarted.json
+CONSOLE PASS 88: cmp /var/lib/aegis/controller/console-password.hash /run/aegis/verify-console-hash
+CONSOLE PASS 89: test ! -e /var/lib/aegis/controller/admin-default-password
+CONSOLE PASS 90: shadow_matches
+CONSOLE PASS 91: root_locked
+CONSOLE PASS 92: test 1224565 -gt 1048576
+CONSOLE PASS 93: grep -q "evidence_count":288 /run/restarted.json
+FOOTPRINT: restarted appliance with retained state, sensor disabled (KiB)
+MemTotal:         730280 kB
+MemAvailable:     583904 kB
+Name:	aegis
+VmRSS:	    7180 kB
+Name:	aegis
+VmRSS:	   14224 kB
+DETECTION PASS 1: test 422 = 422
+DETECTION PASS 2: test -s /run/aegis-detection-test/observer-ready
+BOUNDARY OBSERVED: actual Suricata -T process runs with UID65533
+curl: (22) The requested URL returned error: 422
+
+FAILURE: Authenticated VGA-launched guest validation completes

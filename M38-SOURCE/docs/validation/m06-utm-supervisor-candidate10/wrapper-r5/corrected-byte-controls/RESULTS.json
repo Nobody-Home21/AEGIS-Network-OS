@@ -1,0 +1,118 @@
+{
+  "kind": "aegis-supervisor-wrapper-byte-prefilter-correction-controls",
+  "recorded_at": "2026-11-25T12:59:38.028714+00:00",
+  "scope": "Inert complete function invocation using the exact shipped BusyBox; no guest, engine, RPC, network or mount execution",
+  "wrapper_sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5",
+  "busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+  "results": [
+    {
+      "interpreter": "host-sh",
+      "case": "state-valid",
+      "passed": true,
+      "exit": 0,
+      "stdout_sha256": "594a4b0873a3816e3bc0f42628b9b80e0386adfa866ffa2c4e1c1fe97db6c705",
+      "stderr": ""
+    },
+    {
+      "interpreter": "host-sh",
+      "case": "state-trailing-nul",
+      "passed": true,
+      "exit": 2,
+      "stdout_sha256": "6a573bf57081f2a543e2e1c334f42f460cc54d472c18265b4cff6efa79a3881e",
+      "stderr": ""
+    },
+    {
+      "interpreter": "host-sh",
+      "case": "state-embedded-nul",
+      "passed": true,
+      "exit": 2,
+      "stdout_sha256": "6a573bf57081f2a543e2e1c334f42f460cc54d472c18265b4cff6efa79a3881e",
+      "stderr": ""
+    },
+    {
+      "interpreter": "host-sh",
+      "case": "log-positive",
+      "passed": true,
+      "exit": 0,
+      "stdout_sha256": "04a48f51dddb24b30dfad5137b83dcde2f0e1ff3a087735622f67b153f56f8e7",
+      "stderr": ""
+    },
+    {
+      "interpreter": "host-sh",
+      "case": "log-nul-label",
+      "passed": true,
+      "exit": 0,
+      "stdout_sha256": "5ef61fdacb3c44c7e308eccd65ea59923a892b94d62a79cb80d8fad66cc0af96",
+      "stderr": ""
+    },
+    {
+      "interpreter": "host-sh",
+      "case": "log-privatekey-label",
+      "passed": true,
+      "exit": 0,
+      "stdout_sha256": "0e0d31532d72cdc74cda6c5f70e40341c6f6e867b8d489178879c6be48a7c6ad",
+      "stderr": ""
+    },
+    {
+      "interpreter": "host-sh",
+      "case": "shell-syntax",
+      "passed": true,
+      "exit": 0
+    },
+    {
+      "interpreter": "shipped-busybox-sh",
+      "case": "state-valid",
+      "passed": true,
+      "exit": 0,
+      "stdout_sha256": "594a4b0873a3816e3bc0f42628b9b80e0386adfa866ffa2c4e1c1fe97db6c705",
+      "stderr": ""
+    },
+    {
+      "interpreter": "shipped-busybox-sh",
+      "case": "state-trailing-nul",
+      "passed": true,
+      "exit": 2,
+      "stdout_sha256": "6a573bf57081f2a543e2e1c334f42f460cc54d472c18265b4cff6efa79a3881e",
+      "stderr": ""
+    },
+    {
+      "interpreter": "shipped-busybox-sh",
+      "case": "state-embedded-nul",
+      "passed": true,
+      "exit": 2,
+      "stdout_sha256": "6a573bf57081f2a543e2e1c334f42f460cc54d472c18265b4cff6efa79a3881e",
+      "stderr": ""
+    },
+    {
+      "interpreter": "shipped-busybox-sh",
+      "case": "log-positive",
+      "passed": true,
+      "exit": 0,
+      "stdout_sha256": "04a48f51dddb24b30dfad5137b83dcde2f0e1ff3a087735622f67b153f56f8e7",
+      "stderr": ""
+    },
+    {
+      "interpreter": "shipped-busybox-sh",
+      "case": "log-nul-label",
+      "passed": true,
+      "exit": 0,
+      "stdout_sha256": "5ef61fdacb3c44c7e308eccd65ea59923a892b94d62a79cb80d8fad66cc0af96",
+      "stderr": ""
+    },
+    {
+      "interpreter": "shipped-busybox-sh",
+      "case": "log-privatekey-label",
+      "passed": true,
+      "exit": 0,
+      "stdout_sha256": "0e0d31532d72cdc74cda6c5f70e40341c6f6e867b8d489178879c6be48a7c6ad",
+      "stderr": ""
+    },
+    {
+      "interpreter": "shipped-busybox-sh",
+      "case": "shell-syntax",
+      "passed": true,
+      "exit": 0
+    }
+  ],
+  "passed": true
+}

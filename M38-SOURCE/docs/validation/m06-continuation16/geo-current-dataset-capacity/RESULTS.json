@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "result": "HOST_GUARDS_PASS_NATIVE_NOT_RUN",
+  "recorded_at": "2026-11-25T18:16:04.974468+00:00",
+  "dataset_profile": "current_supplied_csv_native_full_capacity",
+  "original_dataset_reproduced": false,
+  "native_execution": false,
+  "guest_started": false,
+  "guard_tests_passed": 18,
+  "shell_syntax_passed": true,
+  "commands": [
+    {
+      "name": "host-guards",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/test-native-geo-current-dataset.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.094,
+      "stdout": {
+        "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/geo-current-dataset-capacity/host-guards.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/geo-current-dataset-capacity/host-guards.stderr.log",
+        "bytes": 2281,
+        "sha256": "2268544581f046ca4373ade9ab7565e2ea81a150b109e4718714e883ab1e4dd0"
+      }
+    },
+    {
+      "name": "shell-syntax",
+      "command": [
+        "/bin/sh",
+        "-n",
+        "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/geo-current-dataset-capacity/native-geo-full-database-current-dataset.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.004,
+      "stdout": {
+        "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/geo-current-dataset-capacity/shell-syntax.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/geo-current-dataset-capacity/shell-syntax.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "frozen_source_inputs_unchanged": 345,
+  "changed_frozen_source_paths": [],
+  "original_native_script": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/native-geo-full-database.sh",
+    "bytes": 8893,
+    "sha256": "812b224ec9adcfae88f1401710355bf27d83c261a3809ef109a40ba83155fae8"
+  },
+  "derived_native_script": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/geo-current-dataset-capacity/native-geo-full-database-current-dataset.sh",
+    "bytes": 9153,
+    "sha256": "4b27e8bd35f5aee8519f42d32d968ab43af648e62de9c1dbbe12992d4c31426b"
+  },
+  "derivation_helper": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/derive-native-geo-current-dataset.py",
+    "bytes": 11143,
+    "sha256": "83f2779ac10259964b512d1c8260d10ea5f8ac35ad90493ceb1b1dc1411f1a43"
+  },
+  "guard_test_source": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/test-native-geo-current-dataset.py",
+    "bytes": 7337,
+    "sha256": "755698a66b4863a87552856edafd8e08ee3c9de832267663be988da5b9aa541f"
+  },
+  "independent_profile": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/geo-current-dataset-capacity/PROFILE.json",
+    "bytes": 33038,
+    "sha256": "47da508acdd847d0e3bade80afd825b5ecb37b35ead2d4b44c4f9fa59657d62c"
+  }
+}

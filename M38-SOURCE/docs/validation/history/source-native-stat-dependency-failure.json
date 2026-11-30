@@ -1,0 +1,121 @@
+{
+  "mode": "selftest",
+  "iso_sha256": "d58de69c304eda27ed2eb907fdefa2ed6965c6df237501934b563b500c413033",
+  "iso_sha256_after": "d58de69c304eda27ed2eb907fdefa2ed6965c6df237501934b563b500c413033",
+  "transport": "QMP keyboard and actual VGA; serial device disabled",
+  "diagnostic_media": "Separate read-only CD, mounted only after authenticated login; explicit nc/httpd fixture helper; product executables unchanged",
+  "diagnostic_files_sha256": {
+    "console-check": "4a917e4cbde597263abe9517e494e93d6bc80e3050cc67c53048cba0e3971ac2",
+    "detection-check": "0d0b5472f792a44b359a9cc03e3a5727463eb0e62b6d92d9909154f0d71883c6",
+    "guest-selftest": "106a9c0113ef23cf00b89248f408f3f40fb50545d2877036edbf87ddcdfe965d",
+    "worker-selftest": "2487f1ce474af1d6cf17fc4afbf14eaf840998c442ee14312ff1b44241ee47d6",
+    "busybox": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "control-probe": "382cea6a3d9265520c1e9863d661dbacdba6e0e31a0c33c4afc6c78b49d7a298"
+  },
+  "default_boot_received_no_input": true,
+  "checks": [
+    {
+      "test": "Default untouched ISO boot visibly reaches the VGA login prompt",
+      "result": "PASS"
+    },
+    {
+      "test": "VGA framebuffer visibly identifies the shared admin account",
+      "result": "PASS"
+    },
+    {
+      "test": "Requested default password is available without a setup interaction",
+      "result": "PASS"
+    },
+    {
+      "test": "No serial or boot-menu selection is required",
+      "result": "PASS"
+    },
+    {
+      "test": "Console banner reports the DHCP-provided LAN management address",
+      "result": "PASS"
+    },
+    {
+      "test": "HTTPS management starts before console login or interface enrollment",
+      "result": "PASS"
+    },
+    {
+      "test": "Embedded web UI is available by default",
+      "result": "PASS"
+    },
+    {
+      "test": "Unauthenticated management API remains protected",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator bearer token is not disclosed before console authentication",
+      "result": "PASS"
+    },
+    {
+      "test": "Default admin/aegis authenticates HTTPS management before console login",
+      "result": "PASS"
+    },
+    {
+      "test": "Default-password status is explicit without a forced change gate",
+      "result": "PASS"
+    },
+    {
+      "test": "Default web management uses the live appliance controller",
+      "result": "PASS"
+    },
+    {
+      "test": "Automatic DHCP LAN and routed startup are active without interface enrollment",
+      "result": "PASS"
+    },
+    {
+      "test": "Incorrect local console password is rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "Default admin/aegis opens the actual local shell",
+      "result": "PASS"
+    },
+    {
+      "test": "Logging out returns to a visible authenticated-login prompt",
+      "result": "PASS"
+    },
+    {
+      "test": "First login does not silently change or hide the configured default password",
+      "result": "PASS"
+    },
+    {
+      "test": "Local shell requires and accepts authentication again",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated passwd command rotates the shared console and web credential",
+      "result": "PASS"
+    },
+    {
+      "test": "Console password rotation invalidates the previous web session",
+      "result": "PASS"
+    },
+    {
+      "test": "Web login rejects the old default password after console rotation",
+      "result": "PASS"
+    },
+    {
+      "test": "The console-updated password authenticates the real HTTPS login endpoint",
+      "result": "PASS"
+    },
+    {
+      "test": "Successful shared password rotation clears the default-password notice",
+      "result": "PASS"
+    }
+  ],
+  "passed": 23,
+  "guest_checks": null,
+  "kernel_checks": null,
+  "detection_checks": null,
+  "failure": "Authenticated VGA-launched guest validation completes",
+  "credentials_redacted": true,
+  "qemu_error": "",
+  "last_visible_screen": "Omitted to protect console credentials",
+  "screenshots": "Private temporary test intermediates removed; not deliverables",
+  "hypervisor": "QEMU TCG,2vCPU,768MiB; BIOS -> ISO default entry -> VGA tty1",
+  "diagnosis": "Read-only permission observations assumed a stat applet. Source BusyBox omits it, and no product startup/service script requires it. The fixture helper now supplies stat explicitly for test observations; product tools and the product ISO remain unchanged."
+}

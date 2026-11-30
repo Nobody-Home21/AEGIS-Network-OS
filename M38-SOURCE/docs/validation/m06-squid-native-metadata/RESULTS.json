@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Scoped post-SSH Squid native metadata parser and owned-child rotation dispatch regression. No complete-source or native proxy traffic qualification.",
+  "command": "cargo test --locked --offline --jobs 1 --lib rotation -- --test-threads=1",
+  "passed": 5,
+  "failed": 0,
+  "ignored": 0,
+  "filtered_out": 192,
+  "squid_specific_tests": 3,
+  "additional_selected_baseline_tests": [
+    "auth::tests::default_login_rotation_and_session_revocation",
+    "telemetry::tests::detects_rotation_and_partial_lines"
+  ],
+  "files": {
+    "rotation-native-metadata-source.log": {
+      "bytes": 807,
+      "sha256": "58f0464e7876c9ff638c9172a74e2694b58403f793effe4847c3910d70acdff0"
+    },
+    "native-utm-v15.json": {
+      "bytes": 8777,
+      "sha256": "383d544866ebaa9fddf2e4ddfcb1c261dec8e776b874ec6c778cbf38739b1b29"
+    },
+    "source-as-tested.tar.gz": {
+      "bytes": 486904,
+      "sha256": "dc46633ef3b277c080f1668ec1842766507caa3328840700e96e327a007d8185"
+    },
+    "squid-native-version.txt": {
+      "bytes": 2321,
+      "sha256": "240d8e24a933a4fc472de2228498aa285b46de3503e7d5bf702e5be9a9e6d8f3"
+    }
+  },
+  "source_compilation_manifest": "native-utm-v15.json",
+  "metadata_fixture": "tests/native-metadata/squid-6.13-san1-version.txt",
+  "cause": "Pinned native Squid places configure options on its OpenSSL banner line. The earlier beginning-of-line-only parser refused activation before proxy traffic.",
+  "correction": "Accept one exact bounded OpenSSL banner or standalone options line; retain release allowlist, unique metadata, nonempty options and exact-owned SIGUSR1 dispatch.",
+  "original_failed_native_run": "candidate7-native2/utm-tls-identity-run2.json",
+  "limitations": [
+    "The original failed native run remains failed.",
+    "These tests precede a new frozen optimized controller and complete source gate.",
+    "This metadata regression does not establish TLS certificate-verification behavior."
+  ],
+  "environment": {
+    "PATH_toolchain": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin",
+    "CARGO_HOME": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home",
+    "TMPDIR": "/tmp"
+  }
+}

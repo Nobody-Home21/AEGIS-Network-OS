@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-source-built-squid-override",
+  "source_version": "6.13-2+deb13u4",
+  "local_version": "6.13-2+deb13u4+aegis-san1",
+  "source_verification_sha256": "05d63d9f6594e269717cf3f877058fcfc4a5515502324e5f8f7e244c8ac121d2",
+  "files": {
+    "usr/sbin/squid": {
+      "path": "usr/sbin/squid",
+      "bytes": 9550400,
+      "sha256": "13e1d222c201ccb305c80a2b7096567fd77a8efea4b02d180bfe10cbe2a157e7"
+    },
+    "usr/libexec/squid/security_file_certgen": {
+      "path": "usr/libexec/squid/security_file_certgen",
+      "bytes": 301960,
+      "sha256": "5c082f0a2ea33acfaf6d5a972a57956e9b83a088642dfeee781c48926af364c7"
+    },
+    "usr/lib/squid/unlinkd": {
+      "path": "usr/lib/squid/unlinkd",
+      "bytes": 17104,
+      "sha256": "7b79df18ed7dd3ff1d1b0ab041b72063d4d10cbf6709bed58c02887e82a9edf0"
+    },
+    "usr/lib/squid/pinger": {
+      "path": "usr/lib/squid/pinger",
+      "bytes": 203544,
+      "sha256": "c9f9d6e70e0ddadde43b95c04311bf36baced0f92167e17f51582ba76c213efa"
+    }
+  },
+  "local_patch": {
+    "path": "metadata/0001-strict-origin-ip-and-dns-san.patch",
+    "bytes": 1658,
+    "sha256": "2de824cb3742a42f472647230235ba823ccd4ab9678c60c4fada464a7c2b91f1"
+  },
+  "rotation_probe": {
+    "path": "metadata/rotation-probe.json",
+    "bytes": 709,
+    "sha256": "f7c7f516a0e6c14c89b35f98a208802e3685f7b483efa04272e72ac36f098319"
+  },
+  "runtime_contract": {
+    "openssl": true,
+    "ssl_crtd": true,
+    "icap": true,
+    "rock": true,
+    "async_io": true,
+    "rotate_signal": "SIGUSR1"
+  },
+  "compiled_macros": [
+    "USE_OPENSSL",
+    "USE_SSL_CRTD",
+    "ICAP_CLIENT",
+    "HAVE_DISKIO_MODULE_AIO",
+    "HAVE_DISKIO_MODULE_DISKTHREADS"
+  ],
+  "source": {
+    "proof": {
+      "source_lock_sha256": "af141adedace9490a1a62fe14e51d9300d83a0bce967fa39ad24c4ff867d3c12",
+      "source_verification_sha256": "05d63d9f6594e269717cf3f877058fcfc4a5515502324e5f8f7e244c8ac121d2",
+      "build_dependencies_lock_sha256": "339101249328eec2b7401eff78192893ba439ccc02d528fa83828a78cbb317ec",
+      "build_dependencies_verification_sha256": "86e8cdada35c4f837f1598064b93931918decfe0466959b6856ce68872da556c",
+      "local_patch_sha256": "2de824cb3742a42f472647230235ba823ccd4ab9678c60c4fada464a7c2b91f1"
+    },
+    "archives": {
+      "squid_6.13-2+deb13u4.dsc": {
+        "bytes": 2611,
+        "sha256": "d20521a1427a1d40078045ae82f1f6c0b60053879ddc9e3ca720e0b1c746f583"
+      },
+      "squid_6.13.orig.tar.xz": {
+        "bytes": 2548680,
+        "sha256": "232e0567946ccc0115653c3c18f01e83f2d9cc49c43d9dead8b319af0b35ad52"
+      },
+      "squid_6.13.orig.tar.xz.asc": {
+        "bytes": 745,
+        "sha256": "e262fd0eb4e9521193f9c8fc650d55661d12b007f7e5c03f0a3f5745130b4b13"
+      },
+      "squid_6.13-2+deb13u4.debian.tar.xz": {
+        "bytes": 54780,
+        "sha256": "2c18dc32cb9e85590642525c7059431e23f8342f9573e680a8792c7e65c242f0"
+      }
+    },
+    "debian_patches": [
+      {
+        "path": "0001-Default-configuration-file-for-debian.patch",
+        "sha256": "de86ca6fa23983e98aa85e91f8bf3dee609335df64afe889e6473193b630ca01"
+      },
+      {
+        "path": "0002-Change-default-file-locations-for-debian.patch",
+        "sha256": "bdc93f40e2e65d09180a2c98cfbe0e0c2c048c0713522dba93f689c702f7172a"
+      },
+      {
+        "path": "0005-Use-RuntimeDirectory-to-create-run-squid.patch",
+        "sha256": "43d6efc748882f593ef5f8c3dd90845b117a5be1532f926cf145ce5a492f0458"
+      },
+      {
+        "path": "0006-upstream-807ae4df2164defbb5f59b99282e24010b4a0b85.patch",
+        "sha256": "587a678eff65294df6ff4fc6e05ec8827cce15ed751c2c26697b165659e6d038"
+      },
+      {
+        "path": "CVE-2025-62168.patch",
+        "sha256": "ffc3587c86b17b38590ca4bc72d417e4e92f5ea424dd22605197a6a381f71d87"
+      },
+      {
+        "path": "CVE-2025-59362.patch",
+        "sha256": "5a6b7967e5ae387a628be0b47f5bed16284ab318fed1421581ead429cc3a7582"
+      },
+      {
+        "path": "CVE-2026-33515.patch",
+        "sha256": "c2d14b879909d855f705ba57d88537cec20ba65430fa68847651b226506b03ef"
+      },
+      {
+        "path": "CVE-2026-33526.patch",
+        "sha256": "50a5857a26b6407d8519ce9aaebfd18c4a1549ecc82e698cc4ed17844bfa5adc"
+      },
+      {
+        "path": "CVE-2026-47729.patch",
+        "sha256": "828c1fad589871347bf5b00eb0631681c232abd0b1b862f21654cfa8ac052ff1"
+      },
+      {
+        "path": "CVE-2026-50012.patch",
+        "sha256": "c09d18edf972dcb5c08fb2e986ac4003b26c2596e241203d06717b1bc84a832b"
+      },
+      {
+        "path": "CVE-2026-32748.patch",
+        "sha256": "7bd60d5b4a23d35bbe3c3ad384fb0e7aee1fe5fbd8071cb78b2675bf2f645877"
+      },
+      {
+        "path": "CVE-2026-61642.patch",
+        "sha256": "2a03c8351bdd0c14ed428f2b7656e4fdad0834d7c6ddaaed2d128a5161015cc8"
+      },
+      {
+        "path": "CVE-2026-104786.patch",
+        "sha256": "aec651c0f6e982184abd7b84587ed56b808f27f8328508b2c6de5a2d6b60d5a8"
+      },
+      {
+        "path": "icap-username-encoding.patch",
+        "sha256": "4c09aaff3b5497c86cf46bf915a6e3210cc3aff519a724b914f3a4986d0b07e9"
+      },
+      {
+        "path": "CVE-2026-62846-523ed3b0.patch",
+        "sha256": "a7b3afb561fab6f7e43980b0ae5c03977dbc9c99b0c2c47ea15e6645382aebeb"
+      }
+    ],
+    "prepared_tree_sha256": "85c5736b56e4ba6210a76aa701e50221980e108f0beb1cef60a9e2721763086f"
+  },
+  "build": {
+    "configure_arguments": [
+      "--prefix=/usr",
+      "--libdir=/usr/lib/x86_64-linux-gnu",
+      "--datadir=/usr/share/squid",
+      "--sysconfdir=/etc/squid",
+      "--libexecdir=/usr/lib/squid",
+      "--localstatedir=/var",
+      "--runstatedir=/run",
+      "--disable-maintainer-mode",
+      "--disable-dependency-tracking",
+      "--disable-strict-error-checking",
+      "--disable-translation",
+      "--disable-arch-native",
+      "--enable-inline",
+      "--with-build-environment=default",
+      "--enable-async-io=8",
+      "--enable-storeio=ufs,aufs,diskd,rock",
+      "--enable-removal-policies=lru,heap",
+      "--enable-delay-pools",
+      "--enable-cache-digests",
+      "--enable-icap-client",
+      "--enable-follow-x-forwarded-for",
+      "--enable-auth-basic=none",
+      "--enable-auth-digest=none",
+      "--enable-auth-negotiate=none",
+      "--enable-auth-ntlm=none",
+      "--enable-external-acl-helpers=none",
+      "--enable-security-cert-validators=fake",
+      "--enable-storeid-rewrite-helpers=file",
+      "--enable-url-rewrite-helpers=fake",
+      "--enable-eui",
+      "--enable-icmp",
+      "--enable-zph-qos",
+      "--enable-ecap",
+      "--with-swapdir=/var/spool/squid",
+      "--with-logdir=/var/log/squid",
+      "--with-pidfile=/run/squid.pid",
+      "--with-filedescriptors=65536",
+      "--with-large-files",
+      "--with-default-user=proxy",
+      "--disable-esi",
+      "--enable-linux-netfilter",
+      "--with-systemd",
+      "--with-openssl",
+      "--enable-ssl-crtd",
+      "--enable-build-info=AEGIS Debian 6.13-2+deb13u4 strict origin SAN validation 1"
+    ],
+    "environment": {
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "TZ": "UTC",
+      "SOURCE_DATE_EPOCH": "1795252544",
+      "CFLAGS": "-O2 -g0 -fstack-protector-strong -fstack-clash-protection -fcf-protection -Wformat -Werror=format-security -Wno-error=deprecated-declarations -ffile-prefix-map=/tmp/aegis-squid-native-build=/usr/src/aegis-squid",
+      "CXXFLAGS": "-O2 -g0 -fstack-protector-strong -fstack-clash-protection -fcf-protection -Wformat -Werror=format-security -Wno-error=deprecated-declarations -ffile-prefix-map=/tmp/aegis-squid-native-build=/usr/src/aegis-squid",
+      "CPPFLAGS": "-D_FORTIFY_SOURCE=2 -I/tmp/aegis-squid-native-build/dependency-view/usr/include -I/tmp/aegis-squid-native-build/dependency-view/usr/include/x86_64-linux-gnu",
+      "LDFLAGS": "-Wl,-z,relro -Wl,-z,now -L/tmp/aegis-squid-native-build/dependency-view/usr/lib/x86_64-linux-gnu",
+      "PKG_CONFIG_SYSROOT_DIR": "/tmp/aegis-squid-native-build/dependency-view",
+      "PKG_CONFIG_LIBDIR": "/tmp/aegis-squid-native-build/dependency-view/usr/lib/x86_64-linux-gnu/pkgconfig:/tmp/aegis-squid-native-build/dependency-view/usr/share/pkgconfig",
+      "LD_LIBRARY_PATH": "/tmp/aegis-squid-native-build/dependency-view/usr/lib/x86_64-linux-gnu"
+    },
+    "compiler": {
+      "path": "/usr/bin/x86_64-linux-gnu-g++-14",
+      "version": "g++ (Debian 14.2.0-19) 14.2.0",
+      "bytes": 1166360,
+      "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d"
+    },
+    "jobs": 1,
+    "recipe_sha256": "64b6411c3e8e5a1edc82f0e259c769716a00b931cb1856d824b7b73717267aca",
+    "proof": {
+      "source_lock_sha256": "af141adedace9490a1a62fe14e51d9300d83a0bce967fa39ad24c4ff867d3c12",
+      "source_verification_sha256": "05d63d9f6594e269717cf3f877058fcfc4a5515502324e5f8f7e244c8ac121d2",
+      "build_dependencies_lock_sha256": "339101249328eec2b7401eff78192893ba439ccc02d528fa83828a78cbb317ec",
+      "build_dependencies_verification_sha256": "86e8cdada35c4f837f1598064b93931918decfe0466959b6856ce68872da556c",
+      "local_patch_sha256": "2de824cb3742a42f472647230235ba823ccd4ab9678c60c4fada464a7c2b91f1"
+    }
+  },
+  "verifiers": {
+    "verify-squid-source.py": {
+      "bytes": 8055,
+      "sha256": "45dde93894d5d863ac6a8a99a7d20fd13f5c1deddb27a43b16d2ddc96681b363"
+    },
+    "native_squid_override.py": {
+      "bytes": 6856,
+      "sha256": "445f7efc22cb6b25ace3f2da473979e97e0fd65e31e8b82205869e3eaf3382d3"
+    },
+    "probe-squid-rotate.py": {
+      "bytes": 6803,
+      "sha256": "62c980ec8a07c9a20bc9d283b6e3feea11dca786c19f8e9058f58428d13c656a"
+    }
+  },
+  "features": [
+    "openssl",
+    "ssl-bump",
+    "ssl-crtd",
+    "icap",
+    "rock",
+    "aio",
+    "diskthreads",
+    "ecap",
+    "authentication-schemes"
+  ],
+  "unchanged_package_helpers": "Original signed Debian helper binaries remain separately packaged; authentication schemes stay enabled.",
+  "logs": {
+    "configure.log": {
+      "bytes": 43414,
+      "sha256": "b32dec42cdc5d1e9cdd949f842d8f340a440adf464c0a14827626945759b2b72"
+    },
+    "make.log": {
+      "bytes": 44866,
+      "sha256": "47818b94314aebc41075cd7f478b2ba10b286fc44cef29dc3141cccd25935cc5"
+    },
+    "install.log": {
+      "bytes": 61383,
+      "sha256": "fe2d2281fe8a1f4a6d034a459673d08ce528198da7b301be1cd95c563c799d5a"
+    },
+    "squid-version.txt": {
+      "bytes": 2321,
+      "sha256": "240d8e24a933a4fc472de2228498aa285b46de3503e7d5bf702e5be9a9e6d8f3"
+    }
+  },
+  "prior_attempt": {
+    "RESULT.json": {
+      "bytes": 977,
+      "sha256": "3a8542610decbd6d7df739e59e0b1a7f576e45e535bca305ce2641362fb82ca0"
+    },
+    "build-invocation.json": {
+      "bytes": 4027,
+      "sha256": "aab1012d01027fb75420cb080197ac3c5629a8c2283829d44881a8662a268941"
+    },
+    "build-utm-squid.py": {
+      "bytes": 12987,
+      "sha256": "d535ed00c38c3af2f09828a9fc57795653d6e82e508e0b834099397d9bbeb5cf"
+    },
+    "configure.log": {
+      "bytes": 43330,
+      "sha256": "3b92eb8e232ea9088726e7170d64d47f84b61ab7cf1903807f990b53afddface"
+    },
+    "driver.log": {
+      "bytes": 601,
+      "sha256": "5aa332efd1adcae4258717a438133e30fad56a921ac7bc5b47615398893796f3"
+    },
+    "install.log": {
+      "bytes": 61529,
+      "sha256": "32811a333ab0ccf2a040e140a3a8e096c231d8c29874c2fc41904c0259a36aef"
+    },
+    "make.log": {
+      "bytes": 4416072,
+      "sha256": "7a727e84a1564d4b9516599c13b1ce6cf07ba799b7b597c31cb833a2654af5a1"
+    },
+    "original-debian-rotation-probe.json": {
+      "bytes": 709,
+      "sha256": "1ae6f9b3e2dbd34b60c8765f7cb288df13b5e9ef291d8a4ce4e42e67a5663d94"
+    },
+    "prepared-source.json": {
+      "bytes": 2799,
+      "sha256": "0768ea058d2ccb2ed95dac4258cae336683765db3b16c717ca142511ef85a499"
+    },
+    "probe-squid-rotate.py": {
+      "bytes": 6803,
+      "sha256": "62c980ec8a07c9a20bc9d283b6e3feea11dca786c19f8e9058f58428d13c656a"
+    }
+  }
+}

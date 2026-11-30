@@ -1,0 +1,116 @@
+#!/bin/sh
+# Initial boot stage. It never starts networking or loads persistent policy.
+# The expected root digest is sealed into this initramfs by the image builder.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+bb() { /bin/busybox "$@"; }
+boot_flag() (
+    set -f
+    for flag in $(bb cat /proc/cmdline); do
+        [ "$flag" != "$1" ] || exit 0
+    done
+    exit 1
+)
+bb mount -t devtmpfs devtmpfs /dev
+bb mount -t proc proc /proc
+bb mount -t sysfs sysfs /sys
+bb mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run
+exec </dev/console >/dev/console 2>&1
+fail() {
+    echo "AEGIS immutable root: $1. Network services remain stopped."
+    if boot_flag 'aegis.trial=1'; then
+        echo 'Rebooting the failed one-attempt candidate into the confirmed slot.'
+        bb sleep 5
+        bb reboot -f
+    fi
+    echo 'Boot trusted recovery media to inspect this installation.'
+    while :; do bb sleep 60; done
+}
+bb mkdir -p /run/aegis /run/aegis/boot /run/aegis-root-media /newroot
+bb chmod 0700 /run/aegis
+for module in virtio_pci virtio_blk virtio_scsi vmw_pvscsi mptspi mptsas mpt3sas sd_mod sr_mod ata_piix ahci nvme isofs ext4 loop squashfs; do
+    bb modprobe "$module" 2>/dev/null || true
+done
+if [ "$(bb cat /sys/hypervisor/type 2>/dev/null || true)" = xen ]; then
+    bb modprobe xen_blkfront 2>/dev/null || true
+fi
+expected=$(bb cat /etc/aegis/rootfs.sha256)
+printf '%s\n' "$expected" | bb grep -Eq '^[0-9a-f]{64}$' || fail 'Invalid embedded root digest'
+payload=''
+origin=''
+optical_mismatch=0
+optical_read_error=0
+optical_mount_error=0
+if boot_flag 'aegis.installed=1'; then
+    slot=''
+    for arg in $(bb cat /proc/cmdline); do
+        case "$arg" in aegis.slot=a) [ -z "$slot" ] || fail 'Duplicate boot slot'; slot=a;;
+                        aegis.slot=b) [ -z "$slot" ] || fail 'Duplicate boot slot'; slot=b;;
+                        aegis.slot=*) fail 'Invalid boot slot';; esac
+    done
+    [ -n "$slot" ] || fail 'Installed boot did not identify a slot'
+    devices=''
+    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+        devices=$(/usr/sbin/blkid -t LABEL=AEGIS_BOOT -o device 2>/dev/null || true)
+        [ -z "$devices" ] || break
+        bb sleep 1
+    done
+    set -- $devices
+    [ "$#" -eq 1 ] || fail 'Missing or ambiguous boot volume'
+    device=$1
+    case "$device" in /dev/*) ;; *) fail 'Invalid boot device';; esac
+    # An explicitly installed boot must recover ext4's journal after a power
+    # cut before hashing its slot. Only incompatible optical-media inspection
+    # uses noload: there the preservation contract forbids even journal writes.
+    bb mount -t ext4 -o ro,nodev,nosuid,noexec "$device" /run/aegis/boot || fail 'Boot volume could not be mounted read-only'
+    printf '%s\n' "$device" > /run/aegis/root-boot-device
+    payload=/run/aegis/boot/slots/$slot/rootfs.squashfs
+    origin=installed
+else
+    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+        for device in /dev/sr[0-9]*; do
+            [ -b "$device" ] || continue
+            if bb mount -t iso9660 -o ro,nodev,nosuid,noexec "$device" /run/aegis-root-media 2>/dev/null; then
+                candidate=/run/aegis-root-media/boot/rootfs.squashfs
+                if [ -f "$candidate" ] && [ ! -L "$candidate" ]; then
+                    if actual=$(bb sha256sum "$candidate" 2>/dev/null); then
+                        actual=${actual%% *}
+                        if [ "$actual" = "$expected" ]; then payload=$candidate; origin=optical; break; fi
+                        optical_mismatch=1
+                    else
+                        optical_read_error=1
+                    fi
+                fi
+                bb umount /run/aegis-root-media || fail 'Unmatched optical media could not be detached'
+            else
+                optical_mount_error=1
+            fi
+        done
+        [ -z "$payload" ] || break
+        bb sleep 1
+    done
+fi
+if [ -z "$payload" ]; then
+    [ "$optical_read_error" = 0 ] || fail 'Optical root payload could not be read completely'
+    [ "$optical_mount_error" = 0 ] || fail 'Optical root media could not be mounted'
+    [ "$optical_mismatch" = 0 ] || fail 'Available optical root payload failed its embedded SHA-256 check'
+fi
+[ -n "$payload" ] && [ -f "$payload" ] && [ ! -L "$payload" ] || fail 'The selected root payload is missing'
+actual=$(bb sha256sum "$payload")
+actual=${actual%% *}
+[ "$actual" = "$expected" ] || fail 'The selected root payload failed its embedded SHA-256 check'
+if ! bb mount -t squashfs -o loop,ro,nodev "$payload" /newroot; then
+    echo "Verified root source=$origin bytes=$(bb wc -c <"$payload") sha256=$expected"
+    bb dmesg | bb tail -n 24
+    fail 'The verified SquashFS root could not be mounted'
+fi
+[ -x /newroot/init ] && [ "$(bb cat /newroot/etc/aegis/root-layout 2>/dev/null || true)" = squashfs-v1 ] || fail 'The mounted image is not an AEGIS SquashFS root'
+echo "AEGIS mounted verified SquashFS source=$origin sha256=$expected"
+printf '%s\n' "$expected" > /run/aegis/rootfs.sha256
+printf '{"layout":"squashfs-v1","verified":true,"sha256":"%s","source":"%s","root_read_only":true,"secure_boot_verified":false}\n' "$expected" "$origin" > /run/aegis/root-integrity.json
+bb chmod 0600 /run/aegis/rootfs.sha256 /run/aegis/root-integrity.json
+for directory in dev proc sys run; do
+    bb mount --move /"$directory" /newroot/"$directory" || fail 'Early mount transfer failed'
+done
+exec /bin/busybox switch_root /newroot /init

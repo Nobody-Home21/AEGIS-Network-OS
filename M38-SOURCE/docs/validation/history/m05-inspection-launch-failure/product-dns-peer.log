@@ -1,0 +1,5 @@
+PRODUCT_DNS_PEER_PATH: namespace=m04-dns-3156 bridge=br-probe port=m04dp3156 source=192.168.77.250 server=192.168.77.10 forwarding=3
+DNS_UDP_QUERY_PASS source=192.168.77.250 server=192.168.77.10 name=m04-runtime.home.arpa address=198.51.100.42 ttl=60
+PRODUCT_ARPING_C1_PROOF source=192.168.77.250 source_mac=c6:2b:92:a6:f4:cc binary_sha256=[REDACTED CONSOLE CREDENTIAL] exit=0 elapsed_seconds=0.04 requested_count=1 deadline_seconds=1
+PRODUCT_DNS_PEER_CLEANUP_OK
+AEGIS_PRODUCT_DNS_PEER_PASS

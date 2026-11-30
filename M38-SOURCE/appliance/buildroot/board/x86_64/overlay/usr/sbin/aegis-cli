@@ -1,0 +1,5 @@
+#!/bin/sh
+# Root-only interactive management. The Rust implementation checks UID and
+# forwards validated typed operations to the existing controller socket.
+set -eu
+exec /usr/bin/aegis cli "$@"

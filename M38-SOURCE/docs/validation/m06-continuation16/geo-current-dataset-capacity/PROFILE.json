@@ -1,0 +1,1721 @@
+{
+  "schema_version": 1,
+  "result": "PROFILE_DERIVED_NOT_EXECUTED",
+  "recorded_at": "2026-11-25T18:15:03.590007+00:00",
+  "dataset_profile": "current_supplied_csv_native_full_capacity",
+  "original_dataset_reproduced": false,
+  "native_execution": false,
+  "guest_started": false,
+  "current_csv": {
+    "bytes": 14072081,
+    "sha256": "9b207eedfff757c9e58d6d5655424ca0ad4af86e69a78148f9384029e37ea714"
+  },
+  "historical_csv_sha256": "4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428",
+  "historical_script": {
+    "bytes": 8893,
+    "sha256": "812b224ec9adcfae88f1401710355bf27d83c261a3809ef109a40ba83155fae8"
+  },
+  "derived_script": {
+    "filename": "native-geo-full-database-current-dataset.sh",
+    "bytes": 9153,
+    "sha256": "4b27e8bd35f5aee8519f42d32d968ab43af648e62de9c1dbbe12992d4c31426b"
+  },
+  "independent_parser": "Python csv.reader, strict UTF-8, decimal integer endpoints; input order and nonoverlap verified before merging adjacent selected ranges",
+  "analysis": {
+    "row_count": 288385,
+    "unknown_range_count": 5184,
+    "country_count": 245,
+    "columns": 4,
+    "header_present": false,
+    "ordered_nonoverlapping_ipv4_ranges": true,
+    "first_start": 0,
+    "last_end": 4294967295,
+    "internal_gap_count": 0,
+    "country_catalog": [
+      {
+        "code": "AD",
+        "name": "Andorra",
+        "raw_rows": 67
+      },
+      {
+        "code": "AE",
+        "name": "United Arab Emirates",
+        "raw_rows": 1349
+      },
+      {
+        "code": "AF",
+        "name": "Afghanistan",
+        "raw_rows": 140
+      },
+      {
+        "code": "AG",
+        "name": "Antigua and Barbuda",
+        "raw_rows": 60
+      },
+      {
+        "code": "AI",
+        "name": "Anguilla",
+        "raw_rows": 20
+      },
+      {
+        "code": "AL",
+        "name": "Albania",
+        "raw_rows": 300
+      },
+      {
+        "code": "AM",
+        "name": "Armenia",
+        "raw_rows": 259
+      },
+      {
+        "code": "AO",
+        "name": "Angola",
+        "raw_rows": 188
+      },
+      {
+        "code": "AQ",
+        "name": "Antarctica",
+        "raw_rows": 7
+      },
+      {
+        "code": "AR",
+        "name": "Argentina",
+        "raw_rows": 2017
+      },
+      {
+        "code": "AS",
+        "name": "American Samoa",
+        "raw_rows": 9
+      },
+      {
+        "code": "AT",
+        "name": "Austria",
+        "raw_rows": 2519
+      },
+      {
+        "code": "AU",
+        "name": "Australia",
+        "raw_rows": 8826
+      },
+      {
+        "code": "AW",
+        "name": "Aruba",
+        "raw_rows": 20
+      },
+      {
+        "code": "AX",
+        "name": "Aland Islands",
+        "raw_rows": 16
+      },
+      {
+        "code": "AZ",
+        "name": "Azerbaijan",
+        "raw_rows": 273
+      },
+      {
+        "code": "BA",
+        "name": "Bosnia and Herzegovina",
+        "raw_rows": 224
+      },
+      {
+        "code": "BB",
+        "name": "Barbados",
+        "raw_rows": 78
+      },
+      {
+        "code": "BD",
+        "name": "Bangladesh",
+        "raw_rows": 2158
+      },
+      {
+        "code": "BE",
+        "name": "Belgium",
+        "raw_rows": 4300
+      },
+      {
+        "code": "BF",
+        "name": "Burkina Faso",
+        "raw_rows": 72
+      },
+      {
+        "code": "BG",
+        "name": "Bulgaria",
+        "raw_rows": 1502
+      },
+      {
+        "code": "BH",
+        "name": "Bahrain",
+        "raw_rows": 168
+      },
+      {
+        "code": "BI",
+        "name": "Burundi",
+        "raw_rows": 24
+      },
+      {
+        "code": "BJ",
+        "name": "Benin",
+        "raw_rows": 52
+      },
+      {
+        "code": "BL",
+        "name": "Saint Barthelemy",
+        "raw_rows": 6
+      },
+      {
+        "code": "BM",
+        "name": "Bermuda",
+        "raw_rows": 59
+      },
+      {
+        "code": "BN",
+        "name": "Brunei Darussalam",
+        "raw_rows": 53
+      },
+      {
+        "code": "BO",
+        "name": "Bolivia (Plurinational State of)",
+        "raw_rows": 170
+      },
+      {
+        "code": "BQ",
+        "name": "Bonaire, Sint Eustatius and Saba",
+        "raw_rows": 12
+      },
+      {
+        "code": "BR",
+        "name": "Brazil",
+        "raw_rows": 5623
+      },
+      {
+        "code": "BS",
+        "name": "Bahamas",
+        "raw_rows": 65
+      },
+      {
+        "code": "BT",
+        "name": "Bhutan",
+        "raw_rows": 59
+      },
+      {
+        "code": "BV",
+        "name": "Bouvet Island",
+        "raw_rows": 3
+      },
+      {
+        "code": "BW",
+        "name": "Botswana",
+        "raw_rows": 91
+      },
+      {
+        "code": "BY",
+        "name": "Belarus",
+        "raw_rows": 239
+      },
+      {
+        "code": "BZ",
+        "name": "Belize",
+        "raw_rows": 90
+      },
+      {
+        "code": "CA",
+        "name": "Canada",
+        "raw_rows": 9772
+      },
+      {
+        "code": "CD",
+        "name": "Congo (the Democratic Republic of the)",
+        "raw_rows": 143
+      },
+      {
+        "code": "CF",
+        "name": "Central African Republic",
+        "raw_rows": 12
+      },
+      {
+        "code": "CG",
+        "name": "Congo",
+        "raw_rows": 37
+      },
+      {
+        "code": "CH",
+        "name": "Switzerland",
+        "raw_rows": 3766
+      },
+      {
+        "code": "CI",
+        "name": "Cote D'ivoire",
+        "raw_rows": 254
+      },
+      {
+        "code": "CK",
+        "name": "Cook Islands",
+        "raw_rows": 4
+      },
+      {
+        "code": "CL",
+        "name": "Chile",
+        "raw_rows": 1120
+      },
+      {
+        "code": "CM",
+        "name": "Cameroon",
+        "raw_rows": 76
+      },
+      {
+        "code": "CN",
+        "name": "China",
+        "raw_rows": 4506
+      },
+      {
+        "code": "CO",
+        "name": "Colombia",
+        "raw_rows": 1260
+      },
+      {
+        "code": "CR",
+        "name": "Costa Rica",
+        "raw_rows": 341
+      },
+      {
+        "code": "CU",
+        "name": "Cuba",
+        "raw_rows": 22
+      },
+      {
+        "code": "CV",
+        "name": "Cabo Verde",
+        "raw_rows": 39
+      },
+      {
+        "code": "CW",
+        "name": "Curacao",
+        "raw_rows": 71
+      },
+      {
+        "code": "CY",
+        "name": "Cyprus",
+        "raw_rows": 437
+      },
+      {
+        "code": "CZ",
+        "name": "Czechia",
+        "raw_rows": 2005
+      },
+      {
+        "code": "DE",
+        "name": "Germany",
+        "raw_rows": 16875
+      },
+      {
+        "code": "DJ",
+        "name": "Djibouti",
+        "raw_rows": 30
+      },
+      {
+        "code": "DK",
+        "name": "Denmark",
+        "raw_rows": 1791
+      },
+      {
+        "code": "DM",
+        "name": "Dominica",
+        "raw_rows": 27
+      },
+      {
+        "code": "DO",
+        "name": "Dominican Republic",
+        "raw_rows": 484
+      },
+      {
+        "code": "DZ",
+        "name": "Algeria",
+        "raw_rows": 74
+      },
+      {
+        "code": "EC",
+        "name": "Ecuador",
+        "raw_rows": 481
+      },
+      {
+        "code": "EE",
+        "name": "Estonia",
+        "raw_rows": 769
+      },
+      {
+        "code": "EG",
+        "name": "Egypt",
+        "raw_rows": 326
+      },
+      {
+        "code": "ER",
+        "name": "Eritrea",
+        "raw_rows": 6
+      },
+      {
+        "code": "ES",
+        "name": "Spain",
+        "raw_rows": 5628
+      },
+      {
+        "code": "ET",
+        "name": "Ethiopia",
+        "raw_rows": 37
+      },
+      {
+        "code": "FI",
+        "name": "Finland",
+        "raw_rows": 2279
+      },
+      {
+        "code": "FJ",
+        "name": "Fiji",
+        "raw_rows": 54
+      },
+      {
+        "code": "FK",
+        "name": "Falkland Islands [Malvinas]",
+        "raw_rows": 9
+      },
+      {
+        "code": "FM",
+        "name": "Micronesia (Federated States of)",
+        "raw_rows": 11
+      },
+      {
+        "code": "FO",
+        "name": "Faroe Islands",
+        "raw_rows": 17
+      },
+      {
+        "code": "FR",
+        "name": "France",
+        "raw_rows": 9776
+      },
+      {
+        "code": "GA",
+        "name": "Gabon",
+        "raw_rows": 35
+      },
+      {
+        "code": "GB",
+        "name": "United Kingdom of Great Britain and Northern Ireland",
+        "raw_rows": 17537
+      },
+      {
+        "code": "GD",
+        "name": "Grenada",
+        "raw_rows": 50
+      },
+      {
+        "code": "GE",
+        "name": "Georgia",
+        "raw_rows": 384
+      },
+      {
+        "code": "GF",
+        "name": "French Guiana",
+        "raw_rows": 35
+      },
+      {
+        "code": "GG",
+        "name": "Guernsey",
+        "raw_rows": 53
+      },
+      {
+        "code": "GH",
+        "name": "Ghana",
+        "raw_rows": 209
+      },
+      {
+        "code": "GI",
+        "name": "Gibraltar",
+        "raw_rows": 62
+      },
+      {
+        "code": "GL",
+        "name": "Greenland",
+        "raw_rows": 27
+      },
+      {
+        "code": "GM",
+        "name": "Gambia",
+        "raw_rows": 40
+      },
+      {
+        "code": "GN",
+        "name": "Guinea",
+        "raw_rows": 36
+      },
+      {
+        "code": "GP",
+        "name": "Guadeloupe",
+        "raw_rows": 71
+      },
+      {
+        "code": "GQ",
+        "name": "Equatorial Guinea",
+        "raw_rows": 21
+      },
+      {
+        "code": "GR",
+        "name": "Greece",
+        "raw_rows": 776
+      },
+      {
+        "code": "GS",
+        "name": "South Georgia and The South Sandwich Islands",
+        "raw_rows": 1
+      },
+      {
+        "code": "GT",
+        "name": "Guatemala",
+        "raw_rows": 275
+      },
+      {
+        "code": "GU",
+        "name": "Guam",
+        "raw_rows": 63
+      },
+      {
+        "code": "GW",
+        "name": "Guinea-Bissau",
+        "raw_rows": 9
+      },
+      {
+        "code": "GY",
+        "name": "Guyana",
+        "raw_rows": 20
+      },
+      {
+        "code": "HK",
+        "name": "Hong Kong",
+        "raw_rows": 7423
+      },
+      {
+        "code": "HM",
+        "name": "Heard Island and Mcdonald Islands",
+        "raw_rows": 1
+      },
+      {
+        "code": "HN",
+        "name": "Honduras",
+        "raw_rows": 242
+      },
+      {
+        "code": "HR",
+        "name": "Croatia",
+        "raw_rows": 437
+      },
+      {
+        "code": "HT",
+        "name": "Haiti",
+        "raw_rows": 31
+      },
+      {
+        "code": "HU",
+        "name": "Hungary",
+        "raw_rows": 1005
+      },
+      {
+        "code": "ID",
+        "name": "Indonesia",
+        "raw_rows": 5036
+      },
+      {
+        "code": "IE",
+        "name": "Ireland",
+        "raw_rows": 2285
+      },
+      {
+        "code": "IL",
+        "name": "Israel",
+        "raw_rows": 1531
+      },
+      {
+        "code": "IM",
+        "name": "Isle of Man",
+        "raw_rows": 91
+      },
+      {
+        "code": "IN",
+        "name": "India",
+        "raw_rows": 8436
+      },
+      {
+        "code": "IO",
+        "name": "British Indian Ocean Territory",
+        "raw_rows": 5
+      },
+      {
+        "code": "IQ",
+        "name": "Iraq",
+        "raw_rows": 410
+      },
+      {
+        "code": "IR",
+        "name": "Iran (Islamic Republic of)",
+        "raw_rows": 1676
+      },
+      {
+        "code": "IS",
+        "name": "Iceland",
+        "raw_rows": 224
+      },
+      {
+        "code": "IT",
+        "name": "Italy",
+        "raw_rows": 5469
+      },
+      {
+        "code": "JE",
+        "name": "Jersey",
+        "raw_rows": 60
+      },
+      {
+        "code": "JM",
+        "name": "Jamaica",
+        "raw_rows": 109
+      },
+      {
+        "code": "JO",
+        "name": "Jordan",
+        "raw_rows": 190
+      },
+      {
+        "code": "JP",
+        "name": "Japan",
+        "raw_rows": 6877
+      },
+      {
+        "code": "KE",
+        "name": "Kenya",
+        "raw_rows": 578
+      },
+      {
+        "code": "KG",
+        "name": "Kyrgyzstan",
+        "raw_rows": 194
+      },
+      {
+        "code": "KH",
+        "name": "Cambodia",
+        "raw_rows": 376
+      },
+      {
+        "code": "KI",
+        "name": "Kiribati",
+        "raw_rows": 15
+      },
+      {
+        "code": "KM",
+        "name": "Comoros",
+        "raw_rows": 17
+      },
+      {
+        "code": "KN",
+        "name": "Saint Kitts and Nevis",
+        "raw_rows": 48
+      },
+      {
+        "code": "KP",
+        "name": "Korea (the Democratic People's Republic of)",
+        "raw_rows": 3
+      },
+      {
+        "code": "KR",
+        "name": "Korea (the Republic of)",
+        "raw_rows": 2457
+      },
+      {
+        "code": "KW",
+        "name": "Kuwait",
+        "raw_rows": 205
+      },
+      {
+        "code": "KY",
+        "name": "Cayman Islands",
+        "raw_rows": 69
+      },
+      {
+        "code": "KZ",
+        "name": "Kazakhstan",
+        "raw_rows": 1081
+      },
+      {
+        "code": "LA",
+        "name": "Lao People's Democratic Republic",
+        "raw_rows": 89
+      },
+      {
+        "code": "LB",
+        "name": "Lebanon",
+        "raw_rows": 295
+      },
+      {
+        "code": "LC",
+        "name": "Saint Lucia",
+        "raw_rows": 42
+      },
+      {
+        "code": "LI",
+        "name": "Liechtenstein",
+        "raw_rows": 113
+      },
+      {
+        "code": "LK",
+        "name": "Sri Lanka",
+        "raw_rows": 122
+      },
+      {
+        "code": "LR",
+        "name": "Liberia",
+        "raw_rows": 38
+      },
+      {
+        "code": "LS",
+        "name": "Lesotho",
+        "raw_rows": 30
+      },
+      {
+        "code": "LT",
+        "name": "Lithuania",
+        "raw_rows": 956
+      },
+      {
+        "code": "LU",
+        "name": "Luxembourg",
+        "raw_rows": 609
+      },
+      {
+        "code": "LV",
+        "name": "Latvia",
+        "raw_rows": 778
+      },
+      {
+        "code": "LY",
+        "name": "Libya",
+        "raw_rows": 103
+      },
+      {
+        "code": "MA",
+        "name": "Morocco",
+        "raw_rows": 173
+      },
+      {
+        "code": "MC",
+        "name": "Monaco",
+        "raw_rows": 53
+      },
+      {
+        "code": "MD",
+        "name": "Moldova (the Republic of)",
+        "raw_rows": 510
+      },
+      {
+        "code": "ME",
+        "name": "Montenegro",
+        "raw_rows": 90
+      },
+      {
+        "code": "MF",
+        "name": "Saint Martin (French part)",
+        "raw_rows": 34
+      },
+      {
+        "code": "MG",
+        "name": "Madagascar",
+        "raw_rows": 43
+      },
+      {
+        "code": "MH",
+        "name": "Marshall Islands",
+        "raw_rows": 14
+      },
+      {
+        "code": "MK",
+        "name": "North Macedonia",
+        "raw_rows": 158
+      },
+      {
+        "code": "ML",
+        "name": "Mali",
+        "raw_rows": 40
+      },
+      {
+        "code": "MM",
+        "name": "Myanmar",
+        "raw_rows": 319
+      },
+      {
+        "code": "MN",
+        "name": "Mongolia",
+        "raw_rows": 161
+      },
+      {
+        "code": "MO",
+        "name": "Macao",
+        "raw_rows": 69
+      },
+      {
+        "code": "MP",
+        "name": "Northern Mariana Islands",
+        "raw_rows": 3
+      },
+      {
+        "code": "MQ",
+        "name": "Martinique",
+        "raw_rows": 73
+      },
+      {
+        "code": "MR",
+        "name": "Mauritania",
+        "raw_rows": 32
+      },
+      {
+        "code": "MS",
+        "name": "Montserrat",
+        "raw_rows": 9
+      },
+      {
+        "code": "MT",
+        "name": "Malta",
+        "raw_rows": 171
+      },
+      {
+        "code": "MU",
+        "name": "Mauritius",
+        "raw_rows": 181
+      },
+      {
+        "code": "MV",
+        "name": "Maldives",
+        "raw_rows": 57
+      },
+      {
+        "code": "MW",
+        "name": "Malawi",
+        "raw_rows": 69
+      },
+      {
+        "code": "MX",
+        "name": "Mexico",
+        "raw_rows": 2160
+      },
+      {
+        "code": "MY",
+        "name": "Malaysia",
+        "raw_rows": 1719
+      },
+      {
+        "code": "MZ",
+        "name": "Mozambique",
+        "raw_rows": 100
+      },
+      {
+        "code": "NA",
+        "name": "Namibia",
+        "raw_rows": 80
+      },
+      {
+        "code": "NC",
+        "name": "New Caledonia",
+        "raw_rows": 47
+      },
+      {
+        "code": "NE",
+        "name": "Niger",
+        "raw_rows": 27
+      },
+      {
+        "code": "NF",
+        "name": "Norfolk Island",
+        "raw_rows": 2
+      },
+      {
+        "code": "NG",
+        "name": "Nigeria",
+        "raw_rows": 573
+      },
+      {
+        "code": "NI",
+        "name": "Nicaragua",
+        "raw_rows": 85
+      },
+      {
+        "code": "NL",
+        "name": "Netherlands (Kingdom of the)",
+        "raw_rows": 12708
+      },
+      {
+        "code": "NO",
+        "name": "Norway",
+        "raw_rows": 1836
+      },
+      {
+        "code": "NP",
+        "name": "Nepal",
+        "raw_rows": 317
+      },
+      {
+        "code": "NR",
+        "name": "Naoero",
+        "raw_rows": 9
+      },
+      {
+        "code": "NU",
+        "name": "Niue",
+        "raw_rows": 4
+      },
+      {
+        "code": "NZ",
+        "name": "New Zealand",
+        "raw_rows": 1632
+      },
+      {
+        "code": "OM",
+        "name": "Oman",
+        "raw_rows": 194
+      },
+      {
+        "code": "PA",
+        "name": "Panama",
+        "raw_rows": 303
+      },
+      {
+        "code": "PE",
+        "name": "Peru",
+        "raw_rows": 690
+      },
+      {
+        "code": "PF",
+        "name": "French Polynesia",
+        "raw_rows": 28
+      },
+      {
+        "code": "PG",
+        "name": "Papua New Guinea",
+        "raw_rows": 97
+      },
+      {
+        "code": "PH",
+        "name": "Philippines",
+        "raw_rows": 1588
+      },
+      {
+        "code": "PK",
+        "name": "Pakistan",
+        "raw_rows": 999
+      },
+      {
+        "code": "PL",
+        "name": "Poland",
+        "raw_rows": 5546
+      },
+      {
+        "code": "PM",
+        "name": "Saint Pierre and Miquelon",
+        "raw_rows": 6
+      },
+      {
+        "code": "PN",
+        "name": "Pitcairn",
+        "raw_rows": 2
+      },
+      {
+        "code": "PR",
+        "name": "Puerto Rico",
+        "raw_rows": 379
+      },
+      {
+        "code": "PS",
+        "name": "Palestine, State of",
+        "raw_rows": 253
+      },
+      {
+        "code": "PT",
+        "name": "Portugal",
+        "raw_rows": 825
+      },
+      {
+        "code": "PW",
+        "name": "Palau",
+        "raw_rows": 9
+      },
+      {
+        "code": "PY",
+        "name": "Paraguay",
+        "raw_rows": 255
+      },
+      {
+        "code": "QA",
+        "name": "Qatar",
+        "raw_rows": 195
+      },
+      {
+        "code": "RE",
+        "name": "Reunion",
+        "raw_rows": 57
+      },
+      {
+        "code": "RO",
+        "name": "Romania",
+        "raw_rows": 2526
+      },
+      {
+        "code": "RS",
+        "name": "Serbia",
+        "raw_rows": 637
+      },
+      {
+        "code": "RU",
+        "name": "Russian Federation",
+        "raw_rows": 9621
+      },
+      {
+        "code": "RW",
+        "name": "Rwanda",
+        "raw_rows": 63
+      },
+      {
+        "code": "SA",
+        "name": "Saudi Arabia",
+        "raw_rows": 1040
+      },
+      {
+        "code": "SB",
+        "name": "Solomon Islands",
+        "raw_rows": 18
+      },
+      {
+        "code": "SC",
+        "name": "Seychelles",
+        "raw_rows": 400
+      },
+      {
+        "code": "SD",
+        "name": "Sudan",
+        "raw_rows": 47
+      },
+      {
+        "code": "SE",
+        "name": "Sweden",
+        "raw_rows": 3853
+      },
+      {
+        "code": "SG",
+        "name": "Singapore",
+        "raw_rows": 5798
+      },
+      {
+        "code": "SH",
+        "name": "Saint Helena, Ascension and Tristan Da Cunha",
+        "raw_rows": 1
+      },
+      {
+        "code": "SI",
+        "name": "Slovenia",
+        "raw_rows": 630
+      },
+      {
+        "code": "SJ",
+        "name": "Svalbard and Jan Mayen",
+        "raw_rows": 1
+      },
+      {
+        "code": "SK",
+        "name": "Slovakia",
+        "raw_rows": 588
+      },
+      {
+        "code": "SL",
+        "name": "Sierra Leone",
+        "raw_rows": 59
+      },
+      {
+        "code": "SM",
+        "name": "San Marino",
+        "raw_rows": 36
+      },
+      {
+        "code": "SN",
+        "name": "Senegal",
+        "raw_rows": 57
+      },
+      {
+        "code": "SO",
+        "name": "Somalia",
+        "raw_rows": 43
+      },
+      {
+        "code": "SR",
+        "name": "Suriname",
+        "raw_rows": 22
+      },
+      {
+        "code": "SS",
+        "name": "South Sudan",
+        "raw_rows": 47
+      },
+      {
+        "code": "ST",
+        "name": "Sao Tome and Principe",
+        "raw_rows": 8
+      },
+      {
+        "code": "SV",
+        "name": "El Salvador",
+        "raw_rows": 168
+      },
+      {
+        "code": "SX",
+        "name": "Sint Maarten (Dutch part)",
+        "raw_rows": 14
+      },
+      {
+        "code": "SY",
+        "name": "Syrian Arab Republic",
+        "raw_rows": 213
+      },
+      {
+        "code": "SZ",
+        "name": "Eswatini",
+        "raw_rows": 37
+      },
+      {
+        "code": "TC",
+        "name": "Turks and Caicos Islands",
+        "raw_rows": 16
+      },
+      {
+        "code": "TD",
+        "name": "Chad",
+        "raw_rows": 34
+      },
+      {
+        "code": "TG",
+        "name": "Togo",
+        "raw_rows": 30
+      },
+      {
+        "code": "TH",
+        "name": "Thailand",
+        "raw_rows": 1560
+      },
+      {
+        "code": "TJ",
+        "name": "Tajikistan",
+        "raw_rows": 109
+      },
+      {
+        "code": "TK",
+        "name": "Tokelau",
+        "raw_rows": 3
+      },
+      {
+        "code": "TL",
+        "name": "Timor-Leste",
+        "raw_rows": 42
+      },
+      {
+        "code": "TM",
+        "name": "Turkmenistan",
+        "raw_rows": 21
+      },
+      {
+        "code": "TN",
+        "name": "Tunisia",
+        "raw_rows": 62
+      },
+      {
+        "code": "TO",
+        "name": "Tonga",
+        "raw_rows": 16
+      },
+      {
+        "code": "TR",
+        "name": "Turkiye",
+        "raw_rows": 2649
+      },
+      {
+        "code": "TT",
+        "name": "Trinidad and Tobago",
+        "raw_rows": 79
+      },
+      {
+        "code": "TV",
+        "name": "Tuvalu",
+        "raw_rows": 7
+      },
+      {
+        "code": "TW",
+        "name": "Taiwan (Province of China)",
+        "raw_rows": 1567
+      },
+      {
+        "code": "TZ",
+        "name": "Tanzania, the United Republic of",
+        "raw_rows": 246
+      },
+      {
+        "code": "UA",
+        "name": "Ukraine",
+        "raw_rows": 3473
+      },
+      {
+        "code": "UG",
+        "name": "Uganda",
+        "raw_rows": 159
+      },
+      {
+        "code": "UM",
+        "name": "United States Minor Outlying Islands",
+        "raw_rows": 2
+      },
+      {
+        "code": "US",
+        "name": "United States of America",
+        "raw_rows": 43698
+      },
+      {
+        "code": "UY",
+        "name": "Uruguay",
+        "raw_rows": 108
+      },
+      {
+        "code": "UZ",
+        "name": "Uzbekistan",
+        "raw_rows": 346
+      },
+      {
+        "code": "VA",
+        "name": "Holy See",
+        "raw_rows": 8
+      },
+      {
+        "code": "VC",
+        "name": "Saint Vincent and The Grenadines",
+        "raw_rows": 36
+      },
+      {
+        "code": "VE",
+        "name": "Venezuela (Bolivarian Republic of)",
+        "raw_rows": 567
+      },
+      {
+        "code": "VG",
+        "name": "Virgin Islands (British)",
+        "raw_rows": 151
+      },
+      {
+        "code": "VI",
+        "name": "Virgin Islands (U.S.)",
+        "raw_rows": 44
+      },
+      {
+        "code": "VN",
+        "name": "Viet Nam",
+        "raw_rows": 1483
+      },
+      {
+        "code": "VU",
+        "name": "Vanuatu",
+        "raw_rows": 28
+      },
+      {
+        "code": "WF",
+        "name": "Wallis and Futuna",
+        "raw_rows": 4
+      },
+      {
+        "code": "WS",
+        "name": "Samoa",
+        "raw_rows": 27
+      },
+      {
+        "code": "YE",
+        "name": "Yemen",
+        "raw_rows": 43
+      },
+      {
+        "code": "YT",
+        "name": "Mayotte",
+        "raw_rows": 14
+      },
+      {
+        "code": "ZA",
+        "name": "South Africa",
+        "raw_rows": 2356
+      },
+      {
+        "code": "ZM",
+        "name": "Zambia",
+        "raw_rows": 87
+      },
+      {
+        "code": "ZW",
+        "name": "Zimbabwe",
+        "raw_rows": 98
+      }
+    ],
+    "default": {
+      "country_codes": [],
+      "selected_countries": 0,
+      "selected_raw_rows": 0,
+      "merged_intervals": 0,
+      "selected_addresses": 0,
+      "ordered_decimal_intervals_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "alternating": {
+      "country_codes": [
+        "AD",
+        "AF",
+        "AI",
+        "AM",
+        "AQ",
+        "AS",
+        "AU",
+        "AX",
+        "BA",
+        "BD",
+        "BF",
+        "BH",
+        "BJ",
+        "BM",
+        "BO",
+        "BR",
+        "BT",
+        "BW",
+        "BZ",
+        "CD",
+        "CG",
+        "CI",
+        "CL",
+        "CN",
+        "CR",
+        "CV",
+        "CY",
+        "DE",
+        "DK",
+        "DO",
+        "EC",
+        "EG",
+        "ES",
+        "FI",
+        "FK",
+        "FO",
+        "GA",
+        "GD",
+        "GF",
+        "GH",
+        "GL",
+        "GN",
+        "GQ",
+        "GS",
+        "GU",
+        "GY",
+        "HM",
+        "HR",
+        "HU",
+        "IE",
+        "IM",
+        "IO",
+        "IR",
+        "IT",
+        "JM",
+        "JP",
+        "KG",
+        "KI",
+        "KN",
+        "KR",
+        "KY",
+        "LA",
+        "LC",
+        "LK",
+        "LS",
+        "LU",
+        "LY",
+        "MC",
+        "ME",
+        "MG",
+        "MK",
+        "MM",
+        "MO",
+        "MQ",
+        "MS",
+        "MU",
+        "MW",
+        "MY",
+        "NA",
+        "NE",
+        "NG",
+        "NL",
+        "NP",
+        "NU",
+        "OM",
+        "PE",
+        "PG",
+        "PK",
+        "PM",
+        "PR",
+        "PT",
+        "PY",
+        "RE",
+        "RS",
+        "RW",
+        "SB",
+        "SD",
+        "SG",
+        "SI",
+        "SK",
+        "SM",
+        "SO",
+        "SS",
+        "SV",
+        "SY",
+        "TC",
+        "TG",
+        "TJ",
+        "TL",
+        "TN",
+        "TR",
+        "TV",
+        "TZ",
+        "UG",
+        "US",
+        "UZ",
+        "VC",
+        "VG",
+        "VN",
+        "WF",
+        "YE",
+        "ZA",
+        "ZW"
+      ],
+      "selected_countries": 123,
+      "selected_raw_rows": 154924,
+      "merged_intervals": 78641,
+      "selected_addresses": 2868339968,
+      "ordered_decimal_intervals_sha256": "7e6b470f8a0c09b895e88b99ea280084dd222f8730df9f7dbb8e2d906b1a2699"
+    },
+    "all": {
+      "country_codes": [
+        "AD",
+        "AE",
+        "AF",
+        "AG",
+        "AI",
+        "AL",
+        "AM",
+        "AO",
+        "AQ",
+        "AR",
+        "AS",
+        "AT",
+        "AU",
+        "AW",
+        "AX",
+        "AZ",
+        "BA",
+        "BB",
+        "BD",
+        "BE",
+        "BF",
+        "BG",
+        "BH",
+        "BI",
+        "BJ",
+        "BL",
+        "BM",
+        "BN",
+        "BO",
+        "BQ",
+        "BR",
+        "BS",
+        "BT",
+        "BV",
+        "BW",
+        "BY",
+        "BZ",
+        "CA",
+        "CD",
+        "CF",
+        "CG",
+        "CH",
+        "CI",
+        "CK",
+        "CL",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "CV",
+        "CW",
+        "CY",
+        "CZ",
+        "DE",
+        "DJ",
+        "DK",
+        "DM",
+        "DO",
+        "DZ",
+        "EC",
+        "EE",
+        "EG",
+        "ER",
+        "ES",
+        "ET",
+        "FI",
+        "FJ",
+        "FK",
+        "FM",
+        "FO",
+        "FR",
+        "GA",
+        "GB",
+        "GD",
+        "GE",
+        "GF",
+        "GG",
+        "GH",
+        "GI",
+        "GL",
+        "GM",
+        "GN",
+        "GP",
+        "GQ",
+        "GR",
+        "GS",
+        "GT",
+        "GU",
+        "GW",
+        "GY",
+        "HK",
+        "HM",
+        "HN",
+        "HR",
+        "HT",
+        "HU",
+        "ID",
+        "IE",
+        "IL",
+        "IM",
+        "IN",
+        "IO",
+        "IQ",
+        "IR",
+        "IS",
+        "IT",
+        "JE",
+        "JM",
+        "JO",
+        "JP",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KN",
+        "KP",
+        "KR",
+        "KW",
+        "KY",
+        "KZ",
+        "LA",
+        "LB",
+        "LC",
+        "LI",
+        "LK",
+        "LR",
+        "LS",
+        "LT",
+        "LU",
+        "LV",
+        "LY",
+        "MA",
+        "MC",
+        "MD",
+        "ME",
+        "MF",
+        "MG",
+        "MH",
+        "MK",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MP",
+        "MQ",
+        "MR",
+        "MS",
+        "MT",
+        "MU",
+        "MV",
+        "MW",
+        "MX",
+        "MY",
+        "MZ",
+        "NA",
+        "NC",
+        "NE",
+        "NF",
+        "NG",
+        "NI",
+        "NL",
+        "NO",
+        "NP",
+        "NR",
+        "NU",
+        "NZ",
+        "OM",
+        "PA",
+        "PE",
+        "PF",
+        "PG",
+        "PH",
+        "PK",
+        "PL",
+        "PM",
+        "PN",
+        "PR",
+        "PS",
+        "PT",
+        "PW",
+        "PY",
+        "QA",
+        "RE",
+        "RO",
+        "RS",
+        "RU",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SE",
+        "SG",
+        "SH",
+        "SI",
+        "SJ",
+        "SK",
+        "SL",
+        "SM",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SV",
+        "SX",
+        "SY",
+        "SZ",
+        "TC",
+        "TD",
+        "TG",
+        "TH",
+        "TJ",
+        "TK",
+        "TL",
+        "TM",
+        "TN",
+        "TO",
+        "TR",
+        "TT",
+        "TV",
+        "TW",
+        "TZ",
+        "UA",
+        "UG",
+        "UM",
+        "US",
+        "UY",
+        "UZ",
+        "VA",
+        "VC",
+        "VE",
+        "VG",
+        "VI",
+        "VN",
+        "VU",
+        "WF",
+        "WS",
+        "YE",
+        "YT",
+        "ZA",
+        "ZM",
+        "ZW"
+      ],
+      "selected_countries": 245,
+      "selected_raw_rows": 283201,
+      "merged_intervals": 5183,
+      "selected_addresses": 3690078976,
+      "ordered_decimal_intervals_sha256": "b9b42c3e10546467461286fc71c969fa911b9e88c139531f39da35f6e41f92b9"
+    }
+  },
+  "transformations": [
+    {
+      "before": "# Diagnostic-only capacity gate for the user's frozen CSV.",
+      "after": "# Diagnostic-only current-supplied CSV capacity profile.\n# original_dataset_reproduced:false; no historical-dataset result is implied.",
+      "occurrences": 1
+    },
+    {
+      "before": "expected_digest=4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428",
+      "after": "expected_digest=9b207eedfff757c9e58d6d5655424ca0ad4af86e69a78148f9384029e37ea714",
+      "occurrences": 1
+    },
+    {
+      "before": "[ \"$(wc -c < \"$csv\")\" -eq 13825304 ] || exit 1",
+      "after": "[ \"$(wc -c < \"$csv\")\" -eq 14072081 ] || exit 1",
+      "occurrences": 1
+    },
+    {
+      "before": "csv_bytes=13825304 kernel=%s",
+      "after": "csv_bytes=14072081 dataset_profile=current_supplied_csv_native_full_capacity original_dataset_reproduced=false kernel=%s",
+      "occurrences": 1
+    },
+    {
+      "before": "[ \"$rows\" = 284067 ] && [ \"$countries\" = 245 ] && [ \"$unknown\" = 7622 ]",
+      "after": "[ \"$rows\" = 288385 ] && [ \"$countries\" = 245 ] && [ \"$unknown\" = 5184 ]",
+      "occurrences": 1
+    },
+    {
+      "before": "expected_countries=123; expected_intervals=78062;;",
+      "after": "expected_countries=123; expected_intervals=78641;;",
+      "occurrences": 1
+    },
+    {
+      "before": "expected_countries=245; expected_intervals=7621;;",
+      "after": "expected_countries=245; expected_intervals=5183;;",
+      "occurrences": 1
+    },
+    {
+      "before": "AEGIS_NATIVE_GEO_FULL_DATABASE_PASS internal_import=1 rows=284067 countries=245 mixed_countries=123 mixed_intervals=78062 all_intervals=7621",
+      "after": "AEGIS_NATIVE_GEO_FULL_DATABASE_PASS dataset_profile=current_supplied_csv_native_full_capacity original_dataset_reproduced=false internal_import=1 rows=288385 countries=245 mixed_countries=123 mixed_intervals=78641 all_intervals=5183",
+      "occurrences": 1
+    }
+  ],
+  "unapproved_transformations": 0,
+  "unchanged_native_checks": [
+    "explicit opt-in",
+    "dedicated appliance marker",
+    "root fixture",
+    "child network namespace",
+    "ordinary absolute CSV",
+    "initial empty nft namespace",
+    "all timeouts",
+    "AEGIS internal import",
+    "validated country catalog",
+    "state transformation guard",
+    "default/alternating/all/restored_default selections",
+    "compiled interval counts",
+    "native nft --check",
+    "native apply",
+    "native interval readback",
+    "forward chain hook and scoped-rule readback",
+    "deterministic default restoration",
+    "CSV identity after execution",
+    "table withdrawal and empty namespace",
+    "cleanup trap"
+  ]
+}

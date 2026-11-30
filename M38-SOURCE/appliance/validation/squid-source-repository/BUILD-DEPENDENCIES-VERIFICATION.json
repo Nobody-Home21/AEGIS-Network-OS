@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "inrelease_signature_verified": true,
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "requested_packages": [
+    "libcap-dev",
+    "libecap3-dev",
+    "libltdl-dev",
+    "libsystemd-dev"
+  ],
+  "maintainer_scripts_executed": false,
+  "host_packages_installed": false,
+  "packages": {
+    "libcap-dev": {
+      "Package": "libcap-dev",
+      "Version": "1:2.75-10+deb13u1+b3",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libc/libcap2/libcap-dev_2.75-10+deb13u1+b3_amd64.deb",
+      "Size": "545636",
+      "SHA256": "795983cf2cbc2e12e9440383d701229966c35bc40712ccbfd03e5c93d9af619d"
+    },
+    "libecap3-dev": {
+      "Package": "libecap3-dev",
+      "Version": "1.0.1-4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libe/libecap/libecap3-dev_1.0.1-4_amd64.deb",
+      "Size": "24920",
+      "SHA256": "373034a134ccf17d02546ac1a75e0538016e0a3035264203194292da3f36f300"
+    },
+    "libltdl-dev": {
+      "Package": "libltdl-dev",
+      "Version": "2.5.4-4",
+      "Architecture": "amd64",
+      "Filename": "pool/main/libt/libtool/libltdl-dev_2.5.4-4_amd64.deb",
+      "Size": "167636",
+      "SHA256": "0f225ed11c06958274e2ff0ea27f283f23aa6cd6a03df04499b467f68fedfed4"
+    },
+    "libsystemd-dev": {
+      "Package": "libsystemd-dev",
+      "Version": "257.13-1~deb13u1",
+      "Architecture": "amd64",
+      "Filename": "pool/main/s/systemd/libsystemd-dev_257.13-1~deb13u1_amd64.deb",
+      "Size": "1358540",
+      "SHA256": "4db2d02ce32dfd9f2994a565a51c640b8e7a96a2e2b277484f9a2de7c0cd63e4"
+    }
+  },
+  "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "repository_base": "https://deb.debian.org/debian/",
+  "archive_keyring": "/usr/share/keyrings/debian-archive-keyring.gpg",
+  "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+  "verifier": "sqv",
+  "signature_result": "",
+  "source_origins": {
+    "libcap-dev": {
+      "binary_package": "libcap-dev",
+      "binary_version": "1:2.75-10+deb13u1+b3",
+      "binary_sha256": "795983cf2cbc2e12e9440383d701229966c35bc40712ccbfd03e5c93d9af619d",
+      "source_package": "libcap2",
+      "source_version": "1:2.75-10+deb13u1",
+      "source_field_in_signed_index": "libcap2 (1:2.75-10+deb13u1)",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libc/libcap2/",
+      "upstream_homepage": "https://sites.google.com/site/fullycapable/"
+    },
+    "libecap3-dev": {
+      "binary_package": "libecap3-dev",
+      "binary_version": "1.0.1-4",
+      "binary_sha256": "373034a134ccf17d02546ac1a75e0538016e0a3035264203194292da3f36f300",
+      "source_package": "libecap",
+      "source_version": "1.0.1-4",
+      "source_field_in_signed_index": "libecap",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libe/libecap/",
+      "upstream_homepage": "https://www.e-cap.org"
+    },
+    "libltdl-dev": {
+      "binary_package": "libltdl-dev",
+      "binary_version": "2.5.4-4",
+      "binary_sha256": "0f225ed11c06958274e2ff0ea27f283f23aa6cd6a03df04499b467f68fedfed4",
+      "source_package": "libtool",
+      "source_version": "2.5.4-4",
+      "source_field_in_signed_index": "libtool",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/libt/libtool/",
+      "upstream_homepage": "https://www.gnu.org/software/libtool/"
+    },
+    "libsystemd-dev": {
+      "binary_package": "libsystemd-dev",
+      "binary_version": "257.13-1~deb13u1",
+      "binary_sha256": "4db2d02ce32dfd9f2994a565a51c640b8e7a96a2e2b277484f9a2de7c0cd63e4",
+      "source_package": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "source_field_in_signed_index": "systemd",
+      "source_pool_directory": "https://deb.debian.org/debian/pool/main/s/systemd/",
+      "upstream_homepage": "https://systemd.io"
+    }
+  }
+}

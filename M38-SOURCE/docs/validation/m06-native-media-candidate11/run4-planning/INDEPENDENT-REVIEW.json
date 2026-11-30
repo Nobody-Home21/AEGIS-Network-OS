@@ -1,0 +1,701 @@
+{
+  "all343_current_source_inputs_match_frozen_manifest": true,
+  "blocking_findings": [],
+  "changes_by_reviewer": {
+    "Cargo": false,
+    "controller_or_ELF_execution": false,
+    "guest": false,
+    "plans": false,
+    "runner": false,
+    "source": false
+  },
+  "checked_source_wrapper_and_supplement_bindings": [
+    {
+      "bytes": 23948,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/advanced.rs",
+      "sha256": "c213f4192da89d9d57f67e2a717d4b535f19820f64474a69fcae7f616ac82701"
+    },
+    {
+      "bytes": 13501,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/control_boundary.rs",
+      "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274"
+    },
+    {
+      "bytes": 32477,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/geo_qos.rs",
+      "sha256": "2cc0546168c74b70630c17d5075b2e07bd69be967fa815fc15397ee2c942589f"
+    },
+    {
+      "bytes": 18853,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/granular_firewall.rs",
+      "sha256": "4962c1bbb36018954988a64f154ba8d5e6b6a1dc41f7a5ae75e137b391040dce"
+    },
+    {
+      "bytes": 122450,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_advanced_services.rs",
+      "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37"
+    },
+    {
+      "bytes": 49852,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_coexistence.rs",
+      "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c"
+    },
+    {
+      "bytes": 19787,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_dnssec.rs",
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f"
+    },
+    {
+      "bytes": 27478,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_geo_management.rs",
+      "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359"
+    },
+    {
+      "bytes": 41955,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_geo_qos_advanced.rs",
+      "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd"
+    },
+    {
+      "bytes": 33114,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_ssh.rs",
+      "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00"
+    },
+    {
+      "bytes": 121754,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_utm.rs",
+      "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44"
+    },
+    {
+      "bytes": 23996,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/utm.rs",
+      "sha256": "603331e099bedd94e5e52c3e6c1c9ae00c9227ef0a56e32920b0bcda7e088f88"
+    },
+    {
+      "bytes": 50306,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/Cargo.lock",
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+    },
+    {
+      "bytes": 1475,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/Cargo.toml",
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+    },
+    {
+      "bytes": 27406,
+      "mode": 493,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e"
+    },
+    {
+      "bytes": 2383,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/config/example-policy.json",
+      "sha256": "aa540075cbc2909f4532388f7ae0a5872c780f5fe91cbed1df668505b80045d2"
+    },
+    {
+      "bytes": 1499,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/config/providers.example.json",
+      "sha256": "9897bc956c834b0d79c015805fc0044456e68a78464ccd51b837f1419a4bd849"
+    },
+    {
+      "bytes": 32156,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/adaptive.rs",
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+    },
+    {
+      "bytes": 182163,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/advanced.rs",
+      "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc"
+    },
+    {
+      "bytes": 33955,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/ai.rs",
+      "sha256": "14e5977c1efe1eeebc014bcb21ac4cf85aea293fdc4637ff2ee869073a6b50b4"
+    },
+    {
+      "bytes": 31272,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/appliance_status.rs",
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+    },
+    {
+      "bytes": 28122,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/archive_inspect.rs",
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+    },
+    {
+      "bytes": 12238,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/archive_inspect_tests.rs",
+      "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302"
+    },
+    {
+      "bytes": 24606,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/assessment.rs",
+      "sha256": "17005bc7736b745d1c32e1e5c27b1e51a27dad557cd529662418e2491cb84b8a"
+    },
+    {
+      "bytes": 27252,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/auth.rs",
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+    },
+    {
+      "bytes": 91761,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/backup.rs",
+      "sha256": "9bb35db4dca53f105c490c2fc217b530135d5bcf73541a908549adcf16a15923"
+    },
+    {
+      "bytes": 25204,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/bridge_vlan.rs",
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+    },
+    {
+      "bytes": 49858,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/content_scan.rs",
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+    },
+    {
+      "bytes": 30980,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/control.rs",
+      "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+    },
+    {
+      "bytes": 10762,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/dashboard.rs",
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+    },
+    {
+      "bytes": 47821,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/detection.rs",
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+    },
+    {
+      "bytes": 29019,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/extensions.rs",
+      "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292"
+    },
+    {
+      "bytes": 9245,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/frontend.rs",
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+    },
+    {
+      "bytes": 45272,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/geo.rs",
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+    },
+    {
+      "bytes": 41926,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/granular_firewall.rs",
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+    },
+    {
+      "bytes": 674,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/lib.rs",
+      "sha256": "193a2fa46c4b5591252599e6725615c536840a66817eb02cf8f6d5b71db7a2b7"
+    },
+    {
+      "bytes": 28447,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/main.rs",
+      "sha256": "604fc1999032ca7c4bb1b8fccb62635100883c06d5e011145ff26f1cc0613968"
+    },
+    {
+      "bytes": 30774,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/maintenance.rs",
+      "sha256": "4141875368ba412afb42b3e9877a8305da852e9d12f3fddf01673bf2dd29fb76"
+    },
+    {
+      "bytes": 114258,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/network.rs",
+      "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e"
+    },
+    {
+      "bytes": 10904,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/origin.rs",
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+    },
+    {
+      "bytes": 100130,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/policy.rs",
+      "sha256": "e592fb342bd8cac29e38b82243c93e28004b28cd17b9c2ba14c212f9cee7a01e"
+    },
+    {
+      "bytes": 40021,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/provider_credentials.rs",
+      "sha256": "88ba2170ba4064695af022fc6cccf1469b9644ffd74c826c9f34090e907188b1"
+    },
+    {
+      "bytes": 68694,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/qos.rs",
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+    },
+    {
+      "bytes": 53299,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/qualification.rs",
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+    },
+    {
+      "bytes": 40031,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/routing.rs",
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+    },
+    {
+      "bytes": 106695,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/runtime.rs",
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904"
+    },
+    {
+      "bytes": 21146,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/sensor.rs",
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+    },
+    {
+      "bytes": 55257,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/server.rs",
+      "sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d"
+    },
+    {
+      "bytes": 35697,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/services.rs",
+      "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5"
+    },
+    {
+      "bytes": 12275,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/services/native.rs",
+      "sha256": "e3bb4d24f66aff177bfa201ea10ba3a22062576bbf5dd04ccf2c600af0f2e09b"
+    },
+    {
+      "bytes": 11167,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/services/recovery.rs",
+      "sha256": "45e76e01dc6fd3fb4ebdd2508d50da57a7028822789590583ba68dacaaabbfe5"
+    },
+    {
+      "bytes": 31755,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/ssh.rs",
+      "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7"
+    },
+    {
+      "bytes": 10682,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/ssh_scope.rs",
+      "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5"
+    },
+    {
+      "bytes": 6420,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/storage.rs",
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    {
+      "bytes": 30206,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/telemetry.rs",
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "bytes": 68327,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/updates.rs",
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+    },
+    {
+      "bytes": 146539,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/utm.rs",
+      "sha256": "09b6e82352fb3d9e09e7f9238bcd536736a04a7b79fd7670e3f3005afa914908"
+    },
+    {
+      "bytes": 28863,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/utm_reload.rs",
+      "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+    },
+    {
+      "bytes": 15130,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/worker.rs",
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641"
+    },
+    {
+      "bytes": 5483,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/advanced_ha_wg.rs",
+      "sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8"
+    },
+    {
+      "bytes": 17258,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/provider_credentials.rs",
+      "sha256": "cfcec3e8c7ebcec944df35bc697b92490c8e41a41a8844d8e1c51923dce7d33e"
+    },
+    {
+      "bytes": 18327,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/services_independent.rs",
+      "sha256": "09c39ea85728b302f3fb4eb3873286dfe3b5be670468fddbc090fd05e66cbf89"
+    },
+    {
+      "bytes": 9440,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/services_optional_defaults.rs",
+      "sha256": "3b4a40104632664642d6be8ebc621c2aeac97b0053f8b1688a7b86ecada90e11"
+    },
+    {
+      "bytes": 18717,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/web/app.css",
+      "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4"
+    },
+    {
+      "bytes": 169640,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/web/app.js",
+      "sha256": "7b4d391d4e10dc1034111e72e89e4cf38b3aa66b7428b3e871ae1fd096d6f999"
+    },
+    {
+      "bytes": 8431,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/web/index.html",
+      "sha256": "86e9d93af430fcc6109ac9ec56c32dac1cda94350f4b75cdbc1574b049cc541f"
+    },
+    {
+      "bytes": 61493,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/web/security-ui.js",
+      "sha256": "114704a97725ed3f512785d37e01e79d41ee05d2f2fcc08e1762f937e82348be"
+    },
+    {
+      "bytes": 1295,
+      "mode": 493,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/control-boundary-native-selftest.sh",
+      "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e"
+    },
+    {
+      "bytes": 1021,
+      "mode": 493,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/advanced-services-native-selftest.sh",
+      "sha256": "87e1f5d124b58347daefe190b028e60355a7d677014edc51d281f1a4813ba8fd"
+    },
+    {
+      "bytes": 5008,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/coexistence-native-selftest.sh",
+      "sha256": "30d6edd0598b70227bace075139f6837f7e75149682eb940e77608cb393964ea"
+    },
+    {
+      "bytes": 533,
+      "mode": 493,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/dnssec-native-selftest.sh",
+      "sha256": "b253a21ae60acf800a085b7a31417e4efd7d63beef6ad9e85d12034f8ba47202"
+    },
+    {
+      "bytes": 409,
+      "mode": 493,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/geo-management-native-selftest.sh",
+      "sha256": "312b11900d7aaef80c9aafd82f712234fb071f5c7fd6f68fc9f0d61167ec6243"
+    },
+    {
+      "bytes": 590,
+      "mode": 493,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/geo-qos-native-selftest.sh",
+      "sha256": "43b56a7f2a0b1688b26b292c8d2ce6ae596fbcf0dbe622a6d1e70203157eca2d"
+    },
+    {
+      "bytes": 1085,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/ssh-native-selftest.sh",
+      "sha256": "f3e6f8a71637d210a49065a394e249a7078f62204a47edf818f769e563af9c28"
+    },
+    {
+      "bytes": 4347,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/utm-tls-identity-selftest.sh",
+      "sha256": "180b500ae1e8e9b069f91cee0b4e722bda857d0639aafcd2ce969a390dafc114"
+    },
+    {
+      "bytes": 12793,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/utm-supervisor-selftest.sh",
+      "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5"
+    },
+    {
+      "bytes": 3575,
+      "mode": 493,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/final-native-batch.sh",
+      "sha256": "a7c8e671e02d81a375664da420137355a6e2c77e1597eac44821f8bdb08f420a"
+    },
+    {
+      "bytes": 619,
+      "mode": 493,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/utm-clamd-coldload-selftest.sh",
+      "sha256": "8b43ec5f61b9af872b4c4d8cfdc9ae417dd9ade4ab738fbb60f5fc1eba936f25"
+    },
+    {
+      "bytes": 1892,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/utm-native-selftest.sh",
+      "sha256": "3e51bbd00c83efeef9e3f07f384e301b0649be420b68f43a73c02f61bb108e66"
+    },
+    {
+      "bytes": 3172,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-release-isolation/WRAPPER-READY.json",
+      "sha256": "ae370674024750d9774523cc4462d3919dd63a242f034b64ffeb0697db64e132"
+    },
+    {
+      "bytes": 4509,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-release-isolation/INDEPENDENT-REVIEW.json",
+      "sha256": "fae32c53fd28d3708561451e0a640246315e8784e277447067c57e52a5b403e0"
+    },
+    {
+      "bytes": 25030,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+      "sha256": "d284257066f8a190dfac86dda3e06dc4bc193cd556d41b9f9f28c1e1bc6e3d4e"
+    },
+    {
+      "bytes": 10169,
+      "mode": 493,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-image11-preparation/derive-final11-qa.py",
+      "sha256": "5e0bd2072eee7c34932963383d85e3f59d3de0367f376e932069f88fe37c6524"
+    },
+    {
+      "bytes": 5050,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-managed-family-lifecycle-supplement/PREPARATION.json",
+      "sha256": "f012f2b09a6ed0acadec6350606e3a9b1d69c29e6482f77713dfb82f6a771360"
+    },
+    {
+      "bytes": 4171,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-managed-family-lifecycle-supplement/INDEPENDENT-REVIEW.json",
+      "sha256": "68b0613f0e4c5904a156a5b80b021f2cf9a2ffc793941af77914743f811d9e87"
+    },
+    {
+      "bytes": 30127,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-managed-family-lifecycle-supplement/managed-family-lifecycle.py",
+      "sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf"
+    },
+    {
+      "bytes": 15631,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-managed-family-lifecycle-supplement/run-managed-family-core.py",
+      "sha256": "570373568c85b042d98a2359455ccb135c188e492af108c004817ffe761d8973"
+    },
+    {
+      "bytes": 4180,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/PREPARATION.json",
+      "sha256": "d6aff23a03f92a726c4bf498718259177db565dfc7b10fea74284bd31706c572"
+    },
+    {
+      "bytes": 7396,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/INDEPENDENT-REVIEW.json",
+      "sha256": "c7901af7871ca86b3c4856fe026eef199b8808d505ca467ee0bf5dc1513c055a"
+    },
+    {
+      "bytes": 29539,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/installed-family-persistence.py",
+      "sha256": "9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81"
+    },
+    {
+      "bytes": 11249,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py",
+      "sha256": "65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe"
+    },
+    {
+      "bytes": 2333,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/PREPARATION.json",
+      "sha256": "e6499a41a7acfadb2b5921f97bf669c39bf13e2dfae1f11734d41e238cc208e9"
+    },
+    {
+      "bytes": 5869,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/INDEPENDENT-REVIEW.json",
+      "sha256": "b1af28d2f32a8180c70ef020c069f604fe808a4f021b744bde55231a37f0ec01"
+    },
+    {
+      "bytes": 24168,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/optical-isolation.py",
+      "sha256": "55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986"
+    },
+    {
+      "bytes": 30234,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-run4-external-rebinding/INVENTORY.json",
+      "sha256": "9f4d26b01faa40bfff9a95b54fd44b1a0e2474a3ad70920f8a5751982b879ab8"
+    }
+  ],
+  "family_scope": {
+    "live_positive_suppression_requirements_retained": true,
+    "new_DNS_stages": 3,
+    "ordinary_parser_cases": 3,
+    "original_stages": 8,
+    "unchanged_ignored_case_count": true
+  },
+  "pending": [
+    "Root complete matching run4 source PASS",
+    "Exact actual compiled list reconciliation",
+    "Actual image11 and media construction/readback",
+    "All fresh named/export/import/native/firmware lifecycle outcomes"
+  ],
+  "reconcile_source_review": {
+    "ELF_execution_by_reviewer": false,
+    "before_after_revalidation_retained": true,
+    "complete_source_and_count_guards_before_any_listing": true,
+    "exact20_cases12_preserved_release_ELFs_required": true,
+    "exact_runner": {
+      "bytes": 12440,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/reconcile.py",
+      "sha256": "d99693dbbdbf2bde9ae8d7111a3b61920ed1767505572f0a1880ad7c026b4ccf"
+    },
+    "frozen_inputs_controller_archive_and_plan_hashes_required": true,
+    "no_run3_controller_or_manifest_constant": true,
+    "only_execution_is_bounded_all_and_ignored_list": true,
+    "owner_controls_independently_rerun": false,
+    "owner_inert_controls_reviewed": 29
+  },
+  "result": "INDEPENDENT_READ_ONLY_PLAN_REVIEW_PASS",
+  "reviewed_files": [
+    {
+      "bytes": 67973,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/CASE-INVENTORY-PLAN.json",
+      "sha256": "d5d8e2b28de2133cb0edb5345abbacca9d471eaad51dc7229c08bdea6c5e1eb9"
+    },
+    {
+      "bytes": 46412,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/REBUILD-PLAN.json",
+      "sha256": "34f469f4ebf643a13f4a9867bccaddb4107d382e86b536478281bab08f70f57d"
+    },
+    {
+      "bytes": 11846,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/PLAN-READINESS.json",
+      "sha256": "9159539c82d502eaa73ae58a0369cb8a17808eed257ea331ac964cb050453c9d"
+    },
+    {
+      "bytes": 12440,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/reconcile.py",
+      "sha256": "d99693dbbdbf2bde9ae8d7111a3b61920ed1767505572f0a1880ad7c026b4ccf"
+    },
+    {
+      "bytes": 6600,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/test-reconcile-metadata.py",
+      "sha256": "f8269759d486c78502556c4e99c8f19306d9a8afd8ec2a4f77781816a1681915"
+    },
+    {
+      "bytes": 5168,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/RECONCILIATION-GUARD-CONTROLS.json",
+      "sha256": "9ebabd0e2d35d1a435adf0d2075aad6bad1d61a9cf1a799fd16b0182dd7591b2"
+    }
+  ],
+  "reviewed_utc": "2026-11-25T16:15:20.558951+00:00",
+  "revision2_forward_binding": {
+    "case_plan": {
+      "bytes": 69377,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/revision2/CASE-INVENTORY-PLAN.json",
+      "sha256": "997ef059f2eb36821ab15e4d85b77aa7a719d77b43ef33453e43fb7d1b225877"
+    },
+    "mapping_sections_equal": [
+      "cases",
+      "source_files",
+      "implementation_source_bindings",
+      "current_image_wrapper_reviews",
+      "external_supplement_bindings",
+      "new_family_coverage",
+      "additional_required_gates_outside_20",
+      "required_preserved_harnesses"
+    ],
+    "readiness": {
+      "bytes": 13792,
+      "mode": 420,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/revision2/PLAN-READINESS.json",
+      "sha256": "5fee4f0ba7fc77609383537d6e130df9677e0a16f85282e687465ef32d2e17d3"
+    },
+    "scope": "Controller-ready observation is a new planning binding, not full source or image qualification."
+  },
+  "schema_version": 1,
+  "source_manifest": {
+    "bytes": 82075,
+    "mode": 420,
+    "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.json",
+    "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea"
+  },
+  "source_scan": {
+    "case_names_and_annotation_lines_match": true,
+    "export_import_cases": 4,
+    "harnesses": 12,
+    "independently_reconciled_current_source_annotations": 20,
+    "native_cases": 16
+  },
+  "supplement_scope": {
+    "all_new_results_pending": true,
+    "installed_family": "Both firmware pairs, original cold callback and retained disabled v4 plus active v6/RA; no issued-lease continuity claim.",
+    "managed_S40": "Exact current helper/wrapper and independent review bound; actual process/API observations remain separate from fixture-owned protocol cases.",
+    "old_passes_inherited": false,
+    "optical": "Both typed-release mismatch directions, four additional boots and complete disk-byte comparison per firmware.",
+    "outside20_entries": 13
+  }
+}

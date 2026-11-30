@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "campaign": "AEGIS 0.3 one-pass real-provider labeled synthetic qualification",
+  "controller": {
+    "version": "aegis 0.3.0",
+    "sha256": "35a7dffdd63b57c1d3a199a5ce7a14ef84fe9593b219311ac625389814b39d37",
+    "bytes": 5713968
+  },
+  "origins": {
+    "server": {
+      "version": "b12671",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12671/llama-b12671-bin-ubuntu-x64.tar.gz",
+      "sha256": "36abadb32cf55a274f504437afad75d123db929fba2c3f7a1210223eba5d874c"
+    },
+    "model": {
+      "name": "Qwen2.5 3B",
+      "registry_manifest": "https://registry.ollama.ai/v2/library/qwen2.5/manifests/3b",
+      "manifest_sha256": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "model_sha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+      "model_bytes": 1929903008
+    }
+  },
+  "downloaded_component_hashes_recomputed": [
+    {
+      "file": "llama-b12671.tar.gz",
+      "bytes": 23360885,
+      "sha256": "36abadb32cf55a274f504437afad75d123db929fba2c3f7a1210223eba5d874c"
+    },
+    {
+      "file": "qwen2.5-3b.gguf",
+      "bytes": 1929903008,
+      "sha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6"
+    },
+    {
+      "file": "qwen2.5-3b-manifest.json",
+      "bytes": 857,
+      "sha256": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    }
+  ],
+  "server": {
+    "version_output": [
+      "version: 1.0.0-dev (build 12671, commit ab789a246)",
+      "built with GNU 11.4.0 for Linux x86_64"
+    ],
+    "files": [
+      {
+        "file": "llama-server",
+        "bytes": 30840,
+        "sha256": "e172daae7f3c14ed9bbcde1753cfcc9bf3d9e058eab478d1ec666138ed97e287"
+      },
+      {
+        "file": "libllama-server-impl.so",
+        "bytes": 8014872,
+        "sha256": "3a7fbd96e06e88743e02b25827a8207eb33055eac6d980f311ff4c5a4e32ddd7"
+      },
+      {
+        "file": "libllama.so.1.0.0",
+        "bytes": 5848504,
+        "sha256": "1da49714c4fc2923214122f5bb91bb02772c8d2845b66fcf3b1f0bf019e1464f"
+      },
+      {
+        "file": "libllama-common.so.1.0.0",
+        "bytes": 7202072,
+        "sha256": "04f9fdeccb28186b3f906bd9038b4264899d250d1bfe8f84e5f8346f809e650a"
+      }
+    ],
+    "launch": {
+      "host": "127.0.0.1",
+      "threads": 4,
+      "threads_batch": 4,
+      "context_tokens": 8192,
+      "parallel_slots": 1,
+      "max_predict_tokens": 512,
+      "webui": false,
+      "temperature": 0,
+      "seed": 42,
+      "alias": "aegis-qualification-qwen2.5-3b",
+      "tls_certificate_configured": true,
+      "tls_private_key_configured": true,
+      "api_key_file_configured": true
+    },
+    "sampling_note": "Server temperature and seed were fixed before the first measurement; client adapter does not send temperature or seed. Reproducibility across hardware and server versions is not guaranteed."
+  },
+  "model": {
+    "gguf_name": "Qwen2.5 3B Instruct",
+    "architecture": "qwen2",
+    "gguf_version": 3,
+    "tensor_count": 434,
+    "gguf_file_type": 15,
+    "quantization_version": 2,
+    "declared_model_context_tokens": 32768,
+    "metadata_license_name": "qwen-research",
+    "weights_sha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+    "bytes": 1929903008,
+    "served_alias": "aegis-qualification-qwen2.5-3b",
+    "alias_is_not_weight_identity": true,
+    "weights_bundled_with_appliance": false
+  },
+  "provider": {
+    "id": "qwen3b-llamacpp-https",
+    "kind": "openai_compatible",
+    "model": "aegis-qualification-qwen2.5-3b",
+    "configuration_sha256": "ed100299b41b7d2fe0232ee8beb02d5844d87e20cbec51047a5267b92c907e40",
+    "transport": "https",
+    "allow_insecure_http": false,
+    "timeout_seconds": 60,
+    "max_evidence_items": 64,
+    "max_output_tokens": 512,
+    "structured_output": true,
+    "credentials_in_artifact": false
+  },
+  "source_sha256": {
+    "Cargo.toml": "949d6518be7d6490c0adc9d200fbe09d6c5de8d1488c55f635d78b7bb4ee99fd",
+    "Cargo.lock": "9c172ddf10180f53f9058af5467171d2af481518b53cdcdd64cb6f093abc2d06",
+    "src/assessment.rs": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16",
+    "src/worker.rs": "d8d66042d445adb34f1cf6ac3d56dfe8473004accf0f0464644291d6f769be46",
+    "src/ai.rs": "b2388dbbac366a2562b9a9a06020c0c89ee11f2a8e8102c6812ff5278a9bba14",
+    "src/qualification.rs": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277",
+    "scripts/qualify-corpus-provider.py": "9bea8535bc3d9614bf0a0b2c69b7d7e29d6421cb3030f355ba646a33d9e58d13"
+  },
+  "case_clock_verification": {
+    "method": "Inspected controller-to-worker-to-provider code path and retained explicit reference timestamps; not a captured plaintext model request transcript.",
+    "path": [
+      "assessment::start_provider passes case.reference_time and case.evidence only",
+      "worker::propose_isolated_at serializes reference_time in WorkerRequest",
+      "worker::run_worker passes reference_time to ai::propose_with_ca_at",
+      "ai::propose_with_ca_at serializes analysis_time, policy, untrusted_evidence and response_schema"
+    ],
+    "expected_labels_or_witnesses_sent_by_code_path": false
+  },
+  "one_recorded_campaign": true,
+  "prompt_label_policy_or_threshold_tuning_after_results": false,
+  "live_enforcement": false,
+  "scope": "One local real-model trial on nine synthetic cases. No production attack-detection, throughput, cloud-provider or autonomous-deployment certification.",
+  "observed_transport": {
+    "certificate_validation_enabled": true,
+    "configured_alias_is_advertised": true,
+    "advertised_model_ids": [
+      "aegis-qualification-qwen2.5-3b"
+    ],
+    "tls_version": "TLSv1.3",
+    "peer_certificate_sha256": "f7766794eb067a074d432f45c51f8c02e8be8d89d2dd681c05cb05b03e0058b8",
+    "anonymous_models_http_status": 401
+  },
+  "harness_exit_code": 0,
+  "report_file_sha256": "dbc525126e4a30879f711691d9a9f2b2429aa930f3f460b9cf783c2ebc14b9d5",
+  "controller_unchanged_during_campaign": true,
+  "result_binding_verification": [
+    {
+      "provider_id": "qwen3b-llamacpp-https",
+      "checks": {
+        "exact_corpus_sha256_matches": true,
+        "exact_policy_sha256_matches": true,
+        "provider_configuration_sha256_matches": true,
+        "report_content_sha256_matches": true,
+        "all_case_reference_times_match_captured_start": true,
+        "ordered_case_ids_match_report": true,
+        "nine_independently_labeled_cases": true,
+        "zero_live_actions": true
+      },
+      "case_reference_time": 1795544984,
+      "run_status": "completed",
+      "report_complete": true,
+      "all_labeled_cases_passed": false
+    }
+  ]
+}

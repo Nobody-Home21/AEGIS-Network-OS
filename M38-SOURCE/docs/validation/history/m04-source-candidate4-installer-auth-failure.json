@@ -1,0 +1,168 @@
+{
+  "iso_sha256": "7be3820cc22a9d0a646068b536c13d4994e4928f81c3d96dfc93546956ac754f",
+  "iso_file": "aegis-source-x86_64.iso",
+  "initramfs_sha256": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958",
+  "harness_sha256": "47d3b6e5be37d72230a93ae14d060f1acef713cb5128e14519c973f90ae14df5",
+  "passed": 9,
+  "failure": "Changed administrator password authenticates before the cold boot",
+  "input_sha256": {
+    "iso": "7be3820cc22a9d0a646068b536c13d4994e4928f81c3d96dfc93546956ac754f",
+    "initramfs": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958",
+    "harness": "47d3b6e5be37d72230a93ae14d060f1acef713cb5128e14519c973f90ae14df5",
+    "vga_helpers": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "console_helpers": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+  },
+  "inputs_unchanged": true,
+  "failure_type": "RuntimeError",
+  "failure_phase": "ISO startup: Installation complete.",
+  "checks": [
+    {
+      "test": "Unattended installed appliance accepts the requested admin/aegis web login",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated installation API reports appliance observations",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API proves a writable ext4 block-device mount for controller state",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API distinguishes live_media boot under BIOS",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API exposes the committed exact-image disk payload identity",
+      "result": "PASS"
+    },
+    {
+      "test": "Installer progress reaches a structured complete phase",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk inventory reads real sysfs geometry without claiming unverified blankness",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator changes the shared password through authenticated HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Password change revokes the previous web session",
+      "result": "PASS"
+    }
+  ],
+  "serial_device": false,
+  "startup_keyboard_input": false,
+  "keyboard_input": false,
+  "failure_console_diagnostics": false,
+  "disk_size_bytes": 536870912,
+  "diagnostic_only": false,
+  "qualification_complete": false,
+  "administrator_state_full_boot_checked": false,
+  "installation_api_checked": false,
+  "persistence_observations": [
+    {
+      "boot": {
+        "firmware": "bios",
+        "running_slot": null,
+        "source": "live_media"
+      },
+      "state": {
+        "capacity": {
+          "available_bytes": 164916224,
+          "free_bytes": 178714624,
+          "total_bytes": 178959360
+        },
+        "device_identity_matches": true,
+        "filesystem": "ext4",
+        "mount_point": "/var/lib/aegis",
+        "mounted": true,
+        "options": [
+          "rw",
+          "nosuid",
+          "nodev",
+          "noexec",
+          "relatime"
+        ],
+        "persistent": true,
+        "read_only": false,
+        "source": "/dev/vda4",
+        "status": "persistent"
+      },
+      "installation": {
+        "boot": "grub-bios-uefi-ab-initramfs",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "complete": true,
+        "format": 2,
+        "initial_slot": "a",
+        "initramfs_sha256": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958"
+      },
+      "installer": {
+        "blank_disks": 1,
+        "checked_at": 1795566577,
+        "device": "/dev/vda",
+        "eligible_disks": 2,
+        "message": "Installation complete. Persistent state is active; the next boot can run from disk without the ISO.",
+        "phase": "complete",
+        "progress_percent": 100,
+        "status": "installed"
+      },
+      "disks": [
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vda",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vda",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        },
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vdb",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vdb",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        }
+      ]
+    }
+  ],
+  "credential_observations": [
+    {
+      "operation": "initial_shared_password_change",
+      "http_status": 200,
+      "elapsed_seconds": 3.312,
+      "changed": true,
+      "audit_recorded": true,
+      "error": "",
+      "visible_local_login_reached_before_api": true
+    }
+  ],
+  "topology_full_boot_checked": false,
+  "topology_observations": [],
+  "topology_stage_failure_observations": [],
+  "legacy_iso_sha256": null,
+  "legacy_storage_preservation_checked": false,
+  "legacy_media_observations": [],
+  "firmware": "bios",
+  "emulator": {
+    "accelerator": "tcg",
+    "virtual_cpus": 1,
+    "thread_mode": "single",
+    "cpu_model": "max",
+    "memory_mib": 768
+  },
+  "scope": "BIOS appliance; disposable QEMU virtio disks only; no host device or mount",
+  "temporary_disks_and_screenshots_removed": true,
+  "journal_replayed_on_private_inspection_copy": false
+}

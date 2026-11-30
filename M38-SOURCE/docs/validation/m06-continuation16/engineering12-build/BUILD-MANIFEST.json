@@ -1,0 +1,18 @@
+{
+  "kind": "engineering-validation-initramfs",
+  "construction": "exact-immutable-root-continuation",
+  "not_buildroot_release": true,
+  "native_packages_rebuilt": false,
+  "inherited_image_manifest_sha256": "bcb549cf3150fce59f6368cd114664ae1e2253f2e3e89a2bf9b4d3d19d0ef84a",
+  "inherited_iso_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "kernel": "6.12.117-aegis06.1",
+  "kernel_sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+  "input_initramfs_sha256": "9c8ec4c6ccc56aa70ccb41bbfede91260d39c242b14469307956f2167fbbdc1c",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "allowed_root_changes": [
+    "etc/aegis/release.json",
+    "etc/init.d/S40aegis",
+    "usr/bin/aegis"
+  ],
+  "runtime_qualified": false
+}

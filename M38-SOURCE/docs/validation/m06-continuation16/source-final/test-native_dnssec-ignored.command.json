@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/target/release/build/aegis-network-os/188a20a24c1e432c/out/native_dnssec-188a20a24c1e432c",
+    "--ignored",
+    "--list",
+    "--format=pretty"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-native_dnssec-ignored",
+  "seconds": 0.002,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795631925792763374,
+    "path": "test-native_dnssec-ignored.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 65,
+    "mode": 420,
+    "mtime_ns": 1795631925793144022,
+    "path": "test-native_dnssec-ignored.stdout.log",
+    "sha256": "e07dd0891b2f24973e7c54e3962ad1b883ac32126d141c9ce0e60bfadf06a13b"
+  }
+}

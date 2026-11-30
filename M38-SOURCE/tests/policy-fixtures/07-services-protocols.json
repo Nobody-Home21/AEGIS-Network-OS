@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "hostname": "aegis",
+  "interfaces": [
+    {
+      "name": "wan0",
+      "zone": "wan",
+      "addresses": [
+        "2001:db8:2::1/64"
+      ],
+      "dhcp_client": true
+    },
+    {
+      "name": "lan0",
+      "zone": "lan",
+      "addresses": [
+        "192.168.50.1/24",
+        "2001:db8:1::1/64"
+      ],
+      "dhcp_client": false
+    }
+  ],
+  "management": {
+    "interface": "lan0",
+    "networks": [
+      "192.168.50.0/24"
+    ],
+    "https_port": 8443,
+    "ssh_enabled": false
+  },
+  "rules": [
+    {
+      "id": "service-range-drop",
+      "name": "Synthetic TCP range deny",
+      "chain": "forward",
+      "action": "drop",
+      "family": "ip",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "in_interface": "lan0",
+      "out_interface": "wan0",
+      "protocol": "tcp",
+      "source_ports": [],
+      "destination_ports": [],
+      "log": false,
+      "enabled": true,
+      "connection_states": [
+        "new"
+      ],
+      "destination_port_ranges": [
+        {
+          "start": 8081,
+          "end": 8089
+        }
+      ]
+    },
+    {
+      "id": "service-sctp-ports",
+      "name": "Synthetic SCTP port selectors",
+      "chain": "forward",
+      "action": "accept",
+      "family": "ip",
+      "source": "192.168.50.0/24",
+      "destination": "",
+      "in_interface": "lan0",
+      "out_interface": "wan0",
+      "protocol": "sctp",
+      "source_ports": [],
+      "destination_ports": [
+        3868
+      ],
+      "log": false,
+      "enabled": true,
+      "destination_port_ranges": [
+        {
+          "start": 5000,
+          "end": 5100
+        }
+      ],
+      "connection_states": [
+        "new",
+        "established"
+      ]
+    },
+    {
+      "id": "service-icmpv6",
+      "name": "Synthetic routed IPv6 ICMP",
+      "chain": "forward",
+      "action": "accept",
+      "family": "ip6",
+      "source": "2001:db8:1::/64",
+      "destination": "2001:db8:2::/64",
+      "in_interface": "lan0",
+      "out_interface": "wan0",
+      "protocol": "ipv6-icmp",
+      "source_ports": [],
+      "destination_ports": [],
+      "log": false,
+      "enabled": true
+    },
+    {
+      "id": "lan-internet",
+      "name": "LAN to internet",
+      "chain": "forward",
+      "action": "accept",
+      "family": "ip",
+      "source": "192.168.50.0/24",
+      "destination": "",
+      "in_interface": "lan0",
+      "out_interface": "wan0",
+      "protocol": "any",
+      "source_ports": [],
+      "destination_ports": [],
+      "log": false,
+      "enabled": true
+    }
+  ],
+  "nat": [
+    {
+      "id": "wan-masquerade",
+      "kind": "masquerade",
+      "source": "192.168.50.0/24",
+      "destination": "",
+      "in_interface": "",
+      "out_interface": "wan0",
+      "protocol": "any",
+      "destination_port": null,
+      "to_address": "",
+      "to_port": null,
+      "enabled": true
+    },
+    {
+      "id": "service-dns-redirect",
+      "kind": "redirect",
+      "source": "192.168.50.0/24",
+      "destination": "",
+      "in_interface": "lan0",
+      "out_interface": "",
+      "protocol": "udp",
+      "destination_port": 53,
+      "to_address": "",
+      "to_port": 53,
+      "enabled": true
+    }
+  ],
+  "address_lists": [],
+  "raw": [
+    {
+      "id": "probe-igmp",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "igmp",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-gre",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "gre",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-esp",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "esp",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-ah",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "ah",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-sctp",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "sctp",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-udplite",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "udplite",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-ipip",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "ipip",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-ipv6",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "ipv6",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-ospf",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "ospf",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-pim",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "pim",
+      "action": "drop",
+      "enabled": true
+    },
+    {
+      "id": "probe-vrrp",
+      "family": "ip",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "vrrp",
+      "action": "drop",
+      "enabled": true
+    }
+  ],
+  "mangle": [
+    {
+      "id": "service-dscp",
+      "family": "ip",
+      "chain": "forward",
+      "interface": "lan0",
+      "source": "192.168.50.0/24",
+      "destination": "192.0.2.2/32",
+      "protocol": "tcp",
+      "action": "dscp",
+      "value": 16,
+      "enabled": true
+    }
+  ],
+  "service_ports": [],
+  "ai": {
+    "mode": "observe",
+    "allowed_zones": [
+      "lan"
+    ],
+    "protected_networks": [
+      "192.168.50.1/32",
+      "2001:db8:1::1/128"
+    ],
+    "max_duration_seconds": 900,
+    "max_active_actions": 128,
+    "evidence_max_age_seconds": 300,
+    "min_severity": 7,
+    "required_evidence_count": 2
+  },
+  "dns": {
+    "enabled": true,
+    "listen_interfaces": [
+      "lan0"
+    ],
+    "upstream_servers": [
+      "192.0.2.2"
+    ],
+    "local_domain": "home.arpa",
+    "local_records": [
+      {
+        "name": "aegis.home.arpa",
+        "address": "192.168.50.1"
+      },
+      {
+        "name": "printer.home.arpa",
+        "address": "192.168.50.20"
+      },
+      {
+        "name": "printer.home.arpa",
+        "address": "2001:db8::20"
+      }
+    ],
+    "dnssec": false,
+    "cache_size": 8192,
+    "local_ttl": 300,
+    "listen_mode": "manual",
+    "upstream_mode": "manual"
+  },
+  "dhcp": [
+    {
+      "interface": "lan0",
+      "start": "192.168.50.110",
+      "end": "192.168.50.119",
+      "lease_seconds": 3600,
+      "gateway": "192.168.50.1",
+      "dns_servers": [
+        "192.168.50.1"
+      ]
+    }
+  ],
+  "ips": {
+    "enabled": false,
+    "interfaces": [
+      "lan0"
+    ],
+    "queue_num": 0,
+    "fail_open": false
+  },
+  "dhcp_reservations": [
+    {
+      "interface": "lan0",
+      "mac": "02:11:22:33:44:55",
+      "address": "192.168.50.20",
+      "hostname": "printer"
+    }
+  ]
+}

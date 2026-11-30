@@ -1,0 +1,67 @@
+--- frozen-installer
++++ external-optical-supplement
+@@ -274,6 +274,7 @@
+                 dependencies.add(path)
+         for index, path in enumerate(sorted(dependencies)):
+             frozen_paths['ssh_library_' + str(index)] = path
++    frozen_paths.update(OPTICAL_BOUND_PATHS)
+     input_hashes = {name: sha(path) for name, path in frozen_paths.items()}
+     spec = importlib.util.spec_from_file_location('aegis_vga_helpers', Path(__file__).with_name('boot-check.py'))
+     helpers = importlib.util.module_from_spec(spec)
+@@ -1174,6 +1175,7 @@
+             check(not opened, 'Ambiguous existing state keeps the management endpoint closed on ' +
+                   ('the DHCP address' if current == port else 'the fallback address'))
+ 
++    optical_session = None
+     failure = None
+     failure_type = None
+     try:
+@@ -1232,10 +1234,27 @@
+                 network = json.loads(read_file(statefs, '/controller/network.json'))
+                 check(credential.startswith('$6$') and 'policy' in controller,
+                       'Automatic startup provisions administrator credentials and controller state on the installed disk')
++            optical_session = OPTICAL_MODULE.OpticalIsolation(
++                boot=boot, api_client=api_client, sparse=sparse, sha=sha,
++                temp=temp, disk=disk, disk_size=disk_size, old_iso=OPTICAL_OLD_ISO,
++                firmware=args.firmware, old_release=OPTICAL_IDENTITIES['old_release'],
++                new_release=OPTICAL_IDENTITIES['new_release'], old_root=OPTICAL_IDENTITIES['old_root'],
++                new_root=OPTICAL_IDENTITIES['new_root'], old_initramfs=OPTICAL_IDENTITIES['old_initramfs'],
++                new_initramfs=OPTICAL_IDENTITIES['new_initramfs'], old_password=legacy_password,
++                new_password=changed_password, live_password=live_password, output=output,
++                bindings=OPTICAL_BINDINGS, original_check_count=len(results),
++                observation_counts={'persistence': len(persistence_observations),
++                    'topology': len(topology_observations), 'extensions': len(extension_observations),
++                    'ssh': len(ssh_observations)})
++            optical_session.reverse()
+             boot([disk, protected], 'Existing AEGIS installation reused', temp, cd=False,
+                  on_ready=verify_password if args.verify_state else None)
+             check(True, 'Installed disk boots through ' + args.firmware.upper() + ' without an attached ISO and reuses persistent state')
+             check(sha(protected) == protected_hash, 'Existing data disk remains unchanged after disk-only boot')
++            optical_session.new_disk_returned(
++                persistence=persistence_observations, topology=topology_observations,
++                extensions=extension_observations, ssh=ssh_observations,
++                original_check_count=len(results))
+             partition(disk, 3, statefs)
+             check(json.loads(read_file(statefs, '/installation.json')) == state_record,
+                   'Committed installation identity survives a full disk-only boot')
+@@ -1276,6 +1295,7 @@
+                       'Every byte of the older disk is preserved across newer-media login, service restart and password change')
+                 boot([legacy_disk], 'Existing AEGIS installation reused', temp, cd=False,
+                      on_ready=verify_legacy_return)
++            optical_session.forward()
+     except InitialDiagnosticComplete:
+         pass
+     except Exception as exc:
+@@ -1323,6 +1343,12 @@
+                        + ('; initial-credentials diagnostic only, no topology/disk-only/UEFI/full-matrix qualification' if args.initial_credentials_only else ''),
+               'temporary_disks_and_screenshots_removed': True,
+               'journal_replayed_on_private_inspection_copy': inspection_copy_recovered}
++    if optical_session is not None:
++        report['engineering_optical_isolation'] = optical_session.finish(
++            parent_failure=failure, inputs_unchanged=inputs_unchanged)
++        report['scope'] += '; separately bound two-way image10/image11 optical isolation, with original cold-boot callback reused once'
++    else:
++        report['engineering_optical_isolation'] = {'result': 'NOT_REACHED'}
+     (output / ('installer-' + args.firmware + '-results.json')).write_text(json.dumps(report, indent=2) + '\n')
+     print(json.dumps({'passed': len(results), 'failure': failure, 'iso_sha256': report['iso_sha256']}))
+     if failure:

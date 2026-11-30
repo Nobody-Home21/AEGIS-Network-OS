@@ -1,0 +1,420 @@
+{
+  "scenario": "two-dhcp",
+  "iso_sha256": "e8a1b8cee18ce26e90bdc290a97c48d9cd8b8da5e9ebeae86146c420d825596c",
+  "iso_sha256_after": "e8a1b8cee18ce26e90bdc290a97c48d9cd8b8da5e9ebeae86146c420d825596c",
+  "passed": 27,
+  "checks": [
+    {
+      "test": "Web UI is available before any console login or enrollment",
+      "result": "PASS"
+    },
+    {
+      "test": "Unauthenticated API returns401",
+      "result": "PASS"
+    },
+    {
+      "test": "Default admin/aegis credentials authenticate web management",
+      "result": "PASS"
+    },
+    {
+      "test": "Untouched default ISO boot visibly reaches local VGA login",
+      "result": "PASS"
+    },
+    {
+      "test": "Console/API management address matches the acquired or fallback address",
+      "result": "PASS"
+    },
+    {
+      "test": "Every detected physical NIC is present in management inventory",
+      "result": "PASS"
+    },
+    {
+      "test": "Default LAN name is assigned automatically",
+      "result": "PASS"
+    },
+    {
+      "test": "OneNIC usesNIC0 asLAN; multiNIC usesNIC1 asLAN",
+      "result": "PASS"
+    },
+    {
+      "test": "Default web access is restricted to LAN identity",
+      "result": "PASS"
+    },
+    {
+      "test": "LAN address-source status is truthful",
+      "result": "PASS"
+    },
+    {
+      "test": "Effective LAN prefix and address match live configuration",
+      "result": "PASS"
+    },
+    {
+      "test": "DHCP server is enabled only for fallback/static LAN, never on an upstream-DHCP LAN",
+      "result": "PASS"
+    },
+    {
+      "test": "NIC0 automatically becomes WAN",
+      "result": "PASS"
+    },
+    {
+      "test": "WAN cannot establish a management TLS session by default",
+      "result": "PASS"
+    },
+    {
+      "test": "Forwarding is enabled only when learned LAN/WAN networks do not conflict",
+      "result": "PASS"
+    },
+    {
+      "test": "Mutation scenario uses a twoNIC DHCP fixture",
+      "result": "PASS"
+    },
+    {
+      "test": "Interface rename, label and MTU apply to the actual kernel NIC",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable renamed management interface can be confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "Explicit settings permit web access on selected WAN",
+      "result": "PASS"
+    },
+    {
+      "test": "Removing WAN web permission restores actual ingress denial",
+      "result": "PASS"
+    },
+    {
+      "test": "Default admin/aegis console login opens a shell after unattended startup",
+      "result": "PASS"
+    },
+    {
+      "test": "BusyBox init respawns the killed independent monitor during an unconfirmed change",
+      "result": "PASS"
+    },
+    {
+      "test": "Unconfirmed network change automatically restores prior physical name and reachable HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Rollback restores policy references as well as the interface name",
+      "result": "PASS"
+    },
+    {
+      "test": "Killed network operation automatically clears stale locks and restores reachable configured management",
+      "result": "PASS"
+    },
+    {
+      "test": "A physical NIC left at its temporary rename name recovers by MAC to the confirmed names and HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Product VM used serial-disabled BIOS boot without any installation or role-selection input",
+      "result": "PASS"
+    }
+  ],
+  "failure": null,
+  "default_boot_input": false,
+  "serial_device": false,
+  "post_boot_console_fault_injection": true,
+  "network": {
+    "config": {
+      "interfaces": [
+        {
+          "addresses": [],
+          "dhcp_server": false,
+          "enabled": true,
+          "fallback_address": null,
+          "id": "52:54:00:12:34:01",
+          "ipv4_mode": "dhcp",
+          "label": "WAN",
+          "mac": "52:54:00:12:34:01",
+          "mtu": 1500,
+          "name": "wan0",
+          "role": "wan"
+        },
+        {
+          "addresses": [],
+          "dhcp_server": true,
+          "enabled": true,
+          "fallback_address": "192.168.0.1/24",
+          "id": "52:54:00:12:34:02",
+          "ipv4_mode": "dhcp_fallback",
+          "label": "Office LAN",
+          "mac": "52:54:00:12:34:02",
+          "mtu": 1450,
+          "name": "office0",
+          "role": "lan"
+        }
+      ],
+      "management": {
+        "allow_wan": false,
+        "allowed_networks": [
+          "0.0.0.0/0",
+          "::/0"
+        ],
+        "https_port": 8443,
+        "interfaces": [
+          "52:54:00:12:34:02"
+        ]
+      },
+      "revision": 6,
+      "schema_version": 1
+    },
+    "hardware_inventory": true,
+    "inventory": [
+      {
+        "addresses": [
+          "10.0.2.15/24"
+        ],
+        "carrier": true,
+        "device_path": "/sys/devices/pci0000:00/0000:00:03.0/virtio0",
+        "id": "52:54:00:12:34:01",
+        "ifindex": 2,
+        "mac": "52:54:00:12:34:01",
+        "mtu": 1500,
+        "name": "wan0"
+      },
+      {
+        "addresses": [
+          "192.168.77.10/24"
+        ],
+        "carrier": true,
+        "device_path": "/sys/devices/pci0000:00/0000:00:04.0/virtio1",
+        "id": "52:54:00:12:34:02",
+        "ifindex": 3,
+        "mac": "52:54:00:12:34:02",
+        "mtu": 1450,
+        "name": "office0"
+      }
+    ],
+    "live_apply": true,
+    "pending": null,
+    "runtime": {
+      "address_source": "dhcp",
+      "forwarding_enabled": true,
+      "interfaces": [
+        {
+          "addresses": [
+            "10.0.2.15/24"
+          ],
+          "carrier": true,
+          "disabled_reason": null,
+          "id": "52:54:00:12:34:01",
+          "name": "wan0",
+          "present": true,
+          "source": "dhcp"
+        },
+        {
+          "addresses": [
+            "192.168.77.10/24"
+          ],
+          "carrier": true,
+          "disabled_reason": null,
+          "id": "52:54:00:12:34:02",
+          "name": "office0",
+          "present": true,
+          "source": "dhcp"
+        }
+      ],
+      "management_address": "192.168.77.10",
+      "management_interface": "office0",
+      "management_port": 8443,
+      "mode": "router",
+      "warnings": []
+    }
+  },
+  "status": {
+    "active_actions": 0,
+    "authentication": {
+      "default_password": true,
+      "idle_timeout_seconds": 900,
+      "session_lifetime_seconds": 3600,
+      "shared_console_password": true,
+      "username": "admin"
+    },
+    "autonomy_mode": "observe",
+    "capabilities": {
+      "automatic_weight_training": false,
+      "bedrock_native": false,
+      "dns_dhcp_config": true,
+      "firewall_compiler": true,
+      "ha": false,
+      "ipv4": true,
+      "ipv6": true,
+      "live_network_reconfiguration": true,
+      "live_nft_apply": true
+    },
+    "evidence_count": 0,
+    "execution_mode": "appliance",
+    "frozen": false,
+    "generation": 2,
+    "installation": {
+      "device": "",
+      "message": "No eligible blank installation disk; live management will start automatically.",
+      "status": "live_no_disk"
+    },
+    "last_error": null,
+    "limits": {
+      "eve_bytes_per_poll": 131072,
+      "eve_events_per_poll": 64,
+      "eve_poll_seconds": 2,
+      "max_evidence": 512,
+      "max_proposals": 128,
+      "max_provider_requests_per_hour": 60
+    },
+    "live_enforcement": true,
+    "mutation_blocked": false,
+    "pending_policy": null,
+    "policy_revision": 2,
+    "product": "AEGIS Network OS",
+    "proposal_count": 0,
+    "provider_count": 0,
+    "startup": {
+      "interfaces": [
+        {
+          "mac": "52:54:00:12:34:01",
+          "name": "wan0"
+        },
+        {
+          "mac": "52:54:00:12:34:02",
+          "name": "lan0"
+        }
+      ],
+      "management_address": "192.168.77.10",
+      "management_interface": "lan0",
+      "management_port": 8443,
+      "message": "Automatic networking is active. Management address source: dhcp. Interface settings are available in the web console.",
+      "mode": "router"
+    },
+    "telemetry": {
+      "backlog_bytes": 0,
+      "configured": true,
+      "file_present": false,
+      "last_error": null,
+      "last_poll_at": 1795515075,
+      "last_source_event_at": 0,
+      "rejected_or_limited_records": 0
+    },
+    "uptime_seconds": 3,
+    "version": "0.2.0"
+  },
+  "policy": {
+    "address_lists": [],
+    "ai": {
+      "allowed_zones": [
+        "lan"
+      ],
+      "evidence_max_age_seconds": 300,
+      "max_active_actions": 128,
+      "max_duration_seconds": 900,
+      "min_severity": 7,
+      "mode": "observe",
+      "protected_networks": [
+        "192.168.50.1/32",
+        "10.0.2.15/32",
+        "192.168.77.10/32"
+      ],
+      "required_evidence_count": 2
+    },
+    "dhcp": [],
+    "dns": {
+      "dnssec": false,
+      "enabled": true,
+      "listen_interfaces": [
+        "office0"
+      ],
+      "local_domain": "home.arpa",
+      "local_records": [
+        {
+          "address": "192.168.77.10",
+          "name": "aegis.home.arpa"
+        }
+      ],
+      "upstream_servers": [
+        "1.1.1.1",
+        "9.9.9.9"
+      ]
+    },
+    "hostname": "aegis",
+    "interfaces": [
+      {
+        "addresses": [
+          "10.0.2.15/24"
+        ],
+        "dhcp_client": true,
+        "name": "wan0",
+        "zone": "wan"
+      },
+      {
+        "addresses": [
+          "192.168.77.10/24"
+        ],
+        "dhcp_client": true,
+        "name": "office0",
+        "zone": "lan"
+      }
+    ],
+    "ips": {
+      "enabled": false,
+      "fail_open": false,
+      "interfaces": [
+        "office0"
+      ],
+      "queue_num": 0
+    },
+    "management": {
+      "additional_interfaces": [],
+      "https_port": 8443,
+      "interface": "office0",
+      "networks": [
+        "0.0.0.0/0",
+        "::/0"
+      ],
+      "ssh_enabled": false
+    },
+    "mangle": [],
+    "nat": [
+      {
+        "destination": "",
+        "destination_port": null,
+        "enabled": true,
+        "id": "auto-nat-525400123402-525400123401",
+        "in_interface": "",
+        "kind": "masquerade",
+        "out_interface": "wan0",
+        "protocol": "any",
+        "source": "192.168.77.0/24",
+        "to_address": "",
+        "to_port": null
+      }
+    ],
+    "raw": [],
+    "revision": 7,
+    "rules": [
+      {
+        "action": "accept",
+        "chain": "forward",
+        "destination": "",
+        "destination_ports": [],
+        "enabled": true,
+        "family": "ip",
+        "id": "auto-route-525400123402-525400123401",
+        "in_interface": "office0",
+        "log": false,
+        "name": "LAN to WAN",
+        "out_interface": "wan0",
+        "protocol": "any",
+        "source": "192.168.77.0/24",
+        "source_ports": []
+      }
+    ],
+    "schema_version": 1,
+    "service_ports": []
+  },
+  "visible_console_on_failure": null,
+  "test_client_used": false,
+  "test_client_scope": null,
+  "test_client_kernel_sha256": null,
+  "temporary_screenshots": "Removed, not deliverables"
+}

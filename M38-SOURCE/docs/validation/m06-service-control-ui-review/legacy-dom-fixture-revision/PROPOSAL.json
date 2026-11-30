@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "PREPARED_NOT_APPLIED_OR_SERVED",
+  "changed_path": "tests/core-m05-dom.cjs",
+  "before_sha256": "a26e5ecbf632eac91fac9cb911120b5ee9f696dc3e87d8379b58e1686add6b11",
+  "proposed_sha256": "53def5d308b6ba2bb5b46e1f02d801b4ac5ab5368ade6722963dd203016d7915",
+  "proposed_bytes": 23826,
+  "diff_sha256": "2cd902c22ff3bf7b927ed8c072d17ed15443706a74d7cef5e799dfea51683ff8",
+  "source_anchors": [
+    {
+      "path": "src/runtime.rs",
+      "bytes": 105622,
+      "sha256": "333d1ace02a02acbf67efabb48001a0ac242b07ee1e1063aafe2b00b71dbce6e"
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 54871,
+      "sha256": "82e2370cf77917bd144b38af82c3985177450e1f88d84f1606757117c97435b6"
+    },
+    {
+      "path": "src/advanced.rs",
+      "bytes": 181659,
+      "sha256": "cdfec18fcb03bdf79fc08c8dd92a525a3dd5e4676dbf05cbf28f4423908fa8ba"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 169250,
+      "sha256": "fe796f35bf09e1a6affa4d7f275f3440789f378b474f66d4d8addbefc5a3173d"
+    },
+    {
+      "path": "web/security-ui.js",
+      "bytes": 61493,
+      "sha256": "114704a97725ed3f512785d37e01e79d41ee05d2f2fcc08e1762f937e82348be"
+    }
+  ],
+  "fixture_route": {
+    "lab_only": true,
+    "guard": "GET /firewall must explicitly return live_enforcement=false",
+    "mutation": "PUT /policy {expected_revision,policy}; POST /policy/confirm {id}",
+    "scope": "Supported lab fixture route stores actual None Advanced flags; live Runtime::replace_policy refuses service edits.",
+    "confirmation": "The actual saved snapshot must omit both keys and retain a disabled row with distinct RA interval."
+  },
+  "request_observation": {
+    "path": "Existing real window.fetch shim before its unchanged fetch(target,options)",
+    "selected_request": "PUT /api/advanced",
+    "recorded_fields": [
+      "dhcpv6_present",
+      "dhcpv6_false",
+      "ra_present",
+      "ra_false"
+    ],
+    "recorded_values": "Booleans only; malformed bodies record invalid_body=true; no body, auth header or secret retained.",
+    "criterion": "Exactly one outgoing UI mutation, both flags present and exactly false, plus actual saved disabled globals after each guided/section/full editor.",
+    "mutation_retries_added": false
+  },
+  "unchanged": [
+    "Three factory service status assertions",
+    "Three legacy editor assertions remain three assertions",
+    "Distinct RA201/202/203 rendered-refresh proof",
+    "All other existing packet/service/UI assertions and mutation retry policy",
+    "web/app.js, web/security-ui.js and all production Rust"
+  ],
+  "expected_counts": {
+    "core": 43,
+    "all_dom": 256,
+    "change": 0
+  },
+  "limitations": [
+    "This preparation is not a served-DOM, source-suite or native PASS.",
+    "Protected Advanced omission-retention behavior is independently covered by OS source tests; this fixture intentionally uses the lab whole-policy route to reproduce historical stored shape.",
+    "No live whole-policy service mutation is authorized or attempted."
+  ]
+}

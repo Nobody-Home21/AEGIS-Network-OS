@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-25T11:56:07.633024+00:00",
+  "result": "PASS",
+  "scope": "Independent review of an external diagnostic-only cleanup ordering correction; no new native guest or network action",
+  "reviewed_receipt_sha256": "fc8e64551c0915c288e71062c6428add338793b2560ccf28603d18a5a0a9e5b2",
+  "before_sha256": "bf6f082e9917f6dcc40126fc46f6492c236712ae65ca9af9f1e864d5ac470d27",
+  "after_sha256": "872d858a62e5ab179fa9ec920ece88d6e7050ed892819582b316b1996dcf2ddf",
+  "test_module_sha256": "b3cc2018eaa209d095cd8ccc1d67cd93168d5605330d6146ff4d9e6d3b5464d8",
+  "exact_ordering_only_plus_comment": true,
+  "all_bytes_outside_finish_unchanged": true,
+  "all_prior_error_and_absence_checks_unchanged": true,
+  "registered_module_runs": [
+    {
+      "shell": "host-sh",
+      "exit": 0,
+      "methods": 9,
+      "log": {
+        "path": "independent-host-sh.log",
+        "bytes": 1514,
+        "sha256": "71d433d051f83b6d65222ebdb9759fec748e9555c0c3c777731dff4441226ba7"
+      }
+    },
+    {
+      "shell": "shipped-busybox",
+      "exit": 0,
+      "methods": 9,
+      "log": {
+        "path": "independent-shipped-busybox.log",
+        "bytes": 1514,
+        "sha256": "83798e1577def77531ba63831db35a9a8d7584326539ce72959d85c038f561f1"
+      }
+    }
+  ],
+  "old_new_cascade_model": {
+    "path": "independent-cascade-controls.json",
+    "bytes": 1341,
+    "sha256": "77965f8def29eb3017f201f9931715940238909768fb66e76d3c750a84e138e3"
+  },
+  "review_findings": [
+    "The root-side pair is removed while its peer namespace still exists, eliminating the diagnostic itself scheduling pair removal between its own show/delete operations.",
+    "Both delete commands still turn real failures into a failing result; the final link-presence check and prior setup-failure status remain.",
+    "The shell regression intercepts every ip invocation with a private function and rejects unexpected commands; it creates no namespace or actual link.",
+    "The original failed guest report and successful pre-cleanup DNS/TTL/ARP observations are retained. The new ordering is not represented as a native aggregate pass."
+  ],
+  "runtime_source_or_image_changed": false,
+  "frozen_source_591_and_dom_218_receipts_rewritten": false,
+  "native_retry_pending": true
+}

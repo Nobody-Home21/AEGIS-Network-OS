@@ -1,0 +1,70 @@
+{
+  "files": {
+    "PREPARATION.json": {
+      "bytes": 5050,
+      "sha256": "f012f2b09a6ed0acadec6350606e3a9b1d69c29e6482f77713dfb82f6a771360"
+    },
+    "inert-controls.log": {
+      "bytes": 2835,
+      "sha256": "50bbbd99974cf5527b9afb027f8dcc0f7307c7bddadebfe142de3d44db3b5a04"
+    },
+    "managed-family-lifecycle.py": {
+      "bytes": 30127,
+      "sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf"
+    },
+    "run-managed-family-core.py": {
+      "bytes": 15631,
+      "sha256": "570373568c85b042d98a2359455ccb135c188e492af108c004817ffe761d8973"
+    },
+    "test-managed-family-supplement.py": {
+      "bytes": 14135,
+      "sha256": "71581b12bf6ab8acbb465390b3017d0c83d402c65f867b8ead8f0d1aca5ad3af"
+    }
+  },
+  "independent_inert_run": {
+    "command": [
+      "python3",
+      "docs/validation/m06-managed-family-lifecycle-supplement/test-managed-family-supplement.py"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "existing_owner_log": "inert-controls.log",
+    "exit_code": 0,
+    "failed": 0,
+    "methods_passed": 18,
+    "no_guest_native_engine_or_network": true,
+    "observed_test_seconds": 0.123,
+    "owner_log_sha256": "50bbbd99974cf5527b9afb027f8dcc0f7307c7bddadebfe142de3d44db3b5a04",
+    "tool_output_chunk": "e57f83"
+  },
+  "limitations": [
+    "No image11 exists or native family lifecycle outcome is inferred from this review",
+    "The source run2 partial ELF set is not used; a future complete source run3 or later is required",
+    "The supplement does not prove wire exchange, installed cold boot, uninterrupted family service during shared restart, or injected supervisor crash recovery",
+    "Preparation source hashes may precede the independently coordinated CA handler correction; runtime execution requires the complete final frozen manifest with no allowances"
+  ],
+  "production_or_fixture_source_changed_by_reviewer": false,
+  "recorded_at": "2026-11-25T15:16:12.494043+00:00",
+  "resolved_finding": {
+    "original_issue": "Absent pending during explicit rollback could have labelled automatic expiry as manual guarded rollback",
+    "resolution": "require_applied=True rejects absence/non-applied/foreign identity and binds actual rollback acknowledgement; separate cleanup idempotence remains",
+    "tests": "Explicit rollback refusal and accepted-response ambiguity tests in the reviewed18-method inert suite"
+  },
+  "result": "READ_ONLY_REVIEW_PASS_NATIVE_PENDING",
+  "reviewed_contracts": [
+    "Seven explicit logical service rows match services::status, including configured versus eligible and same-process relay attribution",
+    "Core DNS and system resolver remain shared; IPv6 daemon PID is separate when required and absent when the whole family is disabled",
+    "Actual process observations require nobody effective UID65534, exact packaged executable digest, fixed ordered S40 argv, distinct family lease paths and stable PID/start/namespace",
+    "RA-only state is ICMPv6 ownership plus no UDP547; the receipt explicitly makes no advertisement or DHCP wire claim",
+    "Disabled IPv6 and v4/v6 relay settings are retained and compared through supported authenticated APIs",
+    "Mutations remain single-attempt; readiness and audit acknowledgements precede confirmation",
+    "Dedicated explicit rollback now requires exact owned applied pending identity and clean rollback_requested acknowledgement; cleanup alone tolerates already-absent pending state",
+    "A response lost after accepted mutation never authorizes adoption or rollback of an unknown pending identity",
+    "Cleanup restores original Advanced, DNS/DHCP and network public values in dependency order and requires healthy original resolver plus absent temporary IPv6 service",
+    "Execution is gated on complete unchanged release source PASS, exact image11 composition/root inventory/controller/S40/native dnsmasq, explicit core execution profile and fresh external evidence",
+    "Original54 static core check-call ASTs and every non-main helper remain unchanged; supplement runs before core qualification completes"
+  ],
+  "reviewer": "geo_qos_implementation",
+  "schema_version": 1
+}

@@ -1,0 +1,131 @@
+{
+  "created_at": "2026-11-25T07:51:58.442837+00:00",
+  "result": "PASS",
+  "command": "cargo test --lib --test ai_runtime --test utm --test native_utm --test native_advanced_services --message-format=json",
+  "test_summaries": [
+    "test result: ok. 188 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.59s",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.14s",
+    "test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "test result: ok. 20 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.26s"
+  ],
+  "prior_failure": "Run1: regression called Child::wait after exact-owned shutdown had already reaped it; test assertion corrected to allow ECHILD only. Production source unchanged by correction.",
+  "fixtures": [
+    {
+      "target": "native_utm",
+      "path": "/tmp/aegis-utm-native/native-utm-v12",
+      "bytes": 29627384,
+      "sha256": "42892e1dc855755b18ea0a831415d14ca1a41d56264d8583239e80a733e39196",
+      "native_execution": "not_run_in_this_source_gate"
+    },
+    {
+      "target": "native_advanced_services",
+      "path": "/tmp/aegis-advanced-services-native/native-advanced-services-v6",
+      "bytes": 13412184,
+      "sha256": "ffcd85786786e2fdb72f76b73233f694c682e8465ef08d8a1b902ea1212ae773",
+      "native_execution": "not_run_in_this_source_gate"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-utm-lifecycle-gate/aegis-utm-final-source-gate.jsonl",
+      "bytes": 208378,
+      "sha256": "b2f4d0433b6509adc338a58636cc134dcb2aac36d76b42e9dbf3bca6dbbf09bf"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-utm-lifecycle-gate/aegis-utm-final-source-gate.stderr",
+      "bytes": 319,
+      "sha256": "d061a6c94e03d62adc9359005b28ffbe429e449bcdc84d15b9c8422bb759b52c"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-utm-lifecycle-gate/aegis-utm-final-source-gate-run2.jsonl",
+      "bytes": 210718,
+      "sha256": "1aad810f28d444a5fdbec1ce89a553119fd5f8fbe191af6373200dbd725750d0"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-utm-lifecycle-gate/aegis-utm-final-source-gate-run2.stderr",
+      "bytes": 771,
+      "sha256": "b909bf251ca402ebdf5937e16fb279c2e39c0aa074a9543a4e16d139578f2232"
+    }
+  ],
+  "selected_source_inputs": [
+    {
+      "path": "src/utm.rs",
+      "sha256": "16609e20bf044ad1441c634b35f5006464e8dbd258de2bf9b16304e357bfc5cf"
+    },
+    {
+      "path": "src/content_scan.rs",
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+    },
+    {
+      "path": "src/archive_inspect.rs",
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+    },
+    {
+      "path": "src/runtime.rs",
+      "sha256": "f25d0c8867981fad977850273f2b91e3f12add7894e439e50693ee16fb2b509b"
+    },
+    {
+      "path": "src/policy.rs",
+      "sha256": "6e04697f9cec872ad93b1d99ef5f12b77ff01df231d88d89a396cd0429c65c90"
+    },
+    {
+      "path": "src/adaptive.rs",
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+    },
+    {
+      "path": "src/extensions.rs",
+      "sha256": "96866f1435c4069539648a2d476e5bb3b7b5f2ac15bc2fb7344ebff9a5eb43f1"
+    },
+    {
+      "path": "src/control.rs",
+      "sha256": "9ceec1d2ed9a0c4b5939c2c56761d0865839802a261a8fe0b320f73706dbc326"
+    },
+    {
+      "path": "tests/native_utm.rs",
+      "sha256": "a3429636c7d20243bca3b9157e6658acd015c3ddf0c614f0fc2cd9d52ef6193a"
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "sha256": "718ea54f95877e9ef3a54895ef0bc10bad6cbe8ffc605af1736b94b5c3147cfa"
+    },
+    {
+      "path": "tests/ai_runtime.rs",
+      "sha256": "27186c4bddb47071cd6b1ae219d55556e39ba051d76f9bbe2cd7e2d9e3150569"
+    },
+    {
+      "path": "tests/utm.rs",
+      "sha256": "89f34cb8019c9f1e3e2bc2b17c67a5d132faa07abe62f87834fdeca77ac4e7f0"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+    },
+    {
+      "path": "web/app.js",
+      "sha256": "af392323197c8e22965e264462bb335afb896cbb6203bb4f30fd45d6e9854577"
+    },
+    {
+      "path": "web/security-ui.js",
+      "sha256": "1ec76bc50b654c806ba053ea5ebd05f474efea76de0f8b70fb63f24d0f18467e"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "d1f8c9767dfca1aaf36c61692d8d6f52474967c40fab8a24a28f04ad17cd5814"
+    }
+  ],
+  "additional_root_source_inputs": [
+    {
+      "path": "src/backup.rs",
+      "sha256": "9d611d7b30939e76968c30de4fe55110b95160c988a4e3de57c77fdc47dc5d08"
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034"
+    }
+  ]
+}

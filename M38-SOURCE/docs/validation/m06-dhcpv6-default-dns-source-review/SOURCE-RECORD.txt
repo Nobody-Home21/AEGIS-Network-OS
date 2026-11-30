@@ -1,0 +1,30 @@
+Package: dnsmasq
+Binary: dnsmasq, dnsmasq-base, dnsmasq-base-lua, dnsmasq-utils
+Version: 2.91-1+deb13u2
+Maintainer: Simon Kelley <simon@thekelleys.org.uk>
+Uploaders: Sven Geuer <sge@debian.org>
+Build-Depends: dh-exec, gettext, libnetfilter-conntrack-dev [linux-any], libidn2-dev, libdbus-1-dev (>= 0.61), libgmp-dev, nettle-dev (>= 2.4-3), libbsd-dev [kfreebsd-any], liblua5.4-dev, dh-runit, debhelper-compat (= 13), pkgconf, libnftables-dev
+Architecture: any all
+Standards-Version: 4.7.2
+Format: 3.0 (quilt)
+Files:
+ f53bea97413734c62007d818aaddfa2e 2421 dnsmasq_2.91-1+deb13u2.dsc
+ 66e227a971ec29299f18274251440571 850169 dnsmasq_2.91.orig.tar.gz
+ 05c6b8d8187e179b4e6df1aac2cd106e 38296 dnsmasq_2.91-1+deb13u2.debian.tar.xz
+Vcs-Browser: https://thekelleys.org.uk/gitweb/?p=dnsmasq-debian.git
+Vcs-Git: https://thekelleys.org.uk/git/dnsmasq-debian.git
+Checksums-Sha256:
+ c7bc98c5043c69c161d85231c4a2b5b26a7e1fab59cf7ef8946bfcd580d29e9a 2421 dnsmasq_2.91-1+deb13u2.dsc
+ 2d26a048df452b3cfa7ba05efbbcdb19b12fe7a0388761eb5d00938624bd76c8 850169 dnsmasq_2.91.orig.tar.gz
+ 0d227eda115b44df11a36088d5506fdec5c9cf627b0ab8ddfebca40d5a9c880f 38296 dnsmasq_2.91-1+deb13u2.debian.tar.xz
+Homepage: https://www.thekelleys.org.uk/dnsmasq/doc.html
+Package-List: 
+ dnsmasq deb net optional arch=all
+ dnsmasq-base deb net optional arch=any
+ dnsmasq-base-lua deb net optional arch=any
+ dnsmasq-utils deb net optional arch=linux-any
+Testsuite: autopkgtest
+Testsuite-Triggers: bind9, bind9-dnsutils, ifupdown, postfix, resolvconf
+Directory: pool/main/d/dnsmasq
+Priority: source
+Section: net

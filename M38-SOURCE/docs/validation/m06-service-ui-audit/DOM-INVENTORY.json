@@ -1,0 +1,749 @@
+{
+  "scope": "Static inventory only; no executed DOM success is claimed",
+  "parser": "8.18.0",
+  "suites": [
+    {
+      "name": "core-m05-dom",
+      "old_expected": 24,
+      "new_expected": 37,
+      "before": {
+        "sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61",
+        "static_calls": 21,
+        "checks": [
+          {
+            "line": 19,
+            "label": "Routes page distinguishes lab intent from actual kernel observations"
+          },
+          {
+            "line": 19,
+            "label": "Neighbors page does not invent host observations"
+          },
+          {
+            "line": 22,
+            "label": "Static route form persists a typed stable-interface route"
+          },
+          {
+            "line": 23,
+            "label": "Route disable uses the guarded network transaction"
+          },
+          {
+            "line": 25,
+            "label": "IPv6 discard route clears nexthop and interface fields"
+          },
+          {
+            "line": 27,
+            "label": "Bridge form records explicit access-port and router PVID membership"
+          },
+          {
+            "line": 27,
+            "label": "Moving L3 to a bridge migrates route stable-interface references"
+          },
+          {
+            "line": 28,
+            "label": "Rejected filtering change preserves existing management membership"
+          },
+          {
+            "line": 29,
+            "label": "Bridge removal returns route references with L3 addressing"
+          },
+          {
+            "line": 36,
+            "label": "DYNAMIC_LABEL"
+          },
+          {
+            "line": 37,
+            "label": "DNS TXT content renders as escaped data"
+          },
+          {
+            "line": 38,
+            "label": "Conditional forwarding saves an explicit private-answer exception"
+          },
+          {
+            "line": 39,
+            "label": "Unobserved DNSSEC support cannot be enabled through the UI"
+          },
+          {
+            "line": 39,
+            "label": "Router resolution remains enabled when LAN DNS serving is disabled"
+          },
+          {
+            "line": 39,
+            "label": "Dedicated resolver discloses dynamic-name sharing limitation"
+          },
+          {
+            "line": 40,
+            "label": "Re-enabling LAN DNS returns to a shared resolver"
+          },
+          {
+            "line": 41,
+            "label": "Fresh lab policy contains an editable DHCP pool"
+          },
+          {
+            "line": 41,
+            "label": "DHCP domain, NTP, and classless-route options persist through the real API"
+          },
+          {
+            "line": 42,
+            "label": "Route removal is reflected in persisted configuration"
+          },
+          {
+            "line": 48,
+            "label": "An in-flight refresh cannot attach stale indexed DNS edits to a newer revision"
+          },
+          {
+            "line": 49,
+            "label": "No JavaScript runtime errors"
+          }
+        ]
+      },
+      "after": {
+        "sha256": "73bcace24fb464120a2620ff7469c8b98f5082a1fddea365f77323dc608031de",
+        "static_calls": 34,
+        "checks": [
+          {
+            "line": 19,
+            "label": "Routes page distinguishes lab intent from actual kernel observations"
+          },
+          {
+            "line": 19,
+            "label": "Neighbors page does not invent host observations"
+          },
+          {
+            "line": 22,
+            "label": "Static route form persists a typed stable-interface route"
+          },
+          {
+            "line": 23,
+            "label": "Route disable uses the guarded network transaction"
+          },
+          {
+            "line": 25,
+            "label": "IPv6 discard route clears nexthop and interface fields"
+          },
+          {
+            "line": 27,
+            "label": "Bridge form records explicit access-port and router PVID membership"
+          },
+          {
+            "line": 27,
+            "label": "Moving L3 to a bridge migrates route stable-interface references"
+          },
+          {
+            "line": 28,
+            "label": "Rejected filtering change preserves existing management membership"
+          },
+          {
+            "line": 29,
+            "label": "Bridge removal returns route references with L3 addressing"
+          },
+          {
+            "line": 36,
+            "label": "DYNAMIC_LABEL"
+          },
+          {
+            "line": 37,
+            "label": "DNS TXT content renders as escaped data"
+          },
+          {
+            "line": 38,
+            "label": "Conditional forwarding saves an explicit private-answer exception"
+          },
+          {
+            "line": 39,
+            "label": "Unobserved DNSSEC support cannot be enabled through the UI"
+          },
+          {
+            "line": 39,
+            "label": "Router resolution remains enabled when LAN DNS serving is disabled"
+          },
+          {
+            "line": 39,
+            "label": "Dedicated resolver discloses dynamic-name sharing limitation"
+          },
+          {
+            "line": 40,
+            "label": "Re-enabling LAN DNS returns to a shared resolver"
+          },
+          {
+            "line": 41,
+            "label": "Fresh lab policy contains an editable DHCP pool"
+          },
+          {
+            "line": 41,
+            "label": "DHCP domain, NTP, and classless-route options persist through the real API"
+          },
+          {
+            "line": 43,
+            "label": "DHCPv4 and DHCPv6 have independent navigation pages"
+          },
+          {
+            "line": 45,
+            "label": "DHCPv4 disable is persisted and does not report a running server"
+          },
+          {
+            "line": 46,
+            "label": "Disabling DHCPv4 retains customized pools and reservations"
+          },
+          {
+            "line": 47,
+            "label": "Disabling DHCPv4 does not enable IPv6 services"
+          },
+          {
+            "line": 49,
+            "label": "Re-enabling DHCPv4 restores the retained service configuration"
+          },
+          {
+            "line": 54,
+            "label": "New optional IPv6 service entries start disabled"
+          },
+          {
+            "line": 57,
+            "label": "Saving an IPv6 configuration does not implicitly enable DHCPv6 or router advertisements"
+          },
+          {
+            "line": 59,
+            "label": "Enabling an IPv6 interface entry preserves the independent server switch"
+          },
+          {
+            "line": 61,
+            "label": "DHCPv4, DHCPv6 and router advertisements keep independent enabled state"
+          },
+          {
+            "line": 62,
+            "label": "Lab DHCPv6 status does not invent a native running process"
+          },
+          {
+            "line": 65,
+            "label": "DHCPv6 can be disabled independently of router advertisements and DHCPv4"
+          },
+          {
+            "line": 66,
+            "label": "Disabling DHCPv6 preserves IPv6 interface modes and advanced options"
+          },
+          {
+            "line": 68,
+            "label": "Unified service inventory separates configuration from observed runtime state"
+          },
+          {
+            "line": 69,
+            "label": "Route removal is reflected in persisted configuration"
+          },
+          {
+            "line": 75,
+            "label": "An in-flight refresh cannot attach stale indexed DNS edits to a newer revision"
+          },
+          {
+            "line": 76,
+            "label": "No JavaScript runtime errors"
+          }
+        ]
+      },
+      "added": [
+        {
+          "line": 43,
+          "label": "DHCPv4 and DHCPv6 have independent navigation pages"
+        },
+        {
+          "line": 45,
+          "label": "DHCPv4 disable is persisted and does not report a running server"
+        },
+        {
+          "line": 46,
+          "label": "Disabling DHCPv4 retains customized pools and reservations"
+        },
+        {
+          "line": 47,
+          "label": "Disabling DHCPv4 does not enable IPv6 services"
+        },
+        {
+          "line": 49,
+          "label": "Re-enabling DHCPv4 restores the retained service configuration"
+        },
+        {
+          "line": 54,
+          "label": "New optional IPv6 service entries start disabled"
+        },
+        {
+          "line": 57,
+          "label": "Saving an IPv6 configuration does not implicitly enable DHCPv6 or router advertisements"
+        },
+        {
+          "line": 59,
+          "label": "Enabling an IPv6 interface entry preserves the independent server switch"
+        },
+        {
+          "line": 61,
+          "label": "DHCPv4, DHCPv6 and router advertisements keep independent enabled state"
+        },
+        {
+          "line": 62,
+          "label": "Lab DHCPv6 status does not invent a native running process"
+        },
+        {
+          "line": 65,
+          "label": "DHCPv6 can be disabled independently of router advertisements and DHCPv4"
+        },
+        {
+          "line": 66,
+          "label": "Disabling DHCPv6 preserves IPv6 interface modes and advanced options"
+        },
+        {
+          "line": 68,
+          "label": "Unified service inventory separates configuration from observed runtime state"
+        }
+      ]
+    },
+    {
+      "name": "security-m06-dom",
+      "old_expected": 44,
+      "new_expected": 54,
+      "before": {
+        "sha256": "b90b1f3657a185345fa66afee2934a230cc19dbbe401e0a288363360fab9c942",
+        "static_calls": 44,
+        "checks": [
+          {
+            "line": 31,
+            "label": "Security module is loaded by the actual server"
+          },
+          {
+            "line": 32,
+            "label": "Default country policy is explicitly allow"
+          },
+          {
+            "line": 36,
+            "label": "Uploading does not silently activate a country database"
+          },
+          {
+            "line": 37,
+            "label": "Parsed country names and bulk selectors appear"
+          },
+          {
+            "line": 38,
+            "label": "Country search limits bulk selection to visible countries"
+          },
+          {
+            "line": 39,
+            "label": "Draft badges distinguish selected blocks from disabled enforcement"
+          },
+          {
+            "line": 41,
+            "label": "Country multi-selection reaches persisted policy"
+          },
+          {
+            "line": 42,
+            "label": "WAN preset includes routed, appliance, and proxy output paths"
+          },
+          {
+            "line": 43,
+            "label": "Observed country badges agree with policy"
+          },
+          {
+            "line": 46,
+            "label": "IPv6 upload preserves IPv4 and activates both families"
+          },
+          {
+            "line": 46,
+            "label": "Shared country choices and badges include both databases"
+          },
+          {
+            "line": 47,
+            "label": "Selected country can be allowed independently"
+          },
+          {
+            "line": 50,
+            "label": "Selected country database cannot be removed from the UI"
+          },
+          {
+            "line": 52,
+            "label": "Unselected uploaded database is removed through the authenticated API"
+          },
+          {
+            "line": 53,
+            "label": "Queue form uses a valid nonreserved default class"
+          },
+          {
+            "line": 55,
+            "label": "Queue link and ECN-aware fair queuing persist"
+          },
+          {
+            "line": 55,
+            "label": "DSCP and connection-tag classifier persists"
+          },
+          {
+            "line": 55,
+            "label": "Lab UI does not imply live traffic shaping"
+          },
+          {
+            "line": 57,
+            "label": "Granular predicate and port ranges persist through the real API"
+          },
+          {
+            "line": 57,
+            "label": "Bounded logging and masked mark action persist"
+          },
+          {
+            "line": 57,
+            "label": "Rule names render as escaped data"
+          },
+          {
+            "line": 58,
+            "label": "Editing guided fields preserves advanced options"
+          },
+          {
+            "line": 60,
+            "label": "Only public inspection certificate is returned"
+          },
+          {
+            "line": 61,
+            "label": "TLS/AV protection and Redis settings persist"
+          },
+          {
+            "line": 61,
+            "label": "Active authority cannot be regenerated by an accidental click"
+          },
+          {
+            "line": 62,
+            "label": "Cache conflict cannot disable mandatory antivirus"
+          },
+          {
+            "line": 63,
+            "label": "Operational page does not reveal imported secret"
+          },
+          {
+            "line": 64,
+            "label": "Authenticated time policy uses the network transaction"
+          },
+          {
+            "line": 65,
+            "label": "SSH and password authentication start disabled"
+          },
+          {
+            "line": 68,
+            "label": "Public-key file and granular SSH limits persist through supervised service configuration"
+          },
+          {
+            "line": 69,
+            "label": "Lab SSH status does not claim a native running service or expose private identity"
+          },
+          {
+            "line": 70,
+            "label": "Disabling SSH retains reviewed keys and uses connectivity confirmation"
+          },
+          {
+            "line": 71,
+            "label": "Unauthorized per-key commands cannot alter SSH policy"
+          },
+          {
+            "line": 75,
+            "label": "Provider configuration alone does not fabricate a credential"
+          },
+          {
+            "line": 78,
+            "label": "Write-only credential submission persists revision and presence"
+          },
+          {
+            "line": 79,
+            "label": "Credential is cleared from the modal and absent from rendered status"
+          },
+          {
+            "line": 81,
+            "label": "Shared reference identifies every affected provider in metadata and UI"
+          },
+          {
+            "line": 84,
+            "label": "Secret-only rotation preserves configuration generation"
+          },
+          {
+            "line": 85,
+            "label": "Removal explains persistent inherited-key suppression"
+          },
+          {
+            "line": 87,
+            "label": "Removed reference has explicit metadata and a visible status badge"
+          },
+          {
+            "line": 88,
+            "label": "Snapshot, audit and status never expose submitted credential values"
+          },
+          {
+            "line": 91,
+            "label": "Conflicting edit cannot overwrite a newer value and clears the entered password"
+          },
+          {
+            "line": 92,
+            "label": "Learning page exposes persistent pattern feedback"
+          },
+          {
+            "line": 93,
+            "label": "No JavaScript runtime errors"
+          }
+        ]
+      },
+      "after": {
+        "sha256": "7e0d2bebd7f2d1f6a820f928706222ad6aa93a6d45dd78112a9f339a107132de",
+        "static_calls": 54,
+        "checks": [
+          {
+            "line": 31,
+            "label": "Security module is loaded by the actual server"
+          },
+          {
+            "line": 32,
+            "label": "Default country policy is explicitly allow"
+          },
+          {
+            "line": 36,
+            "label": "Uploading does not silently activate a country database"
+          },
+          {
+            "line": 37,
+            "label": "Parsed country names and bulk selectors appear"
+          },
+          {
+            "line": 38,
+            "label": "Country search limits bulk selection to visible countries"
+          },
+          {
+            "line": 39,
+            "label": "Draft badges distinguish selected blocks from disabled enforcement"
+          },
+          {
+            "line": 41,
+            "label": "Country multi-selection reaches persisted policy"
+          },
+          {
+            "line": 42,
+            "label": "WAN preset includes routed, appliance, and proxy output paths"
+          },
+          {
+            "line": 43,
+            "label": "Observed country badges agree with policy"
+          },
+          {
+            "line": 46,
+            "label": "IPv6 upload preserves IPv4 and activates both families"
+          },
+          {
+            "line": 46,
+            "label": "Shared country choices and badges include both databases"
+          },
+          {
+            "line": 47,
+            "label": "Selected country can be allowed independently"
+          },
+          {
+            "line": 50,
+            "label": "Selected country database cannot be removed from the UI"
+          },
+          {
+            "line": 52,
+            "label": "Unselected uploaded database is removed through the authenticated API"
+          },
+          {
+            "line": 53,
+            "label": "Queue form uses a valid nonreserved default class"
+          },
+          {
+            "line": 55,
+            "label": "Queue link and ECN-aware fair queuing persist"
+          },
+          {
+            "line": 55,
+            "label": "DSCP and connection-tag classifier persists"
+          },
+          {
+            "line": 55,
+            "label": "Lab UI does not imply live traffic shaping"
+          },
+          {
+            "line": 57,
+            "label": "Guided QoS class limits agree with native validation bounds"
+          },
+          {
+            "line": 60,
+            "label": "Granular predicate and port ranges persist through the real API"
+          },
+          {
+            "line": 60,
+            "label": "Bounded logging and masked mark action persist"
+          },
+          {
+            "line": 60,
+            "label": "Rule names render as escaped data"
+          },
+          {
+            "line": 61,
+            "label": "Editing guided fields preserves advanced options"
+          },
+          {
+            "line": 64,
+            "label": "Disabled UTM does not display its nested inspection or bypass policies as active"
+          },
+          {
+            "line": 66,
+            "label": "Automatic antivirus signature updates start disabled"
+          },
+          {
+            "line": 68,
+            "label": "CA generation preference and disabled updater schedule persist without starting protection"
+          },
+          {
+            "line": 69,
+            "label": "CA generation dialog uses the saved next-CA validity preference"
+          },
+          {
+            "line": 70,
+            "label": "Only public inspection certificate is returned"
+          },
+          {
+            "line": 71,
+            "label": "TLS/AV protection and Redis settings persist"
+          },
+          {
+            "line": 71,
+            "label": "Active authority cannot be regenerated by an accidental click"
+          },
+          {
+            "line": 72,
+            "label": "Automatic signature updates require and retain an explicit opt-in and schedule"
+          },
+          {
+            "line": 74,
+            "label": "HTTP-only antivirus and a disabled updater are labelled accurately"
+          },
+          {
+            "line": 75,
+            "label": "Automatic signature updates can stop while required download antivirus remains enabled"
+          },
+          {
+            "line": 78,
+            "label": "Cache conflict cannot disable mandatory antivirus"
+          },
+          {
+            "line": 79,
+            "label": "Operational page does not reveal imported secret"
+          },
+          {
+            "line": 80,
+            "label": "Authenticated time policy uses the network transaction"
+          },
+          {
+            "line": 84,
+            "label": "Optional time service can be disabled without discarding NTS configuration"
+          },
+          {
+            "line": 86,
+            "label": "Optional time service can be explicitly re-enabled from its retained configuration"
+          },
+          {
+            "line": 88,
+            "label": "SSH and password authentication start disabled"
+          },
+          {
+            "line": 91,
+            "label": "Public-key file and granular SSH limits persist through supervised service configuration"
+          },
+          {
+            "line": 92,
+            "label": "Lab SSH status does not claim a native running service or expose private identity"
+          },
+          {
+            "line": 93,
+            "label": "Disabling SSH retains reviewed keys and uses connectivity confirmation"
+          },
+          {
+            "line": 94,
+            "label": "Unauthorized per-key commands cannot alter SSH policy"
+          },
+          {
+            "line": 98,
+            "label": "Provider configuration alone does not fabricate a credential"
+          },
+          {
+            "line": 101,
+            "label": "Write-only credential submission persists revision and presence"
+          },
+          {
+            "line": 102,
+            "label": "Credential is cleared from the modal and absent from rendered status"
+          },
+          {
+            "line": 104,
+            "label": "Shared reference identifies every affected provider in metadata and UI"
+          },
+          {
+            "line": 107,
+            "label": "Secret-only rotation preserves configuration generation"
+          },
+          {
+            "line": 108,
+            "label": "Removal explains persistent inherited-key suppression"
+          },
+          {
+            "line": 110,
+            "label": "Removed reference has explicit metadata and a visible status badge"
+          },
+          {
+            "line": 111,
+            "label": "Snapshot, audit and status never expose submitted credential values"
+          },
+          {
+            "line": 114,
+            "label": "Conflicting edit cannot overwrite a newer value and clears the entered password"
+          },
+          {
+            "line": 115,
+            "label": "Learning page exposes persistent pattern feedback"
+          },
+          {
+            "line": 116,
+            "label": "No JavaScript runtime errors"
+          }
+        ]
+      },
+      "added": [
+        {
+          "line": 57,
+          "label": "Guided QoS class limits agree with native validation bounds"
+        },
+        {
+          "line": 64,
+          "label": "Disabled UTM does not display its nested inspection or bypass policies as active"
+        },
+        {
+          "line": 66,
+          "label": "Automatic antivirus signature updates start disabled"
+        },
+        {
+          "line": 68,
+          "label": "CA generation preference and disabled updater schedule persist without starting protection"
+        },
+        {
+          "line": 69,
+          "label": "CA generation dialog uses the saved next-CA validity preference"
+        },
+        {
+          "line": 72,
+          "label": "Automatic signature updates require and retain an explicit opt-in and schedule"
+        },
+        {
+          "line": 74,
+          "label": "HTTP-only antivirus and a disabled updater are labelled accurately"
+        },
+        {
+          "line": 75,
+          "label": "Automatic signature updates can stop while required download antivirus remains enabled"
+        },
+        {
+          "line": 84,
+          "label": "Optional time service can be disabled without discarding NTS configuration"
+        },
+        {
+          "line": 86,
+          "label": "Optional time service can be explicitly re-enabled from its retained configuration"
+        }
+      ]
+    }
+  ],
+  "expected_total": 250
+}

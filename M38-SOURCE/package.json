@@ -1,0 +1,14 @@
+{
+  "name": "aegis-network-os-ui-tests",
+  "version": "0.6.4",
+  "private": true,
+  "description": "Development-only rendered and DOM checks; the appliance console has no Node runtime dependency",
+  "scripts": {
+    "test:ui": "node tests/browser-smoke-dom.cjs && node tests/console-m04-dom.cjs && node tests/core-m05-dom.cjs && node tests/security-m06-dom.cjs",
+    "test:browser": "node tests/browser-smoke.cjs",
+    "test:console": "node tests/console-m04.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1"
+  }
+}

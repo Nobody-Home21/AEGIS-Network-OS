@@ -1,0 +1,33 @@
+PASS: Unattended installed appliance accepts the requested admin/aegis web login
+PASS: Authenticated installation API reports appliance observations
+PASS: Installation API proves a writable ext4 block-device mount for controller state
+PASS: Installation API distinguishes live_media boot under BIOS
+PASS: Installation API exposes the committed exact-image disk payload identity
+PASS: Installer progress reaches a structured complete phase
+PASS: Disk inventory reads real sysfs geometry without claiming unverified blankness
+PASS: Administrator changes the shared password through authenticated HTTPS
+PASS: Password change revokes the previous web session
+PASS: Changed administrator password authenticates before the cold boot
+PASS: Saved administrator can configure persistent topology before disk-only reboot
+PASS: Installed appliance exposes current interface configuration
+PASS: Persistent topology change stages through the authenticated network API
+PASS: Reachable persistent topology is confirmed before its rollback deadline
+PASS: Persistent topology change stages through the authenticated network API
+PASS: Reachable persistent topology is confirmed before its rollback deadline
+PASS: Installed service configuration is available before core persistence setup
+PASS: Persistent topology change stages through the authenticated network API
+PASS: Reachable persistent topology is confirmed before its rollback deadline
+PASS: Persistent topology has no unconfirmed transaction after initial ISO installation
+PASS: Actual kernel reconstructs the saved management bridge and address-free physical member after initial ISO installation
+PASS: Actual kernel reconstructs the saved VLAN tag, parent and subnet after initial ISO installation
+PASS: Saved management identity and enabled STP remain attached to the persistent bridge
+PASS: Persistent bridge VLAN membership is verified from the kernel after initial ISO installation
+PASS: Persistent IPv4 and IPv6 static routes are exactly installed after initial ISO installation
+PASS: Independent DNS client intent and typed TXT record persist after initial ISO installation
+PASS: Default ISO installs automatically to its single entirely blank disk
+PASS: Nonzero raw data far beyond the partition table is preserved byte-for-byte
+PASS: Disk has a valid BIOS MBR signature
+PASS: Installed disk has a protective GPT MBR
+PASS: Installed disk has a GPT header
+PASS: Installed partition has a bounded nonempty extent
+{"passed": 32, "failure": "[Errno 2] No such file or directory: '/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/sbin/e2fsck'", "iso_sha256": "7ad9d8ffe63b32b09d1348966ed2dbe623b652abe10bdb2b20b47642d6f37be7"}

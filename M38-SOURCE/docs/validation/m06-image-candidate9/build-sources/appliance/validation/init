@@ -1,0 +1,107 @@
+#!/bin/sh
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+mounted() { awk -v target="$1" '$2==target {found=1} END {exit !found}' /proc/mounts 2>/dev/null; }
+mounted /dev || mount -t devtmpfs devtmpfs /dev
+mounted /proc || mount -t proc proc /proc
+mounted /sys || mount -t sysfs sysfs /sys
+mounted /run || mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run
+# devtmpfs does not create the POSIX shared-memory filesystem. Squid and other
+# unprivileged engines need this writable, sticky directory before they start.
+# It is volatile runtime data, never an executable or persistent OS overlay.
+if [ -L /dev/shm ] || ! mkdir -p /dev/shm; then
+    echo 'AEGIS could not prepare its shared-memory mount.' >/dev/console
+    exit 1
+fi
+if ! mounted /dev/shm; then
+    mount -t tmpfs -o mode=1777,uid=0,gid=0,nosuid,nodev,noexec tmpfs /dev/shm || exit 1
+fi
+if ! awk '$2=="/dev/shm" && $3=="tmpfs" && $4 ~ /(^|,)rw(,|$)/ && $4 ~ /(^|,)nosuid(,|$)/ && $4 ~ /(^|,)nodev(,|$)/ && $4 ~ /(^|,)noexec(,|$)/ {found=1} END {exit !found}' /proc/mounts; then
+    echo 'AEGIS requires a protected writable shared-memory filesystem.' >/dev/console
+    exit 1
+fi
+chown 0:0 /dev/shm && chmod 1777 /dev/shm || exit 1
+# The management service owns a private unified cgroup subtree. Session
+# descendants inherit its scope even when they create a new Unix session.
+# No delegation to an unprivileged account is made here.
+if [ -L /sys/fs/cgroup ] || ! mkdir -p /sys/fs/cgroup; then
+    echo 'AEGIS could not prepare its service process filesystem.' >/dev/console
+    exit 1
+fi
+if ! mounted /sys/fs/cgroup; then
+    mount -t cgroup2 -o nosuid,nodev,noexec cgroup2 /sys/fs/cgroup || exit 1
+fi
+if ! awk '$2=="/sys/fs/cgroup" && $3=="cgroup2" && $4 ~ /(^|,)rw(,|$)/ && $4 ~ /(^|,)nosuid(,|$)/ && $4 ~ /(^|,)nodev(,|$)/ && $4 ~ /(^|,)noexec(,|$)/ {found=1} END {exit !found}' /proc/mounts; then
+    echo 'AEGIS requires its protected unified service process filesystem.' >/dev/console
+    exit 1
+fi
+if [ -L /sys/fs/cgroup/aegis-ssh ] || ! mkdir -p /sys/fs/cgroup/aegis-ssh; then exit 1; fi
+chown 0:0 /sys/fs/cgroup/aegis-ssh && chmod 0700 /sys/fs/cgroup/aegis-ssh || exit 1
+[ -f /sys/fs/cgroup/aegis-ssh/cgroup.kill ] || exit 1
+grep -qw pids /sys/fs/cgroup/cgroup.controllers || exit 1
+printf '%s\n' +pids >/sys/fs/cgroup/cgroup.subtree_control || exit 1
+printf '%s\n' +pids >/sys/fs/cgroup/aegis-ssh/cgroup.subtree_control || exit 1
+grep -qw pids /sys/fs/cgroup/aegis-ssh/cgroup.subtree_control || exit 1
+mount -t tmpfs -o mode=1777,nosuid,nodev tmpfs /tmp
+if [ "$(cat /etc/aegis/root-layout 2>/dev/null)" = squashfs-v1 ]; then
+    if ! awk '$2=="/" && $3=="squashfs" && $4 ~ /(^|,)ro(,|$)/ {found=1} END {exit !found}' /proc/mounts \
+       || [ ! -s /run/aegis/root-integrity.json ]; then
+        echo 'AEGIS requires its verified read-only SquashFS root; services are stopped.' >/dev/console
+        while :; do sleep 60; done
+    fi
+    # Mutable runtime directories are explicit. Persistent application state is
+    # mounted by the installer under /var/lib/aegis; it never overlays OS code.
+    mount -t tmpfs -o mode=0755,nosuid,nodev,noexec tmpfs /var || exit 1
+    mkdir -p /var/lib/aegis /var/log /var/spool /var/cache
+    chmod 0711 /var/lib/aegis
+    ln -s /run /var/run
+    ln -s /tmp /var/tmp
+    # dhcpcd's compiled lease location must follow the authenticated persistent
+    # state mount so its IPv6 DUID and delegated-prefix lease survive reboot.
+    ln -s /var/lib/aegis/advanced/dhcpcd-state /var/lib/dhcpcd
+    mkdir -p /run/dhcpcd
+    mount -t tmpfs -o mode=0700,nosuid,nodev tmpfs /root || exit 1
+    mount -t tmpfs -o mode=0755,nosuid,nodev,noexec tmpfs /etc/netns || exit 1
+fi
+mkdir -p /var/empty/dhcpcd
+chown 0:0 /var/empty /var/empty/dhcpcd
+chmod 0755 /var/empty /var/empty/dhcpcd
+if [ -L /run/sshd ] || ! mkdir -p /run/sshd; then exit 1; fi
+chown 0:0 /run/sshd && chmod 0755 /run/sshd || exit 1
+mkdir -p /var/lib/wtmpdb || exit 1
+mkdir -p /dev/pts || exit 1
+mounted /dev/pts || mount -t devpts -o gid=5,mode=0620,ptmxmode=0666,nosuid,noexec devpts /dev/pts || exit 1
+exec </dev/console >/dev/console 2>&1
+echo 'AEGIS Network OS'
+[ ! -r /etc/aegis/image-kind ] || cat /etc/aegis/image-kind
+hostname aegis
+for module in virtio_pci virtio_net vmxnet3 e1000 e1000e igb igc virtio_blk virtio_scsi vmw_pvscsi mptspi mptsas mpt3sas sd_mod sr_mod ata_piix ahci nvme isofs ext4 vfat nls_cp437 nls_ascii nls_iso8859-1 efivarfs crc32c_generic nf_tables nft_chain_nat nft_masq nft_ct nft_log nft_reject_inet nft_limit nft_queue nfnetlink_queue veth 8021q bridge nft_meta_bridge sch_htb sch_fq_codel sch_ingress cls_fw cls_flower cls_matchall act_skbedit act_mirred act_pedit act_csum ifb; do
+    modprobe "$module" || echo "Module unavailable: $module"
+done
+if [ "$(cat /sys/hypervisor/type 2>/dev/null)" = xen ]; then modprobe xen_blkfront || true; fi
+ip link set lo up
+sysctl -w net.ipv4.ip_forward=0 net.ipv6.conf.all.forwarding=0
+if ! /usr/sbin/aegis-kernel-hardening; then
+    echo 'Kernel hardening initialization failed; service startup will recheck it.' >/dev/console
+fi
+if grep -qw 'aegis.selftest=1' /proc/cmdline; then
+    /usr/sbin/aegis-guest-selftest
+    result=$?
+    [ "$result" = 0 ] && echo AEGIS_GUEST_SELFTEST_PASS || echo AEGIS_GUEST_SELFTEST_FAIL
+    sync
+    poweroff -f
+    sleep 1000
+fi
+if ! /usr/sbin/aegis-auto-install; then
+    echo 'Automatic installation did not complete. Continuing to the local console and live management.' >/dev/console
+fi
+if [ -x /usr/bin/aegis ]; then
+    /etc/init.d/S40aegis start || true
+fi
+if ! /etc/init.d/S41aegis-console start; then
+    echo 'Console authentication initialization failed. Root remains locked.' >/dev/console
+    while :; do sleep 60; done
+fi
+chvt 1
+# BusyBox init reaps supervised children and respawns the actual authenticated
+# getty/login path on the local VGA keyboard/display console only.
+exec /bin/busybox init

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "diagnostic_only": true,
+  "qualification_pass": false,
+  "inputs": {
+    "iso": "cab86b4ec7a55fd4352dc69c394583e774529d113129b2626a536bd8d9eb5de0",
+    "controller": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+    "driver": "2abd051769acdbe162bcfb2d16f2c1ec2a5d870e6042fefac308c6365d984451",
+    "diagnostic_script": "39eac7e92cae4fdd9ef70394a88d7438dc1872db37732687d69624d29e1bcfe2",
+    "diagnostic_busybox": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "vga_helpers": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "console_helpers": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809",
+    "qemu": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+    "bios": "fc6d2ea888862e6b26d53fb877ab712324726eb8f44eb6baf076c64a31f1c3fb",
+    "vga_bios": "88277c3ebff60fe83696d99d44b7eee4426112ee1763c87347c30a5b75781932",
+    "xorriso": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544"
+  },
+  "phase": "Reading bounded capture through VGA without network transport",
+  "failure": null,
+  "serial_device": false,
+  "writable_disk": false,
+  "startup_keyboard_input": false,
+  "host_network_changes": false,
+  "product_configuration_changed": false,
+  "diagnostic_link_address_route_or_firewall_changes": false,
+  "diagnostic_packets_generated": false,
+  "normal_boot_note": "Ordinary appliance startup may perform its configured DHCP/networking; this diagnostic generates no packet probe.",
+  "emulator": {
+    "accelerator": "tcg",
+    "virtual_cpus": 1,
+    "thread_mode": "single",
+    "memory_mib": 768
+  },
+  "scope": "Create one fresh child network namespace; read product ip and kernel namespace inventories; remove that namespace. No native packet suite.",
+  "guest_stopped": true,
+  "diagnostic_media_sha256": "640dd80b838754c7193adc7b82941f29d0b9d7fca3e07d0cd143a224b428842c",
+  "console_identity": {
+    "binary": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+    "tty": "/dev/tty1"
+  },
+  "capture_metadata": {
+    "exit": "0",
+    "bytes": "2113",
+    "sha256": "a7a00daae626c0cfc85052bef8a363e6d738491292ca3354e73e80a9dddd361f"
+  },
+  "records": {
+    "addresses_ipv4": {
+      "exit_status": 0,
+      "stdout": "[]\n",
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "addresses_ipv6": {
+      "exit_status": 0,
+      "stdout": "[]\n",
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "child_exec": {
+      "exit_status": 0,
+      "stdout": "CHILD_CAPTURE_COMPLETE\n",
+      "stdout_sha256": "f964d359701ef29cdd916918fdf36e149cd01ce6628e70ef04c6c9d96e3f0747",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "child_ip_sha256": {
+      "exit_status": 0,
+      "stdout": "7a9edbb98da9b48f0186636d123690dea22db7a07b41b7a54d3a2530ad61c7c3  /usr/sbin/ip\n",
+      "stdout_sha256": "1e76e9b75742983c143c32384d4dd1bb4febe357baa5d98f7114dc19ebccfe18",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "child_ip_target": {
+      "exit_status": 0,
+      "stdout": "/usr/sbin/ip\n",
+      "stdout_sha256": "987f0e56a6b7548cd060fee67620ba7b6d7c8130762f21b4514a14d272ac878b",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "child_ip_version": {
+      "exit_status": 0,
+      "stdout": "ip utility, iproute2-7.1.0\n",
+      "stdout_sha256": "8b8b14e97fe68b3a43e7140993b4e3666c5fb8618d4da5e91adf8b1ff5062fff",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "child_pid1_namespace": {
+      "exit_status": 0,
+      "stdout": "net:[4026531840]\n",
+      "stdout_sha256": "9b7acdfbf8b4c71726e4203a19967e4f65722edb6ba1a6203e9eaa4e7f097a7c",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "child_self_namespace": {
+      "exit_status": 0,
+      "stdout": "net:[4026532238]\n",
+      "stdout_sha256": "fc78d8ac19390a1f82fa6fe4e785dc03416b2933cbf7eff5fa833d597c052139",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_detailed": {
+      "exit_status": 0,
+      "stdout": "1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000\\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 promiscuity 0 allmulti 0 minmtu 0 maxmtu 0 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 \n2: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN mode DEFAULT group default qlen 1000\\    link/sit 0.0.0.0 brd 0.0.0.0 promiscuity 0 allmulti 0 minmtu 1280 maxmtu 65555 \\    sit ip6ip remote any local any ttl 64 nopmtudisc addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 \n",
+      "stdout_sha256": "1c94b8ed3ebf50c50c4100a9d130e86bd28db838d9bc8df9d38c39713fd0310d",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_json": {
+      "exit_status": 0,
+      "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\"],\"mtu\":65536,\"qdisc\":\"noop\",\"operstate\":\"DOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"promiscuity\":0,\"allmulti\":0,\"min_mtu\":0,\"max_mtu\":0,\"inet6_addr_gen_mode\":\"eui64\",\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"tso_max_size\":524280,\"tso_max_segs\":65535,\"gro_max_size\":65536,\"gso_ipv4_max_size\":65536,\"gro_ipv4_max_size\":65536},{\"ifindex\":2,\"link\":null,\"ifname\":\"sit0\",\"flags\":[\"NOARP\"],\"mtu\":1480,\"qdisc\":\"noop\",\"operstate\":\"DOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"sit\",\"address\":\"0.0.0.0\",\"broadcast\":\"0.0.0.0\",\"promiscuity\":0,\"allmulti\":0,\"min_mtu\":1280,\"max_mtu\":65555,\"linkinfo\":{\"info_kind\":\"sit\",\"info_data\":{\"proto\":\"ip6ip\",\"remote\":\"any\",\"local\":\"any\",\"ttl\":64,\"pmtudisc\":false}},\"inet6_addr_gen_mode\":\"eui64\",\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"tso_max_size\":65536,\"tso_max_segs\":65535,\"gro_max_size\":65536,\"gso_ipv4_max_size\":65536,\"gro_ipv4_max_size\":65536}]\n",
+      "stdout_sha256": "6a775466cbc783b68d9a32b94c0809e83f2066e3e0bd78ca8239d744d177cc37",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link_oneline": {
+      "exit_status": 0,
+      "stdout": "1: lo: <LOOPBACK> mtu 65536 qdisc noop state DOWN mode DEFAULT group default qlen 1000\\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n2: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN mode DEFAULT group default qlen 1000\\    link/sit 0.0.0.0 brd 0.0.0.0\n",
+      "stdout_sha256": "5b9f7e5637e499a10db6ab5c77b7bbb8c64b1eeef90f02d0952326258cb2e58e",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "namespace_create": {
+      "exit_status": 0,
+      "stdout": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "namespace_delete": {
+      "exit_status": 0,
+      "stdout": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "namespace_present_after_cleanup": {
+      "exit_status": 0,
+      "stdout": "0\n",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "stderr": "\n",
+      "stderr_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "parent_ip_sha256": {
+      "exit_status": 0,
+      "stdout": "7a9edbb98da9b48f0186636d123690dea22db7a07b41b7a54d3a2530ad61c7c3  /usr/sbin/ip\n",
+      "stdout_sha256": "1e76e9b75742983c143c32384d4dd1bb4febe357baa5d98f7114dc19ebccfe18",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "parent_ip_target": {
+      "exit_status": 0,
+      "stdout": "/usr/sbin/ip\n",
+      "stdout_sha256": "987f0e56a6b7548cd060fee67620ba7b6d7c8130762f21b4514a14d272ac878b",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "parent_pid1_namespace": {
+      "exit_status": 0,
+      "stdout": "net:[4026531840]\n",
+      "stdout_sha256": "9b7acdfbf8b4c71726e4203a19967e4f65722edb6ba1a6203e9eaa4e7f097a7c",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "parent_self_namespace": {
+      "exit_status": 0,
+      "stdout": "net:[4026531840]\n",
+      "stdout_sha256": "9b7acdfbf8b4c71726e4203a19967e4f65722edb6ba1a6203e9eaa4e7f097a7c",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "proc_net_dev": {
+      "exit_status": 0,
+      "stdout": "Inter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n",
+      "stdout_sha256": "72aa0f93e15ebfcb4b667fe18bc69865b4d6bf0c0a918567808cddab49360aa5",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "routes_ipv4": {
+      "exit_status": 0,
+      "stdout": "[]\n",
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "routes_ipv6": {
+      "exit_status": 0,
+      "stdout": "[]\n",
+      "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "observation": {
+    "parent_netns": "net:[4026531840]",
+    "pid1_netns": "net:[4026531840]",
+    "child_netns": "net:[4026532238]",
+    "child_distinct_from_pid1": true,
+    "namespace_removed": true,
+    "ip_target": "/usr/sbin/ip",
+    "ip_sha256": "7a9edbb98da9b48f0186636d123690dea22db7a07b41b7a54d3a2530ad61c7c3",
+    "link_oneline_count": 2
+  },
+  "diagnostic_complete": true,
+  "inputs_unchanged": true,
+  "success": true
+}

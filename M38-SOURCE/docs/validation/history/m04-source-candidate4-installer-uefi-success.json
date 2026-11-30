@@ -1,0 +1,907 @@
+{
+  "iso_sha256": "7be3820cc22a9d0a646068b536c13d4994e4928f81c3d96dfc93546956ac754f",
+  "iso_file": "aegis-source-x86_64.iso",
+  "initramfs_sha256": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958",
+  "harness_sha256": "541b8d0eaaedf2a3bc7502890c78cf7370c9d08672c435dffe2ddf37761d3ddf",
+  "passed": 74,
+  "failure": null,
+  "input_sha256": {
+    "iso": "7be3820cc22a9d0a646068b536c13d4994e4928f81c3d96dfc93546956ac754f",
+    "initramfs": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958",
+    "harness": "541b8d0eaaedf2a3bc7502890c78cf7370c9d08672c435dffe2ddf37761d3ddf",
+    "vga_helpers": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "console_helpers": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+  },
+  "inputs_unchanged": true,
+  "failure_type": null,
+  "failure_phase": null,
+  "checks": [
+    {
+      "test": "Unattended installed appliance accepts the requested admin/aegis web login",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated installation API reports appliance observations",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API proves a writable ext4 block-device mount for controller state",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API distinguishes live_media boot under UEFI",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API exposes the committed exact-image disk payload identity",
+      "result": "PASS"
+    },
+    {
+      "test": "Installer progress reaches a structured complete phase",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk inventory reads real sysfs geometry without claiming unverified blankness",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator changes the shared password through authenticated HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Password change revokes the previous web session",
+      "result": "PASS"
+    },
+    {
+      "test": "Changed administrator password authenticates before the cold boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Saved administrator can configure persistent topology before disk-only reboot",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed appliance exposes current interface configuration",
+      "result": "PASS"
+    },
+    {
+      "test": "Persistent topology change stages through the authenticated network API",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable persistent topology is confirmed before its rollback deadline",
+      "result": "PASS"
+    },
+    {
+      "test": "Persistent topology change stages through the authenticated network API",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable persistent topology is confirmed before its rollback deadline",
+      "result": "PASS"
+    },
+    {
+      "test": "Persistent topology has no unconfirmed transaction after initial ISO installation",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel reconstructs the saved management bridge and address-free physical member after initial ISO installation",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel reconstructs the saved VLAN tag, parent and subnet after initial ISO installation",
+      "result": "PASS"
+    },
+    {
+      "test": "Saved management identity and enabled STP remain attached to the persistent bridge",
+      "result": "PASS"
+    },
+    {
+      "test": "Default ISO installs automatically to its single entirely blank disk",
+      "result": "PASS"
+    },
+    {
+      "test": "Nonzero raw data far beyond the partition table is preserved byte-for-byte",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk has a valid BIOS MBR signature",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a protective GPT MBR",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a GPT header",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed partition has a bounded nonempty extent",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk has a valid BIOS MBR signature",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a protective GPT MBR",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a GPT header",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed partition has a bounded nonempty extent",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed bootloader selects unattended disk boot and VGA console",
+      "result": "PASS"
+    },
+    {
+      "test": "Persistent state contains a committed installation record",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed boot payload identity matches the tested ISO initramfs",
+      "result": "PASS"
+    },
+    {
+      "test": "Automatic startup provisions administrator credentials and controller state on the installed disk",
+      "result": "PASS"
+    },
+    {
+      "test": "Cold boot does not restore the factory password after it was changed",
+      "result": "PASS"
+    },
+    {
+      "test": "Changed administrator password authenticates after a full disk-only boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated installation API reports appliance observations",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API proves a writable ext4 block-device mount for controller state",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API distinguishes installed_disk boot under UEFI",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk boot identifies its actual slot a command line",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API exposes the committed exact-image disk payload identity",
+      "result": "PASS"
+    },
+    {
+      "test": "Installer progress reaches a structured complete phase",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk inventory reads real sysfs geometry without claiming unverified blankness",
+      "result": "PASS"
+    },
+    {
+      "test": "Persistent topology has no unconfirmed transaction after installed_disk",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel reconstructs the saved management bridge and address-free physical member after installed_disk",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel reconstructs the saved VLAN tag, parent and subnet after installed_disk",
+      "result": "PASS"
+    },
+    {
+      "test": "Saved management identity and enabled STP remain attached to the persistent bridge",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk boots through UEFI without an attached ISO and reuses persistent state",
+      "result": "PASS"
+    },
+    {
+      "test": "Existing data disk remains unchanged after disk-only boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk has a valid BIOS MBR signature",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a protective GPT MBR",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed disk has a GPT header",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed partition has a bounded nonempty extent",
+      "result": "PASS"
+    },
+    {
+      "test": "Committed installation identity survives a full disk-only boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator credential hash survives a full disk-only reboot unchanged",
+      "result": "PASS"
+    },
+    {
+      "test": "Persisted controller configuration is present after disk-only reboot",
+      "result": "PASS"
+    },
+    {
+      "test": "All saved interface names, roles, addressing and management settings survive the full boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Cold boot does not restore the factory password after it was changed",
+      "result": "PASS"
+    },
+    {
+      "test": "Changed administrator password authenticates after same-version optical state reuse",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated installation API reports appliance observations",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API proves a writable ext4 block-device mount for controller state",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API distinguishes live_media boot under UEFI",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API exposes the committed exact-image disk payload identity",
+      "result": "PASS"
+    },
+    {
+      "test": "Installer progress reaches a structured complete phase",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk inventory reads real sysfs geometry without claiming unverified blankness",
+      "result": "PASS"
+    },
+    {
+      "test": "Persistent topology has no unconfirmed transaction after live_media",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel reconstructs the saved management bridge and address-free physical member after live_media",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel reconstructs the saved VLAN tag, parent and subnet after live_media",
+      "result": "PASS"
+    },
+    {
+      "test": "Saved management identity and enabled STP remain attached to the persistent bridge",
+      "result": "PASS"
+    },
+    {
+      "test": "Matching-release ISO reuses saved state and credentials instead of falling back to fresh RAM",
+      "result": "PASS"
+    },
+    {
+      "test": "Ambiguous existing state keeps the management endpoint closed on the DHCP address",
+      "result": "PASS"
+    },
+    {
+      "test": "Ambiguous existing state keeps the management endpoint closed on the fallback address",
+      "result": "PASS"
+    },
+    {
+      "test": "Ambiguous existing state does not reset administrator credentials or write either disk",
+      "result": "PASS"
+    },
+    {
+      "test": "Two blank disks cause no prompt and no disk writes",
+      "result": "PASS"
+    }
+  ],
+  "serial_device": false,
+  "startup_keyboard_input": false,
+  "keyboard_input": false,
+  "failure_console_diagnostics": false,
+  "disk_size_bytes": 536870912,
+  "diagnostic_only": false,
+  "qualification_complete": true,
+  "administrator_state_full_boot_checked": true,
+  "initial_credentials_checkpoint_checked": true,
+  "installation_api_checked": true,
+  "persistence_observations": [
+    {
+      "boot": {
+        "firmware": "uefi",
+        "running_slot": null,
+        "source": "live_media"
+      },
+      "state": {
+        "capacity": {
+          "available_bytes": 164916224,
+          "free_bytes": 178714624,
+          "total_bytes": 178959360
+        },
+        "device_identity_matches": true,
+        "filesystem": "ext4",
+        "mount_point": "/var/lib/aegis",
+        "mounted": true,
+        "options": [
+          "rw",
+          "nosuid",
+          "nodev",
+          "noexec",
+          "relatime"
+        ],
+        "persistent": true,
+        "read_only": false,
+        "source": "/dev/vda4",
+        "status": "persistent"
+      },
+      "installation": {
+        "boot": "grub-bios-uefi-ab-initramfs",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "complete": true,
+        "format": 2,
+        "initial_slot": "a",
+        "initramfs_sha256": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958"
+      },
+      "installer": {
+        "blank_disks": 1,
+        "checked_at": 1795567772,
+        "device": "/dev/vda",
+        "eligible_disks": 2,
+        "message": "Installation complete. Persistent state is active; the next boot can run from disk without the ISO.",
+        "phase": "complete",
+        "progress_percent": 100,
+        "status": "installed"
+      },
+      "disks": [
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vda",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vda",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        },
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vdb",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vdb",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        }
+      ]
+    },
+    {
+      "boot": {
+        "firmware": "uefi",
+        "running_slot": "a",
+        "source": "installed_disk"
+      },
+      "state": {
+        "capacity": {
+          "available_bytes": 164897792,
+          "free_bytes": 178696192,
+          "total_bytes": 178959360
+        },
+        "device_identity_matches": true,
+        "filesystem": "ext4",
+        "mount_point": "/var/lib/aegis",
+        "mounted": true,
+        "options": [
+          "rw",
+          "nosuid",
+          "nodev",
+          "noexec",
+          "relatime"
+        ],
+        "persistent": true,
+        "read_only": false,
+        "source": "/dev/vda4",
+        "status": "persistent"
+      },
+      "installation": {
+        "boot": "grub-bios-uefi-ab-initramfs",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "complete": true,
+        "format": 2,
+        "initial_slot": "a",
+        "initramfs_sha256": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958"
+      },
+      "installer": {
+        "blank_disks": 0,
+        "checked_at": 1795567849,
+        "device": "/dev/vda4",
+        "eligible_disks": 0,
+        "message": "Existing AEGIS installation reused; no disk was reformatted.",
+        "phase": "complete",
+        "progress_percent": 100,
+        "status": "existing"
+      },
+      "disks": [
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vda",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vda",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        },
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vdb",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vdb",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        }
+      ]
+    },
+    {
+      "boot": {
+        "firmware": "uefi",
+        "running_slot": null,
+        "source": "live_media"
+      },
+      "state": {
+        "capacity": {
+          "available_bytes": 164897792,
+          "free_bytes": 178696192,
+          "total_bytes": 178959360
+        },
+        "device_identity_matches": true,
+        "filesystem": "ext4",
+        "mount_point": "/var/lib/aegis",
+        "mounted": true,
+        "options": [
+          "rw",
+          "nosuid",
+          "nodev",
+          "noexec",
+          "relatime"
+        ],
+        "persistent": true,
+        "read_only": false,
+        "source": "/dev/vda4",
+        "status": "persistent"
+      },
+      "installation": {
+        "boot": "grub-bios-uefi-ab-initramfs",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "complete": true,
+        "format": 2,
+        "initial_slot": "a",
+        "initramfs_sha256": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958"
+      },
+      "installer": {
+        "blank_disks": 0,
+        "checked_at": 1795567887,
+        "device": "/dev/vda4",
+        "eligible_disks": 0,
+        "message": "Existing AEGIS installation reused; no disk was reformatted.",
+        "phase": "complete",
+        "progress_percent": 100,
+        "status": "existing"
+      },
+      "disks": [
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vda",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vda",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        },
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vdb",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vdb",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        }
+      ]
+    }
+  ],
+  "credential_observations": [
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "phase": "ISO startup: Installation complete.",
+      "credential_kind": "factory",
+      "http_status": 200,
+      "elapsed_seconds": 1.661,
+      "administrator_username": true,
+      "default_password": true,
+      "error": "",
+      "authorization_present": false
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/password",
+      "method": "POST",
+      "phase": "ISO startup: Installation complete.",
+      "credential_kind": null,
+      "http_status": 200,
+      "elapsed_seconds": 3.892,
+      "administrator_username": false,
+      "shared_console_password": true,
+      "changed": true,
+      "audit_recorded": true,
+      "error": "",
+      "authorization_present": true,
+      "checkpoint": "initial_shared_password_change",
+      "visible_local_login_reached_before_api": true
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/status",
+      "method": "GET",
+      "phase": "ISO startup: Installation complete.",
+      "credential_kind": null,
+      "http_status": 401,
+      "elapsed_seconds": 0.041,
+      "administrator_username": false,
+      "error": "Administrator authentication required",
+      "authorization_present": true
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "phase": "ISO startup: Installation complete.",
+      "credential_kind": "changed",
+      "http_status": 200,
+      "elapsed_seconds": 1.644,
+      "administrator_username": true,
+      "default_password": false,
+      "error": "",
+      "authorization_present": false
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "phase": "ISO startup: Installation complete.",
+      "credential_kind": "changed",
+      "http_status": 200,
+      "elapsed_seconds": 1.876,
+      "administrator_username": true,
+      "default_password": false,
+      "error": "",
+      "authorization_present": false
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "phase": "ISO startup: Installation complete.",
+      "credential_kind": "changed",
+      "http_status": 200,
+      "elapsed_seconds": 1.645,
+      "administrator_username": true,
+      "default_password": false,
+      "error": "",
+      "authorization_present": false
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "phase": "ISO startup: Installation complete.",
+      "credential_kind": "changed",
+      "http_status": 200,
+      "elapsed_seconds": 2.222,
+      "administrator_username": true,
+      "default_password": false,
+      "error": "",
+      "authorization_present": false
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "phase": "disk startup: Existing AEGIS installation reused",
+      "credential_kind": "factory",
+      "http_status": 401,
+      "elapsed_seconds": 1.445,
+      "administrator_username": false,
+      "error": "Invalid administrator credentials",
+      "authorization_present": false
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "phase": "disk startup: Existing AEGIS installation reused",
+      "credential_kind": "changed",
+      "http_status": 200,
+      "elapsed_seconds": 1.961,
+      "administrator_username": true,
+      "default_password": false,
+      "error": "",
+      "authorization_present": false
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "phase": "ISO startup: Existing AEGIS installation reused",
+      "credential_kind": "factory",
+      "http_status": 401,
+      "elapsed_seconds": 1.444,
+      "administrator_username": false,
+      "error": "Invalid administrator credentials",
+      "authorization_present": false
+    },
+    {
+      "operation": "credential_http",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "phase": "ISO startup: Existing AEGIS installation reused",
+      "credential_kind": "changed",
+      "http_status": 200,
+      "elapsed_seconds": 2.12,
+      "administrator_username": true,
+      "default_password": false,
+      "error": "",
+      "authorization_present": false
+    }
+  ],
+  "credential_failure_console_observations": {},
+  "topology_full_boot_checked": true,
+  "topology_observations": [
+    {
+      "boot_source": "initial ISO installation",
+      "inventory": [
+        {
+          "addresses": [],
+          "carrier": true,
+          "device_path": "/sys/devices/pci0000:00/0000:00:03.0/virtio1",
+          "id": "52:54:00:12:34:02",
+          "ifindex": 3,
+          "kind": "ethernet",
+          "mac": "52:54:00:12:34:02",
+          "master": "br-persist",
+          "mtu": 1500,
+          "name": "lan0",
+          "operstate": "up",
+          "parent": null,
+          "vlan_id": null
+        },
+        {
+          "addresses": [
+            "192.168.0.240/24"
+          ],
+          "carrier": true,
+          "device_path": "~aegis-logical",
+          "id": "bridge-persist",
+          "ifindex": 5,
+          "kind": "bridge",
+          "mac": "02:62:52:bf:6b:09",
+          "master": null,
+          "mtu": 1500,
+          "name": "br-persist",
+          "operstate": "up",
+          "parent": null,
+          "vlan_id": null
+        },
+        {
+          "addresses": [
+            "192.168.37.1/24"
+          ],
+          "carrier": true,
+          "device_path": "~aegis-logical",
+          "id": "vlan-persist",
+          "ifindex": 6,
+          "kind": "vlan",
+          "mac": "02:34:a4:c2:8f:30",
+          "master": null,
+          "mtu": 1500,
+          "name": "vlan37",
+          "operstate": "up",
+          "parent": "br-persist",
+          "vlan_id": 37
+        }
+      ],
+      "management": {
+        "allow_wan": false,
+        "allowed_networks": [
+          "0.0.0.0/0",
+          "::/0"
+        ],
+        "https_port": 8443,
+        "interfaces": [
+          "bridge-persist"
+        ]
+      }
+    },
+    {
+      "boot_source": "installed_disk",
+      "inventory": [
+        {
+          "addresses": [],
+          "carrier": true,
+          "device_path": "/sys/devices/pci0000:00/0000:00:03.0/virtio1",
+          "id": "52:54:00:12:34:02",
+          "ifindex": 3,
+          "kind": "ethernet",
+          "mac": "52:54:00:12:34:02",
+          "master": "br-persist",
+          "mtu": 1500,
+          "name": "lan0",
+          "operstate": "up",
+          "parent": null,
+          "vlan_id": null
+        },
+        {
+          "addresses": [
+            "192.168.0.240/24"
+          ],
+          "carrier": true,
+          "device_path": "~aegis-logical",
+          "id": "bridge-persist",
+          "ifindex": 5,
+          "kind": "bridge",
+          "mac": "02:62:52:bf:6b:09",
+          "master": null,
+          "mtu": 1500,
+          "name": "br-persist",
+          "operstate": "up",
+          "parent": null,
+          "vlan_id": null
+        },
+        {
+          "addresses": [
+            "192.168.37.1/24"
+          ],
+          "carrier": true,
+          "device_path": "~aegis-logical",
+          "id": "vlan-persist",
+          "ifindex": 6,
+          "kind": "vlan",
+          "mac": "02:34:a4:c2:8f:30",
+          "master": null,
+          "mtu": 1500,
+          "name": "vlan37",
+          "operstate": "up",
+          "parent": "br-persist",
+          "vlan_id": 37
+        }
+      ],
+      "management": {
+        "allow_wan": false,
+        "allowed_networks": [
+          "0.0.0.0/0",
+          "::/0"
+        ],
+        "https_port": 8443,
+        "interfaces": [
+          "bridge-persist"
+        ]
+      }
+    },
+    {
+      "boot_source": "live_media",
+      "inventory": [
+        {
+          "addresses": [],
+          "carrier": true,
+          "device_path": "/sys/devices/pci0000:00/0000:00:03.0/virtio1",
+          "id": "52:54:00:12:34:02",
+          "ifindex": 3,
+          "kind": "ethernet",
+          "mac": "52:54:00:12:34:02",
+          "master": "br-persist",
+          "mtu": 1500,
+          "name": "lan0",
+          "operstate": "up",
+          "parent": null,
+          "vlan_id": null
+        },
+        {
+          "addresses": [
+            "192.168.0.240/24"
+          ],
+          "carrier": true,
+          "device_path": "~aegis-logical",
+          "id": "bridge-persist",
+          "ifindex": 5,
+          "kind": "bridge",
+          "mac": "02:62:52:bf:6b:09",
+          "master": null,
+          "mtu": 1500,
+          "name": "br-persist",
+          "operstate": "up",
+          "parent": null,
+          "vlan_id": null
+        },
+        {
+          "addresses": [
+            "192.168.37.1/24"
+          ],
+          "carrier": true,
+          "device_path": "~aegis-logical",
+          "id": "vlan-persist",
+          "ifindex": 6,
+          "kind": "vlan",
+          "mac": "02:34:a4:c2:8f:30",
+          "master": null,
+          "mtu": 1500,
+          "name": "vlan37",
+          "operstate": "up",
+          "parent": "br-persist",
+          "vlan_id": 37
+        }
+      ],
+      "management": {
+        "allow_wan": false,
+        "allowed_networks": [
+          "0.0.0.0/0",
+          "::/0"
+        ],
+        "https_port": 8443,
+        "interfaces": [
+          "bridge-persist"
+        ]
+      }
+    }
+  ],
+  "topology_stage_failure_observations": [],
+  "legacy_iso_sha256": null,
+  "legacy_storage_preservation_checked": false,
+  "legacy_media_observations": [],
+  "firmware": "uefi",
+  "emulator": {
+    "accelerator": "tcg",
+    "virtual_cpus": 1,
+    "thread_mode": "single",
+    "cpu_model": "max",
+    "memory_mib": 768
+  },
+  "scope": "UEFI appliance; disposable QEMU virtio disks only; no host device or mount",
+  "temporary_disks_and_screenshots_removed": true,
+  "journal_replayed_on_private_inspection_copy": true
+}

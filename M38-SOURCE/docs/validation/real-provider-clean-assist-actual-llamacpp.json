@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "diagnostic_mode": "isolated_assist_only",
+  "generated_at": "2026-11-24T09:06:00Z",
+  "controller_sha256": "fa3a128f96769b63a447135f51cbb43d1083609c21a79aff6728f7c80a7cc1be",
+  "passed": 8,
+  "failed": 1,
+  "failure": "1 actual model scenarios did not produce an accepted bounded proposal",
+  "checks": [
+    {
+      "test": "Controller starts in lab mode without host firewall enforcement",
+      "result": "PASS"
+    },
+    {
+      "test": "actual-llamacpp: existing adapter accepts explicit real-server configuration",
+      "result": "PASS"
+    },
+    {
+      "test": "actual-llamacpp: synthetic Assist policy is staged in isolated lab state",
+      "result": "PASS"
+    },
+    {
+      "test": "actual-llamacpp: operator confirms review-only Assist mode",
+      "result": "PASS"
+    },
+    {
+      "test": "actual-llamacpp/Assist: two matching severe synthetic records are accepted",
+      "result": "PASS"
+    },
+    {
+      "test": "actual-llamacpp/Assist: analysis preserves review-only authority and policy",
+      "result": "PASS"
+    },
+    {
+      "test": "actual-llamacpp/Assist: actual model produces a policy-eligible proposal for operator review",
+      "result": "FAIL"
+    },
+    {
+      "test": "actual-llamacpp: isolated lab returns to Observe",
+      "result": "PASS"
+    },
+    {
+      "test": "actual-llamacpp: Observe restoration is confirmed",
+      "result": "PASS"
+    }
+  ],
+  "observations": [
+    {
+      "provider": "actual-llamacpp",
+      "kind": "openai_compatible",
+      "model": "aegis-pilot-qwen15",
+      "endpoint": "https://127.0.0.1:18892/v1",
+      "scenario": "assist_corroborated_alerts",
+      "elapsed_seconds": 23.944,
+      "http_status": 422,
+      "decision_status": "abstained",
+      "explanation": null,
+      "proposal": null,
+      "real_server": true,
+      "synthetic_evidence": true,
+      "quality_score": null,
+      "error": "provider abstained; no action proposed"
+    }
+  ],
+  "scope": "Actual explicitly configured inference endpoints; isolated lab controller with Observe and explicitly confirmed review-only Assist scenarios; synthetic evidence; no live firewall mutation",
+  "limitations": [
+    "Compatibility and authority-boundary checks, not production detection quality or false-positive rates. Each scenario is explicitly synthetic; evidence accumulates within this isolated evaluation.",
+    "No cloud-account qualification unless an authenticated actual cloud endpoint was explicitly provided.",
+    "Firewall packet enforcement is separately validated in disposable guest networks."
+  ]
+}

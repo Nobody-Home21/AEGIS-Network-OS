@@ -1,0 +1,94 @@
+This is Suricata version 8.0.7 RELEASE
+Features: NFQ PCAP_SET_BUFF AF_PACKET HAVE_PACKET_FANOUT LIBCAP_NG HAVE_HTP_URI_NORMALIZE_HOOK PCRE_JIT HAVE_NSS HTTP2_DECOMPRESSION HAVE_LUA HAVE_JA3 HAVE_JA4 HAVE_LIBJANSSON TLS TLS_C11 RUST POPCNT64 
+SIMD support: SSE_2 
+Atomic intrinsics: 1 2 4 8 byte(s)
+64-bits, Little-endian architecture
+GCC version 15.3.0, C version 201112
+compiled with _FORTIFY_SOURCE=1
+L1 cache line size (CLS)=64
+thread local storage method: _Thread_local
+compiled with LibHTP v8.0.7
+
+Suricata Configuration:
+  AF_PACKET support:                       yes
+  AF_XDP support:                          no
+  DPDK support:                            no
+  eBPF support:                            no
+  XDP support:                             no
+  PF_RING support:                         no
+  NFQueue support:                         yes
+  NFLOG support:                           yes
+  IPFW support:                            no
+  Netmap support:                          no 
+  DAG enabled:                             no
+  Napatech enabled:                        no
+  WinDivert enabled:                       no
+  Npcap support:                           
+
+  Unix socket enabled:                     yes
+  Detection enabled:                       yes
+
+  Libmagic support:                        no
+  libjansson support:                      yes
+  hiredis support:                         no
+  hiredis async with libevent:             no
+  PCRE jit:                                yes
+  GeoIP2 support:                          no
+  JA3 support:                             yes
+  JA4 support:                             yes
+  Hyperscan support:                       no
+  Hwloc support:                           no
+  Libnet support:                          no
+  liblz4 support:                          no
+  Landlock support:                        yes
+  Systemd support:                         yes
+
+  Rust strict mode:                        no
+  Rust compiler path:                      <BUILDROOT_OUTPUT>/host/bin/rustc
+  Rust compiler version:                   rustc 1.97.1 (8bab26f4f 2026-07-14)
+  Cargo path:                              <BUILDROOT_OUTPUT>/host/bin/cargo
+  Cargo version:                           cargo 1.97.1 (c980f4866 2026-06-30)
+
+  Python support:                          no
+  Python path:                             not set
+  Install suricatactl:                     requires python
+  Install suricatasc:                      requires python
+  Install suricata-update:                 no, not bundled
+
+  Profiling enabled:                       no
+  Profiling locks enabled:                 no
+  Profiling rules enabled:                 no
+
+  Plugin support (experimental):           yes
+  DPDK Bond PMD:                           no
+
+Plugins:
+  nDPI:                                    no
+
+Development settings:
+  Coccinelle / spatch:                     no
+  Unit tests enabled:                      no
+  Debug output enabled:                    no
+  Debug validation enabled:                no
+  QA-simulation enabled:                   no
+  Fuzz targets enabled:                    no
+
+Generic build parameters:
+  Installation prefix:                     /usr
+  Configuration directory:                 /etc/suricata/
+  Log directory:                           /var/log/suricata/
+
+  --prefix                                 /usr
+  --sysconfdir                             /etc
+  --localstatedir                          /var
+  --datarootdir                            /usr/share
+
+  Host:                                    x86_64-buildroot-linux-gnu
+  Compiler:                                <BUILDROOT_OUTPUT>/host/bin/x86_64-buildroot-linux-gnu-gcc (exec name) / gcc (real)
+  GCC Protect enabled:                     no
+  GCC march native enabled:                no
+  GCC Profile enabled:                     no
+  Position Independent Executable enabled: no
+  CFLAGS                                   -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64  -O2 -g0 -D_FORTIFY_SOURCE=1 -fPIC -DOS_LINUX -std=c11
+  PCAP_CFLAGS                              
+  SECCFLAGS                                

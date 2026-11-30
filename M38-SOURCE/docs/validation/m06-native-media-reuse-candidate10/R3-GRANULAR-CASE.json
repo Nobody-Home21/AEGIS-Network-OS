@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "R3 diagnostic-only slow-origin change does not alter the old batch exact granular mark-copy case or its native/path helpers",
+  "original_media_reuse_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-reuse-candidate10/RESULTS.json",
+    "bytes": 29596,
+    "sha256": "c092e10ba5f957a5814a1498fcd78036c4485ee80deec25057eb0f65963484b2"
+  },
+  "r3_build_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-slow-fixture-r3/BUILD.json",
+    "bytes": 3433,
+    "sha256": "cd326048c8663254cbde82f77986eef2b9829bdf978789a8c08b51ac77ca3ec5"
+  },
+  "original_native_utm_source_sha256": "d96423b5a382138bf9d1d211ad4aba2abb8e17a0a0f62103187c53ad1a06a2cf",
+  "r3_native_utm_source_sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312",
+  "unchanged_selected_case_and_helpers": [
+    {
+      "function": "fn guest_granular_mark_copy_gate()",
+      "bytes": 4143,
+      "sha256": "7cad35d40f50896a003761ad647773c80544189a3cad494f0b6a6e5eb8ec522a",
+      "unchanged": true
+    },
+    {
+      "function": "fn native(",
+      "bytes": 193,
+      "sha256": "6490a19b9ec9d610ef820a6a7f644f16653c40fb2bb29abba2be82daae8b4569",
+      "unchanged": true
+    },
+    {
+      "function": "fn path(",
+      "bytes": 54,
+      "sha256": "29cbfedf59ffa30748e12fda385d3c6fe01d67eb71225b5277b0f22fceb69b1b",
+      "unchanged": true
+    }
+  ],
+  "production_inputs_unchanged": 46,
+  "batch_medium_unchanged": true,
+  "native_result": "PENDING",
+  "full_utm_r3_native_result": "PENDING"
+}

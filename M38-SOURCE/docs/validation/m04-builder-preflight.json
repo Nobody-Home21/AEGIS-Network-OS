@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "operation": "candidate4 explicit network monitor overlay preflight",
+  "builder_sha256": "8dea125a163ed2f32008cd46be68b7903e9c2758c58966690090bad5465b1f86",
+  "tests_sha256": "20d8aad994c117bcf1f59a5b24d20f6789849a217a5ad45870824f7b557f472e",
+  "offline_tests_passed": 10,
+  "test_output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nOK\n",
+  "profiles": [
+    {
+      "profile": "engineering",
+      "base_initramfs_sha256": "680609f880ff64e6f05aee2c750948f44e79e829d20993643f7cd29c7d1b827d",
+      "monitor_path": "usr/sbin/aegis-network-monitor",
+      "monitor_base_sha256": "bb3dec3a4e277f9ed4644019690c63555261188420c8839f1c52eb919a391af0",
+      "monitor_regular_root_owned_mode": "100755",
+      "retained_busybox_path": "bin/busybox",
+      "retained_busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+      "retained_busybox_original_mode": "100755",
+      "busybox_bytes_and_mode_changed": false
+    },
+    {
+      "profile": "source",
+      "base_initramfs_sha256": "860a3d6e207d231712aa7793cc07ffafe895c823978c09372404f855de2e6598",
+      "monitor_path": "usr/sbin/aegis-network-monitor",
+      "monitor_base_sha256": "bb3dec3a4e277f9ed4644019690c63555261188420c8839f1c52eb919a391af0",
+      "monitor_regular_root_owned_mode": "100755",
+      "retained_busybox_path": "usr/bin/busybox",
+      "retained_busybox_sha256": "6865dcd04588dd9798c07dd02341137660da005d764a9151f45816048bfa081f",
+      "retained_busybox_original_mode": "104755",
+      "busybox_bytes_and_mode_changed": false
+    }
+  ],
+  "all_passed": true,
+  "images_constructed": false,
+  "runtime_applet_execution_claimed": false
+}

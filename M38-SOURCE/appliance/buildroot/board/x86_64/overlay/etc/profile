@@ -1,0 +1,19 @@
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+# BusyBox may atomically replace its history target when saving or trimming.
+# An empty value explicitly disables disk history without touching /dev/null.
+export HISTFILE=""
+umask 077
+# BusyBox ash can prefer its internal applets over PATH. Dispatch these
+# interactive appliance commands explicitly so password changes persist and
+# network inspection uses the same iproute2 implementation as boot setup.
+passwd() { /usr/sbin/passwd "$@"; }
+if [ -x /usr/sbin/ip ]; then
+    ip() { /usr/sbin/ip "$@"; }
+else
+    ip() { /sbin/ip "$@"; }
+fi
+if [ "$(id -u)" = 0 ] && [ -t 0 ]; then
+    /usr/sbin/aegis-console-info
+    PS1='aegis# '
+    export PS1
+fi

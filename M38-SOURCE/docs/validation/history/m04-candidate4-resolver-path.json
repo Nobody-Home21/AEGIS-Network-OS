@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "topic": "Shared appliance and LAN DNS resolver path in candidate4",
+  "conclusion": "The appliance uses local dnsmasq for normal DNS-based system lookup and LAN DNS service. Disabling the shared DNS function removes that normal system DNS path. The source archive missing resolver-file target is compatible with the documented glibc local-nameserver default and does not establish a defect.",
+  "product_changed": false,
+  "guest_executed_for_this_inventory": false,
+  "dns_disable_system_lookup_execution_tested": false,
+  "profiles": {
+    "engineering": {
+      "iso_sha256": "5f4e9edef89eb74d1a693110df8b2f7e2de2df30054ba6e17244fde0dc9a12c2",
+      "initramfs_path": ".validation/m04-engineering-candidate4/aegis-validation-initramfs.cpio.gz",
+      "initramfs_sha256": "54cc6d06c568fcbe104627a0c88be45cb935c992151cac013941ef10980ce7b0",
+      "dnsmasq_sha256": "55550c2547fd5d3508519d817a7ef623c2075edc8840aa77567703dffa7dd788",
+      "inspection": "Read-only streamed gzip/newc inventory; no guest execution",
+      "entries": {
+        "/etc/hosts": {
+          "kind": "regular",
+          "bytes": 40,
+          "sha256": "c52013b5154c7809d66f22f338d7ac93dca4709a0ba9a939dbdc249338b9bc3f"
+        },
+        "/etc/nsswitch.conf": {
+          "kind": "regular",
+          "bytes": 44,
+          "sha256": "bbeaddff3046223d98650f029848767e5fe3ca481c8ed2786a1fa2f7af799752",
+          "hosts_order": "files dns"
+        },
+        "/etc/resolv.conf": {
+          "kind": "regular",
+          "bytes": 21,
+          "sha256": "388b5f50173389e3c7648e1c2180883dd1c27ae7739f7b9f9de82b293f3a3b6f",
+          "contents_or_link_target": "nameserver 127.0.0.1\n"
+        }
+      },
+      "absent_entries": [
+        "/run/resolv.conf"
+      ]
+    },
+    "source": {
+      "iso_sha256": "7be3820cc22a9d0a646068b536c13d4994e4928f81c3d96dfc93546956ac754f",
+      "initramfs_path": ".validation/m04-source-candidate4/initramfs.gz",
+      "initramfs_sha256": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958",
+      "dnsmasq_sha256": "32d7dfa31d862464603f4303e7019335936caf904107ed66f296be471fd6ed74",
+      "inspection": "Read-only streamed gzip/newc inventory; no guest execution",
+      "entries": {
+        "/etc/hosts": {
+          "kind": "regular",
+          "bytes": 36,
+          "sha256": "38ee37b08ff02c9bfc7b2f078982603b0e284ec684b5298b00c1632d94718056"
+        },
+        "/etc/nsswitch.conf": {
+          "kind": "regular",
+          "bytes": 230,
+          "sha256": "d18b9b4b6e92883f160b547494980ffd0f9322778b1e73df42ae702859bfbd43",
+          "hosts_order": "files dns"
+        },
+        "/etc/resolv.conf": {
+          "kind": "symlink",
+          "bytes": 18,
+          "sha256": "e1d8a960670bb59215e7c04b20dabdfcd48b0fdaa019ae143a26dbbecb0fef59",
+          "contents_or_link_target": "../run/resolv.conf"
+        }
+      },
+      "absent_entries": [
+        "/run/resolv.conf"
+      ]
+    }
+  },
+  "source_review": {
+    "source_sha256": {
+      "src/policy.rs": "ec682ae3fd1ef572fe21b60c4a04d57567e38db8523c786c0b3943c2a6ce658a",
+      "src/network.rs": "fc6387369b3c5c4dca13a5123fe40b0c90ce0c85992f4a2f919912fd142b9237",
+      "src/runtime.rs": "ce463d64294db39b3e5ce046a5377bc7a398740eda3c081cd1a198cb0e001fb7",
+      "appliance/validation/build-initramfs.py": "8061522e069db7a0500b7f72ad42a7eff4a774f1087bf82f187cbae6c24162c3",
+      "appliance/buildroot/configs/aegis_x86_64_defconfig": "f61bb05dc9ce2c118b7e3ab32d1bcf9074ca3c0ffdee5bbe91bf939ab0de9ae6",
+      "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis": "e95d7485286b2b6e792bef5f6a2abb39471cb6a41275415a6b2f8621a952b33a",
+      "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-dhcp": "6b7aace011a70d18dc62bf5b41077fee847305e111a99d4010f8c84b8508f976",
+      "appliance/buildroot/board/x86_64/overlay/usr/share/udhcpc/default.script": "cb71453966f6e274f5f441b12a1b945fdd85befae2e9bd8b9071aa3559555ea0",
+      "tests/policy-fixtures/default-dnsmasq.conf": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5"
+    },
+    "engineering_resolver_writer": "build-initramfs.py creates the regular /etc/resolv.conf with nameserver 127.0.0.1.",
+    "source_libc": "aegis_x86_64_defconfig selects BR2_TOOLCHAIN_BUILDROOT_GLIBC=y.",
+    "writer_search_scope": "Current appliance/ and src/ text; shipped init, network configuration, DHCP hook and AEGIS network script paths. No AEGIS runtime writer of /etc/resolv.conf or /run/resolv.conf was found.",
+    "dhcp_hook": "Validated DNS offers are recorded in /run/aegis/leases/<interface>.json; the hook does not update the system resolver file.",
+    "upstream_selection": "effective_policy uses validated DHCP offers when upstream_mode is dhcp, prioritizing WAN then LAN observations. Configured fallback/manual upstreams are supported.",
+    "compiler": "compile_dnsmasq emits no-resolv and explicit server= upstreams. Normal interface= selectors also include loopback under documented dnsmasq semantics. dns.enabled=false emits port=0.",
+    "launcher": "S40 uses the generated dnsmasq configuration; DHCP can keep the daemon active with DNS port zero. No separate system DNS-client resolver service is configured."
+  },
+  "documented_behavior_and_inference": {
+    "dnsmasq": {
+      "primary_manual_url": "https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html",
+      "installed_manual": "usr/share/man/man8/dnsmasq.8.gz in the pinned engineering tool root",
+      "installed_manual_gzip_sha256": "8e01c79cb2955098f3256c9a328705bf8ccfa2db1bcd648d8658c6ef6c1b975b",
+      "installed_manual_text_sha256": "de9a7c398cd2425263b99ff0f2c95be7bc2f6ab6067a730a707761e0ce9beba4",
+      "sections": [
+        "--interface",
+        "--port",
+        "--no-resolv"
+      ],
+      "behavior": "The interface option automatically includes loopback. Port zero disables the DNS function, leaving applicable DHCP/TFTP functions available."
+    },
+    "glibc_resolver": {
+      "primary_manual_url": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html",
+      "section": "DESCRIPTION, absent configuration file and nameserver defaults",
+      "behavior": "When the resolver file is absent, the C-library resolver uses a nameserver on the local machine.",
+      "classification": "Documentation plus exact source-image libc selection; not a new source guest observation."
+    },
+    "inference": "Both profile paths normally lead to local dnsmasq. Disabling the shared DNS function removes normal DNS hostname lookup, without disabling hosts-file resolution or use of literal IP addresses. Existing connections and application caches are outside this finding.",
+    "intent": "Implementation coupling is established; no assertion is made about the original author's design intent."
+  },
+  "historical_engineering_execution": {
+    "classification": "Preserved candidate3 engineering diagnostic, predating candidate4; not a new candidate4 or source-profile check.",
+    "report_sha256": "eed735300fcf55dbff4fe0971edff43d65072ee6b8358a718feab5ff88be2c21",
+    "baseline_summary_sha256": "e9bfacd43398b670b34e0e4a6230e91ef86aecebc531bef3d87f0f1c2402135f",
+    "retained_sanitized_baseline_sha256": "d4ce060c1a23d11a2fcff6c34667b38d20e08628111d0b1b79cbe91d6ae92f14",
+    "input_iso_sha256": "8a0f6585afef5883c3cbe8d92666c842e69a4dec5bce9907c958238c7def2f62",
+    "input_controller_sha256": "0ea4b9e928ff0bf22f5b64bcc0b3580c497835902df5d0733e4be4b94636d6e1",
+    "input_private_harness_sha256": "22cf1b11b7404b25c7dcd67beb3418f35b2fab1fffeec9940355b95f4e71744e",
+    "configured_dns_listener_interfaces": [
+      "lan0"
+    ],
+    "queries": [
+      {
+        "transport": "udp",
+        "server": "127.0.0.1",
+        "exit": 0
+      },
+      {
+        "transport": "udp",
+        "server": "192.168.77.10",
+        "exit": 0
+      }
+    ],
+    "scope": "Explicit-server native DNS query success establishes a working engineering loopback listener with LAN-only interface selection. It does not exercise ordinary libc hostname lookup or DNS-disabled behavior.",
+    "raw_packet_capture_or_token_bearing_snapshot_copied": false
+  },
+  "prepared_source_native_observation": {
+    "status": "Prepared; not executed in this record",
+    "harness_path": "appliance/validation/services-topology-check.py",
+    "harness_sha256": "bd3e225e80a21f90b6d68c4ba0a1d66e05015ac42f4023a854ca882fd3c74619",
+    "previous_engineering_harness_sha256": "2982815003eb41ed2a9cf66303cccd97c4911bbdf08e33fac309e88fea995b8d",
+    "engineering_prior_checks_retroactively_changed": false,
+    "selection": "Only <policy.hostname>.<policy.dns.local_domain> uniquely mapped to the managed LAN address is eligible. Otherwise record omission without executing a lookup.",
+    "console_guards": [
+      "The exact source-product BusyBox hash matches the reviewed profile",
+      "The generated FQDN is absent from /etc/hosts",
+      "The expected LAN address is currently assigned to the selected interface"
+    ],
+    "operation": "Shipped /bin/busybox ping performs one ordinary hostname lookup and one echo request to the appliance-owned address, under the existing diagnostic BusyBox timeout wrapper.",
+    "command_deadline_seconds": 8,
+    "console_observation_deadline_seconds": 25,
+    "resolver_files_changed": false,
+    "service_settings_changed": false,
+    "external_destination": false,
+    "pass_condition": "Process exit zero and the resolved IPv4 address equals the verified appliance LAN address."
+  },
+  "limitations": [
+    "No fresh guest or API request is part of this inventory",
+    "No DNS-disabled system resolver execution was performed",
+    "The historical engineering UDP probe supplied its DNS-server address explicitly",
+    "A pending source-native observation is not recorded as passed"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "f9b4e518280f001218f1ede9e2667f842582b263e8348864f781f6bf012dbc57",
+    "diagnostic_iso": "3c58f29831a2b6e648582c5e1ef3a274fef6d94279d0aeca54956543dc5d17f9",
+    "harness": "4c3770d4a645da66956861e388cfaaba10f5bc5f0e37720e013257944737b514"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 2048,
+  "fixture_script": "granular-check.sh",
+  "network_mode": "no virtual network interfaces",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06",
+    "root": "0daa38d0281ab122003d044e6b64d6ad7e2e9191056bf2f88e2b507c737e87d0"
+  },
+  "outcome": {
+    "exit": "1",
+    "bytes": "134",
+    "digest": "74c26c6c11da3f641b9889a8d0fc9118fc5714dcccd487c424d0aed95d25b166"
+  },
+  "guest_log_sha256": "74c26c6c11da3f641b9889a8d0fc9118fc5714dcccd487c424d0aed95d25b166",
+  "guest_log": "granular-run1.guest.log",
+  "inputs_unchanged": true,
+  "failure": "Native diagnostic failed or an input changed",
+  "console_diagnostic": "F298Nn\") &\n\n[REDACTED CONSOLE CREDENTIAL]t\n\nAEGIS_NATIVE_DONE_3c58f298\n\nprintf \u201cAEGIS_ORIGIN_BEGIN_#s\\n\u2019 741df\u00a3523: printf \u2018\u2019exit=\": cat srun-[REDACTED CONSOLE CREDENTIAL]\n\n-native.exit: printf \u2019:bytes=\": we -c </run/[REDACTED CONSOLE CREDENTIAL]-native.log: printf \u2019:digest=\":\nshaZ56sum /run/[REDACTED CONSOLE CREDENTIAL]-native.log | cut -d \u2019 * -f 1: printf \u2019:\u2019: printf \u2019SnAEGIS_\n\nORIGIN_END_%s\\n\u2019 741df\u00a3523\n\nAEGIS_ORIGIN_BEGIN_?741df\u00a3523\n\nexit=1\n\n bytes=134\nidigest=?4c26c6ciidasf641b98e8IabdOfcI9118f co? 14dcccd487c424dOaed95d25b166\n\nAEGIS_ORIGIN_END_741df\u00a3523\n\nCi]+ Done (vbinesh /\u00a2run/[REDACTED CONSOLE CREDENTIAL]\u2014native-f ixture-granular\u2014che\n\nck.sh 1>/run/[REDACTED CONSOLE CREDENTIAL]-native.log 2>&1: : echo $fir} 1>/run/[REDACTED CONSOLE CREDENTIAL]-native.exit: printf\n\u201c\\nAEGIS_NATIVE_DONE_3c58f298\\n\")\n\n[REDACTED CONSOLE CREDENTIAL]# printf \"AEGIS_ORIGIN_BEGIN_#s\\n\u2019 f\u00a364229f5: printf \u2018data=\": dd if=/run-aeg\nis-native.log bs=1 skip=0 count=768 2>/devenull i openss! base64 -A: printf *:\";\nprintf \u2019SnAEGIS_ORIGIN_END_\u201cs\\n\u2019 \u00a364229f5\n\nAEGIS_ORIGIN_BEGIN_f64229f5\n\ndata=UEFTUzog YXBubG lhbmN 1 1GNvbmSOcmF jayBhyY2NvdW5OaWon 1G lz 1GUuYWJsZWQg YmUmbsJ11G1\n\nucSBLYSRpb24KUEF TUzog YWNOdWE s IGNYDXBpbGUk IGdyYW51bGFy IGZpehRicmUgcGFzc2Uz 1G5hdG1\n\n225 buznGgdmF saWRhdGlybgo=:\n\nAEGIS_ORIGIN_END_ f64229f5\n\n[REDACTED CONSOLE CREDENTIAL] _\n"
+}

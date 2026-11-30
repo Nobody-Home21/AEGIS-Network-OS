@@ -1,0 +1,795 @@
+{
+  "schema_version": 15,
+  "records": [
+    {
+      "path": "EVIDENCE-MANIFEST-before-candidate7-decisive-service-diagnostics.json",
+      "bytes": 20058,
+      "sha256": "c601e6231e7b9eb840857489bed0afedebc1b79f405ce66b718a64a63fa2f5ec"
+    },
+    {
+      "path": "EVIDENCE-MANIFEST-before-native2-ssh-pass.json",
+      "bytes": 28382,
+      "sha256": "060555fcf091276f199fb714c4065ff4e900ed8fa87c1a1ca21539d9742f314f"
+    },
+    {
+      "path": "EVIDENCE-MANIFEST-before-native2-tls-mime-and-ssh-auth.json",
+      "bytes": 26438,
+      "sha256": "ef258f75fba523371982d9fdd3ae55980131bda641097a3deeff91a231de6ef7"
+    },
+    {
+      "path": "SCOPE-before-candidate7-decisive-service-diagnostics.json",
+      "bytes": 7432,
+      "sha256": "29c482565e5437dc3c5a5e806558d9f5f61913576709608d589f477f11ef394d"
+    },
+    {
+      "path": "SCOPE-before-candidate7-dhcp-ha-audit-pd.json",
+      "bytes": 6102,
+      "sha256": "2ceb51b427892d9edab70689181bdb42db26677909349f4409c293ba040c060c"
+    },
+    {
+      "path": "SCOPE-before-candidate7-inspection.json",
+      "bytes": 6819,
+      "sha256": "f353f6b836e9b57af1f6a65034971422749acaebb563521d06f5b5bbbbda6ba1"
+    },
+    {
+      "path": "SCOPE-before-candidate7-service-gates.json",
+      "bytes": 4040,
+      "sha256": "694078ceae31fbea877ca2b760d4dac2253d8cbb60e4521424741d6a5ceaf5e9"
+    },
+    {
+      "path": "SCOPE-before-country-capacity.json",
+      "bytes": 3798,
+      "sha256": "d528e0aa504c38749582abeb8a95224c7a290e2402af87f65c79033d8a25cb3f"
+    },
+    {
+      "path": "SCOPE-before-kernel4-native.json",
+      "bytes": 3485,
+      "sha256": "f4a0caec6aa05bbeec26d32795f4cfe84bf142614cede9be0e049c0d247413ad"
+    },
+    {
+      "path": "SCOPE-before-kernel4.json",
+      "bytes": 2554,
+      "sha256": "447aee00c4fe7a7af413f44768612fee4d57ee502ef9d8ef9579992cf3451dc5"
+    },
+    {
+      "path": "SCOPE-before-native2-audit-pass.json",
+      "bytes": 8833,
+      "sha256": "1c3402c2c22f1e07160d8e97b16cb9364c2b563a5bb91477a19e75278c4eb75c"
+    },
+    {
+      "path": "SCOPE-before-native2-automatic-ha.json",
+      "bytes": 8598,
+      "sha256": "c5dabaab9348109e6270f4bd38f134c60e267edadeb5704385ed83bc8f12e529"
+    },
+    {
+      "path": "SCOPE-before-native2-pd-advertise.json",
+      "bytes": 9156,
+      "sha256": "2e1b8241a17ccf9ea9d987bf104c54f330acc7fc27205f34708b74e80d041d6b"
+    },
+    {
+      "path": "SCOPE-before-native2-pd-pass.json",
+      "bytes": 9471,
+      "sha256": "aa4cebbc664b5297f1e25a95cf7b48857da0f37601ace9bda574ad51c0cc87e4"
+    },
+    {
+      "path": "SCOPE-before-native2-ssh-pass.json",
+      "bytes": 11249,
+      "sha256": "d779b677f7332c878777c2618ac6c7b4561f774ac0039de56c7f877debee7399"
+    },
+    {
+      "path": "SCOPE-before-native2-tls-mime-and-ssh-auth.json",
+      "bytes": 9909,
+      "sha256": "597ce6acb7509386ff63e0dc858f66d3be1ec6a9860c7d6c25499f5eda014ace"
+    },
+    {
+      "path": "SCOPE-initial.json",
+      "bytes": 2696,
+      "sha256": "af96b138ab03434ac600b9698b9263edad5f867ffa37306b58fda3c5b4015df7"
+    },
+    {
+      "path": "SCOPE.json",
+      "bytes": 12017,
+      "sha256": "537c6059cd296ab45c26f5428cb07b5c0c5100e7183f9a18524d76d69215d2ec"
+    },
+    {
+      "path": "aegis-engineering06-candidate2/PAYLOADS-STORED-IN-ISO.json",
+      "bytes": 1214,
+      "sha256": "3829d7eb93accea991b06ad06ff4f71985a59345a036aaf519cb53f05f903659"
+    },
+    {
+      "path": "aegis-engineering06-candidate2/geo-qos-advanced-run1.guest.log",
+      "bytes": 4184,
+      "sha256": "55c663909b2586ce93794eaa52346fd75c5467d5c1284b2c72412349edfa3d7e"
+    },
+    {
+      "path": "aegis-engineering06-candidate2/geo-qos-advanced-run1.json",
+      "bytes": 3159,
+      "sha256": "ace57293febf179e2a055a2fbc51cdf373c5b89bbc3c17815f7ad3d402d1e568"
+    },
+    {
+      "path": "aegis-engineering06-candidate2/geo-qos-advanced-run2.guest.log",
+      "bytes": 471,
+      "sha256": "473709bea3e87628b0c0c16b5131c31a8db317356de3ee98b0238c18f1a9121a"
+    },
+    {
+      "path": "aegis-engineering06-candidate2/geo-qos-advanced-run2.json",
+      "bytes": 2808,
+      "sha256": "503c3f9866c123437ecc7cee6c1cd1ee72a8805582207b8805b318d7e48071ac"
+    },
+    {
+      "path": "aegis-engineering06-candidate2/granular-run1.guest.log",
+      "bytes": 1390,
+      "sha256": "9d0ae5a19d2fe3bbf5c07e6e5f8d1eb99b754e437493484ecc97da290aeb6fee"
+    },
+    {
+      "path": "aegis-engineering06-candidate2/granular-run1.json",
+      "bytes": 3060,
+      "sha256": "e8be7115e81fc5f02a03221ab65f169bb8c73f2dc31e35e29c742861ab1699a8"
+    },
+    {
+      "path": "aegis-engineering06-candidate3/PAYLOADS-STORED-IN-ISO.json",
+      "bytes": 1295,
+      "sha256": "97e352fd13d04c88583d66f29a2d11d1738320e9f26fdd002fcdd442829cd1d2"
+    },
+    {
+      "path": "aegis-engineering06-candidate4/PAYLOADS-STORED-IN-ISO.json",
+      "bytes": 1295,
+      "sha256": "db7402eacec9738769acd8e84a34f6cafe390ace0702cd94e9c8f79467ffad92"
+    },
+    {
+      "path": "aegis-engineering06-candidate5/PAYLOADS-STORED-IN-ISO.json",
+      "bytes": 1295,
+      "sha256": "af1b7d2accf84c9eb90fbb49e18fbb51d422719bd95d8925201d227e3f0e1aa1"
+    },
+    {
+      "path": "aegis-engineering06-candidate5b/PAYLOADS-STORED-IN-ISO.json",
+      "bytes": 1295,
+      "sha256": "5442bda35e03b178c64ea6966d2e91b40e96ecedf23510ca699ab0a562d4541f"
+    },
+    {
+      "path": "aegis-engineering06-candidate5b/geo-qos-advanced-run2.guest.log",
+      "bytes": 1141,
+      "sha256": "9f88d8c3025bfb01f25262e82c2e06873c4c748fae3eb3327fd1f5b57c20501d"
+    },
+    {
+      "path": "aegis-engineering06-candidate5b/geo-qos-advanced-run2.json",
+      "bytes": 3075,
+      "sha256": "f4bad3559019c36ea1ad041a059cd5ec3ab3650a771ae0d89cc77c2ad241b4e5"
+    },
+    {
+      "path": "aegis-engineering06-candidate6/PAYLOADS-STORED-IN-ISO.json",
+      "bytes": 1295,
+      "sha256": "9e94141aad680071baab066005335427cc8efe0bb0a9035a3aeb13ab54c2e190"
+    },
+    {
+      "path": "aegis-engineering06-candidate6/control-run1.guest.log",
+      "bytes": 1067,
+      "sha256": "0df968246a92bd61f2b7a5ed0bc8e56943bda9ee793818e995e41d2fea284ea1"
+    },
+    {
+      "path": "aegis-engineering06-candidate6/control-run1.json",
+      "bytes": 1201,
+      "sha256": "66b9a69cf36df665d55f37857adbe6156d5afab9294a0ef91c9752678950a422"
+    },
+    {
+      "path": "aegis-engineering06-candidate6/dnssec-run1.guest.log",
+      "bytes": 6368,
+      "sha256": "0a836d9503aa52e5a289867654a7e72c51e3f77d56081a2712cc6de9fda796d1"
+    },
+    {
+      "path": "aegis-engineering06-candidate6/dnssec-run1.json",
+      "bytes": 3223,
+      "sha256": "d281a9922946be956e4ecd148d020ef53b0c123c0d7dbb02e488d650db070acb"
+    },
+    {
+      "path": "aegis-engineering06-candidate6/utm-packets-run1.guest.log",
+      "bytes": 15339,
+      "sha256": "6e3096d166857ca13bd7510e84b8d94a345a3963cca5248ab74615cba5282c44"
+    },
+    {
+      "path": "aegis-engineering06-candidate6/utm-packets-run1.json",
+      "bytes": 3298,
+      "sha256": "388fae5a76a746d32f0cc8d30eb40640b0bcb8b6bfdd8b7dbd2fadd01afb67ca"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/advanced-dhcp-run1.guest.log",
+      "bytes": 432,
+      "sha256": "f588d51092eb06d4a6c6826aa24f6bc4af77810e6aa50b1e996a0081ee1264b7"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/advanced-dhcp-run1.json",
+      "bytes": 2940,
+      "sha256": "3452d07bc1023cfb2322ea15fcfb7d84755250ac4e81493e523bf8616fda8102"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/advanced-services-run1.guest.log",
+      "bytes": 10934,
+      "sha256": "9d98b7f93bc61c547ad33e69b1dfd16831cc6688c97075b5f933ede1e9b9ed69"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/advanced-services-run1.json",
+      "bytes": 3205,
+      "sha256": "7568177e81a0a9d81b1682fb5771bde41e9d5828bfa3afc3d3b37bd2fa84a17e"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/dnssec-run1.guest.log",
+      "bytes": 960,
+      "sha256": "e7932319bd5bf5b629da9818ee568ece6749fc9a55eb5c2553083a414fb41629"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/dnssec-run1.json",
+      "bytes": 1200,
+      "sha256": "b6e691b4fdd22e38111a18ac0effb7f3e10f038153074b5440476c410867d9a7"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/geo-capacity-run1.guest.log",
+      "bytes": 1071,
+      "sha256": "7e4d8dfcb3bf74c17c0d72bfc1ebb7d18c9e56b4b16071e2f6c7e6b55edf1e17"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/geo-capacity-run1.json",
+      "bytes": 3051,
+      "sha256": "577891764909a6bbf25d64fa51a8a4b2ddbaa937b5918c0374c396dee23c3c39"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/geo-capacity-run2.guest.log",
+      "bytes": 2632,
+      "sha256": "9787bfe71d748945912b1d02d0e321efdbf9504ec6267e778dd0c261f53e572f"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/geo-capacity-run2.json",
+      "bytes": 1204,
+      "sha256": "cac890aba4a2f596655888d2052424cb1968a75c9eb21d312ba5fc92de9307d4"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/geo-qos-advanced-run1.guest.log",
+      "bytes": 1064,
+      "sha256": "3c2385b2c3a9c29ea36211defc3e8e6d0ae7f744077e217b77813af506d6a5ea"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/geo-qos-advanced-run1.json",
+      "bytes": 3021,
+      "sha256": "51044c68e3d4a943e3338aac185279e291ed85c6926fbd4fd50c10e18c26aba7"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/geo-qos-advanced-run2.guest.log",
+      "bytes": 1463,
+      "sha256": "fda31f0738a881b89dbab4203df4f22a794009ab5a30aa96e2019d1a85a19196"
+    },
+    {
+      "path": "aegis-engineering06-candidate6-kernel4/geo-qos-advanced-run2.json",
+      "bytes": 1208,
+      "sha256": "011a8016b2ebd4ff6fddeba025ce4e1577d3b142a5e191f37f3377311bcdd378"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/ROOT-STAGING-RESTORATION.json",
+      "bytes": 1020,
+      "sha256": "f7668659cb5652bc7cdb70dc9b7a68eda3b9e9bed3d0e712be0134ce7a6ba04d"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-audit-run1.guest.log",
+      "bytes": 7297,
+      "sha256": "1e58435ab84a4c96ed551bdb42c4dea08d69976ac2a1fd3def99db2335a13ff6"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-audit-run1.json",
+      "bytes": 3303,
+      "sha256": "d6399aa2b642276ed985a9d24083ce3f0313ca3a55b23900c598ab4e6cddc194"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-audit-run2.guest.log",
+      "bytes": 10438,
+      "sha256": "c60b0f42d79d5d450ac7d1088bc75d310cec56ab6b61bca3f062292fcd6f02bd"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-audit-run2.json",
+      "bytes": 3261,
+      "sha256": "ba126d6d74f9952e14f7120468636a6fb595cedd4a00d90a2f6df45b4b77c6c8"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-audit-run3.guest.log",
+      "bytes": 12576,
+      "sha256": "b703c4bd006c386308a4d5c0e18f042f74fcdcd36ad309aebf8481da62982ee5"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-audit-run3.json",
+      "bytes": 3293,
+      "sha256": "fd5a97e9329661856a945f3ad062cc2f89ef4ff717f689c5a8f71e2683ff32fb"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-audit-run4.guest.log",
+      "bytes": 8807,
+      "sha256": "71281a86ff859cb78f6a0caf733874968f91874a4b7150f1191649961d29c6c4"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-audit-run4.json",
+      "bytes": 3273,
+      "sha256": "1a1889ae28c28ae8a47ec03141825b8e10215d87362e9fe6be7e15b33fb8563c"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-dhcp-run1.guest.log",
+      "bytes": 4025,
+      "sha256": "9fadbcf83bf5d1f6ac559a8dccc9577d7572bd1d87d8802046ff7000a3b7eeb8"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-dhcp-run1.json",
+      "bytes": 1206,
+      "sha256": "7ca71ca9a89141ac16084eca866ce10e39781536e920f3ad317b0242cd377ceb"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-ha-run1.guest.log",
+      "bytes": 11019,
+      "sha256": "16dfc6f0812bab36837c46892bfe91f1e344625404797a1767180381fa9988c9"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-ha-run1.json",
+      "bytes": 3188,
+      "sha256": "25abbe296ea7baec492fc70e2ce00827c402a5e78b1408eb53b9d7838621ddd9"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-ha-run2.guest.log",
+      "bytes": 20452,
+      "sha256": "e2802bf7dee5f335fb9384483306d3c732df1d7deda66bf5475b522ba2afb4e5"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-ha-run2.json",
+      "bytes": 3261,
+      "sha256": "58cc75c07807d895435f119ee1818b90f6759daa8e6d3e6d326ab78a598f2455"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-pd-run1.guest.log",
+      "bytes": 11238,
+      "sha256": "09e58ecc85f6e84a1f4447c5c903dbc303b71d74a1795e844a10111b2880e099"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-pd-run1.json",
+      "bytes": 3297,
+      "sha256": "1f5ba8bc62ecd0088843c999944cda0b0c9a904cbec5eadc2b3817d0a184fa92"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-pd-run2.guest.log",
+      "bytes": 11258,
+      "sha256": "4189cf9ff0db23645789567ee914d86100ebe1c53cf968271db34662a6569a06"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-pd-run2.json",
+      "bytes": 3303,
+      "sha256": "ff530f663ebdce004b190c4861af7e09dbb9df093665b47a0a7602bf539bb725"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-pd-run3.guest.log",
+      "bytes": 20705,
+      "sha256": "48a4e55f18af511bee1527d762572d4e58a49af8b5951876472eb8455cfab966"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-pd-run3.json",
+      "bytes": 3255,
+      "sha256": "d2e359dd31be13d055c261d1df8b4c623f80ebccb9712ee2a4cf0ad10a5cc7c6"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-services-run1.guest.log",
+      "bytes": 17227,
+      "sha256": "eef69ede99b180f46178781c62f1bb0125f896a9175b03296350c691be3db8ad"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/advanced-services-run1.json",
+      "bytes": 3271,
+      "sha256": "bc93be259b5eca1b21531e1312ace9f8ec0adde7a43b8e9e233ad7e048f7887b"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/controller-authority-metadata.txt",
+      "bytes": 306,
+      "sha256": "6caca5b3d8d3e89ddbdbb67d3323790a255a873511375b224ed25e0aadcd67e8"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/inspection-run1.guest.log",
+      "bytes": 677,
+      "sha256": "8071faa6754d1374ba9fbe7641a1b14e4681789cf6c505f30c9cae7700746a70"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/inspection-run1.json",
+      "bytes": 3125,
+      "sha256": "b75c5d109b5d3b47e0a8a44bd260ceff3a0455630b537cb5b387a150afa71767"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/inspection-run2.guest.log",
+      "bytes": 4431,
+      "sha256": "5ab8e6eee1f31184e3705971d9925e4c9d6002b68f401746469aaff74021b17b"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/inspection-run2.json",
+      "bytes": 1203,
+      "sha256": "03d133633afec91fea5e45bab5aa274d0e24e9fab7356276cbd9965a56aea71f"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/root-rejection-run1.json",
+      "bytes": 2052,
+      "sha256": "aa0bdc0e308ad3271f059941094260630a336942e5751c544bbc6474f7637692"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/root-rejection-run2.json",
+      "bytes": 2292,
+      "sha256": "ab3c8a1030e2fae6157557fd8e89803ee0cd19ef37f01ea7185a632b1b340429"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/utm-packets-run1.guest.log",
+      "bytes": 9137,
+      "sha256": "f83296f1490b7fd02155ba9a63fb908d84e95f3f61c9a7c13220875391661ee0"
+    },
+    {
+      "path": "aegis-engineering06-candidate7/utm-packets-run1.json",
+      "bytes": 3322,
+      "sha256": "7161bc6dbd324bf90e722d775c14f6750470a50865d5a9779e4b55efecb4843a"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/BUILD-INPUTS.json",
+      "bytes": 4332,
+      "sha256": "69f08996d471053040e63aedd8374f20411cb9840cd58635d647c67b5b25daf3"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/IMAGE-MANIFEST.json",
+      "bytes": 20043,
+      "sha256": "e7ad87546cf596a15175f670b001e8ce163a1d1f2e6dd268b824676e06ee8fdf"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/ROOT-STAGING-RESTORATION.json",
+      "bytes": 892,
+      "sha256": "ae2922e4f0da44cd95e8d18591515815fba201a27669ca519a609f563f07e814"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/advanced-audit-run1.guest.log",
+      "bytes": 7914,
+      "sha256": "cfb9c72e4bc1549a8e0d2c313d395063f0240008a44db55f12a4b0340486b177"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/advanced-audit-run1.json",
+      "bytes": 1209,
+      "sha256": "3b4aebadd97a8f30906d927b513fa1c9c1178b2be33502dbf869d3938e68be03"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/advanced-ha-run1.guest.log",
+      "bytes": 4307,
+      "sha256": "db54bcdef41c8d4003212618f6182b2666c5985fc0bdcb475700b424153ad96d"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/advanced-ha-run1.json",
+      "bytes": 1203,
+      "sha256": "61b8adfe48a72ed1c54f72b95e339efd4b3654b4cb6308346dd469acb9976db7"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/advanced-pd-run1.guest.log",
+      "bytes": 27116,
+      "sha256": "ad941d52be11c583439799c07a6db6e7ec664fada0bda55f2514f50b684ee67d"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/advanced-pd-run1.json",
+      "bytes": 3129,
+      "sha256": "ada5e05ddc937524ed712aa05b581dce9b7c4e6b88fb1d5b2e001dfa68d662a9"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/advanced-pd-run2.guest.log",
+      "bytes": 4639,
+      "sha256": "84a61e70391a20c7a20d13ca0920e071dbc9bb9edc491dbcf6318f8947d53c5e"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/advanced-pd-run2.json",
+      "bytes": 1203,
+      "sha256": "58f3a2e0cba43535291d46fab3f176861d2cc3fbae6c00b2d73f1333273ed6b7"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/controller-authority-metadata.txt",
+      "bytes": 306,
+      "sha256": "f7a8a8777690b33a1f0fd0e33ccd741d489ef61fadbdb91fd65801286bb57dae"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/ssh-native-run1.guest.log",
+      "bytes": 5097,
+      "sha256": "a167ca220af0821ad20e1672db776e0765dad00184da02ca6dcdac7aded369ac"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/ssh-native-run1.json",
+      "bytes": 3251,
+      "sha256": "e0075f23e5a5a44a6f9c67cf9ea707af871a02a5e55e115ed563c9664d0c7fc3"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/ssh-native-run2.guest.log",
+      "bytes": 2038,
+      "sha256": "4771dae151bac6fef3a66a326a1c60db61e08f9748caf9211cb42f244d21d2cf"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/ssh-native-run2.json",
+      "bytes": 1209,
+      "sha256": "984698a0658a22893a569e5a37689a68fd76c2dfe2db6dcf2f05dcef02afc4ad"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/utm-tls-identity-run1.guest.log",
+      "bytes": 323,
+      "sha256": "13094910916ab4fa7ae20f1010902f4a652c473bf45c53c6e52b5c500752c6ff"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/utm-tls-identity-run1.json",
+      "bytes": 3054,
+      "sha256": "6ed8fb047340efaacb7849a3fef058cae69e651a3fe99ab8389b9aed99991308"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/utm-tls-identity-run2.guest.log",
+      "bytes": 1221,
+      "sha256": "e18f3e20ba5c53b6f3af9b7b76740cb9f1918dfa1e662b9c3ddc133f9fcb5f1b"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/utm-tls-identity-run2.json",
+      "bytes": 3115,
+      "sha256": "c1284ca9e8b7bc789647189a88b197107e13eddb01e115dbbf229a9c44f5e781"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/utm-tls-identity-run3.guest.log",
+      "bytes": 1208,
+      "sha256": "c11179d6829d3475899b1653204f6165d2491f57628ec2de40ffaf9a5c42d7b0"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/utm-tls-identity-run3.json",
+      "bytes": 3116,
+      "sha256": "6b184bc5b810c9fb3e204021502c3e69e6634a1b6355681a5c4fd9232f1eda45"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/utm-tls-identity-run4.guest.log",
+      "bytes": 5964,
+      "sha256": "0db6250f242523d34bf92f8cd0f396a049df6b0fa97576153fc0b9a5717239a6"
+    },
+    {
+      "path": "aegis-engineering06-candidate7-native2/utm-tls-identity-run4.json",
+      "bytes": 3174,
+      "sha256": "a48434d71cb7e5697518d7d90baea5f5e4d5807da45bdfceee32917637a24e55"
+    },
+    {
+      "path": "aegis-kernel06/completed-r4/REMAINING-CACHE-ARCHIVE.json",
+      "bytes": 1154,
+      "sha256": "e3c7b56af87c986ee269bb485c435fdea8d8c6b8042baae93bbfd695d5e1bec2"
+    },
+    {
+      "path": "aegis-native06-engine-fixture/geo-qos-advanced-run1.guest.log",
+      "bytes": 677,
+      "sha256": "8071faa6754d1374ba9fbe7641a1b14e4681789cf6c505f30c9cae7700746a70"
+    },
+    {
+      "path": "aegis-native06-engine-fixture/geo-qos-advanced-run1.json",
+      "bytes": 3137,
+      "sha256": "58a17cfeb7a7a1b96a9bc9b2e87a4ceda69f06e1a0008cacfe3c8621bb45bad0"
+    },
+    {
+      "path": "aegis-native06-engine-fixture/geo-qos-advanced-run2.json",
+      "bytes": 3039,
+      "sha256": "0c7ea243a99de276941725bd5ec891b1795866fa7a901bf0a76a7acec280168d"
+    },
+    {
+      "path": "aegis-native06-engine-fixture/geo-qos-advanced-run3.guest.log",
+      "bytes": 269,
+      "sha256": "0547844f06df330e552a1b3971d60b3609e06e5f10e07a362e3c9d2cee2c4436"
+    },
+    {
+      "path": "aegis-native06-engine-fixture/geo-qos-advanced-run3.json",
+      "bytes": 2721,
+      "sha256": "15b3e64a413bd17ad514dc5a8303a0ab9b8cc667a34a1a8fe83af9ffd14505f8"
+    },
+    {
+      "path": "aegis-native06-engine-fixture/geo-qos-advanced-run4.guest.log",
+      "bytes": 319,
+      "sha256": "837e5878c61128774102de23d966588f07aa280ac97b3a75472462a4903c2e9b"
+    },
+    {
+      "path": "aegis-native06-engine-fixture/geo-qos-advanced-run4.json",
+      "bytes": 2784,
+      "sha256": "3b18d0b637463864306c6c2b7bddded44b3b917001e5e6b7f4bdd094ed47a8a0"
+    },
+    {
+      "path": "aegis-native06-fixtures/ARCHIVE-RESTORATION-CHECK.json",
+      "bytes": 371,
+      "sha256": "b4ea55f35017681a885675d07605731a7f0a687ba0be3fb7c85f298b595bebad"
+    },
+    {
+      "path": "aegis-native06-fixtures/ARCHIVED-NATIVE-INPUTS.json",
+      "bytes": 26986,
+      "sha256": "e283db9334d7a3d95e7e4687ceca1d23433db1e63b75d20e4ed6cf82300f022f"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run1.guest.log",
+      "bytes": 4184,
+      "sha256": "55c663909b2586ce93794eaa52346fd75c5467d5c1284b2c72412349edfa3d7e"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run1.json",
+      "bytes": 3159,
+      "sha256": "ace57293febf179e2a055a2fbc51cdf373c5b89bbc3c17815f7ad3d402d1e568"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run2.guest.log",
+      "bytes": 471,
+      "sha256": "473709bea3e87628b0c0c16b5131c31a8db317356de3ee98b0238c18f1a9121a"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run2.json",
+      "bytes": 2808,
+      "sha256": "503c3f9866c123437ecc7cee6c1cd1ee72a8805582207b8805b318d7e48071ac"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run3.guest.log",
+      "bytes": 845,
+      "sha256": "9f92005b819549e1511552508d019a4b39022958ed36631999498969e695a765"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run3.json",
+      "bytes": 3020,
+      "sha256": "4ef2555ca3502bec075249ff3ec69e6b946070424b8bf24a3d529ccd242e9e25"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run4.json",
+      "bytes": 2587,
+      "sha256": "e9271b02e1ce66fee795f01737831713f943b4603f5b76138e8720aaf6c6d7f0"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run5.guest.log",
+      "bytes": 47555,
+      "sha256": "27a435a0335efd02390836082c9f4b4b4352d0162036f34ffffc0c4962524b49"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run5.json",
+      "bytes": 3205,
+      "sha256": "17abd8ae9131efa371b8f1bd405519bec094154ecb1082b22ec7105b7772211a"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run6.guest.log",
+      "bytes": 675,
+      "sha256": "3f573099b66b804024a76a6cfba3a033b7db8a144465ac975c07f4a5f4d315de"
+    },
+    {
+      "path": "candidate2-geo-qos-advanced-run6.json",
+      "bytes": 3074,
+      "sha256": "cc7f7aa2c3a63f35fed47296f10e289768c2234223f2a43435514e7322d506bb"
+    },
+    {
+      "path": "candidate2-granular-run1.guest.log",
+      "bytes": 1390,
+      "sha256": "9d0ae5a19d2fe3bbf5c07e6e5f8d1eb99b754e437493484ecc97da290aeb6fee"
+    },
+    {
+      "path": "candidate2-granular-run1.json",
+      "bytes": 3060,
+      "sha256": "e8be7115e81fc5f02a03221ab65f169bb8c73f2dc31e35e29c742861ab1699a8"
+    },
+    {
+      "path": "candidate3-advanced-services-run1.json",
+      "bytes": 842,
+      "sha256": "dccb6b828e24344a0538e7e1d2e2cdba177eb43a533e1da686998ca2a879fda2"
+    },
+    {
+      "path": "candidate3-granular-run1.guest.log",
+      "bytes": 134,
+      "sha256": "74c26c6c11da3f641b9889a8d0fc9118fc5714dcccd487c424d0aed95d25b166"
+    },
+    {
+      "path": "candidate3-granular-run1.json",
+      "bytes": 2703,
+      "sha256": "14baf78c8f1ffa66160e3a839402c7327a3dd4f18a5fa06c55c8a0533f52eac5"
+    },
+    {
+      "path": "candidate3-utm-packets-run1.guest.log",
+      "bytes": 338,
+      "sha256": "3084883bdd125bbe04725da4face9a65c71bec219760ff458560b9de5bbd2684"
+    },
+    {
+      "path": "candidate3-utm-packets-run1.json",
+      "bytes": 2884,
+      "sha256": "4faa609eab4868bcb14368f43a876b0da60b9f4fd2c80549723718339022bee8"
+    },
+    {
+      "path": "candidate4-advanced-services-run1.guest.log",
+      "bytes": 849,
+      "sha256": "88802e461d27665529d2639700fb8fa46dd1a35cf77f466755fdb935f1e2ac29"
+    },
+    {
+      "path": "candidate4-advanced-services-run1.json",
+      "bytes": 3104,
+      "sha256": "56c075f76ba342741fee35768db02865b177ad86215f9c65f5c0780ce2ad3301"
+    },
+    {
+      "path": "candidate4-granular-combined-run1.guest.log",
+      "bytes": 3062,
+      "sha256": "c2b11f2f0fa66114f3dfc8892b41decb251eb44718f4140c2293c445af8536c1"
+    },
+    {
+      "path": "candidate4-granular-combined-run1.json",
+      "bytes": 3280,
+      "sha256": "8d5220c16915b7b047538d99c96c4b2ed9b3040d59e72b4356156da1f85a4106"
+    },
+    {
+      "path": "candidate4-granular-native-readback.json",
+      "bytes": 13121,
+      "sha256": "d2613d746d47d4b53db1b1f7d641c8fced5c9ec9510de66bb754aed9a4e0652c"
+    },
+    {
+      "path": "candidate4-granular-native-semantic-analysis.json",
+      "bytes": 2859,
+      "sha256": "680ff6f4a2e2ee248875958572d30b7fd1aca2ecc03cb44aad9d82b4d02847fe"
+    },
+    {
+      "path": "candidate4-utm-packets-run1.guest.log",
+      "bytes": 5427,
+      "sha256": "8085ea59524b33efe5c5d7bc2c3babbf4e8c0e5767258f9544a200e25a7a8b2d"
+    },
+    {
+      "path": "candidate4-utm-packets-run1.json",
+      "bytes": 3299,
+      "sha256": "515373a85781e0a7a86aa24677a95de83d10613baeb48e54d8efc39fbe30610b"
+    },
+    {
+      "path": "candidate5-clamd-coldload-run1.guest.log",
+      "bytes": 9649,
+      "sha256": "e7c94de978f06bb4bcbbf99f8bb79432bffead098a3cd362c00b97aebfcc7d48"
+    },
+    {
+      "path": "candidate5-clamd-coldload-run1.json",
+      "bytes": 3301,
+      "sha256": "ce920c4faacb8f91952a6252682a9668eaf24d5b443bf660a73833b6646c41d9"
+    },
+    {
+      "path": "candidate5b-advanced-services-run1.guest.log",
+      "bytes": 10961,
+      "sha256": "933344104b7fba1eda4b9f1a921d3811a89481f0edfc08230957a960b6acb382"
+    },
+    {
+      "path": "candidate5b-advanced-services-run1.json",
+      "bytes": 3248,
+      "sha256": "f1998d9d538b4fc2692474e2a83df4523fae0832a20e525a58ba35cbba5af4c8"
+    },
+    {
+      "path": "candidate5b-clamd-coldload-run1.guest.log",
+      "bytes": 10435,
+      "sha256": "6b1d1ef57575003ad47c3e46084baf337adb30241b6615896f3c75ee9e56f86e"
+    },
+    {
+      "path": "candidate5b-clamd-coldload-run1.json",
+      "bytes": 1216,
+      "sha256": "5df4e01f65d9391c4942358bb143542bba11398a6cec68a4bc16e77c634fc52f"
+    },
+    {
+      "path": "candidate5b-dnssec-run1.guest.log",
+      "bytes": 5218,
+      "sha256": "dfb5b677a3be14e3e5432355454295296231641f8c76011fc7edb3c6e45dd2f9"
+    },
+    {
+      "path": "candidate5b-dnssec-run1.json",
+      "bytes": 3236,
+      "sha256": "f0ba5e241894091ad0e264e5b709f5edff49dfb9ce7e1f128c44dc2bddba0780"
+    },
+    {
+      "path": "candidate5b-geo-management-run1.guest.log",
+      "bytes": 677,
+      "sha256": "8071faa6754d1374ba9fbe7641a1b14e4681789cf6c505f30c9cae7700746a70"
+    },
+    {
+      "path": "candidate5b-geo-management-run1.json",
+      "bytes": 3163,
+      "sha256": "37fcbcc0058d152df1684b29e060ae301248c2344a57eb3886864ec946a147b0"
+    },
+    {
+      "path": "candidate5b-geo-management-run2.guest.log",
+      "bytes": 1025,
+      "sha256": "6b829b06881aced2149024943f5549ee36a7208519eee210034bc663f7372eff"
+    },
+    {
+      "path": "candidate5b-geo-management-run2.json",
+      "bytes": 1204,
+      "sha256": "ade45b72d0f78c7d9942685ef1cf314f93b6cd98efad871d65addc322d26b889"
+    },
+    {
+      "path": "candidate5b-geo-qos-advanced-run1.guest.log",
+      "bytes": 34667,
+      "sha256": "296c0804ed1df2e403d85b99d867e4784910d4315467c20303a76e72ad312629"
+    },
+    {
+      "path": "candidate5b-geo-qos-advanced-run1.json",
+      "bytes": 3324,
+      "sha256": "4010ee6c5c86890fb0d0542fcbe18120e0a4d0886f7266060b5ed38bc0df650b"
+    }
+  ]
+}

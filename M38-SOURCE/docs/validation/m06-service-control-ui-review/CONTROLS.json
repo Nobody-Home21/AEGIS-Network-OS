@@ -1,0 +1,182 @@
+{
+  "scope": "Inert actual-function JavaScript reproduction and proposed-only controls; no served DOM, network, controller, native enforcement or Cargo",
+  "result": "PASS",
+  "inputs": {
+    "before-web-app.js": "1510b41c37a1b430e8d46c8bfc98a5e1ecdda29424fb6697fc2ed0ef765e4e08",
+    "before-web-security-ui.js": "3e9a3943fe7418f76658b995d9e14e0f311cdb2d7bd1f24cb91f702fa2e55a02",
+    "proposed-web-app.js": "fe796f35bf09e1a6affa4d7f275f3440789f378b474f66d4d8addbefc5a3173d",
+    "proposed-web-security-ui.js": "114704a97725ed3f512785d37e01e79d41ee05d2f2fcc08e1762f937e82348be"
+  },
+  "records": [
+    {
+      "version": "before",
+      "name": "guided_legacy_disabled_entry_enable_preserves_switches",
+      "result": "OBSERVED_DEFECT",
+      "effective_after": {
+        "dhcpv6": true,
+        "ra": true
+      },
+      "explicit_after": {
+        "dhcpv6": null,
+        "ra": null
+      }
+    },
+    {
+      "version": "before",
+      "name": "section_legacy_disabled_entry_enable_preserves_switches",
+      "result": "OBSERVED_DEFECT",
+      "effective_after": {
+        "dhcpv6": true,
+        "ra": true
+      },
+      "explicit_after": {
+        "dhcpv6": null,
+        "ra": null
+      }
+    },
+    {
+      "version": "before",
+      "name": "expert_legacy_disabled_entry_enable_preserves_switches",
+      "result": "OBSERVED_DEFECT",
+      "effective_after": {
+        "dhcpv6": true,
+        "ra": true
+      },
+      "explicit_after": {
+        "dhcpv6": null,
+        "ra": null
+      }
+    },
+    {
+      "version": "before",
+      "name": "existing_entry_toggle_control_preserves_switches",
+      "result": "PASS"
+    },
+    {
+      "version": "before",
+      "name": "guided_legacy_enabled_service_intent_preserved_on_entry_disable",
+      "result": "OBSERVED_DEFECT",
+      "effective_after": {
+        "dhcpv6": false,
+        "ra": false
+      }
+    },
+    {
+      "version": "before",
+      "name": "explicit_full_json_service_switches_remain_authoritative",
+      "result": "PASS"
+    },
+    {
+      "version": "before",
+      "name": "disabled_ssh_is_visible_unconfigured_and_disabled",
+      "result": "OBSERVED_DEFECT"
+    },
+    {
+      "version": "before",
+      "name": "factory_singletons_are_not_configured",
+      "result": "OBSERVED_DEFECT"
+    },
+    {
+      "version": "before",
+      "name": "management_observation_does_not_imply_https_in_lab",
+      "result": "OBSERVED_DEFECT"
+    },
+    {
+      "version": "before",
+      "name": "enabled_ssh_has_one_row_and_no_lab_running_claim",
+      "result": "PASS"
+    },
+    {
+      "version": "before",
+      "name": "all_optional_examples_are_explicitly_disabled",
+      "result": "PASS",
+      "sections": 10
+    },
+    {
+      "version": "proposed",
+      "name": "guided_legacy_disabled_entry_enable_preserves_switches",
+      "result": "PASS",
+      "effective_after": {
+        "dhcpv6": false,
+        "ra": false
+      },
+      "explicit_after": {
+        "dhcpv6": false,
+        "ra": false
+      }
+    },
+    {
+      "version": "proposed",
+      "name": "section_legacy_disabled_entry_enable_preserves_switches",
+      "result": "PASS",
+      "effective_after": {
+        "dhcpv6": false,
+        "ra": false
+      },
+      "explicit_after": {
+        "dhcpv6": false,
+        "ra": false
+      }
+    },
+    {
+      "version": "proposed",
+      "name": "expert_legacy_disabled_entry_enable_preserves_switches",
+      "result": "PASS",
+      "effective_after": {
+        "dhcpv6": false,
+        "ra": false
+      },
+      "explicit_after": {
+        "dhcpv6": false,
+        "ra": false
+      }
+    },
+    {
+      "version": "proposed",
+      "name": "existing_entry_toggle_control_preserves_switches",
+      "result": "PASS"
+    },
+    {
+      "version": "proposed",
+      "name": "guided_legacy_enabled_service_intent_preserved_on_entry_disable",
+      "result": "PASS",
+      "effective_after": {
+        "dhcpv6": true,
+        "ra": true
+      }
+    },
+    {
+      "version": "proposed",
+      "name": "explicit_full_json_service_switches_remain_authoritative",
+      "result": "PASS"
+    },
+    {
+      "version": "proposed",
+      "name": "disabled_ssh_is_visible_unconfigured_and_disabled",
+      "result": "PASS"
+    },
+    {
+      "version": "proposed",
+      "name": "factory_singletons_are_not_configured",
+      "result": "PASS"
+    },
+    {
+      "version": "proposed",
+      "name": "management_observation_does_not_imply_https_in_lab",
+      "result": "PASS"
+    },
+    {
+      "version": "proposed",
+      "name": "enabled_ssh_has_one_row_and_no_lab_running_claim",
+      "result": "PASS"
+    },
+    {
+      "version": "proposed",
+      "name": "all_optional_examples_are_explicitly_disabled",
+      "result": "PASS",
+      "sections": 10
+    }
+  ],
+  "proposed_passed": 11,
+  "observed_before_defects": 7
+}

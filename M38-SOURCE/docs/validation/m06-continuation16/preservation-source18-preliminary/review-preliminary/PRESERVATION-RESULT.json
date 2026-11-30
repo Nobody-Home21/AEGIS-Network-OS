@@ -1,0 +1,334 @@
+{
+  "all_current_source_inputs_exact": true,
+  "all_original_modes_preserved": true,
+  "all_original_paths_present": true,
+  "baseline_archive": "/workspace/scratch/b970c68c70bb/recovered/aegis-0.6-work-in-progress-checkpoint15.zip",
+  "baseline_archive_identity": {
+    "bytes": 310527343,
+    "mode": 420,
+    "mtime_ns": 1795627995159765304,
+    "sha256": "b2c44367fc51260e93576ce85e7c1705de01d2212db1fdc219b8756bbe077e9f"
+  },
+  "baseline_bytes_preserved": true,
+  "changed_during_inspection": [],
+  "current_source": {
+    "added_paths": [
+      "appliance/validation/derive-engineering-continuation.py",
+      "appliance/validation/test-engineering-continuation.py"
+    ],
+    "changed_original_source_paths": [
+      "appliance/validation/control-boundary-native-selftest.sh",
+      "src/assessment.rs",
+      "src/backup.rs",
+      "src/control.rs",
+      "src/provider_credentials.rs",
+      "src/server.rs",
+      "tests/browser-smoke-dom.cjs",
+      "tests/control_boundary.rs",
+      "tests/provider_credentials.rs",
+      "tests/security-m06-dom.cjs",
+      "web/security-ui.js"
+    ],
+    "changed_since_source17": [
+      "appliance/validation/control-boundary-native-selftest.sh",
+      "src/assessment.rs",
+      "src/control.rs",
+      "src/server.rs",
+      "tests/control_boundary.rs"
+    ],
+    "frozen_inputs_verified": 345,
+    "manifest_sha256": "2ee311975902052a2d4d99dc4cd82349cb6e369ccbac601e6725aa967e87ad81",
+    "original_frozen_inputs_verified": 343,
+    "removed_paths": [],
+    "repository_controller": {
+      "bytes": 9301560,
+      "mode": 493,
+      "mtime_ns": 1795629454024471395,
+      "sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6"
+    },
+    "repository_controller_source": "qualification17",
+    "reviewed_commit_bindings": [
+      {
+        "bytes": 1352,
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "sha256": "bcb035b2d982b9191811b255470ce3cb291fbf2a6e3fd293751d0d3b3ec3998b"
+      },
+      {
+        "bytes": 25308,
+        "path": "src/assessment.rs",
+        "sha256": "e2ae8d2942947cf60536724a294c28b84568cbc3b6ab8f72fe36f9f25b3313bc"
+      },
+      {
+        "bytes": 43951,
+        "path": "src/control.rs",
+        "sha256": "13c7f187457f5fb4fce563c3778030918bc607d55353398649b80d6bf67b86f2"
+      },
+      {
+        "bytes": 56374,
+        "path": "src/server.rs",
+        "sha256": "cfe582623f0a3afdf804af5b4e40b4e4f6ef6bd8c1684fefb71b8a5fbbed7b95"
+      },
+      {
+        "bytes": 22517,
+        "path": "tests/control_boundary.rs",
+        "sha256": "816f9b6fa9661367bba43e3a76b4c3e7e3cc1d6a5fd9379d1a9a68d29fbe14a1"
+      }
+    ],
+    "scope_note": "Source18 input preservation only. Source18 build/test results are not read or claimed.",
+    "source_matrix": {
+      "complete": false,
+      "result": "NOT_CHECKED"
+    }
+  },
+  "failures": [],
+  "finished_at": "2026-11-25T19:15:03.582524+00:00",
+  "intentional_changes": [
+    {
+      "after": {
+        "bytes": 1352,
+        "mode": 493,
+        "mtime_ns": 1795633967907022337,
+        "sha256": "bcb035b2d982b9191811b255470ce3cb291fbf2a6e3fd293751d0d3b3ec3998b"
+      },
+      "before": {
+        "bytes": 1295,
+        "mode": 493,
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e"
+      },
+      "classification": "intentional_change",
+      "path": "appliance/validation/control-boundary-native-selftest.sh",
+      "reason": "Retain the five prior native selectors and append the sixth responsiveness selector."
+    },
+    {
+      "after": {
+        "bytes": 9301560,
+        "mode": 493,
+        "mtime_ns": 1795629454024471395,
+        "sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6"
+      },
+      "before": {
+        "bytes": 9300664,
+        "mode": 493,
+        "sha256": "1d94dd4831c9907f816b4f9b2ca6f5ba3b142f306e3c2f5eaf73f5a82edc5332"
+      },
+      "classification": "intentional_change",
+      "path": "bin/aegis",
+      "reason": "Retain the exact qualified source17 controller during preliminary review; complete mode requires the exact qualified source18 controller."
+    },
+    {
+      "after": {
+        "bytes": 185994,
+        "mode": 420,
+        "mtime_ns": 1795633798822487916,
+        "sha256": "57394aeacc122a81ba765fe4ebd19844546f838650e42bbcd72631b6fda70074"
+      },
+      "before": {
+        "bytes": 152645,
+        "mode": 420,
+        "sha256": "07eb814a728b523eb0bbde72819eca78f2e2421e4d6e4e8efa98f6e0806025a7"
+      },
+      "classification": "intentional_change",
+      "path": "docs/AEGIS-FEATURE-SERVICE-PROTOCOL-AUDIT.md",
+      "reason": "Extend and correct the audit while preserving the original report in checkpoint15."
+    },
+    {
+      "after": {
+        "bytes": 25308,
+        "mode": 420,
+        "mtime_ns": 1795633967905844778,
+        "sha256": "e2ae8d2942947cf60536724a294c28b84568cbc3b6ab8f72fe36f9f25b3313bc"
+      },
+      "before": {
+        "bytes": 24606,
+        "mode": 420,
+        "sha256": "17005bc7736b745d1c32e1e5c27b1e51a27dad557cd529662418e2491cb84b8a"
+      },
+      "classification": "intentional_change",
+      "path": "src/assessment.rs",
+      "reason": "Run the complete detached provider assessment away from async workers while preserving its inference permit and cancellation/deadline logic."
+    },
+    {
+      "after": {
+        "bytes": 95379,
+        "mode": 420,
+        "mtime_ns": 1795628298566002775,
+        "sha256": "8a977d270072823321a401b5f3aedbad30e6746a9b7c226aba7b35b658245a8f"
+      },
+      "before": {
+        "bytes": 91761,
+        "mode": 420,
+        "sha256": "9bb35db4dca53f105c490c2fc217b530135d5bcf73541a908549adcf16a15923"
+      },
+      "classification": "intentional_change",
+      "path": "src/backup.rs",
+      "reason": "Reject backup/export/restore reference-capacity overcommit before persistent changes."
+    },
+    {
+      "after": {
+        "bytes": 43951,
+        "mode": 420,
+        "mtime_ns": 1795633967905687077,
+        "sha256": "13c7f187457f5fb4fce563c3778030918bc607d55353398649b80d6bf67b86f2"
+      },
+      "before": {
+        "bytes": 30980,
+        "mode": 420,
+        "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+      },
+      "classification": "intentional_change",
+      "path": "src/control.rs",
+      "reason": "Run full dispatch away from async workers while retaining one shared admission lease through physical work and response I/O."
+    },
+    {
+      "after": {
+        "bytes": 43241,
+        "mode": 420,
+        "mtime_ns": 1795628298508433162,
+        "sha256": "88e06f4687d13c8815cd6e31027404e27f384131d071cc521dfbaf70a67794da"
+      },
+      "before": {
+        "bytes": 40021,
+        "mode": 420,
+        "sha256": "88ba2170ba4064695af022fc6cccf1469b9644ffd74c826c9f34090e907188b1"
+      },
+      "classification": "intentional_change",
+      "path": "src/provider_credentials.rs",
+      "reason": "Reserve the union of configured and historical credential references before mutation."
+    },
+    {
+      "after": {
+        "bytes": 56374,
+        "mode": 420,
+        "mtime_ns": 1795633967905726608,
+        "sha256": "cfe582623f0a3afdf804af5b4e40b4e4f6ef6bd8c1684fefb71b8a5fbbed7b95"
+      },
+      "before": {
+        "bytes": 55257,
+        "mode": 420,
+        "sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d"
+      },
+      "classification": "intentional_change",
+      "path": "src/server.rs",
+      "reason": "Run whole EVE and autonomous maintenance iterations away from async workers without overlapping iterations."
+    },
+    {
+      "after": {
+        "bytes": 55071,
+        "mode": 420,
+        "mtime_ns": 1795631847857100504,
+        "sha256": "fc4ff3906d625c226ba9b795601786d162bccfa2123a74281281f1bc7147321f"
+      },
+      "before": {
+        "bytes": 54893,
+        "mode": 420,
+        "sha256": "deeae0455da81d4faa4a82b3a804281478596be4f72d27b70cfb94cc5ed4dbf3"
+      },
+      "classification": "intentional_change",
+      "path": "tests/browser-smoke-dom.cjs",
+      "reason": "Wait for the rendered Rules revision following rollback before the next test mutation."
+    },
+    {
+      "after": {
+        "bytes": 22517,
+        "mode": 420,
+        "mtime_ns": 1795633967907022337,
+        "sha256": "816f9b6fa9661367bba43e3a76b4c3e7e3cc1d6a5fd9379d1a9a68d29fbe14a1"
+      },
+      "before": {
+        "bytes": 13501,
+        "mode": 420,
+        "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274"
+      },
+      "classification": "intentional_change",
+      "path": "tests/control_boundary.rs",
+      "reason": "Append an actual-transport responsiveness regression with bounded below-capacity outstanding requests and one post-release confirmation."
+    },
+    {
+      "after": {
+        "bytes": 25012,
+        "mode": 420,
+        "mtime_ns": 1795628298524432354,
+        "sha256": "572ed885df44fe30926016d60eb671ec97a71d37f6a9f1ee8c32072647b8b4f6"
+      },
+      "before": {
+        "bytes": 17258,
+        "mode": 420,
+        "sha256": "cfcec3e8c7ebcec944df35bc697b92490c8e41a41a8844d8e1c51923dce7d33e"
+      },
+      "classification": "intentional_change",
+      "path": "tests/provider_credentials.rs",
+      "reason": "Regression coverage for credential reference capacity and authenticated restore."
+    },
+    {
+      "after": {
+        "bytes": 30921,
+        "mode": 420,
+        "mtime_ns": 1795628348913880992,
+        "sha256": "f10f4cef04b783b133b6352992f70a9022f6c2e9b7c5d9f1dc23f174b7d63512"
+      },
+      "before": {
+        "bytes": 24693,
+        "mode": 420,
+        "sha256": "7e0d2bebd7f2d1f6a820f928706222ad6aa93a6d45dd78112a9f339a107132de"
+      },
+      "classification": "intentional_change",
+      "path": "tests/security-m06-dom.cjs",
+      "reason": "Preserve the security workflow tests and add fourteen scoped service-status rendering assertions."
+    },
+    {
+      "after": {
+        "bytes": 63589,
+        "mode": 420,
+        "mtime_ns": 1795628348625895549,
+        "sha256": "a7279245586e7fbd2d6043b4767594b5a41a81f1f47f3bf8ec6ffb4a0dab20f2"
+      },
+      "before": {
+        "bytes": 61493,
+        "mode": 420,
+        "sha256": "114704a97725ed3f512785d37e01e79d41ee05d2f2fcc08e1762f937e82348be"
+      },
+      "classification": "intentional_change",
+      "path": "web/security-ui.js",
+      "reason": "Retain disabled virtual-service rows and distinguish intent from native observations and inconsistencies."
+    }
+  ],
+  "library_version_state_verified": false,
+  "limits": [
+    "This receipt verifies local bytes. It does not query Library version history.",
+    "Unchanged files require exact content, size and mode. Original archive timestamps are not treated as source timestamps.",
+    "Current frozen source inputs additionally require their exact qualification18 nanosecond timestamps.",
+    "No original path is exempted from the comparison. Expected intentional changes are listed with before and after identities.",
+    "This is preservation evidence, not a new test pass or release qualification."
+  ],
+  "original_archive_members_verified": 5022,
+  "original_file_counts": {
+    "intentional_change": 13,
+    "unchanged": 5006
+  },
+  "original_files_verified_in_archive": 5019,
+  "original_manifest_sha256": "701ae6af2da4bd225550fdbd9e8d9dfa0d81fbdbc4eb4608b9d3744c3fbdd0bf",
+  "prior_qualified_source": {
+    "controller_binding_sha256": "5b28735bd264b41c1d12fb64adb8cd82e85061c43f73628cf40122bcd49a8140",
+    "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+    "manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+    "result_sha256": "4ded6280a18c83a61adcf9f5bc9f8ae4ed2c0b932279903c63115acde66e52f7",
+    "source_matrix": {
+      "failed": 0,
+      "ignored": 20,
+      "passed": 664,
+      "result": "PASS",
+      "suite_results": 40
+    }
+  },
+  "qualification_mode": "preliminary",
+  "repository": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "result": "PASS",
+  "reviewed_source_commit": "e508f0ad56e7257948f299805af44c08857e1402",
+  "runtime_execution": false,
+  "schema_version": 1,
+  "scope": "Complete checkpoint15 archive/readback and current original-file preservation, plus frozen source18 input binding",
+  "script_sha256": "f8cff6e4de2acf01b5ebf2e4ac2b867787f1778e37c42f589ab7725d38dce05d",
+  "source18_qualified": false,
+  "source_directory": "/workspace/scratch/b970c68c70bb/qualification18",
+  "started_at": "2026-11-25T19:14:57.591279+00:00"
+}

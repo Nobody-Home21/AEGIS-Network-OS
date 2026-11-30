@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Process ownership and stop-guard regressions only. Disposable child binaries and temporary PID files; no VM, network configuration, daemon listener, trusted key or product code changes.",
+  "profiles": [
+    {
+      "profile": "host",
+      "tests_passed": 11,
+      "exit_code": 0,
+      "log": "docs/validation/history/m05-candidate1-core-service-stop-failure/host-stop-regressions.log",
+      "log_sha256": "62c871ff216d4865999d49c899a41f292e2f93f91d371ffa771dc948afe95c21"
+    },
+    {
+      "profile": "engineering",
+      "tests_passed": 11,
+      "exit_code": 0,
+      "log": "docs/validation/history/m05-candidate1-core-service-stop-failure/engineering-stop-regressions.log",
+      "log_sha256": "feecf0334934013a2851719ef759425255645bc57dc5c1eab858cca6d0fe24e7"
+    },
+    {
+      "profile": "source",
+      "tests_passed": 11,
+      "exit_code": 0,
+      "log": "docs/validation/history/m05-candidate1-core-service-stop-failure/source-stop-regressions.log",
+      "log_sha256": "358ec801e2192705bbcca405d39e510086ab4cc7fd60c083a4bebccc3878bc38"
+    }
+  ],
+  "root_cause": "The exact engineering/diagnostic BusyBox grep -a -F returns 1 on the fixture NUL-separated dnsmasq argv; the prior stop function then removed the PID file and returned success without signalling the process. Source BusyBox behaves differently and does not support -z.",
+  "correction": [
+    "NUL-to-newline conversion after rejecting embedded newlines",
+    "exact executable/config/PID-file ownership, including duplicate and alternate config-option rejection",
+    "canonical PID and regular nonsymlink PID file required",
+    "PID start-time identity checked before signalling and during bounded wait",
+    "gone/zombie process accepted; concurrently reaped process handled; unknown/running/timed-out/reused owner fails with PID file preserved",
+    "cleanup stop failure returns a failed fixture exit"
+  ],
+  "files": [
+    {
+      "path": "appliance/validation/core-m05-services-selftest.sh",
+      "sha256": "89cbe586c72282e3c68eb21db5ce07c50ba839940a14812321ca3033ded8097b",
+      "bytes": 12485
+    },
+    {
+      "path": "appliance/validation/test-core-services-stop.py",
+      "sha256": "e733e98da5648917913cfc0144d2e3e4a0e9aa7f1781264132d30d69944cd7fb",
+      "bytes": 11043
+    }
+  ],
+  "original_failure": {
+    "path": "docs/validation/history/m05-candidate1-core-service-stop-failure/core-services.log",
+    "sha256": "06e559a0400b914ee5514c1405d5c42fb5f89ae698de7c59665725fc7e5e5d3f",
+    "passes_before_failure": 33
+  },
+  "original_fixture_sha256": "b74c2c4f4b435dbf4647e7a0aa13d1614f3f8ef669cd69a578ea344a7229078a",
+  "busybox_diagnosis": {
+    "path": "docs/validation/history/m05-candidate1-core-service-stop-failure/busybox-cmdline-diagnosis.json",
+    "sha256": "4dbd4a6b48616ba43f6410f299f13da40d0047d0d692b68060d7c83432bee1ae"
+  },
+  "native_rerun_required": true
+}

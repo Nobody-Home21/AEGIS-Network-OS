@@ -1,0 +1,53 @@
+#!/bin/sh
+# Optional AEGIS full-administrator AI management engine. Does not bypass actuator.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+config=/var/lib/aegis/controller/ai-operator.json
+pidfile=/run/aegis/ai-operator.pid
+case "${1:-start}" in
+start)
+    [ -s "$config" ] || exit 0
+    [ -x /usr/bin/python3 ] || { echo 'AEGIS AI requires python3 runtime' >&2; exit 1; }
+    [ -x /usr/sbin/aegis-ai-operator ] || exit 1
+    # Disabled configs must not create stale PID files. Malformed or unsafe
+    # config is an error, rather than silently starting a privileged process.
+    if /usr/bin/python3 /usr/sbin/aegis-ai-operator --config "$config" --probe; then
+        :
+    else
+        rc=$?
+        [ "$rc" = 3 ] && exit 0
+        exit "$rc"
+    fi
+    mkdir -p /run/aegis
+    exec 9>/run/aegis/ai-operator-start.lock
+    flock 9
+    if [ -s "$pidfile" ]; then
+        pid=$(cat "$pidfile")
+        case "$pid" in ''|*[!0-9]*) echo 'Invalid AI operator PID' >&2; exit 1;; esac
+        if kill -0 "$pid" 2>/dev/null && [ -r "/proc/$pid/cmdline" ]; then
+            case "$(tr '\000' ' ' <"/proc/$pid/cmdline")" in
+            *'/usr/sbin/aegis-ai-operator'*) exit 0;;
+            esac
+        fi
+        rm -f "$pidfile"
+    fi
+    /usr/bin/python3 /usr/sbin/aegis-ai-operator --config "$config" --daemon </dev/null >/dev/null 2>&1 &
+    echo "$!" > "$pidfile"
+    ;;
+stop)
+    [ -s "$pidfile" ] || exit 0
+    pid=$(cat "$pidfile")
+    case "$pid" in ''|*[!0-9]*) exit 1;; esac
+    if kill -0 "$pid" 2>/dev/null; then
+        [ -r "/proc/$pid/cmdline" ] || exit 1
+        case "$(tr '\000' ' ' <"/proc/$pid/cmdline")" in
+        *'/usr/sbin/aegis-ai-operator'*) kill -TERM "$pid";;
+        *) echo 'Refusing to stop an unrelated PID' >&2; exit 1;;
+        esac
+    fi
+    rm -f "$pidfile"
+    ;;
+restart) "$0" stop; exec "$0" start;;
+*) echo 'Usage: S43aegis-ai-operator {start|stop|restart}' >&2; exit 2;;
+esac

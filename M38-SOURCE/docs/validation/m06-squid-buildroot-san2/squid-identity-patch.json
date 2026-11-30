@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "package": "squid",
+  "upstream_version": "7.6",
+  "upstream_archive_sha256": "852178fdc37c5b0786a934fc990c7d2fffc82acf19b2284be209b96431d25992",
+  "scope": "Aegis local SAN and TLS connection identity corrections; source-profile port, not a runtime qualification",
+  "patches": [
+    {
+      "path": "patches/squid/7.6/0001-strict-origin-ip-and-dns-san.patch",
+      "sha256": "2634f3886e58a4919f1a0f89ad39b9af59c0ef0498a9b87ef475399dbcb08d2e"
+    },
+    {
+      "path": "patches/squid/7.6/0002-normalize-tls-connection-identities.patch",
+      "sha256": "7e575e3181949a7fd5dcd6609670533a7973aac9abed617a2785987267d14e18"
+    }
+  ],
+  "version_source": {
+    "path": "configure.ac",
+    "sha256": "68575bb3b3f359831ea0e82c13b478f8697ed4391cfb38b541d10330b8627d9e"
+  },
+  "changed_source": {
+    "path": "src/ssl/support.cc",
+    "upstream_sha256": "f8881757cf82bd1a9ec9c431cfea87b397ed2468f59e38920cadf838eecd9108",
+    "patched_sha256": "84338971368296a04e7a4b728ea5b0c95180d6673b20d3b427949356a1723b8a"
+  },
+  "added_sources": [
+    {
+      "path": "src/ssl/TlsIdentity.h",
+      "sha256": "8efee544e6f06abefdb315b0fab736203245b23da56b9cda77c41094ebd42af2"
+    }
+  ]
+}

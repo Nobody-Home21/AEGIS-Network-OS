@@ -1,0 +1,89 @@
+# AEGIS policy revision 1. Atomic replacement of AEGIS-owned tables only.
+add table inet aegis
+delete table inet aegis
+table inet aegis {
+  chain raw_prerouting {
+    type filter hook prerouting priority raw; policy accept;
+    iifname "lan0" fib daddr type local ip saddr 192.168.50.0/24 tcp dport 8443 counter return comment "protected:management-raw"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 ip protocol 2 counter drop comment "raw:probe-igmp"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto 47 counter drop comment "raw:probe-gre"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto 50 counter drop comment "raw:probe-esp"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 ip protocol 51 counter drop comment "raw:probe-ah"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto 132 counter drop comment "raw:probe-sctp"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto 136 counter drop comment "raw:probe-udplite"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto 4 counter drop comment "raw:probe-ipip"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto 41 counter drop comment "raw:probe-ipv6"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto 89 counter drop comment "raw:probe-ospf"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto 103 counter drop comment "raw:probe-pim"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto 112 counter drop comment "raw:probe-vrrp"
+  }
+  chain mangle_prerouting {
+    type filter hook prerouting priority mangle; policy accept;
+  }
+  chain mangle_forward {
+    type filter hook forward priority mangle; policy accept;
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto tcp counter ip dscp set 16 comment "mangle:service-dscp"
+  }
+  chain mangle_output {
+    type route hook output priority mangle; policy accept;
+  }
+  chain mangle_postrouting {
+    type filter hook postrouting priority mangle; policy accept;
+  }
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iifname "lo" accept
+    ct state invalid counter drop
+    iifname != { "lan0" } tcp dport 8443 counter drop comment "protected:management-ingress"
+    iifname "lan0" ip saddr 192.168.50.0/24 tcp dport 8443 counter accept comment "protected:management"
+    tcp dport 8443 counter drop comment "protected:management-source"
+    tcp dport 22 counter drop comment "protected:ssh-source"
+    ct state established accept
+    ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } accept
+    meta l4proto 58 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } accept
+    iifname "wan0" udp sport 67 udp dport 68 accept
+    iifname "lan0" udp dport 53 accept
+    iifname "lan0" tcp dport 53 accept
+    iifname "lan0" udp sport 68 udp dport 67 accept
+  }
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state invalid counter drop
+    iifname "lan0" oifname "wan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 192.0.2.2/32 meta l4proto tcp ct state { new } tcp dport { 8081-8089 } counter drop comment "manual:service-range-drop"
+    iifname "lan0" oifname "wan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 meta l4proto 132 ct state { new, established } sctp dport { 3868, 5000-5100 } counter accept comment "manual:service-sctp-ports"
+    iifname "lan0" oifname "wan0" meta nfproto ipv6 ip6 saddr 2001:db8:1::/64 ip6 daddr 2001:db8:2::/64 meta l4proto 58 counter accept comment "manual:service-icmpv6"
+    iifname "lan0" oifname "wan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 counter accept comment "manual:lan-internet"
+    ct state established accept
+    ct state related meta l4proto { 1, 58 } accept
+  }
+  chain output {
+    type filter hook output priority filter; policy accept;
+    oifname "lan0" ip daddr 192.168.50.0/24 ct direction reply tcp sport 8443 counter accept comment "protected:management-reply"
+  }
+}
+add table ip aegis_nat
+delete table ip aegis_nat
+table ip aegis_nat {
+  chain prerouting {
+    type nat hook prerouting priority dstnat; policy accept;
+    iifname "lan0" fib daddr type local ip saddr 192.168.50.0/24 tcp dport 8443 counter return comment "protected:management-dnat"
+    iifname "lan0" ip saddr 192.168.50.0/24 meta l4proto udp udp dport 53 counter redirect to :53 comment "nat:service-dns-redirect"
+  }
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    oifname "wan0" ip saddr 192.168.50.0/24 counter masquerade comment "nat:wan-masquerade"
+  }
+}
+# AEGIS Geo policy v1
+# management-sha256 aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7
+add table inet aegis_geo
+delete table inet aegis_geo
+table inet aegis_geo {
+  comment "aegis:geo:v1"
+}
+# AEGIS queue classification v1
+add table inet aegis_qos
+delete table inet aegis_qos
+table inet aegis_qos {
+  comment "aegis:qos:v1"
+}

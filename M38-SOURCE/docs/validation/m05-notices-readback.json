@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "scope": "Integrity and source/build identity only; current runtime qualification is reported separately.",
+  "independent_readback": {
+    "regular_members": 589,
+    "manifest_entries_verified": 588,
+    "baseline_bytes_preserved": 549,
+    "fixed_tar_metadata": true,
+    "gzip_mtime_zero": true
+  },
+  "rejection_cases": [
+    "parent traversal",
+    "duplicate member",
+    "symbolic link",
+    "hard link",
+    "baseline checksum mismatch"
+  ],
+  "archive_sha256": "e909be922128c3f9fb75e28112c4a7285078c7ebd5995e280dbbdc82a0bea215",
+  "independent_rebuild": {
+    "separate_complete_builder_invocations": 2,
+    "archives_byte_identical": true,
+    "audit_reports_byte_identical": true
+  },
+  "controller_sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e",
+  "final_iso_files_verified": {
+    "engineering": {
+      "bytes": 79405056,
+      "sha256": "7ad9d8ffe63b32b09d1348966ed2dbe623b652abe10bdb2b20b47642d6f37be7"
+    },
+    "source": {
+      "bytes": 84803584,
+      "sha256": "157a17e5f966edabe6ad4e33d7b4028b4528c475e79fc88c9bb7c8dbda1d19b3"
+    }
+  },
+  "historical_kernel_runtime_qualified_flag_preserved": true
+}

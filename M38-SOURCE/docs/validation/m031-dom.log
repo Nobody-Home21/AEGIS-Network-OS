@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aegis-network-os-ui-tests@0.3.1 test:ui
+> node tests/browser-smoke-dom.cjs
+
+{
+  "passed": 105,
+  "failed": 0,
+  "report": ".validation/dom-results.json",
+  "limitations": [
+    "DOM integration only: no real browser rendered pixels or mobile geometry.",
+    "Dialog showModal/close and structuredClone use minimal compatibility shims.",
+    "File selection and download use DOM shims; native picker, save dialog, and browser Blob URL behavior are not tested.",
+    "CSP headers are checked structurally; browser CSP enforcement is not tested.",
+    "The model response is an explicitly labeled local protocol fixture, not a real LLM quality evaluation.",
+    "Startup metadata escaping uses an explicit status fixture; actual boot behavior is validated separately in QEMU.",
+    "Network audit-warning presentation uses an explicit response fixture after a real successful confirmation; storage fault behavior is validated separately.",
+    "Update restart-failure, recovery-phase and stale-health presentation use an explicit response fixture; actual boot recovery is validated in disposable guests.",
+    "Sensor statistics and runtime-authority presentation use explicitly injected UI response fixtures; these do not establish packet capture, loss, or confinement on the host.",
+    "Qualification provider runs use a deterministic loopback protocol fixture that abstains or holds a response for cancellation; no real-model quality is measured.",
+    "Live firewall enforcement is disabled; host networking is never changed."
+  ]
+}
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

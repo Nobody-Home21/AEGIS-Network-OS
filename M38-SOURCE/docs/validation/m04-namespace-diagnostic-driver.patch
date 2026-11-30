@@ -1,0 +1,471 @@
+--- /dev/null
++++ .validation/m04-namespace-diagnostic/namespace-readonly-check.py
+@@ -0,0 +1,276 @@
++#!/usr/bin/env python3
++"""Observe a fresh child network namespace without changing its networking."""
++import argparse
++import base64
++import datetime
++import gzip
++import hashlib
++import importlib.util
++import io
++import json
++import math
++import os
++from pathlib import Path
++import re
++import secrets
++import shutil
++import subprocess
++import tarfile
++import tempfile
++import time
++
++
++ROOT = Path(__file__).resolve().parents[2]
++HERE = ROOT / 'appliance/validation'
++WORK = '/run/m04-namespace-diagnostic'
++SCRIPT = Path(__file__).with_name('namespace-observe.sh')
++IDENTITY_COMMAND = "printf 'binary='; sha256sum /usr/bin/aegis | cut -d ' ' -f 1; printf ';tty='; tty; printf ';'"
++MEDIA_SETUP_COMMAND = ('mkdir -p /mnt/nsdiag; mount -t iso9660 -o ro,nodev,nosuid /dev/sr1 /mnt/nsdiag >/run/nsdiag-media.log 2>&1; '
++                       + "printf 'exit=%s;busybox=' \"$?\"; /mnt/nsdiag/busybox sha256sum /mnt/nsdiag/busybox | cut -d ' ' -f 1; printf ';'")
++RECORD_KEYS = {
++    'parent_self_namespace', 'parent_pid1_namespace', 'parent_ip_target', 'parent_ip_sha256',
++    'namespace_create', 'namespace_delete', 'namespace_present_after_cleanup', 'child_exec',
++    'child_self_namespace', 'child_pid1_namespace', 'child_ip_target', 'child_ip_sha256',
++    'child_ip_version', 'link_oneline', 'link_detailed', 'link_json',
++    'addresses_ipv4', 'addresses_ipv6', 'routes_ipv4', 'routes_ipv6', 'proc_net_dev',
++}
++
++
++def load(name, path):
++    spec = importlib.util.spec_from_file_location(name, path)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++helpers = load('namespace_diag_boot', HERE / 'boot-check.py')
++origin = load('namespace_diag_origin', HERE / 'origin-boot-check.py')
++
++
++def sha(path):
++    with path.open('rb') as stream:
++        return hashlib.file_digest(stream, 'sha256').hexdigest()
++
++
++def framed(vga, command, timeout=25):
++    # Existing emitter adds 87 ASCII characters including its final newline.
++    # Offline preflight also measures the actual emitted wrapper.
++    if not command.isascii() or len(command) > 700:
++        raise RuntimeError('Diagnostic console command exceeds its input bound')
++    return origin.framed_probe(vga, command, timeout=timeout)
++
++
++def diagnostic_command(namespace):
++    if re.fullmatch(r'm04-observe-[0-9a-f]{8}', namespace) is None:
++        raise ValueError('Invalid diagnostic namespace name')
++    command = 'sh /mnt/nsdiag/namespace-observe.sh ' + namespace
++    command += ' >/run/m04-namespace-driver.log 2>&1; ns_status=$?; '
++    command += "printf 'exit=%s;' \"$ns_status\"; "
++    command += '[ ! -f ' + WORK + "/capture.tgz ] || { printf 'bytes='; /mnt/nsdiag/busybox wc -c <" + WORK + '/capture.tgz; '
++    command += "printf ';sha256='; /mnt/nsdiag/busybox sha256sum " + WORK + "/capture.tgz | cut -d ' ' -f 1; printf ';'; }"
++    return command
++
++
++def chunk_command(index):
++    if type(index) is not int or not 0 <= index < 22:
++        raise ValueError('Invalid diagnostic capture chunk')
++    return ("printf 'chunk='; /mnt/nsdiag/busybox dd if=" + WORK
++            + '/capture.tgz bs=750 skip=' + str(index)
++            + " count=1 2>/dev/null | /mnt/nsdiag/busybox base64; printf ';'")
++
++
++def parse_capture(data):
++    if not data or len(data) > 16384:
++        raise ValueError('Compressed diagnostic exceeds its bound')
++    with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
++        plain = stream.read(131073)
++    if len(plain) > 131072:
++        raise ValueError('Expanded diagnostic exceeds its bound')
++    files = {}
++    with tarfile.open(fileobj=io.BytesIO(plain), mode='r:') as archive:
++        for member in archive:
++            if member.isdir() and member.name in ('.', './'):
++                continue
++            name = member.name.removeprefix('./')
++            match = re.fullmatch(r'([a-z][a-z0-9_]+)\.(stdout|stderr|status)', name)
++            if (not member.isfile() or match is None or match[1] not in RECORD_KEYS
++                    or name in files or member.size > 32768):
++                raise ValueError('Unexpected diagnostic archive member')
++            files[name] = archive.extractfile(member).read()
++    expected = {key + '.' + suffix for key in RECORD_KEYS for suffix in ('stdout', 'stderr', 'status')}
++    if set(files) != expected:
++        raise ValueError('Diagnostic record set is incomplete')
++    records = {}
++    for key in sorted(RECORD_KEYS):
++        status = files[key + '.status'].decode('ascii').strip()
++        if re.fullmatch(r'[0-9]{1,3}', status) is None or not 0 <= int(status) <= 255:
++            raise ValueError('Invalid diagnostic command status')
++        records[key] = {'exit_status': int(status)}
++        for suffix in ('stdout', 'stderr'):
++            raw = files[key + '.' + suffix]
++            records[key][suffix] = raw.decode('utf-8', errors='strict')
++            records[key][suffix + '_sha256'] = hashlib.sha256(raw).hexdigest()
++    return records
++
++
++def validate_observation(records):
++    for key, record in records.items():
++        if record['exit_status'] != 0:
++            raise RuntimeError('Read-only diagnostic command failed: ' + key)
++    value = lambda key: records[key]['stdout'].strip()
++    parent, initial, child, child_initial = [value(key) for key in (
++        'parent_self_namespace', 'parent_pid1_namespace', 'child_self_namespace', 'child_pid1_namespace')]
++    if (not all(re.fullmatch(r'net:\[[0-9]+\]', item) for item in (parent, initial, child, child_initial))
++            or parent != initial or child_initial != initial or child == initial):
++        raise RuntimeError('Diagnostic namespace isolation proof failed')
++    if value('namespace_present_after_cleanup') != '0':
++        raise RuntimeError('Diagnostic namespace was not removed')
++    if value('parent_ip_target') != value('child_ip_target'):
++        raise RuntimeError('Product ip path differs across namespaces')
++    ip_hash = value('child_ip_sha256')
++    if (not re.fullmatch(r'[0-9a-f]{64}  /usr/sbin/ip', ip_hash)
++            or value('parent_ip_sha256') != ip_hash):
++        raise RuntimeError('Product ip executable identity differs across namespaces')
++    return {'parent_netns': parent, 'pid1_netns': initial, 'child_netns': child,
++            'child_distinct_from_pid1': True, 'namespace_removed': True,
++            'ip_target': value('child_ip_target'), 'ip_sha256': ip_hash.split()[0],
++            'link_oneline_count': len(records['link_oneline']['stdout'].splitlines())}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--tool-root', type=Path, required=True)
++    parser.add_argument('--iso', type=Path, required=True)
++    parser.add_argument('--controller', type=Path, required=True)
++    parser.add_argument('--output-dir', type=Path, required=True)
++    args = parser.parse_args()
++    tools, iso, controller = (path.resolve() for path in (args.tool_root, args.iso, args.controller))
++    frozen = {'iso': iso, 'controller': controller, 'driver': Path(__file__).resolve(),
++              'diagnostic_script': SCRIPT, 'diagnostic_busybox': tools / 'usr/bin/busybox',
++              'vga_helpers': HERE / 'boot-check.py', 'console_helpers': HERE / 'origin-boot-check.py',
++              'qemu': tools / 'usr/bin/qemu-system-x86_64',
++              'bios': tools / 'usr/share/seabios/bios-256k.bin',
++              'vga_bios': tools / 'usr/share/seabios/vgabios-stdvga.bin',
++              'xorriso': tools / 'usr/bin/xorriso'}
++    before = {name: sha(path) for name, path in frozen.items()}
++    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
++    output = args.output_dir.resolve() / ('source-' + stamp + '-' + secrets.token_hex(3))
++    output.mkdir(parents=True, exist_ok=False)
++    report = {'schema_version': 1, 'diagnostic_only': True, 'qualification_pass': False,
++              'inputs': before, 'phase': 'initialization', 'failure': None,
++              'serial_device': False, 'writable_disk': False, 'startup_keyboard_input': False,
++              'host_network_changes': False, 'product_configuration_changed': False,
++              'diagnostic_link_address_route_or_firewall_changes': False,
++              'diagnostic_packets_generated': False,
++              'normal_boot_note': 'Ordinary appliance startup may perform its configured DHCP/networking; this diagnostic generates no packet probe.',
++              'emulator': {'accelerator': 'tcg', 'virtual_cpus': 1, 'thread_mode': 'single', 'memory_mib': 768},
++              'scope': 'Create one fresh child network namespace; read product ip and kernel namespace inventories; remove that namespace. No native packet suite.',
++              'guest_stopped': False}
++
++    def save():
++        (output / 'namespace-observation.json').write_text(json.dumps(report, indent=2) + '\n')
++
++    def phase(value):
++        report['phase'] = value
++        save()
++        print('NAMESPACE DIAGNOSTIC: ' + value, flush=True)
++
++    process = qmp = vga = None
++    with tempfile.TemporaryDirectory(prefix='aegis-namespace-observation-') as temporary:
++        temporary = Path(temporary)
++        fixtures = temporary / 'fixtures'; fixtures.mkdir()
++        for name, path in {'busybox': frozen['diagnostic_busybox'], 'namespace-observe.sh': SCRIPT}.items():
++            shutil.copyfile(path, fixtures / name)
++            (fixtures / name).chmod(0o755)
++        env = dict(os.environ, LD_LIBRARY_PATH=str(tools / 'usr/lib/x86_64-linux-gnu'))
++        diagnostic_iso = temporary / 'diagnostic.iso'
++        subprocess.run([str(frozen['xorriso']), '-as', 'mkisofs', '-quiet', '-R', '-V', 'AEGIS_NS_OBSERVE',
++                        '-o', str(diagnostic_iso), str(fixtures)], env=env, check=True,
++                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
++        report['diagnostic_media_sha256'] = sha(diagnostic_iso)
++        port = helpers.free_port()
++        command = [str(frozen['qemu']), '-L', str(tools / 'usr/share/qemu'), '-bios', str(frozen['bios']),
++                   '-machine', 'pc', '-cpu', 'max', '-accel', 'tcg,thread=single', '-m', '768', '-smp', '1',
++                   '-vga', 'none', '-device', 'VGA,romfile=' + str(frozen['vga_bios']),
++                   '-display', 'none', '-serial', 'none', '-monitor', 'none', '-no-reboot', '-no-shutdown',
++                   '-qmp', f'tcp:127.0.0.1:{port},server=on,wait=off', '-boot', 'd', '-cdrom', str(iso),
++                   '-drive', f'file={diagnostic_iso},format=raw,media=cdrom,readonly=on,index=3',
++                   '-netdev', 'user,id=wan,restrict=on,net=10.0.2.0/24,dhcpstart=10.0.2.15',
++                   '-device', 'virtio-net-pci,netdev=wan,mac=52:54:00:12:34:01',
++                   '-netdev', 'user,id=lan,restrict=on,net=192.168.77.0/24,host=192.168.77.254,dhcpstart=192.168.77.10',
++                   '-device', 'virtio-net-pci,netdev=lan,mac=52:54:00:12:34:02']
++        try:
++            phase('Booting exact source image with no startup input')
++            with (temporary / 'qemu.stderr').open('wb') as stderr:
++                process = subprocess.Popen(command, env=env, stdin=subprocess.DEVNULL,
++                                           stdout=subprocess.DEVNULL, stderr=stderr)
++            qmp = helpers.Qmp(port, process); vga = helpers.Vga(qmp, temporary)
++            vga.wait(lambda text: re.search(r'login\s*:', text, re.I), 'VGA login', timeout=180)
++            vga.type('admin\n')
++            vga.wait(lambda text: 'Password:' in text, 'password prompt', timeout=60, visible=True)
++            time.sleep(.5)
++            for character in 'aegis\n':
++                vga.type(character); time.sleep(.06)
++            vga.wait(lambda text: 'aegis#' in text, 'authenticated shell', timeout=90)
++            identity = framed(vga, IDENTITY_COMMAND)
++            if identity != {'binary': before['controller'], 'tty': '/dev/tty1'}:
++                raise RuntimeError('Authenticated console controller identity differs')
++            report['console_identity'] = identity
++            mounted = framed(vga, MEDIA_SETUP_COMMAND)
++            if mounted.get('exit') != '0' or mounted.get('busybox') != before['diagnostic_busybox']:
++                raise RuntimeError('Read-only diagnostic media identity differs')
++            namespace = 'm04-observe-' + secrets.token_hex(4)
++            phase('Creating, reading and removing one fresh child namespace')
++            metadata = framed(vga, diagnostic_command(namespace), timeout=200)
++            report['capture_metadata'] = metadata
++            save()
++            if (metadata.get('exit') != '0' or not re.fullmatch(r'[0-9]{1,5}', metadata.get('bytes', ''))
++                    or not 0 < int(metadata['bytes']) <= 16384
++                    or not re.fullmatch(r'[0-9a-f]{64}', metadata.get('sha256', ''))):
++                raise RuntimeError('Bounded namespace diagnostic did not complete')
++            phase('Reading bounded capture through VGA without network transport')
++            data = bytearray()
++            for index in range(math.ceil(int(metadata['bytes']) / 750)):
++                observed = framed(vga, chunk_command(index))
++                chunk = base64.b64decode(observed.get('chunk', ''), validate=True)
++                if not 0 < len(chunk) <= 750:
++                    raise RuntimeError('Invalid namespace capture chunk')
++                data.extend(chunk)
++            if len(data) != int(metadata['bytes']) or hashlib.sha256(data).hexdigest() != metadata['sha256']:
++                raise RuntimeError('Namespace capture integrity differs')
++            records = parse_capture(bytes(data))
++            report['records'] = records
++            save()
++            report['observation'] = validate_observation(records)
++            report['diagnostic_complete'] = True
++        except Exception as error:
++            report['failure'] = str(error)[:500]
++            report['diagnostic_complete'] = False
++            if vga is not None:
++                try:
++                    (output / 'private-failure-console.txt').write_text(helpers.sanitized(vga.text(), []))
++                except Exception:
++                    pass
++        finally:
++            if qmp is not None:
++                try: qmp.call('quit')
++                except Exception: pass
++                try: qmp.close()
++                except Exception: pass
++            if process is not None:
++                try: process.wait(timeout=5)
++                except subprocess.TimeoutExpired:
++                    process.kill(); process.wait()
++                report['guest_stopped'] = process.poll() is not None
++    report['inputs_unchanged'] = before == {name: sha(path) for name, path in frozen.items()}
++    report['success'] = (report.get('diagnostic_complete', False) and report['guest_stopped']
++                         and report['inputs_unchanged'] and report['failure'] is None)
++    save()
++    print(json.dumps({'report': str(output / 'namespace-observation.json'), 'success': report['success'],
++                      'qualification_pass': False, 'failure': report['failure']}), flush=True)
++    if not report['success']:
++        raise SystemExit(1)
++
++
++if __name__ == '__main__':
++    main()
+--- /dev/null
++++ .validation/m04-namespace-diagnostic/namespace-observe.sh
+@@ -0,0 +1,73 @@
++#!/bin/sh
++# Diagnostic media only: inventory one fresh child namespace, then remove it.
++# No packet generator, firewall command, link, address or route mutation exists.
++set -u
++export PATH=/usr/sbin:/usr/bin:/sbin:/bin
++bb=/mnt/nsdiag/busybox
++work=/run/m04-namespace-diagnostic
++records=$work/records
++owned=0
++
++capture() {
++    key=$1
++    budget=$2
++    shift 2
++    (ulimit -f 64; "$bb" timeout -s KILL "$budget" "$@") >"$records/$key.stdout" 2>"$records/$key.stderr"
++    result=$?
++    printf '%s\n' "$result" >"$records/$key.status"
++}
++
++if [ "${1:-}" = child ]; then
++    capture child_self_namespace 8 "$bb" readlink /proc/self/ns/net
++    capture child_pid1_namespace 8 "$bb" readlink /proc/1/ns/net
++    child_id=$(cat "$records/child_self_namespace.stdout")
++    initial_id=$(cat "$records/child_pid1_namespace.stdout")
++    [ -n "$child_id" ] && [ "$child_id" != "$initial_id" ] || exit 31
++    capture child_ip_target 8 "$bb" readlink -f /usr/sbin/ip
++    capture child_ip_sha256 8 "$bb" sha256sum /usr/sbin/ip
++    capture child_ip_version 8 /usr/sbin/ip -Version
++    capture link_oneline 8 /usr/sbin/ip -o link show
++    capture link_detailed 8 /usr/sbin/ip -d -o link show
++    capture link_json 8 /usr/sbin/ip -j -d link show
++    capture addresses_ipv4 8 /usr/sbin/ip -4 -j address show
++    capture addresses_ipv6 8 /usr/sbin/ip -6 -j address show
++    capture routes_ipv4 8 /usr/sbin/ip -4 -j route show table all
++    capture routes_ipv6 8 /usr/sbin/ip -6 -j route show table all
++    capture proc_net_dev 8 cat /proc/self/net/dev
++    printf 'CHILD_CAPTURE_COMPLETE\n'
++    exit 0
++fi
++
++[ "$(cat /etc/aegis/appliance)" = AEGIS-DEDICATED-APPLIANCE ] || exit 20
++[ "$(id -u)" = 0 ] || exit 21
++case "${1:-}" in m04-observe-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]) ns=$1 ;; *) exit 22 ;; esac
++[ ! -e "$work" ] && [ ! -e "/run/netns/$ns" ] || exit 23
++umask 077
++mkdir "$work" && mkdir "$records" || exit 24
++capture parent_self_namespace 8 "$bb" readlink /proc/self/ns/net
++capture parent_pid1_namespace 8 "$bb" readlink /proc/1/ns/net
++parent_id=$(cat "$records/parent_self_namespace.stdout")
++initial_id=$(cat "$records/parent_pid1_namespace.stdout")
++[ -n "$parent_id" ] && [ "$parent_id" = "$initial_id" ] || exit 25
++capture parent_ip_target 8 "$bb" readlink -f /usr/sbin/ip
++capture parent_ip_sha256 8 "$bb" sha256sum /usr/sbin/ip
++
++cleanup() {
++    if [ "$owned" = 1 ]; then
++        capture namespace_delete 8 /usr/sbin/ip netns del "$ns"
++        owned=0
++    fi
++}
++trap cleanup EXIT HUP INT TERM
++capture namespace_create 8 /usr/sbin/ip netns add "$ns"
++[ "$(cat "$records/namespace_create.status")" = 0 ] || exit 26
++owned=1
++capture child_exec 120 /usr/sbin/ip netns exec "$ns" sh /mnt/nsdiag/namespace-observe.sh child
++cleanup
++trap - EXIT HUP INT TERM
++if [ -e "/run/netns/$ns" ]; then printf '1\n'; else printf '0\n'; fi >"$records/namespace_present_after_cleanup.stdout"
++printf '\n' >"$records/namespace_present_after_cleanup.stderr"
++printf '0\n' >"$records/namespace_present_after_cleanup.status"
++"$bb" tar -czf "$work/capture.tgz" -C "$records" . || exit 27
++[ "$("$bb" wc -c <"$work/capture.tgz")" -le 16384 ] || exit 28
++printf 'NAMESPACE_CAPTURE_READY\n'
+--- /dev/null
++++ .validation/m04-namespace-diagnostic/test-namespace-observation.py
+@@ -0,0 +1,113 @@
++#!/usr/bin/env python3
++import copy
++import gzip
++import importlib.util
++import io
++from pathlib import Path
++import re
++import subprocess
++import tarfile
++import unittest
++
++spec = importlib.util.spec_from_file_location('namespace_observe', Path(__file__).with_name('namespace-readonly-check.py'))
++driver = importlib.util.module_from_spec(spec); spec.loader.exec_module(driver)
++
++
++class Vga:
++    def __init__(self): self.lines = []
++    def type(self, text):
++        self.lines.append(text)
++        self.frame = re.match(r"printf 'AEGIS_ORIGIN_BEGIN_%s\\n' ([0-9a-f]{8}); ", text)[1]
++    def text(self):
++        return 'AEGIS_ORIGIN_BEGIN_' + self.frame + '\nok=1;\nAEGIS_ORIGIN_END_' + self.frame
++
++
++def files():
++    result = {key + '.' + suffix: b'0\n' if suffix == 'status' else b''
++              for key in driver.RECORD_KEYS for suffix in ('stdout', 'stderr', 'status')}
++    for key, value in {
++        'parent_self_namespace': 'net:[1]\n', 'parent_pid1_namespace': 'net:[1]\n',
++        'child_self_namespace': 'net:[2]\n', 'child_pid1_namespace': 'net:[1]\n',
++        'parent_ip_target': '/usr/sbin/ip\n', 'child_ip_target': '/usr/sbin/ip\n',
++        'parent_ip_sha256': 'a' * 64 + '  /usr/sbin/ip\n',
++        'child_ip_sha256': 'a' * 64 + '  /usr/sbin/ip\n',
++        'namespace_present_after_cleanup': '0\n', 'link_oneline': '1: lo\n2: diagnostic-fixture\n',
++    }.items(): result[key + '.stdout'] = value.encode()
++    return result
++
++
++def archive(values, extra=None):
++    plain = io.BytesIO()
++    with tarfile.open(fileobj=plain, mode='w:') as stream:
++        for name, data in values.items():
++            info = tarfile.TarInfo('./' + name); info.size = len(data)
++            stream.addfile(info, io.BytesIO(data))
++        if extra is not None:
++            info, data = extra
++            stream.addfile(info, io.BytesIO(data))
++    return gzip.compress(plain.getvalue(), mtime=0)
++
++
++class ObservationTests(unittest.TestCase):
++    def test_actual_frames_and_all_shell_sources_parse(self):
++        commands = [driver.IDENTITY_COMMAND, driver.MEDIA_SETUP_COMMAND,
++                    driver.diagnostic_command('m04-observe-01234567')]
++        commands += [driver.chunk_command(i) for i in range(22)]
++        vga = Vga()
++        for command in commands:
++            driver.framed(vga, command)
++            self.assertLessEqual(len(vga.lines[-1]), 787)
++            parsed = subprocess.run(['/bin/sh', '-n'], input=vga.lines[-1], text=True, capture_output=True)
++            self.assertEqual(parsed.returncode, 0, parsed.stderr)
++        parsed = subprocess.run(['/bin/sh', '-n', str(driver.SCRIPT)], capture_output=True)
++        self.assertEqual(parsed.returncode, 0, parsed.stderr)
++
++    def test_archive_roundtrip_and_isolation_proof(self):
++        records = driver.parse_capture(archive(files()))
++        observation = driver.validate_observation(records)
++        self.assertTrue(observation['child_distinct_from_pid1'])
++        self.assertTrue(observation['namespace_removed'])
++        self.assertEqual(observation['link_oneline_count'], 2)
++
++    def test_archive_rejects_escape_symlink_duplicate_incomplete_and_bad_status(self):
++        for name, kind in [('../escape', tarfile.REGTYPE), ('link_oneline.stdout', tarfile.SYMTYPE),
++                           ('link_oneline.stdout', tarfile.REGTYPE)]:
++            info = tarfile.TarInfo(name); info.type = kind; info.linkname = '/etc/shadow'
++            with self.assertRaises(ValueError): driver.parse_capture(archive(files(), (info, b'')))
++        values = files(); values.pop('link_oneline.stdout')
++        with self.assertRaises(ValueError): driver.parse_capture(archive(values))
++        values = files(); values['link_oneline.status'] = b'not a status'
++        with self.assertRaises(ValueError): driver.parse_capture(archive(values))
++
++    def test_archive_rejects_bounded_size_violations(self):
++        with self.assertRaises(ValueError): driver.parse_capture(b'x' * 16385)
++        with self.assertRaises(ValueError): driver.parse_capture(gzip.compress(b'x' * 131073))
++        values = files(); values['link_oneline.stdout'] = b'x' * 32769
++        with self.assertRaises(ValueError): driver.parse_capture(archive(values))
++
++    def test_invalid_isolation_identity_cleanup_or_command_status_never_pass(self):
++        records = driver.parse_capture(archive(files()))
++        for key, field, value in [
++            ('child_self_namespace', 'stdout', 'net:[1]'),
++            ('parent_self_namespace', 'stdout', 'net:[3]'),
++            ('child_pid1_namespace', 'stdout', 'net:[3]'),
++            ('namespace_present_after_cleanup', 'stdout', '1'),
++            ('child_ip_target', 'stdout', '/other/ip'),
++            ('child_ip_sha256', 'stdout', 'b' * 64 + '  /usr/sbin/ip'),
++            ('link_json', 'exit_status', 1),
++        ]:
++            changed = copy.deepcopy(records); changed[key][field] = value
++            with self.assertRaises(RuntimeError): driver.validate_observation(changed)
++
++    def test_console_arguments_and_emitted_line_bounds_reject_invalid_inputs(self):
++        for name in ['other', 'm04-observe-123456789', 'm04-observe-00000000;id']:
++            with self.assertRaises(ValueError): driver.diagnostic_command(name)
++        for index in [-1, 22, '0', True]:
++            with self.assertRaises(ValueError): driver.chunk_command(index)
++        for command in ['x' * 701, '\u00e9']:
++            vga = Vga()
++            with self.assertRaises(RuntimeError): driver.framed(vga, command)
++            self.assertEqual(vga.lines, [])
++
++
++if __name__ == '__main__': unittest.main()

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "scope": "Disposable public-trust-only A/B diagnostic images; not deployment artifacts",
+  "private_signing_material_accepted_or_included": false,
+  "original_payloads_unchanged": {
+    "aegis-validation-x86_64-bios.iso": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+    "vmlinuz": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+    "aegis-validation-initramfs.cpio.gz": "d89b99396680e09952feae30dbfd2fe2f469693635e6b9c2a9af37cab9db8d6f",
+    "rootfs.squashfs": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5"
+  },
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "image_manifest_sha256": "bcb549cf3150fce59f6368cd114664ae1e2253f2e3e89a2bf9b4d3d19d0ef84a",
+  "deriver_sha256": "6559758f0c78c77e6e647be5090829df86c0207baf70e494d8cafef829a57fc6",
+  "orchestrator_sha256": "05aefd390c08b167a8442762a2045751cca267ea2b71ba99e15937807aa9156d",
+  "derivatives": [
+    {
+      "label": "base",
+      "directory": "/tmp/aegis-qa06-candidate10-base",
+      "derivation_sha256": "418b26a044e3a9d389f553a305043b02486b8db864223476adb0676f6b428c27",
+      "files": {
+        "vmlinuz": {
+          "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+          "bytes": 15197184
+        },
+        "initramfs.gz": {
+          "sha256": "65110172a27ccc4ad13583408098936319b4e0b8c12b0496b3c77dd53c2fa544",
+          "bytes": 2388529
+        },
+        "rootfs.squashfs": {
+          "sha256": "7bea88eeeead71182bb47e3ede602736b539c0a117f56d74a48e49a472a86c42",
+          "bytes": 75968512
+        }
+      },
+      "must_not_deploy": true,
+      "iso": {
+        "bytes": 114470912,
+        "sha256": "96d895d1c0fbcbc4ba3b8873952bc7b597f9dd3efd62ed131629facefb5c5639"
+      }
+    },
+    {
+      "label": "601",
+      "directory": "/tmp/aegis-qa06-candidate10-601",
+      "derivation_sha256": "9b933d5cbccfbcfd0340c387c6c56228b4f6c4e15010ff175921d6f66ab06ad9",
+      "files": {
+        "vmlinuz": {
+          "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+          "bytes": 15197184
+        },
+        "initramfs.gz": {
+          "sha256": "70850907887fa7fb240a148698f41241f499f0f9410546518d5be39a44f844be",
+          "bytes": 2388528
+        },
+        "rootfs.squashfs": {
+          "sha256": "d2999f7d32fc14bce86be2c100db279a8554214ccdc5400dea56acfbc2e72d6a",
+          "bytes": 75968512
+        }
+      },
+      "must_not_deploy": true
+    },
+    {
+      "label": "602",
+      "directory": "/tmp/aegis-qa06-candidate10-602",
+      "derivation_sha256": "fb0861cd4ce332f0b454751faf0a0e74352fd8fc435516a3a2971ece69b23e6d",
+      "files": {
+        "vmlinuz": {
+          "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+          "bytes": 15197184
+        },
+        "initramfs.gz": {
+          "sha256": "11e84779387efafb1fecb6ec23556f99b67b2fd4b6bed05d349c8ab721f72293",
+          "bytes": 2388535
+        },
+        "rootfs.squashfs": {
+          "sha256": "6c72a35c00284adcdb8414d7c6e0cab95aaf2816eead04eed1578d7eff4cc548",
+          "bytes": 75968512
+        }
+      },
+      "must_not_deploy": true
+    }
+  ],
+  "native_update_results": "Pending separate BIOS/UEFI lifecycle execution"
+}

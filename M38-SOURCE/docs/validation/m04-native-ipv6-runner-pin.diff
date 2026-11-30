@@ -1,0 +1,11 @@
+--- run-native-profile.py.before
++++ run-native-profile.py.after
+@@ -20,7 +20,7 @@
+ PINS = {
+     'target/release/aegis': 'f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6',
+     'appliance/validation/services-topology-check.py': 'a92fc3f7bde093ce5773c4893728323bd71aabca2cb3ec01376baef2bfbd4841',
+-    'appliance/validation/services-m04-selftest.sh': 'cfeae509d3cc1fedbfea0a028c29e3aa01d3edb5a741ed064f958a45132e940a',
++    'appliance/validation/services-m04-selftest.sh': '44f3256f89da76c96970ccda3b629376d5c9ad4eddce1452b9a5b2bd2c8b0421',
+     '.validation/m04-source-candidate5/aegis-source-x86_64.iso': 'cab86b4ec7a55fd4352dc69c394583e774529d113129b2626a536bd8d9eb5de0',
+     '.validation/m04-engineering-candidate5/aegis-validation-x86_64-bios.iso': '4347f6c817d3556cd05d7ee8fb9acacf750e704f95efd8348116308352488172',
+ }

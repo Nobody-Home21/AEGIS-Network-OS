@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "scope": "Host source-built replacement boundary and original signed-engine feature-control checks; no rebuilt-engine or image runtime claim",
+  "result": "PASS",
+  "unittest_methods": 2,
+  "positive_cases": 2,
+  "negative_cases": 24,
+  "source_files_sha256": {
+    "appliance/validation/native_squid_override.py": "445f7efc22cb6b25ace3f2da473979e97e0fd65e31e8b82205869e3eaf3382d3",
+    "appliance/validation/test-native-squid-override.py": "693d1d912eb852e459852d78f1e10c75ab6af9df801a3f1882d911e0a1d496b3",
+    "appliance/validation/build-initramfs.py": "d52b2da8ec63ec801a8a5839de76c69299c0ef287151fc5caf14700b38663387"
+  },
+  "test_log_sha256": "75144b4f134e8979f32076e5cde56170ed1eb9f3e12d8d9969083177382fcd1f",
+  "original_squid_sha256": "2a5d6c5552fc1b5e9a6749af950844d4d009ff7f6fa87748bd753ae241c19dd7",
+  "original_feature_report_sha256": "89b3068aa27054f9f915e81f3f1c9e9c0facce3db02f8415c26ec318216d52dc",
+  "native_patched_engine_tested": false
+}

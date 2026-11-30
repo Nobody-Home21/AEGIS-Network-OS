@@ -1,0 +1,34 @@
+{
+  "unit_test_modules": [
+    "appliance/validation/test-network-announcements.py",
+    "appliance/validation/test-arp-observations.py",
+    "appliance/validation/test-services-resolver.py",
+    "appliance/validation/test-services-readiness.py",
+    "appliance/validation/test-services-ipv6-probe.py",
+    "appliance/validation/test-core-image.py",
+    "appliance/validation/test-detection-stats.py",
+    "appliance/validation/test-diagnostic-console.py",
+    "appliance/validation/test-installer-credentials.py",
+    "appliance/validation/test-installer-ssh.py",
+    "appliance/validation/test-update-lifecycle.py",
+    "appliance/validation/test-core-services-stop.py",
+    "appliance/validation/test-pack-update.py",
+    "appliance/validation/test-milestone-image.py",
+    "appliance/validation/test-native-squid-override.py",
+    "appliance/validation/test-squid-support.py",
+    "scripts/test-qualify-source.py"
+  ],
+  "namespace_guard_entry_point": "appliance/validation/test-services-namespace.py",
+  "native_metadata_gate": "appliance/validation/test-squashfs-ownership.py",
+  "scope": "Host file, archive, read-only stub and owned child-process checks; no host networking or appliance changes",
+  "excluded": [
+    {
+      "module": "appliance/validation/test-core-m06-namespace.py",
+      "reason": "Executed once through its registered test-services-namespace.py entry point"
+    },
+    {
+      "module": "appliance/validation/test-bootstrap-tls.py",
+      "reason": "Requires a host TCP listener and both historical profile inputs; final real guest HTTPS/installer gates cover current image TLS separately"
+    }
+  ]
+}

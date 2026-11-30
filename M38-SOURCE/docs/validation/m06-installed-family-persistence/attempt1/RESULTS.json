@@ -1,0 +1,25 @@
+{
+  "result": "FAIL",
+  "passed": 21,
+  "errors": 1,
+  "native_executed": false,
+  "reason": "The duplicate-hook negative control accidentally used syntactically invalid Python; refusal occurred as IndentationError before the expected explicit RuntimeError.",
+  "files": {
+    "installed-family-persistence.py": {
+      "bytes": 29539,
+      "sha256": "9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81"
+    },
+    "run-installer-lifecycle-supplements.py": {
+      "bytes": 11249,
+      "sha256": "65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe"
+    },
+    "test-installed-family-persistence.py": {
+      "bytes": 25710,
+      "sha256": "7e4a013fae20322d87d32e80f0adb93ec6d0c2861d4859bb59ce9ea970671cfb"
+    },
+    "installed-family-inert-run1.log": {
+      "bytes": 5441,
+      "sha256": "0b502923fb0782cec4f8eac0fe07026ff636db8dfea5f36c92262e829472a4b4"
+    }
+  }
+}

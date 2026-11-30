@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "classification": "transport_fixture_failure",
+  "model_response_quality_measured": false,
+  "failure": "Self-signed CA:TRUE certificate was presented as the server leaf; Rust webpki rejected CaUsedAsEndEntity.",
+  "tls_verification_bypassed": false,
+  "original_artifacts_retained_byte_for_byte": {
+    "results": {
+      "file": "m03-provider-invalid-certificate-results.json",
+      "sha256": "dbc525126e4a30879f711691d9a9f2b2429aa930f3f460b9cf783c2ebc14b9d5"
+    },
+    "components": {
+      "file": "m03-provider-invalid-certificate-components.json",
+      "sha256": "fa4566ceb3ddbb573c3de62e76533e7572d66e88d33d5f7f8fa74deaa2409b67"
+    }
+  },
+  "first_campaign": {
+    "cases_recorded": 9,
+    "transport_errors": 9,
+    "actual_model_responses": 0,
+    "live_actions_applied": 0
+  },
+  "diagnostic": {
+    "python_verified_models_http_status": 200,
+    "rustls_probe_exit_code": 0,
+    "rustls_probe_result": "reqwest::Error { kind: Request, url: \"https://127.0.0.1:39667/v1/models\", source: hyper_util::client::legacy::Error(Connect, Custom { kind: Other, error: Custom { kind: InvalidData, error: InvalidCertificate(Other(OtherError(CaUsedAsEndEntity))) } }) }",
+    "model_generation_requests_sent": 0,
+    "endpoint": "GET /v1/models",
+    "tls_verification_enabled": true
+  },
+  "repair": "Separate root CA trust anchor and signed CA:FALSE server certificate with localhost/127.0.0.1 SAN and serverAuth EKU.",
+  "model_corpus_labels_policy_thresholds_sampling_unchanged": true,
+  "corrected_campaign_report": "../m03-real-provider-results.json"
+}

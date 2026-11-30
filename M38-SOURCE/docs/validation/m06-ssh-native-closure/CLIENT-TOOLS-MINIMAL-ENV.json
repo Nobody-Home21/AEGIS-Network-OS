@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Pinned host-side installer SSH client tools under an explicit minimal environment; no network login has been attempted.",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "client_version": "OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.9 29 Sep 2026",
+  "native_and_independent_public_fingerprint_agree": true,
+  "ephemeral_private_key_removed": true,
+  "ssh_sha256": "af3b04ec5653755032fc18ad02445e4e51170e75d8bac4265647d423caa9a83e",
+  "ssh_keygen_sha256": "4a16f170f7c80d6643d3ffada36d396c9d7b1d63238a218628e37af38d6107c0"
+}

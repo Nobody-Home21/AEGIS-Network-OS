@@ -1,0 +1,53 @@
+%YAML 1.1
+---
+# Operational sensor configuration. Rules are operator-supplied via -S.
+# No test signatures or implied threat coverage are installed here.
+default-log-dir: /var/log/suricata
+classification-file: /etc/suricata/classification.config
+reference-config-file: /etc/suricata/reference.config
+max-pending-packets: 1024
+runmode: workers
+stats:
+  enabled: yes
+  interval: 10
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - stats:
+            totals: yes
+            threads: no
+            deltas: no
+            null-values: yes
+security:
+  # Applied by Suricata after its ordinary workers have initialized.
+  limit-noproc: yes
+  lua:
+    allow-rules: no
+    allow-restricted-functions: no
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes
+nfq:
+  mode: accept
+  batchcount: 1
+stream:
+  inline: yes
+  memcap: 64mb
+  reassembly:
+    memcap: 64mb
+    depth: 1mb
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+      libhtp:
+        default-config:
+          personality: IDS
+          request-body-limit: 100kb
+          response-body-limit: 100kb

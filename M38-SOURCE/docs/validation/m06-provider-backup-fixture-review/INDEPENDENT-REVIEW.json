@@ -1,0 +1,39 @@
+{
+  "kind": "aegis-provider-credential-backup-fixture-independent-review",
+  "recorded_at": "2026-11-25T15:51:40.898965+00:00",
+  "result": "NO_BLOCKING_SOURCE_REVIEW_FINDING",
+  "reviewed_test_sha256": "cfcec3e8c7ebcec944df35bc697b92490c8e41a41a8844d8e1c51923dce7d33e",
+  "original_failure": "Preserved run3 case stopped because backup inspection required an administrator credential; the synthetic Runtime-only setup had never initialized one.",
+  "correction_scope": [
+    "Only the failing case changes from synchronous test to Tokio async.",
+    "Supported AuthService::new on the same owned TempDir controller with live=false performs a real default administrator login and verifies its token.",
+    "Both encrypted archives must include administrator and provider credential state.",
+    "Each committed/confirmed restore must retain the exact generated administrator hash, then satisfy the existing provider rotation/removal and cold-open assertions.",
+    "Existing ciphertext non-disclosure and pending-restore mutation refusal checks remain."
+  ],
+  "isolation": [
+    "configured() owns the TempDir for the entire test.",
+    "AuthService live=false disables shared-console synchronization; no deployment directory or host-user mutation is introduced.",
+    "All provider values, backup passphrase and default login are disposable fixture values."
+  ],
+  "source_archive_sha256": "7e00063b74c1761772cafc54f6cbf06b72b4816a4950c935daa2ac6a07d6c22a",
+  "unchanged_production": [
+    {
+      "path": "src/auth.rs",
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9",
+      "matches_run3": true
+    },
+    {
+      "path": "src/backup.rs",
+      "sha256": "9bb35db4dca53f105c490c2fc217b530135d5bcf73541a908549adcf16a15923",
+      "matches_run3": true
+    }
+  ],
+  "execution": {
+    "test_run": false,
+    "cargo_run": false,
+    "guest_or_engine_run": false,
+    "source_mutation_by_reviewer": false
+  },
+  "execution_still_required": true
+}

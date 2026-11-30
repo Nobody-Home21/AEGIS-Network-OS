@@ -1,0 +1,169 @@
+{
+  "kind": "aegis-diagnostic-typed-config-preservation",
+  "status": "prepared; coordinated source and native execution pending",
+  "scope": "Diagnostic source correction only. No guest, mount, namespace operation, engine, compiler or network test executed by preparation. Shell syntax and pinned Rust2021 formatting checked.",
+  "reason": "Old short-TLS diagnostic appended raw Squid configuration. New exact compiled-configuration binding correctly disallows it; keep product binding and obtain fixed DNS mapping and negative attribution independently.",
+  "previous_preparation": {
+    "path": "docs/validation/m06-squid-reload-readiness/PREPARED.json",
+    "bytes": 6336,
+    "sha256": "29d562085d791a1640ba0c98cc05c83eb97b9b46f43e61ce584ee2d8b7e85f1e"
+  },
+  "snapshots": [
+    {
+      "path": "docs/validation/m06-tls-typed-config-fixture/native_utm.before.rs",
+      "bytes": 116587,
+      "sha256": "f3b63a9b2ec2d9d6e16f113bdd1afc4f156aa2aa2abe94e53fb93f57e2a3f748"
+    },
+    {
+      "path": "docs/validation/m06-tls-typed-config-fixture/native_utm.after.rs",
+      "bytes": 121550,
+      "sha256": "186ee920b8fe44de87afa7e4f555cba4178b2b82d08fdd5d7f78a462869eafce"
+    },
+    {
+      "path": "docs/validation/m06-tls-typed-config-fixture/utm-tls-identity.before.sh",
+      "bytes": 1392,
+      "sha256": "dd4ad500d80c437ad87ef6cd2ee15f4e2819e955f7fc39fba47fba655fc12779"
+    },
+    {
+      "path": "docs/validation/m06-tls-typed-config-fixture/utm-tls-identity.after.sh",
+      "bytes": 4347,
+      "sha256": "180b500ae1e8e9b069f91cee0b4e722bda857d0639aafcd2ce969a390dafc114"
+    }
+  ],
+  "deltas": [
+    {
+      "path": "docs/validation/m06-tls-typed-config-fixture/native_utm.patch",
+      "bytes": 12028,
+      "sha256": "3f295a451d6f2ea194233d3239c451b3203a692a48601aaedef38bbb91961049"
+    },
+    {
+      "path": "docs/validation/m06-tls-typed-config-fixture/utm-tls-identity.patch",
+      "bytes": 4023,
+      "sha256": "94e60dd186ea51631818c3f90ca334a3614ed8290a9305cab3e547a93e7c3046"
+    }
+  ],
+  "native_before_reconstruction": "Applied the exact previously recorded unified delta to the stored R5 source; resulting f3b63a9b hash matches the earlier PREPARED receipt.",
+  "old_wrapper_from_frozen_medium": {
+    "medium_sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+    "path": "/utm-tls-identity.sh",
+    "extraction_exit": 0,
+    "extraction_log": {
+      "path": "docs/validation/m06-tls-typed-config-fixture/original-wrapper-extraction.log",
+      "bytes": 815,
+      "sha256": "514b4be69b3ef926eda084ee255a76561eeae911299a8f08ca0800425845b881"
+    },
+    "file": {
+      "path": "docs/validation/m06-tls-typed-config-fixture/utm-tls-identity.before.sh",
+      "bytes": 1392,
+      "sha256": "dd4ad500d80c437ad87ef6cd2ee15f4e2819e955f7fc39fba47fba655fc12779"
+    }
+  },
+  "production": {
+    "build": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-candidate10-build-run1/BUILD-MANIFEST.json",
+      "bytes": 18589,
+      "sha256": "332185b6bac053b23a093186c1d6afad06356a611c5fa2a2f1eb6b4a67694ea3"
+    },
+    "held_utm_inputs": [
+      {
+        "path": "src/utm.rs",
+        "bytes": 143779,
+        "sha256": "223993e4ada180192426830b02b1456779b7b7d66971f90f4dd94f8274237775"
+      },
+      {
+        "path": "src/utm_reload.rs",
+        "bytes": 28863,
+        "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+      },
+      {
+        "path": "src/extensions.rs",
+        "bytes": 28549,
+        "sha256": "223c1c5a444b6b362e4d9a7ac5944b2d01615423a8b515ac6385cab4dbf9e0ee"
+      }
+    ],
+    "matches_build_inputs": 47,
+    "build_inputs": 48,
+    "known_root_owned_cleanup": [
+      {
+        "before": {
+          "bytes": 91773,
+          "mode": 420,
+          "mtime_ns": 1795612982211485950,
+          "path": "src/backup.rs",
+          "sha256": "2d3ab9a646d16a709ebc9adf2f303899ce9f8dac8c6be84b40eacffd6e2f1be8"
+        },
+        "after": {
+          "path": "src/backup.rs",
+          "bytes": 91761,
+          "sha256": "9bb35db4dca53f105c490c2fc217b530135d5bcf73541a908549adcf16a15923"
+        }
+      }
+    ],
+    "cleanup_delta": {
+      "path": "docs/validation/m06-tls-typed-config-fixture/production-build-import-cleanup.patch",
+      "bytes": 290,
+      "sha256": "9fcd56d8c4ede775075ee9fd93507472935fa61ed4bd2145e5ca591514e18cfd"
+    },
+    "qualification": "Full qualifier must establish current controller identity; build-run1 controller is not prematurely asserted byte-identical."
+  },
+  "contract": {
+    "hosts": "Disposable guest only: separate mount/network namespaces, reviewed make-rprivate and propagation inventory, fixed public default /etc/hosts read-only bind, exact old digest after unmount. No raw Squid configuration writes.",
+    "positive": "Existing strict client verification, original versus bumped certificate comparison, copied SAN and exact clean HTTP payload checks retained.",
+    "negative": "Each request captures its own origin certificate-alert counter. Only received certificate-related Rustls alerts qualify; EOF, timeout, HandshakeFailure and other alerts cannot qualify. Three-second observation wait resends no request. Original HTTP application count must stay unchanged before and after.",
+    "connections": "Connection: close only for short identity selector origins; product persistence configuration unchanged.",
+    "source_test": "New finite classifier unit control is prepared, not executed here."
+  },
+  "pinned_error_propagation_sources": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-rustls-0.26.6/src/common/mod.rs",
+      "bytes": 13765,
+      "sha256": "7cc0944f8b864248120594378a3c04594b83c934467319be4147783f365b1e6b"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/axum-server-0.7.3/src/tls_rustls/mod.rs",
+      "bytes": 20235,
+      "sha256": "f00a9e082156300cec75accff21af8f40d21b51df93e381c430c6a0c4aa1f172"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/axum-server-0.7.3/src/tls_rustls/future.rs",
+      "bytes": 3686,
+      "sha256": "95e68690983f3ca336093cf152e2b4a134c0b90def463cf0fd8e823848f6f3b8"
+    }
+  ],
+  "reviews": "Root and qualification_review accepted exact current test/wrapper hashes by read-only review. Qualification review checked pinned Rustls error boxing and acceptor propagation. No native pass inferred.",
+  "checks_performed": [
+    {
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "argv": [
+        "sh",
+        "-n",
+        "appliance/validation/utm-tls-identity-selftest.sh"
+      ],
+      "exit": 0
+    },
+    {
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "argv": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/busybox",
+        "sh",
+        "-n",
+        "appliance/validation/utm-tls-identity-selftest.sh"
+      ],
+      "exit": 0
+    },
+    {
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "argv": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "--check",
+        "tests/native_utm.rs"
+      ],
+      "exit": 0
+    }
+  ],
+  "preparation_history": "Initial comprehensive build comparison correctly stopped at the known backup unused-import cleanup; this report records the explicit delta instead of claiming all48 inputs unchanged."
+}

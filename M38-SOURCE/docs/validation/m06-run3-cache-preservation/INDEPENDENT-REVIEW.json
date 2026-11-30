@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "bytes": 8463,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-run3-cache-preservation/reviewed-preserver.py",
+      "sha256": "727d9a0e3647aa5b77fbab0f433883b7e337ea45aa79df2fe29e368f7494bc55"
+    },
+    {
+      "bytes": 4097,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-run3-cache-preservation/old-to-preserver.diff",
+      "sha256": "b622cb80e9a931c9f7e3baa230682a8fd105c96d55cce66308bc968515a2f79d"
+    }
+  ],
+  "blocking_findings": [],
+  "comparison_script": {
+    "bytes": 7598,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/compact-release-cache.py",
+    "sha256": "4030c764b1cbf457c590e1b3a7627af30bf4816e3591f97d54beb1aac4ef9532"
+  },
+  "confirmed_boundaries": [
+    "The exact completed run3 PASS, unchanged-input flags and expected manifest/controller digest fields are required before output creation.",
+    "The logical target/release path must be the expected symlink and the cache root must not be a symlink.",
+    "All three lock files retain both flock and lockf locks throughout inventory, archive creation and readback.",
+    "The old digest, inventory and idle-check functions are AST-identical; complete byte, mode, owner, link and final inventory readback remains.",
+    "After final inventory and idle checks, lstat requires the original directory device/inode, the expected logical symlink target, and all three original regular empty lock-file device/inodes.",
+    "The final identity checks precede the VERIFIED_ARCHIVE result.",
+    "No unlink, rmtree, remove, rmdir, rename or replace call remains. expanded_reconstructible_entries_removed is false."
+  ],
+  "execution": {
+    "cache_inventory_run": false,
+    "cache_reclaimed": false,
+    "cargo_invoked": false,
+    "native_guest_started": false,
+    "old_compactor_executed": false,
+    "preserver_executed": false
+  },
+  "kind": "independent_idle_cache_preservation_source_review",
+  "observed_at": "2026-11-25T15:35:10.295053+00:00",
+  "pinned_authority": {
+    "controller_sha256": "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc",
+    "frozen_manifest_sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40",
+    "source_run": "/tmp/aegis-source-candidate10-run3"
+  },
+  "prior_review_finding": {
+    "issue": "The removal of the destructive tail also removed final root and lock inode comparisons.",
+    "resolution": "Corrected before VERIFIED_ARCHIVE is emitted.",
+    "reviewed_sha256": "b09c64ad00fea8cfb83755f5e911ccbc0a61e9cd84bf59be9a1f98a44e441e0d"
+  },
+  "result": "SOURCE_REVIEW_PASS_NOT_EXECUTED",
+  "reviewed_script": {
+    "bytes": 8463,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/preserve-release-cache-run3.py",
+    "sha256": "727d9a0e3647aa5b77fbab0f433883b7e337ea45aa79df2fe29e368f7494bc55"
+  },
+  "schema_version": 1,
+  "scope": "Static read-only review of the external script; no archive or durable-save result is inferred. Later reclamation still requires its own durable Library save receipt and explicit authorization."
+}

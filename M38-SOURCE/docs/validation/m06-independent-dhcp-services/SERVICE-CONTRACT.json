@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "scope": "Implemented independent DHCP family/service contract; source-bound design record, validation reported separately",
+  "runtime_qualified": false,
+  "source_inputs": [
+    {
+      "bytes": 27406,
+      "mode": 493,
+      "mtime_ns": 1795616208217434719,
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e"
+    },
+    {
+      "bytes": 2383,
+      "mode": 420,
+      "mtime_ns": 1795616345568176846,
+      "path": "config/example-policy.json",
+      "sha256": "aa540075cbc2909f4532388f7ae0a5872c780f5fe91cbed1df668505b80045d2"
+    },
+    {
+      "bytes": 181659,
+      "mode": 420,
+      "mtime_ns": 1795616468136502342,
+      "path": "src/advanced.rs",
+      "sha256": "cdfec18fcb03bdf79fc08c8dd92a525a3dd5e4676dbf05cbf28f4423908fa8ba"
+    },
+    {
+      "bytes": 29019,
+      "mode": 420,
+      "mtime_ns": 1795616468152502530,
+      "path": "src/extensions.rs",
+      "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292"
+    },
+    {
+      "bytes": 28447,
+      "mode": 420,
+      "mtime_ns": 1795616468292504173,
+      "path": "src/main.rs",
+      "sha256": "604fc1999032ca7c4bb1b8fccb62635100883c06d5e011145ff26f1cc0613968"
+    },
+    {
+      "bytes": 30774,
+      "mode": 420,
+      "mtime_ns": 1795616468348504830,
+      "path": "src/maintenance.rs",
+      "sha256": "4141875368ba412afb42b3e9877a8305da852e9d12f3fddf01673bf2dd29fb76"
+    },
+    {
+      "bytes": 114258,
+      "mode": 420,
+      "mtime_ns": 1795616173129021635,
+      "path": "src/network.rs",
+      "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e"
+    },
+    {
+      "bytes": 100094,
+      "mode": 420,
+      "mtime_ns": 1795616468004500794,
+      "path": "src/policy.rs",
+      "sha256": "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57"
+    },
+    {
+      "bytes": 105622,
+      "mode": 420,
+      "mtime_ns": 1795617059491457261,
+      "path": "src/runtime.rs",
+      "sha256": "333d1ace02a02acbf67efabb48001a0ac242b07ee1e1063aafe2b00b71dbce6e"
+    },
+    {
+      "bytes": 54871,
+      "mode": 420,
+      "mtime_ns": 1795616468288504125,
+      "path": "src/server.rs",
+      "sha256": "82e2370cf77917bd144b38af82c3985177450e1f88d84f1606757117c97435b6"
+    },
+    {
+      "bytes": 12275,
+      "mode": 420,
+      "mtime_ns": 1795616852177016149,
+      "path": "src/services/native.rs",
+      "sha256": "e3bb4d24f66aff177bfa201ea10ba3a22062576bbf5dd04ccf2c600af0f2e09b"
+    },
+    {
+      "bytes": 10982,
+      "mode": 420,
+      "mtime_ns": 1795616991942662042,
+      "path": "src/services/recovery.rs",
+      "sha256": "65b5cb190a0b9e977bf802c3b6a12f6140eb5d66bd0c9a8699f4a99b29dac713"
+    },
+    {
+      "bytes": 34025,
+      "mode": 420,
+      "mtime_ns": 1795616986146593823,
+      "path": "src/services.rs",
+      "sha256": "87fa283fe535652036376036b975136659b0daf7b61e151d21ce376a1c8208c8"
+    },
+    {
+      "bytes": 5483,
+      "mode": 420,
+      "mtime_ns": 1795616250929938246,
+      "path": "tests/advanced_ha_wg.rs",
+      "sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8"
+    },
+    {
+      "bytes": 96249,
+      "mode": 420,
+      "mtime_ns": 1795616538561330829,
+      "path": "tests/native_advanced_services.rs",
+      "sha256": "ed7347c26a06381a4955a3d034e4310ec8e959ed187d96109bd4b2150740ab55"
+    },
+    {
+      "bytes": 13080,
+      "mode": 420,
+      "mtime_ns": 1795616852465019590,
+      "path": "tests/services_independent.rs",
+      "sha256": "8e941502c1036df30fb7d5a5e616502851049df007f259392dc9319b743b8205"
+    }
+  ],
+  "scoped_input_manifest": {
+    "path": "/tmp/aegis-independent-services-scope-run1/inputs-before.json",
+    "bytes": 79640,
+    "sha256": "97b8afc30728056187f506b7ec43e56deda3151315aacb15c68231d594902528"
+  },
+  "factory_profile": {
+    "reference": "Policy::example and AdvancedConfig::default; actual hardware startup computes effective LAN pools from static/fallback observations",
+    "dhcpv4_enabled": true,
+    "dhcpv4_configured": true,
+    "dns_enabled": true,
+    "dns_configured": true,
+    "system_dns_client_enabled": null,
+    "system_dns_effective_enabled": true,
+    "system_dns_mode": "shared",
+    "dhcpv6_enabled": false,
+    "dhcpv6_configured": false,
+    "router_advertisements_enabled": false,
+    "router_advertisements_configured": false,
+    "dhcpv4_relay_enabled": false,
+    "dhcpv4_relay_configured": false,
+    "dhcpv6_relay_enabled": false,
+    "dhcpv6_relay_configured": false,
+    "optional_entries": {
+      "ipv6": [],
+      "dhcp_relay": [],
+      "prefix_delegation": []
+    },
+    "hardware_limit": "An upstream LAN DHCP lease suppresses a competing local DHCPv4 pool; custom fallback settings are retained."
+  },
+  "public_controls": [
+    {
+      "path": "dhcpv4_enabled",
+      "api": "PUT /api/services",
+      "confirmation": "POST /api/network/confirm",
+      "omitted_mutation_field": "Retains the current switch; an old API client cannot re-enable a disabled server"
+    },
+    {
+      "path": "advanced.dhcpv6_enabled",
+      "api": "PUT /api/advanced",
+      "confirmation": "POST /api/network/confirm"
+    },
+    {
+      "path": "advanced.router_advertisements_enabled",
+      "api": "PUT /api/advanced",
+      "confirmation": "POST /api/network/confirm"
+    }
+  ],
+  "legacy_deserialization": {
+    "omitted_dhcpv4_enabled": "None; effective enabled iff stored DHCPv4 pools are nonempty",
+    "omitted_dhcpv6_enabled": "None; effective enabled iff an enabled IPv6 row has stateful or stateless mode",
+    "omitted_router_advertisements_enabled": "None; effective enabled iff any IPv6 row is enabled",
+    "new_factory_values": "Explicit true for core DHCPv4, explicit false for optional DHCPv6 and RA",
+    "ui_legacy_row_edit": "Root has identified a UI-only correction needed to freeze prior effective globals before replacing an omitted-flag legacy row; deferred until the active scoped gate completes."
+  },
+  "native_processes": [
+    {
+      "name": "dnsmasq",
+      "roles": [
+        "LAN DNS",
+        "shared router-local DNS when selected",
+        "DHCPv4 address server",
+        "DHCPv4 relay"
+      ],
+      "config": "/run/aegis/dnsmasq.conf",
+      "pid": "/run/aegis/dnsmasq.pid",
+      "leases": "/var/lib/aegis/dhcp/leases"
+    },
+    {
+      "name": "dhcpv6",
+      "roles": [
+        "DHCPv6 IA_NA address server",
+        "stateless DHCPv6 settings",
+        "router advertisements",
+        "DHCPv6 relay"
+      ],
+      "config": "/run/aegis/dhcpv6.conf",
+      "pid": "/run/aegis/dhcpv6.pid",
+      "leases": "/var/lib/aegis/dhcp/leases6",
+      "dns_port": 0,
+      "ipv4_dhcp": "Explicitly excluded on every selected interface"
+    },
+    {
+      "name": "system-dns",
+      "roles": [
+        "dedicated router-local DNS when LAN DNS is disabled and router resolver enabled"
+      ],
+      "config": "/run/aegis/system-dns.conf",
+      "pid": "/run/aegis/system-dns.pid",
+      "leases": null
+    }
+  ],
+  "status": {
+    "api": "GET /api/services",
+    "rows": [
+      "dns_service",
+      "system_dns",
+      "dhcpv4",
+      "dhcpv6",
+      "router_advertisements",
+      "dhcpv4_relay",
+      "dhcpv6_relay"
+    ],
+    "fields": {
+      "enabled": "Effective desired selection; independent of native process existence",
+      "configured": "At least one enabled eligible interface/retained server configuration exists",
+      "running": "Enabled + configured + exact managed process/configuration + required owned protocol socket",
+      "listening": "Enabled/configured protocol listener; null for RA",
+      "state": "disabled, not_configured, not_observed, stopped, unknown, not_listening or running",
+      "detail": "Bounded explanation; never treats desired enablement as observation",
+      "pid": "Observed exact engine PID or null",
+      "process_state": "Independent engine identity state",
+      "process_listener_present": "Owned protocol socket even if service is disabled; null for RA",
+      "unexpected_listener": "A disabled/unconfigured role has a socket without a legitimate shared relay/server role"
+    },
+    "process_proof": "Exact S40 argv including config/PID/user/group/family lease file; effective UID65534, canonical executable, current network namespace, stable birth/argv/UID identity, exact typed config, owned socket inode retained through two descriptor inventories",
+    "dns_proof": "Owned UDP53 and TCP53 LISTEN sockets",
+    "dhcp_proof": "Owned UDP67 in the core process or UDP547 in the IPv6 process",
+    "ra_proof": "Exact RA configuration plus owned raw ICMPv6 socket; does not prove a transmitted advertisement",
+    "lab_mode": "No host service/socket/lease observation; running remains false",
+    "disabled_server_relay": "A relay socket never labels the disabled server running or listening"
+  },
+  "effective_ipv6_modes": {
+    "rows_on": [
+      "dhcpv6.effective_modes",
+      "router_advertisements.effective_modes"
+    ],
+    "fields": [
+      "interface",
+      "configured_mode",
+      "configured_enabled",
+      "dhcpv6_mode",
+      "ra_mode",
+      "ra_slaac_fallback"
+    ],
+    "dhcpv6_values": [
+      "disabled",
+      "stateless_information",
+      "stateful_ia_na"
+    ],
+    "ra_values": [
+      "disabled",
+      "slaac",
+      "stateless",
+      "stateful"
+    ],
+    "fallback": "With RA enabled and DHCPv6 disabled, retained stateful/stateless rows compile ra-only/SLAAC and explicitly set ra_slaac_fallback=true; configured values are unchanged",
+    "dhcpv6_without_ra": "Stateful IA_NA or stateless information service can remain enabled while RA is disabled",
+    "ra_only": "No DHCPv6 server UDP547 firewall admission, reservation or expected socket; a separately enabled IPv6 relay remains a distinct permitted role"
+  },
+  "retention_and_lifecycle": {
+    "disable": "Global switches retain pools/options/reservations and IPv6 rows. Per-interface DHCPv4 disable retains a compatible custom pool by stable network identity for re-enable.",
+    "transaction": "Existing revision-checked service/Advanced change, controlled network restart, confirmation deadline and rollback",
+    "interruption": "The shared S40 network transaction restarts the managed service set; independent enablement does not promise uninterrupted peer-family PID/traffic during reconfiguration",
+    "readiness": "Core, dedicated system resolver and IPv6 engine health required for network-ready acknowledgement and update/restore health",
+    "recovery": "The actuator requests the independent network owner; it does not synchronously restart its own supervisor",
+    "recovery_budget": "Private core-service-recovery.json + private exclusive lock in controller directory; schema1, canonical boot UUID, monotonic boot seconds, max3 requests per300seconds, atomic durable reservation before request; survives actuator replacement",
+    "budget_invalidity": "Unknown schema, malformed/oversized/unsorted/future entries, unsafe authority/mode/links/path or lock contention refuse a new recovery; corrupted state is not reset",
+    "in_process_timers": "Instant for the15-second check throttle and extension-only recovery window; wall time used for audit timestamps only"
+  },
+  "limits": [
+    "No downstream-router DHCPv6 IA_PD server; the existing PD service is a client that assigns delegated /64s to local LANs",
+    "No automatic dynamic DHCPv6 lease-name import into the separate core DNS instance; static configured DNS and core DHCPv4 name sharing remain",
+    "Protocol fixture executes generated family configs under its own root fixture process; it does not alone prove final S40 UID/argv startup or uninterrupted peer-family traffic",
+    "Native family packet, final image, installed persistence and BIOS/UEFI/QA results are pending new matching artifacts"
+  ],
+  "historical_evidence": "Existing image10 results remain bound to the old controller and do not qualify the new independent service implementation",
+  "validation_reference": "The active scoped run will be preserved in a separate RESULTS/PRESERVATION record; final source/DOM/native gates remain separate."
+}

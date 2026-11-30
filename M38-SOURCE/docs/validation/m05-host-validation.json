@@ -1,0 +1,280 @@
+{
+  "release": "0.5.0",
+  "release_sequence": 500,
+  "state_compatibility": 3,
+  "controller": {
+    "bytes": 6459072,
+    "sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e",
+    "version": "aegis 0.5.0"
+  },
+  "rust": {
+    "passed": 392,
+    "failed": 0,
+    "ignored": 4,
+    "completed_suites": 23,
+    "log_sha256": "629048d3fdfc0116bc5bdd16cb2cb141309d056d51e8d6b600c5e78479abbc28",
+    "failures_present": false,
+    "ignored_scope": "Four explicit AF_UNIX tests; host socket creation returns EPERM",
+    "software_script_exit_code": 0
+  },
+  "console": [
+    {
+      "report": "console-existing.json",
+      "passed": 106,
+      "failed": 0,
+      "errors": [],
+      "binary_sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e"
+    },
+    {
+      "report": "console-network.json",
+      "passed": 53,
+      "failed": 0,
+      "errors": [],
+      "binary_sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e"
+    },
+    {
+      "report": "console-core.json",
+      "passed": 24,
+      "failed": 0,
+      "errors": [],
+      "binary_sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e"
+    }
+  ],
+  "http_origin": {
+    "passed": 57,
+    "failed": 0,
+    "completed": true,
+    "failure": null
+  },
+  "shell_syntax": {
+    "passed": 37
+  },
+  "formatting": {
+    "command": "cargo fmt --check",
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build": {
+    "toolchain": "Rust 1.100.0",
+    "cargo_arguments": [
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "incremental": false,
+    "jobs": 2,
+    "target": "host x86_64-unknown-linux-gnu; no explicit target override",
+    "rustflags": "no non-default RUSTFLAGS",
+    "locked_registry_packages": 202,
+    "offline": true
+  },
+  "records": [
+    {
+      "path": "docs/validation/m05-host/rust-tests.log",
+      "bytes": 41924,
+      "sha256": "629048d3fdfc0116bc5bdd16cb2cb141309d056d51e8d6b600c5e78479abbc28"
+    },
+    {
+      "path": "docs/validation/m05-host/rust-summary.json",
+      "bytes": 310,
+      "sha256": "2016badd5f455bad6d09e85758145a2bf325531199e0d590e97cc58ead9cd799"
+    },
+    {
+      "path": "docs/validation/m05-host/console-existing.json",
+      "bytes": 14547,
+      "sha256": "c0ba1c7120a43bc9401fb939d4df003a0e8316f15705f7382d70ef77ada185fd"
+    },
+    {
+      "path": "docs/validation/m05-host/console-network.json",
+      "bytes": 5325,
+      "sha256": "78974bee5def7cca4a473857b2afcb9a57fdb18e99bf8fc75ff140b26e54a060"
+    },
+    {
+      "path": "docs/validation/m05-host/console-core.json",
+      "bytes": 3068,
+      "sha256": "ea4787ad129f22dcbab4ac1a1659d086ccb653114080515603007dc05fba15a5"
+    },
+    {
+      "path": "docs/validation/m05-host/http-origin.json",
+      "bytes": 19289,
+      "sha256": "8813a0f1afbd0351aff1fbe0c5d8f8683773b67cde1527aae7d67cbd7d9cfe6e"
+    },
+    {
+      "path": "docs/validation/m05-host/shell-syntax.json",
+      "bytes": 8134,
+      "sha256": "881c596a9bdc720f16923798d7c7b1f670009648cca3506ed8302fe814bdcd3e"
+    },
+    {
+      "path": "docs/validation/m05-host/core-image-tests.log",
+      "bytes": 1551,
+      "sha256": "eedf545e86dd1395a7f2eac34a850ed3bc4877e463eca401fc70939dd632a40e"
+    },
+    {
+      "path": "docs/validation/m05-host/controller-build.log",
+      "bytes": 151,
+      "sha256": "73d241f009fc842ad61c3144a39c7680231ef44fb69f63d75ff4219c04fdd69a"
+    }
+  ],
+  "controller_source_inputs": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "ded7b8baaa2aae0b343c3db2e6c60c67ee99b6c164a626f4efdb22f22f3fade0"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "0d221edf6b92cc29e9b864ea5ba04c4d1867fbefe25ce7c7a10c5eb1adc6b4fa"
+    },
+    {
+      "path": "src/ai.rs",
+      "sha256": "b2388dbbac366a2562b9a9a06020c0c89ee11f2a8e8102c6812ff5278a9bba14"
+    },
+    {
+      "path": "src/appliance_status.rs",
+      "sha256": "c19f1ed6539cf00624fe5b5a04eaa758aa003a49642c9ae45d5b0a393308e9b6"
+    },
+    {
+      "path": "src/assessment.rs",
+      "sha256": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16"
+    },
+    {
+      "path": "src/auth.rs",
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+    },
+    {
+      "path": "src/backup.rs",
+      "sha256": "7b041a25bc603b95a1dfd032ff7214b817e19cf3f47e6056612222fc178ec248"
+    },
+    {
+      "path": "src/bridge_vlan.rs",
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+    },
+    {
+      "path": "src/control.rs",
+      "sha256": "95b736b543a59d7976234802c19460baf0916dc883e1124ebbef4f509a30691b"
+    },
+    {
+      "path": "src/dashboard.rs",
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+    },
+    {
+      "path": "src/detection.rs",
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+    },
+    {
+      "path": "src/frontend.rs",
+      "sha256": "eb2507086b337d167b8b97610321d3f0f0e2e585a5bba2d483a605a92eb64547"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "4068833146c77c4cf1e88c3f8ebf345bea31141249cc9b4eb9922fb8b1f8110e"
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "2278e297829a55c058a1cfa8071a92a9140fb22778374dee3c8d38e4f7412baa"
+    },
+    {
+      "path": "src/maintenance.rs",
+      "sha256": "2b19d6639f72ab944059d61e3e6f8f64d8ac291f99f595623e10163692dfc937"
+    },
+    {
+      "path": "src/network.rs",
+      "sha256": "e7263100b0a5d480400557d22bb9f20bcd67459c8e7f87c72e11b228e2877f6d"
+    },
+    {
+      "path": "src/origin.rs",
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+    },
+    {
+      "path": "src/policy.rs",
+      "sha256": "bc698396e545cf60bfba96ca7e80dae7b0256003a40224dcfae6dcf485cc2ba4"
+    },
+    {
+      "path": "src/qualification.rs",
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+    },
+    {
+      "path": "src/routing.rs",
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+    },
+    {
+      "path": "src/runtime.rs",
+      "sha256": "b70ef2eaacdfc32b831ab6a3d2404982a003522cce4bcd46468e9897179259c8"
+    },
+    {
+      "path": "src/sensor.rs",
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+    },
+    {
+      "path": "src/server.rs",
+      "sha256": "cbfa0f07fb9871ec9b6920175389b3d1515cdcaafd64527f33a301242b164288"
+    },
+    {
+      "path": "src/services.rs",
+      "sha256": "8a595b3bc1810331112b1f06398603a17308ada0f0a646820aa93a6d63d5d1b3"
+    },
+    {
+      "path": "src/storage.rs",
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    {
+      "path": "src/telemetry.rs",
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "path": "src/updates.rs",
+      "sha256": "4a10c3ffe2d2659778a3af22d1533eef8bdbc836980ceb9ecc004f5a83b8ab9e"
+    },
+    {
+      "path": "src/worker.rs",
+      "sha256": "d8d66042d445adb34f1cf6ac3d56dfe8473004accf0f0464644291d6f769be46"
+    },
+    {
+      "path": "web/app.css",
+      "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4"
+    },
+    {
+      "path": "web/app.js",
+      "sha256": "ef5e50efce877423b7923d57b3cfe10827f757ea77bc76bea04bcbc4edfc09e3"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "2ac128e66dd7edfb5b13e5ee151d5a9c35eab3bcedbde434ad681fc9e994da0f"
+    }
+  ],
+  "limits": [
+    "Four AF_UNIX-dependent Rust tests explicitly ignored because this executor rejects Unix sockets.",
+    "DOM integration uses a real lab controller; no host enforcement and no rendered-browser geometry or CSP-execution claim.",
+    "No real LLM quality or inference-speed qualification in this release.",
+    "Native packet and installation outcomes are recorded separately."
+  ],
+  "additional_boundaries": [
+    {
+      "path": "docs/validation/m05-packaging-boundaries.json",
+      "sha256": "c4bffbbdbffc6a4c6deac5c8452d7c312ba2900e951cbb1e9f3fe7849ea9a66e"
+    },
+    {
+      "path": "docs/validation/m05-update-packer-audit.json",
+      "sha256": "e0232ff59669309fb0ac66dac45704a38858ae1f825cf04c5c4602d617cea99f"
+    },
+    {
+      "path": "docs/validation/m05-inspection-host-boundary.json",
+      "sha256": "021d213028ddbf8565c00d9f7b165fa1cddb308e5f1c965a4bb478d45456f34b"
+    },
+    {
+      "path": "docs/validation/history/m05-candidate1-core-service-stop-failure/correction.json",
+      "sha256": "713996a1c9350094042d81c97a317a79d94830509a3b002da200e4cd75894ef6"
+    },
+    {
+      "path": "docs/validation/m05-inspection-launch-correction.json",
+      "sha256": "1c22a2eee7e8b8597179e92f47defe9648be1047f312bc5b05671257cf6cd3e1"
+    },
+    {
+      "path": "docs/validation/m05-installer-tool-preflight.json",
+      "sha256": "4f12c92c486b2ea54f0c23d7b13644af3b86eb10b5749636ae7fa0e4351ef907"
+    },
+    {
+      "path": "docs/validation/history/m05-installer-missing-host-fsck/tool-recovery-correction.json",
+      "sha256": "3c7591659410dbc76813d80de489297ba42f859c149f48f25f0b8cf23433842f"
+    }
+  ]
+}

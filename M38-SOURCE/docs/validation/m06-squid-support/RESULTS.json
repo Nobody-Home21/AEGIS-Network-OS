@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "registered_test_methods": 7,
+  "exit_code": 0,
+  "elapsed_seconds": 0.051,
+  "scope": "Private host target-directory fixtures for source-profile MIME normalization; no source image or native Squid execution",
+  "original_package_table": "etc/mime.conf",
+  "canonical_table": "usr/share/squid/mime.conf",
+  "image_ownership": "Buildroot fakeroot assigns root ownership in the target archive; post-build does not change host ownership",
+  "inputs": {
+    "appliance/buildroot/board/x86_64/normalize-squid-support.py": "8be034ed414c3c6305e80cc9d4f066f3d5b03a6bb46d2040237127c3c31f878f",
+    "appliance/buildroot/board/x86_64/post-build.sh": "b0018ad8961f8ef947d28f4c8c0e48e348a1f7a8b04f6e370fdc07ab81ebb73d",
+    "appliance/validation/test-squid-support.py": "19a2c9567ca82da7f197c18b1d372ec410210bf25bf9492e17e1952416c65528",
+    "scripts/test.sh": "f2afa69056826b70b5ddfc9ec108732a5bc68c0f7753df975cb40ac3ebf5a3d6"
+  },
+  "log_sha256": "9196e330b17e4f07b88d6c518f7e3200ec6d4300fac7a2e17883099ebbeb91b9"
+}

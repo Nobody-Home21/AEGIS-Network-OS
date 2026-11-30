@@ -1,0 +1,117 @@
+{
+  "complete_packets": 647,
+  "complete_bytes": 174964,
+  "incomplete_tail": false,
+  "arp_frames": [
+    {
+      "packet_index": 6,
+      "capture_seconds": 1795587649.478001,
+      "destination_mac": "ff:ff:ff:ff:ff:ff",
+      "source_mac": "52:54:00:12:34:02",
+      "vlan": null,
+      "operation": 1,
+      "sender_mac": "52:54:00:12:34:02",
+      "sender_ip": "192.168.77.10",
+      "target_mac": "ff:ff:ff:ff:ff:ff",
+      "target_ip": "192.168.77.10"
+    },
+    {
+      "packet_index": 14,
+      "capture_seconds": 1795587655.262695,
+      "destination_mac": "ff:ff:ff:ff:ff:ff",
+      "source_mac": "52:54:00:12:34:02",
+      "vlan": null,
+      "operation": 1,
+      "sender_mac": "52:54:00:12:34:02",
+      "sender_ip": "192.168.77.10",
+      "target_mac": "00:00:00:00:00:00",
+      "target_ip": "192.168.77.254"
+    },
+    {
+      "packet_index": 15,
+      "capture_seconds": 1795587655.262707,
+      "destination_mac": "52:54:00:12:34:02",
+      "source_mac": "52:55:c0:a8:4d:fe",
+      "vlan": null,
+      "operation": 2,
+      "sender_mac": "52:55:c0:a8:4d:fe",
+      "sender_ip": "192.168.77.254",
+      "target_mac": "52:54:00:12:34:02",
+      "target_ip": "192.168.77.10"
+    },
+    {
+      "packet_index": 280,
+      "capture_seconds": 1795587680.876603,
+      "destination_mac": "ff:ff:ff:ff:ff:ff",
+      "source_mac": "52:54:00:12:34:02",
+      "vlan": null,
+      "operation": 1,
+      "sender_mac": "52:54:00:12:34:02",
+      "sender_ip": "192.168.77.10",
+      "target_mac": "ff:ff:ff:ff:ff:ff",
+      "target_ip": "192.168.77.10"
+    },
+    {
+      "packet_index": 288,
+      "capture_seconds": 1795587685.682347,
+      "destination_mac": "ff:ff:ff:ff:ff:ff",
+      "source_mac": "52:54:00:12:34:02",
+      "vlan": null,
+      "operation": 1,
+      "sender_mac": "52:54:00:12:34:02",
+      "sender_ip": "192.168.77.10",
+      "target_mac": "00:00:00:00:00:00",
+      "target_ip": "192.168.77.254"
+    },
+    {
+      "packet_index": 289,
+      "capture_seconds": 1795587685.68235,
+      "destination_mac": "52:54:00:12:34:02",
+      "source_mac": "52:55:c0:a8:4d:fe",
+      "vlan": null,
+      "operation": 2,
+      "sender_mac": "52:55:c0:a8:4d:fe",
+      "sender_ip": "192.168.77.254",
+      "target_mac": "52:54:00:12:34:02",
+      "target_ip": "192.168.77.10"
+    },
+    {
+      "packet_index": 507,
+      "capture_seconds": 1795587693.074565,
+      "destination_mac": "ff:ff:ff:ff:ff:ff",
+      "source_mac": "52:54:00:12:34:02",
+      "vlan": null,
+      "operation": 1,
+      "sender_mac": "52:54:00:12:34:02",
+      "sender_ip": "192.168.77.10",
+      "target_mac": "ff:ff:ff:ff:ff:ff",
+      "target_ip": "192.168.77.10"
+    },
+    {
+      "packet_index": 515,
+      "capture_seconds": 1795587698.157402,
+      "destination_mac": "ff:ff:ff:ff:ff:ff",
+      "source_mac": "52:54:00:12:34:02",
+      "vlan": null,
+      "operation": 1,
+      "sender_mac": "52:54:00:12:34:02",
+      "sender_ip": "192.168.77.10",
+      "target_mac": "00:00:00:00:00:00",
+      "target_ip": "192.168.77.254"
+    },
+    {
+      "packet_index": 516,
+      "capture_seconds": 1795587698.157409,
+      "destination_mac": "52:54:00:12:34:02",
+      "source_mac": "52:55:c0:a8:4d:fe",
+      "vlan": null,
+      "operation": 2,
+      "sender_mac": "52:55:c0:a8:4d:fe",
+      "sender_ip": "192.168.77.254",
+      "target_mac": "52:54:00:12:34:02",
+      "target_ip": "192.168.77.10"
+    }
+  ],
+  "payloads_included": false,
+  "clock_scope": "Packet order and capture-relative intervals only; no cross-clock wall-time comparison."
+}

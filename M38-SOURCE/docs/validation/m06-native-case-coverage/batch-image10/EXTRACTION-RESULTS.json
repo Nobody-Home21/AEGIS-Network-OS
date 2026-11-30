@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Independent exact-byte extraction and semantic verification of the seven case logs exported by one native batch; does not alter original results",
+  "parent_report_sha256": "24149ac6ab347311206fcff584841a31392a712e4e7105cb078e6f57ba36485d",
+  "parent_guest_log_sha256": "d9ada14e177ba8ab82c1d294dffdb967d3b809ab9f8f3333a0f7fa57fe6e13ce",
+  "cases": [
+    {
+      "name": "control",
+      "exit": 0,
+      "seconds": 1.42,
+      "bytes": 1067,
+      "sha256": "15f8c9b0ac739476ae694da8794e315388bfeb00bad02328a97da33730bdb371",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/native-batch-run1-cases/control.log"
+    },
+    {
+      "name": "granular-readback",
+      "exit": 0,
+      "seconds": 0.97,
+      "bytes": 2802,
+      "sha256": "164be5a01e90227dcae0497ec9ba1c0378d0836baea717720208ae2d968d3dee",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/native-batch-run1-cases/granular-readback.log"
+    },
+    {
+      "name": "granular-packets",
+      "exit": 0,
+      "seconds": 0.45,
+      "bytes": 310,
+      "sha256": "457349d4441247b73494725cedb985c9cf3e9065d446150964089a842e402e0c",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/native-batch-run1-cases/granular-packets.log"
+    },
+    {
+      "name": "geo-qos-links",
+      "exit": 0,
+      "seconds": 24.46,
+      "bytes": 2746,
+      "sha256": "58694f3fb9e80ab501ac6cafd37d4bc4667403c26679897db00540256f736a54",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/native-batch-run1-cases/geo-qos-links.log"
+    },
+    {
+      "name": "geo-management",
+      "exit": 0,
+      "seconds": 41.52,
+      "bytes": 1025,
+      "sha256": "f056f0307ecd50f376504028c187987a5ed0669dedc95f2f8ff3e66330bc5cee",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/native-batch-run1-cases/geo-management.log"
+    },
+    {
+      "name": "dnssec",
+      "exit": 0,
+      "seconds": 3.65,
+      "bytes": 960,
+      "sha256": "f63be99aa9f2c1beb251c9ecd20403663b1828b7e810ae704c2112833818d1f6",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/native-batch-run1-cases/dnssec.log"
+    },
+    {
+      "name": "supplied-country-database",
+      "exit": 0,
+      "seconds": 32.61,
+      "bytes": 2632,
+      "sha256": "cdbfe30fdadfdfccd5fa2fb1ede176b7cca9f326cc656a9272b40bf08ab099fd",
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/native-batch-run1-cases/supplied-country-database.log"
+    }
+  ],
+  "granular_semantics": {
+    "json_sha256": "d2613d746d47d4b53db1b1f7d641c8fced5c9ec9510de66bb754aed9a4e0652c",
+    "chains": 13,
+    "sets": 2,
+    "rules": 34,
+    "no_chain_hooks": true,
+    "exact_action_comments": 10,
+    "exact_match_comments": 10,
+    "both_sets_bounded_32": true,
+    "rate_set_timeout_seconds": 240,
+    "connection_set_without_timeout": true,
+    "ct_count_limit_mangle_nftrace_log_observed": true,
+    "conntrack_accounting_enabled": true
+  }
+}

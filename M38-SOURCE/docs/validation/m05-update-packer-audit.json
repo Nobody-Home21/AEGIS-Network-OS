@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "release": "0.5.0",
+  "result": "PASS",
+  "command": [
+    "python3",
+    "appliance/validation/test-pack-update.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests_passed": 11,
+  "scope": "Offline CLI packaging only, using disposable temporary Ed25519 keys and deliberately nonbootable fixture payloads. No installed trust, production key, trusted update bundle, appliance or image was changed.",
+  "generation_rules": [
+    {
+      "generation": 1,
+      "target_sequence_range": "1..399",
+      "minimum_source_floor": 1
+    },
+    {
+      "generation": 2,
+      "target_sequence_range": "400..499",
+      "minimum_source_floor": 400
+    },
+    {
+      "generation": 3,
+      "target_sequence_range": "500..u64::MAX",
+      "minimum_source_floor": 500
+    }
+  ],
+  "shared_sequence_constraints": "0 < minimum_source_sequence < target_sequence < 2**64",
+  "defaults": {
+    "state_schema": 3,
+    "minimum_source_sequence": 500
+  },
+  "coverage": [
+    "independent Ed25519 verification and payload digests",
+    "tampered generation label invalidates signature",
+    "explicit generation-1 and generation-2 historical bundles",
+    "same-generation lower/upper sequence boundaries including u64 maximum",
+    "incorrect generation label in all sequence bands",
+    "generation-2 and generation-3 source-floor rejection without replacing existing output",
+    "exact generation transitions 399 to 400 and 499 to 500 rejected",
+    "legacy packaging requires both explicit legacy options",
+    "nonincreasing, nonpositive, overflowed sequences and unknown generations rejected",
+    "signing key unchanged and no temporary bundle left behind"
+  ],
+  "files": [
+    {
+      "path": "scripts/pack-update.py",
+      "bytes": 7137,
+      "sha256": "7ea9e6c0bc90d2d6455591cb883877836385202e853f115c357a19ec91ba36d1"
+    },
+    {
+      "path": "appliance/validation/test-pack-update.py",
+      "bytes": 13306,
+      "sha256": "e6350467ac4de2ddafcbf53a195d7647fd42ec7e628c06625eaf2c6de269a276"
+    },
+    {
+      "path": "docs/UPDATES.md",
+      "bytes": 17757,
+      "sha256": "cca2a3e2782504f5c7297224ae272e234d944b341ed2aff0062cfb97aeb1e18c"
+    }
+  ],
+  "log": {
+    "path": "docs/validation/m05-update-packer-tests.log",
+    "sha256": "79d25d452f485c193b87fd25f78915027dcd25b14db5a105b309f33fb46329fe"
+  }
+}

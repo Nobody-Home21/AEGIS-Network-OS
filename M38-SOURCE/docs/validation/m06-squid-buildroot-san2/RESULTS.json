@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Exact Squid7.6 source-profile SAN2 application, byte-identity verifier, extracted identity/SNI function tests and independent parser fault controls; no complete Squid7.6 binary build, handshake or traffic qualification",
+  "upstream_archive_sha256": "852178fdc37c5b0786a934fc990c7d2fffc82acf19b2284be209b96431d25992",
+  "applications": [
+    {
+      "patch": {
+        "path": "patches/squid/7.6/0001-strict-origin-ip-and-dns-san.patch",
+        "sha256": "2634f3886e58a4919f1a0f89ad39b9af59c0ef0498a9b87ef475399dbcb08d2e"
+      },
+      "command": [
+        "patch",
+        "--batch",
+        "--forward",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/patches/squid/7.6/0001-strict-origin-ip-and-dns-san.patch"
+      ],
+      "exit_code": 0,
+      "output": "patching file src/ssl/support.cc"
+    },
+    {
+      "patch": {
+        "path": "patches/squid/7.6/0002-normalize-tls-connection-identities.patch",
+        "sha256": "7e575e3181949a7fd5dcd6609670533a7973aac9abed617a2785987267d14e18"
+      },
+      "command": [
+        "patch",
+        "--batch",
+        "--forward",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/patches/squid/7.6/0002-normalize-tls-connection-identities.patch"
+      ],
+      "exit_code": 0,
+      "output": "patching file src/ssl/support.cc\npatching file src/ssl/TlsIdentity.h"
+    }
+  ],
+  "catalog_sha256": "5252cb85ec6097b4dc61cab09ff1b7920d1311828d0fde265a504166c4bf071f",
+  "verifier_sha256": "6af9694e66ce30bf552789f3fe90f9748233d13c3fc98784b89c5462547dcc48",
+  "support_sha256": "84338971368296a04e7a4b728ea5b0c95180d6673b20d3b427949356a1723b8a",
+  "shared_header_sha256": "8efee544e6f06abefdb315b0fab736203245b23da56b9cda77c41094ebd42af2",
+  "identity_sni_cases": 42,
+  "identity_sni_run_log_sha256": "cd0f3476e73552b566b4c107b81636897b15a4b069b79fa6f274b3638eaad8c8",
+  "verifier_negative_cases": [
+    {
+      "case": "changed-helper",
+      "refused": true,
+      "exit_code": 1,
+      "log_sha256": "9b7cbd929d8e08bad0a6bad0f19f3d64bf220c76be468b5f34c4d395f932a9e0"
+    },
+    {
+      "case": "helper-symlink",
+      "refused": true,
+      "exit_code": 1,
+      "log_sha256": "957b7b46c59741d9f3b8a281e8b827f0f0ffc47f2286c841af99d77fcd77b3c6"
+    },
+    {
+      "case": "changed-callback",
+      "refused": true,
+      "exit_code": 1,
+      "log_sha256": "4a67f550983a30be8defa1715155e56550e852bf496780f55e0081dc7323056d"
+    },
+    {
+      "case": "wrong-version",
+      "refused": true,
+      "exit_code": 1,
+      "log_sha256": "57ffd0ccb925fa4da9e598d0882cef67e94038e7563cd94b315c7ca617e193f7"
+    }
+  ],
+  "original_san1_patch_unchanged": true,
+  "chain_validation_tail_unchanged": true,
+  "generic_matcher_functions_unchanged": true,
+  "binary_nul_refused": true,
+  "native_squid_7_6_built": false,
+  "tls_packet_test": false,
+  "first_fixture_compile_failure": "Unused variable caused by diagnostic-only logging macro; retained run1 source/log; corrected macro evaluates same message expression without changing product code"
+}

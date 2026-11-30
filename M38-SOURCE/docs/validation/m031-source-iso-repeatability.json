@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "profile": "source",
+  "harness_sha256": "0a8ff15b513fef9399b3c4a0ee8dbc1528ba10a4f48d75272fbc8f8f16a7df6f",
+  "iso_final_sha256": "4be96b8d24c0ef85aa9b860be88288b5371d07c71a0f276153d2ee6c1100592e",
+  "iso_independent_replay_sha256": "4be96b8d24c0ef85aa9b860be88288b5371d07c71a0f276153d2ee6c1100592e",
+  "byte_identical": true,
+  "scope": "Independent source-profile xorriso replay from identical audited initramfs/checksum payloads before final scoped-script construction; controller, kernel and userland compilation were not repeated."
+}

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "result": "PLANNING_AND_INERT_GUARDS_COMPLETE_ONLY",
+  "files": [
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/PREPARATION.json",
+      "bytes": 2897,
+      "sha256": "3519c6c97645a37640c3e835a8d05407c77a042b1e3f36c51b13bd6921b4ee3a",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/CASE-INVENTORY-PLAN.json",
+      "bytes": 67973,
+      "sha256": "d5d8e2b28de2133cb0edb5345abbacca9d471eaad51dc7229c08bdea6c5e1eb9",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/REBUILD-PLAN.json",
+      "bytes": 46412,
+      "sha256": "34f469f4ebf643a13f4a9867bccaddb4107d382e86b536478281bab08f70f57d",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/PLAN-READINESS.json",
+      "bytes": 11846,
+      "sha256": "9159539c82d502eaa73ae58a0369cb8a17808eed257ea331ac964cb050453c9d",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/SOURCE-SCAN.json",
+      "bytes": 9677,
+      "sha256": "ba7c9c3abf75c3880d07b58dc070a1c4cb9e9fcfaabbb28a52c76f5899739f17",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/RECONCILIATION-GUARD-CONTROLS.json",
+      "bytes": 5168,
+      "sha256": "9ebabd0e2d35d1a435adf0d2075aad6bad1d61a9cf1a799fd16b0182dd7591b2",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/reconcile.py",
+      "bytes": 12440,
+      "sha256": "d99693dbbdbf2bde9ae8d7111a3b61920ed1767505572f0a1880ad7c026b4ccf",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/test-reconcile-metadata.py",
+      "bytes": 6600,
+      "sha256": "f8269759d486c78502556c4e99c8f19306d9a8afd8ec2a4f77781816a1681915",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/prepare-plan.py",
+      "bytes": 22892,
+      "sha256": "4ba7c6dc2baf7beee1a0a21a6cb0da7c534fcbda46d58b47ace99b60e3af1214",
+      "mode": 420
+    }
+  ],
+  "actual_frozen_manifest": {
+    "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.json",
+    "bytes": 82075,
+    "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea",
+    "mode": 420
+  },
+  "all343_source_inputs_unchanged": true,
+  "old_plans_and_old_runner_unchanged": true,
+  "ignored_cases": 20,
+  "required_harnesses": 12,
+  "native_named_cases": 16,
+  "preparation_import_cases": 4,
+  "inert_guard_controls_passed": 29,
+  "full_source_result": "PENDING",
+  "compiled_elf_lists": "PENDING",
+  "all_fresh_case_results": "PENDING",
+  "execution": {
+    "cargo": false,
+    "compiled_elf": false,
+    "exporter": false,
+    "image": false,
+    "guest": false
+  }
+}

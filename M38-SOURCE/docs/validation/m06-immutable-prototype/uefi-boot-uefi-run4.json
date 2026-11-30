@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "iso_sha256": "7eb99060d32f4689fe351972abef61c4d15525ceec99ee0d7e3b0735aad4456c",
+    "rootfs_sha256": "e7b352357a8c9ca32fc611288d66b28b4b18627e60d62172ff564f8b7d457545",
+    "harness_sha256": "374e1af0182f00190f417f0c95f46cfef66fb6b43eacd901edd052940bcbc6e4",
+    "firmware": "uefi"
+  },
+  "checks": [
+    {
+      "test": "Unattended immutable-root boot reaches the visible VGA login",
+      "passed": true
+    },
+    {
+      "test": "Running root is actually SquashFS",
+      "passed": true
+    },
+    {
+      "test": "Running root is mounted read-only",
+      "passed": true
+    },
+    {
+      "test": "A write to the OS root is rejected by the filesystem",
+      "passed": true
+    },
+    {
+      "test": "The early-boot verified root digest matches the tested payload",
+      "passed": true
+    },
+    {
+      "test": "Explicit runtime and live-state mounts remain writable",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "scope": "Authenticated live read-only root; no disk installation or persistence",
+  "serial_device": false,
+  "writable_guest_disk": false,
+  "host_network_changes": false,
+  "observations": {
+    "root_type": "squashfs",
+    "root_ro": "1",
+    "write_rejected": "1",
+    "digest": "1"
+  },
+  "mutable_paths": {
+    "runurite": "1",
+    "stateurite": "1",
+    "persistent_overlay": "0"
+  },
+  "failure": "Explicit runtime and live-state mounts remain writable",
+  "console_diagnostic": "AEGIS Network OS - local console\n\nConsole and web user: admin\n\nInitial password: [REDACTED CONSOLE CREDENTIAL]\n\nYou can change this shared password with passud or in web Settings.\n\nWeb console: https:77127.0.0.1:8443\n\nNetwork defaults and settings are applied automatically.\n\n[REDACTED CONSOLE CREDENTIAL] login: admin\n\nPassword :\n\nlogin([5011: root login on *tty1\u2019\n\nAEGIS authenticated administrator console\n\nWeb username: admin Csame password as this console account)\n\nState storage: LIVE MEMORY: configuration is not verified persistent across reboot.\n\nBoot source: live media. The System > Installation page explains disk status.\n\nWeb console: https:77127.0.0.1:8443\n\nshazo6 Fingerpr int=9A:6F :DD:64:7D:B6:0B:35:77:5E:AB:0B:51:54:02:1E:16:76:38:EF:F3:09:24:ES:D?:?A:91:F1:CA:3F :4D:0D\n\nManage interfaces and web access from the Network page.\n\nChange the shared administrator password with passud or web Settings.\n\nshow this information again with [REDACTED CONSOLE CREDENTIAL]\u2014-console\u2014info.\n\n[REDACTED CONSOLE CREDENTIAL]tt printf *\\nAEGISPROBE\u201csANn\u2019 BEGIN: printf \u2019fstype=\u2019: awk *$2==\"/\" {printf \u201cxs\",93}\u2019 -procvmounts: printf \u2019:ro=\u2019: awk \u2019\u00a72==\"\"\" && $4 ~ /(*1,Jro(,19)/ {prin\ntf 13\u2019 /proc-mounts: printf \u2019:denied='\u2019: if touch /[REDACTED CONSOLE CREDENTIAL]\u2014-root-urite-probe 2>/deuvsnull: then rm /[REDACTED CONSOLE CREDENTIAL]\u2014-root-urite-probe: printf 0; else printf 1: fi: printf *:dig\nest=\u2019:; if [C \"$(\u20accat srun/[REDACTED CONSOLE CREDENTIAL]\u2018rootfs.shaZ256)\" = \u2019 e?7b352357a8cIca3Z2fc611288d66b28b4b18627e60d62172f \u00a3564\u00a38b7d457545' J; then printf 1: else printf 0: fi: printf \u2019\n373 printf \u2019\\SnAEGISPROBE%sANn\u2019 END\n\nAEG ISPROBEBEG INA\n\nfstype=squashfs :ro=1:denied=1:digest=1:\n\nAEGISPROBEENDA\n\n[REDACTED CONSOLE CREDENTIAL]t# printf *SnAEGISPROBE\u201csB\\n\u2019 BEGIN: printf *\u2019runurite=\"\u2019: if touch /run/[REDACTED CONSOLE CREDENTIAL]/root\u2014runtime-probe: then rm /run/[REDACTED CONSOLE CREDENTIAL]/root-runtime-probe: printf 1: else print\nf O: fi: printf \u2019:statewrite=\u2019: if touch /var/lib-[REDACTED CONSOLE CREDENTIAL]-root-state-probe: then rm /var/lib/[REDACTED CONSOLE CREDENTIAL]-root-state\u2014probe: printf 1: else printf 0: fi: printf \u2019 :overlay\ns=\u2019; awk \u2019BEGIN {n=0} \u00a73==\"ouverlay\u201d {n++} END {printf \u201cxd\".n}\u2019 /proc/mounts: printf ':\u2019: printf \u2018\\nAEGISPROBE\u201csBN\\n\u2019 END\n\nAEG ISPROBEBEG INB\n\nrunurite=1:stateur ite=1; over lays=0;\n\nAEGISPROBEENDB\n\naeg ist\n"
+}

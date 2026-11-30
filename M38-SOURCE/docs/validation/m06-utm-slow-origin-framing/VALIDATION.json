@@ -1,0 +1,140 @@
+{
+  "kind": "aegis-native-fixture-http1-framing-differential",
+  "captured_at": "2026-11-25T11:30:36.871247+00:00",
+  "status": "PASS",
+  "scope": "Direct host HTTP/1 against the exact cached pinned Axum/Hyper dependencies; harmless 68-byte payload; no Squid, appliance or production-code change. This diagnoses the preserved native failure but does not turn that native case into a pass.",
+  "original_native_failure": "../m06-utm-candidate10/run1-failed/VALIDATION.json",
+  "original_observation": {
+    "handler_invoked": true,
+    "content_length": 68,
+    "transfer_encoding": "chunked",
+    "wire_bytes": 0,
+    "trailer_future_polled": false
+  },
+  "corrected_observation": {
+    "body_exact_size_hint": null,
+    "transfer_encoding": "chunked",
+    "content_length_absent": true,
+    "three_separate_requests": [
+      "explicit release after 250ms hold sends terminal chunk",
+      "dropped oneshot release closes without terminal chunk",
+      "bounded 1500ms wait closes without terminal chunk; late release refused"
+    ]
+  },
+  "unchanged_native_assertions": [
+    "15-second start bound",
+    "250-millisecond no-proxy-response assertion before terminal release",
+    "malware block without original bytes",
+    "scoped destination action publication before held clean response release"
+  ],
+  "new_native_cleanup_bound_seconds": 20,
+  "artifacts": [
+    {
+      "case": "original",
+      "artifacts": [
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run1/probe",
+          "bytes": 7989680,
+          "sha256": "29198c2c89adc8a121d66d5426cddfdd6f13a52a59ebb05c897c147dd52220ee",
+          "preserved_text_path": null
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run1/probe.rs",
+          "bytes": 3481,
+          "sha256": "3673738dc73f63710ee70f386300e5ecb1130e2c814a0966c652b53d0d124e9d",
+          "preserved_text_path": "original/probe.rs"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run1/BUILD-INPUTS.json",
+          "bytes": 44028,
+          "sha256": "6b27c9adf3d989b852486d3f8f02d628a7ba9a0a338442c3d8cf5382dbbda1ca",
+          "preserved_text_path": "original/BUILD-INPUTS.json"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run1/RESULTS.json",
+          "bytes": 522,
+          "sha256": "03e1756cf5fb54ca280b620a658da15d3e414a789ca322202bc407e86e19f654",
+          "preserved_text_path": "original/RESULTS.json"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run1/build.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "preserved_text_path": "original/build.stdout"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run1/build.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "preserved_text_path": "original/build.stderr"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run1/runtime.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "preserved_text_path": "original/runtime.stderr"
+        }
+      ]
+    },
+    {
+      "case": "corrected",
+      "artifacts": [
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run2/probe",
+          "bytes": 8118296,
+          "sha256": "e960687d25bd42273738b07e72ac67eef015f9565d1137220b599ab12eb6bbd4",
+          "preserved_text_path": null
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run2/probe.rs",
+          "bytes": 5465,
+          "sha256": "0385ded0f72a6741e6e76701b04c1aadd3c5d63af29d1137a24dcd91df266521",
+          "preserved_text_path": "corrected/probe.rs"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run2/BUILD-INPUTS.json",
+          "bytes": 44115,
+          "sha256": "4fcaafaa43d43bc0012e709f46677d2b7181bbc32df8820d22ee5e47014bf404",
+          "preserved_text_path": "corrected/BUILD-INPUTS.json"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run2/RESULTS.json",
+          "bytes": 1568,
+          "sha256": "bb3f0b38ff4c759ab8767ea67afc81d9ba87a59f12f65418fabf7fb8802eeeee",
+          "preserved_text_path": "corrected/RESULTS.json"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run2/build.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "preserved_text_path": "corrected/build.stdout"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run2/build.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "preserved_text_path": "corrected/build.stderr"
+        },
+        {
+          "path": "/tmp/aegis-slow-origin-framing-run2/runtime.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "preserved_text_path": "corrected/runtime.stderr"
+        }
+      ]
+    }
+  ],
+  "native_fixture_revision": {
+    "source_sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312",
+    "native_elf_sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74",
+    "build_receipt": "native-fixture-r3/BUILD.json",
+    "build_receipt_sha256": "cd326048c8663254cbde82f77986eef2b9829bdf978789a8c08b51ac77ca3ec5",
+    "host_checks": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 5
+    },
+    "native_retry_executed": false,
+    "diagnostic_medium_sha256": "534827ec005ed0483b908d1619d0ea4d1691b61a7e492b06db7c17abfe716267"
+  }
+}

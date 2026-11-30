@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "scope": "Independent read-only review of fresh image11 diagnostic-media preparation helper; helper/export/ISO/guest not executed by reviewer",
+  "script": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/prepare.py",
+    "bytes": 13313,
+    "sha256": "c9b5239443c702c64bd54c396462e0e639aad8d6f6fc0e3d61e0f37fb18a1c02"
+  },
+  "review_corrections_preserved": [
+    "Initial opt_level3 expectation was corrected to the actual frozen release opt_level s; no diagnostic binary was executed with the wrong expectation.",
+    "Historical peer manifests are now pinned before JSON parsing and rechecked after full tree readback; the peer payload is outside the new source freeze."
+  ],
+  "checked_boundaries": [
+    "Completed PASS release source result, exact result/controller/frozen/archive identity and full current source inventory are required before preparation.",
+    "Selected fresh diagnostics require exact copied SHA/size0755, PASS source harness status and recorded release profile; old linked Aegis diagnostics are not substituted.",
+    "Complete DNSSEC and Kea file/symlink payload inventories must match their exact immutable historical manifest identities; original provenance is explicitly separate.",
+    "Supplied CSV has its fixed hash and byte count; it remains external diagnostic input.",
+    "A single exact pure granular exporter writes to a new directory with a bounded deadline/log and required one-case pass; no network tool is invoked.",
+    "Mapping includes every batch wrapper/ELF and the Advanced full and selector wrappers, plus source/controller bindings; ISO construction is emitted as argv only.",
+    "Full source inventory is rechecked after preparation; all image11/native outcomes remain pending."
+  ],
+  "historical_manifest_readbacks": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/aegis-native09-batch-fixture1.manifest.json",
+      "bytes": 377991,
+      "sha256": "7ab45a308efdab88fdc66862552c355515e3926deb735c3b3b6fbb2a520c017a"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/aegis-native09-advanced-fixture1.manifest.json",
+      "bytes": 286721,
+      "sha256": "0fe3e5b774e7c51892ab16111e2b65dba978642d204a4d07c0b57f0920442591"
+    }
+  ],
+  "ast_control": {
+    "subprocess_calls": 1,
+    "only_executed_argument": "export_command",
+    "iso_builder_calls_executed": 0,
+    "guest_calls_executed": 0
+  },
+  "intended_next_source": "Final complete source10-run2 after the separately preserved DOM timing correction",
+  "image_output_binding_when_available": "/tmp/aegis-engineering06-candidate11",
+  "limitations": [
+    "No peer tree rehash, exporter, ISO builder or guest was executed by this review.",
+    "Actual preparation must use the final completed source result; image identity is bound later during composition and native execution."
+  ]
+}

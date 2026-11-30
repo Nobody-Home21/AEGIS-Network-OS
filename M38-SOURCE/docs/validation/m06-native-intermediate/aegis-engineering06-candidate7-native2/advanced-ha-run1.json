@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "e79de4f64313186b6767865758e9db707f46901ff393799778e749f1cc932702",
+    "diagnostic_iso": "33a50c5c269a5cf6cd2fcae84e9b102be2e255d9e5545585b41c2bf7554f119f",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "passed": true,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "fixture_script": "ha.sh",
+  "network_mode": "no virtual network interfaces",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06.1",
+    "root": "e914016e6389b109a4a6f3f90cd72b6503777787c99738b9f33719ab28f8b2f4"
+  },
+  "outcome": {
+    "exit": "0",
+    "bytes": "4307",
+    "digest": "db54bcdef41c8d4003212618f6182b2666c5985fc0bdcb475700b424153ad96d"
+  },
+  "compressed_log": {
+    "bytes": "1085",
+    "digest": "4173c5c53f2c667ef9ad23785fa8ad902b160e6a39544a9d72d1bcce69b3e7bd"
+  },
+  "guest_log_sha256": "db54bcdef41c8d4003212618f6182b2666c5985fc0bdcb475700b424153ad96d",
+  "guest_log": "advanced-ha-run1.guest.log",
+  "inputs_unchanged": true
+}

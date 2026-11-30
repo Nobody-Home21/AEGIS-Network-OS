@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-25T14:22:18.639601+00:00",
+  "status": "prepared diagnostic; formatted only; compilation and native execution pending",
+  "source": "tests/native_advanced_services.rs",
+  "before_sha256": "56fda83208252ad167c2789ec2ddff72605ceaf2754c8210d870d844be137c71",
+  "after_sha256": "ed7347c26a06381a4955a3d034e4310ec8e959ed187d96109bd4b2150740ab55",
+  "after_bytes": 96249,
+  "new_scope": [
+    "Separate production core and IPv6 compiler outputs and process requirements",
+    "Actual independent DHCPv4/DHCPv6/RA enable/disable combinations",
+    "Owned process socket inodes correlated to native UDP67/547 inventories",
+    "RA-only actual autonomous prefix plus no UDP547",
+    "Bounded correlated negative DHCP requests and router solicitations",
+    "Retained pools/reservations/IPv6 rows and restored native leases"
+  ],
+  "retained_scope": [
+    "original IPv4 relay DORA and correlated server/router option assertions",
+    "original stateful DHCPv6 IA_NA lease and SLAAC/stateless RA flags/prefixes",
+    "original IA_PD allocation, downstream /64 RA, persisted lease and restart reacquisition",
+    "NTS/routing/HA/TLS audit assertions and all namespace guards"
+  ],
+  "not_claimed": [
+    "DHCPv6 PD server",
+    "full startup-coordinator interoperability",
+    "execution of the changed tests"
+  ],
+  "other_fixture_sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c"
+}

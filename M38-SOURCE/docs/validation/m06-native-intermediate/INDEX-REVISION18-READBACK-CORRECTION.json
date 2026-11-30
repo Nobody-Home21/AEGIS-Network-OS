@@ -1,0 +1,7 @@
+{
+  "scope": "Evidence index metadata correction only; no native receipt or test input changed",
+  "previous_index_sha256": "38bf41ef5ba5c127b2182e16ddbc61a2ed77609bda9b5fa14a19ea7a405203ef",
+  "reason": "Revision18 updated SCOPE.json but retained the revision17 scope record in its manifest",
+  "all_223_other_records_exact_before_correction": true,
+  "resolution": "Revision19 writes the scope before binding its exact size and digest; full final record readback verified"
+}

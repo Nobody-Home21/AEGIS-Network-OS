@@ -1,0 +1,11 @@
+{
+  "scope": "Corrupted-root rejection by unchanged early bootstrap under direct kernel launch",
+  "result": "PASS",
+  "checks": 5,
+  "earlier_failure": "Run1 read the explicit hash-rejection diagnostic before the following recovery line appeared; run2 waits for both within the same bounded deadline. Original failure retained.",
+  "secure_boot_qualified": false,
+  "files": {
+    "root-rejection-run1.json": "aa0bdc0e308ad3271f059941094260630a336942e5751c544bbc6474f7637692",
+    "root-rejection-run2.json": "ab3c8a1030e2fae6157557fd8e89803ee0cd19ef37f01ea7185a632b1b340429"
+  }
+}

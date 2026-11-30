@@ -1,0 +1,73 @@
+--- a/tests/core-m05-dom.cjs
++++ b/tests/core-m05-dom.cjs
+@@ -3,15 +3,24 @@
+ 'use strict';
+ const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),{spawn,spawnSync}=require('node:child_process'),{JSDOM,VirtualConsole}=require('jsdom');
+ const root=path.resolve(__dirname,'..'),binary=process.env.AEGIS_BINARY||path.join(root,'target/debug/aegis'),work=fs.mkdtempSync(path.join(os.tmpdir(),'aegis-m05-dom-')),out=process.env.AEGIS_UI_REPORT_DIR||path.join(root,'.validation','m05-browser');fs.mkdirSync(out,{recursive:true});
+-const checks=[],errors=[];let service,dom,base,token,mobile=false,networkBusyResponses=1,networkReadAttempts=0,rejectNetworkMutation=false,networkMutationAttempts=0;
++const checks=[],errors=[],advancedUiWrites=[];let service,dom,base,token,mobile=false,networkBusyResponses=1,networkReadAttempts=0,rejectNetworkMutation=false,networkMutationAttempts=0;
+ const delay=ms=>new Promise(r=>setTimeout(r,ms));const check=(value,name)=>{if(!value)throw new Error(name);checks.push({name,result:'PASS'});};
++// Record only flag-presence/false booleans from real UI requests; never retain bodies or headers.
++function observeAdvancedUiWrite(target,options){
++  if(target.pathname!=='/api/advanced'||options?.method!=='PUT')return;
++  try{
++    const config=JSON.parse(options.body).config;
++    advancedUiWrites.push({dhcpv6_present:Object.hasOwn(config,'dhcpv6_enabled'),dhcpv6_false:config.dhcpv6_enabled===false,ra_present:Object.hasOwn(config,'router_advertisements_enabled'),ra_false:config.router_advertisements_enabled===false});
++  }catch{advancedUiWrites.push({invalid_body:true});}
++}
++function explicitDisabledAdvancedUiWrite(){return advancedUiWrites.length===1&&['dhcpv6_present','dhcpv6_false','ra_present','ra_false'].every(key=>advancedUiWrites[0][key]===true);}
+ async function until(fn,message){for(let n=0;n<150;n++){if(await fn())return;if(errors.length)throw new Error(errors.join('; '));await delay(30);}throw new Error(`${message}; ${dom?.window.document.querySelector('#toast')?.textContent||''}`);}
+ // Match the product's bounded read-only lock observation; never replay a mutation.
+ async function api(route,method='GET',body){for(let attempt=0;;attempt++){const r=await fetch(base+'/api'+route,{method,headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const v=await r.json();if(method==='GET'&&route==='/network'&&r.status===422&&v.error==='network settings are busy; retry'&&attempt<3){await delay(50*(attempt+1));continue;}if(!r.ok)throw new Error(`${route}: ${JSON.stringify(v)}`);return v;}}
+ (async()=>{
+   const init=spawnSync(binary,['init','--state-dir',work],{encoding:'utf8'});if(init.status!==0)throw new Error(init.stderr);token=fs.readFileSync(path.join(work,'token'),'utf8').trim();const listener=http.createServer();await new Promise(r=>listener.listen(0,'127.0.0.1',r));const port=listener.address().port;await new Promise(r=>listener.close(r));base=`http://127.0.0.1:${port}`;service=spawn(binary,['serve','--state-dir',work,'--listen',`127.0.0.1:${port}`],{stdio:'ignore'});await until(async()=>{try{return(await fetch(base+'/healthz')).ok;}catch{return false;}},'Controller startup');
+   const html=await(await fetch(base)).text(),script=await(await fetch(base+'/app.js')).text(),css=await(await fetch(base+'/app.css')).text();const virtualConsole=new VirtualConsole();virtualConsole.on('jsdomError',e=>errors.push(e.message));dom=new JSDOM(html,{url:base,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole});const w=dom.window,d=w.document;
+-  w.structuredClone=structuredClone;w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.fetch=(url,options)=>{const target=new URL(url,base);if(target.pathname==='/api/network'){if(options?.method==='GET'){networkReadAttempts++;if(networkBusyResponses-->0)return Promise.resolve(new Response(JSON.stringify({error:'network settings are busy; retry'}),{status:422,headers:{'Content-Type':'application/json'}}));}if(options?.method==='PUT'){networkMutationAttempts++;if(rejectNetworkMutation){rejectNetworkMutation=false;return Promise.resolve(new Response(JSON.stringify({error:'network settings are busy; retry'}),{status:422,headers:{'Content-Type':'application/json'}}));}}}return fetch(target,options);};w.setInterval=()=>1;w.matchMedia=()=>({matches:mobile});w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'));};w.eval(await(await fetch(base+'/security-ui.js')).text());w.eval(script);
++  w.structuredClone=structuredClone;w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.fetch=(url,options)=>{const target=new URL(url,base);observeAdvancedUiWrite(target,options);if(target.pathname==='/api/network'){if(options?.method==='GET'){networkReadAttempts++;if(networkBusyResponses-->0)return Promise.resolve(new Response(JSON.stringify({error:'network settings are busy; retry'}),{status:422,headers:{'Content-Type':'application/json'}}));}if(options?.method==='PUT'){networkMutationAttempts++;if(rejectNetworkMutation){rejectNetworkMutation=false;return Promise.resolve(new Response(JSON.stringify({error:'network settings are busy; retry'}),{status:422,headers:{'Content-Type':'application/json'}}));}}}return fetch(target,options);};w.setInterval=()=>1;w.matchMedia=()=>({matches:mobile});w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'));};w.eval(await(await fetch(base+'/security-ui.js')).text());w.eval(script);
+   const one=s=>{const e=d.querySelector(s);if(!e)throw new Error(`Missing control ${s}`);return e;},click=async s=>{one(s).click();await Promise.resolve();},fill=(s,v)=>{one(s).value=String(v);one(s).dispatchEvent(new w.Event('input',{bubbles:true}));one(s).dispatchEvent(new w.Event('change',{bubbles:true}));},tick=(s,value=true)=>{one(s).checked=value;one(s).dispatchEvent(new w.Event('change',{bubbles:true}));},submit=s=>one(s).dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true})),nav=async(page,tab)=>await click(`nav [data-page="${page}"]${tab?`[data-tab="${tab}"]`:''}`),text=()=>one('#workspace').textContent;
+   async function networkConfirm(){await until(()=>d.querySelector('[data-action="network-confirm"]'),'Network stage');await click('[data-action="network-confirm"]');await until(()=>!d.querySelector('[data-action="network-confirm"]'),'Network confirmation UI');if((await api('/network')).pending)throw new Error('Network confirmation did not reach the controller');}
+   async function policyConfirm(){await until(()=>d.querySelector('[data-action="confirm"]'),'Policy stage');await click('[data-action="confirm"]');await until(async()=>!(await api('/snapshot')).pending_policy&&!d.querySelector('[data-action="confirm"]'),'Policy confirmation');}
+@@ -61,32 +70,37 @@
+   let advanced=(await api('/snapshot')).policy.advanced;
+   check(advanced.ipv6.length===1&&!advanced.ipv6[0].enabled&&!advanced.dhcpv6_enabled&&!advanced.router_advertisements_enabled,'Saving an IPv6 configuration does not implicitly enable DHCPv6 or router advertisements');
+   async function seedLegacyDisabledIpv6(interval){
+-    const snapshot=await api('/snapshot'),config=structuredClone(snapshot.policy.advanced);
++    // Supported lab-only whole-policy mutation intentionally creates the historical omitted shape.
++    // The protected Advanced mutation preserves current intent and cannot create this legacy seed.
++    if((await api('/firewall')).live_enforcement!==false)throw new Error('Legacy policy fixture requires the lab controller');
++    const snapshot=await api('/snapshot'),policy=structuredClone(snapshot.policy),config=policy.advanced;
+     delete config.dhcpv6_enabled;delete config.router_advertisements_enabled;config.ipv6[0].enabled=false;config.ipv6[0].ra_interval=interval;
+-    const staged=await api('/advanced','PUT',{expected_revision:snapshot.policy.revision,config});
+-    await api('/network/confirm','POST',{id:staged.commit_id});
++    const staged=await api('/policy','PUT',{expected_revision:snapshot.policy.revision,policy});
++    await api('/policy/confirm','POST',{id:staged.commit_id});
+     await nav('dhcpv6');await click('#refresh');
+     await until(()=>{const toggle=d.querySelector('[data-action="dhcpv6-entry-toggle"][data-id="0"]');return toggle?.textContent==='Enable entry'&&toggle.closest('tr').textContent.includes(`RA interval ${interval} s`);},'Distinct retained legacy IPv6 entry refresh');
+     const saved=(await api('/snapshot')).policy.advanced;
+     if(Object.hasOwn(saved,'dhcpv6_enabled')||Object.hasOwn(saved,'router_advertisements_enabled'))throw new Error('Legacy fixture did not retain omitted service switches');
++    if(saved.ipv6[0]?.enabled!==false||saved.ipv6[0]?.ra_interval!==interval)throw new Error('Legacy fixture did not retain the distinct disabled entry');
++    advancedUiWrites.length=0;
+   }
+   await seedLegacyDisabledIpv6(201);
+   await click('[data-action="dhcpv6-entry"][data-id="0"]');await until(()=>d.querySelector('#dhcpv6-entry-form'),'Legacy IPv6 edit');
+   tick('#dhcpv6-entry-form [name="enabled"]');submit('#dhcpv6-entry-form');await networkConfirm();
+   let legacySaved=(await api('/snapshot')).policy.advanced;
+-  check(legacySaved.ipv6[0].enabled&&legacySaved.dhcpv6_enabled===false&&legacySaved.router_advertisements_enabled===false,'Editing a retained legacy IPv6 entry preserves both independent disabled services');
++  check(explicitDisabledAdvancedUiWrite()&&legacySaved.ipv6[0].enabled&&legacySaved.dhcpv6_enabled===false&&legacySaved.router_advertisements_enabled===false,'Guided legacy IPv6 edit explicitly sends and preserves both independent disabled services');
+   await seedLegacyDisabledIpv6(202);await nav('advanced');
+   await click('[data-action="advanced-section"][data-id="ipv6"]');await until(()=>d.querySelector('#advanced-section-form'),'Legacy IPv6 JSON section');
+   const sectionRows=structuredClone((await api('/snapshot')).policy.advanced.ipv6);sectionRows[0].enabled=true;
+   fill('#advanced-section-form [name="config"]',JSON.stringify(sectionRows));submit('#advanced-section-form');await networkConfirm();
+   legacySaved=(await api('/snapshot')).policy.advanced;
+-  check(legacySaved.ipv6[0].enabled&&legacySaved.dhcpv6_enabled===false&&legacySaved.router_advertisements_enabled===false,'IPv6 JSON section edits preserve omitted legacy global service intent');
++  check(explicitDisabledAdvancedUiWrite()&&legacySaved.ipv6[0].enabled&&legacySaved.dhcpv6_enabled===false&&legacySaved.router_advertisements_enabled===false,'IPv6 section JSON edit explicitly sends and preserves omitted legacy service intent');
+   await seedLegacyDisabledIpv6(203);await nav('advanced');
+   await click('[data-action="security-expert"][data-id="advanced"]');await until(()=>d.querySelector('#security-expert'),'Legacy full Advanced JSON editor');
+   const fullLegacy=structuredClone((await api('/snapshot')).policy.advanced);fullLegacy.ipv6[0].enabled=true;
+   fill('#security-expert [name="config"]',JSON.stringify(fullLegacy));submit('#security-expert');await networkConfirm();
+   legacySaved=(await api('/snapshot')).policy.advanced;
+-  check(legacySaved.ipv6[0].enabled&&legacySaved.dhcpv6_enabled===false&&legacySaved.router_advertisements_enabled===false,'Full Advanced JSON edits preserve absent legacy service switches');
++  check(explicitDisabledAdvancedUiWrite()&&legacySaved.ipv6[0].enabled&&legacySaved.dhcpv6_enabled===false&&legacySaved.router_advertisements_enabled===false,'Full Advanced JSON edit explicitly sends and preserves absent legacy service switches');
+   await nav('dhcpv6');await click('[data-action="dhcpv6-entry-toggle"][data-id="0"]');await networkConfirm();
+   await click('[data-action="dhcpv6-entry-toggle"][data-id="0"]');await networkConfirm();
+   check((await api('/snapshot')).policy.advanced.ipv6[0].enabled&&!(await api('/services')).dhcpv6.enabled,'Enabling an IPv6 interface entry preserves the independent server switch');

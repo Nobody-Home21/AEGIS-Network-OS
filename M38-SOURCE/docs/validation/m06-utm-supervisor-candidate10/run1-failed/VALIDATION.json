@@ -1,0 +1,60 @@
+{
+  "kind": "aegis-native-product-supervisor-attempt",
+  "recorded_at": "2026-11-25T12:46:25.933059+00:00",
+  "status": "FAIL",
+  "native_case": "guest_utm_product_supervisor_gate",
+  "native_duration_seconds": 111.14,
+  "native_exit": 101,
+  "failure": "Connection reset by peer (os error 104)",
+  "first_failing_operation_identified": false,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "fixture_sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74",
+  "inputs_unchanged": true,
+  "first_activation_success_marker_observed": false,
+  "planned_supervisor_restart_success_marker_observed": false,
+  "diagnostic_limits": "Original output lacks operation context and native-service logs; no specific API/engine/process lifecycle defect is inferred. Component, automatic coexistence and cold-profile passes do not qualify this failed case.",
+  "files": [
+    {
+      "path": "SOURCE-TRACE.json",
+      "bytes": 1938,
+      "sha256": "a82b59552debae6f3afc331ee30b11c25264850fec5d6a12a953bdae0ef81f7d"
+    },
+    {
+      "path": "aegis-native10-utm-fixture4.lineage.json",
+      "bytes": 1909,
+      "sha256": "2f151ed41a83690ebb47ce2b09d7605c160da1c195a76653934e67d4e4d1b5ac"
+    },
+    {
+      "path": "aegis-native10-utm-fixture4.manifest.json",
+      "bytes": 3092,
+      "sha256": "3f3eddff875bfb29534add1fc13982f368c096853263043b09790bfa65b3691e"
+    },
+    {
+      "path": "native_utm.rs",
+      "bytes": 111309,
+      "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+    },
+    {
+      "path": "utm-supervisor-before.sh",
+      "bytes": 949,
+      "sha256": "b81264e959fa7cf039a20ac27394e4fa6b6e1c7666a5d58d31a54045d49db826"
+    },
+    {
+      "path": "utm-supervisor-run1.guest.log",
+      "bytes": 449,
+      "sha256": "51684bf9f72de86439d599a274a8186c458aabc6dd8d2ed729c9289ada8298a3"
+    },
+    {
+      "path": "utm-supervisor-run1.json",
+      "bytes": 3113,
+      "sha256": "e6e7875b1a8dc5ea2e75cfd8b9ac7f461e4093352965bf0df5497a08eae1dbfb"
+    },
+    {
+      "path": "utm-supervisor-run1.launch.json",
+      "bytes": 1219,
+      "sha256": "3b2ea1273d218a207a6c3bb6a25b937cad1040cd031b15038f742a45e170e91b"
+    }
+  ]
+}

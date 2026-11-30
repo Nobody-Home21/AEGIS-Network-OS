@@ -1,0 +1,239 @@
+{
+  "scope": "Relevant source bytes match the original frozen controller/diagnostic source; later diagnostic-only coexistence/UTM changes do not alter these SSH inputs",
+  "frozen_inputs": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/frozen-inputs.json",
+    "sha256": "ce870e895d9fe222c4643cc703c7ea0c804437a8a5125425fbd26912731b7e98"
+  },
+  "image_build_manifest": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/BUILD-MANIFEST.json",
+    "sha256": "db15ac12dce5b4392f6fcf6f0ea535778aa1c1fe03057d6be8b4b374a2bfc7c1"
+  },
+  "source": [
+    {
+      "path": "Cargo.toml",
+      "bytes": 1475,
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 50306,
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+    },
+    {
+      "path": "src/ssh.rs",
+      "bytes": 31755,
+      "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7"
+    },
+    {
+      "path": "src/ssh_scope.rs",
+      "bytes": 10682,
+      "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5"
+    },
+    {
+      "path": "src/advanced.rs",
+      "bytes": 178124,
+      "sha256": "dd2394bdd64b0c93207a9f3516d8bb7e15e3f0629fa7be2050679fcb0e2bdd09"
+    },
+    {
+      "path": "src/extensions.rs",
+      "bytes": 28407,
+      "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+    },
+    {
+      "path": "src/backup.rs",
+      "bytes": 88354,
+      "sha256": "6abed6f71ba3598e856c5d7efffeb98aeccb15ec26d6a3f8d61b442c83c80448"
+    },
+    {
+      "path": "src/policy.rs",
+      "bytes": 98153,
+      "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e"
+    },
+    {
+      "path": "tests/native_ssh.rs",
+      "bytes": 33114,
+      "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00"
+    },
+    {
+      "path": "appliance/validation/ssh-native-selftest.sh",
+      "bytes": 1085,
+      "sha256": "f3e6f8a71637d210a49065a394e249a7078f62204a47edf818f769e563af9c28"
+    }
+  ],
+  "packaged_native_files": [
+    {
+      "path": "/usr/sbin/sshd",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/sbin/sshd",
+      "sha256": "379c5c895b2728e249acd62417cc1388245af3da2ed1cba2e407deae40c32f9d"
+    },
+    {
+      "path": "/usr/lib/openssh/sshd-session",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/lib/openssh/sshd-session",
+      "sha256": "22644ab3c1a193b15061851eef5475d02d5ccd492351599bccbf526a55e16a9a"
+    },
+    {
+      "path": "/usr/lib/openssh/sshd-auth",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/lib/openssh/sshd-auth",
+      "sha256": "2b1ca22b077b106a6fb02ed229c13b9311f392267bea2e4d42933934e3c06afa"
+    },
+    {
+      "path": "/usr/bin/ssh",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/bin/ssh",
+      "sha256": "af3b04ec5653755032fc18ad02445e4e51170e75d8bac4265647d423caa9a83e"
+    },
+    {
+      "path": "/usr/bin/ssh-keygen",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/bin/ssh-keygen",
+      "sha256": "4a16f170f7c80d6643d3ffada36d396c9d7b1d63238a218628e37af38d6107c0"
+    }
+  ],
+  "native_ssh_packages": {
+    "schema": 1,
+    "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "repository_base": "https://deb.debian.org/debian/",
+    "archive_keyring": "/usr/share/keyrings/debian-archive-keyring.gpg",
+    "requested_packages": [
+      "openssh-server",
+      "openssh-client",
+      "openssh-sftp-server"
+    ],
+    "scope": "Additional pinned OpenSSH runtime closure; other ELF dependencies are supplied by the separately verified original176-engine root. No maintainer scripts or stock SSH service are executed.",
+    "packages": {
+      "libcbor0.10": {
+        "Package": "libcbor0.10",
+        "Version": "0.10.2-2",
+        "Architecture": "amd64",
+        "Filename": "pool/main/libc/libcbor/libcbor0.10_0.10.2-2_amd64.deb",
+        "Size": "28296",
+        "SHA256": "2457686e375dcb7567ba01da6638a0711e2a55725d084d65de44dd11bb1f52e2"
+      },
+      "libfido2-1": {
+        "Package": "libfido2-1",
+        "Version": "1.15.0-1+b1",
+        "Architecture": "amd64",
+        "Filename": "pool/main/libf/libfido2/libfido2-1_1.15.0-1+b1_amd64.deb",
+        "Size": "78728",
+        "SHA256": "094fc0fe20c652be848ab2a8b3793eb03bc4327140ebd232145356352004e6c0"
+      },
+      "libsqlite3-0": {
+        "Package": "libsqlite3-0",
+        "Version": "3.46.1-7+deb13u2",
+        "Architecture": "amd64",
+        "Filename": "pool/main/s/sqlite3/libsqlite3-0_3.46.1-7+deb13u2_amd64.deb",
+        "Size": "914584",
+        "SHA256": "0a459adaffd901109f7811ab65f58e7a957b4907d05539cf3d1184efdcde0468"
+      },
+      "libwtmpdb0": {
+        "Package": "libwtmpdb0",
+        "Version": "0.73.0-3+deb13u1",
+        "Architecture": "amd64",
+        "Filename": "pool/main/w/wtmpdb/libwtmpdb0_0.73.0-3+deb13u1_amd64.deb",
+        "Size": "13056",
+        "SHA256": "8d6bc1c961d734da58b2d4c35b0a3cd6ad2fe81655bd982c655a97c2255b1c9b"
+      },
+      "openssh-client": {
+        "Package": "openssh-client",
+        "Version": "1:10.0p1-7+deb13u4",
+        "Architecture": "amd64",
+        "Filename": "pool/main/o/openssh/openssh-client_10.0p1-7+deb13u4_amd64.deb",
+        "Size": "989904",
+        "SHA256": "8fff343654f86c3b3266f94cd338c7b4da2e386da029327815118ea00bce03b9"
+      },
+      "openssh-server": {
+        "Package": "openssh-server",
+        "Version": "1:10.0p1-7+deb13u4",
+        "Architecture": "amd64",
+        "Filename": "pool/main/o/openssh/openssh-server_10.0p1-7+deb13u4_amd64.deb",
+        "Size": "602372",
+        "SHA256": "b4a02524fd2be375624d917ee8102a16567e9e8dd786b41c35e22360cdd37f9d"
+      },
+      "openssh-sftp-server": {
+        "Package": "openssh-sftp-server",
+        "Version": "1:10.0p1-7+deb13u4",
+        "Architecture": "amd64",
+        "Filename": "pool/main/o/openssh/openssh-sftp-server_10.0p1-7+deb13u4_amd64.deb",
+        "Size": "65348",
+        "SHA256": "28a82485438fafc8d6a7552ab61cac827338c16f39e3790d6ebcc146d452e542"
+      }
+    },
+    "inrelease_signature_verified": true,
+    "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+    "verifier": "sqv",
+    "signature_result": "",
+    "host_packages_installed": false,
+    "maintainer_scripts_executed": false,
+    "source_origins": {
+      "libcbor0.10": {
+        "binary_package": "libcbor0.10",
+        "binary_version": "0.10.2-2",
+        "binary_sha256": "2457686e375dcb7567ba01da6638a0711e2a55725d084d65de44dd11bb1f52e2",
+        "source_package": "libcbor",
+        "source_version": "0.10.2-2",
+        "source_field_in_signed_index": "libcbor",
+        "source_pool_directory": "https://deb.debian.org/debian/pool/main/libc/libcbor/",
+        "upstream_homepage": "https://github.com/PJK/libcbor"
+      },
+      "libfido2-1": {
+        "binary_package": "libfido2-1",
+        "binary_version": "1.15.0-1+b1",
+        "binary_sha256": "094fc0fe20c652be848ab2a8b3793eb03bc4327140ebd232145356352004e6c0",
+        "source_package": "libfido2",
+        "source_version": "1.15.0-1",
+        "source_field_in_signed_index": "libfido2 (1.15.0-1)",
+        "source_pool_directory": "https://deb.debian.org/debian/pool/main/libf/libfido2/",
+        "upstream_homepage": "https://developers.yubico.com/libfido2/"
+      },
+      "openssh-client": {
+        "binary_package": "openssh-client",
+        "binary_version": "1:10.0p1-7+deb13u4",
+        "binary_sha256": "8fff343654f86c3b3266f94cd338c7b4da2e386da029327815118ea00bce03b9",
+        "source_package": "openssh",
+        "source_version": "1:10.0p1-7+deb13u4",
+        "source_field_in_signed_index": "openssh",
+        "source_pool_directory": "https://deb.debian.org/debian/pool/main/o/openssh/",
+        "upstream_homepage": "https://www.openssh.com/"
+      },
+      "openssh-server": {
+        "binary_package": "openssh-server",
+        "binary_version": "1:10.0p1-7+deb13u4",
+        "binary_sha256": "b4a02524fd2be375624d917ee8102a16567e9e8dd786b41c35e22360cdd37f9d",
+        "source_package": "openssh",
+        "source_version": "1:10.0p1-7+deb13u4",
+        "source_field_in_signed_index": "openssh",
+        "source_pool_directory": "https://deb.debian.org/debian/pool/main/o/openssh/",
+        "upstream_homepage": "https://www.openssh.com/"
+      },
+      "openssh-sftp-server": {
+        "binary_package": "openssh-sftp-server",
+        "binary_version": "1:10.0p1-7+deb13u4",
+        "binary_sha256": "28a82485438fafc8d6a7552ab61cac827338c16f39e3790d6ebcc146d452e542",
+        "source_package": "openssh",
+        "source_version": "1:10.0p1-7+deb13u4",
+        "source_field_in_signed_index": "openssh",
+        "source_pool_directory": "https://deb.debian.org/debian/pool/main/o/openssh/",
+        "upstream_homepage": "https://www.openssh.com/"
+      },
+      "libsqlite3-0": {
+        "binary_package": "libsqlite3-0",
+        "binary_version": "3.46.1-7+deb13u2",
+        "binary_sha256": "0a459adaffd901109f7811ab65f58e7a957b4907d05539cf3d1184efdcde0468",
+        "source_package": "sqlite3",
+        "source_version": "3.46.1-7+deb13u2",
+        "source_field_in_signed_index": "sqlite3",
+        "source_pool_directory": "https://deb.debian.org/debian/pool/main/s/sqlite3/",
+        "upstream_homepage": "https://www.sqlite.org/"
+      },
+      "libwtmpdb0": {
+        "binary_package": "libwtmpdb0",
+        "binary_version": "0.73.0-3+deb13u1",
+        "binary_sha256": "8d6bc1c961d734da58b2d4c35b0a3cd6ad2fe81655bd982c655a97c2255b1c9b",
+        "source_package": "wtmpdb",
+        "source_version": "0.73.0-3+deb13u1",
+        "source_field_in_signed_index": "wtmpdb",
+        "source_pool_directory": "https://deb.debian.org/debian/pool/main/w/wtmpdb/",
+        "upstream_homepage": "https://github.com/thkukuk/wtmpdb/"
+      }
+    }
+  }
+}

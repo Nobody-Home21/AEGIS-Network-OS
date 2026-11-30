@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "purpose": "Lossless removal of reconstructible expanded intermediate root staging after exact original-newc and extraction roundtrip verification",
+  "archive": "root-staging.cpio.gz",
+  "archive_bytes": 76735447,
+  "archive_sha256": "33bb4149c4fe0ba116f6d46234c6f9d1867b8651b5c1fc1d952cc890d49e3bb5",
+  "original_full_newc_matches_build_manifest": true,
+  "roundtrip_extraction_and_reserialization_sha256": "33bb4149c4fe0ba116f6d46234c6f9d1867b8651b5c1fc1d952cc890d49e3bb5",
+  "ordinary_staging_bytes": 203831381,
+  "bytes_reclaimed": 127095934,
+  "restore_tool": "appliance/validation/restore-engineering-staging.py",
+  "restore_tool_sha256": "bb68a7140f23cf46ec1e9b7478812fecc18f8f884c4d9987804fc8df3edaa7dd",
+  "host_owners_or_device_nodes_changed": false,
+  "all_unique_iso_payloads_manifests_and_test_evidence_preserved": true,
+  "removal_completed": true
+}

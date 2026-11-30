@@ -1,0 +1,28 @@
+{
+  "scope": "host engine-only actual min-version=1.2 applied-option observation; account/support/helper paths substituted; no host network/account changes",
+  "program_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+  "actual_uid": 1000,
+  "python_ssl": "OpenSSL 3.5.8 25 Aug 2026",
+  "events": [
+    {
+      "phase": "direct",
+      "server_name": null
+    },
+    {
+      "phase": "proxy",
+      "server_name": null
+    }
+  ],
+  "direct_strict_ip_control": true,
+  "requested_authority": "[::1]:53803",
+  "proxy_strict_ipv6_tls_verified": true,
+  "proxy_response_prefix": "HTTP/1.1 200 OK\r\nContent-Length: 7\r\nDate: Wed, 25 Nov 2026 10:52:46 GMT\r\nCache-Status: aegissniprobe13d8840aa18b7c32;detail=no-cache\r\nVia: 1.1 aegissniprobe13d8840aa18b7c32 (squid/6.13)\r\nConnection: close\r\n\r\nSNI_OK\n",
+  "proxy_strict_ip_control": true,
+  "observed_bracketed_ipv6_sni": false,
+  "observed_numeric_sni_absent": true,
+  "corrected_boundary_passed": true,
+  "override_manifest_sha256": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782",
+  "source_script_sha256": "5dc08e1061c6bbcd93916bba164a60d1365cec517d1a32e593e6a6ff19522f07",
+  "config_sha256": "c5da8c70b6fb049ab63cd96ddafdc45c3bb557ab01ece1eb93da13cd771dea0d",
+  "native_log_sha256": "5baa0d8588d1d04d38ff8ad75155f183b9decd0f193d6ebfc1c26eac7724b018"
+}

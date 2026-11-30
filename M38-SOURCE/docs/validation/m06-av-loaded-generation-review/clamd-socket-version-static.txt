@@ -1,0 +1,72 @@
+
+/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/sbin/clamd:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000015030 <.text+0x8470>:
+   15030:	push   %r13
+   15032:	push   %r12
+   15034:	mov    %esi,%r12d
+   15037:	mov    $0x8,%esi
+   1503c:	push   %rbp
+   1503d:	mov    %edi,%ebp
+   1503f:	movsbl %r12b,%r12d
+   15043:	push   %rbx
+   15044:	sub    $0x48,%rsp
+   15048:	mov    %fs:0x28,%rbx
+   15051:	mov    %rbx,0x38(%rsp)
+   15056:	mov    %rdx,%rbx
+   15059:	xor    %edx,%edx
+   1505b:	mov    %rbx,%rdi
+   1505e:	call   c120 <cl_engine_get_num@plt>
+   15063:	test   %eax,%eax
+   15065:	jne    150a0 <__cxa_finalize@plt+0x8520>
+   15067:	call   189c0 <__cxa_finalize@plt+0xbe40>
+   1506c:	mov    %rax,%rdx
+   1506f:	mov    0x38(%rsp),%rax
+   15074:	sub    %fs:0x28,%rax
+   1507d:	jne    15117 <__cxa_finalize@plt+0x8597>
+   15083:	add    $0x48,%rsp
+   15087:	mov    %r12d,%ecx
+   1508a:	mov    %ebp,%edi
+   1508c:	xor    %eax,%eax
+   1508e:	pop    %rbx
+   1508f:	lea    0xa106(%rip),%rsi        # 1f19c <_IO_stdin_used@@Base+0x119c>
+   15096:	pop    %rbp
+   15097:	pop    %r12
+   15099:	pop    %r13
+   1509b:	jmp    1b280 <__cxa_finalize@plt+0xe700>
+   150a0:	xor    %edx,%edx
+   150a2:	mov    %rbx,%rdi
+   150a5:	mov    $0x9,%esi
+   150aa:	mov    %eax,%r13d
+   150ad:	call   c120 <cl_engine_get_num@plt>
+   150b2:	lea    0x10(%rsp),%rsi
+   150b7:	mov    $0x20,%edx
+   150bc:	lea    0x8(%rsp),%rdi
+   150c1:	mov    %rax,0x8(%rsp)
+   150c6:	call   c0b0 <cli_ctime@plt>
+   150cb:	mov    %rax,%rdi
+   150ce:	mov    %rax,%rbx
+   150d1:	call   c1f0 <strlen@plt>
+   150d6:	movb   $0x0,0xf(%rsp,%rax,1)
+   150db:	call   189c0 <__cxa_finalize@plt+0xbe40>
+   150e0:	mov    %r12d,%r9d
+   150e3:	mov    %rbx,%r8
+   150e6:	mov    %r13d,%ecx
+   150e9:	mov    %rax,%rdx
+   150ec:	lea    0xa097(%rip),%rsi        # 1f18a <_IO_stdin_used@@Base+0x118a>
+   150f3:	xor    %eax,%eax
+   150f5:	mov    %ebp,%edi
+   150f7:	call   1b280 <__cxa_finalize@plt+0xe700>
+   150fc:	mov    0x38(%rsp),%rax
+   15101:	sub    %fs:0x28,%rax
+   1510a:	jne    15117 <__cxa_finalize@plt+0x8597>
+   1510c:	add    $0x48,%rsp
+   15110:	pop    %rbx
+   15111:	pop    %rbp
+   15112:	pop    %r12
+   15114:	pop    %r13
+   15116:	ret
+   15117:	call   c5f0 <__stack_chk_fail@plt>

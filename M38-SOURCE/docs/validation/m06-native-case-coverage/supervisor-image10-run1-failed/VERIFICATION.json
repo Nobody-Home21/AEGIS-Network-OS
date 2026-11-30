@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T12:43:44.582454+00:00",
+  "result": "FAIL",
+  "case_invoked": true,
+  "case": "test:native_utm::guest_utm_product_supervisor_gate",
+  "scope": "Independent authenticated failure preservation and finite source-boundary review; no native retry or production diagnosis inferred",
+  "seconds": 111.14,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "rootfs_sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+  "kernel": "6.12.117-aegis06.1",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "diagnostic_iso_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "diagnostic_binary": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-slow-fixture-r3/native-utm",
+    "bytes": 5538120,
+    "sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74"
+  },
+  "diagnostic_profile": "release diagnostic replacement",
+  "diagnostic_source": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_utm.rs",
+    "bytes": 111309,
+    "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+  },
+  "records": {
+    "receipt": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-run1-failed/NATIVE-RESULT.json",
+      "bytes": 3113,
+      "sha256": "e6e7875b1a8dc5ea2e75cfd8b9ac7f461e4093352965bf0df5497a08eae1dbfb"
+    },
+    "log": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-run1-failed/native.guest.log",
+      "bytes": 449,
+      "sha256": "51684bf9f72de86439d599a274a8186c458aabc6dd8d2ed729c9289ada8298a3"
+    },
+    "diagnostic_manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-run1-failed/DIAGNOSTIC-MANIFEST.json",
+      "bytes": 3092,
+      "sha256": "3f3eddff875bfb29534add1fc13982f368c096853263043b09790bfa65b3691e"
+    },
+    "wrapper": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/supervisor-image10-run1-failed/utm-supervisor.sh",
+      "bytes": 949,
+      "sha256": "b81264e959fa7cf039a20ac27394e4fa6b6e1c7666a5d58d31a54045d49db826"
+    }
+  },
+  "only_completed_markers": [
+    "PASS OS-owned /dev/shm tmpfs: root:root1777, rw,nosuid,nodev,noexec",
+    "PASS signed diagnostic CVDs staged outside the controller bank; updater network access is a separate gate"
+  ],
+  "exact_error": "Connection reset by peer (os error 104)",
+  "attribution": "Undetermined from the retained output. The specific API operation or native service was not labelled and daemon logs were not exported by this wrapper.",
+  "source_stage_boundary": "After CVD staging and before the protected CA import/enabled policy/confirmation/real proxy traffic marker. This interval contains generated authorities, CAImport, SetUtm, ConfirmPolicy, PID read and initial client request; none receives a successful scope claim from this result.",
+  "read_only_contract_notes": [
+    "SetUtm uses replace_policy and ConfirmPolicy; the separate Advanced/SSH interfaces transaction is not used here.",
+    "SetUtm IPC execution deadline is600seconds; CAImport and ConfirmPolicy use150seconds. The observed111.14seconds is not evidence of either deadline firing.",
+    "policy_stage resets its confirmation deadline after successful enforcement, so the initial90-second value alone does not establish cold-load confirmation expiry."
+  ],
+  "unqualified": [
+    "Successful product API activation and scanned LAN proxy delivery",
+    "Actual S40 supervisor restart and guarded readiness interval",
+    "Post-restart owned-engine state and client recovery",
+    "TLS-disabled proxy CONNECT management-boundary control"
+  ],
+  "source591_unchanged": true,
+  "inputs_unchanged": true,
+  "new_guest_executed_by_reviewer": false
+}

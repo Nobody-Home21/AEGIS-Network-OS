@@ -1,0 +1,7 @@
+{
+  "result": "BLOCKED",
+  "scope": "Attempted private AF_UNIX diagnostic; no successful socket or TLS exchange",
+  "reason": "Exact native OpenSSL socket() returned Operation not permitted in host environment",
+  "sandbox_escalation_attempted": false,
+  "source_of_next_verification": "Disposable native appliance guest"
+}

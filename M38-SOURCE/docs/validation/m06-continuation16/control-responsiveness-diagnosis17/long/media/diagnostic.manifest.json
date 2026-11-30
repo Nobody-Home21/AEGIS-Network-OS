@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only diagnostic medium; not a release image",
+  "builder_sha256": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3",
+  "iso_sha256": "3607c9b136dfe9c285f7090c9b3073b946496b85540e2a0cd7883ed0deaba28a",
+  "iso_bytes": 17373184,
+  "inputs": [
+    {
+      "path": "run.sh",
+      "kind": "file",
+      "bytes": 2389,
+      "mode": "0o755",
+      "sha256": "04bb98bb37aa8331adfb5b4b902fb05941daa09fa7f833e6e101913c74a8e060"
+    },
+    {
+      "path": "reproduce",
+      "kind": "file",
+      "bytes": 16970640,
+      "mode": "0o755",
+      "sha256": "e67592b13349b28cd93ce59d6271661c3bd2fa6e76b5212a7e76431f241e18c5"
+    },
+    {
+      "path": "reproduce.rs",
+      "kind": "file",
+      "bytes": 10474,
+      "mode": "0o644",
+      "sha256": "70801869d4cba33d39df443e76115f0f8fa05c6c13b33a5dd6d4124bc7ac3d42"
+    },
+    {
+      "path": "BINDINGS.json",
+      "kind": "file",
+      "bytes": 3389,
+      "mode": "0o644",
+      "sha256": "d04934009164a7fcabeba7151a0c24eafb2fd831bf708b6da90ca483e7bcd136"
+    },
+    {
+      "path": "expected-reproducer.sha256",
+      "kind": "file",
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "3200b4101b2a281a6d66cc53ca1bbd7fbeeaf44ff48c29febe23649624bfd922"
+    },
+    {
+      "path": "expected-controller.sha256",
+      "kind": "file",
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "4d5063ddcd9987ae050de0f75b30b5989fa9667db9fbbdde575dc8cb60b31b46"
+    },
+    {
+      "path": "expected-root.sha256",
+      "kind": "file",
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "d21cbd6ae7ddbe5c58b2eb1c64172eed0b01e3a0977f737197dea5574895cc39"
+    }
+  ]
+}

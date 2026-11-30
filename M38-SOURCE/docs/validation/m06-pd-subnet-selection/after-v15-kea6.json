@@ -1,0 +1,47 @@
+{
+  "Dhcp6": {
+    "interfaces-config": {
+      "interfaces": [
+        "pwan"
+      ]
+    },
+    "lease-database": {
+      "type": "memfile",
+      "persist": false
+    },
+    "preferred-lifetime": 300,
+    "valid-lifetime": 600,
+    "renew-timer": 100,
+    "rebind-timer": 200,
+    "subnet6": [
+      {
+        "id": 1,
+        "subnet": "2001:db8:2::/64",
+        "interface": "pwan",
+        "pools": [
+          {
+            "pool": "2001:db8:2::100-2001:db8:2::200"
+          }
+        ],
+        "pd-pools": [
+          {
+            "prefix": "2001:db8:100::",
+            "prefix-len": 56,
+            "delegated-len": 60
+          }
+        ]
+      }
+    ],
+    "loggers": [
+      {
+        "name": "kea-dhcp6",
+        "output-options": [
+          {
+            "output": "stdout"
+          }
+        ],
+        "severity": "INFO"
+      }
+    ]
+  }
+}

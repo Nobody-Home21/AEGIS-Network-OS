@@ -1,0 +1,4251 @@
+{
+  "image_path": "/10.npk",
+  "source_bytes": 5251217,
+  "source_sha256": "964ebd1e386425646c1f5f5201db4e761d57fd2d7fe06687dff1fcc10632996f",
+  "package_name": "rose-storage",
+  "version_bytes_hex": "00661807",
+  "supplied_media_filename_version_label": "7.24",
+  "architecture_labels": [
+    "i386"
+  ],
+  "channel_labels": [
+    "stable"
+  ],
+  "embedded_description_labels": [
+    "Provides storage management and support for network storage protocolsincluding support for RAID, NVME-TCP, iSCSI, SMB, rsync and more"
+  ],
+  "section_count": 11,
+  "sections": [
+    {
+      "type": 25,
+      "header_offset": 8,
+      "payload_offset": 14,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "type": 1,
+      "header_offset": 14,
+      "payload_offset": 20,
+      "bytes": 36,
+      "sha256": "fab3b454e5d63807dd06f4f09b81a7b30082d72a42bebb6a3b74db45ac113464",
+      "package_name": "rose-storage",
+      "version_bytes_hex": "00661807"
+    },
+    {
+      "type": 24,
+      "header_offset": 56,
+      "payload_offset": 62,
+      "bytes": 6,
+      "sha256": "f379ccb92b9116442dc65bdc35648a85d3786b34779db7f704a901fa07b00cb6",
+      "text": "stable"
+    },
+    {
+      "type": 16,
+      "header_offset": 68,
+      "payload_offset": 74,
+      "bytes": 4,
+      "sha256": "dcfe83f89f01bf7858bac6f03be1c14a5d03eef68b7d24116d5a80111445189c",
+      "text": "i386"
+    },
+    {
+      "type": 2,
+      "header_offset": 78,
+      "payload_offset": 84,
+      "bytes": 133,
+      "sha256": "992c805564f3b1a6d95859d8fbbfc34ceaa65649dffeee4ef4a2d6a2fdcf5c9f",
+      "text": "Provides storage management and support for network storage protocolsincluding support for RAID, NVME-TCP, iSCSI, SMB, rsync and more"
+    },
+    {
+      "type": 23,
+      "header_offset": 217,
+      "payload_offset": 223,
+      "bytes": 40,
+      "sha256": "1585d38640c3962aa4b8555f80508357651eb476f7867767d84ea91f725effc6",
+      "text": "a7fc91c7e0bc9d4241bbc9d53ad4e878849280a8"
+    },
+    {
+      "type": 3,
+      "header_offset": 263,
+      "payload_offset": 269,
+      "bytes": 34,
+      "sha256": "8e2d870de11f5ad7835c304d79ba49d3b81422a53e59658cd728995b443aa62c"
+    },
+    {
+      "type": 22,
+      "header_offset": 303,
+      "payload_offset": 309,
+      "bytes": 3781,
+      "sha256": "ef1957c8cfedcf20095d0904baf0aa3c975a5827945018253af908ce30da498a"
+    },
+    {
+      "type": 21,
+      "header_offset": 4090,
+      "payload_offset": 4096,
+      "bytes": 5246976,
+      "sha256": "b42e39b7fbac3e2dafe160bd351ea536aae6b29f9768f0a7e02d1f248b99d221"
+    },
+    {
+      "type": 9,
+      "header_offset": 5251072,
+      "payload_offset": 5251078,
+      "bytes": 132,
+      "sha256": "78ea77314d44f503cb177cefc853b8544d9fa8ab9131c9632a11c8d0199a3994"
+    },
+    {
+      "type": 16,
+      "header_offset": 5251210,
+      "payload_offset": 5251216,
+      "bytes": 1,
+      "sha256": "a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c",
+      "text": "I"
+    }
+  ],
+  "squashfs_superblock": {
+    "magic": 1936814952,
+    "inode_count": 117,
+    "mkfs_time": 1787045203,
+    "block_size": 262144,
+    "fragment_count": 13,
+    "compression": 4,
+    "block_log": 18,
+    "flags": 704,
+    "id_count": 1,
+    "major": 4,
+    "minor": 0,
+    "root_inode": 3965,
+    "bytes_used": 5245038,
+    "id_table": 5245030,
+    "xattr_table": 18446744073709551615,
+    "inode_table": 5241976,
+    "directory_table": 5243298,
+    "fragment_table": 5244730,
+    "export_table": 5245016
+  },
+  "filesystem_entries": 117,
+  "inode_refs_seen": 117,
+  "entry_kinds": {
+    "directory": 38,
+    "file": 75,
+    "symlink": 4
+  },
+  "regular_file_bytes_hashed": 15456692,
+  "metadata_decoded_bytes": 6607,
+  "filesystem_inventory": [
+    {
+      "path": "/",
+      "inode_ref": 3965,
+      "inode_number": 117,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2344,
+      "bytes": 61,
+      "nlink": 6,
+      "parent_inode": 118
+    },
+    {
+      "path": "/bin",
+      "inode_ref": 995,
+      "inode_number": 1,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697971,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 0,
+      "bytes": 439,
+      "nlink": 2,
+      "parent_inode": 117
+    },
+    {
+      "path": "/bin/btrfs",
+      "inode_ref": 0,
+      "inode_number": 2,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697793,
+      "kind": "file",
+      "bytes": 1171320,
+      "data_start": 96,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "1cc713777f85ab1fdb73c26eef3f4721d7952c2296e8acdee3704d2f263caf21",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/btrfs-image",
+      "inode_ref": 52,
+      "inode_number": 3,
+      "inode_type": 3,
+      "mode_octal": "0o777",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697793,
+      "kind": "symlink",
+      "bytes": 5,
+      "target": "btrfs"
+    },
+    {
+      "path": "/bin/btrfstune",
+      "inode_ref": 81,
+      "inode_number": 4,
+      "inode_type": 3,
+      "mode_octal": "0o777",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697793,
+      "kind": "symlink",
+      "bytes": 5,
+      "target": "btrfs"
+    },
+    {
+      "path": "/bin/e2fsck",
+      "inode_ref": 110,
+      "inode_number": 5,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786696493,
+      "kind": "file",
+      "bytes": 570976,
+      "data_start": 498220,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "7ec8407a2520618c7596aff5b04ed0525ada99ee0629f301ce853d93edf3451b",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/fio",
+      "inode_ref": 154,
+      "inode_number": 6,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697685,
+      "kind": "file",
+      "bytes": 1079128,
+      "data_start": 747104,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "cbb80840cb8c6e438ace3353b6e8d6cfd01784bd93ba7f7d9c1b5128f27ba5df",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/mdadm",
+      "inode_ref": 206,
+      "inode_number": 7,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697824,
+      "kind": "file",
+      "bytes": 668308,
+      "data_start": 981740,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "9d38a81f1ece81510ca7520363ae6e34a7f3e9da2a609d2b1413031a46b4b661",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/mkfs.btrfs",
+      "inode_ref": 250,
+      "inode_number": 8,
+      "inode_type": 3,
+      "mode_octal": "0o777",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697793,
+      "kind": "symlink",
+      "bytes": 5,
+      "target": "btrfs"
+    },
+    {
+      "path": "/bin/mkfs.xfs",
+      "inode_ref": 279,
+      "inode_number": 9,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697892,
+      "kind": "file",
+      "bytes": 608548,
+      "data_start": 1256028,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "2abb39ffffbc361bf26f360ed15f2aa78072d980939ec010a88b9697941c4ee1",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/nvme",
+      "inode_ref": 323,
+      "inode_number": 10,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697818,
+      "kind": "file",
+      "bytes": 506128,
+      "data_start": 1495840,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "ac4d758fbbb91ec5cbeb28484bd9ad19746e30e7de14e9692743c552824da959",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/rsync",
+      "inode_ref": 363,
+      "inode_number": 11,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697971,
+      "kind": "file",
+      "bytes": 560796,
+      "data_start": 1638636,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "8f5d5faa6e7d7bdbe755d1e662a456f8f395c21c3fd853dbd9d5ee4e58664336",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/sedutil-cli",
+      "inode_ref": 407,
+      "inode_number": 12,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697859,
+      "kind": "file",
+      "bytes": 1459856,
+      "data_start": 1879844,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "bdd822583d49e13ec36feb50eaa9cbbc52dca8b61cc9a2a91e0a58086d3b13bb",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/smartctl",
+      "inode_ref": 463,
+      "inode_number": 13,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697808,
+      "kind": "file",
+      "bytes": 951984,
+      "data_start": 2314220,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "9263435a9020cf661a1efab0df0de9068cd83499293de54808e134b7d0797b06",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/switchtec",
+      "inode_ref": 511,
+      "inode_number": 14,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697818,
+      "kind": "file",
+      "bytes": 299436,
+      "data_start": 2665500,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "d2250d204319278ef09e048a976751785890cfba6eec05d9fefdf3bd9d329ad0",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_copy",
+      "inode_ref": 551,
+      "inode_number": 15,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697890,
+      "kind": "file",
+      "bytes": 112272,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "3f94ef19bb23d62d38b2c25b2b4e7adeb31190267876563a105c95c646368233",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_db",
+      "inode_ref": 583,
+      "inode_number": 16,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697901,
+      "kind": "file",
+      "bytes": 686832,
+      "data_start": 2757004,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "0621be7ce23de664e59cf9102e4286fea033fa573ff47c261968940a64b695f4",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_estimate",
+      "inode_ref": 627,
+      "inode_number": 17,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697889,
+      "kind": "file",
+      "bytes": 13524,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 112272,
+      "block_list_offset": 32,
+      "sha256": "7ba8d63c07ff8be95f18820fe45355c79ee962f854925f958a987a1489ea8ec6",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_fsr",
+      "inode_ref": 659,
+      "inode_number": 18,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697890,
+      "kind": "file",
+      "bytes": 42460,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 125796,
+      "block_list_offset": 32,
+      "sha256": "f803765327cc632a8ceae298bc27147b364c304db67bde35b69bf3cbefcfc9aa",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_growfs",
+      "inode_ref": 691,
+      "inode_number": 19,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697890,
+      "kind": "file",
+      "bytes": 38320,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 168256,
+      "block_list_offset": 32,
+      "sha256": "04244bcfccddd3871c5f2a8f8d388df78d98d8743992c823324cbcd48fe554ea",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_io",
+      "inode_ref": 723,
+      "inode_number": 20,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697895,
+      "kind": "file",
+      "bytes": 198956,
+      "data_start": 0,
+      "fragment": 1,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "eb0d966600daaa6ed5d493569898587a5c948021396249d30e8db9bb925edf03",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_logprint",
+      "inode_ref": 755,
+      "inode_number": 21,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697891,
+      "kind": "file",
+      "bytes": 83376,
+      "data_start": 0,
+      "fragment": 2,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "c857b029b9e4bc4007972829612a7dc662bcc4a3b4482b5f9a129c5dcb899eae",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_mdrestore",
+      "inode_ref": 787,
+      "inode_number": 22,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697891,
+      "kind": "file",
+      "bytes": 25932,
+      "data_start": 0,
+      "fragment": 2,
+      "fragment_offset": 83376,
+      "block_list_offset": 32,
+      "sha256": "07d1fe9993513ef9fb7edfd3493ca393b810e0fc444c5edefd6a036481f9f7e4",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_quota",
+      "inode_ref": 819,
+      "inode_number": 23,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697892,
+      "kind": "file",
+      "bytes": 83344,
+      "data_start": 0,
+      "fragment": 2,
+      "fragment_offset": 109308,
+      "block_list_offset": 32,
+      "sha256": "d74aafb44292e03d50a2f3c5b458cb53ea26aee9f8046f7144db6171a9236ab2",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_repair",
+      "inode_ref": 851,
+      "inode_number": 24,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697902,
+      "kind": "file",
+      "bytes": 891936,
+      "data_start": 3186120,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "719eae4d1fc5d55b09e04667db6a463353126089f796d73220279b3a5a6c6553",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_rtcp",
+      "inode_ref": 899,
+      "inode_number": 25,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697892,
+      "kind": "file",
+      "bytes": 17596,
+      "data_start": 0,
+      "fragment": 2,
+      "fragment_offset": 192652,
+      "block_list_offset": 32,
+      "sha256": "d48cf98b9523b39c67ac31f4605772159293bb687d51841c1c8de6da5769008a",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_scrub",
+      "inode_ref": 931,
+      "inode_number": 26,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697899,
+      "kind": "file",
+      "bytes": 112148,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "d12d2d135839333dddd0b6e12f5a808a57ecc857aa820a9e62eddf1e1a871953",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/bin/xfs_spaceman",
+      "inode_ref": 963,
+      "inode_number": 27,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697897,
+      "kind": "file",
+      "bytes": 42388,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 112148,
+      "block_list_offset": 32,
+      "sha256": "a951263a83b46c372b50ead0c38ab0d99509c0c942c51ede9a7905ddd921ded4",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/home",
+      "inode_ref": 1205,
+      "inode_number": 28,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697972,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 549,
+      "bytes": 26,
+      "nlink": 3,
+      "parent_inode": 117
+    },
+    {
+      "path": "/home/web",
+      "inode_ref": 1173,
+      "inode_number": 29,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697972,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 523,
+      "bytes": 29,
+      "nlink": 3,
+      "parent_inode": 28
+    },
+    {
+      "path": "/home/web/webfig",
+      "inode_ref": 1141,
+      "inode_number": 30,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697972,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 436,
+      "bytes": 90,
+      "nlink": 2,
+      "parent_inode": 29
+    },
+    {
+      "path": "/home/web/webfig/storage-cdcd5c9a3a47.jg.gz",
+      "inode_ref": 1027,
+      "inode_number": 31,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697972,
+      "kind": "file",
+      "bytes": 26,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 154536,
+      "block_list_offset": 32,
+      "sha256": "cbd2d794a787a5ba8bccf3fab57613b18d3d196333c81a6c83e4367d54f6ad6c",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/storage.info",
+      "inode_ref": 1059,
+      "inode_number": 32,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697972,
+      "kind": "file",
+      "bytes": 103,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 154562,
+      "block_list_offset": 32,
+      "sha256": "d60dc27d5b7ca514c7bee9ddb59005469ef77f6e5a556fef8401f03bbd251821",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/storage.jg.gz",
+      "inode_ref": 1091,
+      "inode_number": 33,
+      "inode_type": 3,
+      "mode_octal": "0o777",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697972,
+      "kind": "symlink",
+      "bytes": 26,
+      "target": "storage-cdcd5c9a3a47.jg.gz"
+    },
+    {
+      "path": "/lib",
+      "inode_ref": 3741,
+      "inode_number": 34,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2194,
+      "bytes": 30,
+      "nlink": 3,
+      "parent_inode": 117
+    },
+    {
+      "path": "/lib/modules",
+      "inode_ref": 3709,
+      "inode_number": 35,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2166,
+      "bytes": 31,
+      "nlink": 3,
+      "parent_inode": 34
+    },
+    {
+      "path": "/lib/modules/5.6.3-64",
+      "inode_ref": 3677,
+      "inode_number": 36,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2113,
+      "bytes": 56,
+      "nlink": 3,
+      "parent_inode": 35
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel",
+      "inode_ref": 3613,
+      "inode_number": 37,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2040,
+      "bytes": 76,
+      "nlink": 7,
+      "parent_inode": 36
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto",
+      "inode_ref": 1493,
+      "inode_number": 38,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 693,
+      "bytes": 61,
+      "nlink": 3,
+      "parent_inode": 37
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx",
+      "inode_ref": 1397,
+      "inode_number": 39,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 572,
+      "bytes": 124,
+      "nlink": 2,
+      "parent_inode": 38
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_memcpy.ko",
+      "inode_ref": 1237,
+      "inode_number": 40,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 3144,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 154665,
+      "block_list_offset": 32,
+      "sha256": "3fe7ff163896573a43cae9c2cb98294c1f3d65db0490e3480f816c4b06bee99c",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_pq.ko",
+      "inode_ref": 1269,
+      "inode_number": 41,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 6056,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 157809,
+      "block_list_offset": 32,
+      "sha256": "a0bf96f4935a80c978805a28336c810019546f6cf9bf1d2bdc19e4d1b467a728",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_raid6_recov.ko",
+      "inode_ref": 1301,
+      "inode_number": 42,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 3960,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 163865,
+      "block_list_offset": 32,
+      "sha256": "969be9b9f7da85411a3c0697bbeacdd895cabc6b11603957c225c9d4640ca4ce",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_tx.ko",
+      "inode_ref": 1333,
+      "inode_number": 43,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 3896,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 167825,
+      "block_list_offset": 32,
+      "sha256": "30024e4baecb322b45738f0df1e59c01be3cf19d6c7c8d8cbc001ef5a058a523",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_xor.ko",
+      "inode_ref": 1365,
+      "inode_number": 44,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 3952,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 171721,
+      "block_list_offset": 32,
+      "sha256": "058e6727876fda835aa6b520035a0926e08ff387280ee9a4ea3ab12765128cc0",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/essiv.ko",
+      "inode_ref": 1429,
+      "inode_number": 45,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 10832,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 175673,
+      "block_list_offset": 32,
+      "sha256": "7d6ae5a17bf8b2ae2c761d3de57997daf6cb7eebcf59af830138f9cd601d822f",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/xor.ko",
+      "inode_ref": 1461,
+      "inode_number": 46,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 14384,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 186505,
+      "block_list_offset": 32,
+      "sha256": "9b891811b7ec9c81257f55f174981dd4c5af33aac4367f5d8a64134a3ed75875",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers",
+      "inode_ref": 2533,
+      "inode_number": 47,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1349,
+      "bytes": 76,
+      "nlink": 7,
+      "parent_inode": 37
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/block",
+      "inode_ref": 1557,
+      "inode_number": 48,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 751,
+      "bytes": 29,
+      "nlink": 2,
+      "parent_inode": 47
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/block/brd.ko",
+      "inode_ref": 1525,
+      "inode_number": 49,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 11520,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 200889,
+      "block_list_offset": 32,
+      "sha256": "78e672ab33aa21881ecdb0a39717cf58869b010ed98398bb238f3faaf0b138eb",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md",
+      "inode_ref": 1941,
+      "inode_number": 50,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 777,
+      "bytes": 211,
+      "nlink": 2,
+      "parent_inode": 47
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/dm-bufio.ko",
+      "inode_ref": 1589,
+      "inode_number": 51,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 31568,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 212409,
+      "block_list_offset": 32,
+      "sha256": "bf8863a5302d37700c454c1d53bb09cb06aa633adfe0f85fac34593520f95b88",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/dm-crypt.ko",
+      "inode_ref": 1621,
+      "inode_number": 52,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 38568,
+      "data_start": 0,
+      "fragment": 4,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "43082db17303b9829cc1e7e1b174fad1341848fc1a06c36427dd4d7686236fff",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/dm-integrity.ko",
+      "inode_ref": 1653,
+      "inode_number": 53,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 54488,
+      "data_start": 0,
+      "fragment": 4,
+      "fragment_offset": 38568,
+      "block_list_offset": 32,
+      "sha256": "b7776cff6e3bc26f1fcca9226b3e5b4b959a4919953378ca9c25f8078ffdf930",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/dm-mod.ko",
+      "inode_ref": 1685,
+      "inode_number": 54,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 132032,
+      "data_start": 0,
+      "fragment": 4,
+      "fragment_offset": 93056,
+      "block_list_offset": 32,
+      "sha256": "395ba61c416ae16dc1913b5d21c4811fd3fffc47ba2038290d60e34b57e77ea5",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/faulty.ko",
+      "inode_ref": 1717,
+      "inode_number": 55,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 7048,
+      "data_start": 0,
+      "fragment": 4,
+      "fragment_offset": 225088,
+      "block_list_offset": 32,
+      "sha256": "943426fb9e5470414aca159588a5d6937ea95687f49d9b3fd9dbb71dbdbb7da6",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/linear.ko",
+      "inode_ref": 1749,
+      "inode_number": 56,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 8088,
+      "data_start": 0,
+      "fragment": 4,
+      "fragment_offset": 232136,
+      "block_list_offset": 32,
+      "sha256": "7d09087295e2b90376526b18086c18c5f202d2f85e70d80bdf4ee2fcc6084ba8",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/md-mod.ko",
+      "inode_ref": 1781,
+      "inode_number": 57,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 157672,
+      "data_start": 0,
+      "fragment": 5,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "06cc6e7e0ecb2e6d575043df29e1e771178dc0bd159c2f432c8c9230f6a77912",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/raid0.ko",
+      "inode_ref": 1813,
+      "inode_number": 58,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 13296,
+      "data_start": 0,
+      "fragment": 5,
+      "fragment_offset": 157672,
+      "block_list_offset": 32,
+      "sha256": "caed163bce9367866aaeb25a07869050e7e0e9b1ac470d41831ed17f1d9c170b",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/raid1.ko",
+      "inode_ref": 1845,
+      "inode_number": 59,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 39240,
+      "data_start": 0,
+      "fragment": 5,
+      "fragment_offset": 170968,
+      "block_list_offset": 32,
+      "sha256": "165b69ed581e5e8fec1401605f969b52a00d26cb796e7f3fbf59aa829463b077",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/raid10.ko",
+      "inode_ref": 1877,
+      "inode_number": 60,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 49928,
+      "data_start": 0,
+      "fragment": 5,
+      "fragment_offset": 210208,
+      "block_list_offset": 32,
+      "sha256": "5365c626c2db33e30636f02eed80967fc57db1e3d0b24e3bee8a8d516068f10d",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/raid456.ko",
+      "inode_ref": 1909,
+      "inode_number": 61,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 134112,
+      "data_start": 0,
+      "fragment": 6,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "e6d779d7ce2740ab632b5d94ebea58a2dbd3ae07b6fdd7b046b664f47e7e64b4",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme",
+      "inode_ref": 2165,
+      "inode_number": 62,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1087,
+      "bytes": 41,
+      "nlink": 4,
+      "parent_inode": 47
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/host",
+      "inode_ref": 2037,
+      "inode_number": 63,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 985,
+      "bytes": 57,
+      "nlink": 2,
+      "parent_inode": 62
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/host/nvme-fabrics.ko",
+      "inode_ref": 1973,
+      "inode_number": 64,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 25232,
+      "data_start": 0,
+      "fragment": 6,
+      "fragment_offset": 134112,
+      "block_list_offset": 32,
+      "sha256": "fe89c6504b376f0c0069646f6336db8ee77559aba293a19cea0e933bc5116e7f",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/host/nvme-tcp.ko",
+      "inode_ref": 2005,
+      "inode_number": 65,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 32400,
+      "data_start": 0,
+      "fragment": 6,
+      "fragment_offset": 159344,
+      "block_list_offset": 32,
+      "sha256": "0aab84829199a9fbbb179bd9902f1bdfc7fe42fd3b44f73b40d3d9c85d079659",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/target",
+      "inode_ref": 2133,
+      "inode_number": 66,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1039,
+      "bytes": 51,
+      "nlink": 2,
+      "parent_inode": 62
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/target/nvmet-tcp.ko",
+      "inode_ref": 2069,
+      "inode_number": 67,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 21856,
+      "data_start": 0,
+      "fragment": 6,
+      "fragment_offset": 191744,
+      "block_list_offset": 32,
+      "sha256": "f839ac54c4b15accbf37336073dba708ec57befa9718d800bffc5d72228b8fbe",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/target/nvmet.ko",
+      "inode_ref": 2101,
+      "inode_number": 68,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 90280,
+      "data_start": 0,
+      "fragment": 7,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "07dda57b4d4ce7764b1f3e0c0db08d9184f77023c662251f9a4d9d775a5ca725",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/scsi",
+      "inode_ref": 2325,
+      "inode_number": 69,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1125,
+      "bytes": 108,
+      "nlink": 2,
+      "parent_inode": 47
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/scsi/iscsi_tcp.ko",
+      "inode_ref": 2197,
+      "inode_number": 70,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 20104,
+      "data_start": 0,
+      "fragment": 7,
+      "fragment_offset": 90280,
+      "block_list_offset": 32,
+      "sha256": "b5635093c4e94d90dea33d96df890b832eafac9468486bc0b1459f7eed02ae97",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/scsi/libiscsi.ko",
+      "inode_ref": 2229,
+      "inode_number": 71,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 69232,
+      "data_start": 0,
+      "fragment": 7,
+      "fragment_offset": 110384,
+      "block_list_offset": 32,
+      "sha256": "85c91073694fc4310aaf03daa1b4cef574a2d404beac1974c7025367509aec07",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/scsi/libiscsi_tcp.ko",
+      "inode_ref": 2261,
+      "inode_number": 72,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 26192,
+      "data_start": 0,
+      "fragment": 7,
+      "fragment_offset": 179616,
+      "block_list_offset": 32,
+      "sha256": "11920fb0053d345729f4b25bc65e2cd3f06b5e79b920237c502d42709eb656e7",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/scsi/scsi_transport_iscsi.ko",
+      "inode_ref": 2293,
+      "inode_number": 73,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 103544,
+      "data_start": 0,
+      "fragment": 8,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "a741bf5f0eb1ec95e80156d495b17f5c24688acd25a558f476d121bc9fe382d7",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/target",
+      "inode_ref": 2501,
+      "inode_number": 74,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1269,
+      "bytes": 83,
+      "nlink": 3,
+      "parent_inode": 47
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/target/iscsi",
+      "inode_ref": 2397,
+      "inode_number": 75,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1230,
+      "bytes": 42,
+      "nlink": 2,
+      "parent_inode": 74
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/target/iscsi/iscsi_target_mod.ko",
+      "inode_ref": 2357,
+      "inode_number": 76,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 271088,
+      "data_start": 3954708,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "51aea6d4c3db6c96fe248ec843a5ecc517cf3f745f464a0446b820bbe3e25d0f",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/target/target_core_iblock.ko",
+      "inode_ref": 2429,
+      "inode_number": 77,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 14688,
+      "data_start": 0,
+      "fragment": 8,
+      "fragment_offset": 103544,
+      "block_list_offset": 32,
+      "sha256": "bcbdf8f2a3816e061561fc269b3bffb397723114662f40aeb51c961e283323d7",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/target/target_core_mod.ko",
+      "inode_ref": 2461,
+      "inode_number": 78,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 277800,
+      "data_start": 4016848,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "144aa8c0d2221db9750c6a4169e596cd27bc567f51938e72fa6cc66550aaee9a",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs",
+      "inode_ref": 3189,
+      "inode_number": 79,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1682,
+      "bytes": 109,
+      "nlink": 9,
+      "parent_inode": 37
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/btrfs",
+      "inode_ref": 2617,
+      "inode_number": 80,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1422,
+      "bytes": 31,
+      "nlink": 2,
+      "parent_inode": 79
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/btrfs/btrfs.ko",
+      "inode_ref": 2565,
+      "inode_number": 81,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 1069648,
+      "data_start": 4084692,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "8815e9e9dcb8e8d555de92095b6d1035306727e6cef771f3bf20012d6fbd1c21",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/exportfs",
+      "inode_ref": 2681,
+      "inode_number": 82,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1450,
+      "bytes": 34,
+      "nlink": 2,
+      "parent_inode": 79
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/exportfs/exportfs.ko",
+      "inode_ref": 2649,
+      "inode_number": 83,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 6984,
+      "data_start": 0,
+      "fragment": 8,
+      "fragment_offset": 118232,
+      "block_list_offset": 32,
+      "sha256": "2324cb316bf74d3b01e7c5471955a87036bd4210c9f70d6b2f9d3b3a427a4ea0",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/lockd",
+      "inode_ref": 2745,
+      "inode_number": 84,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1481,
+      "bytes": 31,
+      "nlink": 2,
+      "parent_inode": 79
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/lockd/lockd.ko",
+      "inode_ref": 2713,
+      "inode_number": 85,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 83960,
+      "data_start": 0,
+      "fragment": 8,
+      "fragment_offset": 125216,
+      "block_list_offset": 32,
+      "sha256": "d39221c40e02c0d5c636eae19bfb34f87fdc0946e9e3fd08f1a65484fa31b50d",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs",
+      "inode_ref": 2913,
+      "inode_number": 86,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1509,
+      "bytes": 77,
+      "nlink": 2,
+      "parent_inode": 79
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs/nfs.ko",
+      "inode_ref": 2777,
+      "inode_number": 87,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 198640,
+      "data_start": 0,
+      "fragment": 9,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "c335e0d8700d1fc247336072889ce824de7df8bbf85ef237802a45ebfa8eec8d",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs/nfsv2.ko",
+      "inode_ref": 2809,
+      "inode_number": 88,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 18896,
+      "data_start": 0,
+      "fragment": 9,
+      "fragment_offset": 198640,
+      "block_list_offset": 32,
+      "sha256": "39937125dd3c94f3c31ed76d83d96ef10e2d4e5c316e4b7e147f37847777427d",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs/nfsv3.ko",
+      "inode_ref": 2841,
+      "inode_number": 89,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 33720,
+      "data_start": 0,
+      "fragment": 9,
+      "fragment_offset": 217536,
+      "block_list_offset": 32,
+      "sha256": "6a67d42fa93c9ab29f7e8c594de9335c120a2d7a12b5b2e4714a7956de263b11",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs/nfsv4.ko",
+      "inode_ref": 2873,
+      "inode_number": 90,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 317000,
+      "data_start": 4470724,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "91a27a4f42032271833a870e20922f416be5950aa5e1f25aefd8d46642d28b53",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs_common",
+      "inode_ref": 3009,
+      "inode_number": 91,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1583,
+      "bytes": 49,
+      "nlink": 2,
+      "parent_inode": 79
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs_common/grace.ko",
+      "inode_ref": 2945,
+      "inode_number": 92,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 5992,
+      "data_start": 0,
+      "fragment": 9,
+      "fragment_offset": 251256,
+      "block_list_offset": 32,
+      "sha256": "6679e1d23deebe8e5c2652748a3d7fda363460afb0a85a0f4e2c850573b21ae0",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs_common/nfs_acl.ko",
+      "inode_ref": 2977,
+      "inode_number": 93,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 5344,
+      "data_start": 0,
+      "fragment": 10,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "72532b6a2bb1c3c14544dda5b6d9d0dda36798d261b9f35fef2c8240745e2581",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfsd",
+      "inode_ref": 3081,
+      "inode_number": 94,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1629,
+      "bytes": 30,
+      "nlink": 2,
+      "parent_inode": 79
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfsd/nfsd.ko",
+      "inode_ref": 3041,
+      "inode_number": 95,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 342960,
+      "data_start": 4636272,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "806e5b857b3312277c23db79a874c9ecc723df3cfc1a75c7fd44c064bef80f30",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/xfs",
+      "inode_ref": 3157,
+      "inode_number": 96,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1656,
+      "bytes": 29,
+      "nlink": 2,
+      "parent_inode": 79
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/xfs/xfs.ko",
+      "inode_ref": 3113,
+      "inode_number": 97,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 720408,
+      "data_start": 4737628,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "a1048f5940af854089e04da92c2d4fbc4289b9dc7049927fcd61685e10c94f06",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib",
+      "inode_ref": 3413,
+      "inode_number": 98,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1881,
+      "bytes": 57,
+      "nlink": 4,
+      "parent_inode": 37
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/raid6",
+      "inode_ref": 3253,
+      "inode_number": 99,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1788,
+      "bytes": 34,
+      "nlink": 2,
+      "parent_inode": 98
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/raid6/raid6_pq.ko",
+      "inode_ref": 3221,
+      "inode_number": 100,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 110040,
+      "data_start": 0,
+      "fragment": 10,
+      "fragment_offset": 5344,
+      "block_list_offset": 32,
+      "sha256": "dc4d8e0a045196b73db6315e6974fe7d1406cd34ae9a7cd06c35b582d221259c",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/xxhash.ko",
+      "inode_ref": 3285,
+      "inode_number": 101,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 7256,
+      "data_start": 0,
+      "fragment": 10,
+      "fragment_offset": 115384,
+      "block_list_offset": 32,
+      "sha256": "e49da949af17e246ef26f6e83a70948a2f4af2c7f3e6ed1ac63e23ad140db8ba",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/zstd",
+      "inode_ref": 3381,
+      "inode_number": 102,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1819,
+      "bytes": 65,
+      "nlink": 2,
+      "parent_inode": 98
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/zstd/zstd_compress.ko",
+      "inode_ref": 3317,
+      "inode_number": 103,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 171472,
+      "data_start": 0,
+      "fragment": 11,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "734feedb37afb1ae639c1694948f9c1ed231d1f78082883055051eb2372643cd",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/zstd/zstd_decompress.ko",
+      "inode_ref": 3349,
+      "inode_number": 104,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 76920,
+      "data_start": 0,
+      "fragment": 11,
+      "fragment_offset": 171472,
+      "block_list_offset": 32,
+      "sha256": "d3708c24b23c8decb83cdb7bc1dc1cdf3e25092b60cc58125de5d4ffc3779113",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/net",
+      "inode_ref": 3581,
+      "inode_number": 105,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2014,
+      "bytes": 29,
+      "nlink": 3,
+      "parent_inode": 37
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/net/sunrpc",
+      "inode_ref": 3549,
+      "inode_number": 106,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1969,
+      "bytes": 48,
+      "nlink": 3,
+      "parent_inode": 105
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/net/sunrpc/auth_gss",
+      "inode_ref": 3477,
+      "inode_number": 107,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786698000,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 1935,
+      "bytes": 37,
+      "nlink": 2,
+      "parent_inode": 106
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/net/sunrpc/auth_gss/auth_rpcgss.ko",
+      "inode_ref": 3445,
+      "inode_number": 108,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 58536,
+      "data_start": 0,
+      "fragment": 12,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "28e8275a1f725ee2b68d4a7b6cb627f02bdb0f3f8c69f61ab9662858434cee87",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/net/sunrpc/sunrpc.ko",
+      "inode_ref": 3509,
+      "inode_number": 109,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697566,
+      "kind": "file",
+      "bytes": 265328,
+      "data_start": 5130792,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "51f28a80971f13a9716ff05bd40c58d617db8aeea61f085e035a784dbb3590bb",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/modules.dep.storage",
+      "inode_ref": 3645,
+      "inode_number": 110,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697982,
+      "kind": "file",
+      "bytes": 939,
+      "data_start": 0,
+      "fragment": 12,
+      "fragment_offset": 58536,
+      "block_list_offset": 32,
+      "sha256": "587bd667cf7cfb5931d86c73a9c364418b064b1deefe67a478879ee5d98dab8b",
+      "header_kind": "other"
+    },
+    {
+      "path": "/nova",
+      "inode_ref": 3933,
+      "inode_number": 111,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697973,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2310,
+      "bytes": 37,
+      "nlink": 4,
+      "parent_inode": 117
+    },
+    {
+      "path": "/nova/bin",
+      "inode_ref": 3805,
+      "inode_number": 112,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697974,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2221,
+      "bytes": 31,
+      "nlink": 2,
+      "parent_inode": 111
+    },
+    {
+      "path": "/nova/bin/filesync",
+      "inode_ref": 3773,
+      "inode_number": 113,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697974,
+      "kind": "file",
+      "bytes": 46872,
+      "data_start": 0,
+      "fragment": 12,
+      "fragment_offset": 59475,
+      "block_list_offset": 32,
+      "sha256": "0f1ad53e9b7cfb4f58137cd167ef0b109a5aed82c4fbee1d4bd014253c748084",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/lib",
+      "inode_ref": 3901,
+      "inode_number": 114,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697973,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2283,
+      "bytes": 30,
+      "nlink": 3,
+      "parent_inode": 111
+    },
+    {
+      "path": "/nova/lib/console",
+      "inode_ref": 3869,
+      "inode_number": 115,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697973,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 2249,
+      "bytes": 37,
+      "nlink": 2,
+      "parent_inode": 114
+    },
+    {
+      "path": "/nova/lib/console/1287651328.mem",
+      "inode_ref": 3837,
+      "inode_number": 116,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697973,
+      "kind": "file",
+      "bytes": 13884,
+      "data_start": 0,
+      "fragment": 12,
+      "fragment_offset": 106347,
+      "block_list_offset": 32,
+      "sha256": "fadf11bbc7151f1477799f4ca0c8541784b17f2eb6808e492718d78d9ca462f9",
+      "header_kind": "other"
+    }
+  ],
+  "program_inventory": [
+    {
+      "path": "/bin/btrfs",
+      "kind": "file",
+      "bytes": 1171320,
+      "mode_octal": "0o755",
+      "sha256": "1cc713777f85ab1fdb73c26eef3f4721d7952c2296e8acdee3704d2f263caf21",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/btrfs-image",
+      "kind": "symlink",
+      "bytes": 5,
+      "mode_octal": "0o777",
+      "target": "btrfs",
+      "selection_reasons": [
+        "bin_or_sbin_path"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/btrfstune",
+      "kind": "symlink",
+      "bytes": 5,
+      "mode_octal": "0o777",
+      "target": "btrfs",
+      "selection_reasons": [
+        "bin_or_sbin_path"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/e2fsck",
+      "kind": "file",
+      "bytes": 570976,
+      "mode_octal": "0o755",
+      "sha256": "7ec8407a2520618c7596aff5b04ed0525ada99ee0629f301ce853d93edf3451b",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/fio",
+      "kind": "file",
+      "bytes": 1079128,
+      "mode_octal": "0o755",
+      "sha256": "cbb80840cb8c6e438ace3353b6e8d6cfd01784bd93ba7f7d9c1b5128f27ba5df",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/mdadm",
+      "kind": "file",
+      "bytes": 668308,
+      "mode_octal": "0o755",
+      "sha256": "9d38a81f1ece81510ca7520363ae6e34a7f3e9da2a609d2b1413031a46b4b661",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/mkfs.btrfs",
+      "kind": "symlink",
+      "bytes": 5,
+      "mode_octal": "0o777",
+      "target": "btrfs",
+      "selection_reasons": [
+        "bin_or_sbin_path"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/mkfs.xfs",
+      "kind": "file",
+      "bytes": 608548,
+      "mode_octal": "0o755",
+      "sha256": "2abb39ffffbc361bf26f360ed15f2aa78072d980939ec010a88b9697941c4ee1",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/nvme",
+      "kind": "file",
+      "bytes": 506128,
+      "mode_octal": "0o755",
+      "sha256": "ac4d758fbbb91ec5cbeb28484bd9ad19746e30e7de14e9692743c552824da959",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/rsync",
+      "kind": "file",
+      "bytes": 560796,
+      "mode_octal": "0o755",
+      "sha256": "8f5d5faa6e7d7bdbe755d1e662a456f8f395c21c3fd853dbd9d5ee4e58664336",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/sedutil-cli",
+      "kind": "file",
+      "bytes": 1459856,
+      "mode_octal": "0o755",
+      "sha256": "bdd822583d49e13ec36feb50eaa9cbbc52dca8b61cc9a2a91e0a58086d3b13bb",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/smartctl",
+      "kind": "file",
+      "bytes": 951984,
+      "mode_octal": "0o755",
+      "sha256": "9263435a9020cf661a1efab0df0de9068cd83499293de54808e134b7d0797b06",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/switchtec",
+      "kind": "file",
+      "bytes": 299436,
+      "mode_octal": "0o755",
+      "sha256": "d2250d204319278ef09e048a976751785890cfba6eec05d9fefdf3bd9d329ad0",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_copy",
+      "kind": "file",
+      "bytes": 112272,
+      "mode_octal": "0o755",
+      "sha256": "3f94ef19bb23d62d38b2c25b2b4e7adeb31190267876563a105c95c646368233",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_db",
+      "kind": "file",
+      "bytes": 686832,
+      "mode_octal": "0o755",
+      "sha256": "0621be7ce23de664e59cf9102e4286fea033fa573ff47c261968940a64b695f4",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_estimate",
+      "kind": "file",
+      "bytes": 13524,
+      "mode_octal": "0o755",
+      "sha256": "7ba8d63c07ff8be95f18820fe45355c79ee962f854925f958a987a1489ea8ec6",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_fsr",
+      "kind": "file",
+      "bytes": 42460,
+      "mode_octal": "0o755",
+      "sha256": "f803765327cc632a8ceae298bc27147b364c304db67bde35b69bf3cbefcfc9aa",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_growfs",
+      "kind": "file",
+      "bytes": 38320,
+      "mode_octal": "0o755",
+      "sha256": "04244bcfccddd3871c5f2a8f8d388df78d98d8743992c823324cbcd48fe554ea",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_io",
+      "kind": "file",
+      "bytes": 198956,
+      "mode_octal": "0o755",
+      "sha256": "eb0d966600daaa6ed5d493569898587a5c948021396249d30e8db9bb925edf03",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_logprint",
+      "kind": "file",
+      "bytes": 83376,
+      "mode_octal": "0o755",
+      "sha256": "c857b029b9e4bc4007972829612a7dc662bcc4a3b4482b5f9a129c5dcb899eae",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_mdrestore",
+      "kind": "file",
+      "bytes": 25932,
+      "mode_octal": "0o755",
+      "sha256": "07d1fe9993513ef9fb7edfd3493ca393b810e0fc444c5edefd6a036481f9f7e4",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_quota",
+      "kind": "file",
+      "bytes": 83344,
+      "mode_octal": "0o755",
+      "sha256": "d74aafb44292e03d50a2f3c5b458cb53ea26aee9f8046f7144db6171a9236ab2",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_repair",
+      "kind": "file",
+      "bytes": 891936,
+      "mode_octal": "0o755",
+      "sha256": "719eae4d1fc5d55b09e04667db6a463353126089f796d73220279b3a5a6c6553",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_rtcp",
+      "kind": "file",
+      "bytes": 17596,
+      "mode_octal": "0o755",
+      "sha256": "d48cf98b9523b39c67ac31f4605772159293bb687d51841c1c8de6da5769008a",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_scrub",
+      "kind": "file",
+      "bytes": 112148,
+      "mode_octal": "0o755",
+      "sha256": "d12d2d135839333dddd0b6e12f5a808a57ecc857aa820a9e62eddf1e1a871953",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/bin/xfs_spaceman",
+      "kind": "file",
+      "bytes": 42388,
+      "mode_octal": "0o755",
+      "sha256": "a951263a83b46c372b50ead0c38ab0d99509c0c942c51ede9a7905ddd921ded4",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/home/web/webfig/storage.info",
+      "kind": "file",
+      "bytes": 103,
+      "mode_octal": "0o755",
+      "sha256": "d60dc27d5b7ca514c7bee9ddb59005469ef77f6e5a556fef8401f03bbd251821",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_memcpy.ko",
+      "kind": "file",
+      "bytes": 3144,
+      "mode_octal": "0o644",
+      "sha256": "3fe7ff163896573a43cae9c2cb98294c1f3d65db0490e3480f816c4b06bee99c",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_pq.ko",
+      "kind": "file",
+      "bytes": 6056,
+      "mode_octal": "0o644",
+      "sha256": "a0bf96f4935a80c978805a28336c810019546f6cf9bf1d2bdc19e4d1b467a728",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_raid6_recov.ko",
+      "kind": "file",
+      "bytes": 3960,
+      "mode_octal": "0o644",
+      "sha256": "969be9b9f7da85411a3c0697bbeacdd895cabc6b11603957c225c9d4640ca4ce",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_tx.ko",
+      "kind": "file",
+      "bytes": 3896,
+      "mode_octal": "0o644",
+      "sha256": "30024e4baecb322b45738f0df1e59c01be3cf19d6c7c8d8cbc001ef5a058a523",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/async_tx/async_xor.ko",
+      "kind": "file",
+      "bytes": 3952,
+      "mode_octal": "0o644",
+      "sha256": "058e6727876fda835aa6b520035a0926e08ff387280ee9a4ea3ab12765128cc0",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/essiv.ko",
+      "kind": "file",
+      "bytes": 10832,
+      "mode_octal": "0o644",
+      "sha256": "7d6ae5a17bf8b2ae2c761d3de57997daf6cb7eebcf59af830138f9cd601d822f",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/crypto/xor.ko",
+      "kind": "file",
+      "bytes": 14384,
+      "mode_octal": "0o644",
+      "sha256": "9b891811b7ec9c81257f55f174981dd4c5af33aac4367f5d8a64134a3ed75875",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/block/brd.ko",
+      "kind": "file",
+      "bytes": 11520,
+      "mode_octal": "0o644",
+      "sha256": "78e672ab33aa21881ecdb0a39717cf58869b010ed98398bb238f3faaf0b138eb",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/dm-bufio.ko",
+      "kind": "file",
+      "bytes": 31568,
+      "mode_octal": "0o644",
+      "sha256": "bf8863a5302d37700c454c1d53bb09cb06aa633adfe0f85fac34593520f95b88",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/dm-crypt.ko",
+      "kind": "file",
+      "bytes": 38568,
+      "mode_octal": "0o644",
+      "sha256": "43082db17303b9829cc1e7e1b174fad1341848fc1a06c36427dd4d7686236fff",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/dm-integrity.ko",
+      "kind": "file",
+      "bytes": 54488,
+      "mode_octal": "0o644",
+      "sha256": "b7776cff6e3bc26f1fcca9226b3e5b4b959a4919953378ca9c25f8078ffdf930",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/dm-mod.ko",
+      "kind": "file",
+      "bytes": 132032,
+      "mode_octal": "0o644",
+      "sha256": "395ba61c416ae16dc1913b5d21c4811fd3fffc47ba2038290d60e34b57e77ea5",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/faulty.ko",
+      "kind": "file",
+      "bytes": 7048,
+      "mode_octal": "0o644",
+      "sha256": "943426fb9e5470414aca159588a5d6937ea95687f49d9b3fd9dbb71dbdbb7da6",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/linear.ko",
+      "kind": "file",
+      "bytes": 8088,
+      "mode_octal": "0o644",
+      "sha256": "7d09087295e2b90376526b18086c18c5f202d2f85e70d80bdf4ee2fcc6084ba8",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/md-mod.ko",
+      "kind": "file",
+      "bytes": 157672,
+      "mode_octal": "0o644",
+      "sha256": "06cc6e7e0ecb2e6d575043df29e1e771178dc0bd159c2f432c8c9230f6a77912",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/raid0.ko",
+      "kind": "file",
+      "bytes": 13296,
+      "mode_octal": "0o644",
+      "sha256": "caed163bce9367866aaeb25a07869050e7e0e9b1ac470d41831ed17f1d9c170b",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/raid1.ko",
+      "kind": "file",
+      "bytes": 39240,
+      "mode_octal": "0o644",
+      "sha256": "165b69ed581e5e8fec1401605f969b52a00d26cb796e7f3fbf59aa829463b077",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/raid10.ko",
+      "kind": "file",
+      "bytes": 49928,
+      "mode_octal": "0o644",
+      "sha256": "5365c626c2db33e30636f02eed80967fc57db1e3d0b24e3bee8a8d516068f10d",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/md/raid456.ko",
+      "kind": "file",
+      "bytes": 134112,
+      "mode_octal": "0o644",
+      "sha256": "e6d779d7ce2740ab632b5d94ebea58a2dbd3ae07b6fdd7b046b664f47e7e64b4",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/host/nvme-fabrics.ko",
+      "kind": "file",
+      "bytes": 25232,
+      "mode_octal": "0o644",
+      "sha256": "fe89c6504b376f0c0069646f6336db8ee77559aba293a19cea0e933bc5116e7f",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/host/nvme-tcp.ko",
+      "kind": "file",
+      "bytes": 32400,
+      "mode_octal": "0o644",
+      "sha256": "0aab84829199a9fbbb179bd9902f1bdfc7fe42fd3b44f73b40d3d9c85d079659",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/target/nvmet-tcp.ko",
+      "kind": "file",
+      "bytes": 21856,
+      "mode_octal": "0o644",
+      "sha256": "f839ac54c4b15accbf37336073dba708ec57befa9718d800bffc5d72228b8fbe",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/nvme/target/nvmet.ko",
+      "kind": "file",
+      "bytes": 90280,
+      "mode_octal": "0o644",
+      "sha256": "07dda57b4d4ce7764b1f3e0c0db08d9184f77023c662251f9a4d9d775a5ca725",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/scsi/iscsi_tcp.ko",
+      "kind": "file",
+      "bytes": 20104,
+      "mode_octal": "0o644",
+      "sha256": "b5635093c4e94d90dea33d96df890b832eafac9468486bc0b1459f7eed02ae97",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/scsi/libiscsi.ko",
+      "kind": "file",
+      "bytes": 69232,
+      "mode_octal": "0o644",
+      "sha256": "85c91073694fc4310aaf03daa1b4cef574a2d404beac1974c7025367509aec07",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/scsi/libiscsi_tcp.ko",
+      "kind": "file",
+      "bytes": 26192,
+      "mode_octal": "0o644",
+      "sha256": "11920fb0053d345729f4b25bc65e2cd3f06b5e79b920237c502d42709eb656e7",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/scsi/scsi_transport_iscsi.ko",
+      "kind": "file",
+      "bytes": 103544,
+      "mode_octal": "0o644",
+      "sha256": "a741bf5f0eb1ec95e80156d495b17f5c24688acd25a558f476d121bc9fe382d7",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/target/iscsi/iscsi_target_mod.ko",
+      "kind": "file",
+      "bytes": 271088,
+      "mode_octal": "0o644",
+      "sha256": "51aea6d4c3db6c96fe248ec843a5ecc517cf3f745f464a0446b820bbe3e25d0f",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/target/target_core_iblock.ko",
+      "kind": "file",
+      "bytes": 14688,
+      "mode_octal": "0o644",
+      "sha256": "bcbdf8f2a3816e061561fc269b3bffb397723114662f40aeb51c961e283323d7",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/target/target_core_mod.ko",
+      "kind": "file",
+      "bytes": 277800,
+      "mode_octal": "0o644",
+      "sha256": "144aa8c0d2221db9750c6a4169e596cd27bc567f51938e72fa6cc66550aaee9a",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/btrfs/btrfs.ko",
+      "kind": "file",
+      "bytes": 1069648,
+      "mode_octal": "0o644",
+      "sha256": "8815e9e9dcb8e8d555de92095b6d1035306727e6cef771f3bf20012d6fbd1c21",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/exportfs/exportfs.ko",
+      "kind": "file",
+      "bytes": 6984,
+      "mode_octal": "0o644",
+      "sha256": "2324cb316bf74d3b01e7c5471955a87036bd4210c9f70d6b2f9d3b3a427a4ea0",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/lockd/lockd.ko",
+      "kind": "file",
+      "bytes": 83960,
+      "mode_octal": "0o644",
+      "sha256": "d39221c40e02c0d5c636eae19bfb34f87fdc0946e9e3fd08f1a65484fa31b50d",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs/nfs.ko",
+      "kind": "file",
+      "bytes": 198640,
+      "mode_octal": "0o644",
+      "sha256": "c335e0d8700d1fc247336072889ce824de7df8bbf85ef237802a45ebfa8eec8d",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs/nfsv2.ko",
+      "kind": "file",
+      "bytes": 18896,
+      "mode_octal": "0o644",
+      "sha256": "39937125dd3c94f3c31ed76d83d96ef10e2d4e5c316e4b7e147f37847777427d",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs/nfsv3.ko",
+      "kind": "file",
+      "bytes": 33720,
+      "mode_octal": "0o644",
+      "sha256": "6a67d42fa93c9ab29f7e8c594de9335c120a2d7a12b5b2e4714a7956de263b11",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs/nfsv4.ko",
+      "kind": "file",
+      "bytes": 317000,
+      "mode_octal": "0o644",
+      "sha256": "91a27a4f42032271833a870e20922f416be5950aa5e1f25aefd8d46642d28b53",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs_common/grace.ko",
+      "kind": "file",
+      "bytes": 5992,
+      "mode_octal": "0o644",
+      "sha256": "6679e1d23deebe8e5c2652748a3d7fda363460afb0a85a0f4e2c850573b21ae0",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfs_common/nfs_acl.ko",
+      "kind": "file",
+      "bytes": 5344,
+      "mode_octal": "0o644",
+      "sha256": "72532b6a2bb1c3c14544dda5b6d9d0dda36798d261b9f35fef2c8240745e2581",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/nfsd/nfsd.ko",
+      "kind": "file",
+      "bytes": 342960,
+      "mode_octal": "0o644",
+      "sha256": "806e5b857b3312277c23db79a874c9ecc723df3cfc1a75c7fd44c064bef80f30",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/fs/xfs/xfs.ko",
+      "kind": "file",
+      "bytes": 720408,
+      "mode_octal": "0o644",
+      "sha256": "a1048f5940af854089e04da92c2d4fbc4289b9dc7049927fcd61685e10c94f06",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/raid6/raid6_pq.ko",
+      "kind": "file",
+      "bytes": 110040,
+      "mode_octal": "0o644",
+      "sha256": "dc4d8e0a045196b73db6315e6974fe7d1406cd34ae9a7cd06c35b582d221259c",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/xxhash.ko",
+      "kind": "file",
+      "bytes": 7256,
+      "mode_octal": "0o644",
+      "sha256": "e49da949af17e246ef26f6e83a70948a2f4af2c7f3e6ed1ac63e23ad140db8ba",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/zstd/zstd_compress.ko",
+      "kind": "file",
+      "bytes": 171472,
+      "mode_octal": "0o644",
+      "sha256": "734feedb37afb1ae639c1694948f9c1ed231d1f78082883055051eb2372643cd",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/lib/zstd/zstd_decompress.ko",
+      "kind": "file",
+      "bytes": 76920,
+      "mode_octal": "0o644",
+      "sha256": "d3708c24b23c8decb83cdb7bc1dc1cdf3e25092b60cc58125de5d4ffc3779113",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/net/sunrpc/auth_gss/auth_rpcgss.ko",
+      "kind": "file",
+      "bytes": 58536,
+      "mode_octal": "0o644",
+      "sha256": "28e8275a1f725ee2b68d4a7b6cb627f02bdb0f3f8c69f61ab9662858434cee87",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/net/sunrpc/sunrpc.ko",
+      "kind": "file",
+      "bytes": 265328,
+      "mode_octal": "0o644",
+      "sha256": "51f28a80971f13a9716ff05bd40c58d617db8aeea61f085e035a784dbb3590bb",
+      "elf": {
+        "class": 2,
+        "bits": 64,
+        "endianness": 1,
+        "type": 1,
+        "machine": 62,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/filesync",
+      "kind": "file",
+      "bytes": 46872,
+      "mode_octal": "0o755",
+      "sha256": "0f1ad53e9b7cfb4f58137cd167ef0b109a5aed82c4fbee1d4bd014253c748084",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/lib/console/1287651328.mem",
+      "kind": "file",
+      "bytes": 13884,
+      "mode_octal": "0o755",
+      "sha256": "fadf11bbc7151f1477799f4ca0c8541784b17f2eb6808e492718d78d9ca462f9",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    }
+  ],
+  "program_inventory_count": 76,
+  "limits": {
+    "signature_authenticated": false,
+    "vendor_code_executed": false,
+    "vendor_code_imported": false,
+    "decoded_vendor_files_saved": false,
+    "filesystem_mounted": false,
+    "runtime_features_qualified": false,
+    "symlink_targets_followed": false
+  }
+}

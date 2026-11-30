@@ -1,0 +1,14 @@
+--- a/tests/browser-smoke-dom.cjs
++++ b/tests/browser-smoke-dom.cjs
+@@ -617,8 +617,9 @@
+   await waitFor(()=>!one('#modal').open&&document.querySelector('[data-action="rule-activate"]'),'Second detection candidate');await click('[data-action="rule-activate"]');
+   await waitFor(()=>!document.querySelector('[data-action="rule-activate"]')&&document.querySelector('[data-action="rule-rollback"]'),'Previous rules retained');await click('[data-action="rule-rollback"]');
+   await waitFor(()=>fs.readFileSync(path.join(work,'sensor/local.rules'),'utf8').includes('sid:4000001;'),'Rule rollback completes');
+-  assert((await api('/detection')).active_id===firstRules.candidate_id,'Rollback restores the exact earlier managed ruleset');
+-  await waitFor(()=>text().includes('Signature')||!document.querySelector('[data-action="rule-activate"]'),'Detection refresh settles');
++  const rolledBackRules=await api('/detection');
++  assert(rolledBackRules.active_id===firstRules.candidate_id,'Rollback restores the exact earlier managed ruleset');
++  await waitFor(()=>[...document.querySelectorAll('.detection-stats .stat')].find(stat=>stat.querySelector('span')?.textContent==='Rules revision')?.querySelector('strong')?.textContent===String(rolledBackRules.revision),'Detection refresh reaches the rolled-back revision');
+   await click('[data-action="rule-source"]');fill('#detection-source-form [name="id"]','reviewed-site');fill('#detection-source-form [name="label"]','Reviewed site');fill('#detection-source-form [name="url"]','https://rules.example.org/site.rules');submit('#detection-source-form');
+   await waitFor(()=>!one('#modal').open&&text().includes('Reviewed site'),'Trusted source saved');
+   assert((await api('/detection')).sources.some(s=>s.id==='reviewed-site'&&s.enabled&&!s.allow_private),'Source editor preserves HTTPS and explicit private-network consent');

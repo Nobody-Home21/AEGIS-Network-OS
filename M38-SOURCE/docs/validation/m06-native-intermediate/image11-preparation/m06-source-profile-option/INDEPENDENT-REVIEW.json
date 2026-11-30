@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T13:17:25.839674+00:00",
+  "result": "PASS",
+  "runner_before_sha256": "bbb53fce8ca1bf8a85054b38f44340bc059433a546f17066e598dbe4c633084e",
+  "runner_after_sha256": "87cf1fce2fe3b4e5d9b7c783da3d752629a5a0f6f7ea74e05d5ffb50845df6b9",
+  "review_runner_sha256": "b02d411f5ac8ce9286f9c635053d750f57906264961df551482e1bff0809a3ca",
+  "all_function_asts_equal_after_only_profile_option_removal": [
+    "utc",
+    "digest",
+    "regular_bytes",
+    "file_record",
+    "input_paths",
+    "snapshot",
+    "changed_inputs",
+    "external_config_paths",
+    "external_configs",
+    "write_json",
+    "run_command",
+    "require_success",
+    "target_key",
+    "cargo_artifacts",
+    "listed_tests",
+    "parse_harness",
+    "preserve_binary",
+    "execute",
+    "main"
+  ],
+  "profile_is_applied_to_both_complete_test_build_and_doctests": [
+    "[cargo, 'test', '--locked', '--offline', *test_profile_flags, '--all-targets', '--no-run', '--message-format=json']",
+    "[cargo, 'test', '--locked', '--offline', *test_profile_flags, '--doc', '--', '--test-threads=1', '--color=never']"
+  ],
+  "plan_controls": [
+    {
+      "label": "default",
+      "exit_code": 0,
+      "stdout_sha256": "372a15b6e6c6f00dab8417398a10b4f92442b1935150c08bdfdea074077683c0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "debug",
+      "exit_code": 0,
+      "stdout_sha256": "372a15b6e6c6f00dab8417398a10b4f92442b1935150c08bdfdea074077683c0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "release",
+      "exit_code": 0,
+      "stdout_sha256": "a05e85b213b07b8dbfac0938fac51d3a1f5a8fcdcfa1eaf7c545583c7eace337",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "invalid",
+      "exit_code": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4e5d703118c90c711545ec24e793d396d29d30a0fe65bcb8ee0331cf4597ed9c"
+    }
+  ],
+  "independently_repeated_accounting_tests": 7,
+  "accounting_log_sha256": "670a39115e7523a8984e4842e16547cb2094b03fad392b037b4b9dc8b2656e62",
+  "findings": [
+    "Default remains debug; release is explicit and recorded.",
+    "Target metadata equality, per-target complete inventory, serial invocation and ignored-case inventory/preservation are unchanged.",
+    "Both all-target no-run compilation and doctests receive the selected profile.",
+    "No test filtering, case-count change, native execution or qualification reuse is introduced by this option."
+  ],
+  "limits": "Only runner mechanics and inert/accounting controls reviewed. The new release-profile full source matrix has not run here and must establish its own actual test inventory and result.",
+  "cargo_executed": false,
+  "native_process_executed": false
+}

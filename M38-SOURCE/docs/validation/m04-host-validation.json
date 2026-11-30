@@ -1,0 +1,393 @@
+{
+  "release": "0.4.0",
+  "sequence": 400,
+  "state_compatibility_generation": 2,
+  "binary": {
+    "path": "/workspace/scratch/5a846f06f2fa/aegis-network-os/target/release/aegis",
+    "version": "aegis 0.4.0",
+    "bytes": 6116944,
+    "sha256": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+    "profile": "release",
+    "locked": true,
+    "offline": true
+  },
+  "rust": {
+    "passed": 348,
+    "failed": 0,
+    "ignored": 4,
+    "suites": [
+      {
+        "suite": "Running unittests src/lib.rs",
+        "result": "ok",
+        "passed": 106,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running unittests src/main.rs",
+        "result": "ok",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/ai_providers.rs",
+        "result": "ok",
+        "passed": 16,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/ai_runtime.rs",
+        "result": "ok",
+        "passed": 3,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/ai_tls.rs",
+        "result": "ok",
+        "passed": 5,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/api_security.rs",
+        "result": "ok",
+        "passed": 10,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/control_boundary.rs",
+        "result": "ok",
+        "passed": 7,
+        "failed": 0,
+        "ignored": 4
+      },
+      {
+        "suite": "Running tests/detection_rules.rs",
+        "result": "ok",
+        "passed": 16,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/milestone_recovery.rs",
+        "result": "ok",
+        "passed": 5,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/network_configuration.rs",
+        "result": "ok",
+        "passed": 18,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/network_topology.rs",
+        "result": "ok",
+        "passed": 12,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/operational_api.rs",
+        "result": "ok",
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/origin_routing.rs",
+        "result": "ok",
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/policy_compiler.rs",
+        "result": "ok",
+        "passed": 14,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/policy_security.rs",
+        "result": "ok",
+        "passed": 17,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/qualification.rs",
+        "result": "ok",
+        "passed": 29,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/qualification_api.rs",
+        "result": "ok",
+        "passed": 8,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/runtime_defense.rs",
+        "result": "ok",
+        "passed": 17,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/runtime_security.rs",
+        "result": "ok",
+        "passed": 18,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/services_policy.rs",
+        "result": "ok",
+        "passed": 16,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Running tests/telemetry_health.rs",
+        "result": "ok",
+        "passed": 17,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "suite": "Doc-tests aegis",
+        "result": "ok",
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      }
+    ],
+    "log_sha256": "f8e8de9ce1cc76e3e192beb934dce24b29df27cab69fdb4a60cf118012534a14",
+    "ignored_reason": "Four AF_UNIX boundary tests require socket support unavailable in the executor; they remain explicitly ignored.",
+    "completion_evidence": "All 22 complete test result summaries and final doc-test result retained in cargo-test.log; original launcher session receipt was unavailable after context recovery.",
+    "log_record": "m04-cargo-test.log"
+  },
+  "legacy_console_dom": {
+    "passed": 106,
+    "failed": 0,
+    "record": "m04-legacy-console-dom.json"
+  },
+  "console_dom": {
+    "passed": 53,
+    "failed": 0,
+    "record": "m04-console-dom.json"
+  },
+  "verified_tls_http_origin": {
+    "passed": 57,
+    "failed": 0,
+    "record": "m04-http-origin.json"
+  },
+  "update_packer": {
+    "passed": 4,
+    "failed": 0,
+    "cli_cases": 8,
+    "trust": "Ephemeral test keys only; shipped trust unchanged"
+  },
+  "incremental_repacker": {
+    "passed": 10,
+    "failed": 0,
+    "record": "m04-builder-preflight.json",
+    "builder_sha256": "8dea125a163ed2f32008cd46be68b7903e9c2758c58966690090bad5465b1f86"
+  },
+  "source_records": [
+    {
+      "path": "src/ai.rs",
+      "sha256": "b2388dbbac366a2562b9a9a06020c0c89ee11f2a8e8102c6812ff5278a9bba14"
+    },
+    {
+      "path": "src/appliance_status.rs",
+      "sha256": "c19f1ed6539cf00624fe5b5a04eaa758aa003a49642c9ae45d5b0a393308e9b6"
+    },
+    {
+      "path": "src/assessment.rs",
+      "sha256": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16"
+    },
+    {
+      "path": "src/auth.rs",
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+    },
+    {
+      "path": "src/backup.rs",
+      "sha256": "3b43d6c44a2e570d9135b8e42413c0a537aaa85e83c0ecf3ce105f251b3c5711"
+    },
+    {
+      "path": "src/control.rs",
+      "sha256": "95b736b543a59d7976234802c19460baf0916dc883e1124ebbef4f509a30691b"
+    },
+    {
+      "path": "src/dashboard.rs",
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+    },
+    {
+      "path": "src/detection.rs",
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+    },
+    {
+      "path": "src/frontend.rs",
+      "sha256": "eb2507086b337d167b8b97610321d3f0f0e2e585a5bba2d483a605a92eb64547"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "4068833146c77c4cf1e88c3f8ebf345bea31141249cc9b4eb9922fb8b1f8110e"
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "3d3e8f3e3ad8d26ef2f2ff0e37ead9eb4408a9fbce4aa0eeb96274536e94e839"
+    },
+    {
+      "path": "src/maintenance.rs",
+      "sha256": "528869bf5dcfd814b35ae9680bc20eb252dfc1f37f6899080f2bef39992bf9db"
+    },
+    {
+      "path": "src/network.rs",
+      "sha256": "fc6387369b3c5c4dca13a5123fe40b0c90ce0c85992f4a2f919912fd142b9237"
+    },
+    {
+      "path": "src/origin.rs",
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+    },
+    {
+      "path": "src/policy.rs",
+      "sha256": "ec682ae3fd1ef572fe21b60c4a04d57567e38db8523c786c0b3943c2a6ce658a"
+    },
+    {
+      "path": "src/qualification.rs",
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+    },
+    {
+      "path": "src/runtime.rs",
+      "sha256": "ce463d64294db39b3e5ce046a5377bc7a398740eda3c081cd1a198cb0e001fb7"
+    },
+    {
+      "path": "src/sensor.rs",
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+    },
+    {
+      "path": "src/server.rs",
+      "sha256": "cbfa0f07fb9871ec9b6920175389b3d1515cdcaafd64527f33a301242b164288"
+    },
+    {
+      "path": "src/services.rs",
+      "sha256": "8b640d49a572e59f4c536fcfb26d4c7833cc32e112bf5b86112144ba59fe1864"
+    },
+    {
+      "path": "src/storage.rs",
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    {
+      "path": "src/telemetry.rs",
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "path": "src/updates.rs",
+      "sha256": "e43d8bde5e8b8d9449255d74c0ded67ef1d03aa45c9e69bf56fbfa3e07b3c5e2"
+    },
+    {
+      "path": "src/worker.rs",
+      "sha256": "d8d66042d445adb34f1cf6ac3d56dfe8473004accf0f0464644291d6f769be46"
+    },
+    {
+      "path": "web/app.css",
+      "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4"
+    },
+    {
+      "path": "web/app.js",
+      "sha256": "6575525fc208eacc4d281aebe582d095c60b95419c858f02e2f19430fdb918cc"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "392e45c7bc9d7a4d0000143a8019452ddb64a516f0e33b4ca8e515525b6e5cb8"
+    }
+  ],
+  "rendered_browser": "Blocked; see m04-browser-limitations.json",
+  "result": "PASS for executed host gates; explicitly documented unavailable checks remain open",
+  "formatting": "cargo fmt --all --check passed",
+  "example_policy": "Optimized controller: typed policy, firewall and DNS/DHCP validation passed",
+  "build_log_sha256": "f5f32b868b48e1d0564af9822d15ba74d9af85c278027168f026a2d590b4069f",
+  "script_syntax": {
+    "record": "m04-script-syntax.json",
+    "passed": 29,
+    "failed": 0,
+    "scope": "Changed and added executable script sources; parsing only"
+  },
+  "controller_build_candidate": 5,
+  "image_release_candidate": 5,
+  "announcement_regressions": {
+    "passed": 15,
+    "failed": 0,
+    "record": "m04-announcements/validation.json",
+    "scope": "Actual shell functions with isolated command/sysfs stubs; no host network changes"
+  },
+  "arp_capture_parser": {
+    "passed": 3,
+    "failed": 0,
+    "record": "m04-arp-parser-regressions.json"
+  },
+  "post_build_gates": [
+    {
+      "gate": "formatting",
+      "exit": 0,
+      "seconds": 0.917,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "gate": "example-policy",
+      "exit": 0,
+      "seconds": 0.008,
+      "log_sha256": "fbacddbcd0bc492ecec74d67f6d98b8b3b698d8c68a5a9514df739a393526eaf"
+    },
+    {
+      "gate": "legacy-dom",
+      "exit": 0,
+      "seconds": 6.775,
+      "log_sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b"
+    },
+    {
+      "gate": "console-dom",
+      "exit": 0,
+      "seconds": 2.778,
+      "log_sha256": "90a03f4e8bb98071fb55c0cc7b72761db0bd2bf6091c72149fa13f1d679334ed"
+    },
+    {
+      "gate": "http-origin",
+      "exit": 0,
+      "seconds": 0.767,
+      "log_sha256": "925431d0c68bea049fbda7ea4e852be45b8b26180ce2d76b75b8c8f1f2e1a664"
+    }
+  ],
+  "auth_hardening": {
+    "record": "m04-auth-hardening.json",
+    "focused_tests_passed": 7,
+    "new_tests_in_full_suite": 4,
+    "scope": "Bounded helper resilience and secret-free fixed diagnostics; historical credential failures are not attributed to a proven cause."
+  },
+  "generated_at": "2026-11-25T01:12:28.143561+00:00",
+  "build_log_record": "m04-release-build.log",
+  "post_build_gate_record": "m04-host-post-build-gates.json",
+  "resolver_transport_regressions": {
+    "passed": 7,
+    "failed": 0,
+    "record": "m04-resolver-input-correction.json",
+    "scope": "Offline bounded diagnostic transport only; no product mutation or guest result"
+  },
+  "native_namespace_regressions": {
+    "passed": 6,
+    "failed": 0,
+    "record": "m04-native-namespace-correction.json",
+    "scope": "Captured namespace baseline plus isolated shell stubs; no host network mutation or packet result inferred"
+  }
+}

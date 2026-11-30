@@ -1,0 +1,130 @@
+--- tests/utm.rs.before
++++ tests/utm.rs
+@@ -8,10 +8,127 @@
+     let config = UtmConfig::default();
+     assert!(!config.enabled);
+     assert!(config.antivirus.enabled);
++    assert!(!config.antivirus.automatic_updates);
+     assert!(!config.cache.enabled);
+     assert!(utm::validate(&config).is_ok());
+     assert_eq!(serde_json::from_str::<UtmConfig>("{}").unwrap(), config);
+     assert!(serde_json::from_str::<UtmConfig>(r#"{"shell_command":"id"}"#).is_err());
++}
++
++#[test]
++fn legacy_ca_preference_becomes_an_explicit_generation_default() {
++    let legacy = r#"{"proxy":{"tls":{"certificate_validity_days":180}}}"#;
++    let mut config: UtmConfig = serde_json::from_str(legacy).unwrap();
++    assert_eq!(config.proxy.tls.ca_default_validity_days, 180);
++    assert_eq!(
++        utm::ca_generation_days(&config.proxy.tls, None).unwrap(),
++        180
++    );
++    assert_eq!(
++        utm::ca_generation_days(&config.proxy.tls, Some(30)).unwrap(),
++        30
++    );
++    for days in [0, 826] {
++        assert!(utm::ca_generation_days(&config.proxy.tls, Some(days)).is_err());
++    }
++    let normalized = serde_json::to_value(&config).unwrap();
++    assert_eq!(normalized["proxy"]["tls"]["ca_default_validity_days"], 180);
++    assert!(normalized["proxy"]["tls"]
++        .get("certificate_validity_days")
++        .is_none());
++    assert_eq!(
++        serde_json::from_value::<UtmConfig>(normalized).unwrap(),
++        config
++    );
++    assert!(serde_json::from_str::<UtmConfig>(
++        r#"{"proxy":{"tls":{"certificate_validity_days":180,"ca_default_validity_days":180}}}"#
++    )
++    .is_err());
++
++    let paths = UtmPaths::new(std::path::Path::new("/tmp/utm-ca-preference"));
++    config.proxy.tls.enabled = true;
++    let before = utm::compile(&config, &paths).unwrap();
++    config.proxy.tls.ca_default_validity_days = 90;
++    let after = utm::compile(&config, &paths).unwrap();
++    // Editing a creation preference cannot rewrite active native TLS behavior
++    // or masquerade as a generated-leaf lifetime cap.
++    assert_eq!(before.squid, after.squid);
++    assert!(!after.squid.contains("sslproxy_cert_adapt"));
++    let status = utm::status(&config, &paths, false);
++    assert_eq!(status["ca_generation"]["default_validity_days"], 90);
++    assert_eq!(status["ca_generation"]["changes_current_ca"], false);
++    assert_eq!(status["ca_generation"]["caps_bumped_leaf_lifetime"], false);
++}
++
++#[test]
++fn optional_signature_updater_requires_explicit_enable_and_preserves_scan_controls() {
++    let mut config = UtmConfig::default();
++    assert!(utm::enabled_service_names(&config).is_empty());
++    config.enabled = true;
++    assert_eq!(
++        utm::enabled_service_names(&config),
++        ["clamd", "icap", "squid"]
++    );
++    config.antivirus.automatic_updates = true;
++    config.antivirus.update_checks_per_day = 24;
++    assert_eq!(
++        utm::enabled_service_names(&config),
++        ["clamd", "freshclam", "icap", "squid"]
++    );
++    let paths = UtmPaths::new(std::path::Path::new("/tmp/utm-update-policy"));
++    let compiled = utm::compile(&config, &paths).unwrap();
++    assert!(compiled.freshclam.contains("\nChecks 24\n"));
++    assert!(compiled.freshclam.contains("\nNotifyClamd "));
++    assert!(compiled.squid.contains("bypass=off"));
++
++    config.antivirus.automatic_updates = false;
++    assert_eq!(
++        utm::enabled_service_names(&config),
++        ["clamd", "icap", "squid"]
++    );
++    // A retained schedule is still used for a manual update configuration;
++    // disabling its daemon neither deletes it nor bypasses mandatory scans.
++    let manual = utm::compile(&config, &paths).unwrap();
++    assert_eq!(manual.freshclam, compiled.freshclam);
++    assert_eq!(manual.squid, compiled.squid);
++
++    config.redis.enabled = true;
++    config.antivirus.enabled = false;
++    config.antivirus.automatic_updates = true;
++    assert_eq!(utm::enabled_service_names(&config), ["redis", "squid"]);
++    let retained =
++        serde_json::from_str::<UtmConfig>(&serde_json::to_string(&config).unwrap()).unwrap();
++    assert!(retained.antivirus.automatic_updates);
++    assert_eq!(retained.antivirus.update_checks_per_day, 24);
++    config.enabled = false;
++    assert!(utm::enabled_service_names(&config).is_empty());
++    let status = utm::status(&config, &paths, false);
++    assert_eq!(status["automatic_signature_updates"]["configured"], true);
++    assert_eq!(status["automatic_signature_updates"]["enabled"], false);
++    assert!(status["automatic_signature_updates"]["owned_running"].is_null());
++    assert_eq!(
++        status["automatic_signature_updates"]["manual_update_requires_this_switch"],
++        false
++    );
++}
++
++#[test]
++fn updater_schedule_is_bounded_and_absence_never_enables_network_updates() {
++    let legacy: UtmConfig =
++        serde_json::from_str(r#"{"enabled":true,"antivirus":{"enabled":true}}"#).unwrap();
++    assert!(!legacy.antivirus.automatic_updates);
++    assert_eq!(legacy.antivirus.update_checks_per_day, 12);
++    assert!(!utm::enabled_service_names(&legacy).contains(&"freshclam"));
++    for checks in [0, 51, 255] {
++        let mut invalid = legacy.clone();
++        invalid.antivirus.update_checks_per_day = checks;
++        assert!(utm::validate(&invalid).is_err());
++    }
++    for checks in [1, 50] {
++        let mut valid = legacy.clone();
++        valid.antivirus.update_checks_per_day = checks;
++        assert!(utm::validate(&valid).is_ok());
++    }
+ }
+ 
+ #[cfg(unix)]

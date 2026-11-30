@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "candidate": 3,
+  "operation": "repeat exact-base incremental image construction",
+  "fresh_buildroot_reproducibility_claimed": false,
+  "controller_sha256": "0ea4b9e928ff0bf22f5b64bcc0b3580c497835902df5d0733e4be4b94636d6e1",
+  "profiles": [
+    {
+      "profile": "engineering",
+      "iso_sha256": "8a0f6585afef5883c3cbe8d92666c842e69a4dec5bce9907c958238c7def2f62",
+      "iso_bytes": 79185920,
+      "initramfs_sha256": "eb78088ae6128e05f027fade579f0503ddae3e3361d25a68f4819b30b8ee382e",
+      "independent_build_directories": [
+        ".validation/m04-engineering-candidate3/aegis-validation-x86_64-bios.iso",
+        ".validation/m04-engineering-candidate3-repeat/aegis-validation-x86_64-bios.iso"
+      ],
+      "embedded_dns_fixture_overlay": {
+        "paths": [
+          "tests/policy-fixtures/default-dnsmasq.conf"
+        ],
+        "base_sha256": "46076d52ae6a6c6776b758ff7bfa987d12a706d31cfbae812623f1e97156cbca",
+        "replacement_sha256": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5",
+        "change": "Remove singleton dhcp-leasefile config override; runtime selects its private lease path explicitly"
+      },
+      "byte_identical": true
+    },
+    {
+      "profile": "source",
+      "iso_sha256": "ac4d9f1f02f8cabf7396b75f186340ad3193fa3b8eaf4c0f6d7edf21eafb41d6",
+      "iso_bytes": 84738048,
+      "initramfs_sha256": "f9ff654098216ce14681f1af12b2af4f7ad777631cedb00bb798dfcd7087d042",
+      "independent_build_directories": [
+        ".validation/m04-source-candidate3/aegis-source-x86_64.iso",
+        ".validation/m04-source-candidate3-repeat/aegis-source-x86_64.iso"
+      ],
+      "embedded_dns_fixture_overlay": {
+        "paths": [
+          "tests/policy-fixtures/default-dnsmasq.conf",
+          "tests/policy-fixtures/policy-fixtures/default-dnsmasq.conf"
+        ],
+        "base_sha256": "46076d52ae6a6c6776b758ff7bfa987d12a706d31cfbae812623f1e97156cbca",
+        "replacement_sha256": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5",
+        "change": "Remove singleton dhcp-leasefile config override; runtime selects its private lease path explicitly"
+      },
+      "byte_identical": true
+    }
+  ],
+  "all_passed": true
+}

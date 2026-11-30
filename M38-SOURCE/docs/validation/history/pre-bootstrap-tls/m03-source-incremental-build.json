@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "operation": "enumerated-controller-overlay-update",
+  "version": "0.3.0",
+  "fresh_buildroot_build": false,
+  "input_initramfs_sha256": "1bcbdfdb45a8c4d3beea1ea24206853e13c6b85d31df945071f1b4f4ce5b798e",
+  "output_initramfs_sha256": "66e75b7a3339cfa7dfdd2175a0d58ffc0e7882216a68ed81b41f5b310a24bdd9",
+  "input_bytes": 47523336,
+  "output_bytes": 47836008,
+  "archive_entries_including_trailer": 2561,
+  "replaced_entries": [
+    {
+      "path": "/etc/aegis/image-kind",
+      "before_sha256": "ebe008a375fda171666539b3552a82a8aeaa7db130f0fb8130af424cf38bef20",
+      "after_sha256": "2fc85f9d08f04e71634850a4bf543d959a1e6e87929b8f49e520d647ef119b85",
+      "before_bytes": 40,
+      "after_bytes": 77,
+      "metadata_unchanged_except_size": true
+    },
+    {
+      "path": "/etc/aegis/release.json",
+      "before_sha256": "c888e712626a89c0da7dead9c08357e2f93333e240a7f6f3d55ce6e015013590",
+      "after_sha256": "4b9ede09702cd653dd27197239a93f46c0a7f6525ca73836779f82c23a5b4208",
+      "before_bytes": 192,
+      "after_bytes": 192,
+      "metadata_unchanged_except_size": true
+    },
+    {
+      "path": "/etc/aegis/suricata.yaml",
+      "before_sha256": "b80bcd683ae45c60ebc9f177f33c0651a89ec60778ba3f5eacc0aa7643351aa5",
+      "after_sha256": "b6d3c7110d326171f5ac5beb46d08eac678c21982ce237b789b89ba40e28a252",
+      "before_bytes": 877,
+      "after_bytes": 1171,
+      "metadata_unchanged_except_size": true
+    },
+    {
+      "path": "/etc/aegis/update-trust.json",
+      "before_sha256": "b96e655c9541e7808b1535b9a86f1430b8a0f66fe9d777defde1a732098a059d",
+      "after_sha256": "f806a74c563a31b351cb284cec7278505068dfc6b5b12c0fa4008ff36c186c2f",
+      "before_bytes": 250,
+      "after_bytes": 249,
+      "metadata_unchanged_except_size": true
+    },
+    {
+      "path": "/usr/bin/aegis",
+      "before_sha256": "203a067eba4f23d413402c17b626505f6399169268ca64e8e05551f66cdd67ad",
+      "after_sha256": "35a7dffdd63b57c1d3a199a5ce7a14ef84fe9593b219311ac625389814b39d37",
+      "before_bytes": 5408496,
+      "after_bytes": 5713968,
+      "metadata_unchanged_except_size": true
+    },
+    {
+      "path": "/usr/sbin/aegis-sensor-supervise",
+      "before_sha256": "2b632676a5024b42693f738acb80dbf518533d9b6d0d17cd87b2d9bce673d992",
+      "after_sha256": "4323b91e630ee52c9657a67101587355c64b23cc73acc0477a1633e6ea1c1cd7",
+      "before_bytes": 3618,
+      "after_bytes": 4425,
+      "metadata_unchanged_except_size": true
+    },
+    {
+      "path": "/usr/sbin/aegis-worker-selftest",
+      "before_sha256": "c711222c6dc5a76ae52f3437ce02d653f9e861f6dc2c6b25568072e3c302b258",
+      "after_sha256": "d34e4df74d54bc468485db6ed4a52552133fcae0aafbe3ed40bb116082fee95b",
+      "before_bytes": 8538,
+      "after_bytes": 8615,
+      "metadata_unchanged_except_size": true
+    }
+  ],
+  "changed_entries": 7,
+  "all_other_records_byte_identical": true,
+  "scope": "Kernel, Suricata, system libraries and bootloaders preserved from verified source-built base. New controller compiled separately. Exact-image qualification required."
+}

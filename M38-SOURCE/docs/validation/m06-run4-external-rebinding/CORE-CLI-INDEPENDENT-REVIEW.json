@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-final-core-cli-comparator-independent-source-review",
+  "recorded_at": "2026-11-25T16:09:17.575145+00:00",
+  "result": "NO_BLOCKING_SOURCE_REVIEW_FINDING",
+  "execution": {
+    "comparator_executed": false,
+    "controller_executed": false,
+    "cargo_or_test_executed": false,
+    "engine_or_guest_executed": false,
+    "source_or_golden_written": false
+  },
+  "bindings": {
+    "script": {
+      "path": "docs/validation/m06-run4-external-rebinding/compare-core-cli.py",
+      "bytes": 7958,
+      "sha256": "1baaa4e20d50ce41bbf1614d43a436c018ff0400adb441048968b66846de23ac"
+    },
+    "preparation": {
+      "path": "docs/validation/m06-run4-external-rebinding/CORE-CLI-PREPARATION.json",
+      "bytes": 1617,
+      "sha256": "8148c7bd27e495d28abfb129d4789353ff296b991643b92072a61d82af0efd45"
+    },
+    "validator": {
+      "path": "docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+      "bytes": 25030,
+      "sha256": "d284257066f8a190dfac86dda3e06dc4bc193cd556d41b9f9f28c1e1bc6e3d4e"
+    },
+    "historical_generator": {
+      "path": "docs/validation/m06-core-composite-generation/generator-as-used.py",
+      "bytes": 8106,
+      "sha256": "268818294bda952fff632b7883f7d00c854cfd5fb47decfb780cf6260ea892ee"
+    }
+  },
+  "reviewed_properties": [
+    {
+      "property": "Exact reviewed validator use",
+      "source": "compare-core-cli.py:68-79,131-134",
+      "finding": "The pinned validator SHA is checked before import and after comparison; bytecode writes are suppressed. Imported scripts keep their main execution behind __name__ guards."
+    },
+    {
+      "property": "Completed-source refusal",
+      "source": "assemble-engineering-candidate11.py:116-142",
+      "finding": "The verifier requires expected manifest/controller hashes, exact repository inventory and source archive, completed controller receipt, source-result digest binding, PASS, unchanged inputs, empty final changed paths and release test profile."
+    },
+    {
+      "property": "Fresh external output",
+      "source": "compare-core-cli.py:64-67,86",
+      "finding": "Resolved output must be absent and outside both repository and source-result tree; newly created directory is mode0700. Frozen goldens are only read."
+    },
+    {
+      "property": "Historical command compatibility",
+      "source": "compare-core-cli.py:34-44,101-104; generator-as-used.py:11-23",
+      "finding": "Same seven policies and compile --config POLICY --output DEST argv shape. The new diagnostic uses a15-second deadline and explicit minimal environment; no prior result is inherited."
+    },
+    {
+      "property": "Full-byte comparisons",
+      "source": "compare-core-cli.py:113-127",
+      "finding": "Each produced regular nonempty output is bounded to1MiB, compared by complete byte count/hash and then full bytes. PASS requires exactly seven equal cases; no suffix stripping or normalization."
+    },
+    {
+      "property": "Unchanged inputs and failure preservation",
+      "source": "compare-core-cli.py:107-143",
+      "finding": "Command failures, mismatches and exceptions cannot become PASS. Successful/nonzero completed commands retain stdout/stderr receipts; mismatches retain complete output and unified diff. Final full-source/controller/archive and validator revalidation is performed even after an execution-phase exception."
+    }
+  ],
+  "case_set": [
+    {
+      "family": "ipv4",
+      "name": "07-services-protocols"
+    },
+    {
+      "family": "ipv4",
+      "name": "01-default"
+    },
+    {
+      "family": "ipv4",
+      "name": "03-features-ips-closed"
+    },
+    {
+      "family": "ipv4",
+      "name": "04-features-ips-bypass"
+    },
+    {
+      "family": "ipv6",
+      "name": "01-default"
+    },
+    {
+      "family": "ipv6",
+      "name": "03-features-ips-closed"
+    },
+    {
+      "family": "ipv6",
+      "name": "04-features-ips-bypass"
+    }
+  ],
+  "evidence_limit": "A subprocess timeout records FAIL with TimeoutExpired command/exception context and any output file already written, but does not separately preserve partial stdout/stderr because command receipt creation follows subprocess.run. This does not allow a false PASS; owner accepted the bounded diagnostic scope without revising the prepared script.",
+  "qualification_scope": "Preparation/read-only review only. Final source4 controller and complete-source identifiers remain unbound until a completed successful run; no native enforcement or appliance qualification is implied."
+}

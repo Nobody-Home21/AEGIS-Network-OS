@@ -1,0 +1,48 @@
+{
+  "scope": "Hermetic exact-header fault injection at getaddrinfo; no socket, DNS or host networking operation; not a complete Squid build or TLS packet test",
+  "pre_fix_defect_reproduced": true,
+  "post_fix_errors_fail_closed": true,
+  "reports": [
+    {
+      "label": "before",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DHEADER=\"before.h\"",
+        "fault.cc",
+        "-Wl,--wrap=getaddrinfo",
+        "-o",
+        "fault-before"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS 8 bounded exact-header parser fault/control cases",
+      "header_sha256": "20df73c8572329aca0fd3eb2ccf2c1e944a320d2ed40c7f524959721a5a578e7",
+      "binary_sha256": "240406c8d582eff660e5570599babb2f1e8945ad11d59d9a88b9b5a917dbc107"
+    },
+    {
+      "label": "after",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-DFIXED",
+        "-Werror",
+        "-DHEADER=\"after.h\"",
+        "fault.cc",
+        "-Wl,--wrap=getaddrinfo",
+        "-o",
+        "fault-after"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS 8 bounded exact-header parser fault/control cases",
+      "header_sha256": "8efee544e6f06abefdb315b0fab736203245b23da56b9cda77c41094ebd42af2",
+      "binary_sha256": "3a538971bc27cfdc2348036fefa3fa77ec5d996f96d07cbefdd985978af057af"
+    }
+  ]
+}

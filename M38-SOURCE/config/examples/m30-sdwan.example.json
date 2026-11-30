@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "table4": 1201,
+  "table6": 1202,
+  "priority4": 12030,
+  "priority6": 12031,
+  "mark": "0x30",
+  "uplinks": [
+    {
+      "name": "wanA", "device": "enp5s0", "weight": 3,
+      "ipv4": {
+        "address": "192.0.2.10/24", "gateway": "192.0.2.1",
+        "probes": [{"host": "1.1.1.1", "port": 443}, {"host": "8.8.8.8", "port": 443}, {"host": "9.9.9.9", "port": 443}]
+      },
+      "ipv6": null
+    },
+    {
+      "name": "wanB", "device": "enp6s0", "weight": 1,
+      "ipv4": {
+        "address": "198.51.100.10/24", "gateway": "198.51.100.1",
+        "probes": [{"host": "1.0.0.1", "port": 443}, {"host": "8.8.4.4", "port": 443}, {"host": "149.112.112.112", "port": 443}]
+      },
+      "ipv6": null
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "result": "PASS",
+  "scope": "Read-only pinned Rust2021 formatting gate across every src/*.rs and tests/*.rs input",
+  "captured_at": "2026-11-25T10:16:25.991449+00:00",
+  "command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustfmt",
+    "--check",
+    "--edition",
+    "2021",
+    "src/adaptive.rs",
+    "src/advanced.rs",
+    "src/ai.rs",
+    "src/appliance_status.rs",
+    "src/archive_inspect.rs",
+    "src/archive_inspect_tests.rs",
+    "src/assessment.rs",
+    "src/auth.rs",
+    "src/backup.rs",
+    "src/bridge_vlan.rs",
+    "src/content_scan.rs",
+    "src/control.rs",
+    "src/dashboard.rs",
+    "src/detection.rs",
+    "src/extensions.rs",
+    "src/frontend.rs",
+    "src/geo.rs",
+    "src/granular_firewall.rs",
+    "src/lib.rs",
+    "src/main.rs",
+    "src/maintenance.rs",
+    "src/network.rs",
+    "src/origin.rs",
+    "src/policy.rs",
+    "src/qos.rs",
+    "src/qualification.rs",
+    "src/routing.rs",
+    "src/runtime.rs",
+    "src/sensor.rs",
+    "src/server.rs",
+    "src/services.rs",
+    "src/ssh.rs",
+    "src/ssh_scope.rs",
+    "src/storage.rs",
+    "src/telemetry.rs",
+    "src/updates.rs",
+    "src/utm.rs",
+    "src/worker.rs",
+    "tests/advanced.rs",
+    "tests/ai_providers.rs",
+    "tests/ai_runtime.rs",
+    "tests/ai_tls.rs",
+    "tests/api_security.rs",
+    "tests/control_boundary.rs",
+    "tests/detection_rules.rs",
+    "tests/geo_qos.rs",
+    "tests/granular_firewall.rs",
+    "tests/milestone_recovery.rs",
+    "tests/native_advanced_services.rs",
+    "tests/native_coexistence.rs",
+    "tests/native_dnssec.rs",
+    "tests/native_geo_management.rs",
+    "tests/native_geo_qos_advanced.rs",
+    "tests/native_ssh.rs",
+    "tests/native_utm.rs",
+    "tests/network_configuration.rs",
+    "tests/network_routing_vlan.rs",
+    "tests/network_topology.rs",
+    "tests/operational_api.rs",
+    "tests/origin_routing.rs",
+    "tests/policy_compiler.rs",
+    "tests/policy_security.rs",
+    "tests/qualification.rs",
+    "tests/qualification_api.rs",
+    "tests/runtime_defense.rs",
+    "tests/runtime_security.rs",
+    "tests/services_policy.rs",
+    "tests/ssh.rs",
+    "tests/telemetry_health.rs",
+    "tests/utm.rs",
+    "tests/utm_policy_integration.rs"
+  ],
+  "formatter_sha256": "6e2d5b048877b33b14d5da5670381516b7ec3ee22572b8aff933d090fe6cb664",
+  "formatter_version": "rustfmt 1.11.0-stable (0ef1bc3860 2026-11-09)",
+  "exit_code": 0,
+  "source_unchanged": true,
+  "sources": [
+    {
+      "path": "src/adaptive.rs",
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8",
+      "bytes": 32156
+    },
+    {
+      "path": "src/advanced.rs",
+      "sha256": "dd2394bdd64b0c93207a9f3516d8bb7e15e3f0629fa7be2050679fcb0e2bdd09",
+      "bytes": 178124
+    },
+    {
+      "path": "src/ai.rs",
+      "sha256": "bdf057046f56a85ffb1ec4701db5b410a9393bf79e4e39c98659a4bd8584eb73",
+      "bytes": 33948
+    },
+    {
+      "path": "src/appliance_status.rs",
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8",
+      "bytes": 31272
+    },
+    {
+      "path": "src/archive_inspect.rs",
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f",
+      "bytes": 28122
+    },
+    {
+      "path": "src/archive_inspect_tests.rs",
+      "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302",
+      "bytes": 12238
+    },
+    {
+      "path": "src/assessment.rs",
+      "sha256": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16",
+      "bytes": 23621
+    },
+    {
+      "path": "src/auth.rs",
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9",
+      "bytes": 27252
+    },
+    {
+      "path": "src/backup.rs",
+      "sha256": "6abed6f71ba3598e856c5d7efffeb98aeccb15ec26d6a3f8d61b442c83c80448",
+      "bytes": 88354
+    },
+    {
+      "path": "src/bridge_vlan.rs",
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47",
+      "bytes": 25204
+    },
+    {
+      "path": "src/content_scan.rs",
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8",
+      "bytes": 49858
+    },
+    {
+      "path": "src/control.rs",
+      "sha256": "4e25f00cb45e97b0e80b3c33f04500cc895a5154ab3e0bb93046084a37e4f287",
+      "bytes": 29678
+    },
+    {
+      "path": "src/dashboard.rs",
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145",
+      "bytes": 10762
+    },
+    {
+      "path": "src/detection.rs",
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d",
+      "bytes": 47821
+    },
+    {
+      "path": "src/extensions.rs",
+      "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4",
+      "bytes": 28407
+    },
+    {
+      "path": "src/frontend.rs",
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5",
+      "bytes": 9245
+    },
+    {
+      "path": "src/geo.rs",
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b",
+      "bytes": 45272
+    },
+    {
+      "path": "src/granular_firewall.rs",
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88",
+      "bytes": 41926
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "4bc52b103776631ec6b61db634a48a24158773f64693f23fcf72ff5b8a78c010",
+      "bytes": 644
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034",
+      "bytes": 23338
+    },
+    {
+      "path": "src/maintenance.rs",
+      "sha256": "00a9771ba1f5d8f538ecff3ba75c282d028b85d10cc55e15734522495fd4901d",
+      "bytes": 30416
+    },
+    {
+      "path": "src/network.rs",
+      "sha256": "ef6102f2c574a19d74dfc42a9b6bc63742dcb6f2a7abb2c41bb87df9adb6c43e",
+      "bytes": 113998
+    },
+    {
+      "path": "src/origin.rs",
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672",
+      "bytes": 10904
+    },
+    {
+      "path": "src/policy.rs",
+      "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e",
+      "bytes": 98153
+    },
+    {
+      "path": "src/qos.rs",
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234",
+      "bytes": 68694
+    },
+    {
+      "path": "src/qualification.rs",
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277",
+      "bytes": 53299
+    },
+    {
+      "path": "src/routing.rs",
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583",
+      "bytes": 40031
+    },
+    {
+      "path": "src/runtime.rs",
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab",
+      "bytes": 93989
+    },
+    {
+      "path": "src/sensor.rs",
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062",
+      "bytes": 21146
+    },
+    {
+      "path": "src/server.rs",
+      "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e",
+      "bytes": 51621
+    },
+    {
+      "path": "src/services.rs",
+      "sha256": "367c45fcc33dc2121de7511e85ad8dc0bd927e7b2cce3e3aa6dd6132f3422054",
+      "bytes": 22127
+    },
+    {
+      "path": "src/ssh.rs",
+      "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7",
+      "bytes": 31755
+    },
+    {
+      "path": "src/ssh_scope.rs",
+      "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5",
+      "bytes": 10682
+    },
+    {
+      "path": "src/storage.rs",
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf",
+      "bytes": 6420
+    },
+    {
+      "path": "src/telemetry.rs",
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7",
+      "bytes": 30206
+    },
+    {
+      "path": "src/updates.rs",
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c",
+      "bytes": 68327
+    },
+    {
+      "path": "src/utm.rs",
+      "sha256": "fcc5209c8b7c25ca739ffed2b19e677cffe3cd83b46c7623f7ea97eaf03bf708",
+      "bytes": 142756
+    },
+    {
+      "path": "src/worker.rs",
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641",
+      "bytes": 15130
+    },
+    {
+      "path": "tests/advanced.rs",
+      "sha256": "85c67f63ae197f690e0b89c0733f2d2c8359b0430e417f82b18b22b537281a2e",
+      "bytes": 23850
+    },
+    {
+      "path": "tests/ai_providers.rs",
+      "sha256": "1a7c30dad85bb42be018f53dde2e7959480232b16d72c5a4416b99dc8f3270da",
+      "bytes": 20557
+    },
+    {
+      "path": "tests/ai_runtime.rs",
+      "sha256": "27186c4bddb47071cd6b1ae219d55556e39ba051d76f9bbe2cd7e2d9e3150569",
+      "bytes": 21395
+    },
+    {
+      "path": "tests/ai_tls.rs",
+      "sha256": "c25f81dcb5122a3c6f8cd0ba12bc6f257f9ae3a32a3035e5505c2a5fc81b9892",
+      "bytes": 13616
+    },
+    {
+      "path": "tests/api_security.rs",
+      "sha256": "6b7e82b7e9d8e9a7d53afb1309f50712f869cc93f0ddb513240fa2ba9dd1b47b",
+      "bytes": 13102
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274",
+      "bytes": 13501
+    },
+    {
+      "path": "tests/detection_rules.rs",
+      "sha256": "21f5f39aa87d255f1c7398d62c0d4d767e59fefbcef3a70693d2674c0dc16beb",
+      "bytes": 14506
+    },
+    {
+      "path": "tests/geo_qos.rs",
+      "sha256": "2cc0546168c74b70630c17d5075b2e07bd69be967fa815fc15397ee2c942589f",
+      "bytes": 32477
+    },
+    {
+      "path": "tests/granular_firewall.rs",
+      "sha256": "4962c1bbb36018954988a64f154ba8d5e6b6a1dc41f7a5ae75e137b391040dce",
+      "bytes": 18853
+    },
+    {
+      "path": "tests/milestone_recovery.rs",
+      "sha256": "d3d8dce0e6b9f9db08297823a9ddd95d91b4399aa36831649404b1cd14d50ab6",
+      "bytes": 10038
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "sha256": "56fda83208252ad167c2789ec2ddff72605ceaf2754c8210d870d844be137c71",
+      "bytes": 80088
+    },
+    {
+      "path": "tests/native_coexistence.rs",
+      "sha256": "7b637e1fea83f2ec3e544deefabf12d66fb7833a999096cebd1e51a958e95186",
+      "bytes": 49264
+    },
+    {
+      "path": "tests/native_dnssec.rs",
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f",
+      "bytes": 19787
+    },
+    {
+      "path": "tests/native_geo_management.rs",
+      "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359",
+      "bytes": 27478
+    },
+    {
+      "path": "tests/native_geo_qos_advanced.rs",
+      "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd",
+      "bytes": 41955
+    },
+    {
+      "path": "tests/native_ssh.rs",
+      "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00",
+      "bytes": 33114
+    },
+    {
+      "path": "tests/native_utm.rs",
+      "sha256": "d96423b5a382138bf9d1d211ad4aba2abb8e17a0a0f62103187c53ad1a06a2cf",
+      "bytes": 103683
+    },
+    {
+      "path": "tests/network_configuration.rs",
+      "sha256": "865d8dd5f3f08e453bb0ad44522c09a5cc869c2d4d49e069bdbd613a0b451865",
+      "bytes": 22989
+    },
+    {
+      "path": "tests/network_routing_vlan.rs",
+      "sha256": "5d76fd16e0ea01a801a426d61db3c896e7bdda6f8000d41c2aa74e6f49a7e207",
+      "bytes": 14738
+    },
+    {
+      "path": "tests/network_topology.rs",
+      "sha256": "fa937ca64164ae06b2a97c17bb755c5ae0ae41b8268e31418312366fc9f471aa",
+      "bytes": 22986
+    },
+    {
+      "path": "tests/operational_api.rs",
+      "sha256": "72d04f47142160d6204a230cbcb138bb87a82d459f0c8273c7d99f27b41f89bd",
+      "bytes": 18224
+    },
+    {
+      "path": "tests/origin_routing.rs",
+      "sha256": "a1a35a1a7204f8a16bc46e568adc44c47b2f82f8eedb8f7d1bb42b40484e2f3a",
+      "bytes": 10799
+    },
+    {
+      "path": "tests/policy_compiler.rs",
+      "sha256": "66e9e32986a65de114285e7a03a0edc78150a348780f2849fdf9bedc1b04c474",
+      "bytes": 9092
+    },
+    {
+      "path": "tests/policy_security.rs",
+      "sha256": "ebe67d5f4259d573b6437596ad0d104231ac7a3f3cb5072eee8c0c885b1e293b",
+      "bytes": 12164
+    },
+    {
+      "path": "tests/qualification.rs",
+      "sha256": "7a585ccd4567f3d5e6dc2f229dd69e33a0ca2a651825e2dd8b2ef727442f3d74",
+      "bytes": 26046
+    },
+    {
+      "path": "tests/qualification_api.rs",
+      "sha256": "9af92c6b5b789cae45967be8fb8de597c1c4f0f0f3974bd15820ddd77dfb7748",
+      "bytes": 13675
+    },
+    {
+      "path": "tests/runtime_defense.rs",
+      "sha256": "c537a7b49ba22be84e68a9ffc6dee8ab838ad303cef70af433b325adbbfc8d37",
+      "bytes": 18889
+    },
+    {
+      "path": "tests/runtime_security.rs",
+      "sha256": "fc2d4c418bfccd43a3e6a087a7b3f01ddffda8d47701e81b7648818345cdd596",
+      "bytes": 8839
+    },
+    {
+      "path": "tests/services_policy.rs",
+      "sha256": "5eaf3646bdeca499219afb255d35f889431d8fb5d0e36230c4e71bfa72639f98",
+      "bytes": 43487
+    },
+    {
+      "path": "tests/ssh.rs",
+      "sha256": "00819b6274b4c96843c321e86e672ae0e003d5c625101d6ce2d55c60f4b841b3",
+      "bytes": 13387
+    },
+    {
+      "path": "tests/telemetry_health.rs",
+      "sha256": "c46b8497fd17760380179765e4ca07b99b11e5fb833829f37c6044b1325ba546",
+      "bytes": 16282
+    },
+    {
+      "path": "tests/utm.rs",
+      "sha256": "d2a49708a574d554cfdff43914d70d7a3d00ce7c5178dfadd5208a5e347f39b9",
+      "bytes": 19054
+    },
+    {
+      "path": "tests/utm_policy_integration.rs",
+      "sha256": "9efa5310caad49aa750be38b57574cba467608c556f469cc4b3a9fa59b22940e",
+      "bytes": 19128
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

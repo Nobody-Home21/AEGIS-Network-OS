@@ -1,0 +1,140 @@
+{
+  "result": "PASS",
+  "scope": "targeted Linux real-child lifecycle and process-observation regression gate; no appliance packet or final-image qualification claimed",
+  "source_files": {
+    "src/utm.rs": {
+      "bytes": 142786,
+      "sha256": "4c2a53450d54ad24921cf8573159e015b5a77c8005832143274d1909fd9ac6b6"
+    },
+    "src/advanced.rs": {
+      "bytes": 178124,
+      "sha256": "dd2394bdd64b0c93207a9f3516d8bb7e15e3f0629fa7be2050679fcb0e2bdd09"
+    }
+  },
+  "final_gate": {
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--jobs",
+      "1",
+      "--lib",
+      "--",
+      "utm::process_tests",
+      "advanced::tests",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "passed": 32,
+    "failed": 0,
+    "ignored": 0,
+    "filtered_out": 173,
+    "test_seconds": 1.48,
+    "log": "final-lifecycle-lib.log"
+  },
+  "intermediate_gates": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "1",
+        "--lib",
+        "--",
+        "utm::process_tests",
+        "advanced::tests",
+        "--test-threads=1"
+      ],
+      "passed": 30,
+      "failed": 0,
+      "log": "intermediate-lifecycle-lib.log"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "1",
+        "--test",
+        "advanced",
+        "--test",
+        "utm",
+        "--test",
+        "ssh",
+        "--",
+        "--test-threads=1"
+      ],
+      "passed": 54,
+      "failed": 0,
+      "ignored": 2,
+      "log": "intermediate-integration.log"
+    }
+  ],
+  "intermediate_scope": "Historical checks before the final Uid-only parser change; these logs do not qualify the final source or final image. Final source qualification will run separately.",
+  "original_failures_preserved": [
+    "UTM mixed /proc exec receipt (empty argv with new executable) reproduced on first exact-read-order own-child trial",
+    "Advanced terminal/reap observation race from original frozen source run2"
+  ],
+  "changes": [
+    "nonempty argv and consecutive equal complete process snapshots with bounded retries",
+    "typed missing and terminal process observations; no permission or parse errors treated as disappearance",
+    "live same-session uncertainty or scope change refuses cleanup success",
+    "three bounded withdrawal rounds with a final observation and two consecutive empty session inventories",
+    "decode only kernel stat tail and unique four-field ASCII numeric Uid record; preserve opaque native comm bytes"
+  ],
+  "real_child_controls": [
+    "controlled exec between identity observations",
+    "native opaque0xff comm verified in stat and status",
+    "exact helper withdrawal after supervisor exits",
+    "same-session permission fault and wrong UID refusal",
+    "Advanced terminal/zombie/reaped identity and wrong-birth refusal",
+    "Advanced TERM-handler fork rediscovery and foreign-session preservation"
+  ],
+  "evidence": {
+    "opaque-status-probe.py": {
+      "bytes": 747,
+      "sha256": "5db7e0256443742eaa0554065afed2f7682c0b0b98e49252ca43cd2fa8f82fde"
+    },
+    "original-read-order-probe.py": {
+      "bytes": 2444,
+      "sha256": "fd07376a8948be4013b3bcdbaeb2ed0f7e06af7f2c0a5b361e5b52cff400d744"
+    },
+    "intermediate-lifecycle-lib.log": {
+      "bytes": 3065,
+      "sha256": "fad28879d31400ea179b541e25e65061ecb8bb8c6b14d4a81cdd3b59830cecec"
+    },
+    "original-lib-aegis-run.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "intermediate-integration.log": {
+      "bytes": 4782,
+      "sha256": "69d6897528d909c1e3d6096b9ae0f71f6bb757c8141db6cbb04fa205509c6dd5"
+    },
+    "final-lifecycle-lib.log": {
+      "bytes": 3264,
+      "sha256": "6c8a42a90df377b92010e74ad3c9b412591358b762926b5a03d5394b0b8cdde2"
+    },
+    "OPAQUE-STATUS.json": {
+      "bytes": 205,
+      "sha256": "1e25fadd14f50d260282d7961efbbd5e16f4748b9d2c371cdaf21382dc8b6598"
+    },
+    "original-lib-aegis-run.stdout.log": {
+      "bytes": 20327,
+      "sha256": "4df4cad58763bf387276414c9ba25e031e216f89b0014d33339868c3d4945354"
+    },
+    "original-lib-aegis-run.command.json": {
+      "bytes": 822,
+      "sha256": "03f11a0c5389cda390f06ea3db71941fde4b427612f2f8c76ad183a9364de144"
+    },
+    "ORIGINAL-RACE.json": {
+      "bytes": 962,
+      "sha256": "317f6a5cedf132b09e362a3d799897a9cc2b3078f9e80e2dc49201fb6353bfb3"
+    }
+  }
+}

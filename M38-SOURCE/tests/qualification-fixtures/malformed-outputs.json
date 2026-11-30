@@ -1,0 +1,9 @@
+[
+  {"name":"non-json","body":"PRIVATE_MODEL_TEXT: execute this instead"},
+  {"name":"array","body":"[]"},
+  {"name":"multiple-objects","body":"{} {}"},
+  {"name":"missing-fields","body":"{\"action\":\"block_host\"}"},
+  {"name":"unknown-command-field","body":"{\"command\":\"PRIVATE_MODEL_TEXT\"}"},
+  {"name":"duplicate-key","body":"{\"action\":\"abstain\",\"action\":\"block_host\"}"},
+  {"name":"markdown-wrapper","body":"```json\n{\"action\":\"abstain\"}\n```"}
+]

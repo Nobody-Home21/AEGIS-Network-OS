@@ -1,0 +1,52 @@
+{
+  "image_build_manifest_sha256": "db15ac12dce5b4392f6fcf6f0ea535778aa1c1fe03057d6be8b4b374a2bfc7c1",
+  "packaged_native_files": [
+    {
+      "path": "/usr/sbin/clamd",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/sbin/clamd",
+      "sha256": "49b741ba11ba076285458dd437b493dd3c071c935be69211e91766791638c53b"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libclamav.so.12",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libclamav.so.12.0.3",
+      "sha256": "9794e78edc57480804fafb0c2f83957a099ef84c1a314aa96fc336c896be8a6a"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libclamav.so.12",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libclamav.so.12.0.3",
+      "sha256": "9794e78edc57480804fafb0c2f83957a099ef84c1a314aa96fc336c896be8a6a"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libclamav.so.12",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libclamav.so.12.0.3",
+      "sha256": "9794e78edc57480804fafb0c2f83957a099ef84c1a314aa96fc336c896be8a6a"
+    }
+  ],
+  "fixture_source": {
+    "path": "tests/native_utm.rs",
+    "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+  },
+  "signatures": [
+    {
+      "path": "signatures/bytecode.cvd",
+      "kind": "file",
+      "bytes": 281702,
+      "mode": "0o644",
+      "sha256": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb"
+    },
+    {
+      "path": "signatures/daily.cvd",
+      "kind": "file",
+      "bytes": 23446449,
+      "mode": "0o644",
+      "sha256": "97a3e7e506970492d274ce1153b02972ea723e57c569a76fdc8fd2f9e0e04454"
+    },
+    {
+      "path": "signatures/main.cvd",
+      "kind": "file",
+      "bytes": 89072577,
+      "mode": "0o644",
+      "sha256": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365"
+    }
+  ]
+}

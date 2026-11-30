@@ -1,0 +1,85 @@
+NATIVE_NAMESPACE_BASELINE kind=loopback-plus-inert-sit0 child_isolated=1 active_links=0 addresses=0 routes=0
+PASS: typed policy, firewall and DNS/DHCP validation
+PASS 1: aegis check --config /mnt/m04/fixtures/07-services-protocols.json
+PASS 2: aegis compile --config /mnt/m04/fixtures/07-services-protocols.json --output /run/aegis-services-m04-6849/firewall.nft
+PASS 3: aegis compile-dnsmasq --config /mnt/m04/fixtures/07-services-protocols.json --output /run/aegis-services-m04-6849/dnsmasq.conf
+PASS 4: cmp /run/aegis-services-m04-6849/firewall.nft /mnt/m04/fixtures/07-services-protocols.nft
+PASS 5: cmp /run/aegis-services-m04-6849/dnsmasq.conf /mnt/m04/fixtures/07-services-protocols.dnsmasq.conf
+dnsmasq: syntax check OK.
+PASS 6: dnsmasq --test --conf-file=/run/aegis-services-m04-6849/dnsmasq.conf
+PASS 7: nft --check --file /run/aegis-services-m04-6849/firewall.nft
+PASS 8: nft --file /run/aegis-services-m04-6849/firewall.nft
+PASS 9: nft --file /run/aegis-services-m04-6849/firewall.nft
+net.ipv4.ip_forward = 1
+PASS 10: sysctl -w net.ipv4.ip_forward=1
+net.ipv6.conf.all.forwarding = 1
+PASS 11: sysctl -w net.ipv6.conf.all.forwarding=1
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+64 bytes from 192.0.2.2: seq=0 ttl=63 time=4.199 ms
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 4.199/4.199/4.199 ms
+NATIVE_PROBE_ATTEMPT label=ipv4-forward attempt=1 elapsed_seconds=0.04 exit=0
+PASS 12: positive_ping_ready ipv4-forward ip netns exec svc-client-6849 ping -c 1 -W 2 192.0.2.2
+ping: invalid option -- '6'
+BusyBox v1.38.0 (2026-11-24 04:14:08 EST) multi-call binary.
+
+Usage: ping [OPTIONS] HOST
+
+Send ICMP ECHO_REQUESTs to HOST
+
+	-c CNT		Send only CNT pings
+	-s SIZE		Send SIZE data bytes in packets (default 56)
+	-i SECS		Interval
+	-A		Ping as soon as reply is received
+	-t TTL		Set TTL
+	-I IFACE/IP	Source interface or IP address
+	-W SEC		Seconds to wait for the first response (default 10)
+			(after all -c CNT packets are sent)
+	-w SEC		Seconds until ping exits (default:infinite)
+			(can exit earlier with -c CNT)
+	-q		Quiet, only display output at start/finish
+	-p HEXBYTE	Payload pattern
+NATIVE_PROBE_ATTEMPT label=ipv6-forward attempt=1 elapsed_seconds=0.04 exit=1
+ping: invalid option -- '6'
+BusyBox v1.38.0 (2026-11-24 04:14:08 EST) multi-call binary.
+
+Usage: ping [OPTIONS] HOST
+
+Send ICMP ECHO_REQUESTs to HOST
+
+	-c CNT		Send only CNT pings
+	-s SIZE		Send SIZE data bytes in packets (default 56)
+	-i SECS		Interval
+	-A		Ping as soon as reply is received
+	-t TTL		Set TTL
+	-I IFACE/IP	Source interface or IP address
+	-W SEC		Seconds to wait for the first response (default 10)
+			(after all -c CNT packets are sent)
+	-w SEC		Seconds until ping exits (default:infinite)
+			(can exit earlier with -c CNT)
+	-q		Quiet, only display output at start/finish
+	-p HEXBYTE	Payload pattern
+NATIVE_PROBE_ATTEMPT label=ipv6-forward attempt=2 elapsed_seconds=0.03 exit=1
+ping: invalid option -- '6'
+BusyBox v1.38.0 (2026-11-24 04:14:08 EST) multi-call binary.
+
+Usage: ping [OPTIONS] HOST
+
+Send ICMP ECHO_REQUESTs to HOST
+
+	-c CNT		Send only CNT pings
+	-s SIZE		Send SIZE data bytes in packets (default 56)
+	-i SECS		Interval
+	-A		Ping as soon as reply is received
+	-t TTL		Set TTL
+	-I IFACE/IP	Source interface or IP address
+	-W SEC		Seconds to wait for the first response (default 10)
+			(after all -c CNT packets are sent)
+	-w SEC		Seconds until ping exits (default:infinite)
+			(can exit earlier with -c CNT)
+	-q		Quiet, only display output at start/finish
+	-p HEXBYTE	Payload pattern
+NATIVE_PROBE_ATTEMPT label=ipv6-forward attempt=3 elapsed_seconds=0.04 exit=1
+AEGIS_SERVICES_M04_FAIL: positive_ping_ready ipv6-forward ip netns exec svc-client-6849 ping -6 -c 1 -W 2 2001:db8:2::2

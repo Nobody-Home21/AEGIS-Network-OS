@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "scope": "Exact full-newc staging archive retained after all final QA derivatives were completed",
+  "archive": "root-staging.cpio.gz",
+  "archive_sha256": "df34de5513b47599d6d7316c80d2437ee945879ef2693af7b775e6826a2c3e0c",
+  "archive_bytes": 77039317,
+  "immutable_build_manifest_sha256": "d529b02e363dab299549b5a8c7ccfc1bde659781e4992365e033e6d7265609ea",
+  "qa_derivatives_composition_sha256": "0d357a09541ebb7d8a1f0f5d6045c70832e03ed7e58aa532085bbd22d7b1e36b",
+  "regular_expanded_bytes": 204591859,
+  "restoration_helper": "appliance/validation/restore-engineering-staging.py",
+  "restoration_helper_sha256": "bb68a7140f23cf46ec1e9b7478812fecc18f8f884c4d9987804fc8df3edaa7dd",
+  "serializer_sha256": "6559758f0c78c77e6e647be5090829df86c0207baf70e494d8cafef829a57fc6",
+  "full_restore_and_reserialize_readback_verified": true,
+  "original_staging_reserialized_unchanged_before_removal": true,
+  "all_immutable_payloads_and_isos_retained": true,
+  "expanded_staging_removed": true
+}

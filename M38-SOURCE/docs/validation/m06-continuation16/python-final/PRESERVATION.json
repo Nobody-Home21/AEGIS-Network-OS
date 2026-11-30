@@ -1,0 +1,171 @@
+{
+  "source_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "result_sha256": "86f7b6397be77fd867b474523c8946c7220921597bf8ae26fc8b734307ae5895",
+  "files": [
+    {
+      "path": "RESULTS.json",
+      "bytes": 15808,
+      "sha256": "86f7b6397be77fd867b474523c8946c7220921597bf8ae26fc8b734307ae5895"
+    },
+    {
+      "path": "inputs-after.json",
+      "bytes": 75517,
+      "sha256": "f5a86a558d0c32ba048ff76cb3846f5ea887371353d60f636a07a36083f798af"
+    },
+    {
+      "path": "inputs-before.json",
+      "bytes": 75517,
+      "sha256": "f5a86a558d0c32ba048ff76cb3846f5ea887371353d60f636a07a36083f798af"
+    },
+    {
+      "path": "namespace-guards.json",
+      "bytes": 37928,
+      "sha256": "b251a38e579375713cb5659c9de568ad24b441047c2775b9f75e5a2f7140b2b4"
+    },
+    {
+      "path": "namespace-guards.log",
+      "bytes": 391,
+      "sha256": "9cde77f3f1d30e9fe4718a66849da7927ddcfd46ef36a424fd5581e3db1022f5"
+    },
+    {
+      "path": "plan.json",
+      "bytes": 1693,
+      "sha256": "7f41752e24dd9787b0f8eb72e21f2df3186833aca82d504b776683f888281494"
+    },
+    {
+      "path": "run-python-continuation.py",
+      "bytes": 9505,
+      "sha256": "1e40041b3df4b366ab7503878da6f26a3bcb2a4c0fcf8d70e592a66f37a102df"
+    },
+    {
+      "path": "squashfs-ownership/RESULTS.json",
+      "bytes": 2054,
+      "sha256": "a1439bd92a5afe61db1804f189461496cd55c4c26d70d09c2873df734582766e"
+    },
+    {
+      "path": "squashfs-ownership/fixed-root.build.log",
+      "bytes": 1009,
+      "sha256": "9baca5cc05242be882a91113f64b2de02794689bfd51bd239b490f07856619d5"
+    },
+    {
+      "path": "squashfs-ownership/fixed-root.metadata.txt",
+      "bytes": 389,
+      "sha256": "c627032eea285195b47dafab3ade839d2818f9ac9a45c20e70576918bc5ce112"
+    },
+    {
+      "path": "squashfs-ownership/fixed-root.squashfs",
+      "bytes": 4096,
+      "sha256": "e780695f1a4b0e28f80e57530d8d0f17235b24a2c8649f99f820cb861a722a5b"
+    },
+    {
+      "path": "squashfs-ownership/inherited-root-control.build.log",
+      "bytes": 1049,
+      "sha256": "d46ede37c259e9136586ba5300b4b2a919527cbd34e0a6504f9b848cb543f736"
+    },
+    {
+      "path": "squashfs-ownership/inherited-root-control.metadata.txt",
+      "bytes": 389,
+      "sha256": "75917e68774f398f5d32dedf88f9bf51c5bb90518bd78365468f07da80f73de3"
+    },
+    {
+      "path": "squashfs-ownership/inherited-root-control.squashfs",
+      "bytes": 4096,
+      "sha256": "0d35d2124eca56c89b0b61a3405483723132313865efdf3ca441961cf6976da4"
+    },
+    {
+      "path": "squashfs-ownership.log",
+      "bytes": 32,
+      "sha256": "f88b8a00e9381fac26068cf6deb0edfec22b9533ca2fa1c386019b47cbc3bd9e"
+    },
+    {
+      "path": "test-arp-observations.log",
+      "bytes": 1514,
+      "sha256": "0cb055d152ee5b96a3d6325ab7bdb79b61027eaf7ab729b76ff3ea7072ea82d0"
+    },
+    {
+      "path": "test-core-image.log",
+      "bytes": 1551,
+      "sha256": "22724f6c03bf4e197e90f721add8ed64a2a8d3596279b1882b2b2eaf70dc96e9"
+    },
+    {
+      "path": "test-core-services-stop.log",
+      "bytes": 1762,
+      "sha256": "c42cc77e4fe831125e278d08403dce8d467e0fdff3321ae2f350712fe51b2e1d"
+    },
+    {
+      "path": "test-detection-stats.log",
+      "bytes": 615,
+      "sha256": "948182afa77159552ae1b0860e89a6c6dd5fe7db45fd0a3ebe16f4523b0ba2de"
+    },
+    {
+      "path": "test-diagnostic-console.log",
+      "bytes": 559,
+      "sha256": "81a14839f6dfd51559b91859fa44cacb50b2cf02c09536654d236cc7c2b3bbde"
+    },
+    {
+      "path": "test-engineering-continuation.log",
+      "bytes": 2700,
+      "sha256": "0177af631a5e38aab00e560301648bcab8a5a8ab096097945e8a525f3c9ae4c0"
+    },
+    {
+      "path": "test-installer-credentials.log",
+      "bytes": 1075,
+      "sha256": "d80d4deccd40d2a2b05cd9c071a3f8402a08bfd28b23a190bd283950071de82c"
+    },
+    {
+      "path": "test-installer-ssh.log",
+      "bytes": 712,
+      "sha256": "f928a55167fef059c82b31fedcf9b2f7e2d85f65ad1cbbaa0495e738b99340c4"
+    },
+    {
+      "path": "test-milestone-image.log",
+      "bytes": 1556,
+      "sha256": "3190b51509f000473528669bb1f7fc4aa2844a8ea847fedee42ece73647f845d"
+    },
+    {
+      "path": "test-native-squid-override.log",
+      "bytes": 410,
+      "sha256": "57884742e004e7872a57cb876bed82c4ee3f155d2d930d919d1f644e961545a1"
+    },
+    {
+      "path": "test-network-announcements.log",
+      "bytes": 2559,
+      "sha256": "f4bc2199a8c0c0ef3fa2e3e9d07b7d9c3bef6caff7ca862a5b4547af5d3ab7c7"
+    },
+    {
+      "path": "test-pack-update.log",
+      "bytes": 2277,
+      "sha256": "855c01faa15e497a01422cc3af271ebac2f142db7804d74b760ee8f929cba733"
+    },
+    {
+      "path": "test-qualify-source.log",
+      "bytes": 1276,
+      "sha256": "771fd8b86dfd82d5431af541fb97cf0290afd3bdfb89bbf033ce02d7cfba1b39"
+    },
+    {
+      "path": "test-services-ipv6-probe.log",
+      "bytes": 1512,
+      "sha256": "769038228a304e0c73e8bd9cdd085f6ee4ae2b339093fff930807be8dc051c40"
+    },
+    {
+      "path": "test-services-readiness.log",
+      "bytes": 744,
+      "sha256": "1dbb754badfbb590daea535b35a80eda2f29316549e862e62f6bd4554779f552"
+    },
+    {
+      "path": "test-services-resolver.log",
+      "bytes": 1268,
+      "sha256": "38673be14e3cfe9b4adb168e8961f8f7b4dbc6437bb7127c8ae19f932e0a3cbb"
+    },
+    {
+      "path": "test-squid-support.log",
+      "bytes": 1048,
+      "sha256": "9196e330b17e4f07b88d6c518f7e3200ec6d4300fac7a2e17883099ebbeb91b9"
+    },
+    {
+      "path": "test-update-lifecycle.log",
+      "bytes": 3386,
+      "sha256": "091b505696cfd4ccc29968af6bf2653c4408475a44fba3c202dec4bc6788fc72"
+    }
+  ]
+}

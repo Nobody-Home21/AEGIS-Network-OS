@@ -1,0 +1,511 @@
+{
+  "image_path": "/12.npk",
+  "source_bytes": 159889,
+  "source_sha256": "12c16080c3cabfa7429c346b73856b6f62bbcc52e471483aac24c5264c7d62e0",
+  "package_name": "tr069-client",
+  "version_bytes_hex": "00661807",
+  "supplied_media_filename_version_label": "7.24",
+  "architecture_labels": [
+    "i386"
+  ],
+  "channel_labels": [
+    "stable"
+  ],
+  "embedded_description_labels": [
+    "TR-069 agent/client"
+  ],
+  "section_count": 11,
+  "sections": [
+    {
+      "type": 25,
+      "header_offset": 8,
+      "payload_offset": 14,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "type": 1,
+      "header_offset": 14,
+      "payload_offset": 20,
+      "bytes": 36,
+      "sha256": "481562097f7d0cabce36fd646c6aebe5aaf73e81bd6d0a4aef9faecedb2bf02a",
+      "package_name": "tr069-client",
+      "version_bytes_hex": "00661807"
+    },
+    {
+      "type": 24,
+      "header_offset": 56,
+      "payload_offset": 62,
+      "bytes": 6,
+      "sha256": "f379ccb92b9116442dc65bdc35648a85d3786b34779db7f704a901fa07b00cb6",
+      "text": "stable"
+    },
+    {
+      "type": 16,
+      "header_offset": 68,
+      "payload_offset": 74,
+      "bytes": 4,
+      "sha256": "dcfe83f89f01bf7858bac6f03be1c14a5d03eef68b7d24116d5a80111445189c",
+      "text": "i386"
+    },
+    {
+      "type": 2,
+      "header_offset": 78,
+      "payload_offset": 84,
+      "bytes": 19,
+      "sha256": "aa455a645f34c3842b6e7e404cb7d6afe1d7d5963fabbad5274b62bd58b5a869",
+      "text": "TR-069 agent/client"
+    },
+    {
+      "type": 23,
+      "header_offset": 103,
+      "payload_offset": 109,
+      "bytes": 40,
+      "sha256": "1585d38640c3962aa4b8555f80508357651eb476f7867767d84ea91f725effc6",
+      "text": "a7fc91c7e0bc9d4241bbc9d53ad4e878849280a8"
+    },
+    {
+      "type": 3,
+      "header_offset": 149,
+      "payload_offset": 155,
+      "bytes": 34,
+      "sha256": "8e2d870de11f5ad7835c304d79ba49d3b81422a53e59658cd728995b443aa62c"
+    },
+    {
+      "type": 22,
+      "header_offset": 189,
+      "payload_offset": 195,
+      "bytes": 3895,
+      "sha256": "b2e63ea078c3f701fcfcc44e6faee5bd34484221606c7fe06f08e5d40769b4c3"
+    },
+    {
+      "type": 21,
+      "header_offset": 4090,
+      "payload_offset": 4096,
+      "bytes": 155648,
+      "sha256": "a3d861cb71c01b8b84a393190ac769785bc27157aacb3feb93dfe1a2b60bd313"
+    },
+    {
+      "type": 9,
+      "header_offset": 159744,
+      "payload_offset": 159750,
+      "bytes": 132,
+      "sha256": "c722c12de286d1f0ae5d90b2dcb2bec8e8c4e79223b08aa63f004aafae4ced79"
+    },
+    {
+      "type": 16,
+      "header_offset": 159882,
+      "payload_offset": 159888,
+      "bytes": 1,
+      "sha256": "a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c",
+      "text": "I"
+    }
+  ],
+  "squashfs_superblock": {
+    "magic": 1936814952,
+    "inode_count": 15,
+    "mkfs_time": 1787045205,
+    "block_size": 262144,
+    "fragment_count": 1,
+    "compression": 4,
+    "block_log": 18,
+    "flags": 704,
+    "id_count": 1,
+    "major": 4,
+    "minor": 0,
+    "root_inode": 472,
+    "bytes_used": 154402,
+    "id_table": 154394,
+    "xattr_table": 18446744073709551615,
+    "inode_table": 153728,
+    "directory_table": 153994,
+    "fragment_table": 154278,
+    "export_table": 154380
+  },
+  "filesystem_entries": 15,
+  "inode_refs_seen": 15,
+  "entry_kinds": {
+    "directory": 8,
+    "file": 6,
+    "symlink": 1
+  },
+  "regular_file_bytes_hashed": 421078,
+  "metadata_decoded_bytes": 848,
+  "filesystem_inventory": [
+    {
+      "path": "/",
+      "inode_ref": 472,
+      "inode_number": 15,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697652,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 292,
+      "bytes": 39,
+      "nlink": 4,
+      "parent_inode": 16
+    },
+    {
+      "path": "/home",
+      "inode_ref": 176,
+      "inode_number": 1,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697652,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 107,
+      "bytes": 26,
+      "nlink": 3,
+      "parent_inode": 15
+    },
+    {
+      "path": "/home/web",
+      "inode_ref": 144,
+      "inode_number": 2,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697652,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 81,
+      "bytes": 29,
+      "nlink": 3,
+      "parent_inode": 1
+    },
+    {
+      "path": "/home/web/webfig",
+      "inode_ref": 112,
+      "inode_number": 3,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697653,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 0,
+      "bytes": 84,
+      "nlink": 2,
+      "parent_inode": 2
+    },
+    {
+      "path": "/home/web/webfig/tr069-8f4e0d41d58e.jg.gz",
+      "inode_ref": 0,
+      "inode_number": 4,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697652,
+      "kind": "file",
+      "bytes": 1169,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "8cb287a14a95cd8ab160820c86460ca4c5c1b9f8e85cb9ab68dee62c0775d8fd",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/tr069.info",
+      "inode_ref": 32,
+      "inode_number": 5,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697652,
+      "kind": "file",
+      "bytes": 101,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 1169,
+      "block_list_offset": 32,
+      "sha256": "e1c20ca21e93c3429b4936d36979195b73870ecaeba78e91936e558222d1a737",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/tr069.jg.gz",
+      "inode_ref": 64,
+      "inode_number": 6,
+      "inode_type": 3,
+      "mode_octal": "0o777",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697653,
+      "kind": "symlink",
+      "bytes": 24,
+      "target": "tr069-8f4e0d41d58e.jg.gz"
+    },
+    {
+      "path": "/nova",
+      "inode_ref": 440,
+      "inode_number": 7,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697632,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 258,
+      "bytes": 37,
+      "nlink": 4,
+      "parent_inode": 15
+    },
+    {
+      "path": "/nova/bin",
+      "inode_ref": 312,
+      "inode_number": 8,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697755,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 130,
+      "bytes": 70,
+      "nlink": 2,
+      "parent_inode": 7
+    },
+    {
+      "path": "/nova/bin/httpbtest",
+      "inode_ref": 208,
+      "inode_number": 9,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697678,
+      "kind": "file",
+      "bytes": 21736,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 1270,
+      "block_list_offset": 32,
+      "sha256": "bafba3d6c1c115150fb60a09fd64ab711e47055f189657da9ffde12163f68533",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/bin/reset-cwmp",
+      "inode_ref": 240,
+      "inode_number": 10,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697674,
+      "kind": "file",
+      "bytes": 13344,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 23006,
+      "block_list_offset": 32,
+      "sha256": "41e4b1501b9a890ceeb03f79e812b068a8ff66d2147654d0463cac49befb9f12",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/bin/tr069-client",
+      "inode_ref": 272,
+      "inode_number": 11,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697755,
+      "kind": "file",
+      "bytes": 375336,
+      "data_start": 96,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "e5964717833cbf7858ed65c58358d6b86baae1e22f719034038465a4f94ddd96",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/lib",
+      "inode_ref": 408,
+      "inode_number": 12,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697632,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 231,
+      "bytes": 30,
+      "nlink": 3,
+      "parent_inode": 7
+    },
+    {
+      "path": "/nova/lib/console",
+      "inode_ref": 376,
+      "inode_number": 13,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697632,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 197,
+      "bytes": 37,
+      "nlink": 2,
+      "parent_inode": 12
+    },
+    {
+      "path": "/nova/lib/console/1262485504.mem",
+      "inode_ref": 344,
+      "inode_number": 14,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697632,
+      "kind": "file",
+      "bytes": 9392,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 36350,
+      "block_list_offset": 32,
+      "sha256": "d5f256f028a66ddba2ec9d7acb30e2e15c4edde508ae9d84873d4fa14ddd7671",
+      "header_kind": "other"
+    }
+  ],
+  "program_inventory": [
+    {
+      "path": "/home/web/webfig/tr069.info",
+      "kind": "file",
+      "bytes": 101,
+      "mode_octal": "0o755",
+      "sha256": "e1c20ca21e93c3429b4936d36979195b73870ecaeba78e91936e558222d1a737",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/httpbtest",
+      "kind": "file",
+      "bytes": 21736,
+      "mode_octal": "0o755",
+      "sha256": "bafba3d6c1c115150fb60a09fd64ab711e47055f189657da9ffde12163f68533",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/reset-cwmp",
+      "kind": "file",
+      "bytes": 13344,
+      "mode_octal": "0o755",
+      "sha256": "41e4b1501b9a890ceeb03f79e812b068a8ff66d2147654d0463cac49befb9f12",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/tr069-client",
+      "kind": "file",
+      "bytes": 375336,
+      "mode_octal": "0o755",
+      "sha256": "e5964717833cbf7858ed65c58358d6b86baae1e22f719034038465a4f94ddd96",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/lib/console/1262485504.mem",
+      "kind": "file",
+      "bytes": 9392,
+      "mode_octal": "0o755",
+      "sha256": "d5f256f028a66ddba2ec9d7acb30e2e15c4edde508ae9d84873d4fa14ddd7671",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    }
+  ],
+  "program_inventory_count": 5,
+  "limits": {
+    "signature_authenticated": false,
+    "vendor_code_executed": false,
+    "vendor_code_imported": false,
+    "decoded_vendor_files_saved": false,
+    "filesystem_mounted": false,
+    "runtime_features_qualified": false,
+    "symlink_targets_followed": false
+  }
+}

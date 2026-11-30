@@ -1,0 +1,40 @@
+M04 PROGRESS: Booting default media without keyboard input
+M04 PASS: Default boot visibly reaches local VGA login without a serial console
+M04 PASS: Frozen 0.4.0 controller serves automatic LAN HTTPS
+M04 PASS: Default WAN cannot establish a management TLS session
+M04 PASS: Diskless runtime reports nonpersistent storage
+M04 PASS: Authenticated VGA shell observes the exact frozen controller executable
+M04 PROGRESS: Applying static management and custom DNS/DHCP through HTTPS
+M04 PASS: Reachable native network change is explicitly confirmed
+M04 PASS: Reachable native service change is explicitly confirmed
+M04 PASS: API-configured LAN DNS record and TTL are served over actual external DNS/TCP
+M04 PROGRESS: Observing source system hostname resolution to its own LAN address
+M04 PASS: Source system resolver resolves its DNS-only appliance FQDN to the kernel-owned LAN address
+M04 PASS: Operator route/NAT disable preferences are committed before topology migration
+M04 PROGRESS: Applying a managed bridge and VLAN to actual kernel interfaces
+M04 PASS: Kernel bridge owns the management address and physical LAN is an address-free member
+M04 PASS: Kernel VLAN has the configured tag, parent and IPv4 prefix
+M04 PASS: The exact applied topology transaction has enough confirmation time for the bounded console probe
+M04 PASS: Kernel sysfs confirms AEGIS ownership, valid STP timers and forwarding convergence
+M04 PASS: Custom DHCP pool, reservation and manual DNS scope transfer unchanged to the bridge
+M04 PASS: Actual management and DNS/TCP traffic traverse the configured bridge
+M04 PASS: Disabled generated route/NAT and logging preferences survive the bridge MAC identity change
+M04 PASS: The exact topology transaction retains a bounded window for real product UDP DNS and peer cleanup
+M04 PASS: Real UDP DNS crosses the product LAN bridge with exact record/TTL and diagnostic peer cleanup
+M04 PASS: Reviewed product BusyBox emits exactly one peer ARP and completes within the three-second diagnostic allowance
+M04 PASS: Explicit rollback deletes candidate logical interfaces and restores physical LAN management
+M04 PASS: Product rollback announces the restored physical MAC once and recovers HTTPS without diagnostic repair
+M04 PASS: Rollback restores the exact custom DHCP pool, reservation and manual DNS scope
+M04 PASS: WAN management remains closed through topology apply and rollback
+M04 PROGRESS: Testing DHCP suppression, retained custom settings and service rollback
+M04 PASS: Reachable native network change is explicitly confirmed
+M04 PASS: Acquiring an upstream LAN lease suppresses the server while retaining its custom pool
+M04 PASS: Reachable native network change is explicitly confirmed
+M04 PASS: Returning to static LAN restores the retained custom DHCP range and lease options
+M04 PASS: Unconfirmed DNS candidate changes actual service responses
+M04 PASS: Service rollback restores the prior actual DNS response
+M04 PASS: Reachable native service change is explicitly confirmed
+M04 PASS: Explicit server disable clears retained pools and does not resurrect DHCP during restart
+M04 PROGRESS: Running native packet, DNS cache and DHCP wire checks in a child guest namespace
+M04 FAIL: Native DNS/DHCP/cache/protocol/range/redirect packet assertions pass under this exact kernel
+{"report": "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m04-services-candidate5/source-20261125T015303Z-170510/services-topology-results.json", "passed": 32, "success": false, "failure": "Native DNS/DHCP/cache/protocol/range/redirect packet assertions pass under this exact kernel"}

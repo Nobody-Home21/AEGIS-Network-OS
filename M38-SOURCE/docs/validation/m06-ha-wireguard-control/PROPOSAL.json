@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "status": "proposed, not applied by this agent",
+  "source": "src/advanced.rs",
+  "source_sha256": "9299f60de115282ee5c6145250efc109bbe3a6a78f74aaf83d3f736776735582",
+  "patch_sha256": "e4b21f3ad9c4a7fbd06c15ae2f4e9aee3992b76f70c0168c41d18dbddd76b8f2",
+  "scope": "HA state synchronization may select an enabled managed WireGuard interface with assigned IPv4 local and peer allowed-prefix coverage. Election, DHCP, PD, tunnel-parent and other base-interface validation are unchanged.",
+  "lifecycle_review": [
+    "All plan.commands execute before any plan.services. Each managed link has a durable command intent and exact alias/kind/ifindex readback before startup.",
+    "conntrackd precedes keepalived and its runtime statistics operation must succeed before election starts.",
+    "Withdrawal stops owned service processes before detaching/removing exact owned links.",
+    "No WireGuard handshake, encrypted HA peer interoperability, continuous failover, or split-brain proof is claimed by this source proposal."
+  ],
+  "test_file": "tests/advanced_ha_wg.rs",
+  "cargo_or_native_run": false,
+  "tests_sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8",
+  "tests_source_count": 4,
+  "format": "pinned rustfmt --edition 2021 completed; no compile or execution"
+}

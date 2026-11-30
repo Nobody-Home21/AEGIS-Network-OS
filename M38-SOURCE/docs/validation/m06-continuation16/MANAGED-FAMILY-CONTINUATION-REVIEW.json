@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "result": "INERT_TESTS_PASS_NATIVE_PENDING",
+  "scope": "Portable external engineering12 managed-family core binding; historical helper and all original core assertions unchanged",
+  "source_files_modified": false,
+  "image_or_guest_executed": false,
+  "native_qualification": "PENDING",
+  "source_gate": "Exact reviewed frozen engineering continuation verify_source, including independently source-derived complete target set and frozen archive contents",
+  "source_delta_allowances": [],
+  "image_binding": "Pinned caller-selected engineering12 manifest; every15 artifact identities; exact source receipt copies, original kernel, complete4733 historical root inventory and exactly3 allowed replacements; actual immutable payload hashes; assembly/runtime tool inputs frozen during guest run",
+  "historical_helper": {
+    "path": "docs/validation/m06-managed-family-lifecycle-supplement/managed-family-lifecycle.py",
+    "bytes": 30127,
+    "sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf"
+  },
+  "historical_wrapper": {
+    "path": "docs/validation/m06-managed-family-lifecycle-supplement/run-managed-family-core.py",
+    "bytes": 15631,
+    "sha256": "570373568c85b042d98a2359455ccb135c188e492af108c004817ffe761d8973"
+  },
+  "portable_wrapper": {
+    "path": "docs/validation/m06-continuation16/run-managed-family-core.py",
+    "bytes": 23389,
+    "sha256": "ac21eb536b470464acd5c9258da315b3b85c9c4081ea976348aaefd8a74e0339"
+  },
+  "test_script": {
+    "path": "docs/validation/m06-continuation16/test-managed-family-continuation.py",
+    "bytes": 12094,
+    "sha256": "5bb6fb8bda576e126c9c0be6df168641988e24bd154c542f91427b388ca2ff23"
+  },
+  "frozen_source_harness": {
+    "path": "appliance/validation/services-topology-check.py",
+    "bytes": 67464,
+    "sha256": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd"
+  },
+  "frozen_source_verifier": {
+    "path": "appliance/validation/derive-engineering-continuation.py",
+    "bytes": 32879,
+    "sha256": "c4f00db0e4f2c389b9a72c17a57791f4f34b802537c0b04e698a7033d3dc7a39"
+  },
+  "original_core_check_count": 54,
+  "original_core_check_asts_unchanged": true,
+  "original_non_main_core_helpers_unchanged": true,
+  "historical_transform_function_ast_unchanged": true,
+  "unchanged_outer_functions": [
+    "sha",
+    "ordinary",
+    "load",
+    "check_call_ast",
+    "transformed_harness"
+  ],
+  "changed_outer_functions": [
+    "core_arguments",
+    "verify",
+    "main"
+  ],
+  "added_outer_functions": [
+    "runtime_paths",
+    "verify_image"
+  ],
+  "tests": [
+    {
+      "name": "continuation binding/refusal tests",
+      "count": 12,
+      "exit_code": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/test-managed-family-continuation.py"
+      ],
+      "log": {
+        "path": "docs/validation/m06-continuation16/managed-family-binding-tests.log",
+        "bytes": 1972,
+        "sha256": "cef1ca76fa83e851c95af8e6a4f3789cbff71f248cf2962c15b884f1465050b8"
+      }
+    },
+    {
+      "name": "retained managed process/role/rollback/hook tests",
+      "count": 18,
+      "exit_code": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import importlib.util,unittest\nfrom pathlib import Path\nrepo=Path('/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os')\npath=repo/'docs/validation/m06-managed-family-lifecycle-supplement/test-managed-family-supplement.py'\nspec=importlib.util.spec_from_file_location('retained_managed_family_tests',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\nmodule.wrapper.REPO=repo\nresult=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(module))\nraise SystemExit(not result.wasSuccessful())\n"
+      ],
+      "in_memory_path_rebinding_only": "Historical test wrapper.REPO rebound to restored repo; historical files untouched",
+      "log": {
+        "path": "docs/validation/m06-continuation16/managed-family-retained-tests.log",
+        "bytes": 3213,
+        "sha256": "affc11f7e4b63f8a3767dbc7816a74d462a55a3da6d59ec9f81642f6dd350ae3"
+      }
+    }
+  ],
+  "diffs": [
+    {
+      "path": "docs/validation/m06-continuation16/managed-family-wrapper.diff",
+      "bytes": 16723,
+      "sha256": "3282010b38adb8813200da3b0f6d9c30c2ae202ab604671b7ffe91237fd8920c"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/managed-family-runtime-hook.diff",
+      "bytes": 2735,
+      "sha256": "c65dd7c67245da07a135c59a820ad3dd5dd6a021e98abd0d659b1d255ba64023"
+    }
+  ],
+  "independent_review": "qa_recipe read-only cross-review and independent12-test run: no must-fix defect; final guard-only historical-wrapper/assembly-tool pin additions separately notified",
+  "execution_note": "Compile three standalone probes from frozen services-probe.rs,dns-query-probe.rs,core-m05-services-probe.rs and preserve source/binary/compiler binding receipt before native execution."
+}

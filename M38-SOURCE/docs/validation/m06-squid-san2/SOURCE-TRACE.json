@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "native_binary_sha256": "13e1d222c201ccb305c80a2b7096567fd77a8efea4b02d180bfe10cbe2a157e7",
+  "upstream_version": "6.13-2+deb13u4 with original SAN1 local patch",
+  "trace": [
+    {
+      "path": "src/anyp/Uri.cc",
+      "source": {
+        "bytes": 30944,
+        "sha256": "98e6e35ad318cc6805edd785aceaf4be3729ed4e64c3158defa7c58827cfbb63"
+      },
+      "finding": "Uri::host stores numeric host using toHostStr"
+    },
+    {
+      "path": "src/ip/Address.cc",
+      "source": {
+        "bytes": 26616,
+        "sha256": "40e0ea00d8d070e0a3ddfb472d9aa8d30b04de3144580e394879e6e593734687"
+      },
+      "finding": "toHostStr adds IPv6 brackets; constructor uses AI_NUMERICHOST without unwrapping; fromHost has unsafe trailing-input TODO"
+    },
+    {
+      "path": "src/ssl/PeekingPeerConnector.cc",
+      "source": {
+        "bytes": 16600,
+        "sha256": "9a27ce2fdba2223a8fcb181881c48ee6ecf4ea0bc9ac6a1bb9fdd9973059e5a3"
+      },
+      "finding": "URI host flows to SNI and certificate identity"
+    },
+    {
+      "path": "src/ssl/support.cc",
+      "source": {
+        "bytes": 50186,
+        "sha256": "34dfa8f8be30eca2121f7b9448c46123c509ae37d09e15d8aa7d67458fdca9a0"
+      },
+      "finding": "SAN1 raw numeric classifier and SNI classifier cannot recognize the bracketed IPv6 form"
+    }
+  ],
+  "rust_controller_changed": false,
+  "native_SAN2_build_completed": false,
+  "fixed_patch": {
+    "bytes": 6083,
+    "sha256": "760d5511a3b07d9752c8d6a603f22c233f047b100fcc87601544e4637a6a53a2"
+  },
+  "fresh_build_recipe": {
+    "bytes": 15869,
+    "sha256": "f7b65eabe0bf9d52c0c9792e808be6ab7ec18973b1afc09f5b1d3a3d1051a3b2"
+  }
+}

@@ -1,0 +1,61 @@
+NATIVE_NAMESPACE_BASELINE kind=loopback-only child_isolated=1 active_links=0 addresses=0 routes=0
+NATIVE_NAMESPACE_BASELINE kind=loopback-only child_isolated=1 active_links=0 addresses=0 routes=0
+This is Suricata version 7.0.10 RELEASE
+PASS 1: /usr/bin/suricata -V
+PASS 2: /mnt/m04/busybox timeout -k 2 10 aegis compile --config /tests/policy-fixtures/01-default.json --output /run/aegis-core-m05-inspection-14007/01-default.nft
+PASS 3: cmp /run/aegis-core-m05-inspection-14007/01-default.nft /tests/policy-fixtures/01-default.nft
+PASS 4: /mnt/m04/busybox timeout -k 2 5 nft -c -f /run/aegis-core-m05-inspection-14007/01-default.nft
+PASS 5: /mnt/m04/busybox timeout -k 2 10 aegis compile --config /tests/policy-fixtures/03-features-ips-closed.json --output /run/aegis-core-m05-inspection-14007/03-features-ips-closed.nft
+PASS 6: cmp /run/aegis-core-m05-inspection-14007/03-features-ips-closed.nft /tests/policy-fixtures/03-features-ips-closed.nft
+PASS 7: /mnt/m04/busybox timeout -k 2 5 nft -c -f /run/aegis-core-m05-inspection-14007/03-features-ips-closed.nft
+PASS 8: /mnt/m04/busybox timeout -k 2 10 aegis compile --config /tests/policy-fixtures/04-features-ips-bypass.json --output /run/aegis-core-m05-inspection-14007/04-features-ips-bypass.nft
+PASS 9: cmp /run/aegis-core-m05-inspection-14007/04-features-ips-bypass.nft /tests/policy-fixtures/04-features-ips-bypass.nft
+PASS 10: /mnt/m04/busybox timeout -k 2 5 nft -c -f /run/aegis-core-m05-inspection-14007/04-features-ips-bypass.nft
+net.ipv4.ip_forward = 1
+PASS 11: /mnt/m04/busybox timeout -k 2 5 nft -f /run/aegis-core-m05-inspection-14007/01-default.nft
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+64 bytes from 192.0.2.2: seq=0 ttl=63 time=0.835 ms
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.835/0.835/0.835 ms
+PASS 12: positive_ping
+PASS 13: absent_listener
+PASS 14: /mnt/m04/busybox timeout -k 2 5 nft -f /run/aegis-core-m05-inspection-14007/03-features-ips-closed.nft
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 15: deny_ping
+PASS 16: /mnt/m04/busybox timeout -k 2 5 nft -f /run/aegis-core-m05-inspection-14007/04-features-ips-bypass.nft
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+64 bytes from 192.0.2.2: seq=0 ttl=63 time=0.657 ms
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.657/0.657/0.657 ms
+PASS 17: positive_ping
+i: suricata: This is Suricata version 7.0.10 RELEASE running in SYSTEM mode
+i: suricata: Configuration provided was successfully loaded. Exiting.
+PASS 18: /mnt/m04/busybox timeout -k 2 20 /usr/bin/suricata -T -c /run/aegis-core-m05-inspection-14007/suricata.yaml -S /run/aegis-core-m05-inspection-14007/selftest.rules -l /run/aegis-core-m05-inspection-14007/log --pidfile /run/aegis-core-m05-inspection-14007/validation.pid
+PASS 19: queue_ready
+PASS 20: /mnt/m04/busybox timeout -k 2 5 nft -f /run/aegis-core-m05-inspection-14007/03-features-ips-closed.nft
+PASS 21: positive_http index.html
+PASS 22: positive_http aegis-ids-test
+curl: (28) Operation timed out after 4003 milliseconds with 0 bytes received
+PASS 23: test 000 = 000
+PASS 24: positive_http index.html
+PASS 25: stop_owned 14239 /usr/bin/suricata [REDACTED CONSOLE CREDENTIAL] 47653
+PASS 26: awk /"signature_id"[[:space:]]*:[[:space:]]*1000001[,}]/ && /"action"[[:space:]]*:[[:space:]]*"allowed"/ {found=1} END {exit !found} /run/aegis-core-m05-inspection-14007/log/eve.json
+PASS 27: awk /"signature_id"[[:space:]]*:[[:space:]]*1000002[,}]/ && /"action"[[:space:]]*:[[:space:]]*"blocked"/ {found=1} END {exit !found} /run/aegis-core-m05-inspection-14007/log/eve.json
+PASS 28: absent_listener
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 29: deny_ping
+PASS 30: /mnt/m04/busybox timeout -k 2 5 nft -f /run/aegis-core-m05-inspection-14007/01-default.nft
+PASS 31: positive_http index.html
+PASS 32: stop_owned 14190 /mnt/m04/busybox [REDACTED CONSOLE CREDENTIAL] 47527
+NATIVE_INSPECTION_SCOPE family=ipv4 compiler=shipped_aegis sensor=shipped_suricata topology=isolated_fixture production_supervision=not_tested
+AEGIS_CORE_M05_INSPECTION_PASS checks=32

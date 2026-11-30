@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "scope": "Documentation formatting only; remove blank lines strictly between adjacent Markdown table rows",
+  "result": "PASS",
+  "before": {
+    "path": "docs/validation/m06-routeros-supplied-package-audit/revision1/ROUTING-VPN-OPERATIONS.md",
+    "bytes": 33204,
+    "sha256": "73e110ec1cfd110ab46513a43a0b13a12b8e6d2fe15166bdc49b8203d290e39c"
+  },
+  "after": {
+    "path": "docs/validation/m06-routeros-supplied-package-audit/ROUTING-VPN-OPERATIONS.md",
+    "bytes": 33131,
+    "sha256": "1222062a80a3ea433774e8f3c2023a91d499821864307a7daf2c1ab078a49dbc"
+  },
+  "before_index": {
+    "path": "docs/validation/m06-routeros-supplied-package-audit/revision1/INDEX.json",
+    "bytes": 2992,
+    "sha256": "d0218538f1868566d1804b2f7c5ec301ebf40fc563daf3646f9aae86a97b3329"
+  },
+  "diff": {
+    "path": "docs/validation/m06-routeros-supplied-package-audit/table-formatting.diff",
+    "bytes": 29814,
+    "sha256": "0b1573497f37a9719092573d5c907d5f8e7629c982fb52ac18cc17a0f7ea9160"
+  },
+  "removed_inter_row_blank_lines": 73,
+  "table_count": 9,
+  "capability_rows": 57,
+  "default_rows": 16,
+  "row_bytes_identical": true,
+  "nonblank_line_sequence_identical": true,
+  "blank_lines_before_and_after_tables_preserved": true,
+  "unchanged": [
+    {
+      "path": "docs/validation/m06-routeros-supplied-package-audit/CAPABILITIES.json",
+      "bytes": 82389,
+      "sha256": "12eae7bc168afeebd2154dc33a16c1f4ef9a89a48426a0796ff0bfae24b26c97"
+    },
+    {
+      "path": "docs/validation/m06-routeros-supplied-package-audit/PROGRAM-PATHS.json",
+      "bytes": 29241,
+      "sha256": "0b1d70b393227d4074778cbd0ae291b9c3d5da816bfdd207783f5c24022fe263"
+    },
+    {
+      "path": "docs/validation/m06-routeros-supplied-package-audit/IDENTITY.json",
+      "bytes": 2979,
+      "sha256": "1740dfd92ab5bdfdf0d744358774b068caea9b32b3d36b7d27a2614c202095d9"
+    },
+    {
+      "path": "docs/validation/m06-routeros-supplied-package-audit/REPRODUCTION.json",
+      "bytes": 1204,
+      "sha256": "835aa630072025f04b652ee0174b6ff94a7adabf51c135684a40c98b3751b094"
+    },
+    {
+      "path": "docs/validation/m06-routeros-supplied-package-audit/reproduced-inventory.json",
+      "bytes": 365107,
+      "sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e"
+    },
+    {
+      "path": "docs/validation/m06-routeros-supplied-package-audit/build-capability-audit.py",
+      "bytes": 49631,
+      "sha256": "0788a0dcccef5bd2d8a9b2f0f7f578602d4c712975be55f7776b9ba012920df5"
+    }
+  ],
+  "qualification_claim_changes": false,
+  "notes": [
+    "The original generator remains hash-bound and unchanged; this is a separately bound presentation-only transformation after its output.",
+    "No source, test, package identity, 57-row capability matrix or native outcome changed."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "release": "0.4.0",
+  "validation": "Local rendered browser checks blocked",
+  "attempts": [
+    {
+      "surface": "Local Chromium with Playwright",
+      "result": "blocked",
+      "reason": "AF_UNIX socket creation denied by executor; Chromium fails before opening a page"
+    },
+    {
+      "surface": "Elevated local Chromium",
+      "result": "rejected",
+      "reason": "Approval policy does not permit sandbox escalation"
+    },
+    {
+      "surface": "Provided cloud browser with shared read-only preview",
+      "result": "blocked",
+      "reason": "Browser policy permits HTTP/HTTPS only and rejected file URL; no alternate route attempted"
+    }
+  ],
+  "fallback": "Real controller API and JS DOM tests, source-level layout checks; no pixel, viewport-geometry, native-dialog, or browser-CSP pass is claimed",
+  "rendered_harness": "tests/console-m04.cjs"
+}

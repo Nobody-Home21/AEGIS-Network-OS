@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "diagnosis": "Stale upstream IPv4 neighbor mapping retained the removed bridge MAC after physical-LAN rollback. The restored local listener and DNS remained healthy; a bounded diagnostic ARP announcement changed subsequent destination MACs and restored external HTTPS/DNS-TCP.",
+  "diagnostic_only": true,
+  "product_workflow_qualified": false,
+  "original_failure_preserved": {
+    "report_sha256": "ff8c26707e11ff7004e0476a3394abd628f795d74f74e7cb9d5b0fbd9e9b6793",
+    "passed_before_failure": 18,
+    "failure": "Timed out: native network rollback; _ssl.c:993: The handshake operation timed out",
+    "inputs_unchanged": true
+  },
+  "diagnostic_run": {
+    "outer_checks_passed": 22,
+    "inputs_unchanged": true,
+    "controller_sha256": "0ea4b9e928ff0bf22f5b64bcc0b3580c497835902df5d0733e4be4b94636d6e1",
+    "iso_sha256": "8a0f6585afef5883c3cbe8d92666c842e69a4dec5bce9907c958238c7def2f62",
+    "harness_sha256": "22cf1b11b7404b25c7dcd67beb3418f35b2fab1fffeec9940355b95f4e71744e",
+    "snapshot_script_sha256": "dbb3ece26cbd09e0f80a77bb543b44b425ffa353e540d10a1e04f25620888892",
+    "emulator": {
+      "accelerator": "tcg",
+      "virtual_cpus": 1,
+      "thread_mode": "single",
+      "cpu_model": "max",
+      "memory_mib": 768
+    },
+    "no_host_network_changes": true,
+    "no_product_image_edits": true,
+    "raw_pcap_or_payloads_exported": false
+  },
+  "artifacts": {
+    "services-topology-results.json": {
+      "bytes": 12681,
+      "sha256": "eed735300fcf55dbff4fe0971edff43d65072ee6b8358a718feab5ff88be2c21"
+    },
+    "native-services.log": {
+      "bytes": 9370,
+      "sha256": "8b3e1cd637dffeb0cf110a4496687a62ed3054943d7e64fc16e7d90b10d6fbe3"
+    },
+    "rollback-baseline.txt": {
+      "bytes": 9461,
+      "sha256": "d4ce060c1a23d11a2fcff6c34667b38d20e08628111d0b1b79cbe91d6ae92f14"
+    },
+    "rollback-after.txt": {
+      "bytes": 9550,
+      "sha256": "f92b236873283604961494472582574367cb76e6b9cd3eaa1ad881ad7caac0ef"
+    },
+    "rollback-announce.log": {
+      "bytes": 271,
+      "sha256": "45739af9f500f15bf087dde3df91961895a64873c7d3d88d0c8680fc77cc1bb3"
+    },
+    "packet-headers.json": {
+      "bytes": 91660,
+      "sha256": "faddceed14affc9da0d22dce313bae91a72c8909a23e6faa0c78d81da32b538e"
+    },
+    "snapshot-provenance.json": {
+      "bytes": 1186,
+      "sha256": "ae02285124555ba53bebcadbee56b2ca049df7deb1392791de8e13de6193f145"
+    }
+  },
+  "snapshot_byte_domains": {
+    "baseline": {
+      "raw_guest_and_retrieved_body": {
+        "bytes": 9409,
+        "sha256": "e65f8b1c9a19134bec004a72276d402190d0cc39e7c412feb868f0964123e53f"
+      },
+      "retained_sanitized_file": {
+        "bytes": 9461,
+        "sha256": "d4ce060c1a23d11a2fcff6c34667b38d20e08628111d0b1b79cbe91d6ae92f14"
+      },
+      "transformation": "boot-check.py sanitized: four 16-character CapEff values replaced with 29-character redaction labels; no other byte changes",
+      "length_delta": 52,
+      "raw_body_reconstructed_in_memory_from_private_pcap": true,
+      "no_raw_body_copied_or_printed": true
+    },
+    "after": {
+      "raw_guest_and_retrieved_body": {
+        "bytes": 9498,
+        "sha256": "d1cac482a6ed16e5476d01258e16ad2350465f74262ffc7e59748a8bc9547ab3"
+      },
+      "retained_sanitized_file": {
+        "bytes": 9550,
+        "sha256": "f92b236873283604961494472582574367cb76e6b9cd3eaa1ad881ad7caac0ef"
+      },
+      "transformation": "boot-check.py sanitized: four 16-character CapEff values replaced with 29-character redaction labels; no other byte changes",
+      "length_delta": 52,
+      "raw_body_reconstructed_in_memory_from_private_pcap": true,
+      "no_raw_body_copied_or_printed": true
+    }
+  },
+  "local_before": {
+    "physical_guard": "1",
+    "physical_mac": "52:54:00:12:34:02",
+    "pending_action": "none",
+    "http_127_0_0_1_healthz": "200,exit:0",
+    "http_127_0_0_1_api_status": "401,exit:0",
+    "http_192_168_77_10_healthz": "200,exit:0",
+    "http_192_168_77_10_api_status": "401,exit:0",
+    "udp_127.0.0.1_exit": "0",
+    "udp_192.168.77.10_exit": "0"
+  },
+  "local_after": {
+    "physical_guard": "1",
+    "physical_mac": "52:54:00:12:34:02",
+    "pending_action": "none",
+    "http_127_0_0_1_healthz": "200,exit:0",
+    "http_127_0_0_1_api_status": "401,exit:0",
+    "http_192_168_77_10_healthz": "200,exit:0",
+    "http_192_168_77_10_api_status": "401,exit:0",
+    "udp_127.0.0.1_exit": "0",
+    "udp_192.168.77.10_exit": "0"
+  },
+  "external_before": {
+    "host_epoch": 1795565490.3088439,
+    "https": {
+      "error": "_ssl.c:993: The handshake operation timed out",
+      "elapsed_seconds": 20.017
+    },
+    "dns_tcp": {
+      "error": "timed out",
+      "elapsed_seconds": 5.001
+    },
+    "dns_udp": {
+      "error": "timed out",
+      "elapsed_seconds": 3.004
+    }
+  },
+  "external_after": {
+    "host_epoch": 1795565533.5866628,
+    "https": {
+      "result": {
+        "status": 200,
+        "body": "{\"service\":\"aegis\",\"status\":\"running\",\"version\":\"0.4.0\"}"
+      },
+      "elapsed_seconds": 0.038
+    },
+    "dns_tcp": {
+      "result": [
+        {
+          "address": "198.51.100.42",
+          "ttl": 60
+        }
+      ],
+      "elapsed_seconds": 0.008
+    },
+    "dns_udp": {
+      "error": "timed out",
+      "elapsed_seconds": 3.006
+    }
+  },
+  "firewall_baseline": {
+    "management_ingress_interface": "lan0",
+    "management_tcp_port": 8443,
+    "protected_management_drop_counter": 0,
+    "protected_management_accept_counter": 0,
+    "local_health_requests_arrived_via_loopback": true,
+    "bootstrap_guard_absent": true
+  },
+  "listener_observation_limit": "Pinned diagnostic BusyBox netstat lacks -p, so explicit PID-to-listening-socket enumeration failed. Local HTTPS200/API401, process identities, control socket and live nft policy were observed independently.",
+  "neighbor_experiment": {
+    "applet_path": "/mnt/m04/busybox",
+    "applet_kind": "pinned diagnostic BusyBox, not an injected product change",
+    "applet_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "applet_version": "BusyBox 1.37.0 (Debian 1:1.37.0-6+b9)",
+    "argv": [
+      "arping",
+      "-U",
+      "-c",
+      "2",
+      "-w",
+      "3",
+      "-I",
+      "lan0",
+      "-s",
+      "192.168.77.10",
+      "192.168.77.10"
+    ],
+    "preconditions": [
+      "Physical lan0 has its original MAC and 192.168.77.10/24.",
+      "no bridge/VLAN candidates remain",
+      "network-pending=none",
+      "baseline summary/hash retained before intervention"
+    ],
+    "exit": 0,
+    "observed_frames": 2,
+    "frames": [
+      {
+        "header_event_index": 158,
+        "capture_relative_seconds_from_first_announcement": 0.0,
+        "protocol": "arp",
+        "source_mac": "52:54:00:12:34:02",
+        "destination_mac": "ff:ff:ff:ff:ff:ff",
+        "operation": 1,
+        "sender_mac": "52:54:00:12:34:02",
+        "sender_ip": "192.168.77.10",
+        "target_mac": "ff:ff:ff:ff:ff:ff",
+        "target_ip": "192.168.77.10"
+      },
+      {
+        "header_event_index": 159,
+        "capture_relative_seconds_from_first_announcement": 1.001257,
+        "protocol": "arp",
+        "source_mac": "52:54:00:12:34:02",
+        "destination_mac": "ff:ff:ff:ff:ff:ff",
+        "operation": 1,
+        "sender_mac": "52:54:00:12:34:02",
+        "sender_ip": "192.168.77.10",
+        "target_mac": "ff:ff:ff:ff:ff:ff",
+        "target_ip": "192.168.77.10"
+      }
+    ],
+    "inter_frame_seconds": 1.001257,
+    "guest_whole_second_start_to_end": 1,
+    "note": "Applet reported Sent 2 and Received 0; Ethernet capture establishes both frames were broadcasts.",
+    "reply_required_for_success": false,
+    "observed_replies": 0
+  },
+  "mac_evidence": {
+    "old_bridge_mac": "02:ce:31:7a:00:9a",
+    "restored_physical_mac": "52:54:00:12:34:02",
+    "before_syn_headers": [
+      {
+        "header_event_index": 153,
+        "capture_relative_seconds_from_first_announcement": -13.852487,
+        "protocol": "tcp",
+        "source_mac": "52:55:c0:a8:4d:fe",
+        "destination_mac": "02:ce:31:7a:00:9a",
+        "source_ip": "192.168.77.254",
+        "destination_ip": "192.168.77.10",
+        "source_port": 53916,
+        "destination_port": 53,
+        "tcp_flags": 2
+      },
+      {
+        "header_event_index": 155,
+        "capture_relative_seconds_from_first_announcement": -8.640142,
+        "protocol": "tcp",
+        "source_mac": "52:55:c0:a8:4d:fe",
+        "destination_mac": "02:ce:31:7a:00:9a",
+        "source_ip": "192.168.77.254",
+        "destination_ip": "192.168.77.10",
+        "source_port": 47816,
+        "destination_port": 8443,
+        "tcp_flags": 2
+      },
+      {
+        "header_event_index": 156,
+        "capture_relative_seconds_from_first_announcement": -8.140048,
+        "protocol": "tcp",
+        "source_mac": "52:55:c0:a8:4d:fe",
+        "destination_mac": "02:ce:31:7a:00:9a",
+        "source_ip": "192.168.77.254",
+        "destination_ip": "192.168.77.10",
+        "source_port": 53916,
+        "destination_port": 53,
+        "tcp_flags": 2
+      },
+      {
+        "header_event_index": 157,
+        "capture_relative_seconds_from_first_announcement": -4.140143,
+        "protocol": "tcp",
+        "source_mac": "52:55:c0:a8:4d:fe",
+        "destination_mac": "02:ce:31:7a:00:9a",
+        "source_ip": "192.168.77.254",
+        "destination_ip": "192.168.77.10",
+        "source_port": 36376,
+        "destination_port": 8443,
+        "tcp_flags": 2
+      }
+    ],
+    "after_syn_headers": [
+      {
+        "header_event_index": 160,
+        "capture_relative_seconds_from_first_announcement": 3.859204,
+        "protocol": "tcp",
+        "source_mac": "52:55:c0:a8:4d:fe",
+        "destination_mac": "52:54:00:12:34:02",
+        "source_ip": "192.168.77.254",
+        "destination_ip": "192.168.77.10",
+        "source_port": 53916,
+        "destination_port": 53,
+        "tcp_flags": 2
+      },
+      {
+        "header_event_index": 164,
+        "capture_relative_seconds_from_first_announcement": 7.859907,
+        "protocol": "tcp",
+        "source_mac": "52:55:c0:a8:4d:fe",
+        "destination_mac": "52:54:00:12:34:02",
+        "source_ip": "192.168.77.254",
+        "destination_ip": "192.168.77.10",
+        "source_port": 36376,
+        "destination_port": 8443,
+        "tcp_flags": 2
+      },
+      {
+        "header_event_index": 166,
+        "capture_relative_seconds_from_first_announcement": 9.407805,
+        "protocol": "tcp",
+        "source_mac": "52:55:c0:a8:4d:fe",
+        "destination_mac": "52:54:00:12:34:02",
+        "source_ip": "192.168.77.254",
+        "destination_ip": "192.168.77.10",
+        "source_port": 34138,
+        "destination_port": 8443,
+        "tcp_flags": 2
+      },
+      {
+        "header_event_index": 168,
+        "capture_relative_seconds_from_first_announcement": 9.445939,
+        "protocol": "tcp",
+        "source_mac": "52:55:c0:a8:4d:fe",
+        "destination_mac": "52:54:00:12:34:02",
+        "source_ip": "192.168.77.254",
+        "destination_ip": "192.168.77.10",
+        "source_port": 53928,
+        "destination_port": 53,
+        "tcp_flags": 2
+      }
+    ],
+    "clock_scope": "Packet timestamps have a different absolute clock origin from host/guest report timestamps. Only packet ordering and differences within the capture are used; no cross-clock absolute comparison is asserted."
+  },
+  "host_forwarded_udp": {
+    "qualified": false,
+    "host_socket_result": "timeout before and after announcement",
+    "guest_boundary_after_announcement": {
+      "request_and_reply_dns_id_match": true,
+      "reply_rcode": 0,
+      "reply_answer_count": 1,
+      "request_to_reply_capture_seconds": 0.0034,
+      "request_destination_mac": "52:54:00:12:34:02",
+      "reply_source_mac": "52:54:00:12:34:02"
+    },
+    "conclusion": "A matching NOERROR reply left the guest-facing LAN boundary after the announcement, while the host UDP socket timed out. The final product UDP gate uses the actual LAN bridge peer; host-forwarded UDP remains unqualified."
+  },
+  "isolated_native_suite": {
+    "assertions_passed": 70,
+    "exit": 0,
+    "run_after_diagnostic_intervention": true,
+    "launcher_selected_lease_path_honored": true,
+    "reserved_dhcp_ack_and_file_entry": true,
+    "dynamic_pool_dhcp_ack_and_file_entry": true,
+    "configured_dhcp_options_verified": [
+      "subnet",
+      "router",
+      "DNS",
+      "lease duration: 3600 seconds"
+    ],
+    "dns_checks": [
+      "authoritative localA/AAAA TTL300",
+      "redirected DNS",
+      "WAN denial",
+      "rebind guard rejection",
+      "cache answer after upstream stop"
+    ],
+    "firewall_checks": [
+      "native nft syntax/apply/reapply",
+      "TCP port-range denial with adjacent allowed port",
+      "mangle DSCP counter",
+      "DNS redirect counter",
+      "raw protocol packet counters"
+    ],
+    "vlan_proof": "mismatched37/38 denied; matching37 exchanged tagged ICMP request/reply",
+    "scope": "Eventual specified packet behavior under bounded convergence attempts; no latency, loss, throughput or Suricata/NFQUEUE efficacy qualification.",
+    "probe_attempts": [
+      {
+        "label": "ipv4-forward",
+        "attempt": 1,
+        "elapsed_seconds": 0.04,
+        "exit": 0
+      },
+      {
+        "label": "ipv6-forward",
+        "attempt": 1,
+        "elapsed_seconds": 2.05,
+        "exit": 1
+      },
+      {
+        "label": "ipv6-forward",
+        "attempt": 2,
+        "elapsed_seconds": 0.05,
+        "exit": 0
+      },
+      {
+        "label": "vlan37-38-denial",
+        "attempt": 1,
+        "elapsed_seconds": 2.02,
+        "exit": 1
+      },
+      {
+        "label": "vlan37-matched",
+        "attempt": 1,
+        "elapsed_seconds": 0.02,
+        "exit": 0
+      }
+    ]
+  },
+  "remaining_final_gate": "Apply reviewed product neighbor announcement correction and rerun final unmodified workflow and native matrix without any diagnostic repair."
+}

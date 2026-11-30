@@ -1,0 +1,16 @@
+test_absent_and_gone_processes_are_idempotent_without_signals (__main__.OwnedProcessStop.test_absent_and_gone_processes_are_idempotent_without_signals) ... ok
+test_changed_start_time_prevents_signalling_a_reused_identity (__main__.OwnedProcessStop.test_changed_start_time_prevents_signalling_a_reused_identity) ... ok
+test_cleanup_failure_cannot_exit_successfully (__main__.OwnedProcessStop.test_cleanup_failure_cannot_exit_successfully) ... ok
+test_duplicate_alternate_or_newline_forged_arguments_are_rejected (__main__.OwnedProcessStop.test_duplicate_alternate_or_newline_forged_arguments_are_rejected) ... ok
+test_exact_arguments_do_not_authorize_another_executable (__main__.OwnedProcessStop.test_exact_arguments_do_not_authorize_another_executable) ... ok
+test_exact_executable_and_nul_delimited_arguments_stop_owned_child (__main__.OwnedProcessStop.test_exact_executable_and_nul_delimited_arguments_stop_owned_child) ... ok
+test_malformed_zero_init_and_multiline_pid_files_fail_closed (__main__.OwnedProcessStop.test_malformed_zero_init_and_multiline_pid_files_fail_closed) ... ok
+test_owned_child_can_be_reaped_during_the_stop_wait (__main__.OwnedProcessStop.test_owned_child_can_be_reaped_during_the_stop_wait) ... ok
+test_pidfile_symlink_is_not_followed_or_removed (__main__.OwnedProcessStop.test_pidfile_symlink_is_not_followed_or_removed) ... ok
+test_timeout_preserves_pidfile_and_reports_failure (__main__.OwnedProcessStop.test_timeout_preserves_pidfile_and_reports_failure) ... ok
+test_work_substring_and_prefix_config_or_pidfile_are_not_ownership (__main__.OwnedProcessStop.test_work_substring_and_prefix_config_or_pidfile_are_not_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.275s
+
+OK

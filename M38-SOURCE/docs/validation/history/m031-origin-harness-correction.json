@@ -1,0 +1,9 @@
+{
+  "scope": "Initial development attempt of the protocol harness against the restored 0.3 binary",
+  "failure": "The test client attempted to write after ending a GET stream; the attempt did not complete.",
+  "resolution": "The harness explicitly controls HTTP/2 endStream semantics; the final frozen harness subsequently completed all 57 baseline cases and all three patched-controller/appliance campaigns.",
+  "product_changed_for_this_correction": false,
+  "initial_report": "m031-origin-harness-initial.json",
+  "completed_baseline": "m031-origin-baseline.json",
+  "final_harness_sha256": "484f442a6b03c820a1d939d54d4ac504a9b70dcfefebbf22b681bd69219beb58"
+}

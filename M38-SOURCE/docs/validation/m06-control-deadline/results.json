@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "passed": 9,
+  "failed": 0,
+  "ignored_native": 6,
+  "scope": "Targeted control boundary source tests after extending only typed configuration replies to 600 seconds; ordinary Health remains 2 seconds. DNSSEC fixture compilation is not a native pass.",
+  "command": "cargo test --locked --test control_boundary --test native_dnssec",
+  "log_sha256": "82cc75e7304565edfe2f3c35a557dc7dba1d36bfe05d4db52c92a00170185b38",
+  "source_inputs": [
+    {
+      "path": "src/control.rs",
+      "sha256": "9ceec1d2ed9a0c4b5939c2c56761d0865839802a261a8fe0b320f73706dbc326"
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "sha256": "273e99bfbe85e39d3a19055bcb7db83384a5e35991a070c2a61c6e51ba4cd461"
+    },
+    {
+      "path": "tests/native_dnssec.rs",
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f"
+    }
+  ]
+}

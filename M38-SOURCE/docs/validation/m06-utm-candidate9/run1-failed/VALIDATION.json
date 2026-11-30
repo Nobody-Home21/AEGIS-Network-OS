@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "passed": false,
+  "status": "preserved_native_failure; diagnostic selector correction pending native retry",
+  "scope": "Full proxy/TLS/AV/Redis/Geo/QoS packet selector on exact candidate9",
+  "native_duration_seconds": 134.95,
+  "failure": "Geo proxy-origin output rule missing",
+  "failure_location": "Fixture readback selects a two-family rule comment despite importing only one IPv4 database",
+  "inputs_unchanged": true,
+  "original_guest_readback_available": false,
+  "independent_compiler_proof": "compiler-comment-proof/RESULTS.json",
+  "observed_pass_lines": [
+    "PASS OS-owned /dev/shm tmpfs: root:root1777, rw,nosuid,nodev,noexec",
+    "PASS TLS interception with trusted enterprise origin and inspection CA",
+    "PASS authenticated ICAP metadata rejects local evidence forgery",
+    "PASS Redis versioned metadata hit with mandatory fresh scanning"
+  ],
+  "later_pipeline_assertions_completed": false,
+  "source_before_sha256": "d96423b5a382138bf9d1d211ad4aba2abb8e17a0a0f62103187c53ad1a06a2cf",
+  "fixture_after_sha256": "e82ef51dee1fa17ab08cc2b371342cc7d129970b62350bf2db32ee04d3167b6f",
+  "production_changed": false,
+  "diagnostic_byte_delta": "Exact one-family counter comment; bounded actual output-chain JSON before lookup; packet enforcement assertions retained",
+  "files": {
+    "DIAGNOSTIC-MANIFEST.json": {
+      "bytes": 3094,
+      "sha256": "796a0c99cc7bdffabe174bf00e6e9670d8df9ca8f00ffd0693b9b563e621f7a8"
+    },
+    "IMAGE-MANIFEST.json": {
+      "bytes": 18912,
+      "sha256": "63ea3e7381b50c6dbe0ed6d8b7810a0dffb5fe89fed4301d62a6fdac73adc93c"
+    },
+    "NATIVE-RESULT.json": {
+      "bytes": 3169,
+      "sha256": "a77abb59497e3b8755a1dcac58fbd27c6264eda958ae717623126e2ef04b2207"
+    },
+    "compiler-comment-proof/FAILED-LO-POLICY.json": {
+      "bytes": 340,
+      "sha256": "64873935c9c7f218504e0851a7edabe5165e9ab2ba666a9407f52335d4f90993"
+    },
+    "compiler-comment-proof/RESULTS.json": {
+      "bytes": 919,
+      "sha256": "2ce06b45a598c3c2a4a4bb32a42334a447a6e8f40f0d6887b6befa8ef5cdd582"
+    },
+    "compiler-comment-proof/compile-lan.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiler-comment-proof/compile.stderr": {
+      "bytes": 39,
+      "sha256": "5f523e56cf81b90879021ab324539dcaf8eb155e3e7ff7df7260838220e2541b"
+    },
+    "compiler-comment-proof/compiled-lan.nft": {
+      "bytes": 3673,
+      "sha256": "23ff71c1589dcd8805b61f11c1d90db938b1ab1fefbc4eab4473bd7445580633"
+    },
+    "compiler-comment-proof/import.json": {
+      "bytes": 316,
+      "sha256": "0995692d289f601c1800c50d91aae01081ece6416075ff4f6d71b3d0f0984d87"
+    },
+    "compiler-comment-proof/input.csv": {
+      "bytes": 46,
+      "sha256": "625eae75d3a3bcb07ad6c7ddf0416ec256205ec31ae327ae616cd3675722d370"
+    },
+    "native.guest.log": {
+      "bytes": 8134,
+      "sha256": "8c44f8466f63b52c8b862d9bcb58316315a6b4f4cceb11edd55bad58d658a419"
+    },
+    "native_utm.before.rs": {
+      "bytes": 103683,
+      "sha256": "d96423b5a382138bf9d1d211ad4aba2abb8e17a0a0f62103187c53ad1a06a2cf"
+    },
+    "native_utm.diagnostic-only.diff": {
+      "bytes": 1015,
+      "sha256": "1bfe6575e0c3c795f757fd555cbccfa78004e2e0ddadaaa27287a8e953247b36"
+    }
+  }
+}

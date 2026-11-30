@@ -1,0 +1,340 @@
+{
+  "schema": 2,
+  "recorded_at": "2026-11-25T14:36:19.979361+00:00",
+  "status": "PREPARED_PLAN_NOT_EXECUTED",
+  "current_input_observations": [
+    {
+      "path": "docs/validation/m06-native-media-candidate11/prepare.py",
+      "bytes": 13313,
+      "sha256": "c9b5239443c702c64bd54c396462e0e639aad8d6f6fc0e3d61e0f37fb18a1c02"
+    },
+    {
+      "path": "appliance/validation/build-native-fixture.py",
+      "bytes": 3416,
+      "sha256": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3"
+    },
+    {
+      "path": "appliance/validation/final-native-batch.sh",
+      "bytes": 3575,
+      "sha256": "a7c8e671e02d81a375664da420137355a6e2c77e1597eac44821f8bdb08f420a"
+    },
+    {
+      "path": "appliance/validation/advanced-services-native-selftest.sh",
+      "bytes": 1021,
+      "sha256": "87e1f5d124b58347daefe190b028e60355a7d677014edc51d281f1a4813ba8fd"
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "bytes": 96249,
+      "sha256": "ed7347c26a06381a4955a3d034e4310ec8e959ed187d96109bd4b2150740ab55"
+    },
+    {
+      "path": "tests/advanced_ha_wg.rs",
+      "bytes": 5483,
+      "sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8"
+    },
+    {
+      "path": "tests/native_geo_qos_advanced.rs",
+      "bytes": 41955,
+      "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd"
+    },
+    {
+      "path": "tests/native_geo_management.rs",
+      "bytes": 27478,
+      "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359"
+    },
+    {
+      "path": "tests/native_dnssec.rs",
+      "bytes": 19787,
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f"
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "bytes": 13501,
+      "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274"
+    },
+    {
+      "path": "tests/native_coexistence.rs",
+      "bytes": 49852,
+      "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c"
+    },
+    {
+      "path": "docs/validation/m06-independent-dhcp-services/SERVICE-CONTRACT.json",
+      "bytes": 12174,
+      "sha256": "75fd2a5b950e3704007ca7496f47d37035bab2791918bf423e401666b6c6773a"
+    },
+    {
+      "path": "docs/validation/m06-native-family-service-controls/RESULTS.json",
+      "bytes": 1443,
+      "sha256": "ab80eaa32457c83d64b710f62a328c5bd9743f214e40c5ed19ea65b37baa25f6"
+    },
+    {
+      "path": "docs/validation/m06-coexistence-updater-control/RESULTS.json",
+      "bytes": 762,
+      "sha256": "ee32f9684def4ed825c1a1f9d2acb4dc1073bec6b65484c82b0b6d0724316811"
+    }
+  ],
+  "source_qualification": {
+    "required": "Fresh complete release-profile qualifier after the independent-service/backend/UTM changes and final UI corrections are frozen",
+    "interrupted_source10_run1": "Historical interrupted build only; no final source matrix report exists and it must not be used",
+    "required_guards": [
+      "Complete PASS and failed=0",
+      "Every frozen input unchanged",
+      "Controller and source archive digest readback",
+      "Actual release opt_level=s and debug_assertions=false for each diagnostic",
+      "Preserved exact executable bytes/mode/hash from the successful target matrix",
+      "Final ignored-case names taken from actual harness --list inventories rather than copying historical counts"
+    ],
+    "controller_sha256": null,
+    "ordinary_source_counts": null,
+    "no_historical_pass_inheritance": true
+  },
+  "mapping_helper": {
+    "path": "docs/validation/m06-native-media-candidate11/prepare.py",
+    "execution_status": "NOT_RUN",
+    "action": "Use --source-run pointing to the eventual completed run, an empty private --staging, separate --media-directory, and its exact --expected-controller-sha256. The helper runs only the pure granular exporter and emits ISO builder argv; it never launches a guest.",
+    "preserved_peer_manifests": "Pinned prior manifests are authority only for identical signed diagnostic Kea/BIND closure bytes, never for new product behavior.",
+    "image_output_when_constructed": "/tmp/aegis-engineering06-candidate11"
+  },
+  "batch_cases": [
+    {
+      "group": "control",
+      "target": "control_boundary",
+      "cases": [
+        "readiness_probe_rejects_a_different_live_actuator_pid",
+        "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+        "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+        "socket_substitution_and_oversized_frames_do_not_mutate_state",
+        "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary"
+      ],
+      "entrypoint": "batch.sh \u2192 control.sh",
+      "scope": "Real AF_UNIX peer identity, actuator PID readiness, framing and frontend boundary",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "granular-packets",
+      "target": "native_utm",
+      "cases": [
+        "guest_granular_mark_copy_gate"
+      ],
+      "entrypoint": "batch.sh \u2192 exact ignored selector",
+      "scope": "Real kernel full-width and masked mark-copy packet checks; no full UTM case selected here",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "geo-qos-links",
+      "target": "native_geo_qos_advanced",
+      "cases": [
+        "guest_geo_qos_advanced_packet_gate"
+      ],
+      "entrypoint": "batch.sh \u2192 geo-qos.sh",
+      "scope": "IPv4/IPv6 country enforcement, HTB/FQ-CoDel/IFB, DSCP/ECN/PCP, queue ownership, WireGuard handshake/payload, GRE, VRF, disable/conflict and interrupted-creation recovery",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "geo-management",
+      "target": "native_geo_management",
+      "cases": [
+        "guest_geo_management_preserves_exact_administration_without_acl_bypass"
+      ],
+      "entrypoint": "batch.sh \u2192 geo-management.sh",
+      "scope": "Exact protected management through Geo/raw/DNAT/output policy while unauthorized controls remain denied",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "dnssec",
+      "target": "native_dnssec",
+      "cases": [
+        "guest_dnssec_valid_and_bogus_answers"
+      ],
+      "entrypoint": "batch.sh \u2192 dnssec.sh",
+      "scope": "Valid answer acceptance and bogus-signature rejection with explicit isolated diagnostic trust anchor",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "advanced-full",
+      "target": "native_advanced_services",
+      "cases": [
+        "guest_operational_services_peer_gate"
+      ],
+      "entrypoint": "advanced.sh with no AEGIS_NATIVE_SERVICES_CASE selector",
+      "scope": "Complete ordered NTS, BGP/OSPF, DHCP relay/IPv6/RA/family controls, PD client, HA and durable TLS audit suite",
+      "native_result": "PENDING"
+    }
+  ],
+  "separate_non_ignored_batch_checks": [
+    {
+      "name": "granular-readback",
+      "scope": "Native nft compiler semantic/application/readback, using newly emitted granular exporter output",
+      "result": "PENDING"
+    },
+    {
+      "name": "supplied-country-database",
+      "scope": "Actual CLI import/catalog plus nft check/apply/readback at full supplied CSV capacity",
+      "input_bytes": 13825304,
+      "input_sha256": "4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428",
+      "external_diagnostic_input_only": true,
+      "result": "PENDING"
+    }
+  ],
+  "family_switch_extension": {
+    "target": "native_advanced_services",
+    "new_ignored_case_count": 0,
+    "nested_helper": "test_dhcp_family_switches",
+    "compiler_contract": {
+      "core": "policy::compile_dnsmasq \u2014 DNS/DHCPv4/v4 relay",
+      "ipv6": "policy::compile_dhcpv6 \u2014 port=0 DHCPv6/RA/v6 relay"
+    },
+    "stages": [
+      {
+        "stage": "both_on",
+        "v4": true,
+        "v6": true,
+        "ra": true,
+        "proof": [
+          "Distinct core/IPv6 process identities",
+          "Owned UDP67/UDP547 sockets",
+          "Real DHCPv4 DORA and DHCPv6 IA_NA positives"
+        ]
+      },
+      {
+        "stage": "v4_disabled",
+        "v4": false,
+        "v6": true,
+        "ra": true,
+        "proof": [
+          "No owned/global UDP67",
+          "Bounded transaction-correlated no-offer control",
+          "Real DHCPv6 allocation continues"
+        ]
+      },
+      {
+        "stage": "v6_and_ra_disabled",
+        "v4": true,
+        "v6": false,
+        "ra": false,
+        "proof": [
+          "Real DHCPv4 allocation",
+          "No UDP547",
+          "Bounded DHCPv6 no-reply and solicited-RA absence"
+        ]
+      },
+      {
+        "stage": "dhcpv6_without_ra",
+        "v4": false,
+        "v6": true,
+        "ra": false,
+        "proof": [
+          "Real DHCPv6 allocation",
+          "Bounded solicited-RA absence"
+        ]
+      },
+      {
+        "stage": "ra_only",
+        "v4": false,
+        "v6": false,
+        "ra": true,
+        "proof": [
+          "No owned/global UDP547 and no DNS53/IPv4 DHCP socket in IPv6 process",
+          "Actual RA managed/other flags clear with expected autonomous prefix",
+          "Bounded DHCPv6 no-reply control"
+        ]
+      },
+      {
+        "stage": "all_disabled",
+        "v4": false,
+        "v6": false,
+        "ra": false,
+        "proof": [
+          "No core/IPv6 process required",
+          "No UDP67/UDP547",
+          "Bounded solicited-RA absence",
+          "Retained pools/reservations/IPv6 settings compare equal"
+        ]
+      },
+      {
+        "stage": "re_enabled",
+        "v4": true,
+        "v6": true,
+        "ra": true,
+        "proof": [
+          "Original IPv4 pool/prefix real allocations resume",
+          "Actual stateful RA resumes",
+          "Retained settings compare equal"
+        ]
+      }
+    ],
+    "unchanged_existing_protocol_assertions": [
+      "Relay DORA transaction/server/router-option identity",
+      "IA_NA address and transaction identity",
+      "Stateful/stateless/SLAAC advertisement flags and expected prefix",
+      "IA_PD client delegated downstream /64, persisted lease identity and restart reacquisition"
+    ],
+    "required_full_marker_fields": [
+      "independent_family_switches=1",
+      "ra_only_no_udp547=1"
+    ],
+    "selector_limit": "dhcp.sh is useful for a separately labelled diagnostic failure; full-suite PASS requires the default complete sequence and all markers.",
+    "scope_limit": "Generated configs are launched as fixture-owned processes in private namespaces. This alone does not prove final S40 UID/argv startup, API status, reboot persistence or uninterrupted peer-family traffic. Those remain a separately bound product startup/core lifecycle obligation."
+  },
+  "ha_wireguard_coverage": {
+    "source_target": "advanced_ha_wg",
+    "ordinary_cases": [
+      "ha_sync_selects_managed_wireguard_with_exact_peer_scope_and_ordered_daemons",
+      "ha_sync_rejects_missing_disabled_unassigned_or_uncovered_wireguard",
+      "ha_sync_keeps_base_interface_and_ipv4_contracts",
+      "ha_wireguard_exception_does_not_expand_election_or_other_virtual_interfaces"
+    ],
+    "required_source_result": "PENDING complete new matrix; the active scoped run is not substituted",
+    "checks": [
+      "Enabled managed WireGuard interface only",
+      "Assigned IPv4 sync-local",
+      "Peer allowed-prefix coverage",
+      "Base-interface path retained",
+      "Election and unrelated virtual-interface rules unchanged",
+      "Topology commands before conntrackd, conntrackd before Keepalived"
+    ],
+    "separate_native_controls": [
+      "WireGuard handshake/payload in native_geo_qos_advanced",
+      "VRRP promotion and FTFW kernel commit over existing base-interface transport in native_advanced_services"
+    ],
+    "combined_wireguard_ha_native_result": "NOT_IMPLEMENTED_IN_CURRENT_FIXTURE",
+    "limits": [
+      "The two independent native controls plus source validation are not a combined encrypted HA synchronization/failover proof.",
+      "No split-brain fencing, uninterrupted connection continuity or application-state replication is claimed."
+    ]
+  },
+  "other_owner_mapping": {
+    "owner": "proxy_tls_review",
+    "fresh_targets": [
+      "native_utm",
+      "native_ssh",
+      "native_coexistence"
+    ],
+    "coexistence_change": "Explicit automatic_updates=true retains the original five-service positive assertion; source change is bound and requires a fresh linked ELF.",
+    "all_cases_pending_new_image": true,
+    "complete_signed_cvd_required": true
+  },
+  "image_construction_delta": {
+    "old_prepared_wrapper": "Previously allowed only /usr/bin/aegis and is still unexecuted",
+    "required_refresh": "OS owner will permit only the freshly verified controller plus exact S40aegis service delta, preserving complete old/new root inventory and every other byte/metadata constraint.",
+    "S40_source": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+    "image11_native_results_inherited": false
+  },
+  "sequence": [
+    "Owners settle scoped diagnostics and root applies reviewed UI patch; no competing Cargo",
+    "Root freezes full current inventory and runs complete release-profile source qualification plus fresh DOM/Python gates",
+    "After complete source PASS, prepare fresh mappings and obtain resource handoff",
+    "Build batch and Advanced media from final preserved release ELFs with exact controller hash and read back all ISO members",
+    "OS constructs matching image with narrowly bound controller/S40 root delta",
+    "Run one guest at a time with exact image/root/kernel/controller/media hashes; preserve every original failed/interrupted result",
+    "Map actual named test results into a new image11 ledger; preparation/export does not count as native enforcement, and old image10 outcomes stay historical"
+  ],
+  "execution": {
+    "cargo_started": false,
+    "exporter_started": false,
+    "iso_builder_started": false,
+    "guest_started": false,
+    "production_or_fixture_files_changed": false
+  }
+}

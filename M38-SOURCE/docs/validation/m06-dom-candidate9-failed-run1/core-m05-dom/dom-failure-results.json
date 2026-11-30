@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "Routes page distinguishes lab intent from actual kernel observations",
+      "result": "PASS"
+    },
+    {
+      "name": "Neighbors page does not invent host observations",
+      "result": "PASS"
+    },
+    {
+      "name": "Static route form persists a typed stable-interface route",
+      "result": "PASS"
+    },
+    {
+      "name": "Route disable uses the guarded network transaction",
+      "result": "PASS"
+    }
+  ],
+  "errors": []
+}

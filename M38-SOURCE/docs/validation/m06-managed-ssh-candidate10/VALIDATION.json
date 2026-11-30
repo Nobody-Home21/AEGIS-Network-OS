@@ -1,0 +1,65 @@
+{
+  "kind": "aegis-native-managed-ssh-qualification",
+  "recorded_at": "2026-11-25T12:22:35.562456+00:00",
+  "status": "PASS",
+  "native_case": "guest_managed_ssh_authentication_scope_and_restore",
+  "native_duration_seconds": 100.18,
+  "scope": "Actual managed compiler/lifecycle and native SSH authentication, isolation, password rotation, session cleanup and encrypted host-key restoration on a disposable final-image10 guest; not installed-disk or reboot persistence",
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "534827ec005ed0483b908d1619d0ea4d1691b61a7e492b06db7c17abfe716267",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "fixture_sha256": "bf9e20504927da55646f8f963f57d0175e6c1d063f7a981463ac78e6741bb6d1",
+  "inputs_unchanged": true,
+  "controls": [
+    "PASS OS-owned unified cgroup mount, root-private SSH parent and privsep directory",
+    "test guest_managed_ssh_authentication_scope_and_restore ... PASS bootstrap shared password cannot enable managed SSH",
+    "PASS invalid ECDSA point refused before withdrawing the active SSH generation",
+    "PASS authenticated managed SSH: Ed25519 / IPv4",
+    "PASS authenticated managed SSH: RSA-SHA2 3072 / IPv4",
+    "PASS authenticated managed SSH: ECDSA P-256 / IPv4",
+    "PASS authenticated managed SSH: Ed25519 / IPv6",
+    "PASS authenticated managed SSH: positive control after root/wrong-key refusals",
+    "PASS root username and unconfigured key are rejected by native authentication",
+    "PASS native closed forwarding configuration and actual remote TCP-forward refusal",
+    "PASS native internal SFTP version3 and administrator pseudo-terminal",
+    "PASS disable withdraws both listener and detached setsid session",
+    "PASS supported shared-password rotation, native password login and old-password refusal",
+    "PASS authenticated managed SSH: strict pinned host identity after encrypted restore",
+    "PASS encrypted backup restores exact private/public host identity and policy",
+    "PASS inode-bound SSH startup recovery with an incomplete birth receipt",
+    "PASS unrecorded occupied SSH scope refused; exact recorded cleanup retained",
+    "PASS complete managed SSH authentication, scope lifecycle and encrypted-restore gate"
+  ],
+  "files": [
+    {
+      "path": "SOURCE-BINDINGS.json",
+      "bytes": 10197,
+      "sha256": "63bd5e454eaec069785a713f0dfc9fdb670d02ca9e1d472e877143f3bf3b151b"
+    },
+    {
+      "path": "aegis-native10-utm-fixture3.lineage.json",
+      "bytes": 3429,
+      "sha256": "6fb70c0dcf7690fc170b85704af7313dc7ba0cad3c9e30fd321156ae478e7ecc"
+    },
+    {
+      "path": "aegis-native10-utm-fixture3.manifest.json",
+      "bytes": 3092,
+      "sha256": "015cac645b8119a3a20440cdb88d6342ceea6d126a1351c289637ea5bb285eef"
+    },
+    {
+      "path": "managed-ssh-run1.guest.log",
+      "bytes": 2039,
+      "sha256": "4733352cce6dea88c210094b1539df4e70830f97fd38954ccb167bf467011f70"
+    },
+    {
+      "path": "managed-ssh-run1.json",
+      "bytes": 1210,
+      "sha256": "4e6ce83e206f26fbfbfe4121fd50c79462be24e8c86d9e3d8f681668782b603a"
+    },
+    {
+      "path": "managed-ssh-run1.launch.json",
+      "bytes": 1101,
+      "sha256": "94be9c4d1067ba11b1d556b256396a27d031a329fca888c0eb3f2d42c9008ecf"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-11-25T12:26:16.899507+00:00",
+  "command": [
+    "python3",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+    "--tool-root",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+    "--iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "--fixture-iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture4.iso",
+    "--fixture-script",
+    "coexistence.sh",
+    "--memory-mib",
+    "6144",
+    "--timeout",
+    "900",
+    "--output",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/adaptive-coexistence-run2.json"
+  ],
+  "memory_available_kib": 6702080,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "scope": "Corrected diagnostic mount wrapper only; unchanged native adaptive coexistence ELF/controller/signatures; explicit sole OS guest lease after completed TLS and SSH",
+  "previous_transport_creation_attempt": "No session or run files created; absence verified read-only and infrastructure receipt retained; root confirmed no policy rejection before this single resumed launch"
+}

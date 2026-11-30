@@ -1,0 +1,17 @@
+VGA PASS 1: Default untouched ISO boot visibly reaches the VGA login prompt
+VGA PASS 2: VGA framebuffer visibly identifies the shared admin account
+VGA PASS 3: Requested default password is available without a setup interaction
+VGA PASS 4: No serial or boot-menu selection is required
+VGA PASS 5: Console banner reports the DHCP-provided LAN management address
+VGA PASS 6: HTTPS management starts before console login or interface enrollment
+VGA PASS 7: Served bootstrap certificate is an explicit non-CA end entity
+VGA PASS 8: Served bootstrap certificate explicitly permits TLS server authentication
+VGA PASS 9: Bootstrap key usage permits TLS without certificate-signing authority
+VGA PASS 10: Embedded web UI is available by default
+VGA PASS 11: Unauthenticated management API remains protected
+VGA PASS 12: Administrator bearer token is not disclosed before console authentication
+VGA PASS 13: Default admin/aegis authenticates HTTPS management before console login
+VGA PASS 14: Default-password status is explicit without a forced change gate
+VGA PASS 15: Default web management uses the live appliance controller
+VGA PASS 16: Automatic DHCP LAN and routed startup are active without interface enrollment
+VGA PASS 17: Incorrect local console password is rejected

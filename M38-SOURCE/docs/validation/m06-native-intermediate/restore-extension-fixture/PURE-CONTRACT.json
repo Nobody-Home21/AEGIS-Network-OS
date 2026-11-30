@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "helper_sha256": "ea61fd62a9a903ee9932eb110b1f56cc414d79e56455cb2e456c823861b50a83",
+  "cases": [
+    {
+      "kind": "exact_controller_geo_import",
+      "family": "ipv4",
+      "data_sha256": "db296ca74acf70211a1ef5efe77216be7504f792855baf65df8a25253a8e8ce6",
+      "bytes": 47,
+      "exit_code": 0,
+      "summary": {
+        "format_version": 1,
+        "sha256": "db296ca74acf70211a1ef5efe77216be7504f792855baf65df8a25253a8e8ce6",
+        "bytes": 47,
+        "family": "ipv4",
+        "row_count": 1,
+        "country_count": 1,
+        "unknown_range_count": 0,
+        "countries": [
+          {
+            "code": "US",
+            "name": "United States",
+            "range_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exact_controller_geo_import",
+      "family": "ipv6",
+      "data_sha256": "0fa0b7134db708b11207d4c805fe9b1c886834b6811bfbf0775746a86657c5b1",
+      "bytes": 103,
+      "exit_code": 0,
+      "summary": {
+        "format_version": 1,
+        "sha256": "0fa0b7134db708b11207d4c805fe9b1c886834b6811bfbf0775746a86657c5b1",
+        "bytes": 103,
+        "family": "ipv6",
+        "row_count": 1,
+        "country_count": 1,
+        "unknown_range_count": 0,
+        "countries": [
+          {
+            "code": "US",
+            "name": "United States",
+            "range_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exact_controller_typed_extension_policy_check",
+      "policy_sha256": "1d5a201f7cda619d749fb30b7778dde5d058f768816d17e0b0a8f3738c4acdc5",
+      "exit_code": 0,
+      "stdout": "PASS: typed policy, firewall and DNS/DHCP validation"
+    }
+  ],
+  "scope": "pure parser/schema validation in a new temporary directory; no host enforcement, network, guest or private appliance-bank writes",
+  "private_material_saved": false
+}

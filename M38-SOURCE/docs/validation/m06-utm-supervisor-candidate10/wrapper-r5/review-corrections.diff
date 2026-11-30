@@ -1,0 +1,43 @@
+--- wrapper.review-candidate.sh
++++ wrapper.after.sh
+@@ -29,7 +29,10 @@
+     [ -f "$source" ] && [ ! -L "$source" ] || return 1
+     bytes=$(wc -c <"$source") || return 1
+     [ "$bytes" -le 262144 ] || { printf 'DIAG_JSON_REJECTED kind=%s reason=oversized\n' "$kind"; return 1; }
+-    "$bb" timeout 5 "$bb" awk -v kind="$kind" '
++    # BusyBox awk treats NUL as a string terminator. Normalize it to a forbidden
++    # control byte in the same bounded stream consumed by the parser. The extra
++    # sentinel byte makes growth beyond the limit a refusal, not truncation.
++    "$bb" head -c 262145 "$source" | "$bb" tr '\000' '\001' | "$bb" timeout 5 "$bb" awk -v kind="$kind" '
+     function ws() { while (substr(s,p,1) ~ /^[ \t\r\n]$/) p++ }
+     function string(    c,e,h) {
+         if (substr(s,p++,1) != "\"") { bad=1; return }
+@@ -127,7 +130,7 @@
+         if (kind=="state" && (!state_fields["R.generation"] || !state_fields["R.policy.revision"] || !state_fields["R.frozen"] || !state_fields["R.policy.utm.enabled"] || state_pending=="" || (state_pending=="object" && !state_fields["R.pending_policy.deadline"]))) bad=1
+         if (bad || NR==0) { print "DIAG_JSON_REJECTED malformed_or_ambiguous_input"; exit 2 }
+         printf "%s",projected
+-    }' "$source"
++    }'
+ }
+ 
+ safe_log() {
+@@ -137,7 +140,9 @@
+     # Only native diagnostic/error/time-prefixed records are eligible. PEM
+     # blocks, credential labels, long opaque tokens and control bytes are never
+     # exported. Suppression is explicit; these are filtered observations.
+-    "$bb" tail -c 4096 "$source" | "$bb" awk '
++    # Preserve a NUL as a control byte that awk can see, rather than allowing
++    # BusyBox to truncate the record before a later sensitive label.
++    "$bb" tail -c 4096 "$source" | "$bb" tr '\000' '\001' | "$bb" awk '
+         function opaque(text,    i,run) {
+             run=0
+             for (i=1; i<=length(text); i++) {
+@@ -151,7 +156,7 @@
+         pem { suppressed++; next }
+         {
+             line=$0; gsub(/\t/," ",line); lower=tolower(line)
+-            if (length(line)>512 || line ~ /[[:cntrl:]]/ || lower ~ /(password|passphrase|authorization|bearer|token|secret|private.key)/ || opaque(line)) { suppressed++; next }
++            if (length(line)>512 || line ~ /[[:cntrl:]]/ || lower ~ /(password|passphrase|authorization|bearer|token|secret|private.?key)/ || opaque(line)) { suppressed++; next }
+             if (line ~ /^(Error:|Caused by:|WARNING:|ERROR:|FATAL:|thread |note:|Owned |AEGIS |[A-Z][a-z][a-z] [A-Z][a-z][a-z] |[0-9][0-9][0-9][0-9][-\/]|[0-9]+:[CMSX] |[ ]*\[[ ]*[0-9]+\.[0-9]+\])/) print line
+             else suppressed++
+         }

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scope": "Host-only diagnostic harness contract checks; no final-image workflow execution in this receipt",
+  "passed": true,
+  "checks": {
+    "readiness_contract_tests": 4,
+    "unchanged_resolver_tests": 7,
+    "all_console_core_commands_within_800_byte_bound": true,
+    "console_bytes": {
+      "network": 506,
+      "services": 562,
+      "inspection": 479
+    }
+  },
+  "changes": [
+    "Record explicit configurable guest memory while preserving768MiB legacy default",
+    "Use explicit /usr/sbin/ip in diagnostic namespace/route console commands",
+    "Recognize300s startup followed by separately pinned120s applied deadline; reject renewed/different receipts",
+    "Preserve legacy deadline-from-staging behavior when readiness contract absent"
+  ],
+  "frozen_05_untouched": true,
+  "files": {
+    "appliance/validation/services-topology-check.py": {
+      "bytes": 65527,
+      "sha256": "ce370f97a1b79e2e8c551f99c0c79e17ab55579a3bf0a499eecbc3fa0d3edd09"
+    },
+    "appliance/validation/test-services-readiness.py": {
+      "bytes": 3356,
+      "sha256": "bdcd1daf7c0cbdea5b3982ea30ca70008a7fd03bbd0284e1b25cb22f26b523da"
+    },
+    "appliance/validation/test-services-resolver.py": {
+      "bytes": 8678,
+      "sha256": "5e38dacedb599e89efc6c16a673144ced98afe784149823eb636855917d15408"
+    }
+  }
+}

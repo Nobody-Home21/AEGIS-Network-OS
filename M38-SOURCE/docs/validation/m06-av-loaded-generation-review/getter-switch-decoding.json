@@ -1,0 +1,39 @@
+{
+  "kind": "read-only-static-ELF-decode",
+  "target_executed": false,
+  "library": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libclamav.so.12.0.3",
+    "bytes": 12019952,
+    "sha256": "9794e78edc57480804fafb0c2f83957a099ef84c1a314aa96fc336c896be8a6a"
+  },
+  "entries": [
+    {
+      "table_virtual_address": "0x8d5170",
+      "field": 8,
+      "target_virtual_address": "0x1310b0",
+      "target_bytes": "8b470ce975feffff",
+      "interpretation": "direct unsigned 32-bit read from engine+0x0c"
+    },
+    {
+      "table_virtual_address": "0x8d5170",
+      "field": 9,
+      "target_virtual_address": "0x1310a0",
+      "target_bytes": "8b4710e985feffff",
+      "interpretation": "direct unsigned 32-bit read from engine+0x10"
+    },
+    {
+      "table_virtual_address": "0x8d51fc",
+      "field": 8,
+      "target_virtual_address": "0x1310b0",
+      "target_bytes": "8b470ce975feffff",
+      "interpretation": "direct unsigned 32-bit read from engine+0x0c"
+    },
+    {
+      "table_virtual_address": "0x8d51fc",
+      "field": 9,
+      "target_virtual_address": "0x1310a0",
+      "target_bytes": "8b4710e985feffff",
+      "interpretation": "direct unsigned 32-bit read from engine+0x10"
+    }
+  ]
+}

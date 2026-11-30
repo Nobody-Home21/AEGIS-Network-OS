@@ -1,0 +1,15 @@
+NETWORK PASS 1: Static LAN client reaches web UI with no DHCP server present
+NETWORK PASS 2: Unauthenticated API is protected on fallback LAN
+NETWORK PASS 3: Default admin/aegis web login works from a static LAN client
+NETWORK PASS 4: Untouched default ISO boot visibly reaches local VGA login
+NETWORK PASS 5: Console/API management address matches the acquired or fallback address
+NETWORK PASS 6: Every detected physical NIC is present in management inventory
+NETWORK PASS 7: Default LAN name is assigned automatically
+NETWORK PASS 8: OneNIC usesNIC0 asLAN; multiNIC usesNIC1 asLAN
+NETWORK PASS 9: Default web access is restricted to LAN identity
+NETWORK PASS 10: LAN address-source status is truthful
+NETWORK PASS 11: Effective LAN prefix and address match live configuration
+NETWORK PASS 12: DHCP server is enabled only for fallback/static LAN, never on an upstream-DHCP LAN
+NETWORK PASS 13: SingleNIC management does not enable forwarding
+NETWORK PASS 14: Product VM used serial-disabled BIOS boot without any installation or role-selection input
+{"scenario": "one-fallback", "passed": 14, "failure": null, "iso_sha256": "92f2057a8d097905fae94e03d40456ea457cd9a05b14e2776d33519af9da4985"}

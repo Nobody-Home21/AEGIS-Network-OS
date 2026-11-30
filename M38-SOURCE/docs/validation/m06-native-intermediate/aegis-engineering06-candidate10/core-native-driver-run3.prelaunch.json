@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Core retry after independently scoped external IPv6 EVE matcher and owned diagnostic peer cleanup corrections; no runtime image/controller changes",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+      "bytes": 114470912,
+      "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/bin/aegis",
+      "bytes": 9053272,
+      "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/services-topology-check.py",
+      "bytes": 67464,
+      "sha256": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/core-m05-inspection-selftest.sh",
+      "bytes": 21723,
+      "sha256": "9b263397d1549612cade2e4aab167fadaf4381c0f28a7a6feaa70247a844f8f9"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/product-dns-peer.sh",
+      "bytes": 4395,
+      "sha256": "872d858a62e5ab179fa9ec920ece88d6e7050ed892819582b316b1996dcf2ddf"
+    }
+  ],
+  "memory_mib": 4096,
+  "mem_available_kib": 6706956,
+  "tmp_free_bytes": 2724315136,
+  "workspace_free_bytes": 214421504,
+  "prior_core_runner_completed": true
+}

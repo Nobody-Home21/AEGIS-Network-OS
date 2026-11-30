@@ -1,0 +1,226 @@
+{
+  "binary_sha256": "a5adbb1f6d9773d8a3685daff6ebef505dc2b39b37007f8d9b05440db5db359a",
+  "binary_bytes": 8272208,
+  "checks": [
+    {
+      "name": "Dashboard presents telemetry and labels the lab host",
+      "result": "PASS"
+    },
+    {
+      "name": "Login recovers from a transient network status lock",
+      "result": "PASS"
+    },
+    {
+      "name": "overview page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "network page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "vlans page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "bridges page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "addresses page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "dhcp_clients page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "dns page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "dhcp page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "leases page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "firewall page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "connections page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "inspection page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "defense page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "detection page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "evidence page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "learning page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "qualification page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "providers page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "installation page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "updates page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "audit page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "management page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "settings page renders",
+      "result": "PASS"
+    },
+    {
+      "name": "Navigation groups Network, Services, Firewall, Defense, and System",
+      "result": "PASS"
+    },
+    {
+      "name": "Sidebar CSS establishes a bounded independent scrolling area",
+      "result": "PASS"
+    },
+    {
+      "name": "Mobile CSS includes an off-canvas menu and explicit open state",
+      "result": "PASS"
+    },
+    {
+      "name": "Closed mobile navigation is inert",
+      "result": "PASS"
+    },
+    {
+      "name": "Mobile menu opens with accessible state and isolated focus area",
+      "result": "PASS"
+    },
+    {
+      "name": "Escape closes mobile navigation and returns focus",
+      "result": "PASS"
+    },
+    {
+      "name": "Desktop resize restores navigation and content access",
+      "result": "PASS"
+    },
+    {
+      "name": "A rejected mutation is not automatically retried",
+      "result": "PASS"
+    },
+    {
+      "name": "VLAN form saves typed topology",
+      "result": "PASS"
+    },
+    {
+      "name": "VLAN addressing reaches effective policy",
+      "result": "PASS"
+    },
+    {
+      "name": "DNS local record reaches service configuration",
+      "result": "PASS"
+    },
+    {
+      "name": "DNS cache, TTL, and upstream form persists settings",
+      "result": "PASS"
+    },
+    {
+      "name": "DHCP pool form configures a server on VLAN",
+      "result": "PASS"
+    },
+    {
+      "name": "DHCP fixed assignment form saves scoped reservation",
+      "result": "PASS"
+    },
+    {
+      "name": "Filter form exposes fifteen protocols plus any",
+      "result": "PASS"
+    },
+    {
+      "name": "Filter form compiles SCTP ports and ranges",
+      "result": "PASS"
+    },
+    {
+      "name": "Connection state selection reaches policy",
+      "result": "PASS"
+    },
+    {
+      "name": "Address list form saves a typed list",
+      "result": "PASS"
+    },
+    {
+      "name": "NAT redirect form reaches compiler",
+      "result": "PASS"
+    },
+    {
+      "name": "Raw form saves a scoped GRE drop rule",
+      "result": "PASS"
+    },
+    {
+      "name": "Mangle form compiles an interface-scoped DSCP rule",
+      "result": "PASS"
+    },
+    {
+      "name": "Service-port form saves an explicitly scoped FTP helper",
+      "result": "PASS"
+    },
+    {
+      "name": "Bridge creation transfers exact LAN addressing and management",
+      "result": "PASS"
+    },
+    {
+      "name": "Unsafe management bridge removal preserves configuration",
+      "result": "PASS"
+    },
+    {
+      "name": "Bridge removal transfers LAN addressing and management back",
+      "result": "PASS"
+    },
+    {
+      "name": "Inspection settings expose queue, interface scope, and bypass behavior",
+      "result": "PASS"
+    },
+    {
+      "name": "Installation UI distinguishes nonpersistent lab observations",
+      "result": "PASS"
+    },
+    {
+      "name": "No JavaScript runtime errors",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "scope": "Real local controller and JS DOM; no host enforcement",
+  "limitations": [
+    "No rendered geometry or pixels",
+    "No real browser CSP execution",
+    "Native dialog methods are shimmed",
+    "One transient network read error and one rejected network write are explicit response fixtures; subsequent operations use the real controller"
+  ]
+}

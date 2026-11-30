@@ -1,0 +1,104 @@
+{
+  "blocking_findings": [],
+  "frozen_source_comparison": {
+    "changed": [],
+    "comparison": "sha256 and byte length of every frozen repository input",
+    "input_count": 343,
+    "manifest": {
+      "bytes": 82075,
+      "path": "/tmp/aegis-source-candidate10-run3/frozen-inputs.json",
+      "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+    }
+  },
+  "independent_inert_execution": {
+    "command": [
+      "python3",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/test-optical-isolation.py"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "failed": 0,
+    "native_guest_started": false,
+    "network_or_host_mount_performed": false,
+    "passed": 18,
+    "tool_output_chunk": "a66544",
+    "unittest_reported_seconds": 0.329
+  },
+  "independently_recomputed_ast": {
+    "all_original_checks_preserved_in_order": true,
+    "all_original_helpers_preserved": true,
+    "original_check_and_assert_nodes": 85,
+    "original_non_main_function_nodes": 34,
+    "transformed_harness_sha256": "648c654b5632bc089b1a48c3009e4c9c7a15ff62becab9819b1eac2d8101438e"
+  },
+  "kind": "independent_external_optical_supplement_review",
+  "observed_at": "2026-11-25T15:32:36.001742+00:00",
+  "result": "PASS_SOURCE_REVIEW_AND_INERT_CONTROLS_NATIVE_PENDING",
+  "reviewed_inputs": [
+    {
+      "bytes": 24168,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/optical-isolation.py",
+      "sha256": "55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986"
+    },
+    {
+      "bytes": 19582,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/run-installer-optical-isolation.py",
+      "sha256": "ded0aa206d7cb5f215749b7d3fce4beb17cbbbd05a53d2a0372117a76f1d1c80"
+    },
+    {
+      "bytes": 17095,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/test-optical-isolation.py",
+      "sha256": "bbdacb21b683c861b87e1921609c516a6249e46dc873c0cf667c9f1b37ae3526"
+    },
+    {
+      "bytes": 2333,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/PREPARATION.json",
+      "sha256": "e6499a41a7acfadb2b5921f97bf669c39bf13e2dfae1f11734d41e238cc208e9"
+    },
+    {
+      "bytes": 4715,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/PREPARATION.json",
+      "sha256": "f68752f8c1dbdd09cf82b48cc396d796c2bd3c19c83f9cac20608115cf43aee3"
+    },
+    {
+      "bytes": 2921,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/revision2/active-budget-only.diff",
+      "sha256": "13386b12765ac70ef8a547fa915b7db51c84b9d3fe4639a968901fc9ad193f39"
+    },
+    {
+      "bytes": 86518,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/installer-boot-check.py",
+      "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+    },
+    {
+      "bytes": 31272,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/appliance_status.rs",
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+    },
+    {
+      "bytes": 27406,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e"
+    }
+  ],
+  "schema_version": 1,
+  "scope_limits": [
+    "No image11 construction or native BIOS/UEFI optical run occurred in this review.",
+    "The18 inert methods do not qualify runtime isolation, migration, signed update or Secure Boot.",
+    "The four additional optical boots are separate from the original installer assertions.",
+    "The future installed DHCPv6/RA persistence hook is not part of these reviewed optical-only bytes."
+  ],
+  "source_contract_findings": [
+    "The complete release-profile source validator and exact image11 composition are required before execution, with no source-delta allowance.",
+    "The original state/topology/core/extensions/SSH flags and exact supplied CSV plus pinned0.4 legacy input are mandatory; early-return or abbreviated flags are refused.",
+    "Both mismatch callbacks compare all seven typed release fields and the running immutable root; the persistent state and boot storage must be detached with state_reuse_allowed false.",
+    "Each mismatch exercises one identified, owned, applied and explicitly confirmed RAM-only DNS service transaction and a separate RAM-only password change.",
+    "The exact same ordinary single-link disk inode and every disk byte are compared before and after incompatible optical use.",
+    "Reverse old-media-on-new-disk return uses the unchanged original disk-only credential, topology, Geo/QoS and pinned SSH callback; these checks are referenced without being counted a second time.",
+    "Forward new-media-on-old-disk uses a separate disposable old installation, then verifies its saved password, complete initramfs identity and original service settings after disk-only return.",
+    "The revision2 cumulative2700-second budget charges only active optical helper stages; intervening original installer and0.4 stages retain their existing bounds.",
+    "The helper reports only public identities, outcome booleans and bounded sanitized exception types; the original boot owner terminates each QEMU child and temporary fixture disks remain under its existing cleanup."
+  ]
+}

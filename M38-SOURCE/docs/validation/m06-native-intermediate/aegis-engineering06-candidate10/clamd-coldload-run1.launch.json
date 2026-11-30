@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-11-25T12:34:21.430853+00:00",
+  "command": [
+    "python3",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+    "--tool-root",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+    "--iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "--fixture-iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture4.iso",
+    "--fixture-script",
+    "utm-clamd-coldload.sh",
+    "--memory-mib",
+    "6144",
+    "--timeout",
+    "600",
+    "--output",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/clamd-coldload-run1.json"
+  ],
+  "memory_available_kib": 6717068,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "scope": "Separate named complete signed-database cold-load/profile case on exact final image10; unchanged native UTM ELF and CVDs; root checkpoint11 guest hold explicitly released"
+}

@@ -1,0 +1,205 @@
+{
+  "created_utc": "2026-11-25T14:14:10.275602+00:00",
+  "scope": "Read-only service/default/lifecycle audit before independent DHCP correction. No guest, live service inspection, compiler or source mutation during audit. Current source10 run1 was interrupted without a final verdict; historical image10 evidence remains scoped to original bytes.",
+  "source_inputs": [
+    {
+      "path": "src/policy.rs",
+      "bytes": 98153,
+      "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/services.rs",
+      "bytes": 22127,
+      "sha256": "367c45fcc33dc2121de7511e85ad8dc0bd927e7b2cce3e3aa6dd6132f3422054",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/advanced.rs",
+      "bytes": 178124,
+      "sha256": "dd2394bdd64b0c93207a9f3516d8bb7e15e3f0629fa7be2050679fcb0e2bdd09",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/extensions.rs",
+      "bytes": 28549,
+      "sha256": "223c1c5a444b6b362e4d9a7ac5944b2d01615423a8b515ac6385cab4dbf9e0ee",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 101756,
+      "sha256": "ccbabf5a58814f16b3761d2e49a56288752183c6dafc5723a043c52947da6505",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/network.rs",
+      "bytes": 113998,
+      "sha256": "ef6102f2c574a19d74dfc42a9b6bc63742dcb6f2a7abb2c41bb87df9adb6c43e",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 54442,
+      "sha256": "4894def2fe0375844b0b598203de68989fb3e62d7a1425c5de720bc5953d30f4",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 27735,
+      "sha256": "483073f5800c69444b3fbeed2eee9cda136a090ae218373491e8df5e873dcd02",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/maintenance.rs",
+      "bytes": 30416,
+      "sha256": "00a9771ba1f5d8f538ecff3ba75c282d028b85d10cc55e15734522495fd4901d",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/adaptive.rs",
+      "bytes": 32156,
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/utm.rs",
+      "bytes": 143779,
+      "sha256": "223993e4ada180192426830b02b1456779b7b7d66971f90f4dd94f8274237775",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/geo.rs",
+      "bytes": 45272,
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b",
+      "mode": "0o644"
+    },
+    {
+      "path": "src/qos.rs",
+      "bytes": 68694,
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234",
+      "mode": "0o644"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 159885,
+      "sha256": "63890c8b1a8614fa4d504c8b8ca8a3813597707334ef1c81b81440598f619ad6",
+      "mode": "0o644"
+    },
+    {
+      "path": "web/security-ui.js",
+      "bytes": 52138,
+      "sha256": "ba749a051996baf0a22b069dba7c7c4cea5c293f7179d00ea83053aab259846f",
+      "mode": "0o644"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "bytes": 26819,
+      "sha256": "faea1295abc5155fbad3ed97aa394bfb20d7b9588992d833590e354132c01511",
+      "mode": "0o755"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "bytes": 6987,
+      "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217",
+      "mode": "0o755"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/post-build.sh",
+      "bytes": 8285,
+      "sha256": "b0018ad8961f8ef947d28f4c8c0e48e348a1f7a8b04f6e370fdc07ab81ebb73d",
+      "mode": "0o755"
+    },
+    {
+      "path": "config/example-policy.json",
+      "bytes": 2263,
+      "sha256": "7255beef97fb2d03c4526bed5f0694e1b61884527451c0035f8a95f82e3f69aa",
+      "mode": "0o644"
+    }
+  ],
+  "historical_evidence": [
+    {
+      "path": "docs/validation/m06-native-case-coverage/advanced-image10/VERIFICATION.json",
+      "bytes": 6223,
+      "sha256": "1df0b2831d3d2c60384858222833405b42efddbba0b97735d6636589ec9a4430"
+    },
+    {
+      "path": "docs/validation/m06-native-case-coverage/advanced-image10/native.guest.log",
+      "bytes": 10127,
+      "sha256": "effcecac720a4c2ca25b28bb946e3df44d4ceb00fb16dc752239712660cac7a1"
+    },
+    {
+      "path": "docs/validation/m06-core-candidate10-retry4/INDEPENDENT-REVIEW.json",
+      "bytes": 2622,
+      "sha256": "4086b3ad27023161d125b176b4c308ec7ea88f937f0d753a6a79b5c4ae234fc9"
+    }
+  ],
+  "native_independent_dhcp_lifecycle_pass": false,
+  "confirmed_findings": [
+    {
+      "id": "DHCP4-NO-RETAINED-SWITCH",
+      "evidence": [
+        "src/policy.rs:Policy.dhcp and DhcpPool",
+        "src/extensions.rs:dnsmasq_required",
+        "src/runtime.rs:configure_services",
+        "web/app.js:dhcpPage/saveServices"
+      ],
+      "finding": "IPv4 server activation is inferred from nonempty effective pools; deleting pools is the only service-wide off operation. Network interface dhcp_server may suppress pools, but configured_pool_address/refresh_saved_pools discard retained customization when this flag is disabled."
+    },
+    {
+      "id": "DHCP-FAMILY-SHARED-PROCESS",
+      "evidence": [
+        "src/policy.rs:compile_dnsmasq",
+        "src/advanced.rs:dnsmasq",
+        "S40aegis:dnsmasq launch/stop"
+      ],
+      "finding": "DNS, DHCPv4, both relay families, stateful/stateless DHCPv6 and RA share one configuration/process/PID/lease file."
+    },
+    {
+      "id": "STATUS-FAMILY-AMBIGUITY",
+      "evidence": [
+        "src/services.rs:status/dnsmasq_process",
+        "src/advanced.rs:compile/status",
+        "web/app.js:serviceState"
+      ],
+      "finding": "One process state is shown for DNS and DHCP; no independent family listener state. Advanced plan.services omits DHCPv6/RA/relays. A DNS-running process cannot prove an enabled DHCP server."
+    },
+    {
+      "id": "RA-ONLY-UDP547",
+      "evidence": [
+        "src/advanced.rs:input_rules",
+        "src/extensions.rs:validate_service_ports"
+      ],
+      "finding": "Every enabled IPv6 LAN, including SLAAC-only, admits/reserves UDP547 though ra-only explicitly excludes DHCP."
+    },
+    {
+      "id": "NO-PD-SERVER",
+      "evidence": [
+        "src/advanced.rs:PrefixDelegation and compile",
+        "native_advanced_services Kea peer diagnostic"
+      ],
+      "finding": "The product is an IA_NA/IA_PD client that assigns delegated /64s to LANs; no downstream-router IA_PD server/prefix-pool API or product daemon exists. Kea is a test peer, not a shipped product server."
+    },
+    {
+      "id": "BASIC-CRASH-HEALTH-GAP",
+      "evidence": [
+        "src/extensions.rs:services_degraded",
+        "src/runtime.rs:reconcile_services",
+        "src/maintenance.rs:services_health"
+      ],
+      "finding": "Lifecycle health checks core dnsmasq process identity, but extension reconciliation omits core DNS/DHCP. A separate v6 service must enter startup, health, stop/rollback and bounded recovery paths."
+    }
+  ],
+  "decisions": {
+    "basic_initial_lan_dns_dhcp4": "Retain configured basic defaults.",
+    "new_optional_templates": "Root owns explicit disabled UI examples; keep legacy serde omission compatibility.",
+    "adaptive": "Passive bounded memory remains core AI enabled under Observe; no default autonomous execution.",
+    "antivirus": "Nested default true under disabled UTM does not start a daemon; report dependency honestly.",
+    "proposed_fields": [
+      "dhcpv4_enabled",
+      "advanced.dhcpv6_enabled",
+      "advanced.router_advertisements_enabled"
+    ],
+    "all_changes_pending_validation": true
+  }
+}

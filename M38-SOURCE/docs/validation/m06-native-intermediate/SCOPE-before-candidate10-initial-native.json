@@ -1,0 +1,207 @@
+{
+  "schema_version": 20,
+  "scope": "Intermediate engineering-image diagnostics. Original failed or interrupted run outcomes are preserved. Passing subcases and independent readback analysis do not convert a failed aggregate gate to a pass.",
+  "image_provenance": "Debian signed-package userland plus source-built Linux 6.12.117; these are not the frozen 0.5 source or engineering inputs and not a fully source-built 0.6 userland.",
+  "observed_passing_subcases": [
+    "Geo IPv4 same-flow denial/reallow, IPv6 and simultaneous dual-family enforcement, uncovered-family unknown controls",
+    "Actual granular nft check and apply; semantic readback with 13 chains, 2 named sets, 34 rules; three UDP masked/full-width mark-copy cases",
+    "NTS-KE certificate validation and authenticated time samples",
+    "Squid native generated configuration preflight after helper closure correction",
+    "ClamAV full signed-database cold start at 94,986 ms; clean/EICAR/encrypted-ZIP verdicts",
+    "Geo administration gate: exact authorized IPv4/IPv6/ND and source/interface restrictions survive raw DROP, NOTRACK, DNAT and granular-output policies",
+    "After independent archive enforcement: full signed ClamAV readiness97,309ms; raw clean/EICAR, benign ZIP independently scanned members, ZIP EICAR, encryptedZIP denial and expansionZIP LimitExceeded",
+    "After constrained FQ-CoDel observation normalization: unchanged QoS reapply, foreign-qdisc refusal, VLAN PCP egress/ingress and bounded TX queue checks pass before advanced-link initialization",
+    "Candidate6 actual local control boundary passes all five root/non-root transport checks; unknown-peer case runs as nobody",
+    "Candidate6 with local kernel4: complete unchanged Geo/QoS/advanced packet gate passes in24.55s, including WireGuard handshake+payload, GRE payload, VRF routing, ownership-safe disable and interrupted native link creation recovery",
+    "Actual supplied13,825,304-byte CSV parsed inside Aegis:284,067rows/245countries; native nft check/apply/readback proves78,062 intervals for123country selection,7,621 for all245, and exact restored-default digest with0blocked intervals",
+    "Candidate6/kernel4 DNSSEC gate completes six checks: valid AD, bogus SERVFAIL without answer, signed NXDOMAIN, validated cache, authoritative reachability and signed-private-answer rebinding protection.",
+    "Candidate7 immutable-root negative gate proves exact ordinary optical root payload was read and hashed, rejects one byte flip with explicit digest-mismatch reason, enters recovery without product init, and preserves all original inputs (five checks).",
+    "Candidate7 real UTM startup verifies protected /dev/shm and all five owned native processes; verified-origin TLS bump delivers scanned clean content, unauthenticated ICAP is rejected, and Redis hits still trigger mandatory fresh scanning.",
+    "Candidate7 advanced peer gate proves NTS-KE authenticated time, bidirectional BGP learned routes with native Established JSON readback, and OSPF route exchange before the later DHCP fixture receive failure.",
+    "Candidate7 DHCP-only services-v9 case passes: real relay DORA, stateful DHCPv6 lease, and SLAAC/stateless RA prefixes/flags. The corrected diagnostic waits for native peer readiness and retransmits bounded requests; original failed v8 aggregate remains unchanged.",
+    "Candidate7 HA-only services-v9 reaches peer master, Aegis backup, FTFW external cache replication and Aegis VIP promotion before failing the separate promotion-to-kernel state assertion. This does not qualify complete HA or flow continuity.",
+    "Candidate7 complete32-check IPv4 IDS/IPS native gate: exact delivered-controller compilation, native nft check/apply, real Suricata7.0.10 NFQUEUE clean/alert/drop and EVE evidence, absent-listener fail-closed/bypass, restored clean traffic and exact-owned cleanup. Production sensor supervision/privilege drop is explicitly outside this isolated fixture scope.",
+    "Candidate7 audit-v13 independently proves strict CA/IP-verified TLS collector data exchange and then delivers the first actual product audit event. Queued delivery after a service-generation change still fails; the aggregate remains failed.",
+    "Intermediate native2 with corrected root ownership completes the unchanged v13 HA selector in10.37s: unicast VRRP backup/promotion, FTFW peer cache replication and automatic promotion-to-kernel conntrack commit. Script-security remains enabled; split-brain/fencing and end-to-end flow continuity are separate gates.",
+    "Native2 services-v14 audit selector completes in71.71s: strict CA/exact-IP TLS data control, actual product event delivery, observed disconnected destination, live native queue count1 retained across service-generation restart, authenticated eventual delivery and source-position continuity."
+  ],
+  "remaining_failures_at_this_checkpoint": [
+    "Final9 strict TLS identity matrix passes all four bumped identities, five origin-name rejection cases and the untrusted-chain rejection. The separate full UTM packet run1 stops at a Geo output-rule readback selector after prior real TLS, Redis and inspection checks; no complete pipeline pass is claimed. The original run1 failure is preserved while the selector is investigated.",
+    "Managed SSH component gate passes. Matching final controller API/supervisor flow, observed WAN-interface counter denial, and BIOS/UEFI disk-only host identity persistence remain separate unrun gates.",
+    "Final matching-controller aggregate, IPv6 native inspection, complete UTM pipeline, live AI/sensor coexistence, product supervisor restart, BIOS/UEFI installed persistence and QA-only signed A/B lifecycle remain pending.",
+    "Candidate9 filtered-bridge application cannot complete because its required bridge utility is absent. The native failure is preserved; candidate10 adds the exact signed ELF through the existing dependency closure, and must pass new exact-image runtime and lifecycle gates."
+  ],
+  "qualification_boundary": "Final 0.6 native aggregate, product restart, installed persistence and signed A/B lifecycle gates remain separate. Frozen 0.5 milestone pass reports are stored in m05-resumed directories.",
+  "resolved_intermediate_failures": [
+    "TC ingress action pipeline now explicitly continues and actual IPv4/IPv6 selected IFB byte deltas pass",
+    "Candidate4 FRR account membership corrected; candidate5b peers exchange BGP/OSPF routes before fixture reaches missing vtysh",
+    "Diagnostic management PATH resolution corrected; unchanged fixture then passes",
+    "Standalone scan guard closes the observed Clam archive-size bypass; full proxy-delivery gate remains separate",
+    "Matching vtysh and conntrack are packaged in candidate6; complete routing/HA peer gate still pending",
+    "Preserved all original ISO bytes; redundant external payload files removed only after direct ISO extraction and exact hash comparison, with per-image restoration receipts",
+    "Local kernel patch installs ownership alias during completed NEWLINK; unchanged full v8 passes. Initial shell oversized-alias negative case failed because iproute2 rejected in userspace before its incorrectly expected RTNETLINK status; corrected fixture labels this boundary explicitly.",
+    "Common immutable init mounts and verifies /dev/shm before native engines; candidate7 real UTM startup passes this boundary and progresses into scanned TLS delivery.",
+    "DNSSEC diagnostic answers now use public address literals without contacting them, and an explicit signed-private-answer case confirms the unchanged product rebinding guard.",
+    "FRR vtysh configuration and dynamically loaded PAM helper closure are packaged; candidate7 reaches and passes native BGP JSON/OSPF routing assertions.",
+    "First SquashFS rejection run observed the correct digest mismatch but its wrapper sampled before the subsequent recovery message. The bounded wrapper now waits for both and the unchanged corruption case passes.",
+    "Inspection run1 stopped in the outer diagnostic wrapper because BusyBox ash selected its built-in ip applet. Run2 uses explicit /usr/sbin/ip for namespace setup/exec/cleanup; observed-default guard and32 traffic assertions are unchanged.",
+    "The exact synthesized-root owner defect is reproduced with an unprivileged mksquashfs control. Explicit root UID/GID0 and0755 now produce correct root/controller ancestry while preserving an unrelated UID65520 data file; native2 real-image readback confirms the correction.",
+    "OpenSSL diagnostic collector null-stdin EOF no longer blocks the initial TLS/audit test. Strict independent TLS/data and first product audit delivery now pass; later durable-queue assertion remains separate.",
+    "Native2 automatic HA retry confirms that root-owned filesystem ancestry resolves Keepalived refusal without weakening script-security or changing the helper sequence. Original candidate7 manual-only failure remains preserved.",
+    "Audit diagnosis now waits for an observed disconnect and proves active stored/queued count rather than finding a raw message in disk-buffer bytes. Original candidate7 later-queue failure remains preserved; unchanged TLS verification and source-position assertions pass on native2.",
+    "PD fixture now waits for non-tentative peer link-local before Kea start, verifies actual owned UDP547 readiness, and keeps the complete passive socket guard alive. Original no-sockets and EBADF failures remain preserved; native2 reaches real server status replies but the delegation gate is still failed.",
+    "PD-v15 explicitly binds the diagnostic local subnet to its listening pwan interface. The unchanged product dhcpcd receives actual IA_PD, downstream /64 RA is observed, the lease is saved and reacquired after service restart in10.43s. Earlier no-socket/no-subnet failures remain preserved; this diskless selector does not establish disk-only persistence.",
+    "TLS run4 lacked peer-certificate metadata because the pinned reqwest CONNECT transport does not expose tls_info. Run5 keeps strict HTTP body verification and adds independent strict OpenSSL CONNECT observation, proving the actual bumped IPv4 copied SAN without relaxing name or chain checks.",
+    "TLS run5 stops at the pinned reqwest bracketed-IPv6 InvalidServerName error before reaching TLS. Run6 replaces only this fixture delivery path with strict native curl; it then exposes a distinct actual Squid IPv6 SNI defect, preserved as a failed gate.",
+    "Only external kernel/bootstrap/root payload copies in three retained intermediate images were compacted, after ordinary-file extraction from each unchanged ISO and exact SHA/size comparison. All original ISOs, manifests, full staging archives and diagnostic outcomes remain; restoration paths are recorded."
+  ],
+  "observed_component_results": [],
+  "native2_pd_result": {
+    "passed": true,
+    "selector": "pd",
+    "full_suite": false,
+    "elapsed_seconds": 10.43,
+    "log_sha256": "84a61e70391a20c7a20d13ca0920e071dbc9bb9edc491dbcf6318f8947d53c5e",
+    "disk_only_persistence_tested": false
+  },
+  "native2_ssh_partial_result": {
+    "receipt": "aegis-engineering06-candidate7-native2/ssh-native-run1.json",
+    "guest_log_sha256": "a167ca220af0821ad20e1672db776e0765dad00184da02ca6dcdac7aded369ac",
+    "passed": false,
+    "subcases": [
+      "bootstrap password enablement refusal",
+      "invalid ECDSA point refusal before withdrawal",
+      "Ed25519 IPv4 authenticated command",
+      "RSA-SHA2 3072 IPv4 authenticated command",
+      "ECDSA P-256 IPv4 authenticated command",
+      "Ed25519 IPv6 authenticated command",
+      "root and wrong-key native authentication refusal",
+      "closed forwarding configuration and actual remote-forward refusal"
+    ],
+    "remaining": "SFTP diagnostic failed before subsequent lifecycle/session/persistence assertions"
+  },
+  "lossless_reconstruction_receipts": [
+    "aegis-engineering06-candidate7-native2/ROOT-STAGING-RESTORATION.json",
+    "aegis-native06-fixtures/ARCHIVED-NATIVE-INPUTS.json",
+    "aegis-native06-fixtures/ARCHIVE-RESTORATION-CHECK.json",
+    "aegis-kernel06/completed-r4/REMAINING-CACHE-ARCHIVE.json",
+    "aegis-engineering06-candidate6-kernel4/PAYLOADS-STORED-IN-ISO.json",
+    "aegis-engineering06-candidate7/PAYLOADS-STORED-IN-ISO.json",
+    "aegis-engineering06-candidate7-native2/PAYLOADS-STORED-IN-ISO.json",
+    "aegis-native06-fixtures/ARCHIVED-DIAGNOSTIC-MEDIA.json",
+    "aegis-native06-fixtures/ARCHIVED-DIAGNOSTIC-MEDIA-attempt1.json",
+    "aegis-native06-engine-fixture/PAYLOADS-STORED-IN-ISO.json",
+    "aegis-squashfs-source-prototype2/PAYLOADS-STORED-IN-ISO.json",
+    "aegis-squashfs-source-prototype3/PAYLOADS-STORED-IN-ISO.json",
+    "aegis-validation-resumed/m06-source-candidate8-run2/ARCHIVED-DIAGNOSTIC-INPUTS.json",
+    "aegis-engineering06-candidate9/ROOT-STAGING-RESTORATION.json",
+    "aegis-engineering06-candidate9/PENDING-MEDIA-RELOCATION.json",
+    "aegis-engineering06-candidate9/UTM-MEDIA-RELOCATION.json",
+    "source-candidate9-run3/REDUNDANT-DIAGNOSTIC-RESTORATION.json"
+  ],
+  "native2_ssh_component_result": {
+    "passed": true,
+    "receipt": "aegis-engineering06-candidate7-native2/ssh-native-run2.json",
+    "guest_log_sha256": "4771dae151bac6fef3a66a326a1c60db61e08f9748caf9211cb42f244d21d2cf",
+    "seconds": 98.73,
+    "scope": "Product library compiler and lifecycle against the packaged OpenSSH/cgroup/PTY substrate in a disposable guest; shipped controller7 API and installed persistence excluded",
+    "observed": [
+      "Ed25519/RSA-SHA2/ECDSA IPv4 and Ed25519 IPv6 authenticated command",
+      "root/wrong-key refusal and positive control",
+      "forwarding refusal",
+      "SFTP v3 and pseudo-terminal",
+      "listener and detached setsid withdrawal on disable",
+      "rotated shared password login and old-password refusal",
+      "encrypted private/public host identity and policy restoration",
+      "incomplete birth receipt recovery",
+      "unrecorded occupied scope refusal and exact cleanup"
+    ],
+    "inputs_unchanged": true
+  },
+  "native2_tls_san2_result": {
+    "passed": false,
+    "receipt": "aegis-engineering06-candidate7-native2/utm-tls-identity-run6.json",
+    "guest_log_sha256": "1067370a29a9de1969d44ecd2d243057e42534450ebdfc5ca2201bfc730a8a57",
+    "observed": [
+      "strict direct secondary IPv4 and IPv6 SAN controls",
+      "actual bumped secondary IPv4 HTTP200",
+      "strict OpenSSL observation of inspection-signed copied SAN",
+      "upstream IPv6 TLS illegal_parameter alert47"
+    ],
+    "final_source_built_engine_correction_runtime_qualified": false
+  },
+  "candidate9_initial_native_results": {
+    "image_sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+    "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+    "strict_tls_identity": {
+      "passed": true,
+      "bumped_identities": 4,
+      "origin_name_rejections": 5,
+      "untrusted_chain_rejected": true,
+      "seconds": 25.14,
+      "receipt": "aegis-engineering06-candidate9/utm-tls-identity-run1.json"
+    },
+    "core_run1": {
+      "passed": false,
+      "outer_checks_passed": 5,
+      "reason": "Diagnostic mount under read-only OS root was rejected; product protection retained"
+    },
+    "core_run2": {
+      "passed": false,
+      "outer_checks_passed": 31,
+      "child_compile_checks_passed": 3,
+      "reason": "Native CLI adds disabled Geo/QoS table resets; old main-table-only expected file differs before traffic checks"
+    },
+    "diagnostic_corrections": {
+      "runtime_mount_path": "/run/m04-media",
+      "focused_regression_methods": 23,
+      "separate_composite_goldens": 7,
+      "all_child_comparisons_and_packet_assertions_retained": true,
+      "native_retry_pending": true
+    },
+    "full_utm_and_other_final_gates": "Separate pending execution; this initial result does not qualify the entire image",
+    "utm_packets_run1": {
+      "passed": false,
+      "seconds": 134.95,
+      "receipt": "aegis-engineering06-candidate9/utm-packets-run1.json",
+      "guest_log_sha256": "8c44f8466f63b52c8b862d9bcb58316315a6b4f4cceb11edd55bad58d658a419",
+      "reason": "Geo proxy-origin output rule missing",
+      "inputs_unchanged": true,
+      "full_pipeline_qualified": false,
+      "separate_cold_load_profile": "Separate exact-image cold profile PASS; does not convert the packet aggregate to a pass"
+    },
+    "clamd_cold_profile": {
+      "passed": true,
+      "seconds": 103.29,
+      "readiness_millis": 99311,
+      "scan_controls_passed": 6,
+      "receipt": "aegis-engineering06-candidate9/clamd-coldload-run1.json",
+      "guest_log_sha256": "1cca7fc6e612d354e4ea1bf4318b56648695160e0ffa67e025a3f009df45311f",
+      "complete_signed_databases": true,
+      "inputs_unchanged": true,
+      "scope": "Separate native scanner/independent archive guard cold-load profile; proxy delivery and product supervisor remain separate gates"
+    },
+    "core_run3": {
+      "passed": false,
+      "outer_checks_passed": 50,
+      "native_services_assertions_passed": 70,
+      "receipt": "aegis-engineering06-candidate9/core-native/engineering-20261125T105048Z-b9b893/services-topology-results.json",
+      "receipt_sha256": "52d19c33d70f496ec292edf8876d211b83ade7a57050b33c2696c35b1b24a25d",
+      "reason": "Signed native bridge utility omitted from engineering root; filtered-bridge application failed and rolled back",
+      "last_network_pending": null,
+      "corrected_image": "Candidate10 under construction with the exact unchanged controller/kernel/Squid; native gates remain pending"
+    }
+  },
+  "candidate9_qa_derivatives": {
+    "constructed_only": true,
+    "private_signing_material_included": false,
+    "must_not_deploy": true,
+    "sequences": [
+      600,
+      601,
+      602
+    ],
+    "composition": "aegis-engineering06-candidate9/qa-derivative-evidence/COMPOSITION.json",
+    "native_update_validation_pending": true
+  }
+}

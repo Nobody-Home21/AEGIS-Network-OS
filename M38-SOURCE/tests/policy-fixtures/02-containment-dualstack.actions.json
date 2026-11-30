@@ -1,0 +1,70 @@
+[
+  {
+    "proposal": {
+      "id": "host4",
+      "policy_revision": 1,
+      "action": "block_host",
+      "target": "192.168.50.101",
+      "duration_seconds": 600,
+      "reason": "Explicit validation fixture; not a live incident",
+      "evidence_ids": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "zone": "lan"
+    },
+    "created_at": 1800000000,
+    "expires_at": 1800000600
+  },
+  {
+    "proposal": {
+      "id": "host6",
+      "policy_revision": 1,
+      "action": "block_host",
+      "target": "fd42:50::101",
+      "duration_seconds": 600,
+      "reason": "Explicit validation fixture; not a live incident",
+      "evidence_ids": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "zone": "lan"
+    },
+    "created_at": 1800000000,
+    "expires_at": 1800000600
+  },
+  {
+    "proposal": {
+      "id": "dest4",
+      "policy_revision": 1,
+      "action": "block_destination",
+      "target": "203.0.113.5",
+      "duration_seconds": 600,
+      "reason": "Explicit validation fixture; not a live incident",
+      "evidence_ids": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "zone": "lan"
+    },
+    "created_at": 1800000000,
+    "expires_at": 1800000600
+  },
+  {
+    "proposal": {
+      "id": "dest6",
+      "policy_revision": 1,
+      "action": "block_destination",
+      "target": "2001:db8::5",
+      "duration_seconds": 600,
+      "reason": "Explicit validation fixture; not a live incident",
+      "evidence_ids": [
+        "fixture-a",
+        "fixture-b"
+      ],
+      "zone": "lan"
+    },
+    "created_at": 1800000000,
+    "expires_at": 1800000600
+  }
+]

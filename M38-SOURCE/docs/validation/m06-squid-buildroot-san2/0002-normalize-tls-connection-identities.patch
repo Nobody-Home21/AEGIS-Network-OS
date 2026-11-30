@@ -1,0 +1,148 @@
+--- a/src/ssl/support.cc
++++ b/src/ssl/support.cc
+@@ -35,6 +35,7 @@
+ #include "ssl/ErrorDetail.h"
+ #include "ssl/gadgets.h"
+ #include "ssl/support.h"
++#include "ssl/TlsIdentity.h"
+ 
+ #include <cerrno>
+ #include <openssl/x509v3.h>
+@@ -298,6 +299,22 @@
+     return false;
+ }
+ 
++/// Check the TLS connection identity without reinterpreting certificate names.
++static bool
++checkTlsServerIdentity(X509 &cert, const SBuf &server)
++{
++    // Preserve SBuf length: an embedded NUL must not select a truncated identity.
++    if (server.length() != strnlen(server.c_str(), 256))
++        return false;
++    const auto identity = Ssl::NormalizeTlsIdentity(server.c_str());
++    if (identity.kind == Ssl::TlsIdentityKind::Invalid)
++        return false;
++    if (identity.kind == Ssl::TlsIdentityKind::Ip)
++        return X509_check_ip_asc(&cert, identity.name.c_str(), 0) == 1;
++    return X509_check_host(&cert, identity.name.c_str(), identity.name.size(),
++                          X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS, nullptr) == 1;
++}
++
+ /// adjusts OpenSSL validation results for each verified certificate in ctx
+ /// OpenSSL "verify_callback function" (\ref OpenSSL_vcb_disambiguation)
+ static int
+@@ -337,20 +354,10 @@
+ 
+         // Check for domain mismatch only if the current certificate is the peer certificate.
+         if (!dont_verify_domain && server && peer_cert.get() == X509_STORE_CTX_get_current_cert(ctx)) {
+-            // XXX: This code does not know where the server name came from. The
+-            // name may be valid but not compatible with requirements assumed or
+-            // enforced by the AnyP::Host::ParseSimpleDomainName() call below.
+-            // TODO: Store AnyP::Host (or equivalent) in ssl_ex_index_server.
+-            if (const auto host = Ssl::ParseAsSimpleDomainNameOrIp(*server)) {
+-                if (Ssl::HasSubjectName(*peer_cert, *host)) {
+-                    debugs(83, 5, "certificate subject matches " << *host);
+-                } else {
+-                    debugs(83, 2, "SQUID_X509_V_ERR_DOMAIN_MISMATCH: Certificate " << *peer_cert << " does not match domainname " << *host);
+-                    ok = 0;
+-                    error_no = SQUID_X509_V_ERR_DOMAIN_MISMATCH;
+-                }
++            if (checkTlsServerIdentity(*peer_cert, *server)) {
++                debugs(83, 5, "certificate subject matches " << *server);
+             } else {
+-                debugs(83, 2, "SQUID_X509_V_ERR_DOMAIN_MISMATCH: Cannot check whether certificate " << *peer_cert << " subject matches malformed domainname " << *server);
++                debugs(83, 2, "SQUID_X509_V_ERR_DOMAIN_MISMATCH: Certificate " << *peer_cert << " does not match TLS identity " << *server);
+                 ok = 0;
+                 error_no = SQUID_X509_V_ERR_DOMAIN_MISMATCH;
+             }
+@@ -1123,14 +1130,14 @@
+ void
+ Ssl::setClientSNI(SSL *ssl, const char *fqdn)
+ {
+-    const Ip::Address test(fqdn);
+-    if (!test.isAnyAddr())
+-        return; // raw IP is inappropriate for SNI
++    const auto identity = Ssl::NormalizeTlsIdentity(fqdn);
++    if (identity.kind != Ssl::TlsIdentityKind::Dns)
++        return; // IP literals (including URI-bracketed IPv6) are never SNI.
+ 
+     //The SSL_CTRL_SET_TLSEXT_HOSTNAME is a openssl macro which indicates
+     // if the TLS servername extension (SNI) is enabled in openssl library.
+ #if defined(SSL_CTRL_SET_TLSEXT_HOSTNAME)
+-    if (!SSL_set_tlsext_host_name(ssl, fqdn)) {
++    if (!SSL_set_tlsext_host_name(ssl, identity.name.c_str())) {
+         const auto ssl_error = ERR_get_error();
+         debugs(83, 3,  "WARNING: unable to set TLS servername extension (SNI): " <<
+                Security::ErrorString(ssl_error) << "\n");
+--- /dev/null
++++ b/src/ssl/TlsIdentity.h
+@@ -0,0 +1,69 @@
++/*
++ * AEGIS local TLS identity boundary helper.
++ * Distributed with the patched Squid source under GPLv2+; see COPYING.
++ */
++#ifndef SQUID_SRC_SSL_TLSIDENTITY_H
++#define SQUID_SRC_SSL_TLSIDENTITY_H
++
++#include <arpa/inet.h>
++#include <netdb.h>
++#include <cstring>
++#include <string>
++
++namespace Ssl {
++enum class TlsIdentityKind { Invalid, Dns, Ip };
++struct TlsIdentity {
++    TlsIdentityKind kind = TlsIdentityKind::Invalid;
++    std::string name;
++};
++
++/// Normalize only TLS connection identities, never certificate CN/SAN contents.
++/// Input is bounded by Squid's URI host storage; numeric classification does no DNS.
++inline TlsIdentity NormalizeTlsIdentity(const char *input)
++{
++    TlsIdentity result;
++    if (!input)
++        return result;
++    const auto length = strnlen(input, 256);
++    if (!length || length == 256)
++        return result;
++    for (size_t i = 0; i < length; ++i) {
++        const auto c = static_cast<unsigned char>(input[i]);
++        if (c <= 0x20 || c == 0x7f)
++            return result;
++    }
++    if (input[0] == '[') {
++        // Unlike Ip::Address::fromHost(), require a closing bracket and no suffix.
++        // INET6_ADDRSTRLEN includes NUL; two URI brackets need one extra byte.
++        if (length < 4 || length > INET6_ADDRSTRLEN + 1 || input[length - 1] != ']')
++            return result;
++        const std::string literal(input + 1, length - 2);
++        struct in6_addr address;
++        if (inet_pton(AF_INET6, literal.c_str(), &address) != 1)
++            return result; // also rejects DNS, IPv4, scoped or nested brackets
++        result.kind = TlsIdentityKind::Ip;
++        result.name = literal;
++        return result;
++    }
++    if (std::strchr(input, '[') || std::strchr(input, ']'))
++        return result;
++
++    // Preserve SAN1's numeric classification, including legacy numeric spellings.
++    // X509_check_ip_asc will reject nonstandard spellings instead of using DNS/CN.
++    struct addrinfo hints = {};
++    hints.ai_flags = AI_NUMERICHOST;
++    struct addrinfo *addresses = nullptr;
++    const auto rc = getaddrinfo(input, nullptr, &hints, &addresses);
++    const bool numeric = rc == 0 && addresses;
++    if (addresses)
++        freeaddrinfo(addresses);
++    if ((rc == 0 && !numeric) || (rc != 0 && rc != EAI_NONAME))
++        return result; // resource/system failures must not downgrade an IP to DNS
++    if (!numeric && std::strchr(input, ':'))
++        return result; // malformed raw IPv6 must not become DNS or SNI
++    result.kind = numeric ? TlsIdentityKind::Ip : TlsIdentityKind::Dns;
++    result.name.assign(input, length);
++    return result;
++}
++} // namespace Ssl
++#endif

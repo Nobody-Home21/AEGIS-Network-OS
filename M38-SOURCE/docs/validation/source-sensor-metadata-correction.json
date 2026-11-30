@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "operation": "public-suricata-support-metadata-correction",
+  "input_initramfs_sha256": "a75bf71cf8f20b16049ebf193d80aa420466a7eec70a7fdbb2c77bd20cfdd5d7",
+  "output_initramfs_sha256": "1bcbdfdb45a8c4d3beea1ea24206853e13c6b85d31df945071f1b4f4ce5b798e",
+  "input_bytes": 47523386,
+  "output_bytes": 47523336,
+  "archive_entries_including_trailer": 2561,
+  "changed_entries": [
+    {
+      "path": "/etc/suricata/classification.config",
+      "before_mode": "0600",
+      "after_mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "content_bytes": 3327,
+      "content_sha256_unchanged": "54c5b94ba7cb7e1371c1c967dd8c3b95960938eaed6cecb8788195c19622cbd6"
+    },
+    {
+      "path": "/etc/suricata/reference.config",
+      "before_mode": "0600",
+      "after_mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "content_bytes": 1701,
+      "content_sha256_unchanged": "5b911ec14b8138eb7c5d6d28d51ab1bf154571a94a420c8860ebd72bb6410772"
+    },
+    {
+      "path": "/etc/suricata/threshold.config",
+      "before_mode": "0600",
+      "after_mode": "0644",
+      "uid": 0,
+      "gid": 0,
+      "content_bytes": 1643,
+      "content_sha256_unchanged": "656416e74a95b83c647fc4e65447b858113494e05c40cd2f141625e3ebdb25a6"
+    }
+  ],
+  "all_entry_content_bytes_unchanged": true,
+  "all_other_entries_byte_identical": true,
+  "unchanged_entries": 2558,
+  "qualification": "Exact-artifact isolated validator and live sensor gates required separately"
+}

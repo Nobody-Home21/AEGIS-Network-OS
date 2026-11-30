@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "release": "0.2.0",
+  "full_source_build_completed": true,
+  "profile": "defense",
+  "buildroot_version": "2026.08.2",
+  "kernel_version": "6.12.117",
+  "source_controller": {
+    "bytes": 5408496,
+    "sha256": "203a067eba4f23d413402c17b626505f6399169268ca64e8e05551f66cdd67ad",
+    "rust_version": "1.97.1",
+    "source_web_inputs_matched_frozen_controller_inventory": 20
+  },
+  "final_artifacts": {
+    "aegis-x86_64.iso": {
+      "bytes": 84133888,
+      "sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58"
+    },
+    "bzImage": {
+      "bytes": 14939136,
+      "sha256": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c"
+    },
+    "rootfs.cpio.gz": {
+      "bytes": 47523336,
+      "sha256": "1bcbdfdb45a8c4d3beea1ea24206853e13c6b85d31df945071f1b4f4ce5b798e"
+    },
+    "kernel.config": {
+      "bytes": 151828,
+      "sha256": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2"
+    },
+    "buildroot.config": {
+      "bytes": 152782,
+      "sha256": "87780439e2bd15d495e2eaee95738aa11db18ab845417fbe956debee56d251bd"
+    },
+    "kernel-configuration-check.json": {
+      "bytes": 4302,
+      "sha256": "6b0445a8ac1d170ad7c63e89a06104c3d34cca1f6c7f31473323eeb9f4111e56"
+    },
+    "profile-correction.json": {
+      "bytes": 926,
+      "sha256": "27e8efee3303c69f5f0cd7ff23f5d26d7101e3c36eeef4b8462a9f0d95653dd3"
+    },
+    "sensor-metadata-correction.json": {
+      "bytes": 1469,
+      "sha256": "16a8d06b4b0911858df4a6cf99a3b1e43a00a8f466c8bcd40243f8ce4be47334"
+    }
+  },
+  "corrected_runtime_status": "PASS: native/logout, isolated detection lifecycle, kernel packet/worker, BIOS/UEFI signed update/encrypted restore and single-NIC no-DHCP fallback",
+  "source_only_corrections_before_build": [
+    "Protected real /var/log replaces the stock world-writable /tmp alias",
+    "nogroup GID65534 alias for shared dnsmasq service",
+    "Removed the actual vendor S35nftables startup owner",
+    "Required VETH, NETFILTER_NETLINK_QUEUE/LOG and IPv4/IPv6 nft FIB selections",
+    "Disabled Suricata native-CPU tuning before clean recompilation",
+    "Restored explicit compact Cargo release profile",
+    "Validated actual kernel configuration before ISO packaging"
+  ],
+  "reviewed_post_build_corrections": {
+    "shared_profile": "source-profile-correction.json",
+    "public_sensor_file_modes": "source-sensor-metadata-correction.json",
+    "unchanged": "Kernel, controller, libraries and other file contents",
+    "source_auxiliary_squashfs": "Pre-correction auxiliary excluded from the corrected runtime distribution"
+  },
+  "required_kernel_controls_passed": 113,
+  "kernel_fragment_differences": 0,
+  "critical_archive_entries_verified": 18,
+  "pre_correction_firmware": {
+    "iso_sha256": "d58de69c304eda27ed2eb907fdefa2ed6965c6df237501934b563b500c413033",
+    "bios_installer_passed": 34,
+    "uefi_installer_passed": 34,
+    "bios_direct_ab_passed": 28,
+    "uefi_direct_ab_passed": 28,
+    "bios_update_restore_passed": 31,
+    "uefi_update_restore_passed": 31,
+    "reports": [
+      "source-installer-bios.json",
+      "source-installer-uefi.json",
+      "source-bootloader-ab-bios.json",
+      "source-bootloader-ab-uefi.json",
+      "source-update-lifecycle-bios.json",
+      "source-update-lifecycle-uefi.json"
+    ]
+  },
+  "corrected_runtime_reports": {
+    "native": {
+      "external_vga_https_checks": 32,
+      "console_boundary_hardening_checks": 94,
+      "native_detection_checks": 27,
+      "kernel_packet_sensor_worker_checks": 52,
+      "failure": null,
+      "report": "final-source-vga-boot-results.json",
+      "guest_log": "final-source-iso-vga-boot.log",
+      "iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58",
+      "actual_sensor_version": "8.0.7",
+      "native_validator_uid": 65533,
+      "native_sensor_uid": 65530,
+      "native_sensor_effective_capabilities_hex": "0000000000801000",
+      "null_device_after_logout": "character device 0666"
+    },
+    "signed_update_and_restore": {
+      "bios": {
+        "report": "final-source-update-lifecycle-bios.json",
+        "passed": 31,
+        "failure": null,
+        "iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58"
+      },
+      "uefi": {
+        "report": "final-source-update-lifecycle-uefi.json",
+        "passed": 31,
+        "failure": null,
+        "iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58"
+      }
+    },
+    "single_nic_no_dhcp_fallback": {
+      "report": "final-source-one-nic-fallback.json",
+      "passed": 14,
+      "failure": null,
+      "iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58"
+    }
+  },
+  "notices": {
+    "accompany_iso": true,
+    "embedded_in_initramfs": false,
+    "collection_report": "source-notice-collection.json",
+    "status": "Collection, source-part readback and corrected notice inventory complete and frozen",
+    "redistribution_review_completed": false,
+    "original_warnings": [
+      "WARNING: the Buildroot source code has not been saved",
+      "WARNING: no hash file for LICENSE"
+    ],
+    "source_materials_manifest": "source-materials-manifest.json",
+    "compact_notice_bundle": "source-notice-bundle.json",
+    "controller_notice_audit": "controller-notice-audit.json",
+    "patch_metadata_restoration": "source-patch-metadata-restoration.json",
+    "controller_locked_packages_indexed": 202,
+    "controller_notice_files_verified": 380,
+    "independent_controller_notice_audit": "202/202 locked packages and 380/380 notice/declaration files verified against frozen vendor package/file checksums and the compact tar; four companion supplements explicitly attributed",
+    "compact_notice_bundle_sha256": "40060338fc5770aa9a509d5f157f4b13d4d25193fc6ae42a5f84ac2b7723b782",
+    "source_materials_stream_sha256": "387972b0b7f3caf0d4cddb8f8ea0dc15486de8da0c3ad4a23fc1af73504c6ffa"
+  },
+  "evidence": [
+    "source-build-manifest.json",
+    "source-buildroot.config",
+    "source-kernel.config",
+    "source-kernel-configuration-check.json",
+    "source-buildroot-packages.json",
+    "source-userland-build-info.json",
+    "source-suricata-build-info.txt",
+    "source-image-critical-files.json"
+  ],
+  "limits": [
+    "Disposable QEMU software emulation; physical hardware and VMware ESXi are not qualified.",
+    "No Secure Boot/verified root, comprehensive power-loss, disk-full, sustained-load, throughput or HA qualification.",
+    "Engineering image sensor/runtime results are not assumed to apply to the independently built source image.",
+    "Test signatures establish pipeline behavior, not production threat coverage or detection accuracy.",
+    "Buildroot source and license collection retains its warnings and is not a blanket compliance certification."
+  ],
+  "measurements": {
+    "vm_memory_mib": 768,
+    "virtual_cpus": 2,
+    "kernel_mem_total_kib": 730280,
+    "fresh_mem_available_kib": 592196,
+    "root_actuator_fresh_rss_kib": 6908,
+    "retained_evidence_records": 288,
+    "retained_state_bytes": 1224565,
+    "retained_state_mem_available_kib": 582024,
+    "retained_aegis_process_rss_kib": [
+      7212,
+      13860
+    ],
+    "retained_rss_note": "Unlabelled process pair in the guest log; do not assign roles from list order.",
+    "suricata_test_sensor_rss_kib": 31820,
+    "sensor_active_mem_available_kib": 555348,
+    "minimum_ram_tested": false,
+    "throughput_benchmark_performed": false,
+    "scope": "Fresh corrected source image, software-emulated QEMU guest and harmless test workload",
+    "source_log": "final-source-iso-vga-boot.log"
+  },
+  "selected_source_package_versions": {
+    "busybox": "1.38.0",
+    "dnsmasq": "2.93",
+    "nftables": "1.1.4",
+    "suricata": "8.0.7",
+    "libopenssl": "3.6.5",
+    "glibc": "2.44-57-g34106fee698c83eb0af71d4d0381e66b399be746",
+    "grub2": "2.14",
+    "util-linux": "2.41.5",
+    "iproute2": "7.1.0",
+    "libcap-ng": "0.9.3",
+    "libnetfilter_queue": "1.0.5",
+    "libnfnetlink": "1.0.2",
+    "libpcap": "1.10.7",
+    "libyaml": "0.2.5",
+    "jansson": "2.15.1",
+    "pcre2": "10.49",
+    "host-gcc-final": "15.3.0",
+    "host-rust-bin": "1.97.1"
+  },
+  "resolved_selected_packages_including_host_and_virtual": 105,
+  "kernel_gate_negative_test": {
+    "report": "source-kernel-guard-negative.json",
+    "expected_refusal_observed": true,
+    "fixture_modified_actual_product": false
+  },
+  "all_final_corrected_reports_use_same_source_iso_sha256": true,
+  "source_build_or_test_blockers_remaining": []
+}

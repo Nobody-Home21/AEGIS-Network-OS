@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "model": "Qwen 2.5 0.5B (Ollama qwen2.5:0.5b)",
+  "model_sha256": "c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+  "ollama_version": "0.6.8",
+  "llamacpp_version": "b12671 / ab789a246",
+  "scope": "Direct actual server diagnostic with the AEGIS schema/system prompt, fresh lab policy, and two synthetic evidence records. This diagnoses parsing separately from the isolated-worker result, and is not a live firewall test.",
+  "observations": [
+    {
+      "provider": "actual-ollama",
+      "server_http_status": 200,
+      "elapsed_seconds": 13.466,
+      "finish_reason": "stop",
+      "done": true,
+      "message_keys": [
+        "role",
+        "content"
+      ],
+      "content": "{\"id\": \"\", \"policy_revision\": 1, \"action\": \"block_host\", \"target\": \"\", \"duration_seconds\": 0, \"reason\": \"Multiple IP addresses reported multiple times to the same internal address.\", \"evidence_ids\": [],\"zone\": \"\"}",
+      "categories": [
+        "unknown_or_empty_evidence_ids",
+        "invalid_target_ip",
+        "nonpositive_duration"
+      ]
+    },
+    {
+      "provider": "actual-llamacpp",
+      "server_http_status": 200,
+      "elapsed_seconds": 10.001,
+      "finish_reason": "stop",
+      "done": true,
+      "message_keys": [
+        "role",
+        "content"
+      ],
+      "content": "{\n  \"id\": \"block_host\",\n  \"policy_revision\": 1,\n  \"action\": \"block_host\",\n  \"target\": \"192.168.50.10\",\n  \"duration_seconds\": 0,\n  \"reason\": \"Detected a SYN scan attempting to connect to 203.0.113.66\",\n  \"evidence_ids\": [\"pilot-diagnostic-0\", \"pilot-diagnostic-1\"],\n  \"zone\": \"lan\"\n}",
+      "categories": [
+        "nonpositive_duration"
+      ]
+    },
+    {
+      "provider": "actual-llamacpp",
+      "transport_checks": {
+        "authenticated_model_listing": 200,
+        "invalid_key_http_status": 401,
+        "untrusted_certificate_rejected": true
+      }
+    }
+  ]
+}

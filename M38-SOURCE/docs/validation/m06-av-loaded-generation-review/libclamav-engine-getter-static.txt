@@ -1,0 +1,160 @@
+
+/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/lib/x86_64-linux-gnu/libclamav.so.12.0.3:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+0000000000130eb0 <cl_engine_get_num@@CLAMAV_PUBLIC>:
+  130eb0:	endbr64
+  130eb4:	sub    $0x18,%rsp
+  130eb8:	test   %rdi,%rdi
+  130ebb:	je     131143 <cl_engine_get_num@@CLAMAV_PUBLIC+0x293>
+  130ec1:	test   %rdx,%rdx
+  130ec4:	je     130ee8 <cl_engine_get_num@@CLAMAV_PUBLIC+0x38>
+  130ec6:	movl   $0x0,(%rdx)
+  130ecc:	cmp    $0x22,%esi
+  130ecf:	ja     130f08 <cl_engine_get_num@@CLAMAV_PUBLIC+0x58>
+  130ed1:	lea    0x7a4298(%rip),%rcx        # 8d5170 <fuzzy_hash_calculate_image@@CLAMAV_PRIVATE+0x6bbbb0>
+  130ed8:	mov    %esi,%esi
+  130eda:	movslq (%rcx,%rsi,4),%rax
+  130ede:	add    %rcx,%rax
+  130ee1:	notrack jmp *%rax
+  130ee4:	nopl   0x0(%rax)
+  130ee8:	cmp    $0x22,%esi
+  130eeb:	ja     131130 <cl_engine_get_num@@CLAMAV_PUBLIC+0x280>
+  130ef1:	lea    0x7a4304(%rip),%rdx        # 8d51fc <fuzzy_hash_calculate_image@@CLAMAV_PRIVATE+0x6bbc3c>
+  130ef8:	mov    %esi,%esi
+  130efa:	movslq (%rdx,%rsi,4),%rax
+  130efe:	add    %rdx,%rax
+  130f01:	notrack jmp *%rax
+  130f04:	nopl   0x0(%rax)
+  130f08:	lea    0x75b3e1(%rip),%rdi        # 88c2f0 <fuzzy_hash_calculate_image@@CLAMAV_PRIVATE+0x672d30>
+  130f0f:	xor    %eax,%eax
+  130f11:	mov    %rdx,0x8(%rsp)
+  130f16:	call   79e50 <cli_errmsg@plt>
+  130f1b:	mov    0x8(%rsp),%rdx
+  130f20:	movl   $0x3,(%rdx)
+  130f26:	mov    $0xffffffffffffffff,%rax
+  130f2d:	add    $0x18,%rsp
+  130f31:	ret
+  130f32:	nopw   0x0(%rax,%rax,1)
+  130f38:	mov    0x4a0(%rdi),%rax
+  130f3f:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130f41:	nopl   0x0(%rax)
+  130f48:	mov    0x498(%rdi),%rax
+  130f4f:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130f51:	nopl   0x0(%rax)
+  130f58:	mov    0x490(%rdi),%rax
+  130f5f:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130f61:	nopl   0x0(%rax)
+  130f68:	mov    0x3c(%rdi),%eax
+  130f6b:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130f6d:	nopl   (%rax)
+  130f70:	mov    0x488(%rdi),%eax
+  130f76:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130f78:	nopl   0x0(%rax,%rax,1)
+  130f80:	mov    0x484(%rdi),%eax
+  130f86:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130f88:	nopl   0x0(%rax,%rax,1)
+  130f90:	mov    0x480(%rdi),%eax
+  130f96:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130f98:	nopl   0x0(%rax,%rax,1)
+  130fa0:	mov    0x438(%rdi),%rax
+  130fa7:	mov    0x24(%rax),%eax
+  130faa:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130fac:	nopl   0x0(%rax)
+  130fb0:	mov    0x30(%rdi),%rax
+  130fb4:	and    $0x1,%eax
+  130fb7:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130fbc:	nopl   0x0(%rax)
+  130fc0:	mov    0x38(%rdi),%eax
+  130fc3:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130fc8:	nopl   0x0(%rax,%rax,1)
+  130fd0:	mov    0x30(%rdi),%rax
+  130fd4:	and    $0x2,%eax
+  130fd7:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130fdc:	nopl   0x0(%rax)
+  130fe0:	mov    0x430(%rdi),%rax
+  130fe7:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130fec:	nopl   0x0(%rax)
+  130ff0:	mov    0x428(%rdi),%rax
+  130ff7:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  130ffc:	nopl   0x0(%rax)
+  131000:	mov    0x420(%rdi),%rax
+  131007:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  13100c:	nopl   0x0(%rax)
+  131010:	mov    0x418(%rdi),%rax
+  131017:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  13101c:	nopl   0x0(%rax)
+  131020:	mov    0x410(%rdi),%rax
+  131027:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  13102c:	nopl   0x0(%rax)
+  131030:	mov    0x408(%rdi),%eax
+  131036:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  13103b:	nopl   0x0(%rax,%rax,1)
+  131040:	mov    0x404(%rdi),%eax
+  131046:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  13104b:	nopl   0x0(%rax,%rax,1)
+  131050:	mov    0x400(%rdi),%eax
+  131056:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  13105b:	nopl   0x0(%rax,%rax,1)
+  131060:	mov    0x28(%rdi),%eax
+  131063:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  131068:	nopl   0x0(%rax,%rax,1)
+  131070:	mov    0x1c(%rdi),%eax
+  131073:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  131078:	nopl   0x0(%rax,%rax,1)
+  131080:	mov    0x18(%rdi),%eax
+  131083:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  131088:	nopl   0x0(%rax,%rax,1)
+  131090:	mov    0x14(%rdi),%eax
+  131093:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  131098:	nopl   0x0(%rax,%rax,1)
+  1310a0:	mov    0x10(%rdi),%eax
+  1310a3:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  1310a8:	nopl   0x0(%rax,%rax,1)
+  1310b0:	mov    0xc(%rdi),%eax
+  1310b3:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  1310b8:	nopl   0x0(%rax,%rax,1)
+  1310c0:	mov    0x8(%rdi),%eax
+  1310c3:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  1310c8:	nopl   0x0(%rax,%rax,1)
+  1310d0:	mov    0x5c(%rdi),%eax
+  1310d3:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  1310d8:	nopl   0x0(%rax,%rax,1)
+  1310e0:	mov    0x58(%rdi),%eax
+  1310e3:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  1310e8:	nopl   0x0(%rax,%rax,1)
+  1310f0:	mov    0x54(%rdi),%eax
+  1310f3:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  1310f8:	nopl   0x0(%rax,%rax,1)
+  131100:	mov    0x50(%rdi),%eax
+  131103:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  131108:	nopl   0x0(%rax,%rax,1)
+  131110:	mov    0x48(%rdi),%rax
+  131114:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  131119:	nopl   0x0(%rax)
+  131120:	mov    0x40(%rdi),%rax
+  131124:	jmp    130f2d <cl_engine_get_num@@CLAMAV_PUBLIC+0x7d>
+  131129:	nopl   0x0(%rax)
+  131130:	lea    0x75b1b9(%rip),%rdi        # 88c2f0 <fuzzy_hash_calculate_image@@CLAMAV_PRIVATE+0x672d30>
+  131137:	xor    %eax,%eax
+  131139:	call   79e50 <cli_errmsg@plt>
+  13113e:	jmp    130f26 <cl_engine_get_num@@CLAMAV_PUBLIC+0x76>
+  131143:	lea    0x75b17e(%rip),%rdi        # 88c2c8 <fuzzy_hash_calculate_image@@CLAMAV_PRIVATE+0x672d08>
+  13114a:	xor    %eax,%eax
+  13114c:	mov    %rdx,0x8(%rsp)
+  131151:	call   79e50 <cli_errmsg@plt>
+  131156:	mov    0x8(%rsp),%rdx
+  13115b:	test   %rdx,%rdx
+  13115e:	je     130f26 <cl_engine_get_num@@CLAMAV_PUBLIC+0x76>
+  131164:	movl   $0x2,(%rdx)
+  13116a:	jmp    130f26 <cl_engine_get_num@@CLAMAV_PUBLIC+0x76>
+
+Disassembly of section .fini:

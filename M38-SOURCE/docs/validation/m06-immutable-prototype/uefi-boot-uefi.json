@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "iso_sha256": "7eb99060d32f4689fe351972abef61c4d15525ceec99ee0d7e3b0735aad4456c",
+    "rootfs_sha256": "e7b352357a8c9ca32fc611288d66b28b4b18627e60d62172ff564f8b7d457545",
+    "harness_sha256": "dba6931638ea71072f21c6e5d5f4da3e8f427fdd5e307b400efdcfd702d3b942",
+    "firmware": "uefi"
+  },
+  "checks": [],
+  "passed": false,
+  "scope": "Authenticated live read-only root; no disk installation or persistence",
+  "serial_device": false,
+  "writable_guest_disk": false,
+  "host_network_changes": false,
+  "failure": "Timed out: immutable-root VGA login",
+  "console_diagnostic": "AEGIS Network OS - local console\n\nConsole and web user: admin\n\nInitial password: [REDACTED CONSOLE CREDENTIAL]\n\nYou can change this shared password with passud or in web Settings.\nWeb console: https:77127.0.0.1:8443\n\nNetwork defaults and settings are applied automatically.\n\n[REDACTED CONSOLE CREDENTIAL] login:\n"
+}

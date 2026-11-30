@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "result": "APPROVED_DIAGNOSTIC_CORRECTION_APPLIED",
+  "source_run1_state": "INTERRUPTED; no complete Rust matrix result",
+  "before_sha256": "981b8ddb2cfdd3cc2e88ed1f25d5f790ed52aa34b664297a011d4630c899410c",
+  "after_sha256": "b90b1f3657a185345fa66afee2934a230cc19dbbe401e0a288363360fab9c942",
+  "proposed_diff_sha256": "bd188d9e600f9807ee055d45b634c3cd567522cc537ea0b155332d1792b597d5",
+  "only_changed_frozen_path": [
+    "tests/security-m06-dom.cjs"
+  ],
+  "other_frozen_inputs_unchanged": 337,
+  "all_production_inputs_unchanged": true,
+  "mutations_and_assertions_unchanged": true,
+  "native_execution": false,
+  "new_dom_run_executed": false,
+  "original_failed_and_proposed_receipts_unchanged": true
+}

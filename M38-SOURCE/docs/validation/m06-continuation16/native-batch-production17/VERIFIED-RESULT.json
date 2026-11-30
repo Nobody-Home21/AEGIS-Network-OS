@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "recorded_at": "2026-11-25T18:48:59.485401+00:00",
+  "fixture_script": "batch.sh",
+  "source_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "image_manifest_sha256": "0efa3a363ea947534d6b6a2cc2821d9cb6d99e6f221216782a9d77eb51afeacf",
+  "appliance_iso_sha256": "d9b36d9bad145d00bb92fbfd66b89f79303a9fa15802b5c57f9708a49cf61056",
+  "diagnostic_iso_sha256": "c0053f7c32c1fc444ce44ce96c5db55eeb885774900e557c9b7fc8d3f578fa37",
+  "guest_root_sha256": "9f85aa07fc5d59f7f3cdf3a5b1ddb39ae2e5796bfe8bd77bcaeff134526e3be5",
+  "guest_kernel": "6.12.117-aegis06.1",
+  "frozen_source_inputs_unchanged": 345,
+  "source_helpers_and_images_unchanged": true,
+  "native_ignored_registrations_passed": 9,
+  "native_registration_names": [
+    "readiness_probe_rejects_a_different_live_actuator_pid",
+    "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+    "socket_substitution_and_oversized_frames_do_not_mutate_state",
+    "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+    "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+    "guest_granular_mark_copy_gate",
+    "guest_geo_qos_advanced_packet_gate",
+    "guest_geo_management_preserves_exact_administration_without_acl_bypass",
+    "guest_dnssec_valid_and_bogus_answers"
+  ],
+  "supplemental_shell_gates": [
+    {
+      "name": "granular native parser/readback/withdrawal",
+      "result": "PASS",
+      "native_chains": 13,
+      "native_sets": 2,
+      "native_rules": 34
+    }
+  ],
+  "components": [
+    {
+      "name": "control",
+      "exit_code": 0,
+      "seconds": 2,
+      "bytes": 1067,
+      "sha256": "5ff54e30bf6d7b2974e5d2c4bdc172dad426552fc9de8acb4a998a8e73c5a15b",
+      "component_log_hash_verified": true,
+      "native_registration_names": [
+        "readiness_probe_rejects_a_different_live_actuator_pid",
+        "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+        "socket_substitution_and_oversized_frames_do_not_mutate_state",
+        "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+        "unknown_unix_peer_is_disconnected_before_parsing_a_request"
+      ],
+      "harness_summaries": [
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 13
+        },
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 13
+        },
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 13
+        },
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 13
+        },
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 13
+        }
+      ]
+    },
+    {
+      "name": "granular",
+      "exit_code": 0,
+      "seconds": 2,
+      "bytes": 2802,
+      "sha256": "164be5a01e90227dcae0497ec9ba1c0378d0836baea717720208ae2d968d3dee",
+      "component_log_hash_verified": true,
+      "native_registration_names": [],
+      "harness_summaries": []
+    },
+    {
+      "name": "granular-packets",
+      "exit_code": 0,
+      "seconds": 2,
+      "bytes": 310,
+      "sha256": "5699a6dea10b707173be63726e38c9d516624d9f9155d66e08f3026769e5af50",
+      "component_log_hash_verified": true,
+      "native_registration_names": [
+        "guest_granular_mark_copy_gate"
+      ],
+      "harness_summaries": [
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 8
+        }
+      ]
+    },
+    {
+      "name": "geo-qos",
+      "exit_code": 0,
+      "seconds": 32,
+      "bytes": 2746,
+      "sha256": "dbb4051d88ffe339013ee045023da63b65746bcd0756f097ff3f8fdb26642b27",
+      "component_log_hash_verified": true,
+      "native_registration_names": [
+        "guest_geo_qos_advanced_packet_gate"
+      ],
+      "harness_summaries": [
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        }
+      ]
+    },
+    {
+      "name": "geo-management",
+      "exit_code": 0,
+      "seconds": 43,
+      "bytes": 1025,
+      "sha256": "9ef917f3394cc12d16c3c8741ce96c1016ae9457829a532863b99650484edef1",
+      "component_log_hash_verified": true,
+      "native_registration_names": [
+        "guest_geo_management_preserves_exact_administration_without_acl_bypass"
+      ],
+      "harness_summaries": [
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        }
+      ]
+    },
+    {
+      "name": "dnssec",
+      "exit_code": 0,
+      "seconds": 5,
+      "bytes": 960,
+      "sha256": "587f665914c8c84329dbdacc95bfeb1ba2e113e19c357b4a652c08230113ff49",
+      "component_log_hash_verified": true,
+      "native_registration_names": [
+        "guest_dnssec_valid_and_bogus_answers"
+      ],
+      "harness_summaries": [
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        }
+      ]
+    }
+  ],
+  "guest_log_sha256": "e886d91d014a74b6144fd35527648774546f1b2ef9432ebde20ddf7a2f64220f",
+  "helper_exit_code": 0,
+  "guest_exit_code": 0,
+  "seconds": 220.297,
+  "guest_completed_and_reaped": true,
+  "lane_released": true,
+  "later_cases_held": [
+    "advanced.sh",
+    "ssh.sh",
+    "current-capacity.sh"
+  ],
+  "hold_reason": "Root requested no further VM launches while the separate UTM supervisor failure is diagnosed",
+  "separate_utm_supervisor_failure_not_overridden": true
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-25T12:08:46.851133+00:00",
+  "result": "NO_PRODUCTION_NORMALIZATION_GAP_FOUND_IN_REVIEWED_PATHS",
+  "scope": "Read-only live-ingestion, persistence and restore source review plus numeric analysis of preserved diagnostic endpoint fields; no build, guest, replay or service action.",
+  "sources": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/telemetry.rs",
+      "bytes": 30206,
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/content_scan.rs",
+      "bytes": 49858,
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/server.rs",
+      "bytes": 51621,
+      "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/runtime.rs",
+      "bytes": 93989,
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/adaptive.rs",
+      "bytes": 32156,
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/policy.rs",
+      "bytes": 98153,
+      "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/backup.rs",
+      "bytes": 88354,
+      "sha256": "6abed6f71ba3598e856c5d7efffeb98aeccb15ec26d6a3f8d61b442c83c80448"
+    }
+  ],
+  "retained05_ingestion_source": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-frozen05/aegis-network-os/src/runtime.rs",
+    "bytes": 72690,
+    "sha256": "b70ef2eaacdfc32b831ab6a3d2404982a003522cce4bcd46468e9897179259c8"
+  },
+  "all46_frozen_production_inputs_unchanged": true,
+  "original_guest_log": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-ingestion-review/original-exported-core-inspection6.log",
+    "bytes": 6048,
+    "sha256": "ad856ef36a20bf419142004fabf4cdc0fb1e8a9a001d22a20ca2650e3efa9d0c"
+  },
+  "redacted_view_transform": {
+    "required": true,
+    "reason": "Console export replaced numeric flow_id with a bracketed redaction marker, so the retained line is not directly parseable JSON.",
+    "exact_match": "\"flow_id\":[REDACTED CONSOLE CREDENTIAL]",
+    "temporary_replacement": "\"flow_id\":null",
+    "occurrences_per_alert": 1,
+    "identity_sid_action_protocol_bytes_changed": false,
+    "original_bytes_modified": false,
+    "original_flow_id_reconstructed": false,
+    "transformed_view_used_only_for": "Numeric endpoint comparison in this read-only review"
+  },
+  "observed_alerts": [
+    {
+      "signature_id": 1000001,
+      "action": "allowed",
+      "src_ip_observed": "fd42:0050:0000:0000:0000:0000:0000:0100",
+      "dest_ip_observed": "fd42:0000:0000:0000:0000:0000:0000:0002",
+      "src_numeric": "fd42:50::100",
+      "dest_numeric": "fd42::2",
+      "protocol": "TCP",
+      "replaced_redacted_flow_id_fields": 1
+    },
+    {
+      "signature_id": 1000002,
+      "action": "blocked",
+      "src_ip_observed": "fd42:0050:0000:0000:0000:0000:0000:0100",
+      "dest_ip_observed": "fd42:0000:0000:0000:0000:0000:0000:0002",
+      "src_numeric": "fd42:50::100",
+      "dest_numeric": "fd42::2",
+      "protocol": "TCP",
+      "replaced_redacted_flow_id_fields": 1
+    }
+  ],
+  "live_paths": [
+    {
+      "sensor": "Suricata",
+      "reader": "telemetry::EveTail / evidence_from_value",
+      "source_behavior": "Validates numeric source/destination and preserves their input spelling in Evidence.",
+      "caller": "server::spawn_background EVE loop",
+      "common_boundary": "Runtime::ingest validates and canonicalizes both address strings before baselines, Memory::observe and evidence persistence."
+    },
+    {
+      "sensor": "ClamAV",
+      "reader": "content_scan::evidence_tail -> adaptive::content_evidence",
+      "source_behavior": "Authenticated ICAP source/origin are first parsed as IpAddr; scan events emit their to_string values. Malware Evidence then passes through the same Runtime::ingest.",
+      "caller": "server::spawn_background content loop",
+      "common_boundary": "Runtime::ingest canonicalizes again before any adaptive observation or persistence."
+    }
+  ],
+  "grouping_and_enforcement": [
+    "local_defense and adaptive::proposals consume the persisted normalized snapshot.",
+    "Cross-sensor block_host grouping uses normalized source and parsed zone membership.",
+    "Semantic observation and feedback receipts use the normalized address strings; differing valid IPv6 spelling cannot alone create a second managed observation identity.",
+    "record_proposal_bound canonicalizes target; policy::validate_proposal parses both observed addresses and target and compares their numeric identities before enforcement."
+  ],
+  "restart_and_restore": {
+    "ordinary_restart": "Runtime::open reads persisted Evidence directly rather than re-normalizing. Managed records were canonicalized before persistence; the retained0.5 implementation already used the same src/dst normalization.",
+    "formal_backup_restore": "stage_restore clears Evidence and active actions and expires proposed/active historical proposal records before the restored bank is written. Fresh observations must enter through the common ingestion boundary.",
+    "adaptive_memory": "Retained pattern host strings are validated as IP addresses but not re-canonicalized during restore. Those host lists are historical metadata; action grouping requires fresh normalized Evidence and pattern verification uses source/kind/signature plus bounded feedback receipts.",
+    "scope_limit": "Direct administrator edits to serialized private state or callers constructing arbitrary helper snapshots are not a managed sensor/restore path and are not represented as re-normalized by Runtime::open."
+  },
+  "qualification_limits": [
+    "This is a source-path review, not a new native IPv6 cross-sensor adaptive-action test.",
+    "The core alert markers prove the stated IDS/IPS diagnostic observations only; the core aggregate remains failed at its external representation-sensitive selector.",
+    "The separate actual adaptive UTM/Geo/QoS/IPS coexistence case remains pending.",
+    "Original frozen591 source checks and all prior failure/pass receipts are unchanged."
+  ]
+}

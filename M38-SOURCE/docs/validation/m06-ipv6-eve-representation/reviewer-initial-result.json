@@ -1,0 +1,7 @@
+{
+  "result": "FAIL",
+  "stage": "review script static check accounting",
+  "reviewer_sha256": "b78a63b4c713799350dfd1212de42bc8ca8cea191ce78de6a0982e75d44ac04c",
+  "reason": "The first review script compared23 unindented check statements with32 runtime assertions. Three additional statements are each executed for three fixtures; the native count is23+3*3=32. The diagnostic source comparison itself was byte-identical outside eve_marker.",
+  "native_or_production_execution": false
+}

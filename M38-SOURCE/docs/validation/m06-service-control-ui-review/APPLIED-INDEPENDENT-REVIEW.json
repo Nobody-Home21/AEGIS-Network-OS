@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "scope": "Read-only verification after root applied the reviewed proposal",
+  "result": "PASS",
+  "applied_source_files": [
+    {
+      "path": "web/app.js",
+      "bytes": 169250,
+      "sha256": "fe796f35bf09e1a6affa4d7f275f3440789f378b474f66d4d8addbefc5a3173d",
+      "matches_reviewed_proposal": true
+    },
+    {
+      "path": "web/security-ui.js",
+      "bytes": 61493,
+      "sha256": "114704a97725ed3f512785d37e01e79d41ee05d2f2fcc08e1762f937e82348be",
+      "matches_reviewed_proposal": true
+    },
+    {
+      "path": "tests/core-m05-dom.cjs",
+      "bytes": 22333,
+      "sha256": "a26e5ecbf632eac91fac9cb911120b5ee9f696dc3e87d8379b58e1686add6b11",
+      "matches_reviewed_proposal": true
+    }
+  ],
+  "proposal_sha256": "995bf43cedbf741dcdae2e1ff1a41ae7a738211874f221cbf83da174144739ac",
+  "no_cargo_or_dom_or_guest_executed": true
+}

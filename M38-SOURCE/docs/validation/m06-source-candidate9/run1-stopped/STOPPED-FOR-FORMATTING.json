@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "result": "STOPPED_BEFORE_QUALIFICATION",
+  "stopped_at": "2026-11-25T10:15:49.533266+00:00",
+  "reason": "Coordinator requested pinned Rust2021 formatting correction in src/utm.rs before the full source matrix; three nonsemantic formatter hunks",
+  "termination_method": "Interrupt of owned exec session96216",
+  "tool_observed_exit_code": 130,
+  "release_build_completed": false,
+  "controller_identity_established": false,
+  "test_matrix_started": false,
+  "tests_counted_as_pass": 0,
+  "frozen_manifest_sha256": "c518b1a72af688371fbf8e0ad84ef0c4498b6ccdcad39fc7e2e66c5d3a18704a",
+  "changed_input_paths_at_stop": [],
+  "release_cargo_lock_observed_free_after_stop": true,
+  "partial_logs": [
+    {
+      "path": "cargo-metadata.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cargo-metadata.stdout.log",
+      "bytes": 13972,
+      "sha256": "b5f8592bbe2bdd3383a719c4290b8529035a992dddebbab6cbe3762e2e8ca10a"
+    },
+    {
+      "path": "cargo-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cargo-version.stdout.log",
+      "bytes": 338,
+      "sha256": "43dfd9b07c0d268f1436e3229aa614fbf3349f3e848cde0b66cf6ade8918f693"
+    },
+    {
+      "path": "release-build.stderr.log",
+      "bytes": 99,
+      "sha256": "dececca4eb65e7bb72ed5c64d7c06a21a5c722381f9c6eb8421b55471e47b595"
+    },
+    {
+      "path": "release-build.stdout.log",
+      "bytes": 179709,
+      "sha256": "f1a5cd79404d642e126469190a26abb92a9f283b05ac16ce09ecc88c42bf3220"
+    },
+    {
+      "path": "rustc-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rustc-version.stdout.log",
+      "bytes": 198,
+      "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+    },
+    {
+      "path": "rustdoc-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rustdoc-version.stdout.log",
+      "bytes": 202,
+      "sha256": "13a2de209fdb1d33ecdd590c9e705ff4e0af5be9d69019cf1de5932468c25042"
+    }
+  ]
+}

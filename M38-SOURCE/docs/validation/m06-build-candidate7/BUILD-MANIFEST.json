@@ -1,0 +1,226 @@
+{
+  "version": "0.6.0",
+  "status": "built",
+  "profile": "release",
+  "toolchain": "Rust/Cargo1.100.0",
+  "inputs": [
+    {
+      "path": "Cargo.toml",
+      "bytes": 1475,
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 50306,
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+    },
+    {
+      "path": "src/adaptive.rs",
+      "bytes": 32156,
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+    },
+    {
+      "path": "src/advanced.rs",
+      "bytes": 145445,
+      "sha256": "e0481d1fd3125cd856758d81accd2478d8a2d9c4e874079aa59e4b4d8dd142b1"
+    },
+    {
+      "path": "src/ai.rs",
+      "bytes": 33948,
+      "sha256": "bdf057046f56a85ffb1ec4701db5b410a9393bf79e4e39c98659a4bd8584eb73"
+    },
+    {
+      "path": "src/appliance_status.rs",
+      "bytes": 31272,
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+    },
+    {
+      "path": "src/archive_inspect.rs",
+      "bytes": 28122,
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+    },
+    {
+      "path": "src/archive_inspect_tests.rs",
+      "bytes": 12238,
+      "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302"
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 23621,
+      "sha256": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16"
+    },
+    {
+      "path": "src/auth.rs",
+      "bytes": 27252,
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+    },
+    {
+      "path": "src/backup.rs",
+      "bytes": 78058,
+      "sha256": "9d611d7b30939e76968c30de4fe55110b95160c988a4e3de57c77fdc47dc5d08"
+    },
+    {
+      "path": "src/bridge_vlan.rs",
+      "bytes": 25204,
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+    },
+    {
+      "path": "src/content_scan.rs",
+      "bytes": 49858,
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+    },
+    {
+      "path": "src/control.rs",
+      "bytes": 29379,
+      "sha256": "9ceec1d2ed9a0c4b5939c2c56761d0865839802a261a8fe0b320f73706dbc326"
+    },
+    {
+      "path": "src/dashboard.rs",
+      "bytes": 10762,
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+    },
+    {
+      "path": "src/detection.rs",
+      "bytes": 47821,
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+    },
+    {
+      "path": "src/extensions.rs",
+      "bytes": 27353,
+      "sha256": "96866f1435c4069539648a2d476e5bb3b7b5f2ac15bc2fb7344ebff9a5eb43f1"
+    },
+    {
+      "path": "src/frontend.rs",
+      "bytes": 9245,
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+    },
+    {
+      "path": "src/geo.rs",
+      "bytes": 45272,
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+    },
+    {
+      "path": "src/granular_firewall.rs",
+      "bytes": 41926,
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 612,
+      "sha256": "40ae35193751b88d5ff6b4e6dd320f5110e8f54dbb1222c78100d68c228d0a80"
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 23338,
+      "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034"
+    },
+    {
+      "path": "src/maintenance.rs",
+      "bytes": 30416,
+      "sha256": "00a9771ba1f5d8f538ecff3ba75c282d028b85d10cc55e15734522495fd4901d"
+    },
+    {
+      "path": "src/network.rs",
+      "bytes": 113998,
+      "sha256": "ef6102f2c574a19d74dfc42a9b6bc63742dcb6f2a7abb2c41bb87df9adb6c43e"
+    },
+    {
+      "path": "src/origin.rs",
+      "bytes": 10904,
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+    },
+    {
+      "path": "src/policy.rs",
+      "bytes": 96962,
+      "sha256": "6e04697f9cec872ad93b1d99ef5f12b77ff01df231d88d89a396cd0429c65c90"
+    },
+    {
+      "path": "src/qos.rs",
+      "bytes": 68694,
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+    },
+    {
+      "path": "src/qualification.rs",
+      "bytes": 53299,
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+    },
+    {
+      "path": "src/routing.rs",
+      "bytes": 40031,
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 89295,
+      "sha256": "f25d0c8867981fad977850273f2b91e3f12add7894e439e50693ee16fb2b509b"
+    },
+    {
+      "path": "src/sensor.rs",
+      "bytes": 21146,
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 50671,
+      "sha256": "2d5dbb09f359c59f231876a5365b690799a20cf893987d776246c91c81772dd8"
+    },
+    {
+      "path": "src/services.rs",
+      "bytes": 22127,
+      "sha256": "367c45fcc33dc2121de7511e85ad8dc0bd927e7b2cce3e3aa6dd6132f3422054"
+    },
+    {
+      "path": "src/storage.rs",
+      "bytes": 6420,
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    {
+      "path": "src/telemetry.rs",
+      "bytes": 30206,
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "path": "src/updates.rs",
+      "bytes": 68327,
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+    },
+    {
+      "path": "src/utm.rs",
+      "bytes": 123656,
+      "sha256": "16609e20bf044ad1441c634b35f5006464e8dbd258de2bf9b16304e357bfc5cf"
+    },
+    {
+      "path": "src/worker.rs",
+      "bytes": 15130,
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641"
+    },
+    {
+      "path": "web/app.css",
+      "bytes": 18717,
+      "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 155794,
+      "sha256": "af392323197c8e22965e264462bb335afb896cbb6203bb4f30fd45d6e9854577"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 8224,
+      "sha256": "d1f8c9767dfca1aaf36c61692d8d6f52474967c40fab8a24a28f04ad17cd5814"
+    },
+    {
+      "path": "web/security-ui.js",
+      "bytes": 48146,
+      "sha256": "1ec76bc50b654c806ba053ea5ebd05f474efea76de0f8b70fb63f24d0f18467e"
+    }
+  ],
+  "inputs_unchanged": true,
+  "binary": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-candidate7/aegis",
+    "bytes": 8470896,
+    "sha256": "35bc5fa918ffa61cb959b6507ccaf53ef4a1e1aa9b2707f7121b18b45b7c5df3",
+    "version_output": "aegis 0.6.0"
+  },
+  "build_log_sha256": "bdffc54490a05a76aaecdb9161175194c07d5bc9e4e7af4b9a00a4b9e980bab5"
+}

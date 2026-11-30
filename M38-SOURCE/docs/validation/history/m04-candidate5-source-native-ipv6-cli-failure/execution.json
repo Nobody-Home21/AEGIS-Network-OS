@@ -1,0 +1,57 @@
+{
+  "candidate": 5,
+  "profile": "source",
+  "invocation": {
+    "arguments": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/appliance/validation/services-topology-check.py",
+      "--tool-root",
+      "/workspace/scratch/5a846f06f2fa/.tools/appliance/debian-root",
+      "--iso",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m04-source-candidate5/aegis-source-x86_64.iso",
+      "--controller",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/target/release/aegis",
+      "--services-probe",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/target/validation/services-probe",
+      "--dns-query-probe",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/target/validation/dns-query-probe",
+      "--output-dir",
+      "/workspace/scratch/5a846f06f2fa/aegis-network-os/.validation/m04-services-candidate5",
+      "--label",
+      "source",
+      "--vcpus",
+      "1"
+    ],
+    "working_directory": "/workspace/scratch/5a846f06f2fa/aegis-network-os"
+  },
+  "runner_sha256": "3dda26b4c4d9cd7cd8bed7f179f925997cb031c038ea7af272ad9b9ae3e90005",
+  "process_result": {
+    "exit_code": 1,
+    "started_at": "2026-11-25T01:53:02.795109+00:00",
+    "finished_at": "2026-11-25T02:00:10.071152+00:00",
+    "elapsed_seconds": 427.275,
+    "stdout_stderr_log_sha256": "57b3ae072e48976d9401e40de8ef36b502fc3cb9291e84117bd8e0b9d17ea4b5"
+  },
+  "report": "services-topology-results.json",
+  "report_sha256": "2912a64e6be1e7aef88be6548e34b19e4ddf1a193056ca32380280f98973c1f1",
+  "inputs": {
+    "iso": "cab86b4ec7a55fd4352dc69c394583e774529d113129b2626a536bd8d9eb5de0",
+    "controller": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+    "harness": "a92fc3f7bde093ce5773c4893728323bd71aabca2cb3ec01376baef2bfbd4841",
+    "vga_helpers": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "console_helpers": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809",
+    "network_helpers": "a134ec1b9e1dedc7871cabc0a041045dacaa9f04972f126e0870d0858b4bc66e",
+    "arp_headers_helper": "c7b567991dd09d8342e6e25f2cba659baa00c4d36e520f752b117e47f503adce",
+    "services_probe_source": "8b022c956571b8308514539c83240338e00ce840f637ae65783c4563f4575ae2",
+    "busybox": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "services-probe": "c94ac4539544d1a44e90998cb1b475c44bfb029de89171cd42358de861be635d",
+    "services-m04-selftest.sh": "cfeae509d3cc1fedbfea0a028c29e3aa01d3edb5a741ed064f958a45132e940a",
+    "dns-query-probe": "09d8d2c9c6e627a55af5aa815caf38160effe37f11c45f19fda8645976543ed6",
+    "product-dns-peer.sh": "c408448679c832931b98098b4f71347ad28a96e7859855db93030ccaa2770d0b",
+    "fixtures/07-services-protocols.json": "2f1074ecc8639d5e9f0cbb766fd9ea068d96f76b5aa948d362565078a9beb21e",
+    "fixtures/07-services-protocols.nft": "81132207e2305cdc7649335f3525fc4bb661820141b5c0919350a8c7b0f8abed",
+    "fixtures/07-services-protocols.dnsmasq.conf": "e4721662b8573be400c75ec73a1349399571c24890e82758e9f43c75724fb3c4",
+    "fixtures/07-services-protocols.actions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "dns_query_probe_source": "ef1fe3c262a140c450604c7f0ccf9ba25589b2ca2c91d99df2adb0250c7a93a9"
+  }
+}

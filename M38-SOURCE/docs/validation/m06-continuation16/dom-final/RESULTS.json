@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "completed_at": "2026-11-25T18:38:54.835258+00:00",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "frozen_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "frozen_inputs_unchanged": 345,
+  "controller_unchanged": true,
+  "node_version": "v24.22.3",
+  "jsdom_version": "31.0.1",
+  "parallel_suites": 4,
+  "suites": [
+    {
+      "suite": "browser-smoke-dom",
+      "result": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at": "2026-11-25T18:38:46.593730+00:00",
+      "finished_at": "2026-11-25T18:38:54.718216+00:00",
+      "seconds": 8.124,
+      "passed_checks": 106,
+      "reported_checks": 106,
+      "scope_counts": {
+        "suite_documented_scope": 106
+      },
+      "javascript_errors": [],
+      "report_failure": null,
+      "successful_report_present": true,
+      "report_binary_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+      "reports": [
+        {
+          "path": "/workspace/scratch/b970c68c70bb/dom17/browser-smoke-dom/reports/dom-results.json",
+          "bytes": 14560,
+          "sha256": "3eb90ae8039396625160fcb799ddac30f7d8ae650a314bd80bdc24c2203761e5",
+          "mode": 420,
+          "mtime_ns": 1795631932636796741,
+          "regular_file": true
+        }
+      ],
+      "stdout": {
+        "path": "/workspace/scratch/b970c68c70bb/dom17/browser-smoke-dom/stdout.log",
+        "bytes": 1459,
+        "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b",
+        "mode": 420,
+        "mtime_ns": 1795631932636796741,
+        "regular_file": true
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b970c68c70bb/dom17/browser-smoke-dom/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420,
+        "mtime_ns": 1795631926593103436,
+        "regular_file": true
+      }
+    },
+    {
+      "suite": "console-m04-dom",
+      "result": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at": "2026-11-25T18:38:46.594947+00:00",
+      "finished_at": "2026-11-25T18:38:51.395557+00:00",
+      "seconds": 4.8,
+      "passed_checks": 53,
+      "reported_checks": 53,
+      "scope_counts": {
+        "suite_documented_scope": 53
+      },
+      "javascript_errors": [],
+      "report_failure": null,
+      "successful_report_present": true,
+      "report_binary_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+      "reports": [
+        {
+          "path": "/workspace/scratch/b970c68c70bb/dom17/console-m04-dom/reports/dom-results.json",
+          "bytes": 5325,
+          "sha256": "c629210ab6a88af3c33dc6ca339204de1004e9ee53cac7f46107d44f08cd317f",
+          "mode": 420,
+          "mtime_ns": 1795631931253078776,
+          "regular_file": true
+        }
+      ],
+      "stdout": {
+        "path": "/workspace/scratch/b970c68c70bb/dom17/console-m04-dom/stdout.log",
+        "bytes": 113,
+        "sha256": "97d3351ea779335d9756d351c5a17a93a3ee8538466fec33c06c0d73823d6b99",
+        "mode": 420,
+        "mtime_ns": 1795631931254630043,
+        "regular_file": true
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b970c68c70bb/dom17/console-m04-dom/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420,
+        "mtime_ns": 1795631926595177563,
+        "regular_file": true
+      }
+    },
+    {
+      "suite": "core-m05-dom",
+      "result": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at": "2026-11-25T18:38:46.594837+00:00",
+      "finished_at": "2026-11-25T18:38:52.507190+00:00",
+      "seconds": 5.912,
+      "passed_checks": 43,
+      "reported_checks": 43,
+      "scope_counts": {
+        "suite_documented_scope": 43
+      },
+      "javascript_errors": [],
+      "report_failure": null,
+      "successful_report_present": true,
+      "report_binary_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+      "reports": [
+        {
+          "path": "/workspace/scratch/b970c68c70bb/dom17/core-m05-dom/reports/dom-results.json",
+          "bytes": 5405,
+          "sha256": "3bb0e405cedeb4e54b06e9844b6c7a46b02d1711b7521c86289c292af99d3b72",
+          "mode": 420,
+          "mtime_ns": 1795631932364810550,
+          "regular_file": true
+        }
+      ],
+      "stdout": {
+        "path": "/workspace/scratch/b970c68c70bb/dom17/core-m05-dom/stdout.log",
+        "bytes": 110,
+        "sha256": "fd786968c1b5be4696adf0aaf4070ee0e0cb13f3545117fedfeb168f54fadaa0",
+        "mode": 420,
+        "mtime_ns": 1795631932364810550,
+        "regular_file": true
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b970c68c70bb/dom17/core-m05-dom/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420,
+        "mtime_ns": 1795631926595177563,
+        "regular_file": true
+      }
+    },
+    {
+      "suite": "security-m06-dom",
+      "result": "PASS",
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at": "2026-11-25T18:38:46.595852+00:00",
+      "finished_at": "2026-11-25T18:38:53.688300+00:00",
+      "seconds": 7.092,
+      "passed_checks": 68,
+      "reported_checks": 68,
+      "scope_counts": {
+        "actual_controller_workflow": 54,
+        "injected_native_observation_rendering": 14
+      },
+      "javascript_errors": [],
+      "report_failure": null,
+      "successful_report_present": true,
+      "report_binary_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+      "reports": [
+        {
+          "path": "/workspace/scratch/b970c68c70bb/dom17/security-m06-dom/reports/results.json",
+          "bytes": 11606,
+          "sha256": "1003ca537998e0cb0d10a2c7791a10b962c6cacde2aba4fac7bc3794265772ca",
+          "mode": 420,
+          "mtime_ns": 1795631933564749627,
+          "regular_file": true
+        }
+      ],
+      "stdout": {
+        "path": "/workspace/scratch/b970c68c70bb/dom17/security-m06-dom/stdout.log",
+        "bytes": 101,
+        "sha256": "b36348230e1bc54347a4bc2e0dc7de49cb2490ac5bdfe99f916535678f3585a1",
+        "mode": 420,
+        "mtime_ns": 1795631933564749627,
+        "regular_file": true
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b970c68c70bb/dom17/security-m06-dom/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420,
+        "mtime_ns": 1795631926596206619,
+        "regular_file": true
+      }
+    }
+  ],
+  "passed_checks_total": 270,
+  "failed_suites": 0,
+  "scope": "Unmodified qualification17-frozen DOM suites against the exact production controller; embedded UI, actual lab HTTP API and explicitly identified fixtures.",
+  "limitations": [
+    "No rendered pixels or responsive geometry",
+    "No actual browser CSP enforcement",
+    "Native dialog methods use shims",
+    "Injected native-status cases test rendering only",
+    "No native networking, appliance boot, installation or persistence qualification",
+    "Rust source test matrix is independently recorded in qualification17"
+  ],
+  "private_state_retained_only_in_scratch": true
+}

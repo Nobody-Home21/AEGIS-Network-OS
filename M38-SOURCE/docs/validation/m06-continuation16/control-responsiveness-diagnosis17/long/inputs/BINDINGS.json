@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "disposable-lab-control-transport-diagnosis-long",
+  "registered_qualification_case": false,
+  "product_runtime_pass_claimed": false,
+  "private_key_or_production_credential_included": false,
+  "source_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "source_results_sha256": "4ded6280a18c83a61adcf9f5bc9f8ae4ed2c0b932279903c63115acde66e52f7",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "image_manifest_sha256": "0efa3a363ea947534d6b6a2cc2821d9cb6d99e6f221216782a9d77eb51afeacf",
+  "appliance_iso": {
+    "bytes": 114589696,
+    "sha256": "d9b36d9bad145d00bb92fbfd66b89f79303a9fa15802b5c57f9708a49cf61056"
+  },
+  "rootfs": {
+    "bytes": 76087296,
+    "sha256": "9f85aa07fc5d59f7f3cdf3a5b1ddb39ae2e5796bfe8bd77bcaeff134526e3be5"
+  },
+  "reproducer": {
+    "bytes": 16970640,
+    "sha256": "e67592b13349b28cd93ce59d6271661c3bd2fa6e76b5212a7e76431f241e18c5"
+  },
+  "driver_source_sha256": "70801869d4cba33d39df443e76115f0f8fa05c6c13b33a5dd6d4124bc7ac3d42",
+  "compile_receipt_sha256": "f2d59be10c5212448146882e8a840d5bda4ed43bc9e428425c681088a3cc067b",
+  "compile_inputs_sha256": "19acad3f13a31d95cad043420ab6fe61630d7ebe936814c84862aa93e25dd5a9",
+  "host_AF_UNIX_refusal_receipt_sha256": "4cea98cb8167d2cd1825cedfa63f24331c9ffc027cb85ba8c3d62a366fa5729c",
+  "fixture_wrapper_sha256": "04bb98bb37aa8331adfb5b4b902fb05941daa09fa7f833e6e101913c74a8e060",
+  "frozen_helpers": {
+    "appliance/validation/build-native-fixture.py": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3",
+    "appliance/validation/native-engine-guest-check.py": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d",
+    "appliance/validation/boot-check.py": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "appliance/validation/origin-boot-check.py": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+  },
+  "actual_image_libraries": {
+    "lib/x86_64-linux-gnu/libc.so.6": {
+      "bytes": 1995216,
+      "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+    },
+    "lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "bytes": 182856,
+      "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+    },
+    "lib/x86_64-linux-gnu/libm.so.6": {
+      "bytes": 977112,
+      "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+    },
+    "lib64/ld-linux-x86-64.so.2": {
+      "bytes": 225672,
+      "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+    }
+  },
+  "network_mode": "two restricted QEMU user-mode NICs; no host forwarding; child lab uses fresh guest network namespace and clean environment; Runtime apply=false",
+  "network_profile_reason": "Use the exact previously observed working engineering12 boot profile; the isolated lab changes no product interfaces",
+  "baseline_short_reproduction_sha256": "428e7fdc13bd51d4dbc3790ed48927faba24fa26c1ab6e46c97dc89380c94700",
+  "profile": {
+    "hold_seconds": 170,
+    "holder_watchdog_seconds": 210,
+    "client_probe_deadline_seconds": 2,
+    "client_probe_cadence_seconds": 5,
+    "post_release_confirmations": 1,
+    "confirmation_client_deadline_seconds": 155,
+    "mutation_retries": 0,
+    "server_deadlines_unchanged": true
+  },
+  "process_watchdog_seconds": 450
+}

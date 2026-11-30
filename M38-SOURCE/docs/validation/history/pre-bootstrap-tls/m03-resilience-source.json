@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "iso_sha256": "92f2057a8d097905fae94e03d40456ea457cd9a05b14e2776d33519af9da4985",
+  "input_iso_unchanged": true,
+  "passed": 24,
+  "checks": [
+    {
+      "test": "Untouched ISO automatically installs to a disposable blank disk before management login",
+      "result": "PASS",
+      "elapsed_seconds": 69.87
+    },
+    {
+      "test": "Requested admin/aegis authenticates ordinary LAN management",
+      "result": "PASS",
+      "elapsed_seconds": 69.87
+    },
+    {
+      "test": "Installed disk boots a confirmed release before fault injection",
+      "result": "PASS",
+      "elapsed_seconds": 90.19
+    },
+    {
+      "test": "Router starts with confirmed networking and real forwarding enabled",
+      "result": "PASS",
+      "elapsed_seconds": 90.36
+    },
+    {
+      "test": "WAN management is blocked before faults",
+      "result": "PASS",
+      "elapsed_seconds": 92.36
+    },
+    {
+      "test": "Fault injection begins only after authenticated VGA console login",
+      "result": "PASS",
+      "elapsed_seconds": 101.78
+    },
+    {
+      "test": "Actual ext4 state and kernel policy are captured on the disposable disk",
+      "result": "PASS",
+      "elapsed_seconds": 104.08
+    },
+    {
+      "test": "Bounded fill exhausts actual guest state and a root controller-directory write returns ENOSPC",
+      "result": "PASS",
+      "elapsed_seconds": 141.57
+    },
+    {
+      "test": "A real state mutation is rejected with an explicit storage-space error",
+      "result": "PASS",
+      "elapsed_seconds": 141.62
+    },
+    {
+      "test": "A manual firewall change is rejected before application when durable state cannot be written",
+      "result": "PASS",
+      "elapsed_seconds": 141.69
+    },
+    {
+      "test": "Rejected mutations leave the active controller generation and pending policy unchanged",
+      "result": "PASS",
+      "elapsed_seconds": 141.74
+    },
+    {
+      "test": "Read-only LAN management returns the prior confirmed firewall and interface settings while state is full",
+      "result": "PASS",
+      "elapsed_seconds": 141.82
+    },
+    {
+      "test": "Saved controller/interface bytes and actual kernel nftables remain unchanged during ENOSPC",
+      "result": "PASS",
+      "elapsed_seconds": 144.14
+    },
+    {
+      "test": "WAN management stays blocked during storage exhaustion",
+      "result": "PASS",
+      "elapsed_seconds": 146.14
+    },
+    {
+      "test": "Removing only bounded fault-fixture files restores state capacity",
+      "result": "PASS",
+      "elapsed_seconds": 148.38
+    },
+    {
+      "test": "Successful API persistence resumes after state space is restored",
+      "result": "PASS",
+      "elapsed_seconds": 148.51
+    },
+    {
+      "test": "An unconfirmed LAN rename and MTU change really applies before its confirmation deadline",
+      "result": "PASS",
+      "elapsed_seconds": 160.91
+    },
+    {
+      "test": "Abrupt guest reset rolls back the unconfirmed transaction and advances its durable revision",
+      "result": "PASS",
+      "elapsed_seconds": 188.6
+    },
+    {
+      "test": "Recovery restores the actual kernel interface name and MTU by stable MAC identity",
+      "result": "PASS",
+      "elapsed_seconds": 188.6
+    },
+    {
+      "test": "Restored network policy references the prior LAN and forwarding recovers",
+      "result": "PASS",
+      "elapsed_seconds": 188.65
+    },
+    {
+      "test": "The pre-reset transaction cannot be confirmed after recovery cleared it",
+      "result": "PASS",
+      "elapsed_seconds": 188.69
+    },
+    {
+      "test": "LAN-only management survives the abrupt reset and network rollback",
+      "result": "PASS",
+      "elapsed_seconds": 190.7
+    },
+    {
+      "test": "Reset recovery runs the installed disk release rather than optical boot fallback",
+      "result": "PASS",
+      "elapsed_seconds": 190.76
+    },
+    {
+      "test": "Guest boot identity changes and fault files are absent after actual reset recovery",
+      "result": "PASS",
+      "elapsed_seconds": 202.97
+    }
+  ],
+  "failure": null,
+  "elapsed_seconds": 203.26,
+  "firmware": "bios",
+  "serial_device": false,
+  "default_boot_input": false,
+  "post_boot_console_fault_injection": true,
+  "fixture_sha256": {
+    "resilience-guest.sh": "03300f374aeeabfa09c8fadb05843105aaf3b06bb7e231413cefc2a085d3da17",
+    "busybox": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "harness": "c54f52140a4a7789b8188fece1deef995006027cbffdc488dc88f25fd6dafbea"
+  },
+  "observations": {
+    "installed_release": {
+      "architecture": "x86_64",
+      "compatibility": "aegis-x86_64-grub-v1",
+      "product": "aegis-network-os",
+      "schema_version": 1,
+      "sequence": 300,
+      "state_schema": 1,
+      "version": "0.3.0"
+    },
+    "enospc": {
+      "fixture_bytes": 689254400,
+      "available_kib": 0,
+      "mount": "/var/lib/aegis",
+      "filesystem": "ext4",
+      "device": "/dev/vda4",
+      "root_block_write_reported_enospc": true,
+      "freeze_error": {
+        "http_status": 422,
+        "error": "No space left on device (os error 28)"
+      },
+      "policy_error": {
+        "http_status": 422,
+        "error": "No space left on device (os error 28)"
+      }
+    },
+    "unconfirmed_reset": {
+      "pending_phase": "applied",
+      "seconds_until_confirmation_deadline_at_reset": 108,
+      "operation": "QMP system_reset",
+      "guest_shutdown_or_sync_after_apply": false,
+      "new_guest_boot_identity_verified": true
+    },
+    "final_network": {
+      "config": {
+        "interfaces": [
+          {
+            "addresses": [],
+            "dhcp_server": false,
+            "enabled": true,
+            "fallback_address": null,
+            "id": "52:54:00:12:34:01",
+            "ipv4_mode": "dhcp",
+            "label": "WAN",
+            "mac": "52:54:00:12:34:01",
+            "mtu": 1500,
+            "name": "wan0",
+            "role": "wan"
+          },
+          {
+            "addresses": [],
+            "dhcp_server": true,
+            "enabled": true,
+            "fallback_address": "192.168.0.1/24",
+            "id": "52:54:00:12:34:02",
+            "ipv4_mode": "dhcp_fallback",
+            "label": "LAN",
+            "mac": "52:54:00:12:34:02",
+            "mtu": 1500,
+            "name": "lan0",
+            "role": "lan"
+          }
+        ],
+        "management": {
+          "allow_wan": false,
+          "allowed_networks": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
+          "https_port": 8443,
+          "interfaces": [
+            "52:54:00:12:34:02"
+          ]
+        },
+        "revision": 3,
+        "schema_version": 1
+      },
+      "hardware_inventory": true,
+      "inventory": [
+        {
+          "addresses": [
+            "10.0.2.15/24"
+          ],
+          "carrier": true,
+          "device_path": "/sys/devices/pci0000:00/0000:00:03.0/virtio0",
+          "id": "52:54:00:12:34:01",
+          "ifindex": 2,
+          "mac": "52:54:00:12:34:01",
+          "mtu": 1500,
+          "name": "wan0"
+        },
+        {
+          "addresses": [
+            "192.168.0.240/24"
+          ],
+          "carrier": true,
+          "device_path": "/sys/devices/pci0000:00/0000:00:04.0/virtio1",
+          "id": "52:54:00:12:34:02",
+          "ifindex": 3,
+          "mac": "52:54:00:12:34:02",
+          "mtu": 1500,
+          "name": "lan0"
+        }
+      ],
+      "live_apply": true,
+      "pending": null,
+      "runtime": {
+        "address_source": "dhcp",
+        "forwarding_enabled": true,
+        "interfaces": [
+          {
+            "addresses": [
+              "10.0.2.15/24"
+            ],
+            "carrier": true,
+            "disabled_reason": null,
+            "id": "52:54:00:12:34:01",
+            "name": "wan0",
+            "present": true,
+            "source": "dhcp"
+          },
+          {
+            "addresses": [
+              "192.168.0.240/24"
+            ],
+            "carrier": true,
+            "disabled_reason": null,
+            "id": "52:54:00:12:34:02",
+            "name": "lan0",
+            "present": true,
+            "source": "dhcp"
+          }
+        ],
+        "management_address": "192.168.0.240",
+        "management_interface": "lan0",
+        "management_port": 8443,
+        "mode": "router",
+        "warnings": []
+      }
+    },
+    "final_status": {
+      "active_actions": 0,
+      "authentication": {
+        "default_password": true,
+        "idle_timeout_seconds": 900,
+        "session_lifetime_seconds": 3600,
+        "shared_console_password": true,
+        "username": "admin"
+      },
+      "autonomy_mode": "observe",
+      "capabilities": {
+        "automatic_weight_training": false,
+        "bedrock_native": false,
+        "dns_dhcp_config": true,
+        "firewall_compiler": true,
+        "ha": false,
+        "ipv4": true,
+        "ipv6": true,
+        "live_network_reconfiguration": true,
+        "live_nft_apply": true
+      },
+      "evidence_count": 0,
+      "execution_mode": "appliance",
+      "frozen": false,
+      "generation": 6,
+      "installation": {
+        "device": "/dev/vda4",
+        "message": "Existing AEGIS installation reused; no disk was reformatted.",
+        "status": "existing"
+      },
+      "last_error": null,
+      "limits": {
+        "eve_bytes_per_poll": 131072,
+        "eve_events_per_poll": 64,
+        "eve_poll_seconds": 2,
+        "max_evidence": 512,
+        "max_proposals": 128,
+        "max_provider_requests_per_hour": 60
+      },
+      "live_enforcement": true,
+      "mutation_blocked": false,
+      "pending_policy": null,
+      "policy_revision": 4,
+      "product": "AEGIS Network OS",
+      "proposal_count": 0,
+      "provider_count": 0,
+      "startup": {
+        "interfaces": [
+          {
+            "mac": "52:54:00:12:34:01",
+            "name": "wan0"
+          },
+          {
+            "mac": "52:54:00:12:34:02",
+            "name": "lan0"
+          }
+        ],
+        "management_address": "192.168.0.240",
+        "management_interface": "lan0",
+        "management_port": 8443,
+        "message": "Automatic networking is active. Management address source: dhcp. Interface settings are available in the web console.",
+        "mode": "router"
+      },
+      "telemetry": {
+        "backlog_bytes": 0,
+        "configured": true,
+        "file_present": false,
+        "last_error": null,
+        "last_poll_at": 1795545702,
+        "last_source_event_at": 0,
+        "rejected_or_limited_records": 0,
+        "sensor": {
+          "assessment": "unavailable",
+          "backlog_bytes": 0,
+          "clock_anomaly": false,
+          "deltas": {
+            "capture_errors": null,
+            "capture_kernel_drops": null,
+            "capture_kernel_ifdrops": null,
+            "capture_kernel_packets": null,
+            "decoder_bytes": null,
+            "decoder_packets": null,
+            "ips_nfq_errors": null,
+            "tcp_reassembly_gaps": null
+          },
+          "discarding_oversized_line": false,
+          "epoch_started_at": null,
+          "evidence_limited_total": 0,
+          "file_present": false,
+          "interval_seconds": null,
+          "last_poll_at": 1795545702,
+          "last_reader_error": null,
+          "last_reset_reason": null,
+          "last_stats_problem": null,
+          "last_stats_received_at": null,
+          "last_stats_source_at": null,
+          "loss_observation": "unknown",
+          "partial_line_bytes": 0,
+          "receive_age_seconds": null,
+          "rejected_records_total": 0,
+          "rejections_since_valid_stats": 0,
+          "sample_sha256": null,
+          "sensor_uptime_seconds": null,
+          "source_age_seconds": null,
+          "source_epoch": 0,
+          "stale_after_seconds": 35,
+          "stats_duplicate_records_total": 0,
+          "stats_out_of_order_total": 0,
+          "stats_records_rejected_total": 0,
+          "totals": {
+            "capture_errors": null,
+            "capture_kernel_drops": null,
+            "capture_kernel_ifdrops": null,
+            "capture_kernel_packets": null,
+            "decoder_bytes": null,
+            "decoder_packets": null,
+            "ips_nfq_errors": null,
+            "tcp_reassembly_gaps": null
+          },
+          "valid_samples_in_epoch": 0
+        }
+      },
+      "uptime_seconds": 22,
+      "version": "0.3.0"
+    }
+  },
+  "temporary_disks_and_screenshots_removed": true,
+  "scope": "Actual ext4 ENOSPC and QMP abrupt guest reset during an applied but unconfirmed network transaction; disposable 1 GiB disk and restricted user networking",
+  "limitations": [
+    "No arbitrary hardware power-loss, controller-cache, torn-sector, or media-corruption qualification",
+    "No claim of behavior for every possible persistence failure point",
+    "BIOS QEMU TCG only; throughput and target hardware remain separate gates"
+  ],
+  "private_credentials_in_report": false
+}

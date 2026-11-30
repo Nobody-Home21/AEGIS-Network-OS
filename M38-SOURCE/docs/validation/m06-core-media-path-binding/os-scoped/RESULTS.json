@@ -1,0 +1,54 @@
+{
+  "scope": "Diagnostic-only path correction required by verified immutable-root refusal; product root remains read-only",
+  "frozen_manifest_sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c",
+  "source_archive_sha256": "3270ce5e674ab32e18fd251eaa5e3377a1f6d5633c5f14010048cb42f86d1be7",
+  "changes": [
+    {
+      "path": "appliance/validation/services-topology-check.py",
+      "before_sha256": "d1990b7cc566f86ea5accd7c264c4bab237782b9630b8ffacd5ceec41c9ffe64",
+      "after_sha256": "b30ee59a2835b4ef6d5f39ff516a994e935d45a992092049f871e7ca7e502de4",
+      "exact_literal_replacements": 27
+    },
+    {
+      "path": "appliance/validation/product-dns-peer.sh",
+      "before_sha256": "c408448679c832931b98098b4f71347ad28a96e7859855db93030ccaa2770d0b",
+      "after_sha256": "bf6f082e9917f6dcc40126fc46f6492c236712ae65ca9af9f1e864d5ac470d27",
+      "exact_literal_replacements": 1
+    }
+  ],
+  "registered_methods_passed": 23,
+  "tests": [
+    {
+      "module": "test-services-resolver.py",
+      "methods_passed": 7,
+      "module_sha256": "5e38dacedb599e89efc6c16a673144ced98afe784149823eb636855917d15408",
+      "log_sha256": "c73c73481ba84e4daff9191fa040b7ff4b0d91c9604cb71774a0a6b77b6b5dfb"
+    },
+    {
+      "module": "test-services-readiness.py",
+      "methods_passed": 4,
+      "module_sha256": "bdcd1daf7c0cbdea5b3982ea30ca70008a7fd03bbd0284e1b25cb22f26b523da",
+      "log_sha256": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6"
+    },
+    {
+      "module": "test-services-ipv6-probe.py",
+      "methods_passed": 2,
+      "module_sha256": "86aaec803716f952396189e0e4b244a335c89f388f11383c4991d7f4711231d2",
+      "log_sha256": "deb0c67af64f9caddf45fad3e31d327e93d33d56d9a219d3a5ea9a3963db4d7a"
+    },
+    {
+      "module": "test-core-image.py",
+      "methods_passed": 10,
+      "module_sha256": "f645246db2eb6ce95567b5e7395b1b840b69d2055e3352bfcba33ced7125ca4d",
+      "log_sha256": "22724f6c03bf4e197e90f721add8ed64a2a8d3596279b1882b2b2eaf70dc96e9"
+    }
+  ],
+  "native_shell_syntax_passed": true,
+  "consumers": [
+    "services-topology-check.py complete native core workflow",
+    "product-dns-peer.sh temporary LAN DNS peer invoked by that workflow"
+  ],
+  "prior_native_failure": "core-native/engineering-20261125T102818Z-c6cca5/services-topology-results.json",
+  "controller_or_image_changed": false,
+  "native_retry_result": "separate receipt required"
+}

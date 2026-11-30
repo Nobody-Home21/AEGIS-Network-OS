@@ -1,0 +1,73 @@
+{
+  "result": "PASS",
+  "controller_sha256": "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc",
+  "frozen_manifest_sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40",
+  "all_343_inputs_unchanged": true,
+  "assertions_passed": 256,
+  "failed": 0,
+  "suites": 4,
+  "records": [
+    {
+      "path": "RESULTS.json",
+      "bytes": 3693,
+      "sha256": "e0bab58569138b37e57f948b736f24c97d01a7e39664b8f7bc623f2f86a61e4f"
+    },
+    {
+      "path": "browser-smoke-dom/dom-results.json",
+      "bytes": 14560,
+      "sha256": "743d8f21d4562b36bf70900957088cd4840af7c7e25a6e3110d86247c76439f9"
+    },
+    {
+      "path": "browser-smoke-dom.log",
+      "bytes": 1459,
+      "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b"
+    },
+    {
+      "path": "console-m04-dom/dom-results.json",
+      "bytes": 5325,
+      "sha256": "b4c538112da9ce0a726fdffda548ce393abb3a79773ffbc44e96b4cae8e83ea2"
+    },
+    {
+      "path": "console-m04-dom.log",
+      "bytes": 99,
+      "sha256": "edd07dbfdf037d718d840f473e00df8af1825f02daec650ffe5a9d57bdb418c8"
+    },
+    {
+      "path": "core-m05-dom/dom-results.json",
+      "bytes": 5405,
+      "sha256": "fd7dd1b7e615afcea4d3214254889b296f10b3bc3e54b2637320790d194938de"
+    },
+    {
+      "path": "core-m05-dom.log",
+      "bytes": 96,
+      "sha256": "0ec0c083725eee35c7572f96a15cd68f4381379cf023a77a0494261b9e6fcde1"
+    },
+    {
+      "path": "frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+    },
+    {
+      "path": "runner-as-used.py",
+      "bytes": 8321,
+      "sha256": "e84521957b8f5ee0fc26cc1c74cba60cfebfa7deb5c8a1cb803aa9e712a7df36"
+    },
+    {
+      "path": "security-m06-dom/results.json",
+      "bytes": 6464,
+      "sha256": "f592ae55107fcdfd0a5ba54483ee773ecae3d246d89d07fc0b24f3cd3b559eb9"
+    },
+    {
+      "path": "security-m06-dom.log",
+      "bytes": 87,
+      "sha256": "5f8ad0e42f016bf899b17b15e52e53f9d5b2562d7f97bfeab375d0d8f4427298"
+    }
+  ],
+  "limits": [
+    "No rendered pixels or responsive geometry",
+    "No real-browser CSP or native file-picker validation",
+    "Native dialog methods are shimmed",
+    "Provider protocol fixtures do not measure model quality",
+    "Native packet enforcement and installed persistence are separate gates"
+  ]
+}

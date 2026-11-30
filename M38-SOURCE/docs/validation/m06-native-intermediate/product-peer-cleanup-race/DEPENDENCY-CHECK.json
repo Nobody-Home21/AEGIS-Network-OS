@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-25T11:56:51.174527+00:00",
+  "result": "PASS",
+  "scope": "Read-only dependency binding for the cleanup-ordering diagnostic delta",
+  "prior_diagnostic_dependency_review": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-media-path-binding/RESULTS.json",
+    "bytes": 9510,
+    "sha256": "fe8fb7bee13fb3cdd1eb65e8e84104797b5f55881516fa098ff97fdcf6331e02"
+  },
+  "production_source_comparison_base": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-reuse-candidate10/RESULTS.json",
+    "bytes": 29596,
+    "sha256": "c092e10ba5f957a5814a1498fcd78036c4485ee80deec25057eb0f65963484b2"
+  },
+  "production_input_count_unchanged": 46,
+  "compile_ui_reference_hits": [],
+  "compiler_dependency_info": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-media-path-binding/release-aegis.d",
+    "bytes": 3181,
+    "sha256": "ff2da1b47599515bd6f3efce617c2d3d481be10459dba5bb9111e3fb81ae9a86"
+  },
+  "image_inventory": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/candidate10-root-inventory.json",
+    "bytes": 1164685,
+    "sha256": "85c8a2be9de9e016d0c485e64d4d12d968669c6017bffdbb14a6d0be988f13c4"
+  },
+  "changed_diagnostics_absent_from_actual_image_inventory": true,
+  "controller": {
+    "path": "/tmp/aegis-source-candidate9-run3/bin/aegis",
+    "bytes": 9053272,
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "appliance_iso": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "bytes": 114470912,
+    "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+  },
+  "limitations": [
+    "The original326-input source/Python snapshots are historical facts and are not rewritten to say the changed diagnostics were present.",
+    "The actual native retry must bind its new diagnostic medium and harness; the shell-stub results alone do not establish native cleanup or the aggregate.",
+    "These diagnostic files can change later source-package hashes even though the qualified controller and runtime image bytes remain unchanged."
+  ]
+}

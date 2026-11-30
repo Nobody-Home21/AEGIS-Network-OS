@@ -1,0 +1,186 @@
+--- before/assemble-engineering-candidate11.py
++++ after/assemble-engineering-candidate11.py
+@@ -23,6 +23,8 @@
+ TOOLS = BASE / 'aegis-tools/debian-root'
+ KERNEL = BASE / 'aegis-kernel06/completed-r4'
+ SQUID = Path('/tmp/aegis-squid-native-build-san2')
++RELEASE_OVERRIDE = REPO / 'docs/validation/m06-engineering-release-isolation/release-engineering11.json'
++RELEASE_OVERRIDE_SHA256 = 'ae534d73ab998b437f87b89709b631572bf8cea700adefe21bbac8b6b7db4b7f'
+ PREVIOUS_MANIFEST = 'bcb549cf3150fce59f6368cd114664ae1e2253f2e3e89a2bf9b4d3d19d0ef84a'
+ FOUNDATION = {
+     KERNEL / 'BUILD-MANIFEST.json': '3b23459c0c57d329cd7e9776e4fd95ae9174e33de190563bab36943864cd883c',
+@@ -57,6 +59,20 @@
+         destination.write('\n')
+         destination.flush()
+         os.fsync(destination.fileno())
++
++
++def verify_release_override():
++    record = identity(RELEASE_OVERRIDE)
++    if record != {'bytes': 206, 'sha256': RELEASE_OVERRIDE_SHA256}:
++        raise RuntimeError('Engineering11 public release override bytes changed')
++    expected = {'schema_version': 1, 'product': 'aegis-network-os', 'architecture': 'x86_64',
++                'compatibility': 'aegis-x86_64-grub-v1', 'version': '0.6.0-engineering11',
++                'sequence': 600, 'state_schema': 4}
++    if json.loads(RELEASE_OVERRIDE.read_text()) != expected:
++        raise RuntimeError('Engineering11 public release semantics changed')
++    return {'source': str(RELEASE_OVERRIDE), **record, 'release': expected,
++            'reason': 'Distinguish this engineering image from older0.6 media before persistent state is mounted',
++            'is_controller_or_root_hash': False}
+ 
+ 
+ def frozen_rows(manifest):
+@@ -137,6 +153,7 @@
+     for path, expected in FOUNDATION.items():
+         if identity(path)['sha256'] != expected:
+             raise RuntimeError('Unchanged native foundation identity changed: ' + str(path))
++    verify_release_override()
+     return prior
+ 
+ 
+@@ -148,6 +165,7 @@
+          '--module-root', str(KERNEL / 'modules/lib/modules/6.12.117-aegis06.1'),
+          '--kernel-provenance', str(KERNEL / 'BUILD-MANIFEST.json'),
+          '--binary', str(source / 'bin/aegis'), '--suricata',
++         '--release-identity', str(RELEASE_OVERRIDE),
+          '--engine-root', str(BASE / 'aegis-tools/engines-root'),
+          '--engine-provenance', str(BASE / 'aegis-tools/engine-package-provenance.json'),
+          '--engine-source-origins', str(REPO / 'appliance/validation/native-engine-source-origins.json'),
+@@ -210,13 +228,13 @@
+     return entries
+ 
+ 
+-def compare_roots(previous, current, expected_controller, expected_init):
++def compare_roots(previous, current, expected_controller, expected_init, expected_release):
+     added, removed = sorted(set(current) - set(previous)), sorted(set(previous) - set(current))
+     changed = [{'path': path, 'before': previous[path], 'after': current[path]}
+                for path in sorted(set(previous) & set(current)) if previous[path] != current[path]]
+-    expected_paths = ['etc/init.d/S40aegis', 'usr/bin/aegis']
++    expected_paths = ['etc/aegis/release.json', 'etc/init.d/S40aegis', 'usr/bin/aegis']
+     expected_only = not added and not removed and [item['path'] for item in changed] == expected_paths
+-    for name in ('', 'etc', 'etc/init.d', 'usr', 'usr/bin'):
++    for name in ('', 'etc', 'etc/aegis', 'etc/init.d', 'usr', 'usr/bin'):
+         row = current[name]
+         if row['mode'] != 'drwxr-xr-x' or row['owner'] != '0/0':
+             raise RuntimeError('Unsafe immutable controller ancestry: ' + name)
+@@ -228,6 +246,10 @@
+     if (init['sha256'] != expected_init or init['owner'] != '0/0'
+             or init['mode'] != '-rwxr-xr-x'):
+         raise RuntimeError('Packaged family-service launcher identity or authority is incorrect')
++    release = current['etc/aegis/release.json']
++    if (release['sha256'] != expected_release or release['owner'] != '0/0'
++            or release['mode'] != '-rw-r--r--' or release['size_or_device'] != '206'):
++        raise RuntimeError('Packaged engineering release identity or authority is incorrect')
+     bridge = current['usr/sbin/bridge']
+     if bridge['sha256'] != BRIDGE_SHA256 or bridge['owner'] != '0/0' or bridge['mode'] != '-rwxr-xr-x':
+         raise RuntimeError('Signed bridge closure changed')
+@@ -235,8 +257,30 @@
+             'previous_entries': len(previous), 'current_entries': len(current),
+             'expected_changed_paths': expected_paths,
+             'expected_sha256': {'usr/bin/aegis': expected_controller,
+-                                'etc/init.d/S40aegis': expected_init},
++                                'etc/init.d/S40aegis': expected_init,
++                                'etc/aegis/release.json': expected_release},
+             'only_expected_runtime_files_changed': expected_only}
++
++
++def verify_bootstrap_pin(output):
++    builder = REPO / 'appliance/validation/build-squashfs-root.py'
++    spec = importlib.util.spec_from_file_location('engineering11_bootstrap_readback', builder)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    archive = output / 'aegis-validation-initramfs.cpio.gz'
++    archive_identity = identity(archive)
++    records = module.load_records(archive, archive_identity['sha256'])
++    root_identity = identity(output / 'rootfs.squashfs')
++    pin = records.get('etc/aegis/rootfs.sha256')
++    if (pin is None or pin['data'] != (root_identity['sha256'] + '\n').encode()
++            or pin['fields'][1] != stat.S_IFREG | 0o644 or pin['fields'][2:4] != [0, 0]
++            or 'etc/aegis/release.json' in records):
++        raise RuntimeError('Bootstrap does not pin exactly the new protected root')
++    return {'scope': 'Actual hash-bound bootstrap archive readback; release identity lives inside the pinned SquashFS root',
++            'parser_sha256': digest(builder), 'bootstrap': archive_identity, 'rootfs': root_identity,
++            'pin_path': 'etc/aegis/rootfs.sha256', 'pin_bytes': 65,
++            'pin_uid': 0, 'pin_gid': 0, 'pin_mode': '0644',
++            'release_in_bootstrap': False, 'result': 'PASS'}
+ 
+ 
+ def main():
+@@ -259,6 +303,7 @@
+     if not args.execute and not args.check_only:
+         print(json.dumps({'mode': 'plan_only', 'commands_executed': False,
+                           'source_delta_allowances': [], 'requires_complete_release_profile_source_gate': True,
++                          'explicit_engineering_release_override_sha256': RELEASE_OVERRIDE_SHA256,
+                           'commands': commands, 'runtime_qualified': False}, indent=2))
+         return 0
+     if args.output.exists() or args.output.is_symlink() or output.exists() or output.is_symlink():
+@@ -271,6 +316,10 @@
+                           'source_delta_allowances': [], 'builder_executed': False}))
+         return 0
+     output.mkdir(mode=0o755)
++    release_override = verify_release_override()
++    shutil.copyfile(RELEASE_OVERRIDE, output / 'ENGINEERING-RELEASE.json')
++    if identity(output / 'ENGINEERING-RELEASE.json') != identity(RELEASE_OVERRIDE):
++        raise RuntimeError('Engineering release evidence copy differs')
+     captured = {}
+     old_build = json.loads((PREVIOUS / 'BUILD-INPUTS.json').read_text())
+     names = {row['path'] for row in rows}
+@@ -297,6 +346,7 @@
+     write_json(output / 'BUILD-INVOCATION.json', {'commands': commands,
+         'orchestrator_sha256': digest(Path(__file__).resolve()),
+         'native_squid_manifest_sha256': FOUNDATION[SQUID / 'utm-squid-override.json'],
++        'engineering_release_override': release_override,
+         'runtime_qualified': False})
+     started = time.monotonic()
+     for phase, command in zip(('root', 'iso'), commands):
+@@ -305,6 +355,7 @@
+             subprocess.run(command, cwd=REPO, stdout=log, stderr=subprocess.STDOUT,
+                            check=True, timeout=900)
+         verify_frozen(rows)
++        verify_release_override()
+         if digest(source / 'bin/aegis') != args.controller_sha256:
+             raise RuntimeError('Controller changed during image construction')
+     environment = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'TZ': 'UTC',
+@@ -316,26 +367,31 @@
+     new_inventory = root_inventory(output / 'rootfs.squashfs', 'candidate11', output, environment)
+     init_source = 'appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis'
+     expected_init = next(row['sha256'] for row in rows if row['path'] == init_source)
+-    delta = compare_roots(old_inventory, new_inventory, args.controller_sha256, expected_init)
++    delta = compare_roots(old_inventory, new_inventory, args.controller_sha256, expected_init,
++                          RELEASE_OVERRIDE_SHA256)
+     write_json(output / 'PACKAGED-ROOT-DELTA.json', {
+         'scope': 'Full actual SquashFS inode metadata and regular-byte readback',
+         'previous_image_manifest_sha256': PREVIOUS_MANIFEST,
+         'previous_root_sha256': digest(PREVIOUS / 'rootfs.squashfs'),
+         'new_root_sha256': digest(output / 'rootfs.squashfs'), **delta})
+     if not delta['only_expected_runtime_files_changed']:
+-        raise RuntimeError('Actual packaged change exceeds the exact controller and family-service launcher replacements; review retained full delta')
++        raise RuntimeError('Actual packaged change exceeds the exact controller, family-service launcher and public engineering release replacements; review retained full delta')
+     if (identity(output / 'root/usr/bin/aegis')['sha256'] != args.controller_sha256
++            or identity(output / 'root/etc/aegis/release.json')['sha256'] != RELEASE_OVERRIDE_SHA256
+             or digest(output / 'vmlinuz') != FOUNDATION[KERNEL / 'vmlinuz']):
+         raise RuntimeError('Expanded controller or packaged kernel changed')
++    write_json(output / 'BOOTSTRAP-PIN-READBACK.json', verify_bootstrap_pin(output))
+     verify_source(source, args.source_manifest_sha256, args.controller_sha256)
+     verify_foundation()
+     paths = ['aegis-validation-x86_64-bios.iso', 'vmlinuz', 'aegis-validation-initramfs.cpio.gz',
+              'rootfs.squashfs', 'BUILD-MANIFEST.json', 'BUILD-INPUTS.json', 'BUILD-INVOCATION.json',
+              'SOURCE-INPUTS.json', 'CONTROLLER-INPUT.json', 'SOURCE-RESULTS.json',
++             'ENGINEERING-RELEASE.json',
++             'BOOTSTRAP-PIN-READBACK.json',
+              'immutable-root/BUILD-MANIFEST.json', 'PACKAGED-ROOT-DELTA.json',
+              'candidate10-root-inventory.json', 'candidate11-root-inventory.json']
+     report = {'schema_version': 4, 'kind': 'aegis-0.6-engineering-candidate11-image-composition',
+-        'scope': 'Fresh qualified controller and family-service launcher with unchanged signed native closure, local kernel r4 and source-built Squid SAN2',
++        'scope': 'Fresh qualified controller and family-service launcher with explicit engineering release identity, unchanged signed native closure, local kernel r4 and source-built Squid SAN2',
+         'provenance': 'Engineering image; not a completed expanded Buildroot source-userland build',
+         'files': {name: identity(output / name) for name in paths},
+         'controller_sha256': args.controller_sha256,
+@@ -343,6 +399,7 @@
+         'source_results_sha256': digest(source / 'source-results.json'),
+         'source_archive_sha256': digest(source / 'frozen-inputs.tar.gz'),
+         'source_test_profile': source_result['test_profile'], 'source_delta_allowances': [],
++        'engineering_release_override': release_override,
+         'source_counts': {key: source_result[key] for key in ('passed', 'failed', 'ignored', 'suite_results')},
+         'unchanged_foundation_sha256': {str(path): value for path, value in FOUNDATION.items()},
+         'native_engine_packages': previous['native_engine_packages'],

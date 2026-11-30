@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "result": "PASS_COMPILER_FIXTURE_GENERATION",
+  "scope": "Separate exact9 CLI composite native comparison fixtures only; no native kernel check, packet gate, controller rebuild or original golden modification",
+  "generated_at": "2026-11-25T10:41:03.298547+00:00",
+  "controller": {
+    "path": "/tmp/aegis-source-candidate9-run3/bin/aegis",
+    "bytes": 9053272,
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "source_manifest": {
+    "path": "/tmp/aegis-source-candidate9-run3/frozen-inputs.json",
+    "bytes": 77926,
+    "sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c"
+  },
+  "source_result": {
+    "path": "/tmp/aegis-source-candidate9-run3/source-results.json",
+    "bytes": 335151,
+    "sha256": "c2a9d3b6efb6c2041e871c9c27757f2adc305a1eb83c567134112432829ea4c4"
+  },
+  "source_inputs_unchanged": true,
+  "original_policies_and_goldens_unchanged": true,
+  "production_source_changed": false,
+  "rust_main_table_goldens_changed": false,
+  "fixtures": [
+    {
+      "family": "ipv4",
+      "name": "07-services-protocols",
+      "policy": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/policy-fixtures/07-services-protocols.json",
+        "bytes": 7558,
+        "sha256": "2f1074ecc8639d5e9f0cbb766fd9ea068d96f76b5aa948d362565078a9beb21e"
+      },
+      "original_golden": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/policy-fixtures/07-services-protocols.nft",
+        "bytes": 5068,
+        "sha256": "a4f9a0f6fd680ee745264c5d8c009a5b0a6af6957c709a206574df97e049efaa"
+      },
+      "original_golden_kind": "main_table_only",
+      "unchanged_main_bytes": 5068,
+      "unchanged_main_sha256": "a4f9a0f6fd680ee745264c5d8c009a5b0a6af6957c709a206574df97e049efaa",
+      "full_cli_bytes": 5413,
+      "full_cli_sha256": "9c40ce21fb1de33073e7a6eee772c6fd1ff996a1b144f35570d9b4dafad31a27",
+      "output_relative_path": "ipv4/07-services-protocols.nft",
+      "disabled_extension_suffix": {
+        "bytes": 345,
+        "sha256": "424150292906426f8ff380c476c964e345782fbf7b434b9a5f5389b2d78c4a27",
+        "management_fingerprint_comment": "aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7",
+        "exact_reviewed_text": "# AEGIS Geo policy v1\n# management-sha256 aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7\nadd table inet aegis_geo\ndelete table inet aegis_geo\ntable inet aegis_geo {\n  comment \"aegis:geo:v1\"\n}\n# AEGIS queue classification v1\nadd table inet aegis_qos\ndelete table inet aegis_qos\ntable inet aegis_qos {\n  comment \"aegis:qos:v1\"\n}\n",
+        "shape": "Two exact add/delete/empty-owned-table resets; no hooks, chains, rules or verdicts; only the management fingerprint comment varies"
+      },
+      "main_matches_original": true,
+      "original_full_composite_identical": false,
+      "command_receipt": "ipv4-07-services-protocols.command.json",
+      "diff": "ipv4-07-services-protocols.patch"
+    },
+    {
+      "family": "ipv4",
+      "name": "01-default",
+      "policy": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/policy-fixtures/01-default.json",
+        "bytes": 2263,
+        "sha256": "7255beef97fb2d03c4526bed5f0694e1b61884527451c0035f8a95f82e3f69aa"
+      },
+      "original_golden": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/policy-fixtures/01-default.nft",
+        "bytes": 2686,
+        "sha256": "822966166cd3235c6048d41fbf58efc0de831a136d52c0bbde89fd746eb8ba06"
+      },
+      "original_golden_kind": "main_table_only",
+      "unchanged_main_bytes": 2686,
+      "unchanged_main_sha256": "822966166cd3235c6048d41fbf58efc0de831a136d52c0bbde89fd746eb8ba06",
+      "full_cli_bytes": 3031,
+      "full_cli_sha256": "035242ca6ae8812c64b657fd2545f294f81bfb08bb29acbf2185884d281bd2d7",
+      "output_relative_path": "ipv4/01-default.nft",
+      "disabled_extension_suffix": {
+        "bytes": 345,
+        "sha256": "424150292906426f8ff380c476c964e345782fbf7b434b9a5f5389b2d78c4a27",
+        "management_fingerprint_comment": "aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7",
+        "exact_reviewed_text": "# AEGIS Geo policy v1\n# management-sha256 aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7\nadd table inet aegis_geo\ndelete table inet aegis_geo\ntable inet aegis_geo {\n  comment \"aegis:geo:v1\"\n}\n# AEGIS queue classification v1\nadd table inet aegis_qos\ndelete table inet aegis_qos\ntable inet aegis_qos {\n  comment \"aegis:qos:v1\"\n}\n",
+        "shape": "Two exact add/delete/empty-owned-table resets; no hooks, chains, rules or verdicts; only the management fingerprint comment varies"
+      },
+      "main_matches_original": true,
+      "original_full_composite_identical": false,
+      "command_receipt": "ipv4-01-default.command.json",
+      "diff": "ipv4-01-default.patch"
+    },
+    {
+      "family": "ipv4",
+      "name": "03-features-ips-closed",
+      "policy": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/policy-fixtures/03-features-ips-closed.json",
+        "bytes": 5555,
+        "sha256": "3df0d219d57fe64e12cdb229ffae139d069431ca93274f4fc9d41a5049f32dad"
+      },
+      "original_golden": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/policy-fixtures/03-features-ips-closed.nft",
+        "bytes": 4805,
+        "sha256": "2bfa3a69c701a9d399e2fbbd0bca5a8f7362ed8b4477e0436067c6e4a480e02a"
+      },
+      "original_golden_kind": "main_table_only",
+      "unchanged_main_bytes": 4805,
+      "unchanged_main_sha256": "2bfa3a69c701a9d399e2fbbd0bca5a8f7362ed8b4477e0436067c6e4a480e02a",
+      "full_cli_bytes": 5150,
+      "full_cli_sha256": "7c05f7c592d6fb2bcedc7da3be1d8e4ac2fafbba96d78bbf43f7708b6e3a3250",
+      "output_relative_path": "ipv4/03-features-ips-closed.nft",
+      "disabled_extension_suffix": {
+        "bytes": 345,
+        "sha256": "424150292906426f8ff380c476c964e345782fbf7b434b9a5f5389b2d78c4a27",
+        "management_fingerprint_comment": "aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7",
+        "exact_reviewed_text": "# AEGIS Geo policy v1\n# management-sha256 aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7\nadd table inet aegis_geo\ndelete table inet aegis_geo\ntable inet aegis_geo {\n  comment \"aegis:geo:v1\"\n}\n# AEGIS queue classification v1\nadd table inet aegis_qos\ndelete table inet aegis_qos\ntable inet aegis_qos {\n  comment \"aegis:qos:v1\"\n}\n",
+        "shape": "Two exact add/delete/empty-owned-table resets; no hooks, chains, rules or verdicts; only the management fingerprint comment varies"
+      },
+      "main_matches_original": true,
+      "original_full_composite_identical": false,
+      "command_receipt": "ipv4-03-features-ips-closed.command.json",
+      "diff": "ipv4-03-features-ips-closed.patch"
+    },
+    {
+      "family": "ipv4",
+      "name": "04-features-ips-bypass",
+      "policy": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/policy-fixtures/04-features-ips-bypass.json",
+        "bytes": 5554,
+        "sha256": "aa89e555466926e265a400445c6e9c70f5a9546e884c3df8efe9263eac49f76a"
+      },
+      "original_golden": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/policy-fixtures/04-features-ips-bypass.nft",
+        "bytes": 4819,
+        "sha256": "24c3603e7779ff9ac8fe368469d8a46e8341f2ae12751789bec6245d1019b3e4"
+      },
+      "original_golden_kind": "main_table_only",
+      "unchanged_main_bytes": 4819,
+      "unchanged_main_sha256": "24c3603e7779ff9ac8fe368469d8a46e8341f2ae12751789bec6245d1019b3e4",
+      "full_cli_bytes": 5164,
+      "full_cli_sha256": "fa4d64e14348ba072f5b403b5a97bed1333ee19ac9dfae6a9bd26e983099c0bc",
+      "output_relative_path": "ipv4/04-features-ips-bypass.nft",
+      "disabled_extension_suffix": {
+        "bytes": 345,
+        "sha256": "424150292906426f8ff380c476c964e345782fbf7b434b9a5f5389b2d78c4a27",
+        "management_fingerprint_comment": "aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7",
+        "exact_reviewed_text": "# AEGIS Geo policy v1\n# management-sha256 aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7\nadd table inet aegis_geo\ndelete table inet aegis_geo\ntable inet aegis_geo {\n  comment \"aegis:geo:v1\"\n}\n# AEGIS queue classification v1\nadd table inet aegis_qos\ndelete table inet aegis_qos\ntable inet aegis_qos {\n  comment \"aegis:qos:v1\"\n}\n",
+        "shape": "Two exact add/delete/empty-owned-table resets; no hooks, chains, rules or verdicts; only the management fingerprint comment varies"
+      },
+      "main_matches_original": true,
+      "original_full_composite_identical": false,
+      "command_receipt": "ipv4-04-features-ips-bypass.command.json",
+      "diff": "ipv4-04-features-ips-bypass.patch"
+    },
+    {
+      "family": "ipv6",
+      "name": "01-default",
+      "policy": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/fixtures/inspection-ipv6/01-default.json",
+        "bytes": 1624,
+        "sha256": "d0fc318469e22ab6b8da3cabf992719f14b1b10986aaec4cda1e550bd8f834e7"
+      },
+      "original_golden": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/fixtures/inspection-ipv6/01-default.nft",
+        "bytes": 2939,
+        "sha256": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c"
+      },
+      "original_golden_kind": "already_complete_composite",
+      "unchanged_main_bytes": 2594,
+      "unchanged_main_sha256": "493840179c54f274198374f637739b3da5943b19b12ae3dbc533c78704cf339e",
+      "full_cli_bytes": 2939,
+      "full_cli_sha256": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c",
+      "output_relative_path": "ipv6/01-default.nft",
+      "disabled_extension_suffix": {
+        "bytes": 345,
+        "sha256": "5a02226f256cddae39abcd55fd0eaf961a652847d447236e7806c44dd5919ff9",
+        "management_fingerprint_comment": "693d5fae8b01222be833e922e47fcac82acdf907379039d6a7f9773d4ef0dcac",
+        "exact_reviewed_text": "# AEGIS Geo policy v1\n# management-sha256 693d5fae8b01222be833e922e47fcac82acdf907379039d6a7f9773d4ef0dcac\nadd table inet aegis_geo\ndelete table inet aegis_geo\ntable inet aegis_geo {\n  comment \"aegis:geo:v1\"\n}\n# AEGIS queue classification v1\nadd table inet aegis_qos\ndelete table inet aegis_qos\ntable inet aegis_qos {\n  comment \"aegis:qos:v1\"\n}\n",
+        "shape": "Two exact add/delete/empty-owned-table resets; no hooks, chains, rules or verdicts; only the management fingerprint comment varies"
+      },
+      "main_matches_original": true,
+      "original_full_composite_identical": true,
+      "command_receipt": "ipv6-01-default.command.json",
+      "diff": "ipv6-01-default.patch"
+    },
+    {
+      "family": "ipv6",
+      "name": "03-features-ips-closed",
+      "policy": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/fixtures/inspection-ipv6/03-features-ips-closed.json",
+        "bytes": 1623,
+        "sha256": "685f130ad3e26b85d21c86fefd99b855ab66cce83817aeb97211a09cde86a920"
+      },
+      "original_golden": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/fixtures/inspection-ipv6/03-features-ips-closed.nft",
+        "bytes": 3106,
+        "sha256": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957"
+      },
+      "original_golden_kind": "already_complete_composite",
+      "unchanged_main_bytes": 2761,
+      "unchanged_main_sha256": "a5242528e5a86c7f97b3a60e35c58ba3d02b6cda296f7c00e153cc99ced34786",
+      "full_cli_bytes": 3106,
+      "full_cli_sha256": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957",
+      "output_relative_path": "ipv6/03-features-ips-closed.nft",
+      "disabled_extension_suffix": {
+        "bytes": 345,
+        "sha256": "5a02226f256cddae39abcd55fd0eaf961a652847d447236e7806c44dd5919ff9",
+        "management_fingerprint_comment": "693d5fae8b01222be833e922e47fcac82acdf907379039d6a7f9773d4ef0dcac",
+        "exact_reviewed_text": "# AEGIS Geo policy v1\n# management-sha256 693d5fae8b01222be833e922e47fcac82acdf907379039d6a7f9773d4ef0dcac\nadd table inet aegis_geo\ndelete table inet aegis_geo\ntable inet aegis_geo {\n  comment \"aegis:geo:v1\"\n}\n# AEGIS queue classification v1\nadd table inet aegis_qos\ndelete table inet aegis_qos\ntable inet aegis_qos {\n  comment \"aegis:qos:v1\"\n}\n",
+        "shape": "Two exact add/delete/empty-owned-table resets; no hooks, chains, rules or verdicts; only the management fingerprint comment varies"
+      },
+      "main_matches_original": true,
+      "original_full_composite_identical": true,
+      "command_receipt": "ipv6-03-features-ips-closed.command.json",
+      "diff": "ipv6-03-features-ips-closed.patch"
+    },
+    {
+      "family": "ipv6",
+      "name": "04-features-ips-bypass",
+      "policy": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/fixtures/inspection-ipv6/04-features-ips-bypass.json",
+        "bytes": 1622,
+        "sha256": "77ae846eccc0b19ba1982efd9755499297b1370bcac2f2a525ebbfead6451161"
+      },
+      "original_golden": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/fixtures/inspection-ipv6/04-features-ips-bypass.nft",
+        "bytes": 3120,
+        "sha256": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef"
+      },
+      "original_golden_kind": "already_complete_composite",
+      "unchanged_main_bytes": 2775,
+      "unchanged_main_sha256": "35eaa1f142eaeb3a5a88bbcc5eaa7b415b112c37f1dd471971792ecc7b08fa85",
+      "full_cli_bytes": 3120,
+      "full_cli_sha256": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef",
+      "output_relative_path": "ipv6/04-features-ips-bypass.nft",
+      "disabled_extension_suffix": {
+        "bytes": 345,
+        "sha256": "5a02226f256cddae39abcd55fd0eaf961a652847d447236e7806c44dd5919ff9",
+        "management_fingerprint_comment": "693d5fae8b01222be833e922e47fcac82acdf907379039d6a7f9773d4ef0dcac",
+        "exact_reviewed_text": "# AEGIS Geo policy v1\n# management-sha256 693d5fae8b01222be833e922e47fcac82acdf907379039d6a7f9773d4ef0dcac\nadd table inet aegis_geo\ndelete table inet aegis_geo\ntable inet aegis_geo {\n  comment \"aegis:geo:v1\"\n}\n# AEGIS queue classification v1\nadd table inet aegis_qos\ndelete table inet aegis_qos\ntable inet aegis_qos {\n  comment \"aegis:qos:v1\"\n}\n",
+        "shape": "Two exact add/delete/empty-owned-table resets; no hooks, chains, rules or verdicts; only the management fingerprint comment varies"
+      },
+      "main_matches_original": true,
+      "original_full_composite_identical": true,
+      "command_receipt": "ipv6-04-features-ips-bypass.command.json",
+      "diff": "ipv6-04-features-ips-bypass.patch"
+    }
+  ],
+  "fixture_count": 7,
+  "ipv4_main_goldens_preserved": 4,
+  "ipv6_existing_composites_identical": 3,
+  "constrained_suffix_negative_checks": {
+    "passed": 4,
+    "cases": [
+      "appended rule",
+      "inserted hooked chain",
+      "missing owned-table reset",
+      "malformed fingerprint comment"
+    ]
+  },
+  "native_comparison_contract": "Native child scripts must retain full byte-for-byte CLI-output comparison against these complete files; do not strip extension output or accept arbitrary suffixes.",
+  "native_result": "PENDING_SEPARATE_GUEST_RECEIPT",
+  "required_media_mapping": {
+    "services07": "fixtures/07-services-protocols.nft uses ipv4/07-services-protocols.nft; JSON and DNS/actions fixtures remain original",
+    "inspection4": "inspection4/<name>.nft uses ipv4/<name>.nft plus original IPv4 JSON; pass AEGIS_INSPECTION_FIXTURES=/run/m04-media/inspection4",
+    "inspection6": "inspection6/<name>.nft uses ipv6/<name>.nft plus original IPv6 JSON; existing explicit selector remains"
+  },
+  "reviewed_compiler_sources": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/main.rs",
+      "bytes": 23338,
+      "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/extensions.rs",
+      "bytes": 28407,
+      "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/geo.rs",
+      "bytes": 45272,
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/qos.rs",
+      "bytes": 68694,
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+    }
+  ],
+  "source_inputs_scope": "The 14 original policy/golden files, exact source-bound controller, and listed compiler-source files. This does not claim that the complete current repository is identical to the historical 326-file snapshot; new diagnostic fixture files and the separately recorded media-path delta are intentional."
+}

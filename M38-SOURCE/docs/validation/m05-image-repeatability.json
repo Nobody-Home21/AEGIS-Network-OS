@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "operation": "same-toolchain-repeat-core-image-construction",
+  "result": "PASS",
+  "release_candidate": "final-controller-after-marker-and-gateway-preflight-corrections",
+  "controller_sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e",
+  "source_kernel_provenance_sha256": "35450a3a90de57266238a50affe76d8ebe684f484e4d3880e826fadfae96840b",
+  "fresh_buildroot_build": false,
+  "kernel_compilation_repeated": false,
+  "scope": "Two independent CPIO/ISO constructions per profile from identical frozen inputs; no cross-host, whole-toolchain rebuild or runtime-qualification claim.",
+  "checks": [
+    {
+      "profile": "engineering",
+      "artifact": "aegis-0.5.0-validation-x86_64.iso",
+      "original": ".validation/m05-images/engineering/aegis-0.5.0-validation-x86_64.iso",
+      "repeat": ".validation/m05-images/final-repeat/engineering/aegis-0.5.0-validation-x86_64.iso",
+      "bytes": 79405056,
+      "sha256": "7ad9d8ffe63b32b09d1348966ed2dbe623b652abe10bdb2b20b47642d6f37be7",
+      "full_byte_comparison_identical": true
+    },
+    {
+      "profile": "engineering",
+      "artifact": "initramfs.gz",
+      "original": ".validation/m05-images/engineering/initramfs.gz",
+      "repeat": ".validation/m05-images/final-repeat/engineering/initramfs.gz",
+      "bytes": 46318142,
+      "sha256": "ef6c95ea73e4824eda11094587673d1cfa9fccaae2cda922cf626078a1a42b53",
+      "full_byte_comparison_identical": true
+    },
+    {
+      "profile": "source",
+      "artifact": "aegis-0.5.0-source-x86_64.iso",
+      "original": ".validation/m05-images/source/aegis-0.5.0-source-x86_64.iso",
+      "repeat": ".validation/m05-images/final-repeat/source/aegis-0.5.0-source-x86_64.iso",
+      "bytes": 84803584,
+      "sha256": "157a17e5f966edabe6ad4e33d7b4028b4528c475e79fc88c9bb7c8dbda1d19b3",
+      "full_byte_comparison_identical": true
+    },
+    {
+      "profile": "source",
+      "artifact": "initramfs.gz",
+      "original": ".validation/m05-images/source/initramfs.gz",
+      "repeat": ".validation/m05-images/final-repeat/source/initramfs.gz",
+      "bytes": 48154101,
+      "sha256": "134fdfea9852e4a8ce266d55f363b1e45362224e8f0d8eb5513ed107a4fedb6d",
+      "full_byte_comparison_identical": true
+    }
+  ]
+}

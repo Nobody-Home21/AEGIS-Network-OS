@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "checks": 4,
+  "scope": "Native SquashFS metadata; Keepalived retry remains a separate guest gate",
+  "builder_sha256": "d64e7e143bdbafbcbb037aba025607c4316a34dea5b644fe574c43f1b7229d9d",
+  "test_sha256": "8908a67b15d64c9e677779c10c16b725f6487b604192b90bfa136d8b1dbdbbc5",
+  "mksquashfs_sha256": "ea9ac9b6697186082d68b88cb20a747bc981bfbb6cf383233eb22532bf53d0ec",
+  "unsquashfs_sha256": "1ecc68e64fbc975c0b1959cbf21cefb4c2376b0bcc5cec695f757b60165aae1e",
+  "build_uid": 1000,
+  "build_gid": 1000,
+  "results": {
+    "inherited-root-control": {
+      "image_sha256": "0d35d2124eca56c89b0b61a3405483723132313865efdf3ca441961cf6976da4",
+      "metadata": {
+        "squashfs-root": {
+          "mode": "drwxr-xr-x",
+          "uid": 1000,
+          "gid": 1000
+        },
+        "squashfs-root/service-data": {
+          "mode": "-rw-------",
+          "uid": 65520,
+          "gid": 65520
+        },
+        "squashfs-root/usr": {
+          "mode": "drwxr-xr-x",
+          "uid": 0,
+          "gid": 0
+        },
+        "squashfs-root/usr/bin": {
+          "mode": "drwxr-xr-x",
+          "uid": 0,
+          "gid": 0
+        },
+        "squashfs-root/usr/bin/aegis": {
+          "mode": "-rwxr-xr-x",
+          "uid": 0,
+          "gid": 0
+        }
+      }
+    },
+    "fixed-root": {
+      "image_sha256": "e780695f1a4b0e28f80e57530d8d0f17235b24a2c8649f99f820cb861a722a5b",
+      "metadata": {
+        "squashfs-root": {
+          "mode": "drwxr-xr-x",
+          "uid": 0,
+          "gid": 0
+        },
+        "squashfs-root/service-data": {
+          "mode": "-rw-------",
+          "uid": 65520,
+          "gid": 65520
+        },
+        "squashfs-root/usr": {
+          "mode": "drwxr-xr-x",
+          "uid": 0,
+          "gid": 0
+        },
+        "squashfs-root/usr/bin": {
+          "mode": "drwxr-xr-x",
+          "uid": 0,
+          "gid": 0
+        },
+        "squashfs-root/usr/bin/aegis": {
+          "mode": "-rwxr-xr-x",
+          "uid": 0,
+          "gid": 0
+        }
+      }
+    }
+  }
+}

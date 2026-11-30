@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only preservation of the exact ephemeral diagnostic optical medium while its existing guest continues; no guest interaction or runtime changes",
+  "source_temporary_directory": "/tmp/aegis-m04-guest-ke0adx2v",
+  "iso_bytes": 6725632,
+  "iso_sha256": "e5ecafb845c2d58e4f68dd23f2832fe6561e2e046cc76d8db8be0ab24b23e4e3",
+  "archive": "diagnostic-medium.iso.gz",
+  "archive_bytes": 2963776,
+  "archive_sha256": "42abb92ab13ca2c95945cab4fd5190ee0550d6b4fd6cc49fc20696406bc4c59a",
+  "full_decompression_readback": true,
+  "source_rehashed_unchanged": true,
+  "all_fixture_file_hashes_match_current_runner_report": true,
+  "files": [
+    {
+      "path": "busybox",
+      "bytes": 2024544,
+      "mode": "0o755",
+      "sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd"
+    },
+    {
+      "path": "core-cli-composite-generation.json",
+      "bytes": 17308,
+      "mode": "0o755",
+      "sha256": "f262287e3b867c3f945750eed194fd61b47e7314ce4f12131f1fdd167b2fc733"
+    },
+    {
+      "path": "core-m05-inspection-selftest.sh",
+      "bytes": 21723,
+      "mode": "0o755",
+      "sha256": "9b263397d1549612cade2e4aab167fadaf4381c0f28a7a6feaa70247a844f8f9"
+    },
+    {
+      "path": "core-m05-network-selftest.sh",
+      "bytes": 18663,
+      "mode": "0o755",
+      "sha256": "4cb0b49eaec3c0c080c0e360f0161d496ed0494a4830353da6aaafe71010a68e"
+    },
+    {
+      "path": "core-m05-services-selftest.sh",
+      "bytes": 16399,
+      "mode": "0o755",
+      "sha256": "f83111c7bd4294723054d7edfcd191e6470a3a6b3c7e6348b712875827c5ff60"
+    },
+    {
+      "path": "core-services-probe",
+      "bytes": 1475968,
+      "mode": "0o755",
+      "sha256": "6ec0c09bf8bbd4b0c7101919b8ee3e027aa2117dc3439d7bc6c34bce17e92b1a"
+    },
+    {
+      "path": "dns-query-probe",
+      "bytes": 1220832,
+      "mode": "0o755",
+      "sha256": "74e36c16b6607411c224842c13fbe7751b0bd56fab9b0aa6d396eb04317e5c81"
+    },
+    {
+      "path": "fixtures/07-services-protocols.actions.json",
+      "bytes": 3,
+      "mode": "0o644",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "fixtures/07-services-protocols.dnsmasq.conf",
+      "bytes": 577,
+      "mode": "0o644",
+      "sha256": "e4721662b8573be400c75ec73a1349399571c24890e82758e9f43c75724fb3c4"
+    },
+    {
+      "path": "fixtures/07-services-protocols.json",
+      "bytes": 7558,
+      "mode": "0o644",
+      "sha256": "2f1074ecc8639d5e9f0cbb766fd9ea068d96f76b5aa948d362565078a9beb21e"
+    },
+    {
+      "path": "fixtures/07-services-protocols.nft",
+      "bytes": 5413,
+      "mode": "0o644",
+      "sha256": "9c40ce21fb1de33073e7a6eee772c6fd1ff996a1b144f35570d9b4dafad31a27"
+    },
+    {
+      "path": "fixtures/dns-advanced.json",
+      "bytes": 3698,
+      "mode": "0o644",
+      "sha256": "c9767cc2945033ff0cb9573d1553c50a1cda2390001d14e03045af8f6fdef80b"
+    },
+    {
+      "path": "fixtures/dns-client-only.json",
+      "bytes": 3681,
+      "mode": "0o644",
+      "sha256": "d19b70a0b7930eb3ee238e4b0369a548fd788f6569bc0d2470ff3468db7c551f"
+    },
+    {
+      "path": "fixtures/dns-disabled.json",
+      "bytes": 3682,
+      "mode": "0o644",
+      "sha256": "7bed3fa2d656e46f1190d46ae0675ee7685d95827556322f05b5ce916bfb8c2e"
+    },
+    {
+      "path": "fixtures/dns-lan-only.json",
+      "bytes": 3699,
+      "mode": "0o644",
+      "sha256": "1edf35e66af33d058a551fdd60b17854ea40d683b772f6595c7cb6ed4103842e"
+    },
+    {
+      "path": "inspection4/01-default.json",
+      "bytes": 2263,
+      "mode": "0o755",
+      "sha256": "7255beef97fb2d03c4526bed5f0694e1b61884527451c0035f8a95f82e3f69aa"
+    },
+    {
+      "path": "inspection4/01-default.nft",
+      "bytes": 3031,
+      "mode": "0o755",
+      "sha256": "035242ca6ae8812c64b657fd2545f294f81bfb08bb29acbf2185884d281bd2d7"
+    },
+    {
+      "path": "inspection4/03-features-ips-closed.json",
+      "bytes": 5555,
+      "mode": "0o755",
+      "sha256": "3df0d219d57fe64e12cdb229ffae139d069431ca93274f4fc9d41a5049f32dad"
+    },
+    {
+      "path": "inspection4/03-features-ips-closed.nft",
+      "bytes": 5150,
+      "mode": "0o755",
+      "sha256": "7c05f7c592d6fb2bcedc7da3be1d8e4ac2fafbba96d78bbf43f7708b6e3a3250"
+    },
+    {
+      "path": "inspection4/04-features-ips-bypass.json",
+      "bytes": 5554,
+      "mode": "0o755",
+      "sha256": "aa89e555466926e265a400445c6e9c70f5a9546e884c3df8efe9263eac49f76a"
+    },
+    {
+      "path": "inspection4/04-features-ips-bypass.nft",
+      "bytes": 5164,
+      "mode": "0o755",
+      "sha256": "fa4d64e14348ba072f5b403b5a97bed1333ee19ac9dfae6a9bd26e983099c0bc"
+    },
+    {
+      "path": "inspection6/01-default.json",
+      "bytes": 1624,
+      "mode": "0o644",
+      "sha256": "d0fc318469e22ab6b8da3cabf992719f14b1b10986aaec4cda1e550bd8f834e7"
+    },
+    {
+      "path": "inspection6/01-default.nft",
+      "bytes": 2939,
+      "mode": "0o644",
+      "sha256": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c"
+    },
+    {
+      "path": "inspection6/03-features-ips-closed.json",
+      "bytes": 1623,
+      "mode": "0o644",
+      "sha256": "685f130ad3e26b85d21c86fefd99b855ab66cce83817aeb97211a09cde86a920"
+    },
+    {
+      "path": "inspection6/03-features-ips-closed.nft",
+      "bytes": 3106,
+      "mode": "0o644",
+      "sha256": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957"
+    },
+    {
+      "path": "inspection6/04-features-ips-bypass.json",
+      "bytes": 1622,
+      "mode": "0o644",
+      "sha256": "77ae846eccc0b19ba1982efd9755499297b1370bcac2f2a525ebbfead6451161"
+    },
+    {
+      "path": "inspection6/04-features-ips-bypass.nft",
+      "bytes": 3120,
+      "mode": "0o644",
+      "sha256": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef"
+    },
+    {
+      "path": "product-dns-peer.sh",
+      "bytes": 4395,
+      "mode": "0o755",
+      "sha256": "872d858a62e5ab179fa9ec920ece88d6e7050ed892819582b316b1996dcf2ddf"
+    },
+    {
+      "path": "services-m04-selftest.sh",
+      "bytes": 19708,
+      "mode": "0o755",
+      "sha256": "b4c71e09d5121c652ac2eb3f8e1a1ecd598103f340640b05a0236dc75d21b4c3"
+    },
+    {
+      "path": "services-probe",
+      "bytes": 1432256,
+      "mode": "0o755",
+      "sha256": "8a4d18aa590014c462c27d0f54985e5d19f39ccd2a26db2d263eb7e3910feee6"
+    }
+  ]
+}

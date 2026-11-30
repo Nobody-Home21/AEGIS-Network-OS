@@ -1,0 +1,17 @@
+{
+  "fixture": "Copy of resolved source kernel configuration with NFT_QUEUE disabled; requested fragment entry also removed",
+  "product_configuration_modified": false,
+  "expected_result": "Build gate refuses missing required queue support independently of fragment",
+  "exit_status": 1,
+  "failures": [
+    {
+      "symbol": "CONFIG_NFT_QUEUE",
+      "required": "y",
+      "actual": "n",
+      "group": "packet_rules_and_inspection"
+    }
+  ],
+  "observed_build_gate_result": "FAIL",
+  "test_result": "PASS",
+  "expected_refusal_observed": true
+}

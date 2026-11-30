@@ -1,0 +1,29 @@
+{
+  "scope": "Guard-only support for exact inert default kernel6.12.117-aegis06.1 interfaces; no packet/service assertions changed",
+  "scripts": [
+    {
+      "script": "appliance/validation/core-m05-network-selftest.sh",
+      "before_sha256": "2b0508471940709677921eb7bac606d4239bf3dce137b2ee4bccf66bb5611102",
+      "after_sha256": "4cb0b49eaec3c0c080c0e360f0161d496ed0494a4830353da6aaafe71010a68e",
+      "unchanged_prefix_sha256": "059f9234c2cf96ddadacdf5f0e1f3da0ceee4edd8c60b2346cd82ab6b35dd438",
+      "unchanged_packet_and_service_body_sha256": "4bfbec8f7ffb18f45c15d05f270ac7f7e84d1a89fbd549689b75eb9184c3f6e6",
+      "only_namespace_guard_changed": true
+    },
+    {
+      "script": "appliance/validation/core-m05-services-selftest.sh",
+      "before_sha256": "89cbe586c72282e3c68eb21db5ce07c50ba839940a14812321ca3033ded8097b",
+      "after_sha256": "f83111c7bd4294723054d7edfcd191e6470a3a6b3c7e6348b712875827c5ff60",
+      "unchanged_prefix_sha256": "fc18912472e34ff79437146b51dd67a83c917acc63022cb119f0cc1bdf126360",
+      "unchanged_packet_and_service_body_sha256": "527bdac8da9c84842cb75a37ed7fbb3023452d7a253481f517ff48a3407ae9c9",
+      "only_namespace_guard_changed": true
+    },
+    {
+      "script": "appliance/validation/services-m04-selftest.sh",
+      "before_sha256": "44f3256f89da76c96970ccda3b629376d5c9ad4eddce1452b9a5b2bd2c8b0421",
+      "after_sha256": "b4c71e09d5121c652ac2eb3f8e1a1ecd598103f340640b05a0236dc75d21b4c3",
+      "unchanged_prefix_sha256": "493ad06ab38e2a3deb3e7f53e6d9aaa71616bca5cd303612294a57ed94b321e5",
+      "unchanged_packet_and_service_body_sha256": "229c22bb1ba8c81f9b00394b8a5aca391620ba3bc74cc751b022bb8ba8bf6417",
+      "only_namespace_guard_changed": true
+    }
+  ]
+}

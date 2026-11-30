@@ -1,0 +1,98 @@
+{
+  "initramfs_sha256": "57ed0b411f0f8c68e31928bb9cf48ec09223e00cd1484d75450a491153180cce",
+  "entries": 2560,
+  "critical_files": {
+    "etc/aegis/release.json": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "bytes": 192,
+      "sha256": "c888e712626a89c0da7dead9c08357e2f93333e240a7f6f3d55ce6e015013590"
+    },
+    "etc/aegis/update-trust.json": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "bytes": 250,
+      "sha256": "b96e655c9541e7808b1535b9a86f1430b8a0f66fe9d777defde1a732098a059d"
+    },
+    "etc/group": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "bytes": 407,
+      "sha256": "96d1c0e3ade9f91958e49a4116319427125249d0b5fd476850fb73880e118601"
+    },
+    "etc/init.d/S40aegis": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "bytes": 17056,
+      "sha256": "1aa97b5c2ea6202138dc420a662ef0a70788568e4830f699003b1727bfbbfb87"
+    },
+    "etc/init.d/S41aegis-console": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "bytes": 204,
+      "sha256": "83dad2ea143228f89736f47962a93a111163d45fcbf0d013388c71fa48a71c24"
+    },
+    "etc/passwd": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "bytes": 670,
+      "sha256": "2e129e89b557faab5d3b10fd991b970fd9361cc4c2ea6a450d0da3740152636f"
+    },
+    "etc/shadow": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o600",
+      "bytes": 243,
+      "sha256": "c9d51508797c169ad2644fdbb16da2f9d03b2ab7bee23ffafd3a00203f41018e"
+    },
+    "init": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "bytes": 2011,
+      "sha256": "5b5d97382cd7de85b72a68a570db3d4df85c4e37bea777f693c03f87393035b2"
+    },
+    "usr/bin/aegis": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "bytes": 5408496,
+      "sha256": "203a067eba4f23d413402c17b626505f6399169268ca64e8e05551f66cdd67ad"
+    },
+    "usr/sbin/aegis-boot-slot": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "bytes": 2642,
+      "sha256": "1f5a41adb3366ae24bdcfd74208a14930f048cbe4ba3d62ecabe8e6178fd96f3"
+    },
+    "usr/sbin/aegis-kernel-hardening": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "bytes": 1142,
+      "sha256": "461b98eb0b86f513ee5e1b74c2cc23cdd44c12a83daf2dcac0385a88f9134faa"
+    },
+    "var/lib/aegis": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o700",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "var/log": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "private_signing_key_packaged": false
+}

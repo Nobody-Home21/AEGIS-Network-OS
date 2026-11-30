@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-11-25T15:51:18.175683+00:00",
+  "source_run3_complete_failure_preserved_first": true,
+  "root_controlled_edit_boundary": true,
+  "production_changes": "Policy-aware optional automatic IPv6 DNS; separate process port0 retained. UI explains empty-list behavior.",
+  "fixture_correction": "Retained-pool test updated to current disable/explicit-delete contract. Provider fixture change separately recorded.",
+  "files": [
+    {
+      "path": "src/advanced.rs",
+      "bytes": 182163,
+      "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc"
+    },
+    {
+      "path": "src/policy.rs",
+      "bytes": 100130,
+      "sha256": "e592fb342bd8cac29e38b82243c93e28004b28cd17b9c2ba14c212f9cee7a01e"
+    },
+    {
+      "path": "tests/advanced.rs",
+      "bytes": 23948,
+      "sha256": "c213f4192da89d9d57f67e2a717d4b535f19820f64474a69fcae7f616ac82701"
+    },
+    {
+      "path": "tests/services_independent.rs",
+      "bytes": 18327,
+      "sha256": "09c39ea85728b302f3fb4eb3873286dfe3b5be670468fddbc090fd05e66cbf89"
+    },
+    {
+      "path": "tests/network/link_recovery.rs",
+      "bytes": 20470,
+      "sha256": "bbdf7f23a95b745f0c29934944286eb9efbf1ec54002382386539ae54a0bdb6f"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 169640,
+      "sha256": "7b4d391d4e10dc1034111e72e89e4cf38b3aa66b7428b3e871ae1fd096d6f999"
+    }
+  ],
+  "test_execution": "PENDING"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scope": "Prepared only; no held source changed",
+  "production_applied": false,
+  "native_execution": false,
+  "before_sha256": "cdfec18fcb03bdf79fc08c8dd92a525a3dd5e4676dbf05cbf28f4423908fa8ba",
+  "proposed_sha256": "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7",
+  "affected_types": [
+    "DhcpRelay",
+    "Ipv6Lan",
+    "PrefixDelegation",
+    "WireGuard",
+    "Tunnel",
+    "Vrf"
+  ],
+  "new_omitted_enabled": false,
+  "stored_explicit_true": "Preserved: each type derives Serialize without skipping enabled; supported API/init persistence serializes the typed snapshot",
+  "legacy_global_options": "Unchanged None inference from explicitly enabled rows",
+  "other_yes_defaults": "TimeServer.nts and OspfInterface.passive remain true",
+  "compatibility_limit": "A newly submitted raw JSON row that omits enabled becomes configured-but-disabled; manually authored historical raw JSON must explicitly set enabled:true to request activation. No supported stored snapshot migration dependency on omission was found."
+}

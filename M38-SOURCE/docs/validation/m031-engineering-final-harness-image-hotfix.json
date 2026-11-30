@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "operation": "reviewed-controller-release-hotfix",
+  "profile": "engineering",
+  "fresh_buildroot_build": false,
+  "harness_sha256": "0a8ff15b513fef9399b3c4a0ee8dbc1528ba10a4f48d75272fbc8f8f16a7df6f",
+  "newc_parser_sha256": "d008bfd9ca98e1f9eaeed2711032be46afe4ba4bf5b903e97e458f434d53f632",
+  "xorriso_sha256": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544",
+  "input_iso_sha256": "d3935ac0292613a2ff64b691ef698950af290c3343e46e41a9e3464f55d2229b",
+  "output_iso_sha256": "2b2e033221593e107710f3e19223f28d1954bbee6f3aa8a2f4d937877e230e10",
+  "input_iso_bytes": 78745600,
+  "output_iso_bytes": 78743552,
+  "input_initramfs_sha256": "a2e1f1f2c37c2dd13bb3b596bf8b0fa6304187cfba30e071e9291f715baac473",
+  "output_initramfs_sha256": "680609f880ff64e6f05aee2c750948f44e79e829d20993643f7cd29c7d1b827d",
+  "controller_sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091",
+  "kernel_sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed",
+  "source_date_epoch": 1795478400,
+  "iso_changed_regular_files": [
+    "/boot/SHA256SUMS",
+    "/boot/initramfs.gz"
+  ],
+  "all_other_iso_regular_payloads_byte_identical": true,
+  "iso_filesystem_features_replayed": true,
+  "iso_emulated_multisession": false,
+  "iso_boot_metadata": "El Torito/system-area layout replayed by xorriso; bootloader file payloads unchanged",
+  "iso_payload_inventory_before": {
+    "/EFI/BOOT/BOOTX64.EFI": {
+      "lba": 36485,
+      "bytes": 3596288,
+      "sha256": "42cb82501b6c6ddf56f875a2006ae16fdc5f8ca0c00ab74db35fd89751ae863a"
+    },
+    "/EFI/efiboot.img": {
+      "lba": 34,
+      "bytes": 16777216,
+      "sha256": "9f315cb718ff57d5b405016f323c1c291bf4c188fa28d32a7868cc63b760a11c"
+    },
+    "/boot/SHA256SUMS": {
+      "lba": 30541,
+      "bytes": 153,
+      "sha256": "7144dd314fde9f6a12198230673b4b3d3956715bac81529f83bd84c561f4aa82"
+    },
+    "/boot/grub/grub.cfg": {
+      "lba": 8245,
+      "bytes": 245,
+      "sha256": "4ba51c47ada61d4ae7ebbd30594c653f6106dbb5e71ed4e97daad9fa745779bb"
+    },
+    "/boot/initramfs.gz": {
+      "lba": 8246,
+      "bytes": 45659278,
+      "sha256": "a2e1f1f2c37c2dd13bb3b596bf8b0fa6304187cfba30e071e9291f715baac473"
+    },
+    "/boot/vmlinuz": {
+      "lba": 30542,
+      "bytes": 12171200,
+      "sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed"
+    },
+    "/isolinux/isolinux.bin": {
+      "lba": 8226,
+      "bytes": 38912,
+      "sha256": "f5f094179678cde3a858666ec008d27a19a7419e3cb6c48058c6c10db70d4b15"
+    },
+    "/isolinux/isolinux.cfg": {
+      "lba": 38241,
+      "bytes": 302,
+      "sha256": "9d742c5a4c0d20e50cc496d0992ce5075f7b946899843b26ca4d6812d70c4735"
+    },
+    "/isolinux/ldlinux.c32": {
+      "lba": 38242,
+      "bytes": 118724,
+      "sha256": "04f7a2be02cf16f4216b52c3a9f5add8fae55ca1557d6561759201733fe856cc"
+    }
+  },
+  "iso_payload_inventory_after": {
+    "/EFI/BOOT/BOOTX64.EFI": {
+      "lba": 14189,
+      "bytes": 3596288,
+      "sha256": "42cb82501b6c6ddf56f875a2006ae16fdc5f8ca0c00ab74db35fd89751ae863a"
+    },
+    "/EFI/efiboot.img": {
+      "lba": 34,
+      "bytes": 16777216,
+      "sha256": "9f315cb718ff57d5b405016f323c1c291bf4c188fa28d32a7868cc63b760a11c"
+    },
+    "/boot/SHA256SUMS": {
+      "lba": 16004,
+      "bytes": 153,
+      "sha256": "bdf52b29c1f0e0b60d26bcd537e3fcb1b915ac15ee3b8fc6cc3daf201d045e65"
+    },
+    "/boot/grub/grub.cfg": {
+      "lba": 8245,
+      "bytes": 245,
+      "sha256": "4ba51c47ada61d4ae7ebbd30594c653f6106dbb5e71ed4e97daad9fa745779bb"
+    },
+    "/boot/initramfs.gz": {
+      "lba": 16005,
+      "bytes": 45657700,
+      "sha256": "680609f880ff64e6f05aee2c750948f44e79e829d20993643f7cd29c7d1b827d"
+    },
+    "/boot/vmlinuz": {
+      "lba": 8246,
+      "bytes": 12171200,
+      "sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed"
+    },
+    "/isolinux/isolinux.bin": {
+      "lba": 8226,
+      "bytes": 38912,
+      "sha256": "f5f094179678cde3a858666ec008d27a19a7419e3cb6c48058c6c10db70d4b15"
+    },
+    "/isolinux/isolinux.cfg": {
+      "lba": 15945,
+      "bytes": 302,
+      "sha256": "9d742c5a4c0d20e50cc496d0992ce5075f7b946899843b26ca4d6812d70c4735"
+    },
+    "/isolinux/ldlinux.c32": {
+      "lba": 15946,
+      "bytes": 118724,
+      "sha256": "04f7a2be02cf16f4216b52c3a9f5add8fae55ca1557d6561759201733fe856cc"
+    }
+  },
+  "public_trust_configuration_and_userland_records_unchanged": true,
+  "signed_update_bundle_created": false,
+  "qualification": "Exact-image runtime gates required separately",
+  "base_release": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.3.0",
+    "sequence": 300,
+    "state_schema": 1
+  },
+  "release": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.3.1",
+    "sequence": 301,
+    "state_schema": 1
+  },
+  "archive_entries_including_trailer": 1859,
+  "changed_entries": 2,
+  "replaced_entries": [
+    {
+      "path": "/etc/aegis/release.json",
+      "before_sha256": "4b9ede09702cd653dd27197239a93f46c0a7f6525ca73836779f82c23a5b4208",
+      "after_sha256": "ce4705b59ecb7b6592f33b56e412443493d84cab6ef129ae6c9fb8875e5f3345",
+      "before_bytes": 192,
+      "after_bytes": 192,
+      "metadata_unchanged_except_size": true
+    },
+    {
+      "path": "/usr/bin/aegis",
+      "before_sha256": "35a7dffdd63b57c1d3a199a5ce7a14ef84fe9593b219311ac625389814b39d37",
+      "after_sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091",
+      "before_bytes": 5713968,
+      "after_bytes": 5717128,
+      "metadata_unchanged_except_size": true
+    }
+  ],
+  "image_kind_absence_preserved": true,
+  "all_other_records_byte_identical": true
+}

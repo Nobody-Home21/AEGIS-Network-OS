@@ -1,0 +1,168 @@
+--- src/utm.rs.before
++++ src/utm.rs
+@@ -90,7 +90,12 @@
+     /// Exact DNS domains and their descendants. These are visible exemptions
+     /// from decryption, never reported as inspected content.
+     pub splice_domains: Vec<String>,
+-    pub certificate_validity_days: u16,
++    /// Default only for a subsequent explicit CA-generation operation. This
++    /// does not rotate the current CA or cap Squid's origin-mimicking leaf
++    /// certificate dates. The old, previously inert name remains a read alias
++    /// so persisted policies retain their configured preference.
++    #[serde(alias = "certificate_validity_days")]
++    pub ca_default_validity_days: u16,
+     /// Additional public trust anchors for enterprise origin servers. System
+     /// roots remain enabled; private keys and arbitrary trust-file paths are
+     /// never accepted in policy.
+@@ -101,7 +106,7 @@
+         Self {
+             enabled: false,
+             splice_domains: vec![],
+-            certificate_validity_days: 365,
++            ca_default_validity_days: 365,
+             upstream_ca_certificates_pem: vec![],
+         }
+     }
+@@ -110,6 +115,10 @@
+ #[serde(default, deny_unknown_fields)]
+ pub struct AntivirusConfig {
+     pub enabled: bool,
++    /// Independently authorize the periodic signature updater. A manual,
++    /// signed update remains available when this switch or UTM is disabled.
++    pub automatic_updates: bool,
++    pub update_checks_per_day: u8,
+     pub max_object_bytes: u64,
+     pub max_expanded_bytes: u64,
+     pub max_archive_depth: u16,
+@@ -123,6 +132,8 @@
+     fn default() -> Self {
+         Self {
+             enabled: true,
++            automatic_updates: false,
++            update_checks_per_day: 12,
+             max_object_bytes: 32 * 1024 * 1024,
+             max_expanded_bytes: 128 * 1024 * 1024,
+             max_archive_depth: 12,
+@@ -212,9 +223,7 @@
+     if !(1..=1024).contains(&c.proxy.max_connections_per_client) {
+         bail!("proxy connection limit must be 1–1024");
+     }
+-    if !(1..=825).contains(&c.proxy.tls.certificate_validity_days) {
+-        bail!("inspection CA validity must be 1–825 days");
+-    }
++    ca_generation_days(&c.proxy.tls, None)?;
+     if c.proxy.tls.splice_domains.len() > 256 {
+         bail!("too many TLS exemptions");
+     }
+@@ -229,6 +238,9 @@
+     }
+     validate_public_ca_certificates(&c.proxy.tls.upstream_ca_certificates_pem)?;
+     let av = &c.antivirus;
++    if !(1..=50).contains(&av.update_checks_per_day) {
++        bail!("automatic signature checks must be 1–50 per day");
++    }
+     if !(1024..=256 * 1024 * 1024).contains(&av.max_object_bytes)
+         || !(av.max_object_bytes..=1024 * 1024 * 1024).contains(&av.max_expanded_bytes)
+     {
+@@ -261,6 +273,18 @@
+         bail!("invalid Redis cache limits");
+     }
+     Ok(())
++}
++
++/// Resolve the explicit request or configured default at CA creation time.
++/// Neither this preference nor changing it alters an existing CA or origin
++/// certificate validation. Squid's mimicked leaf dates remain a separate
++/// native certificate-generation behavior.
++pub fn ca_generation_days(tls: &TlsConfig, requested: Option<u16>) -> Result<u16> {
++    let days = requested.unwrap_or(tls.ca_default_validity_days);
++    if !(1..=825).contains(&days) {
++        bail!("inspection CA generation validity must be 1–825 days");
++    }
++    Ok(days)
+ }
+ 
+ /// Pure public-PEM/DER and resource validation. Native activation additionally
+@@ -448,7 +472,8 @@
+         u32::from(av.scan_timeout_seconds) * 1000
+     );
+     let freshclam = format!(
+-        "DatabaseOwner aegis-scan\nDatabaseDirectory {data}/signatures\nDatabaseMirror database.clamav.net\nConnectTimeout 10\nReceiveTimeout 30\nMaxAttempts 2\nForeground yes\nChecks 12\nNotifyClamd {run}/clamd.conf\nUpdateLogFile {run}/clamd/freshclam.log\nLogFileMaxSize 2M\nLogTime yes\n"
++        "DatabaseOwner aegis-scan\nDatabaseDirectory {data}/signatures\nDatabaseMirror database.clamav.net\nConnectTimeout 10\nReceiveTimeout 30\nMaxAttempts 2\nForeground yes\nChecks {}\nNotifyClamd {run}/clamd.conf\nUpdateLogFile {run}/clamd/freshclam.log\nLogFileMaxSize 2M\nLogTime yes\n",
++        av.update_checks_per_day
+     );
+     let redis = format!(
+         "# Metadata cache only; authoritative policy is outside Redis\nbind 127.0.0.1\nport 0\nprotected-mode yes\nunixsocket {run}/redis/redis.sock\nunixsocketperm 660\ndaemonize no\nset-proc-title no\npidfile {run}/redis/redis.pid\nlogfile \"\"\nloglevel warning\nsave \"\"\nappendonly no\nmaxmemory {}mb\nmaxmemory-policy allkeys-lru\nmaxclients 64\ntimeout 10\ntcp-keepalive 30\ndir {data}/redis\nuser default on nopass ~aegis:av:* -@all +get +set +ping\n",
+@@ -1771,22 +1796,34 @@
+     pub uid: u32,
+     pub supplemental_groups: Vec<u32>,
+ }
++/// The configured dependency set, shared by activation and health checks.
++/// Disabled optional services do not become requirements merely because their
++/// native executables are installed in the image.
++pub fn enabled_service_names(c: &UtmConfig) -> Vec<&'static str> {
++    let mut out = Vec::new();
++    if !c.enabled {
++        return out;
++    }
++    if c.redis.enabled {
++        out.push("redis");
++    }
++    if c.antivirus.enabled {
++        out.push("clamd");
++        if c.antivirus.automatic_updates {
++            out.push("freshclam");
++        }
++        out.push("icap");
++    }
++    out.push("squid");
++    out
++}
++
+ pub fn service_plan(c: &UtmConfig, p: &UtmPaths) -> Result<Vec<ServiceSpec>> {
+     validate(c)?;
+-    let mut out = Vec::new();
+-    if !c.enabled {
+-        return Ok(out);
+-    }
+-    if c.redis.enabled {
+-        out.push(service_spec("redis", p)?);
+-    }
+-    if c.antivirus.enabled {
+-        for name in ["clamd", "freshclam", "icap"] {
+-            out.push(service_spec(name, p)?);
+-        }
+-    }
+-    out.push(service_spec("squid", p)?);
+-    Ok(out)
++    enabled_service_names(c)
++        .into_iter()
++        .map(|name| service_spec(name, p))
++        .collect()
+ }
+ fn service_spec(name: &str, p: &UtmPaths) -> Result<ServiceSpec> {
+     Ok(match name {
+@@ -2359,7 +2396,22 @@
+     } else {
+         json!({"ready":false,"state":if c.enabled{"not_observed"}else{"disabled"}})
+     };
+-    json!({"enabled":c.enabled,"live_observation":live,"startup_recovery_pending":live && startup_recovery_pending(p),"reload_recovery_pending":live && reload_recovery_pending(p),"proxy_readiness":proxy_readiness,"service_journal":"durable_pre_exec_birth_then_owned_process","config":c,"services":processes,"tls":if live{ca_status(p)}else{json!({"available":false,"reason":"Lab mode does not inspect appliance certificates"})},"signatures":if live{signature_status(c,p)}else{json!({"available":false,"reason":"Lab mode does not inspect appliance signature databases"})},"http_cache_effective":c.enabled && c.cache.enabled && !c.antivirus.enabled,"readiness":{"clamd_cold_start_timeout_seconds":CLAMD_STARTUP_TIMEOUT_SECONDS,"other_service_timeout_seconds":15,"squid_reload_timeout_seconds":proxy_reload::RELOAD_TIMEOUT_SECONDS,"cold_start_requires_complete_signed_database_load":true},"archive_inspection":{"independent_bounds":true,"supported":["zip_stored","zip_deflate","gzip","posix_ustar"],"native_member_scans":true,"recognized_unsupported_formats":"block","universal_container_recognition":false},"scan_delivery":"complete_object_hold_then_verdict","proxy_mode":"explicit","tls_coverage":"managed_trusted_clients; exemptions are uninspected; unsupported/pinned/mTLS flows require policy outcome","redis_role":"disposable_versioned_verdict_metadata","native_qualified":false})
++    let update_enabled = c.enabled && c.antivirus.enabled && c.antivirus.automatic_updates;
++    let updater_running = processes
++        .iter()
++        .any(|process| process["service"] == "freshclam" && process["owned_running"] == true);
++    let update_state = if !live {
++        "not_observed"
++    } else if updater_running && !update_enabled {
++        "unexpected_running"
++    } else if !update_enabled {
++        "disabled"
++    } else if updater_running {
++        "running"
++    } else {
++        "not_running"
++    };
++    json!({"enabled":c.enabled,"live_observation":live,"startup_recovery_pending":live && startup_recovery_pending(p),"reload_recovery_pending":live && reload_recovery_pending(p),"proxy_readiness":proxy_readiness,"service_journal":"durable_pre_exec_birth_then_owned_process","config":c,"services":processes,"tls":if live{ca_status(p)}else{json!({"available":false,"reason":"Lab mode does not inspect appliance certificates"})},"ca_generation":{"default_validity_days":c.proxy.tls.ca_default_validity_days,"applies_to":"next_explicit_inspection_ca_generation_when_request_omits_days","changes_current_ca":false,"caps_bumped_leaf_lifetime":false,"bumped_leaf_dates":"native Squid mimics the validated origin certificate; the inspection CA must remain valid"},"signatures":if live{signature_status(c,p)}else{json!({"available":false,"reason":"Lab mode does not inspect appliance signature databases"})},"automatic_signature_updates":{"configured":c.antivirus.automatic_updates,"enabled":update_enabled,"checks_per_day":c.antivirus.update_checks_per_day,"owned_running":if live{Some(updater_running)}else{None},"state":update_state,"manual_update_requires_this_switch":false},"http_cache_effective":c.enabled && c.cache.enabled && !c.antivirus.enabled,"readiness":{"clamd_cold_start_timeout_seconds":CLAMD_STARTUP_TIMEOUT_SECONDS,"other_service_timeout_seconds":15,"squid_reload_timeout_seconds":proxy_reload::RELOAD_TIMEOUT_SECONDS,"cold_start_requires_complete_signed_database_load":true},"archive_inspection":{"independent_bounds":true,"supported":["zip_stored","zip_deflate","gzip","posix_ustar"],"native_member_scans":true,"recognized_unsupported_formats":"block","universal_container_recognition":false},"scan_delivery":"complete_object_hold_then_verdict","proxy_mode":"explicit","tls_coverage":"managed_trusted_clients; exemptions are uninspected; unsupported/pinned/mTLS flows require policy outcome","redis_role":"disposable_versioned_verdict_metadata","native_qualified":false})
+ }
+ 
+ /// Rules for insertion before the baseline input-chain terminal deny. The

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "scope": "Correction of missing host inspection tools; this receipt does not claim a successful installer guest rerun.",
+  "original_failure": {
+    "report": "installer-bios-results.json",
+    "sha256": "80995b665c08917655f48737367bac4e107adf84ec9ef4acd021c75b0bc93718",
+    "execution_log": "execution.log",
+    "execution_log_sha256": "55b3a6214c4ba4e337720f0f538e69f8973643f7a1bb2c6b49a29e6aa2d68d60",
+    "passed_assertions": 32,
+    "type": "FileNotFoundError",
+    "missing_relative_tool": "usr/sbin/e2fsck",
+    "qualification_complete": false,
+    "engineering_iso_sha256": "7ad9d8ffe63b32b09d1348966ed2dbe623b652abe10bdb2b20b47642d6f37be7",
+    "initramfs_sha256": "ef6c95ea73e4824eda11094587673d1cfa9fccaae2cda922cf626078a1a42b53",
+    "harness_sha256": "775fd968438c9888e3eb900a419c3d8b80f94f2a4299a70808d71daf8cde466f"
+  },
+  "correction": {
+    "tools_restored": [
+      "usr/sbin/e2fsck",
+      "usr/sbin/debugfs"
+    ],
+    "package": "e2fsprogs",
+    "package_version": "1.47.2-3+b12",
+    "package_sha256": "e9e638eb3e22b5f14d01ce0b28aa512a5a22fcc0e70d1c733444579b67ea236b",
+    "verification": "Exact package sizes and SHA-256 digests from the retained Debian trixie index; InRelease GPG signature rechecked successfully.",
+    "installation_scope": "Extracted only to the scoped tool root; no host package installation or maintainer scripts.",
+    "debugfs_was_also_missing": true
+  },
+  "preflight": {
+    "report": "docs/validation/m05-installer-tool-preflight.json",
+    "report_sha256": "4f12c92c486b2ea54f0c23d7b13644af3b86eb10b5749636ae7fa0e4351ef907",
+    "helper": "docs/validation/m05-installer-tool-preflight.py",
+    "helper_sha256": "0e8758359371295169ad44e3786f571ecbb3650b9f8e6df246fd6f80f0f999de",
+    "result": "PASS",
+    "direct_tool_paths": 9,
+    "modes": [
+      "BIOS",
+      "UEFI",
+      "legacy-media"
+    ],
+    "published_helper_reproduces_report_byte_for_byte": true,
+    "scope": "Tool versions and ELF dependencies, all directly referenced firmware/library paths, indirect virtio ROMs and existing synthetic OCR probe; no additional native assertions.",
+    "fat_helper": "None referenced; host filesystem inspection uses ext4 boot/state copies for both firmware modes."
+  },
+  "reproduction": {
+    "prerequisites": "An already recovered scoped Debian tool root, its verified package-extraction provenance JSON, the matching AEGIS source tree, host Python/Pillow and tesseract with English data. The helper neither fetches nor installs packages.",
+    "argv": [
+      "python3",
+      "docs/validation/m05-installer-tool-preflight.py",
+      "--tool-root",
+      "/path/to/debian-root",
+      "--package-provenance",
+      "/path/to/debian-tools-provenance.json",
+      "--project",
+      "/path/to/aegis-network-os",
+      "--output",
+      "/path/to/preflight.json"
+    ],
+    "portability": "All build-specific paths are explicit arguments. The synthetic OCR image uses an automatically removed temporary directory. The published helper is usable outside the original workspace."
+  },
+  "boundaries": {
+    "product_or_image_changes": false,
+    "harness_changes": false,
+    "vm_started": false,
+    "host_mount_or_block_device": false,
+    "network_or_firewall_changes": false
+  }
+}

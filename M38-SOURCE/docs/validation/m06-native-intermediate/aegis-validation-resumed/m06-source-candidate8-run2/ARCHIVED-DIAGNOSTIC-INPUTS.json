@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "purpose": "Lossless compaction of superseded candidate8-run2 native diagnostic executables",
+  "source_result": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/source-results.json",
+  "source_result_sha256": "cc62a424ff05452e0513d6046c75be56352a38bd7c598f16248b2d78bbd00df2",
+  "source_gate_outcome_unchanged": {
+    "passed": 582,
+    "failed": 2,
+    "ignored": 20
+  },
+  "records": [
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-advanced",
+      "bytes": 11790232,
+      "sha256": "60a465d4db38234c0812fbe5c715e6ec964cdc022e07ccdb12629cebff121742",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/60a465d4db38234c0812fbe5c715e6ec964cdc022e07ccdb12629cebff121742.gz",
+        "bytes": 2744472,
+        "sha256": "4082192ac86f9ec0fc398a9f8f45b326910e7fa0aa88b7851af93860d6999316"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-control_boundary",
+      "bytes": 54220216,
+      "sha256": "cf0ff91f2022bce1c755276b9429c5597097574750b9af3f25f491bd8cde5cd2",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/cf0ff91f2022bce1c755276b9429c5597097574750b9af3f25f491bd8cde5cd2.gz",
+        "bytes": 10765001,
+        "sha256": "50e1a516d6247ef79518010cb7a21695df678ed5b3dcff3773fa512fde580f24"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-geo_qos",
+      "bytes": 7579456,
+      "sha256": "ea5dc1c7af6c6efcd94a08820141a619873ba8af0e0cbcb6912c0065d3c515ac",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/ea5dc1c7af6c6efcd94a08820141a619873ba8af0e0cbcb6912c0065d3c515ac.gz",
+        "bytes": 1959454,
+        "sha256": "a2461ce9510c75f5678dd1df83176a1ed862ce24f54eb09398d4fe2cc4341da2"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-granular_firewall",
+      "bytes": 5252320,
+      "sha256": "b7629d1cd8ec67b49506cadce619bdbcb25e20a4c8a49f95419f24dedad3cac2",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/b7629d1cd8ec67b49506cadce619bdbcb25e20a4c8a49f95419f24dedad3cac2.gz",
+        "bytes": 1417726,
+        "sha256": "afea9018bc2e4e0892b534072e36903f805c39b97532598d5895f3600f0de9e8"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-native_advanced_services",
+      "bytes": 14532920,
+      "sha256": "3027547ab331f1d5dacf192ad947ab32fdd19ac2e5825cf58db9413c1d8fa42f",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/3027547ab331f1d5dacf192ad947ab32fdd19ac2e5825cf58db9413c1d8fa42f.gz",
+        "bytes": 3268928,
+        "sha256": "b7087ad50adc27f72b88b0d530e3229b8887dfde4f464de526fdd028a11fb4d3"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-native_coexistence",
+      "bytes": 19108696,
+      "sha256": "baa1b3653a62c40e7a4db370bbd7d7dafe7633801c43bca8a3e08a5882db9e6b",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/baa1b3653a62c40e7a4db370bbd7d7dafe7633801c43bca8a3e08a5882db9e6b.gz",
+        "bytes": 4087028,
+        "sha256": "bbea88423b67e4b1b1dddc3f31bc0540dd696495af384257c67def0477a4fae8"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-native_dnssec",
+      "bytes": 7799880,
+      "sha256": "c63c85e1c0e483c15a312d07cf97a498f2f19a030402dea81c9b6f5a045b5b8e",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/c63c85e1c0e483c15a312d07cf97a498f2f19a030402dea81c9b6f5a045b5b8e.gz",
+        "bytes": 1970976,
+        "sha256": "26377469552377c41ed236ebf96e8847f42ee5a5852e08e202ea5665d853d1cb"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-native_geo_management",
+      "bytes": 8699552,
+      "sha256": "0f955bf02a97d2ea226df59c0cb85b29328b910044cc33cdeac50cc943f5944b",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/0f955bf02a97d2ea226df59c0cb85b29328b910044cc33cdeac50cc943f5944b.gz",
+        "bytes": 2176207,
+        "sha256": "5e53ca90c1d02249cd5b6aa1d1d80200eb3811e24576b4be904349ccfeca2e84"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-native_geo_qos_advanced",
+      "bytes": 13683688,
+      "sha256": "45dbd60ba1677bacf8edae53a477219c46e0bfb6e2dbf05f29e394d193f09bb8",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/45dbd60ba1677bacf8edae53a477219c46e0bfb6e2dbf05f29e394d193f09bb8.gz",
+        "bytes": 3103712,
+        "sha256": "a7d221463da7e84108f8d2caf54916dfcde32c7d277cff4f0570a8239fa513c9"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-native_ssh",
+      "bytes": 26035752,
+      "sha256": "b6b34b0e3a6d0ca6c5ecb4210196e3fa109ee4ee0da019f78eaf938497cd7173",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/b6b34b0e3a6d0ca6c5ecb4210196e3fa109ee4ee0da019f78eaf938497cd7173.gz",
+        "bytes": 5640312,
+        "sha256": "9f252fc860d0038faf9123399fd6937d7bd9489fbbf4c72218a2de78edb8f227"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-native_utm",
+      "bytes": 30023616,
+      "sha256": "0f9225c32f3997310f1fb82284117f51b7071d469bc66f17163396364adbea8c",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/0f9225c32f3997310f1fb82284117f51b7071d469bc66f17163396364adbea8c.gz",
+        "bytes": 7317164,
+        "sha256": "e7d70958bb1dfb34a5c8991582cf7281eb61f1080e1ff030b6162eb0029bc097"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate8-run2/diagnostics/test-utm",
+      "bytes": 8486392,
+      "sha256": "457abeb11a23e2dc99fdbcfc120f82549f9b4e29c7d8fa8c23a4aa9e6ad94ca2",
+      "mode": 493,
+      "archive": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/archived-binaries/457abeb11a23e2dc99fdbcfc120f82549f9b4e29c7d8fa8c23a4aa9e6ad94ca2.gz",
+        "bytes": 2299628,
+        "sha256": "1ca826c55cc16e5347b050ee2c496f743538a67060ce5c08cb0dab2ac022253a"
+      }
+    }
+  ],
+  "original_path_bytes": 207212720,
+  "compressed_unique_bytes": 46750608,
+  "all_decompressed_identities_verified_before_removal": true,
+  "original_source_inputs_manifests_logs_and_outcomes_unchanged": true,
+  "restore_tool": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/restore-native-input.py",
+  "restore_tool_sha256": "c6099afac2e284c4b5c0a63c497094ce201a4ec02cefe8f416255a8f1a9173e6",
+  "archiver_sha256": "44c3a77d2e525affdd10441d44c842384e6450ac91a021f5f7263f96ba2d13c7",
+  "removal_completed": true
+}

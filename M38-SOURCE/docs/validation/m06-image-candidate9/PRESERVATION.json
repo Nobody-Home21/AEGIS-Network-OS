@@ -1,0 +1,270 @@
+{
+  "purpose": "Exact-byte preservation of construction or verification evidence; native qualification remains in separate receipts",
+  "files": [
+    {
+      "path": "BUILD-MANIFEST.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/BUILD-MANIFEST.json",
+      "sha256": "1454771359f61be38f0ff67f05e3df72fe58dc987cefe9966e7e3f7a30292a09",
+      "bytes": 1105369
+    },
+    {
+      "path": "BUILD-INPUTS.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/BUILD-INPUTS.json",
+      "sha256": "344da23c082b5695e2d83701b3df8296f66303b48fc4481c1178f7a93d2ee764",
+      "bytes": 4615
+    },
+    {
+      "path": "BUILD-INVOCATION.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/BUILD-INVOCATION.json",
+      "sha256": "3aefedea1877586ce3d70fe1477b1d5fe82ccf22d686f94fb63567b12ba763a2",
+      "bytes": 2221
+    },
+    {
+      "path": "SOURCE-INPUTS.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/SOURCE-INPUTS.json",
+      "sha256": "ce870e895d9fe222c4643cc703c7ea0c804437a8a5125425fbd26912731b7e98",
+      "bytes": 77926
+    },
+    {
+      "path": "CONTROLLER-INPUT.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/CONTROLLER-INPUT.json",
+      "sha256": "6fb13fe70b38339a23ca7bac8d1a10580108fb96d151ff2673515bc36c33160d",
+      "bytes": 406
+    },
+    {
+      "path": "IMAGE-MANIFEST.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/IMAGE-MANIFEST.json",
+      "sha256": "63ea3e7381b50c6dbe0ed6d8b7810a0dffb5fe89fed4301d62a6fdac73adc93c",
+      "bytes": 18912
+    },
+    {
+      "path": "FINAL-SOURCE-BINDING.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/FINAL-SOURCE-BINDING.json",
+      "sha256": "3d4da9c07aaaddb57a90d075da279b691c11e8418beb3e89b2b4f29162dc9cea",
+      "bytes": 1834
+    },
+    {
+      "path": "FINAL-SOURCE-INPUTS.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/FINAL-SOURCE-INPUTS.json",
+      "sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c",
+      "bytes": 77926
+    },
+    {
+      "path": "immutable-root/BUILD-MANIFEST.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/immutable-root/BUILD-MANIFEST.json",
+      "sha256": "4b1473951885ebd5e782279ae60bf99eb79d2b07d4798a1e1292bfe9e105bcc0",
+      "bytes": 1085
+    },
+    {
+      "path": "controller-authority-metadata.txt",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/controller-authority-metadata.txt",
+      "sha256": "8fec1c0ba11080edf925ea245485ab6661d500137d2c93ac074fcd919f237608",
+      "bytes": 306
+    },
+    {
+      "path": "root-build.log",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/root-build.log",
+      "sha256": "981fc77a1430b4c566352bf754570f5359079439018d074cd673d0936a86b680",
+      "bytes": 1156
+    },
+    {
+      "path": "iso-build.log",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/iso-build.log",
+      "sha256": "caedb528013f6b276768bf5f6917a4af197c81bb561f110fd77cb51b966a4e43",
+      "bytes": 325
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/aegis/appliance",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/aegis/appliance",
+      "sha256": "6d75f35bf66e4435e173792d31c426b3c8ed4b633b062768584ca6d4ffbe2c38",
+      "bytes": 26
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/aegis/release.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/aegis/release.json",
+      "sha256": "7c70e29948e1bab87546af72c532d91c8adf3f7cecf6db56fd98e5c35f39954e",
+      "bytes": 192
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/aegis/suricata.yaml",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/aegis/suricata.yaml",
+      "sha256": "b6d3c7110d326171f5ac5beb46d08eac678c21982ce237b789b89ba40e28a252",
+      "bytes": 1171
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/aegis/update-trust.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/aegis/update-trust.json",
+      "sha256": "f806a74c563a31b351cb284cec7278505068dfc6b5b12c0fa4008ff36c186c2f",
+      "bytes": 249
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "sha256": "faea1295abc5155fbad3ed97aa394bfb20d7b9588992d833590e354132c01511",
+      "bytes": 26819
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/init.d/S41aegis-console",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/init.d/S41aegis-console",
+      "sha256": "83dad2ea143228f89736f47962a93a111163d45fcbf0d013388c71fa48a71c24",
+      "bytes": 204
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/init.d/S42aegis-network-monitor",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/init.d/S42aegis-network-monitor",
+      "sha256": "8a2997df93528a3298fecc7982ccc3f22e3f845196f8563b6ada3b2c3fd7697d",
+      "bytes": 1632
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/profile",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/profile",
+      "sha256": "74b8c2af256257c22d3615bcb26024548066199f7500103a79f45b71d20d2523",
+      "bytes": 690
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/securetty",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/securetty",
+      "sha256": "3e5a50e3d63070f3c3a7aa02da57c9ad50f36a9c9cd59e8ada89dab09e68e905",
+      "bytes": 5
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/etc/sysctl.conf",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/etc/sysctl.conf",
+      "sha256": "65df5cbacea50163a455016b89d55b8260f66d9cf16e83f118e50637f54b4a5b",
+      "bytes": 432
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-boot-slot",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-boot-slot",
+      "sha256": "1f5a41adb3366ae24bdcfd74208a14930f048cbe4ba3d62ecabe8e6178fd96f3",
+      "bytes": 2642
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-credentials",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-credentials",
+      "sha256": "048cd3a770d6a1d97ace40b72611202e3dc86758e8e8103354169f5afa24d0eb",
+      "bytes": 6360
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-info",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-info",
+      "sha256": "79aea48a3e715004883401cfa99803be92e4da182b83ecbde5474c46b865b45d",
+      "bytes": 1638
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-kernel-hardening",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-kernel-hardening",
+      "sha256": "461b98eb0b86f513ee5e1b74c2cc23cdd44c12a83daf2dcac0385a88f9134faa",
+      "bytes": 1142
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-dhcp",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-dhcp",
+      "sha256": "6b7aace011a70d18dc62bf5b41077fee847305e111a99d4010f8c84b8508f976",
+      "bytes": 5104
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217",
+      "bytes": 6987
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-sensor-supervise",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-sensor-supervise",
+      "sha256": "4323b91e630ee52c9657a67101587355c64b23cc73acc0477a1633e6ea1c1cd7",
+      "bytes": 4425
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-setup",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-setup",
+      "sha256": "a165857430b44689168ee5cef7c9a8a90d1ffcba39f8d05c72e27d5a318c0e20",
+      "bytes": 624
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise",
+      "sha256": "025f03659ddfca3bd7b9935d5b023e4905bde63cb42be60db99240042e1ba0aa",
+      "bytes": 6613
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/passwd",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/sbin/passwd",
+      "sha256": "6706eb3a9b0fe8065f8a60ac2b135dd33ef84f802ab6d610f946fc62f5e815ab",
+      "bytes": 266
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/overlay/usr/share/udhcpc/default.script",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/overlay/usr/share/udhcpc/default.script",
+      "sha256": "cb71453966f6e274f5f441b12a1b945fdd85befae2e9bd8b9071aa3559555ea0",
+      "bytes": 124
+    },
+    {
+      "path": "build-sources/appliance/buildroot/board/x86_64/users.txt",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/buildroot/board/x86_64/users.txt",
+      "sha256": "2ff340ccd7491de5fa2bdacf5a94fcf671675817ecf0b575b3e986f64482f0d7",
+      "bytes": 1300
+    },
+    {
+      "path": "build-sources/appliance/validation/build-initramfs.py",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/validation/build-initramfs.py",
+      "sha256": "e589a6b811b2e0a08f6756bb2f3de802189e30569afd04f5083012368c91f5e3",
+      "bytes": 32202
+    },
+    {
+      "path": "build-sources/appliance/validation/build-iso.sh",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/validation/build-iso.sh",
+      "sha256": "0cd61e4606b13963fa7ae004520b200a9f710f3af85c99a6293c33f53839d4da",
+      "bytes": 2842
+    },
+    {
+      "path": "build-sources/appliance/validation/build-squashfs-root.py",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/validation/build-squashfs-root.py",
+      "sha256": "d64e7e143bdbafbcbb037aba025607c4316a34dea5b644fe574c43f1b7229d9d",
+      "bytes": 15427
+    },
+    {
+      "path": "build-sources/appliance/validation/init",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/validation/init",
+      "sha256": "6991d3a479a0f94a5931526b38b2eb6468f441c5e530f252fcd739feab999881",
+      "bytes": 5875
+    },
+    {
+      "path": "build-sources/appliance/validation/init-squashfs",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/validation/init-squashfs",
+      "sha256": "e60ed83ca7d5cade9f536f9190ef56541b46ea46273880563e5df759998e2b0b",
+      "bytes": 5115
+    },
+    {
+      "path": "build-sources/appliance/validation/install.sh",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/validation/install.sh",
+      "sha256": "2df279cdf774176209cd8872aa5402543da9e1779a345b4eebefdba4d23e0a9a",
+      "bytes": 16522
+    },
+    {
+      "path": "build-sources/appliance/validation/native-ssh-packages.json",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/validation/native-ssh-packages.json",
+      "sha256": "ac7114d452aff132d6a37b3e3f16386cc60a6dfce91b3962e8ec6eddb6ed6cfc",
+      "bytes": 2869
+    },
+    {
+      "path": "build-sources/appliance/validation/native_squid_override.py",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/validation/native_squid_override.py",
+      "sha256": "445f7efc22cb6b25ace3f2da473979e97e0fd65e31e8b82205869e3eaf3382d3",
+      "bytes": 6856
+    },
+    {
+      "path": "build-sources/appliance/validation/repack-profile.py",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/build-sources/appliance/validation/repack-profile.py",
+      "sha256": "d008bfd9ca98e1f9eaeed2711032be46afe4ba4bf5b903e97e458f434d53f632",
+      "bytes": 6292
+    },
+    {
+      "path": "assemble-engineering-candidate9.py",
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/assemble-engineering-candidate9.py",
+      "sha256": "f3d2ce53ba041ea9cfa9d7b2a133c9865ca636f9e477d824d50b48e738564c99",
+      "bytes": 9681
+    }
+  ],
+  "all_copies_byte_verified": true
+}

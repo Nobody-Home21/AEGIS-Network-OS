@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Complete pinned SSH extraction, historical provenance and selected loader/library recovery; no SSH connection, private key generation or guest",
+  "ssh_client_root": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engines-root",
+  "ssh_library_root": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root",
+  "historical_provenance_exact": true,
+  "signature_verified_packages": 7,
+  "source_lock": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/native-ssh-packages.json",
+    "bytes": 2869,
+    "sha256": "ac7114d452aff132d6a37b3e3f16386cc60a6dfce91b3962e8ec6eddb6ed6cfc"
+  },
+  "historical_provenance": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-ssh-native-closure/engine-package-provenance.json",
+    "bytes": 6485,
+    "sha256": "980d5743f6c7b57807dac464b24cf5d140380b3808614f4abb9130b25908d33d"
+  },
+  "recovered_provenance": {
+    "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engine-package-provenance.json",
+    "bytes": 6485,
+    "sha256": "980d5743f6c7b57807dac464b24cf5d140380b3808614f4abb9130b25908d33d"
+  },
+  "archives": [
+    {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engine-debs/libcbor0.10_0.10.2-2_amd64.deb",
+      "bytes": 28296,
+      "sha256": "2457686e375dcb7567ba01da6638a0711e2a55725d084d65de44dd11bb1f52e2"
+    },
+    {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engine-debs/libfido2-1_1.15.0-1+b1_amd64.deb",
+      "bytes": 78728,
+      "sha256": "094fc0fe20c652be848ab2a8b3793eb03bc4327140ebd232145356352004e6c0"
+    },
+    {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engine-debs/libsqlite3-0_3.46.1-7+deb13u2_amd64.deb",
+      "bytes": 914584,
+      "sha256": "0a459adaffd901109f7811ab65f58e7a957b4907d05539cf3d1184efdcde0468"
+    },
+    {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engine-debs/libwtmpdb0_0.73.0-3+deb13u1_amd64.deb",
+      "bytes": 13056,
+      "sha256": "8d6bc1c961d734da58b2d4c35b0a3cd6ad2fe81655bd982c655a97c2255b1c9b"
+    },
+    {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engine-debs/openssh-client_10.0p1-7+deb13u4_amd64.deb",
+      "bytes": 989904,
+      "sha256": "8fff343654f86c3b3266f94cd338c7b4da2e386da029327815118ea00bce03b9"
+    },
+    {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engine-debs/openssh-server_10.0p1-7+deb13u4_amd64.deb",
+      "bytes": 602372,
+      "sha256": "b4a02524fd2be375624d917ee8102a16567e9e8dd786b41c35e22360cdd37f9d"
+    },
+    {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engine-debs/openssh-sftp-server_10.0p1-7+deb13u4_amd64.deb",
+      "bytes": 65348,
+      "sha256": "28a82485438fafc8d6a7552ab61cac827338c16f39e3790d6ebcc146d452e542"
+    }
+  ],
+  "complete_extracted_records": 153,
+  "complete_extracted_counts": {
+    "file": 90,
+    "symlink": 10,
+    "directory": 53
+  },
+  "complete_library_peer_records": 1660,
+  "library_peer_manifest_sha256": "7ab45a308efdab88fdc66862552c355515e3926deb735c3b3b6fbb2a520c017a",
+  "extraction_inventory": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/ssh-recovery/ssh-extracted-inventory.json",
+    "bytes": 23896,
+    "sha256": "43624d812a68bb62b617f83aba8599cb1a0e9790c266a6611901e290212d52a7"
+  },
+  "pinned_loader_list_closure": {
+    "ssh_loader": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "bytes": 225672,
+      "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+    },
+    "ssh_client": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engines-root/usr/bin/ssh",
+      "bytes": 1047584,
+      "sha256": "af3b04ec5653755032fc18ad02445e4e51170e75d8bac4265647d423caa9a83e"
+    },
+    "ssh_keygen": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/ssh-peers/engines-root/usr/bin/ssh-keygen",
+      "bytes": 567744,
+      "sha256": "4a16f170f7c80d6643d3ffada36d396c9d7b1d63238a218628e37af38d6107c0"
+    },
+    "ssh_library_0": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "bytes": 225672,
+      "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+    },
+    "ssh_library_1": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "bytes": 1995216,
+      "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+    },
+    "ssh_library_2": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libcom_err.so.2.1",
+      "bytes": 18344,
+      "sha256": "dc4828400674492839b630c001db424cd38e5cecfcf46dbf705a637647e04bea"
+    },
+    "ssh_library_3": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "bytes": 6525504,
+      "sha256": "a4e00ad0bb09d820ba5c41672567e965d4ca03153f7842751ef243355a569805"
+    },
+    "ssh_library_4": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2",
+      "bytes": 346904,
+      "sha256": "c290f761873ebeac539911010526e1c5db86218bfcb29672760da46841741de0"
+    },
+    "ssh_library_5": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libk5crypto.so.3.1",
+      "bytes": 187144,
+      "sha256": "c4c3221d0350f882cee0430b58d5fb289a5776c684d3156964864c8a9719dff1"
+    },
+    "ssh_library_6": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libkeyutils.so.1.10",
+      "bytes": 22448,
+      "sha256": "e5d5a7450d08eff7d4bbcaac75ef2b94d3447c81a1b2ddf3ab85d2de4709a9a8"
+    },
+    "ssh_library_7": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libkrb5.so.3.3",
+      "bytes": 883984,
+      "sha256": "c4ab64e6bc2874a83e649e4439be752465da027a0041e2bb5343f81c80f0882d"
+    },
+    "ssh_library_8": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libkrb5support.so.0.1",
+      "bytes": 52208,
+      "sha256": "f559f051ee5d39f151a57d79f2cde475c484030098b0c73f9f7035b421b187c4"
+    },
+    "ssh_library_9": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+      "bytes": 711216,
+      "sha256": "92e9b4167f9bbc237ca8f5526d82ee99ec9f8dbd0270ef1dd0ab24e2217f48e3"
+    },
+    "ssh_library_10": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libresolv.so.2",
+      "bytes": 59840,
+      "sha256": "4e4dacbfc4a346b8ec1ac2a5ebed3899a00352824a3b6a703ff695053c7c1078"
+    },
+    "ssh_library_11": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+      "bytes": 202984,
+      "sha256": "5cb5293b4e7590463b94f7b23152d54807a6a2ccaf8cac9e343908c6692c086c"
+    },
+    "ssh_library_12": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+      "bytes": 125376,
+      "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd"
+    },
+    "ssh_library_13": {
+      "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+      "bytes": 825336,
+      "sha256": "27f07c9a49c2c956bcfb64cd4712976586a66facbf15fc7f09bc37413b5f2b21"
+    }
+  },
+  "unpinned_host_libraries_resolved": false,
+  "inspection_tool": {
+    "path": "/usr/bin/dpkg-deb",
+    "bytes": 182816,
+    "sha256": "5346e5fdfdc81d58bbc9d2a3de20ff3738dc479cdb04cc52b91503cbb13440eb"
+  },
+  "loader_verifier": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/restore-extension-fixture.py",
+    "bytes": 40354,
+    "sha256": "d10bc9633a6b824dc5f50e52b6534686f70f981e01700236c73b7d86119f4e04"
+  },
+  "script": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-continuation16/verify-ssh-recovery.py",
+    "bytes": 9854,
+    "sha256": "f6d1aaf38013b810a1714d0e5bc730f3fb90741d139a9343b3779565fe6c1fb3"
+  },
+  "host_packages_installed": false,
+  "maintainer_scripts_executed": false,
+  "ssh_connection_made": false,
+  "private_key_generated": false,
+  "guest_executed": false
+}

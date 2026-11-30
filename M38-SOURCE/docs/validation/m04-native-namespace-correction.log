@@ -1,0 +1,11 @@
+test_actual_types_default_endpoints_and_unconfigured_state_are_required (__main__.NamespaceGuardTests.test_actual_types_default_endpoints_and_unconfigured_state_are_required) ... ok
+test_any_active_link_address_or_route_in_either_family_is_rejected (__main__.NamespaceGuardTests.test_any_active_link_address_or_route_in_either_family_is_rejected) ... ok
+test_captured_default_sit_and_loopback_only_are_accepted_without_mutation (__main__.NamespaceGuardTests.test_captured_default_sit_and_loopback_only_are_accepted_without_mutation) ... ok
+test_dedicated_child_namespace_and_valid_identity_are_required (__main__.NamespaceGuardTests.test_dedicated_child_namespace_and_valid_identity_are_required) ... ok
+test_failed_marker_identity_and_every_inventory_read_is_rejected (__main__.NamespaceGuardTests.test_failed_marker_identity_and_every_inventory_read_is_rejected) ... ok
+test_unknown_extra_duplicate_or_missing_interfaces_are_rejected (__main__.NamespaceGuardTests.test_unknown_extra_duplicate_or_missing_interfaces_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.711s
+
+OK

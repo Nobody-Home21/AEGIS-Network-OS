@@ -1,0 +1,17 @@
+{
+  "interfaces": [
+    {
+      "mac": "52:54:00:12:34:01",
+      "name": "wan0"
+    },
+    {
+      "mac": "52:54:00:12:34:02",
+      "name": "lan0"
+    }
+  ],
+  "management_address": "192.168.77.10",
+  "management_interface": "lan0",
+  "management_port": 8443,
+  "message": "Automatic networking is active. Management address source: static. Interface settings are available in the web console.",
+  "mode": "router"
+}

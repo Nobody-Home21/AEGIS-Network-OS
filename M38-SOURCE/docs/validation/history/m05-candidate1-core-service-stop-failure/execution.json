@@ -1,0 +1,50 @@
+{
+  "result": "FAIL",
+  "process_exit_code": 1,
+  "inputs_unchanged": true,
+  "workflow_passes": 56,
+  "legacy_packet_assertions": 70,
+  "core_network_packet_assertions": 69,
+  "core_services_assertions_before_failure": 33,
+  "failure": "Fixture reports successful stop, but next dnsmasq listener cannot bind192.168.50.1: Address already in use. This incomplete gate is not a native services pass.",
+  "diagnosis_status": "Pending bounded process-identity/stop-helper analysis; no product cause assumed.",
+  "raw_capture_published": false,
+  "files": [
+    {
+      "path": "arp-headers.json",
+      "sha256": "a6f3f5c6e7337d133c93829d1c2ed3971011cf08bac6e75df8dc4d0988c23c17"
+    },
+    {
+      "path": "core-m05-services-selftest-original.sh",
+      "sha256": "b74c2c4f4b435dbf4647e7a0aa13d1614f3f8ef669cd69a578ea344a7229078a"
+    },
+    {
+      "path": "core-network.log",
+      "sha256": "b48196f4abb431e0f48d55b7e5489e03dee0c743f31b8f9805fe4f9b1f1e986c"
+    },
+    {
+      "path": "core-services.log",
+      "sha256": "06e559a0400b914ee5514c1405d5c42fb5f89ae698de7c59665725fc7e5e5d3f"
+    },
+    {
+      "path": "execution.log",
+      "sha256": "22c44612ad205f81ba7c3722c8348028c2a1706c65a8d8f166ebc9d745def89a"
+    },
+    {
+      "path": "native-services.log",
+      "sha256": "1d64f8e03bdd14b53ae58bd23651d21aa34ddc71cc672161aa4aa2bdb930ea4a"
+    },
+    {
+      "path": "native-status.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "product-dns-peer.log",
+      "sha256": "f8fc25d3d6aec30913ca4a2ff7c9b6b19aaf0fcb04b31a843f1be79848185f92"
+    },
+    {
+      "path": "services-topology-results.json",
+      "sha256": "0ac6a6c99dd9d1c980d4d1f22a4f58800fdcd67388036ca4b1557f59be92eaea"
+    }
+  ]
+}

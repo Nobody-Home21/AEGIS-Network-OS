@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "release": "0.2.0",
+  "description": "Collected upstream/build sources and accompanying notices",
+  "archive": "aegis-0.2.0-corresponding-sources.tar.gz",
+  "stream_bytes": 846333611,
+  "stream_sha256": "95d336f3636469f07093ce4bc266e7eb7fd19feacfe3def4c71354abc36a1a29",
+  "maximum_part_bytes": 402653184,
+  "parts": [
+    {
+      "name": "aegis-0.2.0-corresponding-sources.tar.gz.part-001",
+      "bytes": 402653184,
+      "sha256": "f5ce086e446c1101eb02e23cb50e1f9867f3ebd659ce32b9f9b49268a079297c"
+    },
+    {
+      "name": "aegis-0.2.0-corresponding-sources.tar.gz.part-002",
+      "bytes": 402653184,
+      "sha256": "fbce8158502694201c3c8a26cf09b601f98a82ee3bd4cfeee10042c28468e9f7"
+    },
+    {
+      "name": "aegis-0.2.0-corresponding-sources.tar.gz.part-003",
+      "bytes": 41027243,
+      "sha256": "79d862831a59fb45dab9e05e7dabdef0e0645c285ec74fd6fd21ef525adca907"
+    }
+  ],
+  "hardlinks_preserved": true,
+  "stored_parts_hashes_verified": true,
+  "stored_gzip_tar_integrity_verified": true,
+  "tar_entries": 561,
+  "tar_hardlinks": 21,
+  "source_image_hashes": {
+    "aegis-x86_64.iso": "b7dae5ac1dbc809a91ba983da903d7f3b79e22a37a51f209b6b6449eb1ec491f",
+    "bzImage": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c",
+    "rootfs.cpio.gz": "a75bf71cf8f20b16049ebf193d80aa420466a7eec70a7fdbb2c77bd20cfdd5d7",
+    "kernel.config": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2",
+    "buildroot.config": "87780439e2bd15d495e2eaee95738aa11db18ab845417fbe956debee56d251bd",
+    "kernel-configuration-check.json": "6b0445a8ac1d170ad7c63e89a06104c3d34cca1f6c7f31473323eeb9f4111e56",
+    "profile-correction.json": "27e8efee3303c69f5f0cd7ff23f5d26d7101e3c36eeef4b8462a9f0d95653dd3"
+  },
+  "collection_warnings": [
+    "WARNING: the Buildroot source code has not been saved",
+    "WARNING: no hash file for LICENSE"
+  ],
+  "complete_redistribution_review_claimed": false
+}

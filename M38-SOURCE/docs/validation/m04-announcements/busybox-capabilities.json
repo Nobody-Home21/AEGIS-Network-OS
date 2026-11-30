@@ -1,0 +1,71 @@
+{
+  "recorded_at": "2026-11-25T00:20:37.820350+00:00",
+  "records": [
+    {
+      "profile": "engineering",
+      "archive": ".validation/m04-engineering-candidate3/aegis-validation-initramfs.cpio.gz",
+      "archive_sha256": "eb78088ae6128e05f027fade579f0503ddae3e3361d25a68f4819b30b8ee382e",
+      "busybox_archive_path": "bin/busybox",
+      "busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+      "relevant_symlinks": {
+        "bin/arping": "/bin/busybox"
+      },
+      "observed_list_exit": 0,
+      "observed_arping_applet": true,
+      "observed_arping_help_exit": 0,
+      "observed_supported_options": [
+        "-q",
+        "-U",
+        "-A",
+        "-c",
+        "-w",
+        "-I",
+        "-s"
+      ],
+      "capability_execution": "Exact extracted static BusyBox --list and arping --help",
+      "network_packets_sent_by_this_review": false
+    },
+    {
+      "profile": "source",
+      "archive": ".validation/m04-source-candidate3/initramfs.gz",
+      "archive_sha256": "f9ff654098216ce14681f1af12b2af4f7ad777631cedb00bb798dfcd7087d042",
+      "busybox_archive_path": "usr/bin/busybox",
+      "busybox_sha256": "6865dcd04588dd9798c07dd02341137660da005d764a9151f45816048bfa081f",
+      "relevant_symlinks": {
+        "bin": "usr/bin",
+        "sbin": "usr/sbin",
+        "usr/sbin/arping": "../../bin/busybox"
+      },
+      "observed_list_exit": 0,
+      "observed_arping_applet": true,
+      "observed_arping_help_exit": 0,
+      "observed_supported_options": [
+        "-q",
+        "-U",
+        "-A",
+        "-c",
+        "-w",
+        "-I",
+        "-s"
+      ],
+      "capability_execution": "Exact extracted BusyBox --list and arping --help with pinned usr/lib/ld-linux-x86-64.so.2, libc.so.6 and libresolv.so.2",
+      "network_packets_sent_by_this_review": false
+    }
+  ],
+  "product_invocation": [
+    "/bin/busybox",
+    "arping",
+    "-q",
+    "-U",
+    "-c",
+    "1",
+    "-w",
+    "1",
+    "-I",
+    "INTERFACE",
+    "-s",
+    "ASSIGNED_IPV4",
+    "ASSIGNED_IPV4"
+  ],
+  "one_frame_product_guest_measurement_pending": true
+}

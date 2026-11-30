@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "scope": "Exact SAN2 Squid native host process minimum-TLS option trace and bounded protocol differential; not an appliance-image negotiation suite",
+  "program_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+  "override_manifest_sha256": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782",
+  "finding": "The warning is an empty leading-delimiter token. The parser skips the delimiter and sets NO_TLSv1 and NO_TLSv1_1; native protocol differential confirms minimum1.2 refuses a valid TLS1.1-only origin.",
+  "production_changed": false,
+  "host_network_or_account_changes": false,
+  "substitutions": [
+    "current host UID/account instead of appliance proxy UID",
+    "verified staged helper and support paths",
+    "loopback diagnostic origins",
+    "private diagnostic CA and default-ca=off for isolated trust",
+    "two protocol-comparison cases use cipher DEFAULT:@SECLEVEL=0 solely to permit the TLS1.1 positive control; product config remains unchanged"
+  ],
+  "comparisons": [
+    {
+      "case": "applied-options",
+      "native_result": "applied-options/RESULTS.json",
+      "raw_native_log_sha256": "83c5279304e61de630b698ee29d12e4999b04b655c812751e00c010c04e4a9dc",
+      "raw_native_log_exported": false,
+      "applied_option_masks": [
+        335544320
+      ],
+      "contains_empty_token_warning": true,
+      "public_result": {
+        "program_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+        "minimum_version": null,
+        "minimum_version_case_passed": null,
+        "direct_protocol": null,
+        "origin_http_requests": null,
+        "proxy_strict_ip_control": true,
+        "proxy_result": null,
+        "server_errors": null
+      }
+    },
+    {
+      "case": "floor-11",
+      "native_result": "floor-11/RESULTS.json",
+      "raw_native_log_sha256": "0bacc24f007ede5d20143f419c721dc73d3c2e2bbf08ef68edd94a7582a1c3f6",
+      "raw_native_log_exported": false,
+      "applied_option_masks": [
+        67108864
+      ],
+      "contains_empty_token_warning": true,
+      "public_result": {
+        "program_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+        "minimum_version": "1.1",
+        "minimum_version_case_passed": true,
+        "direct_protocol": "TLSv1.1",
+        "origin_http_requests": {
+          "direct": 1,
+          "proxy": 1
+        },
+        "proxy_strict_ip_control": true,
+        "proxy_result": null,
+        "server_errors": []
+      }
+    },
+    {
+      "case": "floor-12",
+      "native_result": "floor-12/RESULTS.json",
+      "raw_native_log_sha256": "f94aa57b7f6e17c593f81e6eb26bb134c43b805cdb7b16e3d9aea4a3161f70b3",
+      "raw_native_log_exported": false,
+      "applied_option_masks": [
+        335544320
+      ],
+      "contains_empty_token_warning": true,
+      "public_result": {
+        "program_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+        "minimum_version": "1.2",
+        "minimum_version_case_passed": true,
+        "direct_protocol": "TLSv1.1",
+        "origin_http_requests": {
+          "direct": 1,
+          "proxy": 0
+        },
+        "proxy_strict_ip_control": null,
+        "proxy_result": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '::1'. (_ssl.c:1010)",
+        "server_errors": [
+          {
+            "phase": "proxy",
+            "reason": "[SSL: UNSUPPORTED_PROTOCOL] unsupported protocol (_ssl.c:1010)"
+          }
+        ]
+      }
+    }
+  ],
+  "negative_scope": "For floor1.2, the origin reports UNSUPPORTED_PROTOCOL and receives zero HTTP requests. The downstream strict client also refuses the generated error certificate; that client error is preserved and is not the sole protocol-rejection proof.",
+  "source_test_pass_count_addition": 0,
+  "secrets_exported": false,
+  "files": {
+    "SOURCE-TRACE.json": {
+      "bytes": 5094,
+      "sha256": "ac85a604beddfadf1fc4c60dfd32f6d7185bdd0b4bef4377b2b89fef50fac328"
+    },
+    "applied-options/RESULTS.json": {
+      "bytes": 1359,
+      "sha256": "f612a89ee7beb285a637d05f74be32eb424926bc60c341959a62a8493e25a21e"
+    },
+    "applied-options/probe.py": {
+      "bytes": 8493,
+      "sha256": "5dc08e1061c6bbcd93916bba164a60d1365cec517d1a32e593e6a6ff19522f07"
+    },
+    "applied-options/probe.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "applied-options/selected-native.log": {
+      "bytes": 206,
+      "sha256": "b2bf27c589ed870cce12731945935990feaf131f90422f85923409c16c88b8de"
+    },
+    "applied-options/squid.conf": {
+      "bytes": 1465,
+      "sha256": "c5da8c70b6fb049ab63cd96ddafdc45c3bb557ab01ece1eb93da13cd771dea0d"
+    },
+    "floor-11/RESULTS.json": {
+      "bytes": 1704,
+      "sha256": "7544ab40c268037e02e8b30fdc4952f97b8bfef3d81dd539b4ac1111dec2a221"
+    },
+    "floor-11/probe.py": {
+      "bytes": 9379,
+      "sha256": "a24ae71a30a897e36ae95d6d3b58e5d8830fb48aee927bbbe90bc92403ba3531"
+    },
+    "floor-11/probe.stderr": {
+      "bytes": 434,
+      "sha256": "08e369fa49686407491b3b1d40a1a1420057308bfc4df15def8aaede50d87d3b"
+    },
+    "floor-11/selected-native.log": {
+      "bytes": 205,
+      "sha256": "127ab0518c280a78ab79557c03bac6518521125e035da12fb6346a987d00659e"
+    },
+    "floor-11/squid.conf": {
+      "bytes": 1546,
+      "sha256": "48b295d9e63feb652080a78bea4ce6412df06bea96e148b686d768125f0f051a"
+    },
+    "floor-12/RESULTS.json": {
+      "bytes": 1576,
+      "sha256": "dc386f1f717d83eb41fe8975b7e6236f6f0ae3391b4762ff57b8391f68c282ba"
+    },
+    "floor-12/probe.py": {
+      "bytes": 9539,
+      "sha256": "a2f97e954ecdf1742519eaf5106b9defb53781301d08c5d0d79f0d82dd120403"
+    },
+    "floor-12/probe.stderr": {
+      "bytes": 434,
+      "sha256": "0d0314bd6d28984771c138c11b46713509f17fee948fec9a0d0dfd283d47937f"
+    },
+    "floor-12/selected-native.log": {
+      "bytes": 206,
+      "sha256": "1798b449351dc432a28b0bb4d941d527eb37cf370074966bd54a112c93b4869e"
+    },
+    "floor-12/squid.conf": {
+      "bytes": 1546,
+      "sha256": "e053460a736532397ebfdb4d40338eb4a609d1169ba00d1df4af1016a54a7754"
+    }
+  }
+}

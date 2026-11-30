@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "result": "INERT_GUARD_CONTROLS_PASS",
+  "checks": 29,
+  "failures": 0,
+  "cases": [
+    {
+      "name": "synthetic complete target/doctest metadata only",
+      "expected": "ACCEPTED_METADATA_ONLY",
+      "observed": "ACCEPTED_METADATA_ONLY",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse report result",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse report failed",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse report all_inputs_unchanged",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse report production_inputs_unchanged",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse report native_execution",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse report native_ignored_tests_are_passes",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse report test_profile",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse report finished_at",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse report frozen_manifest_sha256",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse controller receipt source_matrix_complete",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse controller receipt source_results_sha256",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse controller receipt frozen_manifest_sha256",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse different requested final manifest",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse missing doctest",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse duplicate target",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse failed target despite PASS headline",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse unaccounted result count",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse incomplete suite count",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "actual preserved run3 FAIL652/2/20 refused",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "actual run4 source-only plan bindings",
+      "expected": "ACCEPTED_METADATA_ONLY",
+      "observed": "ACCEPTED_METADATA_ONLY",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse wrong plan manifest",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse stale diagnostic source",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse stale production source",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse wrong target source",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "refuse path escape",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "result": "PASS"
+    },
+    {
+      "name": "AST complete-source guard precedes the sole bounded --list subprocess call",
+      "result": "PASS",
+      "guard_line": 109,
+      "subprocess_line": 170
+    },
+    {
+      "name": "runner accepts final plan/source identities without stale run3/controller constants",
+      "result": "PASS"
+    },
+    {
+      "name": "prepared runner Python syntax",
+      "result": "PASS"
+    }
+  ],
+  "runner": {
+    "path": "/tmp/aegis-native11-case-reconcile-run4.py",
+    "bytes": 12440,
+    "sha256": "d99693dbbdbf2bde9ae8d7111a3b61920ed1767505572f0a1880ad7c026b4ccf"
+  },
+  "case_plan": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-candidate11/run4-planning/CASE-INVENTORY-PLAN.json",
+    "sha256": "d5d8e2b28de2133cb0edb5345abbacca9d471eaad51dc7229c08bdea6c5e1eb9"
+  },
+  "execution": {
+    "metadata_only": true,
+    "native_subprocess_allowed": false,
+    "compiled_elf_listing": false,
+    "cargo": false,
+    "guest": false
+  },
+  "scope": "Valid synthetic metadata was accepted only by a pure validator. Actual failed run3 metadata was refused. No complete source result, compiled inventory, or native behavior is qualified by these controls."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "e79de4f64313186b6767865758e9db707f46901ff393799778e749f1cc932702",
+    "diagnostic_iso": "221d27f503e65821a2dc5f183360be97ec576863084be27c56983b7196d775b6",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "fixture_script": "utm-tls-identity.sh",
+  "network_mode": "no virtual network interfaces",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06.1",
+    "root": "e914016e6389b109a4a6f3f90cd72b6503777787c99738b9f33719ab28f8b2f4"
+  },
+  "outcome": {
+    "exit": "101",
+    "bytes": "6992",
+    "digest": "7232ed365a88356c2ad84a1217d1bf2e45dcba50e0498e1abf0135298d767277"
+  },
+  "compressed_log": {
+    "bytes": "2410",
+    "digest": "9c926cbb842efb94c3120c0e826d456743c44ba94ce268e123ceeb6b3072b896"
+  },
+  "guest_log_sha256": "7232ed365a88356c2ad84a1217d1bf2e45dcba50e0498e1abf0135298d767277",
+  "guest_log": "utm-tls-identity-run5.guest.log",
+  "inputs_unchanged": true,
+  "failure": "Native diagnostic failed or an input changed",
+  "console_diagnostic": "is-native.log.gz bs=1 skip=1536 count=766 2>/dev-null | openssl base64 -A;: print\nfF \u2019:\u2019; printf *\\nAEGIS_ORIGIN_END_%s\\n\u2019 0a422054\n\nAEGIS_ORIGIN_BEGIN_@a422054\n\ndata=pYpoog8MRaUJeg id lrvlSzWtNEuleR | TtuSAgsxUs tOBsXRUS/ puSNr IkVUxBILC Ihd5g2f LPRG\nxPgW?guTt7SPRBoyAwp+nhS6kDGsaVhRhutKborr ile42Zf xEYdts [3DauCZesE iWGQgk9xoJWKLO?7SnE\nuakRESUnFA4F IUBZPVOnGAUO jaBUmuk140228U10A+DD/24 00a SNz 7 R1zDd2 YR jud?J60 ik lcUBVYdit\nPVEGACCPWMOQ1G2I0nF Imirsbdap Yes 11UVKExRSM? ? YcUNCGXxD emkrhhYqkoqEFz3+BssOJ l3sSMLq\nYHc9eh4AbcvU jBhYBbkhEcmAchnBADGEtbvoqL2rALytR4+p3azspGM2ZAbbpst 7 TAcS3ULxC 74g YJAFA\nog 25y4L i INVinYQzZUDesuQZS50 ldAViwWPU65SpF 49s jeOxLg?nYtPHOHv2e+A jf 8GuLauAva iVeptrGun\noUtwTkOs\u00e9d2Ge82YUY7aKFN IF IR4 jbus JBUSNQ9IpW6 + lmxm? pUsoLpswFuPy-hF23cxG-rFSUK2vsFWx\ndOEGS8rzENNAFIHMNWKerL2 i3FTOANSzZP i64yY5M js j jJ4enO6hXpdca 1 4WWMRYUx- i De X43MO1KZu jou\nLbmsWkKMZf FUmDYKJtcazOxTlqg ia jZd2WqWzksqhgtYg iTff YGDGGiK+hdH6y2TZA+mOASpsm3xwdcCm\nqOdUXBSSAB j764tCNhbOqanGkcET jgAipRhf yRNCkngkEQXIGUIGFEMXsJe5dqh2eMprQvoef 7g lduf?sy\nPUDDOC 1OPakkHBONt +yVT3+3eHBPxP27ozRhz/BiXdsSHMe BS JWUIO/S 7 CMneOY2m/D2GZP5Wuno LHPAT\n334MzxHumODg/D jTTiduzixDeS ldocZPrnxXSh6ubpnWxDDZudXFIRXFLW- ibU j jn2bsWaf Ubu? Code k j\nEZqsahwSeY 19rvDrGZ-CtntJRsWF?z lokIvWASsQMTD2WHm? PX jCARSALWHEMbwozf YCUL ;\nAEGIS_ORIGIN_END_@a422054\n\n[REDACTED CONSOLE CREDENTIAL]# printf \"AEGIS_ORIGIN_BEGIN_#s\\n\u2019 f\u00a3938bO6c: printf \u2018data=\": dd if=/run-aeg\nis-native.log.gz bs=1 skip=2304 count=766 2>/dev-null | openssl base64 -A; print\nfF \u2019:\u20193 printf *\\nAEGIS_ORIGIN_END_%s\\n\u2019 \u00a3938bO06c\n\nAEGIS_ORIGIN_BEGIN_f\u00a3938bO6c\n\ndata= jY3GreM4zFC/c?gumstiluEws j7uYBL iN3QuF isA0f qoHiNt64H7hAXF 3eqBu jSduY? amt LUyc\nqgPTRUWbDvzr A? A4gdQoWuOAf a47 DUS 1 TaBCDISN 7g YOMKSKSnpsF 151/gTpG LUBsAAA==;\nAEGIS_ORIGIN_END_f\u00a3938bO6c\n\n[REDACTED CONSOLE CREDENTIAL] _\n"
+}

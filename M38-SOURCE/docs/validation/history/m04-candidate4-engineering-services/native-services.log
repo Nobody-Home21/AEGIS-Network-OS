@@ -1,0 +1,144 @@
+PASS: typed policy, firewall and DNS/DHCP validation
+PASS 1: aegis check --config /mnt/m04/fixtures/07-services-protocols.json
+PASS 2: aegis compile --config /mnt/m04/fixtures/07-services-protocols.json --output /run/aegis-services-m04-6260/firewall.nft
+PASS 3: aegis compile-dnsmasq --config /mnt/m04/fixtures/07-services-protocols.json --output /run/aegis-services-m04-6260/dnsmasq.conf
+PASS 4: cmp /run/aegis-services-m04-6260/firewall.nft /mnt/m04/fixtures/07-services-protocols.nft
+PASS 5: cmp /run/aegis-services-m04-6260/dnsmasq.conf /mnt/m04/fixtures/07-services-protocols.dnsmasq.conf
+dnsmasq: syntax check OK.
+PASS 6: dnsmasq --test --conf-file=/run/aegis-services-m04-6260/dnsmasq.conf
+PASS 7: nft --check --file /run/aegis-services-m04-6260/firewall.nft
+PASS 8: nft --file /run/aegis-services-m04-6260/firewall.nft
+PASS 9: nft --file /run/aegis-services-m04-6260/firewall.nft
+net.ipv4.ip_forward = 1
+PASS 10: sysctl -w net.ipv4.ip_forward=1
+net.ipv6.conf.all.forwarding = 1
+PASS 11: sysctl -w net.ipv6.conf.all.forwarding=1
+PING 192.0.2.2 (192.0.2.2): 56 data bytes
+64 bytes from 192.0.2.2: seq=0 ttl=63 time=7.295 ms
+
+--- 192.0.2.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 7.295/7.295/7.295 ms
+NATIVE_PROBE_ATTEMPT label=ipv4-forward attempt=1 elapsed_seconds=0.04 exit=0
+PASS 12: positive_ping_ready ipv4-forward ip netns exec svc-client-6260 ping -c 1 -W 2 192.0.2.2
+PING 2001:db8:2::2 (2001:db8:2::2): 56 data bytes
+
+--- 2001:db8:2::2 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+NATIVE_PROBE_ATTEMPT label=ipv6-forward attempt=1 elapsed_seconds=2.03 exit=1
+PING 2001:db8:2::2 (2001:db8:2::2): 56 data bytes
+64 bytes from 2001:db8:2::2: seq=0 ttl=63 time=15.765 ms
+
+--- 2001:db8:2::2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 15.765/15.765/15.765 ms
+NATIVE_PROBE_ATTEMPT label=ipv6-forward attempt=2 elapsed_seconds=0.04 exit=0
+PASS 13: positive_ping_ready ipv6-forward ip netns exec svc-client-6260 ping -6 -c 1 -W 2 2001:db8:2::2
+PASS 14: ip link add link lan0 name lan0.37 type vlan id 37
+PASS 15: ip address add 192.168.37.1/30 dev lan0.37
+PASS 16: ip link set lan0.37 up
+PASS 17: ip netns exec svc-client-6260 ip link add link client0 name client0.38 type vlan id 38
+PASS 18: ip netns exec svc-client-6260 ip address add 192.168.37.2/30 dev client0.38
+PASS 19: ip netns exec svc-client-6260 ip link set client0.38 up
+    vlan protocol 802.1Q id 37 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+PASS 20: grep -F vlan protocol 802.1Q id 37 /run/aegis-services-m04-6260/vlan37-router
+PING 192.168.37.2 (192.168.37.2): 56 data bytes
+
+--- 192.168.37.2 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+NATIVE_PROBE_ATTEMPT label=vlan37-38-denial attempt=1 elapsed_seconds=2.01 exit=1
+PASS 21: mismatched VLAN 37/38 tags isolate the diagnostic peers
+PASS 22: ip netns exec svc-client-6260 ip link del client0.38
+PASS 23: ip netns exec svc-client-6260 ip link add link client0 name client0.37 type vlan id 37
+PASS 24: ip netns exec svc-client-6260 ip address add 192.168.37.2/30 dev client0.37
+PASS 25: ip netns exec svc-client-6260 ip link set client0.37 up
+    vlan protocol 802.1Q id 37 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+PASS 26: grep -F vlan protocol 802.1Q id 37 /run/aegis-services-m04-6260/vlan37-client
+192.168.37.2 INCOMPLETE 
+PASS 27: ip neigh flush to 192.168.37.2 dev lan0.37
+PING 192.168.37.2 (192.168.37.2): 56 data bytes
+64 bytes from 192.168.37.2: seq=0 ttl=64 time=0.783 ms
+
+--- 192.168.37.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.783/0.783/0.783 ms
+NATIVE_PROBE_ATTEMPT label=vlan37-matched attempt=1 elapsed_seconds=0.01 exit=0
+PASS 28: matching VLAN37 peers exchanged an ICMP request/reply
+PASS 29: vlan_counters
+VLAN37_WIRE_PROOF: isolated 802.1Q peers exchanged a tagged ICMP request/reply; mismatched tags failed
+PASS 30: ip netns exec svc-client-6260 ip link del client0.37
+PASS 31: ip link del lan0.37
+dnsmasq: syntax check OK.
+PASS 32: ip netns exec svc-remote-6260 dnsmasq --test --conf-file=/run/aegis-services-m04-6260/upstream.conf
+PASS 33: ip netns exec svc-remote-6260 dnsmasq --conf-file=/run/aegis-services-m04-6260/upstream.conf --pid-file=/run/aegis-services-m04-6260/upstream.pid --user=nobody --group=nogroup --log-queries --log-facility=/run/aegis-services-m04-6260/upstream-dns.log
+PASS 34: dnsmasq --conf-file=/run/aegis-services-m04-6260/dnsmasq.conf --pid-file=/run/aegis-services-m04-6260/dnsmasq.pid --user=nobody --group=nogroup --dhcp-leasefile=/run/aegis-services-m04-6260/leases/leases --log-queries --log-facility=/run/aegis-services-m04-6260/router-dns.log
+DNS_PROBE_PASS name=printer.home.arpa type=1 ttl=300 authoritative=true
+DNS_PROBE_PASS name=printer.home.arpa type=28 ttl=300 authoritative=true
+PASS 35: ip netns exec svc-client-6260 /mnt/m04/services-probe local
+DNS_PROBE_PASS name=printer.home.arpa type=1 ttl=300 authoritative=true
+DNS_PROBE_PASS name=printer.home.arpa type=28 ttl=300 authoritative=true
+PASS 36: ip netns exec svc-client-6260 /mnt/m04/services-probe redirect
+DNS_WAN_DENIED
+PASS 37: ip netns exec svc-remote-6260 /mnt/m04/services-probe wan-denied
+DNS_PROBE_PASS name=rebind.fixture.example type=1 ttl=120 authoritative=true
+PASS 38: ip netns exec svc-remote-6260 /mnt/m04/services-probe rebind-upstream
+DNS_REBIND_DENIED name=rebind.fixture.example address=198.51.100.20
+PASS 39: ip netns exec svc-client-6260 /mnt/m04/services-probe rebind-denied
+Nov 25 00:28:14 dnsmasq[6463]: possible DNS-rebind attack detected: rebind.fixture.example
+PASS 40: grep -F possible DNS-rebind attack detected: rebind.fixture.example /run/aegis-services-m04-6260/router-dns.log
+DNS_PROBE_PASS name=cache.fixture.example type=1 ttl=120 authoritative=false
+PASS 41: cache_probe
+DNS_PROBE_PASS name=cache.fixture.example type=1 ttl=119 authoritative=false
+PASS 42: cache_probe
+CACHE_PROOF: upstream stopped before second successful query
+PASS 43: test 1 = 1
+AEGIS harmless range fixture
+PASS 44: ip netns exec svc-client-6260 curl --silent --fail --max-time 3 http://192.0.2.2:8080/index.html
+PASS 45: TCP range denies 8082 while adjacent 8080 is reachable
+PASS 46: counter_seen inet aegis forward manual:service-range-drop
+PASS 47: counter_seen inet aegis mangle_forward mangle:service-dscp
+PASS 48: counter_seen ip aegis_nat prerouting nat:service-dns-redirect
+PROTOCOL_PROBE_SENT name=igmp number=2
+PROTOCOL_PROBE_SENT name=gre number=47
+PROTOCOL_PROBE_SENT name=esp number=50
+PROTOCOL_PROBE_SENT name=ah number=51
+PROTOCOL_PROBE_SENT name=sctp number=132
+PROTOCOL_PROBE_SENT name=udplite number=136
+PROTOCOL_PROBE_SENT name=ipip number=4
+PROTOCOL_PROBE_SENT name=ipv6 number=41
+PROTOCOL_PROBE_SENT name=ospf number=89
+PROTOCOL_PROBE_SENT name=pim number=103
+PROTOCOL_PROBE_SENT name=vrrp number=112
+PASS 49: ip netns exec svc-client-6260 /mnt/m04/services-probe protocols
+PASS 50: counter_seen inet aegis raw_prerouting raw:probe-igmp
+PASS 51: counter_seen inet aegis raw_prerouting raw:probe-gre
+PASS 52: counter_seen inet aegis raw_prerouting raw:probe-esp
+PASS 53: counter_seen inet aegis raw_prerouting raw:probe-ah
+PASS 54: counter_seen inet aegis raw_prerouting raw:probe-sctp
+PASS 55: counter_seen inet aegis raw_prerouting raw:probe-udplite
+PASS 56: counter_seen inet aegis raw_prerouting raw:probe-ipip
+PASS 57: counter_seen inet aegis raw_prerouting raw:probe-ipv6
+PASS 58: counter_seen inet aegis raw_prerouting raw:probe-ospf
+PASS 59: counter_seen inet aegis raw_prerouting raw:probe-pim
+PASS 60: counter_seen inet aegis raw_prerouting raw:probe-vrrp
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.50.20, server 192.168.50.1
+udhcpc: lease of 192.168.50.20 obtained from 192.168.50.1, lease time 3600
+PASS 61: ip netns exec svc-client-6260 udhcpc -f -q -n -t 3 -T 2 -i client0 -s /run/aegis-services-m04-6260/dhcp-hook
+PASS 62: grep -qx ip=192.168.50.20 /run/aegis-services-m04-6260/acquired
+PASS 63: grep -qx subnet=255.255.255.0 /run/aegis-services-m04-6260/acquired
+PASS 64: grep -qx router=192.168.50.1 /run/aegis-services-m04-6260/acquired
+PASS 65: grep -qx dns=192.168.50.1 /run/aegis-services-m04-6260/acquired
+PASS 66: grep -qx lease=3600 /run/aegis-services-m04-6260/acquired
+PASS 67: grep -q 02:11:22:33:44:55 192.168.50.20  /run/aegis-services-m04-6260/leases/leases
+udhcpc: started, v1.37.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.50.114, server 192.168.50.1
+udhcpc: lease of 192.168.50.114 obtained from 192.168.50.1, lease time 3600
+PASS 68: ip netns exec svc-client-6260 udhcpc -f -q -n -t 3 -T 2 -i client0 -s /run/aegis-services-m04-6260/dhcp-hook
+PASS 69: grep -Eq ^ip=192\.168\.50\.11[0-9]$ /run/aegis-services-m04-6260/acquired
+PASS 70: grep -q 02:11:22:33:44:56 192.168.50.11 /run/aegis-services-m04-6260/leases/leases
+AEGIS_SERVICES_M04_CHECKS=70
+AEGIS_SERVICES_M04_PASS

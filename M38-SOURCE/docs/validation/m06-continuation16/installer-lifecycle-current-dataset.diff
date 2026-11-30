@@ -1,0 +1,56 @@
+--- run-installer-lifecycle-supplements.py
++++ run-installer-lifecycle-current-dataset.py
+@@ -1,5 +1,7 @@
+ #!/usr/bin/env python3
+-"""Compose the reviewed optical and installed-family supplements.
++"""Compose engineering12/current-dataset optical and installed-family supplements.
++
++The original supplied dataset is unavailable and is not reproduced by this profile.
+ 
+ Plan-only is the default. Execution requires the completed exact source and
+ engineering12 proof enforced by the separately frozen continuation optical wrapper.
+@@ -18,8 +20,8 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ REPO = HERE.parents[2]
+-OPTICAL_WRAPPER = HERE / 'run-installer-optical-isolation.py'
+-OPTICAL_WRAPPER_SHA256 = '9db9466486d5cb2e4aab5610ff4b3d2d4de9f80fdd0b156431217cd7e535cb4f'
++OPTICAL_WRAPPER = HERE / 'run-installer-optical-current-dataset.py'
++OPTICAL_WRAPPER_SHA256 = '0ff928e416f9465f0b012192ab5685cd6680cfec22174c6cd3de5c5e1bd6d023'
+ OPTICAL_HELPER_SHA256 = '55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986'
+ FAMILY_VALIDATOR = REPO / 'docs/validation/m06-managed-family-lifecycle-supplement/managed-family-lifecycle.py'
+ FAMILY_VALIDATOR_SHA256 = 'efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf'
+@@ -27,6 +29,8 @@
+ FAMILY_HELPER_SHA256 = '9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81'
+ HISTORICAL_WRAPPER = REPO / 'docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py'
+ HISTORICAL_WRAPPER_SHA256 = '65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe'
++ORIGINAL_INPUT_PROFILE = HERE / 'run-installer-lifecycle-supplements.py'
++ORIGINAL_INPUT_PROFILE_SHA256 = '84e17ec8a0fba2e7b37b101f245eed275f8c9bbd8b429cc671efa1dc2734c366'
+ 
+ 
+ def load(path, name):
+@@ -135,6 +139,7 @@
+         parser.error('The independently reviewed optical revision2 helper identity is required')
+     if not args.execute and not args.check_only:
+         print(json.dumps({'mode': 'plan_only', 'guest_started': False,
++                          'dataset_profile': optical.DATASET_PROFILE,
+                           'requires_complete_source_pass': True, 'source_delta_allowances': [],
+                           'optical_additional_boots': 4, 'family_additional_boots': 0,
+                           'additional_sparse_disk_mib': 4096, 'original_installer_argv': argv,
+@@ -149,12 +154,16 @@
+         raise RuntimeError('The independently reviewed family observer contract changed')
+     if optical.ordinary(HISTORICAL_WRAPPER)['sha256'] != HISTORICAL_WRAPPER_SHA256:
+         raise RuntimeError('Historical combined wrapper changed')
++    if optical.ordinary(ORIGINAL_INPUT_PROFILE)['sha256'] != ORIGINAL_INPUT_PROFILE_SHA256:
++        raise RuntimeError('Frozen original-dataset installed-family profile changed')
++    bound['original_dataset_combined_profile'] = ORIGINAL_INPUT_PROFILE
+     inventory = json.loads((args.image_dir / 'engineering12-root-inventory.json').read_text())
+     expected = expected_native(inventory, args.controller_sha256, identities['new_root'])
+     original = harness.read_text()
+     executed = transformed_harness(original, optical)
+     driver = Path(__file__).resolve()
+     bindings = {**optical_bindings, 'combined_wrapper_sha256': sha(driver),
++                'original_input_combined_profile_sha256': ORIGINAL_INPUT_PROFILE_SHA256,
+                 'family_helper_sha256': args.family_helper_sha256,
+                 'family_validator_sha256': FAMILY_VALIDATOR_SHA256,
+                 'historical_combined_wrapper_sha256': HISTORICAL_WRAPPER_SHA256,

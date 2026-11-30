@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-squashfs-root",
+  "layout": "squashfs-v1",
+  "input_initramfs_sha256": "9c8ec4c6ccc56aa70ccb41bbfede91260d39c242b14469307956f2167fbbdc1c",
+  "builder_sha256": "d64e7e143bdbafbcbb037aba025607c4316a34dea5b644fe574c43f1b7229d9d",
+  "mksquashfs_sha256": "ea9ac9b6697186082d68b88cb20a747bc981bfbb6cf383233eb22532bf53d0ec",
+  "root_records": 4732,
+  "bootstrap_records": 54,
+  "files": {
+    "rootfs.squashfs": {
+      "bytes": 76087296,
+      "sha256": "9f85aa07fc5d59f7f3cdf3a5b1ddb39ae2e5796bfe8bd77bcaeff134526e3be5"
+    },
+    "initramfs.gz": {
+      "bytes": 2388535,
+      "sha256": "a5a34c33551d877112eace87db1c2b494c369705eee60ee8e315b5aa35b77590"
+    }
+  },
+  "root_read_only_by_format": true,
+  "persistent_os_overlay": false,
+  "root_directory": {
+    "uid": 0,
+    "gid": 0,
+    "mode": "0755"
+  },
+  "controller_authority_path": {
+    "paths": [
+      "/",
+      "/usr",
+      "/usr/bin",
+      "/usr/bin/aegis"
+    ],
+    "uid": 0,
+    "gid": 0,
+    "mode": "0755"
+  },
+  "runtime_qualified": false,
+  "secure_boot_verified": false
+}

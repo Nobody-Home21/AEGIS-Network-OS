@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "operation": "inspection-diagnostic-host-boundary-review",
+  "fixture": {
+    "path": "appliance/validation/core-m05-inspection-selftest.sh",
+    "sha256": "7670cddafd39213bfe5cf6b56f30c274d7341dc5b2085b79c3f76d7d31a64bc0",
+    "bytes": 14480,
+    "expected_native_checks_if_successful": 32,
+    "inner_timeout_seconds": 120,
+    "termination_grace_seconds": 25
+  },
+  "result": "PASS",
+  "logical_assertions": 26,
+  "scope": "Host-safe syntax, refusal, helper-ownership, and evidence-boundary checks of the diagnostic fixture. No VM was launched, no sensor or HTTP listener was started, and no host interfaces, routes, firewall, or product runtime files were changed.",
+  "checks": [
+    {
+      "name": "POSIX shell syntax",
+      "method": "sh -n appliance/validation/core-m05-inspection-selftest.sh",
+      "assertions": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "non-appliance refusal",
+      "method": "Full fixture invoked on a host without /etc/aegis/appliance; requires exit 1 and dedicated-guest-marker failure before any network command.",
+      "assertions": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "required sensor",
+      "method": "Unmodified prerequisite fragment invoked where /usr/bin/suricata is absent; requires failure with inspection cannot be skipped.",
+      "assertions": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "exact process ownership",
+      "method": "Extracted helper functions tested against a newly spawned /usr/bin/sleep 30 child under both /bin/sh and the pinned diagnostic BusyBox shell. Wrong executable, wrong NUL-argv digest, wrong kernel start time, and PID 1 are refused. The correctly identified child is stopped.",
+      "shells": [
+        "/bin/sh",
+        "diagnostic BusyBox 1.37.0 sh"
+      ],
+      "assertions_per_shell": 5,
+      "assertions": 10,
+      "result": "PASS"
+    },
+    {
+      "name": "firewall inventory guard",
+      "method": "Unmodified guard with shell-function nft stubs; read failure rejects, successful empty inventory accepts, successful foreign-table inventory rejects. No kernel reads or writes.",
+      "assertions": 3,
+      "result": "PASS"
+    },
+    {
+      "name": "negative ping evidence",
+      "method": "Unmodified deny_ping function with shell-function ip stubs; ping exit 0 rejects, exit 1 accepts as no reply, exit 2 rejects as invocation/tool failure.",
+      "assertions": 3,
+      "result": "PASS"
+    },
+    {
+      "name": "queue absence evidence",
+      "method": "Unmodified absent_listener logic against temporary queue files; missing file rejects, injected read failure rejects, successful empty contents accepts, listener row rejects. Only the fixed proc path is redirected to a temporary test file in the extracted test code.",
+      "assertions": 4,
+      "result": "PASS"
+    },
+    {
+      "name": "cleanup-gated success marker",
+      "method": "Unmodified cleanup function with no-op process and namespace stubs; complete cleanup emits the marker with exit 0; refused process stop and namespace-removal failure return nonzero without a PASS marker.",
+      "assertions": 3,
+      "result": "PASS"
+    }
+  ],
+  "independent_review": {
+    "reviewer": "build_environment agent",
+    "fixture_sha256": "7670cddafd39213bfe5cf6b56f30c274d7341dc5b2085b79c3f76d7d31a64bc0",
+    "result": "No remaining blocking findings",
+    "reviewed": [
+      "actual image tool availability",
+      "explicit diagnostic BusyBox timeout/httpd dependency",
+      "pristine namespace boundary",
+      "private configuration, log and PID paths",
+      "disabled sensor command socket",
+      "mandatory sensor presence",
+      "queue and HTTP positive/negative controls",
+      "exact process identity before termination",
+      "successful cleanup before final marker",
+      "145-second outer bound"
+    ],
+    "qualification": "Independent review inside the same assisted development session; not an external security audit."
+  },
+  "native_status": "NOT_RUN_BY_THIS_REVIEW",
+  "native_scope_if_separately_passed": "IPv4 synthetic forwarded traffic through current-compiler nftables fixtures and the shipped Suricata/NFQUEUE engine. Production sensor UID, supervisor/reload behavior, broad threat efficacy, encrypted-content inspection, IPv6 inspection, and performance are outside this fixture.",
+  "frozen_inputs_unchanged": true
+}

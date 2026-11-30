@@ -1,0 +1,29 @@
+{
+  "scope": "Preserve actual failed retry3 exported evidence and exact pre-correction diagnostic sources",
+  "files": [
+    {
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/core-m05-inspection-selftest.sh",
+      "copy": "before-core-m05-inspection-selftest.sh",
+      "bytes": 21723,
+      "sha256": "9b263397d1549612cade2e4aab167fadaf4381c0f28a7a6feaa70247a844f8f9"
+    },
+    {
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/test-services-ipv6-probe.py",
+      "copy": "before-test-services-ipv6-probe.py",
+      "bytes": 3071,
+      "sha256": "86aaec803716f952396189e0e4b244a335c89f388f11383c4991d7f4711231d2"
+    },
+    {
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/core-native/engineering-20261125T115657Z-71349f/core-inspection6.log",
+      "copy": "failed-core-inspection6.log",
+      "bytes": 6048,
+      "sha256": "ad856ef36a20bf419142004fabf4cdc0fb1e8a9a001d22a20ca2650e3efa9d0c"
+    },
+    {
+      "source": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/core-native/engineering-20261125T115657Z-71349f/services-topology-results.json",
+      "copy": "failed-services-topology-results.json",
+      "bytes": 19214,
+      "sha256": "424a31fcae4e645eab5ddf886cd81b5ffcd26f347d66f8a2dc971adee71afbfa"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "scope": "11 host UTM/API integration tests; actual bounded CA generation scenario; not a full source/image qualification",
+  "result": "PASS",
+  "totals": {
+    "failed": 0,
+    "filtered": 0,
+    "ignored": 0,
+    "passed": 11
+  },
+  "all_source_inputs_unchanged": true,
+  "records": [
+    {
+      "path": "PROGRESS.json",
+      "bytes": 2432,
+      "sha256": "9d551442de0e86c0a86ac8c069122487a0c5ae1f37b5289754106b84c708a5af"
+    },
+    {
+      "path": "RESULTS.json",
+      "bytes": 2774,
+      "sha256": "f6a130462b6d946744a04986d957abb081e151b34b1a52e7cd64d018ecacbf27"
+    },
+    {
+      "path": "inputs-after.json",
+      "bytes": 79869,
+      "sha256": "7970fad2e1dee9f32277148f010cd14dcf07ed3522fbec2c5d0275df95da7c25"
+    },
+    {
+      "path": "inputs-before.json",
+      "bytes": 79869,
+      "sha256": "7970fad2e1dee9f32277148f010cd14dcf07ed3522fbec2c5d0275df95da7c25"
+    },
+    {
+      "path": "run.py",
+      "bytes": 3601,
+      "sha256": "291812f561d07a77a3e615ac7674aa4e80b31bc2dd63612b6118a634c9777a1b"
+    },
+    {
+      "path": "source-inputs.tar.gz",
+      "bytes": 21495089,
+      "sha256": "7e00063b74c1761772cafc54f6cbf06b72b4816a4950c935daa2ac6a07d6c22a"
+    },
+    {
+      "path": "utm_policy_integration.command.json",
+      "bytes": 839,
+      "sha256": "341a9612833349ac25cc5341df6140c243a6666de8bb5771d5a215aebf4ccbbb"
+    },
+    {
+      "path": "utm_policy_integration.stderr.log",
+      "bytes": 308,
+      "sha256": "5cadf0980aa016c734686570e4998944bc7339b25215e82e0b2b4eb0f2d52f42"
+    },
+    {
+      "path": "utm_policy_integration.stdout.log",
+      "bytes": 1023,
+      "sha256": "a733260a628c456406e333a1bfb419459e8f198969185e9f723a44a279e3ddc8"
+    }
+  ]
+}

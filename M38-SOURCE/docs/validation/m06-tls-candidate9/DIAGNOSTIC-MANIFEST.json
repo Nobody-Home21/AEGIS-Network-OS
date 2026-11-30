@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only diagnostic medium; not a release image",
+  "builder_sha256": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3",
+  "iso_sha256": "2fb01b41ef8b5c06c0f00597b1c0edee6dc5e5d7ee1d7fafb4c55b6dac96d4b5",
+  "iso_bytes": 30494720,
+  "inputs": [
+    {
+      "path": "native-utm",
+      "kind": "file",
+      "bytes": 30115968,
+      "mode": "0o755",
+      "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a"
+    },
+    {
+      "path": "utm-tls-identity.sh",
+      "kind": "file",
+      "bytes": 1392,
+      "mode": "0o644",
+      "sha256": "dd4ad500d80c437ad87ef6cd2ee15f4e2819e955f7fc39fba47fba655fc12779"
+    }
+  ]
+}

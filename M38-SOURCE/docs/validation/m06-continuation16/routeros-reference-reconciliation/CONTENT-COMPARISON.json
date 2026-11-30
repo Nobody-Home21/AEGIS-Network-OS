@@ -1,0 +1,1098 @@
+{
+  "system_image_external_full_stream_equal": true,
+  "system_historical_filesystem_metadata_equal": true,
+  "historical_inventory": {
+    "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-routeros-supplied-package-audit/reproduced-inventory.json",
+    "bytes": 365107,
+    "sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e"
+  },
+  "image_boot_file_matches": [
+    {
+      "image_file": "/linux",
+      "matches": [
+        {
+          "package": "system",
+          "path": "/boot/EFI/BOOT/BOOTX64.EFI",
+          "container": "squashfs"
+        },
+        {
+          "package": "system",
+          "path": "boot/EFI/BOOT/BOOTX64.EFI",
+          "container": "zlib_record"
+        }
+      ]
+    },
+    {
+      "image_file": "/CHOOSE",
+      "matches": [
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/email/mime/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/lib-dynload/.empty",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/pydoc_data/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/operations/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/operations/build/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/resolution/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/resolution/legacy/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/resolution/resolvelib/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/utils/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/cachecontrol/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/certifi/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/distro/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/idna/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/packaging/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/platformdirs/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/resolvelib/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/resolvelib/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/rich/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/truststore/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/contrib/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/contrib/_securetransport/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/packages/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/packages/backports/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip-24.3.1.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/tests/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/tests/data/my-test-package-source/setup.cfg",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_distutils/tests/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_distutils/tests/test_versionpredicate.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/backports/tarfile/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata-8.0.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/inflect/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/inflect/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco/collections/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco/functools/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco.collections-5.1.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco.text-3.12.1.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/more_itertools/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/more_itertools-10.3.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/packaging/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/packaging-24.2.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/platformdirs/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/platformdirs-4.2.2.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/tomli-2.0.1.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/typeguard/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/wheel/vendored/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/wheel/vendored/packaging/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.43.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/zipp/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/zipp-3.19.2.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/tests/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/tests/config/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/tests/integration/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools-75.6.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/urllib/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "system",
+          "path": "/bndl/hotspot/lib/modules/5.6.3-64/modules.dep.hotspot",
+          "container": "squashfs"
+        },
+        {
+          "package": "system",
+          "path": "/bndl/ipv6/nova/lib/route/ipv6.rp",
+          "container": "squashfs"
+        }
+      ]
+    },
+    {
+      "image_file": "/autorun.scr",
+      "matches": [
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/email/mime/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/lib-dynload/.empty",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/pydoc_data/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/operations/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/operations/build/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/resolution/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/resolution/legacy/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/resolution/resolvelib/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/utils/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/cachecontrol/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/certifi/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/distro/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/idna/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/packaging/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/platformdirs/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/resolvelib/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/resolvelib/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/rich/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/truststore/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/contrib/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/contrib/_securetransport/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/packages/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/packages/backports/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip-24.3.1.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/tests/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/tests/data/my-test-package-source/setup.cfg",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_distutils/tests/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_distutils/tests/test_versionpredicate.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/backports/tarfile/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata-8.0.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/inflect/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/inflect/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco/collections/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco/functools/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco.collections-5.1.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco.text-3.12.1.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/more_itertools/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/more_itertools-10.3.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/packaging/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/packaging-24.2.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/platformdirs/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/platformdirs-4.2.2.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/tomli-2.0.1.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/typeguard/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/wheel/vendored/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/wheel/vendored/packaging/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.43.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/zipp/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/zipp-3.19.2.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/tests/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/tests/config/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/tests/integration/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools-75.6.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/urllib/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "system",
+          "path": "/bndl/hotspot/lib/modules/5.6.3-64/modules.dep.hotspot",
+          "container": "squashfs"
+        },
+        {
+          "package": "system",
+          "path": "/bndl/ipv6/nova/lib/route/ipv6.rp",
+          "container": "squashfs"
+        }
+      ]
+    }
+  ],
+  "cross_package_equal_regular_file_contents": [
+    {
+      "bytes": 6984,
+      "sha256": "2324cb316bf74d3b01e7c5471955a87036bd4210c9f70d6b2f9d3b3a427a4ea0",
+      "locations": [
+        {
+          "package": "container",
+          "path": "/lib/modules/5.6.3-64/kernel/fs/exportfs/exportfs.ko",
+          "container": "squashfs"
+        },
+        {
+          "package": "rose-storage",
+          "path": "/lib/modules/5.6.3-64/kernel/fs/exportfs/exportfs.ko",
+          "container": "squashfs"
+        }
+      ]
+    },
+    {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "locations": [
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/email/mime/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/lib-dynload/.empty",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/pydoc_data/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/operations/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/operations/build/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/resolution/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/resolution/legacy/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/resolution/resolvelib/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_internal/utils/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/cachecontrol/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/certifi/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/distro/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/idna/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/packaging/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/platformdirs/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/resolvelib/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/resolvelib/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/rich/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/truststore/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/contrib/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/contrib/_securetransport/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/packages/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip/_vendor/urllib3/packages/backports/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pip-24.3.1.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/tests/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/tests/data/my-test-package-source/setup.cfg",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_distutils/tests/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_distutils/tests/test_versionpredicate.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/backports/tarfile/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/importlib_metadata-8.0.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/inflect/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/inflect/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco/collections/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco/functools/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco.collections-5.1.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/jaraco.text-3.12.1.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/more_itertools/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/more_itertools-10.3.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/packaging/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/packaging-24.2.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/platformdirs/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/platformdirs-4.2.2.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/tomli-2.0.1.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/typeguard/py.typed",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/wheel/vendored/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/wheel/vendored/packaging/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.43.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/zipp/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/_vendor/zipp-3.19.2.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/tests/compat/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/tests/config/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools/tests/integration/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/setuptools-75.6.0.dist-info/REQUESTED",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/urllib/__init__.py",
+          "container": "squashfs"
+        },
+        {
+          "package": "system",
+          "path": "/bndl/hotspot/lib/modules/5.6.3-64/modules.dep.hotspot",
+          "container": "squashfs"
+        },
+        {
+          "package": "system",
+          "path": "/bndl/ipv6/nova/lib/route/ipv6.rp",
+          "container": "squashfs"
+        }
+      ]
+    },
+    {
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "locations": [
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/tests/data/my-test-package_unpacked-egg/my_test_package-1.0-py3.7.egg/EGG-INFO/dependency_links.txt",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/tests/data/my-test-package_unpacked-egg/my_test_package-1.0-py3.7.egg/EGG-INFO/top_level.txt",
+          "container": "squashfs"
+        },
+        {
+          "package": "python3",
+          "path": "/lib/python3.11/site-packages/pkg_resources/tests/data/my-test-package_unpacked-egg/my_test_package-1.0-py3.7.egg/EGG-INFO/zip-safe",
+          "container": "squashfs"
+        },
+        {
+          "package": "system",
+          "path": "/nova/etc/manual-url",
+          "container": "squashfs"
+        }
+      ]
+    },
+    {
+      "bytes": 570976,
+      "sha256": "7ec8407a2520618c7596aff5b04ed0525ada99ee0629f301ce853d93edf3451b",
+      "locations": [
+        {
+          "package": "rose-storage",
+          "path": "/bin/e2fsck",
+          "container": "squashfs"
+        },
+        {
+          "package": "system",
+          "path": "/sbin/fsck.ext2",
+          "container": "squashfs"
+        }
+      ]
+    },
+    {
+      "bytes": 2369,
+      "sha256": "2744b81439e3269c9218e98cef778b54375f0b9431d12cc6018d96adf84f7fd1",
+      "locations": [
+        {
+          "package": "system",
+          "path": "/bndl/ups/home/web/webfig/ups-e29683c8d492.jg.gz",
+          "container": "squashfs"
+        },
+        {
+          "package": "ups",
+          "path": "/home/web/webfig/ups-e29683c8d492.jg.gz",
+          "container": "squashfs"
+        }
+      ]
+    },
+    {
+      "bytes": 97,
+      "sha256": "6a409bc3b2ccaf7f1128e9bd766e9f6de4c678cb9053515fc41ff7ded6435c35",
+      "locations": [
+        {
+          "package": "system",
+          "path": "/bndl/ups/home/web/webfig/ups.info",
+          "container": "squashfs"
+        },
+        {
+          "package": "ups",
+          "path": "/home/web/webfig/ups.info",
+          "container": "squashfs"
+        }
+      ]
+    },
+    {
+      "bytes": 55000,
+      "sha256": "2cfaa6e679a8dfc5674c3cad122c75d0911662def39537e7c401732e5763f2a1",
+      "locations": [
+        {
+          "package": "system",
+          "path": "/bndl/ups/nova/bin/ups",
+          "container": "squashfs"
+        },
+        {
+          "package": "ups",
+          "path": "/nova/bin/ups",
+          "container": "squashfs"
+        }
+      ]
+    },
+    {
+      "bytes": 17708,
+      "sha256": "8bd82baf099a80d420d1dab485082fd7a5842e662023d84ebbb4dff496f67d37",
+      "locations": [
+        {
+          "package": "system",
+          "path": "/bndl/ups/nova/bin/ups-waker",
+          "container": "squashfs"
+        },
+        {
+          "package": "ups",
+          "path": "/nova/bin/ups-waker",
+          "container": "squashfs"
+        }
+      ]
+    },
+    {
+      "bytes": 17599,
+      "sha256": "017ba490f6016de83b578684bd1a4fb56930230dea8cff64b48e1547f4e5e2c7",
+      "locations": [
+        {
+          "package": "system",
+          "path": "/bndl/ups/nova/lib/console/1174405120.mem",
+          "container": "squashfs"
+        },
+        {
+          "package": "ups",
+          "path": "/nova/lib/console/1174405120.mem",
+          "container": "squashfs"
+        }
+      ]
+    }
+  ],
+  "limits": "Content matches do not establish runtime mount order, installation selection or feature equivalence."
+}

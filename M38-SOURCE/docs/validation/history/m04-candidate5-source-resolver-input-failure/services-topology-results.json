@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "profile": "source",
+  "inputs": {
+    "iso": "cab86b4ec7a55fd4352dc69c394583e774529d113129b2626a536bd8d9eb5de0",
+    "controller": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+    "harness": "bd3e225e80a21f90b6d68c4ba0a1d66e05015ac42f4023a854ca882fd3c74619",
+    "vga_helpers": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "console_helpers": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809",
+    "network_helpers": "a134ec1b9e1dedc7871cabc0a041045dacaa9f04972f126e0870d0858b4bc66e",
+    "arp_headers_helper": "c7b567991dd09d8342e6e25f2cba659baa00c4d36e520f752b117e47f503adce",
+    "services_probe_source": "8b022c956571b8308514539c83240338e00ce840f637ae65783c4563f4575ae2",
+    "busybox": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "services-probe": "c94ac4539544d1a44e90998cb1b475c44bfb029de89171cd42358de861be635d",
+    "services-m04-selftest.sh": "61345302f8e311428db73fd7131fe27455e01f7a58475a8d6eed5e6c6c6cf90b",
+    "dns-query-probe": "09d8d2c9c6e627a55af5aa815caf38160effe37f11c45f19fda8645976543ed6",
+    "product-dns-peer.sh": "c408448679c832931b98098b4f71347ad28a96e7859855db93030ccaa2770d0b",
+    "fixtures/07-services-protocols.json": "2f1074ecc8639d5e9f0cbb766fd9ea068d96f76b5aa948d362565078a9beb21e",
+    "fixtures/07-services-protocols.nft": "81132207e2305cdc7649335f3525fc4bb661820141b5c0919350a8c7b0f8abed",
+    "fixtures/07-services-protocols.dnsmasq.conf": "e4721662b8573be400c75ec73a1349399571c24890e82758e9f43c75724fb3c4",
+    "fixtures/07-services-protocols.actions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "dns_query_probe_source": "ef1fe3c262a140c450604c7f0ccf9ba25589b2ca2c91d99df2adb0250c7a93a9"
+  },
+  "checks": [
+    {
+      "test": "Default boot visibly reaches local VGA login without a serial console",
+      "result": "PASS"
+    },
+    {
+      "test": "Frozen 0.4.0 controller serves automatic LAN HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Default WAN cannot establish a management TLS session",
+      "result": "PASS"
+    },
+    {
+      "test": "Diskless runtime reports nonpersistent storage",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA shell observes the exact frozen controller executable",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native network change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable native service change is explicitly confirmed",
+      "result": "PASS"
+    },
+    {
+      "test": "API-configured LAN DNS record and TTL are served over actual external DNS/TCP",
+      "result": "PASS"
+    }
+  ],
+  "observations": {
+    "last_network_pending": {
+      "deadline": 1795569806,
+      "id": "network-05494ebafdcd681f",
+      "phase": "applied"
+    },
+    "source_system_resolver": {
+      "status": "omitted",
+      "target": {
+        "name": "aegis.home.arpa",
+        "address": "192.168.77.10",
+        "interface": "lan0"
+      },
+      "scope": "source system libc resolver; appliance-owned LAN destination only",
+      "resolver_files_changed": false,
+      "service_settings_changed": false
+    }
+  },
+  "serial_device": false,
+  "writable_disk": false,
+  "startup_keyboard_input": false,
+  "host_network_changes": false,
+  "failure": "Bounded read-only console observation did not complete",
+  "phase": "Observing source system hostname resolution to its own LAN address",
+  "suricata_nfqueue_exercised": false,
+  "logical_rename_exercised": false,
+  "automatic_deadline_rollback_exercised": false,
+  "topology_cold_boot_exercised": false,
+  "external_product_dns_transport": "tcp",
+  "product_dhcp_physical_lan_wire_exercised": false,
+  "isolated_namespace_native_fixture_passed": false,
+  "product_dns_udp_bridge_exercised": false,
+  "passive_lan_capture": {
+    "raw_capture_public": false,
+    "guest_corrective_announcement": false,
+    "comparison_clock": "packet sequence; no cross-clock wall-time comparison",
+    "headers_file": "arp-headers.json",
+    "headers_sha256": "f1da0a1ff4b75df3223abdcbd0909b3666ccb35c69e202744f91ebe48aba7755",
+    "complete_packets": 647,
+    "payloads_included": false
+  },
+  "emulator": {
+    "accelerator": "tcg",
+    "virtual_cpus": 1,
+    "thread_mode": "single",
+    "cpu_model": "max",
+    "memory_mib": 768
+  },
+  "host_forwarded_udp_qualified": false,
+  "host_forwarded_udp_note": "Earlier frozen-image diagnostics returned correct guest-local DNS but timed out through libslirp UDP forwarding; preserved separately as a transport limitation.",
+  "completed": false,
+  "diagnostic_capture_errors": [
+    {
+      "file": "/var/log/aegis-network-operation.log",
+      "error": "Bounded read-only console observation did not complete"
+    },
+    {
+      "file": "/var/log/aegis-network-operation.previous.log",
+      "error": "Bounded read-only console observation did not complete"
+    },
+    {
+      "file": "/var/log/aegis-network.log",
+      "error": "Bounded read-only console observation did not complete"
+    },
+    {
+      "file": "/run/aegis/network.plan",
+      "error": "Bounded read-only console observation did not complete"
+    },
+    {
+      "file": "/run/aegis/network-status.json",
+      "error": "Bounded read-only console observation did not complete"
+    },
+    {
+      "file": "/run/aegis/startup.json",
+      "error": "Bounded read-only console observation did not complete"
+    },
+    {
+      "file": "/run/m04/product-dns-peer.log",
+      "error": "Bounded read-only console observation did not complete"
+    }
+  ],
+  "inputs_unchanged": true,
+  "success": false,
+  "passed": 8,
+  "scope": "Exact BIOS ISO; real HTTPS service/topology transactions, external DNS/TCP and product DNS/UDP through a temporary client on the configured LAN bridge; separate dnsmasq/nftables packet assertions in an isolated guest namespace; passive product rollback ARP and shipped one-frame ARP in the temporary peer. No diagnostic announcement repairs the appliance address. Suricata/NFQUEUE efficacy, hardware, throughput, logical rename, deadline-triggered rollback and cold-boot persistence are separate gates."
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "aegis-native-launch-infrastructure-interruption",
+  "recorded_at": "2026-11-25T12:25:27.383986+00:00",
+  "attempted_case": "guest_adaptive_utm_geo_qos_ips_coexistence",
+  "status": "NO_NATIVE_RESULT",
+  "native_case_invocation_observed": false,
+  "exec_session_id_returned": false,
+  "error": "exec_command failed: CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s\\\")\" }",
+  "environment_temporarily_reported_unavailable": true,
+  "read_only_recovery": {
+    "observed_at": "2026-11-25T12:24:55.901785+00:00",
+    "run2_launch_report_console_guestlog_files_present": false,
+    "qemu_or_native_runner_process_observed": false,
+    "memory_available_kib": 6709476
+  },
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "scope": "Only failed tool transport creation and subsequent read-only absence observations; not a native product pass/failure or an identified cybersecurity-policy denial",
+  "duplicate_guest_launched": false,
+  "production_changes": false
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T13:28:12.843653+00:00",
+  "status": "source-ready-unqualified",
+  "scope": "Supported persistent provider credential lifecycle and regression inputs; no native result or external-provider qualification inferred",
+  "baseline_manifest": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-provider-credentials-implementation/before/MANIFEST.json",
+    "bytes": 2596,
+    "sha256": "ac6a516ecec49f53d6cfb9323e40e29a7660de6a754e3fe80a4acc17d352b4ab"
+  },
+  "files": [
+    {
+      "path": "src/provider_credentials.rs",
+      "bytes": 40021,
+      "sha256": "88ba2170ba4064695af022fc6cccf1469b9644ffd74c826c9f34090e907188b1"
+    },
+    {
+      "path": "src/ai.rs",
+      "bytes": 33955,
+      "sha256": "14e5977c1efe1eeebc014bcb21ac4cf85aea293fdc4637ff2ee869073a6b50b4"
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 674,
+      "sha256": "193a2fa46c4b5591252599e6725615c536840a66817eb02cf8f6d5b71db7a2b7"
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 101756,
+      "sha256": "ccbabf5a58814f16b3761d2e49a56288752183c6dafc5723a043c52947da6505"
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 54442,
+      "sha256": "4894def2fe0375844b0b598203de68989fb3e62d7a1425c5de720bc5953d30f4"
+    },
+    {
+      "path": "src/control.rs",
+      "bytes": 30980,
+      "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 27735,
+      "sha256": "483073f5800c69444b3fbeed2eee9cda136a090ae218373491e8df5e873dcd02"
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 24606,
+      "sha256": "17005bc7736b745d1c32e1e5c27b1e51a27dad557cd529662418e2491cb84b8a"
+    },
+    {
+      "path": "src/backup.rs",
+      "bytes": 91761,
+      "sha256": "9bb35db4dca53f105c490c2fc217b530135d5bcf73541a908549adcf16a15923"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 159885,
+      "sha256": "63890c8b1a8614fa4d504c8b8ca8a3813597707334ef1c81b81440598f619ad6"
+    },
+    {
+      "path": "tests/provider_credentials.rs",
+      "bytes": 16585,
+      "sha256": "dceaaff05b111eea85d743392f94ad1a763db1cb37a365fba60db343dff25c4a"
+    },
+    {
+      "path": "tests/ai_runtime.rs",
+      "bytes": 34821,
+      "sha256": "13c7df3bf8f905a2f1ebde9797344ded216884815e1b91b6a499619daaab9917"
+    },
+    {
+      "path": "tests/ai_tls.rs",
+      "bytes": 13631,
+      "sha256": "deaf1ebd41b3bd2625d19eac63a561b2ee65e2d6b62d2fc5259589112a0b7c36"
+    },
+    {
+      "path": "tests/security-m06-dom.cjs",
+      "bytes": 21205,
+      "sha256": "981b8ddb2cfdd3cc2e88ed1f25d5f790ed52aa34b664297a011d4630c899410c"
+    },
+    {
+      "path": "docs/AI-OPERATIONS.md",
+      "bytes": 36520,
+      "sha256": "562974f908b8088cafbcf3d09e9010dc71a03ffa4468f410ea332013954a049a"
+    }
+  ],
+  "validation": {
+    "pinned_rustfmt_edition2021": "PASS on owned Rust files",
+    "node_syntax_app_and_security_dom": "PASS",
+    "rust_tests": "not yet executed",
+    "native": "not yet executed"
+  },
+  "regression_inventory": {
+    "private_store_runtime_unit_cases": 12,
+    "backup_unit_cases": 2,
+    "new_public_api_integration_cases": 8,
+    "new_actual_server_worker_cases": 3,
+    "new_served_dom_assertions": 9
+  },
+  "production_erasure": {
+    "binary": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-candidate10-build-run1/bin/aegis",
+      "bytes": 9200144,
+      "sha256": "562c79193c4d4fe4daff80065947a74f0bae1069b72de6e79adb780432c23ff2"
+    },
+    "test_only_markers_absent": {
+      "test-only late credential persistence failure": true,
+      "test-audit-before-fault.jsonl": true,
+      "WRITE_FAULT": true
+    },
+    "source_guard": "Every fault type, thread-local registry, hook definition, and hook call is under cfg(test). This binary is the completed partial production build before the unused import cleanup; it is not the final all-input qualification."
+  },
+  "operational_contract": {
+    "configured_references": 8,
+    "retained_references_including_removals": 128,
+    "value_max_bytes": 4096,
+    "registry_max_bytes": 65536,
+    "resolution": "stored value; removed means denied; otherwise inherited environment compatibility",
+    "mutation": "expected configuration generation and global credential revision required; credential-only changes increment only credential revision",
+    "removal": "persistent marker; no automatic fallback re-enable; explicit storing or deliberate older-backup restoration can restore captured authority",
+    "secret_values_in_state_audit_api_debug": "none",
+    "recovery": "exact before/after Snapshot digest journal for provider-list pruning; mutation-blocking ambiguous standalone writes; no silent revocation rollback"
+  }
+}

@@ -1,0 +1,109 @@
+#!/bin/sh
+# The root supervisor owns paths and lifecycle. Suricata drops to its separate
+# sensor UID after opening NFQUEUE. Its retained NFQ capabilities are documented.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+umask 077
+state=/var/lib/aegis/controller
+run=/run/aegis
+working=/run/aegis-sensor
+logs=/var/log/suricata
+queue=$(cat "$run/ips-queue")
+case "$queue" in ''|*[!0-9]*) exit 1;; esac
+child=''
+hash=''
+restart_count=0
+hardening_verified=false
+authority=null
+mkdir -p "$working" "$logs"
+# Only pre-created logs are writable; the sensor cannot replace a directory
+# entry with a symlink that a later privileged restart would follow.
+chown 0:65530 "$working" "$logs"
+chmod 0750 "$working" "$logs"
+echo "$$" >"$run/sensor-supervisor.pid"
+status() {
+    printf '{"status":"%s","rules_sha256":"%s","pid":%s,"checked_at":%s,"error":"%s","hardening_verified":%s,"restart_count":%s,"authority":%s}\n' "$1" "$hash" "${child:-0}" "$(date +%s)" "$2" "$hardening_verified" "$restart_count" "$authority" >"$run/sensor-status.new"
+    mv "$run/sensor-status.new" "$run/sensor-status.json"
+}
+stop_child() {
+    if [ -n "$child" ]; then
+        kill -TERM "$child" 2>/dev/null || true
+        for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            kill -0 "$child" 2>/dev/null || break
+            sleep 0.2
+        done
+        if kill -0 "$child" 2>/dev/null; then kill -KILL "$child" 2>/dev/null || true; fi
+        wait "$child" 2>/dev/null || true
+    fi
+    child=''
+    hardening_verified=false
+    authority=null
+    rm -f "$run/sensor.pid"
+}
+finish() {
+    trap - TERM INT HUP
+    stop_child
+    status stopped ''
+    rm -f "$run/sensor-supervisor.pid"
+    exit 0
+}
+trap finish TERM INT HUP
+while :; do
+    # Consume only the observed request. A new request arriving during validation
+    # remains present and triggers another reload with its current rule bytes.
+    [ ! -f "$run/sensor-reload.request" ] || mv "$run/sensor-reload.request" "$run/sensor-reload.handling"
+    if ! aegis sensor-check --state-dir "$state" >"$run/sensor-validation.log" 2>&1; then
+        status failed 'Installed rules failed isolated validation'
+        sleep 3
+        continue
+    fi
+    cp "$state/sensor/local.rules" "$working/local.rules.new"
+    chown 0:65530 "$working/local.rules.new"
+    chmod 0640 "$working/local.rules.new"
+    mv "$working/local.rules.new" "$working/local.rules"
+    hash=$(sha256sum "$working/local.rules" | cut -d ' ' -f 1)
+    [ ! -f "$logs/eve.json" ] || mv "$logs/eve.json" "$logs/eve.previous.json"
+    [ ! -f "$logs/sensor.log" ] || mv "$logs/sensor.log" "$logs/sensor.previous.log"
+    : >"$logs/eve.json"
+    : >"$logs/sensor.log"
+    chown 65530:65530 "$logs/eve.json" "$logs/sensor.log"
+    chmod 0640 "$logs/eve.json" "$logs/sensor.log"
+    # Fixed root-only launch sets NNP, clears inherited descriptors/environment,
+    # bounds resources and startup capabilities, then execs the pinned engine.
+    # Suricata drops UID/GID and clears the remaining capability bounding set.
+    aegis sensor-run --queue "$queue" >"$logs/sensor.log" 2>&1 &
+    child=$!
+    echo "$child" >"$run/sensor.pid"
+    rm -f "$run/sensor-reload.handling"
+    age=0
+    verified_once=false
+    hardening_verified=false
+    authority=null
+    status starting ''
+    while kill -0 "$child" 2>/dev/null; do
+        [ ! -f "$run/sensor-reload.request" ] || break
+        if aegis sensor-inspect --pid "$child" --queue "$queue" >"$run/sensor-authority.new" 2>"$run/sensor-authority-error.log"; then
+            authority=$(cat "$run/sensor-authority.new")
+            hardening_verified=true
+            verified_once=true
+            status running ''
+        elif [ "$verified_once" = true ]; then
+            # No healthy claim survives a stopped thread, lost queue ownership,
+            # privilege drift or missing runtime process-creation restriction.
+            hardening_verified=false
+            authority=null
+            status failed 'Independent sensor authority or queue check failed'
+            break
+        elif [ "$age" -ge 30 ]; then
+            status failed 'Sensor did not acquire its queue and verified restrictions'
+            break
+        fi
+        age=$((age+1))
+        sleep 1
+    done
+    stop_child
+    restart_count=$((restart_count+1))
+    status stopped 'Sensor is restarting; queue behavior follows the configured fail mode'
+    [ -f "$run/sensor-reload.request" ] || sleep 3
+done

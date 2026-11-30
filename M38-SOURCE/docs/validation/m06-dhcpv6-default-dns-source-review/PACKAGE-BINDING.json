@@ -1,0 +1,43 @@
+{
+  "source_record": "Package: dnsmasq-base\nSource: dnsmasq\nVersion: 2.91-1+deb13u2\nInstalled-Size: 1117\nMaintainer: Simon Kelley <simon@thekelleys.org.uk>\nArchitecture: amd64\nReplaces: dnsmasq (<< 2.63-1~), dnsmasq-base\nProvides: dnsmasq-base\nDepends: passwd, libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libgmp10 (>= 2:6.3.0+dfsg), libhogweed6t64 (>= 2.4-3), libidn2-0 (>= 2.0.0), libnetfilter-conntrack3 (>= 1.0.1), libnettle8t64 (>= 2.4-3), libnftables1 (>= 1.0.2)\nRecommends: dns-root-data\nConflicts: dnsmasq-base-lua\nBreaks: dnsmasq (<< 2.63-1~)\nDescription: Small caching DNS proxy and DHCP/TFTP server - executable\nMulti-Arch: foreign\nHomepage: https://www.thekelleys.org.uk/dnsmasq/doc.html\nDescription-md5: ddc8fa1338def4dac026d945c9533b88\nTag: admin::boot, admin::configuring, implemented-in::c, interface::daemon,\n network::server, protocol::dhcp, protocol::dns, protocol::tftp,\n role::program, scope::utility, use::proxying\nSection: net\nPriority: optional\nFilename: pool/main/d/dnsmasq/dnsmasq-base_2.91-1+deb13u2_amd64.deb\nSize: 507160\nMD5sum: 097015d75d257be27202a0608c314a5d\nSHA256: fcf9e2d93795a0ca043fd22f0de96748c718b9411a5a48f9c0bb1bdb267d4639\n",
+  "package": {
+    "Package": "dnsmasq-base",
+    "Source": "dnsmasq",
+    "Version": "2.91-1+deb13u2",
+    "Installed-Size": "1117",
+    "Maintainer": "Simon Kelley <simon@thekelleys.org.uk>",
+    "Architecture": "amd64",
+    "Replaces": "dnsmasq (<< 2.63-1~), dnsmasq-base",
+    "Provides": "dnsmasq-base",
+    "Depends": "passwd, libc6 (>= 2.38), libdbus-1-3 (>= 1.10), libgmp10 (>= 2:6.3.0+dfsg), libhogweed6t64 (>= 2.4-3), libidn2-0 (>= 2.0.0), libnetfilter-conntrack3 (>= 1.0.1), libnettle8t64 (>= 2.4-3), libnftables1 (>= 1.0.2)",
+    "Recommends": "dns-root-data",
+    "Conflicts": "dnsmasq-base-lua",
+    "Breaks": "dnsmasq (<< 2.63-1~)",
+    "Description": "Small caching DNS proxy and DHCP/TFTP server - executable",
+    "Multi-Arch": "foreign",
+    "Homepage": "https://www.thekelleys.org.uk/dnsmasq/doc.html",
+    "Description-md5": "ddc8fa1338def4dac026d945c9533b88",
+    "Tag": "admin::boot, admin::configuring, implemented-in::c, interface::daemon,",
+    "Section": "net",
+    "Priority": "optional",
+    "Filename": "pool/main/d/dnsmasq/dnsmasq-base_2.91-1+deb13u2_amd64.deb",
+    "Size": "507160",
+    "MD5sum": "097015d75d257be27202a0608c314a5d",
+    "SHA256": "fcf9e2d93795a0ca043fd22f0de96748c718b9411a5a48f9c0bb1bdb267d4639"
+  },
+  "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "actual_files": [
+    {
+      "path": "usr/sbin/dnsmasq",
+      "bytes": 496824,
+      "sha256": "55550c2547fd5d3508519d817a7ef623c2075edc8840aa77567703dffa7dd788",
+      "byte_identical_to_signed_index_bound_deb": true
+    },
+    {
+      "path": "usr/share/man/man8/dnsmasq.8.gz",
+      "bytes": 46193,
+      "sha256": "8e01c79cb2955098f3256c9a328705bf8ccfa2db1bcd648d8658c6ef6c1b975b",
+      "byte_identical_to_signed_index_bound_deb": true
+    }
+  ]
+}

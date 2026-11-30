@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-11-25T12:38:21.396504+00:00",
+  "command": [
+    "python3",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+    "--tool-root",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+    "--iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "--fixture-iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture4.iso",
+    "--fixture-script",
+    "utm-supervisor.sh",
+    "--isolated-nics",
+    "--memory-mib",
+    "6144",
+    "--timeout",
+    "900",
+    "--output",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/utm-supervisor-run1.json"
+  ],
+  "memory_available_kib": 6703284,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "scope": "Actual protected product API enable/confirm and S40 supervisor restart with isolated guest WAN/LAN NICs; exact image10/R4 and unchanged controller/native fixture; sequential after completed cold profile under explicit lease"
+}

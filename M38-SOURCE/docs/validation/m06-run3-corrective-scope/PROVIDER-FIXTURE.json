@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-11-25T15:50:29.605627+00:00",
+  "kind": "FIXTURE_CORRECTION_UNEXECUTED",
+  "original_failure": "backup has no administrator credential",
+  "failure_receipt": "../m06-source-candidate10-failed-run3/PRESERVATION.json",
+  "production_auth_or_backup_changes": false,
+  "uses_real_authentication_path": true,
+  "live": false,
+  "private_temporary_controller": true,
+  "host_account_mutation": false,
+  "new_assertions": [
+    "actual lab login valid",
+    "encrypted backup includes administrator credential",
+    "administrator hash retained through each rotation/removal-marker restore"
+  ],
+  "file": {
+    "path": "tests/provider_credentials.rs",
+    "bytes": 17258,
+    "sha256": "cfcec3e8c7ebcec944df35bc697b92490c8e41a41a8844d8e1c51923dce7d33e"
+  },
+  "testing": "PENDING"
+}

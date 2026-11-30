@@ -1,0 +1,32 @@
+{
+  "release": "0.5.0",
+  "result": "PASS",
+  "scope": "Byte integrity, dependency identity, retained upstream declarations, and recorded build provenance. Not a complete corresponding-source archive, runtime qualification, legal opinion, or blanket license-compliance certification.",
+  "archive": "aegis-0.5.0-notices.tar.gz",
+  "archive_bytes": 994160,
+  "archive_sha256": "e909be922128c3f9fb75e28112c4a7285078c7ebd5995e280dbbdc82a0bea215",
+  "regular_file_count": 589,
+  "uncompressed_file_bytes": 6239362,
+  "retained_baseline_members_verified": 549,
+  "retained_buildroot_files": 162,
+  "controller": {
+    "release": "0.5.0",
+    "cargo_lock_sha256": "ded7b8baaa2aae0b343c3db2e6c60c67ee99b6c164a626f4efdb22f22f3fade0",
+    "baseline_cargo_lock_sha256": "262e1fa1bdb12e706b05fe0ae4ce06f7b433d9b69fa255255a6970170519d4d2",
+    "registry_archives_verified": 202,
+    "notice_files_verified": 380,
+    "third_party_dependencies_unchanged": true,
+    "only_lock_change": "aegis-network-os version 0.4.0 to 0.5.0",
+    "package_license_declarations_unchanged": true,
+    "winapi_companion_supplements_retained": 4,
+    "result": "PASS",
+    "scope": "Byte integrity, dependency identity, retained upstream declarations, and recorded build provenance. Not a complete corresponding-source archive, runtime qualification, legal opinion, or blanket license-compliance certification."
+  },
+  "controller_binary_sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e",
+  "source_kernel_provenance_sha256": "35450a3a90de57266238a50affe76d8ebe684f484e4d3880e826fadfae96840b",
+  "engineering_added_payloads_verified": 2,
+  "complete_readback_verified": true,
+  "two_serializations_byte_identical": true,
+  "manifest_sha256": "87bdf048d01eeada510f1175a5e06b2583f0ce35ddc87bdb5c38f3efcb7b9619",
+  "builder_sha256": "555e68e043162f040cc3a85363929840c93c2c969094f43ba97459473e5b8c2b"
+}

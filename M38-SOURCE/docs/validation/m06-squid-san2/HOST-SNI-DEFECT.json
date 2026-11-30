@@ -1,0 +1,23 @@
+{
+  "scope": "host engine-only loopback SNI observation; account/support/helper paths substituted; no host network/account changes",
+  "program_sha256": "13e1d222c201ccb305c80a2b7096567fd77a8efea4b02d180bfe10cbe2a157e7",
+  "actual_uid": 1000,
+  "python_ssl": "OpenSSL 3.5.8 25 Aug 2026",
+  "events": [
+    {
+      "phase": "direct",
+      "server_name": null
+    },
+    {
+      "phase": "proxy",
+      "server_name": "[::1]"
+    }
+  ],
+  "direct_strict_ip_control": true,
+  "proxy_result": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '::1'. (_ssl.c:1010)",
+  "observed_bracketed_ipv6_sni": true,
+  "expected_defect_reproduced": true,
+  "source_script_sha256": "effb7f71f9f541f7d680d858edb8e1d35c436696035f54a830aaf6ff1fa7e707",
+  "config_sha256": "1d7839d6b6fdd825beb86c002f84212866ee60fd5edc8f538e8228abb8027eaf",
+  "native_log_sha256": "a5335770ac35c9c98c4c4132c50a397b8158481300e93de05ac88e96f87aae04"
+}

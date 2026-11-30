@@ -1,0 +1,319 @@
+{
+  "status": "formatted_draft_static_checks_pass",
+  "canonical_source_edited": false,
+  "original_patch_preserved": {
+    "path": "/workspace/scratch/b970c68c70bb/control-fix18/NATIVE-CONTROL-FIX18.patch",
+    "bytes": 9577,
+    "sha256": "57727c73ac4aff418087f4f0185a8b75935a842804ddf688029b459bd73f708d"
+  },
+  "original_review_preserved": {
+    "path": "/workspace/scratch/b970c68c70bb/control-fix18/NATIVE-INDEPENDENT-REVIEW.json",
+    "bytes": 2327,
+    "sha256": "4709e65a87b1fd8020a6efbba16c974f94663905066221b3c2cec2af192a8836"
+  },
+  "unformatted_rust_draft_preserved": {
+    "path": "/workspace/scratch/b970c68c70bb/control-fix18/tests/control_boundary.rs",
+    "bytes": 21430,
+    "sha256": "85ae2ecb78210fe860fdf9bc4ee323af2c6784833d4cf9ea7adca4dc92e6b6f0"
+  },
+  "formatted_rust_copy": {
+    "path": "/workspace/scratch/b970c68c70bb/control-fix18/formatted/tests/control_boundary.rs",
+    "bytes": 22517,
+    "sha256": "816f9b6fa9661367bba43e3a76b4c3e7e3cc1d6a5fd9379d1a9a68d29fbe14a1"
+  },
+  "reviewed_shell_wrapper_unchanged": {
+    "path": "/workspace/scratch/b970c68c70bb/control-fix18/appliance/validation/control-boundary-native-selftest.sh",
+    "bytes": 1352,
+    "sha256": "bcb035b2d982b9191811b255470ce3cb291fbf2a6e3fd293751d0d3b3ec3998b"
+  },
+  "formatted_patch": {
+    "path": "/workspace/scratch/b970c68c70bb/control-fix18/NATIVE-CONTROL-FIX18-formatted.patch",
+    "bytes": 10732,
+    "sha256": "f562809d2d2717ef47c321b2d40534cc1fa7ad3c92a33adff84ef97407cab0b4"
+  },
+  "original_canonical_rust_prefix_byte_identical": true,
+  "prefix_bytes": 13501,
+  "appended_test_original_token_count": 1372,
+  "appended_test_formatted_token_count": 1385,
+  "all_original_tokens_preserved_in_original_order": true,
+  "strict_token_identity_ignoring_whitespace": false,
+  "semantic_changes_found": false,
+  "formatter_syntax_changes": "Nine optional trailing commas; two closure bodies wrapped in transparent blocks containing their unchanged single tail expression. No statement, expression, literal, condition or assertion changed.",
+  "inserted_tokens": [
+    {
+      "original_token_index": 55,
+      "formatted_token_index": 55,
+      "inserted_token": ",",
+      "original_context": [
+        ":",
+        "{",
+        "Duration",
+        ",",
+        "Instant",
+        "}",
+        "}",
+        ";",
+        "let",
+        "directory",
+        "=",
+        "tempfile"
+      ]
+    },
+    {
+      "original_token_index": 346,
+      "formatted_token_index": 347,
+      "inserted_token": ",",
+      "original_context": [
+        ":",
+        "driver_socket",
+        ",",
+        "expected_uid",
+        ":",
+        "uid",
+        "}",
+        ";",
+        "let",
+        "startup",
+        "=",
+        "Instant"
+      ]
+    },
+    {
+      "original_token_index": 460,
+      "formatted_token_index": 462,
+      "inserted_token": ",",
+      "original_context": [
+        "}",
+        ")",
+        ")",
+        ",",
+        "expected_pid",
+        ")",
+        ")",
+        ".",
+        "await",
+        ".",
+        "context",
+        "("
+      ]
+    },
+    {
+      "original_token_index": 545,
+      "formatted_token_index": 548,
+      "inserted_token": "{",
+      "original_context": [
+        ":",
+        "spawn",
+        "(",
+        "move",
+        "|",
+        "|",
+        "holding_runtime",
+        ".",
+        "administrative",
+        "(",
+        "\"native_control_responsiveness_probe\"",
+        ","
+      ]
+    },
+    {
+      "original_token_index": 594,
+      "formatted_token_index": 598,
+      "inserted_token": "}",
+      "original_context": [
+        "(",
+        "(",
+        ")",
+        ")",
+        "}",
+        ")",
+        ")",
+        ";",
+        "held_receiver",
+        ".",
+        "recv_timeout",
+        "("
+      ]
+    },
+    {
+      "original_token_index": 676,
+      "formatted_token_index": 681,
+      "inserted_token": ",",
+      "original_context": [
+        "(",
+        "{",
+        "}",
+        ")",
+        ")",
+        ")",
+        ")",
+        ".",
+        "await",
+        "}",
+        ")",
+        ";"
+      ]
+    },
+    {
+      "original_token_index": 768,
+      "formatted_token_index": 774,
+      "inserted_token": ",",
+      "original_context": [
+        "}",
+        ")",
+        ")",
+        ",",
+        "expected_pid",
+        ")",
+        ")",
+        ".",
+        "await",
+        ".",
+        "context",
+        "("
+      ]
+    },
+    {
+      "original_token_index": 927,
+      "formatted_token_index": 934,
+      "inserted_token": ",",
+      "original_context": [
+        "{",
+        "\"id\"",
+        ":",
+        "commit",
+        "}",
+        ")",
+        ")",
+        ")",
+        ")",
+        ".",
+        "await",
+        "."
+      ]
+    },
+    {
+      "original_token_index": 929,
+      "formatted_token_index": 937,
+      "inserted_token": ",",
+      "original_context": [
+        ":",
+        "commit",
+        "}",
+        ")",
+        ")",
+        ")",
+        ")",
+        ".",
+        "await",
+        ".",
+        "context",
+        "("
+      ]
+    },
+    {
+      "original_token_index": 1014,
+      "formatted_token_index": 1023,
+      "inserted_token": ",",
+      "original_context": [
+        "}",
+        ")",
+        ")",
+        ",",
+        "expected_pid",
+        ")",
+        ")",
+        ".",
+        "await",
+        ".",
+        "context",
+        "("
+      ]
+    },
+    {
+      "original_token_index": 1090,
+      "formatted_token_index": 1100,
+      "inserted_token": "{",
+      "original_context": [
+        ".",
+        "is_ok_and",
+        "(",
+        "|",
+        "response",
+        "|",
+        "response",
+        ".",
+        "status",
+        "=",
+        "=",
+        "200"
+      ]
+    },
+    {
+      "original_token_index": 1132,
+      "formatted_token_index": 1143,
+      "inserted_token": "}",
+      "original_context": [
+        "=",
+        "=",
+        "aegis",
+        ":",
+        ":",
+        "VERSION",
+        ")",
+        ";",
+        "Ok",
+        "(",
+        "json",
+        "!"
+      ]
+    },
+    {
+      "original_token_index": 1189,
+      "formatted_token_index": 1201,
+      "inserted_token": ",",
+      "original_context": [
+        ",",
+        "\"credentials_or_policy_confirmation_id_logged\"",
+        ":",
+        "false",
+        "}",
+        ")",
+        ")",
+        "}",
+        ")",
+        "(",
+        ")",
+        ";"
+      ]
+    }
+  ],
+  "string_literals_byte_identical": true,
+  "rustfmt": {
+    "command": [
+      "/workspace/scratch/b970c68c70bb/runtime/rust/bin/rustfmt",
+      "--edition",
+      "2021",
+      "--check",
+      "/workspace/scratch/b970c68c70bb/control-fix18/formatted/tests/control_boundary.rs"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "git_apply_check": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "/workspace/scratch/b970c68c70bb/control-fix18/NATIVE-CONTROL-FIX18-formatted.patch"
+    ],
+    "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "compiled_or_executed": false,
+  "new_native_ignored_registration_count": 1,
+  "preserved_native_registration_count": 5
+}

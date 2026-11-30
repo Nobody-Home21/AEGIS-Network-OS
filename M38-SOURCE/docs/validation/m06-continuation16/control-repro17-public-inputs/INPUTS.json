@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "scope": "public source17 diagnosis executable and optical inputs only",
+  "private_QA_key_included": false,
+  "files": [
+    {
+      "original_path": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/reproduce",
+      "path": "short-reproduce",
+      "bytes": 16971392,
+      "mode": 493,
+      "sha256": "d1514258aa9ec6f915952dd1e3e54d191f670ba1be5c5005c9015318c68c3df3"
+    },
+    {
+      "original_path": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-long-repro17/reproduce",
+      "path": "long-reproduce",
+      "bytes": 16970640,
+      "mode": 493,
+      "sha256": "e67592b13349b28cd93ce59d6271661c3bd2fa6e76b5212a7e76431f241e18c5"
+    },
+    {
+      "original_path": "/workspace/scratch/b970c68c70bb/control-repro17-media/diagnostic.iso",
+      "path": "short-diagnostic.iso",
+      "bytes": 17373184,
+      "mode": 420,
+      "sha256": "488abdfeb729dabc9f23cf7054263b0a243d335be6012ed43277050ef6445efd"
+    },
+    {
+      "original_path": "/workspace/scratch/b970c68c70bb/control-repro17-long-media/diagnostic.iso",
+      "path": "long-diagnostic.iso",
+      "bytes": 17373184,
+      "mode": 420,
+      "sha256": "3607c9b136dfe9c285f7090c9b3073b946496b85540e2a0cd7883ed0deaba28a"
+    }
+  ]
+}

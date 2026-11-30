@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "scope": "Portable external optical/installed-family binding; inert refusal and preservation controls only",
+  "result": "PASS",
+  "tests": {
+    "command": "python3 -B docs/validation/m06-continuation16/test-installer-continuation.py",
+    "passed": 16,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "source_files_modified": false,
+  "historical_files_modified": false,
+  "guest_started": false,
+  "image_built": false,
+  "native_qualification": "PENDING",
+  "original_installer_assertion_count": 85,
+  "original_assertion_asts_unchanged": true,
+  "original_nested_helper_asts_unchanged": true,
+  "historical_transformed_runtime_identical_except_release_report_label": true,
+  "complete_source_validator": {
+    "path": "appliance/validation/derive-engineering-continuation.py",
+    "bytes": 32879,
+    "sha256": "c4f00db0e4f2c389b9a72c17a57791f4f34b802537c0b04e698a7033d3dc7a39"
+  },
+  "historical_inputs": [
+    {
+      "path": "docs/validation/m06-engineering-optical-supplement/revision2/run-installer-optical-isolation.py",
+      "bytes": 19582,
+      "sha256": "ded0aa206d7cb5f215749b7d3fce4beb17cbbbd05a53d2a0372117a76f1d1c80"
+    },
+    {
+      "path": "docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py",
+      "bytes": 11249,
+      "sha256": "65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe"
+    },
+    {
+      "path": "docs/validation/m06-engineering-optical-supplement/revision2/optical-isolation.py",
+      "bytes": 24168,
+      "sha256": "55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986"
+    },
+    {
+      "path": "docs/validation/m06-installed-family-persistence/installed-family-persistence.py",
+      "bytes": 29539,
+      "sha256": "9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81"
+    },
+    {
+      "path": "docs/validation/m06-managed-family-lifecycle-supplement/managed-family-lifecycle.py",
+      "bytes": 30127,
+      "sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "docs/validation/m06-continuation16/run-installer-optical-isolation.py",
+      "bytes": 27157,
+      "sha256": "9db9466486d5cb2e4aab5610ff4b3d2d4de9f80fdd0b156431217cd7e535cb4f"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/run-installer-lifecycle-supplements.py",
+      "bytes": 11901,
+      "sha256": "84e17ec8a0fba2e7b37b101f245eed275f8c9bbd8b429cc671efa1dc2734c366"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/test-installer-continuation.py",
+      "bytes": 18534,
+      "sha256": "4f2dee1eff0ba4df85666c2ae90c4f4b78d4637ab12a205cf7025eddd39b596d"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/installer-optical-continuation.diff",
+      "bytes": 25036,
+      "sha256": "53d3ed45020d120059edaece89dfcdc24719ba8c573f29982b9b349af5610ce9"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/installer-lifecycle-continuation.diff",
+      "bytes": 6490,
+      "sha256": "03f1dc65a8fa294e6e274e2fb6f47a31995060d909ae5c1212fd1bd1d578be13"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/installer-supplement-harness.diff",
+      "bytes": 6802,
+      "sha256": "3f64898abc717cb331185b981043549f647b2efc58391010c680232f064bc329"
+    }
+  ],
+  "constraints": [
+    "No source delta allowances",
+    "All current source-derived Cargo targets required by frozen validator",
+    "Exact image10 dependency inventory and engineering12 three-path root delta",
+    "Exact public release and actual bootstrap pin",
+    "All original installer state/topology/core/extensions/SSH and pinned0.4 legacy assertions retained",
+    "Historical runtime helper bytes remain pinned at original locations",
+    "Four optical supplement boots; zero additional installed-family boots"
+  ],
+  "independent_review": {
+    "reviewer": "/root/proxy_review",
+    "result": "PASS",
+    "tests_repeated": 16,
+    "must_fix_findings": [],
+    "runtime_tool_symlinks_checked": "No dangling or outside symlinks in current tool-root scanned directories",
+    "production_source_or_image_qualification_claimed": false
+  },
+  "production_source_inventory_preservation": {
+    "frozen_inputs": 345,
+    "changed": [],
+    "added": [],
+    "missing": [],
+    "manifest_sha256": "861219817bdc88cb2bee5e8f48b2f885c21cf58415a6b2f9d4ba4d7af54890b5",
+    "scope": "Content, size, modes, mtimes and complete input set only; this is not the source test result"
+  }
+}

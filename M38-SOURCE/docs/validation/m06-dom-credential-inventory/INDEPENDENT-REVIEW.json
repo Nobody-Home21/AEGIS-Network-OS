@@ -1,0 +1,99 @@
+{
+  "result": "PASS",
+  "scope": "Independent source and expected-inventory review only",
+  "inputs": [
+    {
+      "path": "docs/validation/m06-dom-credential-inventory/PREPARATION.json",
+      "bytes": 597,
+      "sha256": "a5d200de92ed93aa38adfadad1cd8ae854a5aaa0e007b1708d93ef49ec50e080"
+    },
+    {
+      "path": "docs/validation/m06-dom-credential-inventory/runner-before.py",
+      "bytes": 8321,
+      "sha256": "bf9feacd49a48de73de5fe9f09adc568669b928a16ca2ff3c87ef25283f9926d"
+    },
+    {
+      "path": "docs/validation/m06-dom-credential-inventory/runner-as-prepared.py",
+      "bytes": 8321,
+      "sha256": "39daeb9f5246504f7ebc4a85cae2c4493b72f6dd6e4857a22f5c0bde4e6401c4"
+    },
+    {
+      "path": "tests/security-m06-dom.cjs",
+      "bytes": 21205,
+      "sha256": "981b8ddb2cfdd3cc2e88ed1f25d5f790ed52aa34b664297a011d4630c899410c"
+    }
+  ],
+  "runner_delta": "Exactly one security suite expected-count literal changed from 35 to 44",
+  "other_expected_counts": [
+    106,
+    53,
+    24
+  ],
+  "strict_result_count_and_binary_hash_checks_unchanged": true,
+  "all_other_runner_bytes_unchanged": true,
+  "parser": "Node bundled Acorn 8.18.0",
+  "static_assertion_calls": 44,
+  "credential_assertion_calls": [
+    {
+      "line": 75,
+      "name": "Provider configuration alone does not fabricate a credential",
+      "credential_section": true
+    },
+    {
+      "line": 78,
+      "name": "Write-only credential submission persists revision and presence",
+      "credential_section": true
+    },
+    {
+      "line": 79,
+      "name": "Credential is cleared from the modal and absent from rendered status",
+      "credential_section": true
+    },
+    {
+      "line": 81,
+      "name": "Shared reference identifies every affected provider in metadata and UI",
+      "credential_section": true
+    },
+    {
+      "line": 84,
+      "name": "Secret-only rotation preserves configuration generation",
+      "credential_section": true
+    },
+    {
+      "line": 85,
+      "name": "Removal explains persistent inherited-key suppression",
+      "credential_section": true
+    },
+    {
+      "line": 87,
+      "name": "Removed reference has explicit metadata and a visible status badge",
+      "credential_section": true
+    },
+    {
+      "line": 88,
+      "name": "Snapshot, audit and status never expose submitted credential values",
+      "credential_section": true
+    },
+    {
+      "line": 91,
+      "name": "Conflicting edit cannot overwrite a newer value and clears the entered password",
+      "credential_section": true
+    }
+  ],
+  "other_assertion_calls": 35,
+  "static_inventory": {
+    "path": "docs/validation/m06-dom-credential-inventory/independent-assertion-inventory.json",
+    "bytes": 6102,
+    "sha256": "5c4aa5fad0c1a895e553bca2958a91388c3e24e83e471fb99d8d503f7cf7580e"
+  },
+  "reviewer": {
+    "path": "docs/validation/m06-dom-credential-inventory/independent-review.py",
+    "bytes": 4923,
+    "sha256": "294348279cfe328774d5df1325998ec3b7d1619dc5cd79e7215a526e12df0db9"
+  },
+  "dom_suite_executed": false,
+  "limitations": [
+    "No DOM/API success, native enforcement or installed persistence is claimed",
+    "The final runner must execute all four suites and derive their actual outcomes"
+  ]
+}

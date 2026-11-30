@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "purpose": "Lossless deduplicated archival of superseded copied native diagnostic executable inputs",
+  "records": [
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v1",
+      "bytes": 12759264,
+      "sha256": "e040315e6318f8c0bba5c6f0bf2e10a8f8a7dc2957b894a426485722c5db19ec",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/e040315e6318f8c0bba5c6f0bf2e10a8f8a7dc2957b894a426485722c5db19ec.gz",
+        "bytes": 2894915,
+        "sha256": "cd8d78c17f4ff8c79baea502017f5cd7244a81ba27c5587fd75d8358f77a2b58"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v2",
+      "bytes": 12837608,
+      "sha256": "207a234891a082abac186782ee05e09552a5a739562cf36c25f963390c689353",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/207a234891a082abac186782ee05e09552a5a739562cf36c25f963390c689353.gz",
+        "bytes": 2918988,
+        "sha256": "7c746f99fa9fa6a1d538eb2c25b6a4e2be1efc74d30f9f52c61e32676e8a43b7"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v3",
+      "bytes": 12843024,
+      "sha256": "0676bed7fb556f45bd987dc09c43663b926d9ab7218395f38dd8d79a048e28d8",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/0676bed7fb556f45bd987dc09c43663b926d9ab7218395f38dd8d79a048e28d8.gz",
+        "bytes": 2919582,
+        "sha256": "04988ce697c93c11568a39b122d05da736f1a3e595f23da37707a4d72e42c8ad"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v4",
+      "bytes": 12889744,
+      "sha256": "fc43d0acd27bfd340e9c4457a675b0182c693cd9ad3054781c547202cd000c26",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/fc43d0acd27bfd340e9c4457a675b0182c693cd9ad3054781c547202cd000c26.gz",
+        "bytes": 2929460,
+        "sha256": "198754ce8581f70ec41606221e8ef1586c60a2a0f8b7486706ebc0f589db881a"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v5",
+      "bytes": 13401928,
+      "sha256": "b2f9f6126fdcce255e7ed41b6401421597ff3a5860836d147038f58aab2747bf",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/b2f9f6126fdcce255e7ed41b6401421597ff3a5860836d147038f58aab2747bf.gz",
+        "bytes": 3038390,
+        "sha256": "3c4aaf07575c3697fbef2add05c4b1d2d542e088312c8a8f2c305ce8b550dda7"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-advanced-services-v6",
+      "bytes": 13412184,
+      "sha256": "ffcd85786786e2fdb72f76b73233f694c682e8465ef08d8a1b902ea1212ae773",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/ffcd85786786e2fdb72f76b73233f694c682e8465ef08d8a1b902ea1212ae773.gz",
+        "bytes": 3050435,
+        "sha256": "c66be35475f37d075ba9c4ffaa7eb0e6ecdb661b70bb29c23062bbffb58b3fdf"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-control-v1",
+      "bytes": 50547336,
+      "sha256": "ca7a6ccd7b0d3e56f22ca809421d82bf85eba1ed62cb7721eaa733fb53278805",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/ca7a6ccd7b0d3e56f22ca809421d82bf85eba1ed62cb7721eaa733fb53278805.gz",
+        "bytes": 10286780,
+        "sha256": "023d351fc81b1f436a0e0730dc2f677342f250b019e781fe6acc921447724b19"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-dnssec-v1",
+      "bytes": 7498808,
+      "sha256": "43c80fa2d618eb3e452e7d674b5ec94a082110c40a8ce7cfc50b20dde2939fc3",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/43c80fa2d618eb3e452e7d674b5ec94a082110c40a8ce7cfc50b20dde2939fc3.gz",
+        "bytes": 1916025,
+        "sha256": "238187f795e4330cd4e1840f60d1869a433a53e54e27dd1d0ee43b0a3e8765aa"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-dnssec-v2",
+      "bytes": 7517992,
+      "sha256": "22c180b0e41e39b2a16402185045bc9848efba8fea7ee469cac76d9d3b608788",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/22c180b0e41e39b2a16402185045bc9848efba8fea7ee469cac76d9d3b608788.gz",
+        "bytes": 1921214,
+        "sha256": "ec683c226114c4c48af3ea31d698bb4f9f41eff9ae7c9d62e881847782441449"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-geo-qos-advanced",
+      "bytes": 9958352,
+      "sha256": "751053fd29eaa973685c1b7a03335164a66a773a1a4cb31c9c7adbbb9b70af6d",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/751053fd29eaa973685c1b7a03335164a66a773a1a4cb31c9c7adbbb9b70af6d.gz",
+        "bytes": 2382315,
+        "sha256": "98692569bc54283dbf050c22d0801a84953018eb8a95ab43b83fcbb62c34d8b2"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-geo-qos-advanced-v2",
+      "bytes": 12004536,
+      "sha256": "59be980e52fec490de76c57bcc8439a8e45ce88bfa917109f18ac9d0f1e113dc",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/59be980e52fec490de76c57bcc8439a8e45ce88bfa917109f18ac9d0f1e113dc.gz",
+        "bytes": 2775343,
+        "sha256": "8ec2d4e5013ddd153ae7e194f8ae2fa3276bfcce1fe25d1d69c54a617908cc48"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-geo-qos-advanced-v3",
+      "bytes": 12035784,
+      "sha256": "eeb94e56124ffb3b3edc7fa89c0ed78e4ea4f80e8ed1b99f2bd30e97e7a908b7",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/eeb94e56124ffb3b3edc7fa89c0ed78e4ea4f80e8ed1b99f2bd30e97e7a908b7.gz",
+        "bytes": 2784306,
+        "sha256": "25ee00cb8970172c851333e91b6d8bbd2756d297a7ebaa7af3d11216ee6e0215"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-geo-qos-advanced-v4",
+      "bytes": 12192368,
+      "sha256": "07a2c1b48fc0609f78a342bd5aa8308f8a5c5fa6ca1141cbe50721f12f2aa0a6",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/07a2c1b48fc0609f78a342bd5aa8308f8a5c5fa6ca1141cbe50721f12f2aa0a6.gz",
+        "bytes": 2820481,
+        "sha256": "62f93214a2e26ded88d4add1088f7f3487ba9ce4445df4371a5d4f387e576bfb"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-geo-qos-advanced-v5",
+      "bytes": 12209344,
+      "sha256": "fb22d86d23880fa9122e52459f4a64f38844a6b7c34ac2081f64854c890380b1",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/fb22d86d23880fa9122e52459f4a64f38844a6b7c34ac2081f64854c890380b1.gz",
+        "bytes": 2823626,
+        "sha256": "b9179f147b16088d42134e336fa4e54675b312261b9440ad98dbc9086dd6a47c"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-geo-qos-advanced-v6",
+      "bytes": 12211984,
+      "sha256": "6f9c4f231d44c6ca0171028da437612bca92835fb95e415c346570dbce0ec7be",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/6f9c4f231d44c6ca0171028da437612bca92835fb95e415c346570dbce0ec7be.gz",
+        "bytes": 2822775,
+        "sha256": "7e1513038d1c0c2685aec8f0145c383ddd4d365a4dd11fbedd89350478e853ef"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-geo-qos-advanced-v7",
+      "bytes": 12283432,
+      "sha256": "6c9a212cc6dd202e0a9834557568bb8853a6edf9464b8222aa843b38d43900c7",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/6c9a212cc6dd202e0a9834557568bb8853a6edf9464b8222aa843b38d43900c7.gz",
+        "bytes": 2845160,
+        "sha256": "83f7e8037977920efa275fd2c0c5d8353621270f60f0917be000db4e94d834c3"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v1",
+      "bytes": 22185272,
+      "sha256": "9b7863b0999baaeae9f55da4033b035a7d0a0ff1f8e89eeddd5a3b5d8602de17",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/9b7863b0999baaeae9f55da4033b035a7d0a0ff1f8e89eeddd5a3b5d8602de17.gz",
+        "bytes": 5868283,
+        "sha256": "5a1789e7e5c26125b1c35b560ae28ab3f2d2867cb794b62bec242f1901bc8a9f"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v10",
+      "bytes": 28142264,
+      "sha256": "04740475e2ae07e1109d3c408e05aea0701d3bd2220899c7768f8be2e5ade8ff",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/04740475e2ae07e1109d3c408e05aea0701d3bd2220899c7768f8be2e5ade8ff.gz",
+        "bytes": 7016826,
+        "sha256": "0711e6acb77d29d49cdc76fcf1637d623b67e92e075042b4370454946c586e4e"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v2",
+      "bytes": 22425632,
+      "sha256": "f42660a8b8293a55f2adba5b6f1e8103638fe405d8c353ea857ec75370e0585c",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/f42660a8b8293a55f2adba5b6f1e8103638fe405d8c353ea857ec75370e0585c.gz",
+        "bytes": 5912455,
+        "sha256": "9ff9c35eb4f5cb99a516e3e2d83df0c532a1c46b1db7d2636d71ee72251f6278"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v3",
+      "bytes": 26458376,
+      "sha256": "e821b0ce54c3f622e39fba72a89d2731cab3ea0d9a171f1ab0d079404f3f41c7",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/e821b0ce54c3f622e39fba72a89d2731cab3ea0d9a171f1ab0d079404f3f41c7.gz",
+        "bytes": 6627966,
+        "sha256": "f9e76632547d8b1f0664025d6c14118f0b1541415c332bec7cfa653c09efc6d8"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v4",
+      "bytes": 26538760,
+      "sha256": "8bcdd52cfb72f3932f95a1b82aa8dd1bb783a15b7640e3516a09d27eb8d12386",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/8bcdd52cfb72f3932f95a1b82aa8dd1bb783a15b7640e3516a09d27eb8d12386.gz",
+        "bytes": 6653425,
+        "sha256": "2891401dc2607ecb9e5444507f30ee8a0223c2f465d7e1fcaf0fb3ccec24d82f"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v5",
+      "bytes": 26576240,
+      "sha256": "2a789fe5af8f1afc07e69a3c9f14fc74d0c0d1310d577bdd428a5db1ceb2d245",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/2a789fe5af8f1afc07e69a3c9f14fc74d0c0d1310d577bdd428a5db1ceb2d245.gz",
+        "bytes": 6666482,
+        "sha256": "9ede526ec172df9137441b38f41fdf83a9256d9ca70564778b700b104221c176"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v6",
+      "bytes": 26601088,
+      "sha256": "55bd2a9617d2a9d80793b97e826352d0a22594891dfeaee2cb407ac7bb105078",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/55bd2a9617d2a9d80793b97e826352d0a22594891dfeaee2cb407ac7bb105078.gz",
+        "bytes": 6674124,
+        "sha256": "884d28994c4d098ddd6882e7c9dc6d4bed6fcde39be0dac40f87580cc6808984"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v7",
+      "bytes": 26652128,
+      "sha256": "fddc88a9e49a55cef9a989775826eed796873022333fc4a65ecaa5e6c4518a7f",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/fddc88a9e49a55cef9a989775826eed796873022333fc4a65ecaa5e6c4518a7f.gz",
+        "bytes": 6686747,
+        "sha256": "77ad71db4791b5b510e970d2453381c88991843531918e1d41f5286b8bc3faca"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v8",
+      "bytes": 27050728,
+      "sha256": "d88c330a3702cc6e74ff3286d07f2b8fb54b5065e14b1c59ef807e4e10266446",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/d88c330a3702cc6e74ff3286d07f2b8fb54b5065e14b1c59ef807e4e10266446.gz",
+        "bytes": 6789141,
+        "sha256": "c7356a82e1a6827aef68e8d8629dd43d3a3b5fb0367c4cd92d1117397f43913b"
+      }
+    },
+    {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-native06-fixtures/native-utm-v9",
+      "bytes": 27406048,
+      "sha256": "1c7ac3cc9e93e671895b7107c87bf230644762d7c9780b9b6867f766f4d01956",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/1c7ac3cc9e93e671895b7107c87bf230644762d7c9780b9b6867f766f4d01956.gz",
+        "bytes": 6866466,
+        "sha256": "2ed7e040fefd3f874b902947fe1961a01f88e777a7bdb9286bf83ab81a69f418"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-advanced-services-native/native-advanced-services-v10",
+      "bytes": 13615784,
+      "sha256": "125c0b996d062d7348bf644a5c13200e6c715a025f79666642a75bdcf0993f0c",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-services-fixture8.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/125c0b996d062d7348bf644a5c13200e6c715a025f79666642a75bdcf0993f0c.gz",
+        "bytes": 3103237,
+        "sha256": "c88760512fc990acbdfa33bf500e185d5818270b49e9379cea057beb396b81d4"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-advanced-services-native/native-advanced-services-v11",
+      "bytes": 13747824,
+      "sha256": "87d84fa6579919f30a3e7ec302923cec16fbb51e6c9732107302b442a8bc4e15",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-services-fixture9.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/87d84fa6579919f30a3e7ec302923cec16fbb51e6c9732107302b442a8bc4e15.gz",
+        "bytes": 3139923,
+        "sha256": "b0c41c36f4e16e0daac6b4c4ae87d7f7bd65fb4a301255a64539afbf5d1a7722"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-advanced-services-native/native-advanced-services-v12",
+      "bytes": 13748312,
+      "sha256": "ce03e9c6b00ebd66ff5ff094b89f863d50432c7e050373d58942495dcb4671ca",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-services-fixture10.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/ce03e9c6b00ebd66ff5ff094b89f863d50432c7e050373d58942495dcb4671ca.gz",
+        "bytes": 3134970,
+        "sha256": "066df8f32fcade42f0c970f46749c5d5ad29b7d8e050771e36cfc2a4b7137e4d"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-advanced-services-native/native-advanced-services-v13",
+      "bytes": 13755248,
+      "sha256": "850c09aeacf35380926dc3b7a7528ec8a74fda618f6878515a3752e2fd34a5cf",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-services-fixture11.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/850c09aeacf35380926dc3b7a7528ec8a74fda618f6878515a3752e2fd34a5cf.gz",
+        "bytes": 3138277,
+        "sha256": "2c4c45dc7dab7eddd4a8f283f61cbc1fde3da3fbae426d16049d3be832084b75"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-advanced-services-native/native-advanced-services-v14",
+      "bytes": 14440064,
+      "sha256": "9369336316f24dd0179cf44d1f655eccdd94ead8a3b6d3639b3102f2b4166477",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-services-fixture12.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/9369336316f24dd0179cf44d1f655eccdd94ead8a3b6d3639b3102f2b4166477.gz",
+        "bytes": 3279617,
+        "sha256": "0642aa7f0e742d43cfb444997ea5d39e6d1f03ca614167518fca9bd799dab3ec"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-advanced-services-native/native-advanced-services-v6",
+      "bytes": 13412184,
+      "sha256": "ffcd85786786e2fdb72f76b73233f694c682e8465ef08d8a1b902ea1212ae773",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/ffcd85786786e2fdb72f76b73233f694c682e8465ef08d8a1b902ea1212ae773.gz",
+        "bytes": 3050435,
+        "sha256": "c66be35475f37d075ba9c4ffaa7eb0e6ecdb661b70bb29c23062bbffb58b3fdf"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-advanced-services-native/native-advanced-services-v7",
+      "bytes": 13416856,
+      "sha256": "03346d4dbc6912466e76489a2c7aaf9c195e88df036e72ef6ec4c14297d78fb8",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-services-fixture4.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/03346d4dbc6912466e76489a2c7aaf9c195e88df036e72ef6ec4c14297d78fb8.gz",
+        "bytes": 3054150,
+        "sha256": "d9c7f072fdfddb620d513c915dfe6f143adbd89ff085477a384d24ed60985308"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-advanced-services-native/native-advanced-services-v8",
+      "bytes": 13417216,
+      "sha256": "4273a9a36d1e80acf4afb101c3043c87fb28ef46dc86474b4767551f2258c1b6",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-services-fixture5.manifest.json",
+        "aegis-native06-services-fixture6.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/4273a9a36d1e80acf4afb101c3043c87fb28ef46dc86474b4767551f2258c1b6.gz",
+        "bytes": 3054541,
+        "sha256": "6e30a299e46c9bddabf8e80dece62663a02cd7db7334d8e47bc3a11c3540c3d1"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-advanced-services-native/native-advanced-services-v9",
+      "bytes": 13453712,
+      "sha256": "85277045b6674e49856287297772ce79a31a152120b78de7b6c581e9d2b0e33d",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-services-fixture7.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/85277045b6674e49856287297772ce79a31a152120b78de7b6c581e9d2b0e33d.gz",
+        "bytes": 3063968,
+        "sha256": "7a6b76641b33d2bc22b30828c7e2353b313e1cf288f75836789e808a2c48a16f"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm",
+      "bytes": 22185272,
+      "sha256": "9b7863b0999baaeae9f55da4033b035a7d0a0ff1f8e89eeddd5a3b5d8602de17",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/9b7863b0999baaeae9f55da4033b035a7d0a0ff1f8e89eeddd5a3b5d8602de17.gz",
+        "bytes": 5868283,
+        "sha256": "5a1789e7e5c26125b1c35b560ae28ab3f2d2867cb794b62bec242f1901bc8a9f"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v10",
+      "bytes": 28142264,
+      "sha256": "04740475e2ae07e1109d3c408e05aea0701d3bd2220899c7768f8be2e5ade8ff",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/04740475e2ae07e1109d3c408e05aea0701d3bd2220899c7768f8be2e5ade8ff.gz",
+        "bytes": 7016826,
+        "sha256": "0711e6acb77d29d49cdc76fcf1637d623b67e92e075042b4370454946c586e4e"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v11",
+      "bytes": 29445472,
+      "sha256": "9b1031454d2c5fa33b7ce55a8d0cad17671ea6cc9828965fe3bab8d65fe334dd",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-utm-granular-fixture7.manifest.json",
+        "aegis-native06-utm-granular-fixture8.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/9b1031454d2c5fa33b7ce55a8d0cad17671ea6cc9828965fe3bab8d65fe334dd.gz",
+        "bytes": 7252065,
+        "sha256": "7c19c68019e6e9c96efee9dbfec3358777bde9b818aa58f28c1e696e712c4b92"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v12",
+      "bytes": 29627384,
+      "sha256": "42892e1dc855755b18ea0a831415d14ca1a41d56264d8583239e80a733e39196",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-utm-granular-fixture9.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/42892e1dc855755b18ea0a831415d14ca1a41d56264d8583239e80a733e39196.gz",
+        "bytes": 7297649,
+        "sha256": "9cca88be48f4c2ec810b2a703a69f7b6349ba9434c761a4584bd24578c9915a2"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v13",
+      "bytes": 29700008,
+      "sha256": "df93299ad39beabd6348c776bc59534b9b2e50ad9db23e2810ac80e1b219fcd8",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-utm-granular-fixture10.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/df93299ad39beabd6348c776bc59534b9b2e50ad9db23e2810ac80e1b219fcd8.gz",
+        "bytes": 7328060,
+        "sha256": "04038be17deb67942a3d47716cbbc097f459e3bc2a17c2794acda76ba45103f4"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v14",
+      "bytes": 29782136,
+      "sha256": "5e798be36bfb326b3d69a5604b93ac1531e7a07858e3660d0a25a74afa89b2b7",
+      "mode": 493,
+      "retained_diagnostic_manifests": [
+        "aegis-native06-utm-granular-fixture11.manifest.json"
+      ],
+      "archive": {
+        "path": "archived-binaries/5e798be36bfb326b3d69a5604b93ac1531e7a07858e3660d0a25a74afa89b2b7.gz",
+        "bytes": 7348550,
+        "sha256": "05ea4b440e058465979ecdfc5a5194412de43063b0444617fc89f9a64ec03614"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v2",
+      "bytes": 22425632,
+      "sha256": "f42660a8b8293a55f2adba5b6f1e8103638fe405d8c353ea857ec75370e0585c",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/f42660a8b8293a55f2adba5b6f1e8103638fe405d8c353ea857ec75370e0585c.gz",
+        "bytes": 5912455,
+        "sha256": "9ff9c35eb4f5cb99a516e3e2d83df0c532a1c46b1db7d2636d71ee72251f6278"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v3",
+      "bytes": 26458376,
+      "sha256": "e821b0ce54c3f622e39fba72a89d2731cab3ea0d9a171f1ab0d079404f3f41c7",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/e821b0ce54c3f622e39fba72a89d2731cab3ea0d9a171f1ab0d079404f3f41c7.gz",
+        "bytes": 6627966,
+        "sha256": "f9e76632547d8b1f0664025d6c14118f0b1541415c332bec7cfa653c09efc6d8"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v4",
+      "bytes": 26538760,
+      "sha256": "8bcdd52cfb72f3932f95a1b82aa8dd1bb783a15b7640e3516a09d27eb8d12386",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/8bcdd52cfb72f3932f95a1b82aa8dd1bb783a15b7640e3516a09d27eb8d12386.gz",
+        "bytes": 6653425,
+        "sha256": "2891401dc2607ecb9e5444507f30ee8a0223c2f465d7e1fcaf0fb3ccec24d82f"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v5",
+      "bytes": 26576240,
+      "sha256": "2a789fe5af8f1afc07e69a3c9f14fc74d0c0d1310d577bdd428a5db1ceb2d245",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/2a789fe5af8f1afc07e69a3c9f14fc74d0c0d1310d577bdd428a5db1ceb2d245.gz",
+        "bytes": 6666482,
+        "sha256": "9ede526ec172df9137441b38f41fdf83a9256d9ca70564778b700b104221c176"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v6",
+      "bytes": 26601088,
+      "sha256": "55bd2a9617d2a9d80793b97e826352d0a22594891dfeaee2cb407ac7bb105078",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/55bd2a9617d2a9d80793b97e826352d0a22594891dfeaee2cb407ac7bb105078.gz",
+        "bytes": 6674124,
+        "sha256": "884d28994c4d098ddd6882e7c9dc6d4bed6fcde39be0dac40f87580cc6808984"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v7",
+      "bytes": 26652128,
+      "sha256": "fddc88a9e49a55cef9a989775826eed796873022333fc4a65ecaa5e6c4518a7f",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/fddc88a9e49a55cef9a989775826eed796873022333fc4a65ecaa5e6c4518a7f.gz",
+        "bytes": 6686747,
+        "sha256": "77ad71db4791b5b510e970d2453381c88991843531918e1d41f5286b8bc3faca"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v8",
+      "bytes": 27050728,
+      "sha256": "d88c330a3702cc6e74ff3286d07f2b8fb54b5065e14b1c59ef807e4e10266446",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/d88c330a3702cc6e74ff3286d07f2b8fb54b5065e14b1c59ef807e4e10266446.gz",
+        "bytes": 6789141,
+        "sha256": "c7356a82e1a6827aef68e8d8629dd43d3a3b5fb0367c4cd92d1117397f43913b"
+      }
+    },
+    {
+      "original_path": "/tmp/aegis-utm-native/native-utm-v9",
+      "bytes": 27406048,
+      "sha256": "1c7ac3cc9e93e671895b7107c87bf230644762d7c9780b9b6867f766f4d01956",
+      "mode": 493,
+      "retained_diagnostic_manifests": [],
+      "archive": {
+        "path": "archived-binaries/1c7ac3cc9e93e671895b7107c87bf230644762d7c9780b9b6867f766f4d01956.gz",
+        "bytes": 6866466,
+        "sha256": "2ed7e040fefd3f874b902947fe1961a01f88e777a7bdb9286bf83ab81a69f418"
+      }
+    }
+  ],
+  "unique_archives": 38,
+  "original_path_bytes": 988238960,
+  "compressed_unique_bytes": 171086717,
+  "active_fixtures_untouched": [
+    "native-geo-qos-advanced-v8",
+    "native-geo-management-v1",
+    "native-dnssec-v3",
+    "native-control-v2",
+    "native-advanced-services-v15",
+    "native-utm-v15",
+    "native-ssh-v1"
+  ],
+  "all_decompressed_identities_verified_before_removal": true,
+  "retained_all_source_manifests_and_executed_media": true,
+  "restore_tool": "appliance/validation/restore-native-input.py",
+  "restore_tool_sha256": "c6099afac2e284c4b5c0a63c497094ce201a4ec02cefe8f416255a8f1a9173e6",
+  "removal_completed": true
+}

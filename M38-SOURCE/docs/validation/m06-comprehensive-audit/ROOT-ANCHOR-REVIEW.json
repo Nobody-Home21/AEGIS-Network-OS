@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "date": "2026-11-25",
+  "scope": "Read-only packaged trust-anchor key-tag review, not a live Internet validation or a signature-verification claim",
+  "file": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/share/dnsmasq-base/trust-anchors.conf",
+  "bytes": 393,
+  "sha256": "088d873649320afc5058f73e4f26530002b3b82775aee85b1d6bb2f9e505a75a",
+  "key_tags": [
+    20326,
+    38696
+  ],
+  "matches_image10_manifest_hash": true,
+  "official_reference": "https://www.iana.org/dnssec/files",
+  "official_reference_observation": "KSK-2024 key tag38696 signing since2026-10-11;20326 remains valid in post-publication as observed on2026-11-25",
+  "new_key_tag_present": true,
+  "xml_retrieval": "Web source tool did not support text/xml; normative XML digest comparison and S/MIME verification were not performed",
+  "native_dnssec_packet_test": "Separate existing signed/bogus diagnostic peer case; final source/image result remains independent",
+  "source_mutations": false
+}

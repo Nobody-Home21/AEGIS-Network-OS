@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_read_only_installed_provider_credential_assessment",
+  "created_utc": "2026-11-25T13:09:01.013072+00:00",
+  "result": "CONCRETE_MISSING_SUPPORTED_PERSISTENT_PROVISION_AND_ROTATE_FLOW",
+  "implementation_performed": false,
+  "guest_or_provider_request_performed": false,
+  "private_secret_or_environment_values_read": false,
+  "inputs": [
+    {
+      "path": "src/main.rs",
+      "bytes": 23338,
+      "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034"
+    },
+    {
+      "path": "src/ai.rs",
+      "bytes": 33948,
+      "sha256": "bdf057046f56a85ffb1ec4701db5b410a9393bf79e4e39c98659a4bd8584eb73"
+    },
+    {
+      "path": "src/backup.rs",
+      "bytes": 88354,
+      "sha256": "6abed6f71ba3598e856c5d7efffeb98aeccb15ec26d6a3f8d61b442c83c80448"
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 51621,
+      "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 93989,
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+    },
+    {
+      "path": "src/control.rs",
+      "bytes": 29678,
+      "sha256": "4e25f00cb45e97b0e80b3c33f04500cc895a5154ab3e0bb93046084a37e4f287"
+    },
+    {
+      "path": "src/worker.rs",
+      "bytes": 15130,
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641"
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 23621,
+      "sha256": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16"
+    },
+    {
+      "path": "src/maintenance.rs",
+      "bytes": 30416,
+      "sha256": "00a9771ba1f5d8f538ecff3ba75c282d028b85d10cc55e15734522495fd4901d"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 156340,
+      "sha256": "f1792e791e46a68a18fd80c148496b9300ca00bc6c9624f80f2d8b47e1c5ca8d"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "bytes": 26819,
+      "sha256": "faea1295abc5155fbad3ed97aa394bfb20d7b9588992d833590e354132c01511"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise",
+      "bytes": 6613,
+      "sha256": "025f03659ddfca3bd7b9935d5b023e4905bde63cb42be60db99240042e1ba0aa"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/profile",
+      "bytes": 690,
+      "sha256": "74b8c2af256257c22d3615bcb26024548066199f7500103a79f45b71d20d2523"
+    },
+    {
+      "path": "README.md",
+      "bytes": 48341,
+      "sha256": "4174d7848cad8cc5c8add02b76f8f213e06ab1ef21a56ce282daf7e361a790b4"
+    },
+    {
+      "path": "docs/AI-OPERATIONS.md",
+      "bytes": 30144,
+      "sha256": "94a77099d2f87fb1963eba9d7a45fc68f837e9fc71d63b8c5e9152d0be230dbd"
+    },
+    {
+      "path": "docs/UPDATES.md",
+      "bytes": 19587,
+      "sha256": "0f72aa30091705582fb5e462ec58c00147a013618a4cef6c1c6f5e44be0ac4b7"
+    }
+  ],
+  "finding": "The installed appliance has real selected-credential inference and encrypted backup/restore handling, but no supported operator API, CLI or console helper for initially storing or rotating a persistent external-provider credential. Provider configuration alone stores a variable reference. A trusted launch environment works only for processes inheriting that environment; an existing configuration restore can create the private store but is not a documented credential-only onboarding or rotation flow.",
+  "evidence": [
+    {
+      "source": "src/ai.rs",
+      "lines": [
+        62,
+        90
+      ],
+      "fact": "ProviderConfig contains api_key_env: Option<String> and denies unknown fields. It stores the variable name, not a value."
+    },
+    {
+      "source": "src/server.rs",
+      "lines": [
+        861,
+        873
+      ],
+      "fact": "ProviderInput accepts only providers and expected_generation; the handler calls Runtime::set_providers."
+    },
+    {
+      "source": "src/runtime.rs",
+      "lines": [
+        1848,
+        1885
+      ],
+      "fact": "set_providers validates the list and commits only snapshot.providers. It has no credential-store write, rotation or delete path."
+    },
+    {
+      "source": "src/control.rs",
+      "lines": [
+        80,
+        85,
+        296,
+        297,
+        374,
+        375
+      ],
+      "fact": "Typed provider operations expose list configuration and catalog only; no provider-credential route/operation exists."
+    },
+    {
+      "source": "src/main.rs",
+      "lines": [
+        20,
+        315
+      ],
+      "fact": "The complete Commands enum has no provider credential provision, set, rotate or remove command; administrative helpers concern other fixed services."
+    },
+    {
+      "source": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "lines": [
+        1,
+        6,
+        490,
+        510
+      ],
+      "fact": "S40 fixes PATH and launches aegis-supervise from its inherited environment. No provider credential environment file or supported secret-management hook is loaded."
+    },
+    {
+      "source": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise",
+      "lines": [
+        110,
+        122
+      ],
+      "fact": "The controller is launched directly as aegis actuator; the script does not populate a provider credential store or load a persistent provider environment source."
+    },
+    {
+      "source": "appliance/buildroot/board/x86_64/overlay/etc/profile",
+      "lines": [
+        1,
+        19
+      ],
+      "fact": "Tracked console profile sets PATH/history/console helpers and prompt; it has no persistent provider credential flow."
+    },
+    {
+      "source": "src/backup.rs",
+      "lines": [
+        343,
+        373,
+        428,
+        447,
+        541,
+        542
+      ],
+      "fact": "Private provider-secrets.json is a bounded configured-name map (at most8 values,4096bytes each), read by load_provider_secrets. Production writes occur through archive restoration; export captures existing stored/configured environment values."
+    },
+    {
+      "source": "src/server.rs",
+      "lines": [
+        1252,
+        1265
+      ],
+      "fact": "Analysis resolves the selected stored value and passes it to the isolated worker; the file is reread for requests."
+    },
+    {
+      "source": "src/worker.rs",
+      "lines": [
+        163,
+        186
+      ],
+      "fact": "The worker clears its environment, receives only the selected credential, and falls back to the controller environment only when no stored value was supplied."
+    },
+    {
+      "source": "src/assessment.rs",
+      "lines": [
+        414,
+        445
+      ],
+      "fact": "Provider qualification uses the same selected stored-value path and does not provision credentials."
+    },
+    {
+      "source": "web/app.js",
+      "lines": [
+        110,
+        442
+      ],
+      "fact": "Provider UI/form expose credential-variable name and save provider configuration only. No persistent secret entry/rotation operation exists."
+    },
+    {
+      "source": "docs/AI-OPERATIONS.md",
+      "lines": [
+        72,
+        89
+      ],
+      "fact": "Documented concrete read/export/serve sequence is a Bash development launch. Text explicitly says no automatic .env/vault loader, provider JSON save does not provision the value, and restored private file is an alternative."
+    },
+    {
+      "source": "docs/UPDATES.md",
+      "lines": [
+        184,
+        198
+      ],
+      "fact": "Backup documentation covers capture/restoration of already configured values, not initial installed provisioning."
+    }
+  ],
+  "existing_supported_behavior_and_limits": [
+    {
+      "path": "Lab or trusted console launch environment",
+      "works": "Starting the long-running process from a shell that already has the selected variable permits authenticated provider use.",
+      "limit": "Changing another shell later does not update that process. There is no documented immutable-appliance boot hook that persists the value across cold boot."
+    },
+    {
+      "path": "Existing encrypted configuration restore",
+      "works": "An archive containing a configured credential restores the private bounded map, after which selected inference can use it persistently.",
+      "limit": "Requires the value already to exist in another valid capture or an inherited environment; restores the whole configuration and restarts services. This is not a direct credential provisioning/rotation UI or CLI."
+    },
+    {
+      "path": "Unauthenticated local/private inference endpoint",
+      "works": "Ollama and compatible endpoint configuration may omit api_key_env when the endpoint accepts that transport.",
+      "limit": "Does not provide authenticated external-provider onboarding; native Anthropic/Gemini require a reference."
+    }
+  ],
+  "concrete_precedence_hazard": {
+    "runtime": "Stored selected value takes precedence over inherited environment.",
+    "export": "backup::export_encrypted loads stored values and then unconditionally inserts any configured environment value over the same name.",
+    "implication": "If both differ after persistent rotation or restore, current inference can use one credential while the next encrypted backup captures another. This follows directly from source; no live secret was inspected and no native failure is claimed.",
+    "required_integration_change": "Share the same selected-credential resolver/precedence for inference, qualification and export; stored value first, environment only when absent. Define explicit clearing so an old inherited value cannot silently reappear."
+  },
+  "smallest_proper_integration": [
+    "Add a narrow authenticated typed control/API operation for set/replace and explicit clear of credentials belonging to an already configured provider/reference, guarded by expected current generation and existing maintenance/configuration authority checks. Do not expose arbitrary environment mutation or arbitrary file paths.",
+    "Reuse the existing root-private bounded credential file/bank and atomic owner/mode/no-follow storage helpers. Keep provider JSON, status, snapshots, audit events and responses metadata-only; do not return credential bytes, hashes or secret substrings.",
+    "Resolve shared api_key_env references deliberately: disclose affected configured provider IDs in metadata and preserve the existing shared-name semantics. Handle provider removal/reference changes without leaving an invalid orphan map that makes all future loads fail.",
+    "Serialize a credential change with inference acquisition or otherwise define bounded in-flight behavior. Subsequent analysis already rereads the store, so a new broad daemon/service restart mechanism is unnecessary for normal rotation.",
+    "Add a write-only secret field/action to the provider UI (and optionally a root console helper taking stdin rather than argv), clear it immediately after submission, and report only present/missing/source status. Document immutable-appliance boot persistence and selected-worker handling.",
+    "Use the unified precedence rule for encrypted export/restore and explicit clear. Existing storage is a protected plaintext private bank plus encrypted backups; do not label it an encrypted-at-rest vault."
+  ],
+  "needed_scoped_validation_before_claim": [
+    "Authenticated set/replace/clear and generation-conflict/unauthorized/unknown-provider/invalid-value controls, with secret absence in status/audit/errors.",
+    "Actual isolated local TLS provider fixture accepting only the synthetic provisioned value; rotate it and prove the old value fails and new value is used by the actual worker.",
+    "Actual service restart/cold-boot persistence and an encrypted restore after replacing the secret. Verify restored authentication through the supported API path, without raw private-bank seeding.",
+    "Concurrent inference/rotation and shared-reference/removal behavior, plus the stored-versus-environment precedence case."
+  ],
+  "scope": "Source and documented-operator-path assessment only. No claim of external-account connectivity, vendor/model qualification, implementation, successful credential rotation or new native test count. Existing source591 and native evidence remain bound to their original inputs."
+}

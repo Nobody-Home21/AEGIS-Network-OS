@@ -1,0 +1,18 @@
+--- before/src/extensions.rs
++++ after/src/extensions.rs
+@@ -709,11 +709,14 @@
+     // An interrupted launch still needs withdrawal when the recovered desired
+     // policy disables UTM. Do not mistake an incomplete ownership journal for
+     // an intentionally stopped stack.
+-    if utm::startup_recovery_pending(&native_utm) {
++    if utm::startup_recovery_pending(&native_utm) || utm::reload_recovery_pending(&native_utm) {
+         return Ok(true);
+     }
+     if p.utm.enabled {
+         let observed = utm::status(&p.utm, &native_utm, true);
++        if observed["proxy_readiness"]["ready"] != true {
++            return Ok(true);
++        }
+         let mut expected = vec!["squid"];
+         if p.utm.antivirus.enabled {
+             expected.extend(["clamd", "icap", "freshclam"]);

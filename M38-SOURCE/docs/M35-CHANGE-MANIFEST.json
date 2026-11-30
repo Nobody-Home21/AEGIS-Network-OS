@@ -1,0 +1,92 @@
+{
+  "changed_paths": 14,
+  "changes": [
+    {
+      "change": "added",
+      "new_sha256": "31cbf2f22556f415b7805696e3fa346303f94e8e085b1eeeb69424624370aafa",
+      "old_sha256": null,
+      "path": "README-M35.md"
+    },
+    {
+      "change": "modified",
+      "new_sha256": "e5ca846e14b73e58ae16b8b7c86911f75b56aa86d9ac0cf1dc9a3c1bd66929cb",
+      "old_sha256": "786f467b9805e53cdd439aad99ef27e456170409c9e331436e7d181ad4acf6f0",
+      "path": "README.md"
+    },
+    {
+      "change": "modified",
+      "new_sha256": "ffaa26ade22a4743eb9b4442bac367b18a18cde322f7281ec9ba005faa1018e5",
+      "old_sha256": "d4f4e3ca219cdc3dd1ef46e5c97f8044025c7313fbc7172956f435c2e5537fbc",
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-ai-operator"
+    },
+    {
+      "change": "modified",
+      "new_sha256": "b0f3a6b1f67ee74a2ed51f0f3f16877038837286a5fe0eb5cb74fe07055236a6",
+      "old_sha256": "502672f697e4186d256ad08c7e34de169ff4692bee70cf0232169cbd86f8cb73",
+      "path": "appliance/validation/test-network-announcements.py"
+    },
+    {
+      "change": "modified",
+      "new_sha256": "9dd62f2921378ba823f65ad3ce0aa3b5871dbe4c0547a7c7d96c4e771d613d8b",
+      "old_sha256": "ac427830161b754507cfde6a4ddac228b441ecdd3bf94f4310a33943f97690fa",
+      "path": "docs/M34-SDWAN-DUALSTACK-ENGINEERING.md"
+    },
+    {
+      "change": "added",
+      "new_sha256": "13fba123ef79afe8fd508408ca76144ec22e26f2ec10101f7fb4ee6953c09c1c",
+      "old_sha256": null,
+      "path": "docs/M35-EXTREME-SOURCE-AUDIT.md"
+    },
+    {
+      "change": "modified",
+      "new_sha256": "ffaa26ade22a4743eb9b4442bac367b18a18cde322f7281ec9ba005faa1018e5",
+      "old_sha256": "d4f4e3ca219cdc3dd1ef46e5c97f8044025c7313fbc7172956f435c2e5537fbc",
+      "path": "scripts/aegis-m32-ai-engine.py"
+    },
+    {
+      "change": "modified",
+      "new_sha256": "77b903f4c5edd3761568a5e59b162d176107210e60e437c89194b7ec464a0d2c",
+      "old_sha256": "ce61c3b0be9ebcd9bac26653025a4169fd0cf22ad0f67a04070149d807ae965b",
+      "path": "scripts/m34-anchor-gateway.py"
+    },
+    {
+      "change": "added",
+      "new_sha256": "01be90b5042430439351af9c0cc9b52e62c3042777b8176483cbe1dfbab23527",
+      "old_sha256": null,
+      "path": "scripts/m35-sanity.sh"
+    },
+    {
+      "change": "added",
+      "new_sha256": "39fac2ddc120d092da199bbd85658a040ea439f52a20fbcfd1e8419a5dd1fab0",
+      "old_sha256": null,
+      "path": "scripts/m35-source-audit.py"
+    },
+    {
+      "change": "modified",
+      "new_sha256": "fdb597c0a4bd22d103f8db5fc34994142b8873594abfbd5389f69733fc5d700e",
+      "old_sha256": "19c9623e172cddcd1581b05e99950c2738675a0cf4667900c825543a64c4e95d",
+      "path": "tests/m32/test_surgical.py"
+    },
+    {
+      "change": "modified",
+      "new_sha256": "d962d697f4be13bb6b75695a20e8245e18ec182b4a6214c2e69c31fd2cdc1860",
+      "old_sha256": "ec86817bee48c9b2c76c4c514c4e34492491a46d1b088aa6f9f39fe483d060b9",
+      "path": "tests/m34/test_ipv6_anchor.py"
+    },
+    {
+      "change": "modified",
+      "new_sha256": "05a75e573f8f2516d4672e2a9abf6ccbc21c03ec2b22a34221fb1d276d3f376b",
+      "old_sha256": "7be0ca0406efc2698c330740575f699e5d00751782e04420a73343c9063b2fa5",
+      "path": "tests/m34/test_stability_and_security.py"
+    },
+    {
+      "change": "added",
+      "new_sha256": "c1f1290aad3cd6c05fbeedbf2ea2638e48a0151e65af8dec2bd7a762994fa4ef",
+      "old_sha256": null,
+      "path": "tests/m35/test_surgical_fixes.py"
+    }
+  ],
+  "note": "Generated manifest is deliberately excluded from self-hash.",
+  "parent_archive_sha256": "1c7e87b2c8272d4ea007d8f64581ddd16bf8c93c28cb716d2c41cc16dfaf1759",
+  "source_release": "AEGIS M35 surgical audit"
+}

@@ -1,0 +1,308 @@
+{
+  "kind": "aegis-public-service-guidance-read-only-reconciliation",
+  "schema_version": 1,
+  "reviewed_at": "2026-11-25T15:34:03.428925+00:00",
+  "scope": {
+    "source_and_test_review_only": true,
+    "new_test_execution": false,
+    "engine_or_guest_execution": false,
+    "production_or_test_mutation": false,
+    "guide_mutation_by_reviewer": false,
+    "root_owned_review_file": "docs/validation/m06-public-service-guidance/REVIEW.json"
+  },
+  "conclusion": "No additional blocking implementation contradiction found in the requested service-control scope. One service-policy versus retained-network-cache wording boundary was identified and corrected by root; no master-disable retention loss or incorrect master status was found.",
+  "freeze": {
+    "path": "/tmp/aegis-source-candidate10-run3/frozen-inputs.json",
+    "bytes": 82075,
+    "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40",
+    "input_count": 343,
+    "readback_mismatches": [],
+    "complete_run3_result_present_at_review": false,
+    "qualification_note": "This review does not mark the ongoing full source run or forthcoming matching appliance runs passed."
+  },
+  "requirements": [
+    {
+      "id": "dhcp-independent-family-ownership",
+      "contract": "Core DNS/DHCPv4 and DHCPv6/RA use distinct generated configurations, PID files, fixed argv and lease files; each family master controls its serving directives. DNS and DHCPv4 may still share the core process. Supervised group restart can interrupt a sibling service.",
+      "implementation": [
+        "src/policy.rs::compile_dnsmasq",
+        "src/policy.rs::compile_dhcpv6",
+        "src/extensions.rs::dnsmasq_required",
+        "src/extensions.rs::dhcpv6_required",
+        "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis:422-427,482-489",
+        "src/services/native.rs::exact_arguments,inspect"
+      ],
+      "ordinary_tests": [
+        "tests/services_independent.rs::every_family_dns_ra_switch_combination_compiles_without_cross_activation",
+        "tests/services_independent.rs::relay_listener_cannot_enable_server_or_cross_address_family_artifacts",
+        "tests/services_policy.rs::launcher_owned_lease_storage_matches_api_and_cannot_be_overridden_by_policy_output",
+        "tests/utm_policy_integration.rs::ipv6_service_startup_and_forwarding_do_not_depend_on_ipv4_dns_or_dhcp"
+      ],
+      "limits": "Compiler and observer tests do not establish the final image supervisor lifecycle or protocol exchange. The native family fixture is prepared; this review did not run it."
+    },
+    {
+      "id": "optional-defaults-and-legacy-intent",
+      "contract": "New factory DHCPv6/RA masters are explicit false; six optional row enabled fields default false when omitted. Explicit saved values survive. Legacy omitted global masters infer pre-existing row intent on load, while API mutations preserve the currently effective master choices. NTS/passive routing safety defaults do not activate an otherwise disabled group.",
+      "implementation": [
+        "src/advanced.rs::AdvancedConfig::default",
+        "src/advanced.rs::DhcpRelay,Ipv6Lan,PrefixDelegation,WireGuard,Tunnel,Vrf",
+        "src/runtime.rs service and Advanced mutation normalization",
+        "web/app.js optional row templates and Advanced save paths"
+      ],
+      "ordinary_tests": [
+        "tests/services_optional_defaults.rs::omitted_optional_row_activation_cannot_start_services_or_kernel_links",
+        "tests/services_optional_defaults.rs::explicit_persisted_activation_and_legacy_global_intent_survive_roundtrip",
+        "tests/services_optional_defaults.rs::omitted_mutation_globals_preserve_each_existing_master_switch",
+        "tests/services_optional_defaults.rs::nts_and_passive_routing_defaults_remain_safety_preferences"
+      ],
+      "ui_test_source": "tests/core-m05-dom.cjs checks new disabled IPv6 rows, master isolation, configured/eligible labels and guided/section/full JSON master preservation.",
+      "limits": "These final default/status/API refinements postdate the earlier 142-pass scope2 result and must not inherit that result."
+    },
+    {
+      "id": "configured-enabled-eligible-observed",
+      "contract": "Configuration, activation intent, eligible rows, owned process and protocol socket observations are distinct. A disabled server cannot become running merely because its shared DNS/relay process exists. Lab status is not_observed. An uncertain live observation remains unknown. RA socket/configuration does not prove transmission.",
+      "implementation": [
+        "src/services.rs::service_row,status,health_from",
+        "src/services/native.rs::inspect,observe",
+        "web/app.js::familyServiceState"
+      ],
+      "ordinary_tests": [
+        "tests/services_optional_defaults.rs::retained_disabled_rows_remain_configured_but_are_not_eligible_or_running",
+        "src/services.rs::tests::running_dns_never_proves_a_disabled_dhcp_server_or_a_missing_family_socket",
+        "src/services/native.rs socket, argv and UID parser regressions"
+      ],
+      "limits": "Owned socket inspection is not proof of every interface binding or protocol-quality/convergence; the guide expressly states this."
+    },
+    {
+      "id": "master-disable-retention",
+      "contract": "Setting dhcpv4_enabled=false retains policy.dhcp and reservations; configured remains true for a nonempty pool list, enabled/running are false. Reopen, confirmation, re-enable and rollback preserve custom range and lease values. Explicit disabled IPv6 and optional rows retain their values.",
+      "implementation": [
+        "src/policy.rs::Policy::dhcpv4_server_enabled",
+        "src/services.rs::status at v4_interfaces and service_row",
+        "src/runtime.rs::configure_services_with_switch"
+      ],
+      "ordinary_tests": [
+        "tests/services_independent.rs::disabled_service_keeps_custom_pool_across_confirmation_restart_and_rollback",
+        "tests/services_independent.rs::explicit_disabled_ipv6_configuration_roundtrips_without_erasing_values",
+        "tests/services_optional_defaults.rs::explicit_disabled_rows_retain_values_when_saved_and_reopened"
+      ],
+      "limits": "The master test directly asserts retention and effective config/reopen/rollback, while configured=true at that exact boundary follows from the inspected status implementation."
+    },
+    {
+      "id": "interface-retained-cache-boundary",
+      "contract": "An interface-level DHCP preference disable or upstream lease can suppress current effective policy.dhcp. Compatible custom pools remain in network.saved_dhcp by stable interface identity and appear in the retained_dhcp field of GET /api/network. The DHCP page shows an inactive pool panel. With no effective pools, /api/services configured is false even if the explicit master remains true; no hidden pool is counted as applicable service configuration.",
+      "implementation": [
+        "src/network.rs::refresh_saved_pools",
+        "src/network.rs::effective_policy_with_saved at policy.dhcp rebuild",
+        "src/network.rs::view retained_dhcp projection",
+        "src/services.rs::status only consumes Policy",
+        "web/app.js retained_dhcp inactive pool panel"
+      ],
+      "ordinary_tests": [
+        "tests/services_independent.rs::interface_disable_keeps_custom_pool_for_reenable_after_restart",
+        "tests/services_policy.rs::service_scope_follows_a_confirmed_lab_interface_rename_without_losing_custom_pool"
+      ],
+      "limits": "The interface retention test directly checks emptied current pools, retained custom start, reopen and full restored custom pool. It does not directly assert /api/services at that cache boundary; the status conclusion is source-derived. Explicit pool removal or incompatible configured subnet may remove the cached scope."
+    },
+    {
+      "id": "dns-client-server-separation",
+      "contract": "LAN DNS and router DNS have independent switches. A router-only resolver uses a separate loopback configuration/process; an IPv6 engine has port=0 and no resolver role. DNSSEC still requires the supported backend and trust anchor, with the validated cache minimum.",
+      "implementation": [
+        "src/policy.rs::DnsConfig",
+        "src/policy.rs::compile_dnsmasq,compile_system_dns,compile_dhcpv6",
+        "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis"
+      ],
+      "ordinary_tests": [
+        "tests/services_policy.rs::router_dns_and_lan_dns_switches_are_independent_without_changing_legacy_intent",
+        "tests/services_policy.rs::dedicated_resolver_configuration_is_persisted_confirmed_and_removed_on_rollback",
+        "tests/services_policy.rs::disabling_dns_keeps_explicit_dhcp_domain_and_reservations"
+      ],
+      "limits": "A dedicated resolver does not automatically import dynamic lease names from the separate DHCP engines."
+    },
+    {
+      "id": "utm-dependency-gating",
+      "contract": "UTM master off yields no managed UTM services. Master on requires Squid; AV additionally requires clamd/ICAP, Redis requires its own flag, and FreshClam daemon requires AV plus explicit automatic_updates. Automatic updates default false; stored nested AV preference defaults true but cannot activate the disabled master. Manual updates remain separately requested. Health and startup use the same enabled_service_names list.",
+      "implementation": [
+        "src/utm.rs::enabled_service_names,service_plan,native_preflight,apply,status",
+        "src/extensions.rs::services_degraded"
+      ],
+      "ordinary_tests": [
+        "tests/utm.rs::defaults_are_disabled_and_validate",
+        "tests/utm.rs::optional_signature_updater_requires_explicit_enable_and_preserves_scan_controls",
+        "tests/utm.rs::updater_schedule_is_bounded_and_absence_never_enables_network_updates",
+        "tests/utm.rs::strict_inspection_rejects_http_object_cache_but_allows_redis"
+      ],
+      "limits": "Nested configuration is not an observed live process. A wake-request receipt is not update completion. Current image/reload/supervisor proof remains a separate native gate."
+    }
+  ],
+  "finding": {
+    "id": "configured-policy-versus-retained-interface-cache",
+    "severity": "documentation boundary; no identified product retention defect",
+    "corrected_by": "root",
+    "corrected_documents": [
+      "docs/SERVICE-CONTROLS-0.6.md",
+      "docs/validation/m06-comprehensive-audit/SERVICE-CONTROLS.md"
+    ],
+    "reviewed_correction": "The configured table now names current service policy; the separate cache paragraph identifies retained_dhcp as a field in GET /api/network and preserves master-disable configured=true semantics.",
+    "additional_production_change_requested": false
+  },
+  "test_scope": {
+    "earlier_scope2": {
+      "result": "142 host checks passed, 0 failed, 2 fixture exporters ignored; native Advanced compile-only",
+      "result_binding": {
+        "path": "docs/validation/m06-independent-dhcp-services/run2-passed/RESULTS.json",
+        "bytes": 13946,
+        "sha256": "e514e2e0d939bc96b9f81d8c65432692fbf4205391eaf81ab78693d8ce981df1"
+      },
+      "does_not_cover_final_optional_default_status_api_refinements": true
+    },
+    "current_ordinary_tests": "Existing frozen test source was reviewed, not executed by this review. Parent owns complete run3 results.",
+    "prepared_native_family_case": "tests/native_advanced_services.rs::test_dhcp_family_switches includes stateful/stateless/RA-only/off/re-enable packet controls and owned family socket checks. Its fixture-owned dnsmasq processes are not an independent proof of actual S40 product restart/observer behavior.",
+    "historical_image10_results": "Retained historical scope only; do not qualify the changed family ownership/defaults/reload implementation by inheritance."
+  },
+  "source_bindings": [
+    {
+      "path": "src/policy.rs",
+      "bytes": 100094,
+      "sha256": "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    },
+    {
+      "path": "src/advanced.rs",
+      "bytes": 181611,
+      "sha256": "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": false
+    },
+    {
+      "path": "src/network.rs",
+      "bytes": 114258,
+      "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 106695,
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": false
+    },
+    {
+      "path": "src/services.rs",
+      "bytes": 35697,
+      "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": false
+    },
+    {
+      "path": "src/services/native.rs",
+      "bytes": 12275,
+      "sha256": "e3bb4d24f66aff177bfa201ea10ba3a22062576bbf5dd04ccf2c600af0f2e09b",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    },
+    {
+      "path": "src/services/recovery.rs",
+      "bytes": 11167,
+      "sha256": "45e76e01dc6fd3fb4ebdd2508d50da57a7028822789590583ba68dacaaabbfe5",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    },
+    {
+      "path": "src/extensions.rs",
+      "bytes": 29019,
+      "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    },
+    {
+      "path": "src/utm.rs",
+      "bytes": 146539,
+      "sha256": "09b6e82352fb3d9e09e7f9238bcd536736a04a7b79fd7670e3f3005afa914908",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 169404,
+      "sha256": "339a9f6a974a6ecfcad5c1632c54b089c5a7ec20ef83b4266d9e0569b4df8405",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": false
+    },
+    {
+      "path": "tests/services_independent.rs",
+      "bytes": 13080,
+      "sha256": "8e941502c1036df30fb7d5a5e616502851049df007f259392dc9319b743b8205",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    },
+    {
+      "path": "tests/services_optional_defaults.rs",
+      "bytes": 9440,
+      "sha256": "3b4a40104632664642d6be8ebc621c2aeac97b0053f8b1688a7b86ecada90e11",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": null
+    },
+    {
+      "path": "tests/services_policy.rs",
+      "bytes": 43487,
+      "sha256": "5eaf3646bdeca499219afb255d35f889431d8fb5d0e36230c4e71bfa72639f98",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    },
+    {
+      "path": "tests/utm.rs",
+      "bytes": 23996,
+      "sha256": "603331e099bedd94e5e52c3e6c1c9ae00c9227ef0a56e32920b0bcda7e088f88",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    },
+    {
+      "path": "tests/utm_policy_integration.rs",
+      "bytes": 28274,
+      "sha256": "badeb699d3f05bc1023383b80dce90f141d5ebebc2f101dc8d08e7fb2ea63348",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": false
+    },
+    {
+      "path": "tests/core-m05-dom.cjs",
+      "bytes": 24268,
+      "sha256": "ce4e13215b697c7fb3ea7d43be4952d02e789b83a23d2c2a30149bfdf51820e5",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": false
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "bytes": 104569,
+      "sha256": "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": false
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "bytes": 27406,
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e",
+      "matches_current_run3_freeze": true,
+      "matches_earlier_scope2_input": true
+    }
+  ],
+  "document_bindings": [
+    {
+      "path": "docs/SERVICE-CONTROLS-0.6.md",
+      "bytes": 11534,
+      "sha256": "df4872b8a10d215a8777bd746a5f1a41c97ad6d3ec533d72a8eaaeba0580c24c"
+    },
+    {
+      "path": "docs/validation/m06-comprehensive-audit/SERVICE-CONTROLS.md",
+      "bytes": 16287,
+      "sha256": "1e848dfcf5d18610e32258b4bc5d8c8bc63d3c74d1cb2b2149ec19a9e168d998"
+    },
+    {
+      "path": "docs/validation/m06-independent-dhcp-services/SERVICE-CONTRACT-v2.md",
+      "bytes": 18633,
+      "sha256": "5a0ce9d3e6a9e09af758eabce7404b2ade36c6a6be38cc41a8227f7b3cdacbb2"
+    }
+  ]
+}

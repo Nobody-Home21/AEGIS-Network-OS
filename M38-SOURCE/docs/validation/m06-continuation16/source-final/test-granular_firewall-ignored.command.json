@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/target/release/build/aegis-network-os/6367bca60d004fd8/out/granular_firewall-6367bca60d004fd8",
+    "--ignored",
+    "--list",
+    "--format=pretty"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-granular_firewall-ignored",
+  "seconds": 0.002,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795631924345217482,
+    "path": "test-granular_firewall-ignored.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 50,
+    "mode": 420,
+    "mtime_ns": 1795631924349217279,
+    "path": "test-granular_firewall-ignored.stdout.log",
+    "sha256": "e3f0cb1f78dfb0efd4d3f0fbf898914ff84f295db77df51b498b4cb9a0f1999b"
+  }
+}

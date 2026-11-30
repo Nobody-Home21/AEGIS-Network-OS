@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-25T12:12:54.508878+00:00",
+  "result": "PASS",
+  "scope": "Independent readback and source/media binding of the existing full Advanced native guest result; no new guest or service action",
+  "case": "test:native_advanced_services::guest_operational_services_peer_gate",
+  "seconds": 151.63,
+  "image": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "bytes": 114470912,
+    "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+  },
+  "rootfs_sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+  "kernel": "6.12.117-aegis06.1",
+  "controller": {
+    "path": "/tmp/aegis-source-candidate9-run3/bin/aegis",
+    "bytes": 9053272,
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "diagnostic_iso": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/aegis-native09-advanced-fixture1.iso",
+    "bytes": 82485248,
+    "sha256": "0a3e703c324e6d43ccc06288a7ced4ab9720cd9577eb045943ec4e5df4c75119"
+  },
+  "diagnostic_binary": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_advanced_services",
+    "bytes": 14621136,
+    "sha256": "51aa606d40c908bdc212e282e0b1106b2fb427b6bb3853511706d14b1e1690d9"
+  },
+  "diagnostic_profile": "frozen debug/test profile",
+  "diagnostic_source": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_advanced_services.rs",
+    "bytes": 80088,
+    "sha256": "56fda83208252ad167c2789ec2ddff72605ceaf2754c8210d870d844be137c71"
+  },
+  "harness": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+    "bytes": 10206,
+    "sha256": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "records": {
+    "receipt": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/advanced-image10/NATIVE-RESULT.json",
+      "bytes": 1216,
+      "sha256": "3a597be72b6053aebc460b3a3d3f35182e6c5d52d1bc8b7d327201aac93446e5"
+    },
+    "log": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/advanced-image10/native.guest.log",
+      "bytes": 10127,
+      "sha256": "effcecac720a4c2ca25b28bb946e3df44d4ceb00fb16dc752239712660cac7a1"
+    },
+    "diagnostic_manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/advanced-image10/DIAGNOSTIC-MANIFEST.json",
+      "bytes": 286721,
+      "sha256": "0fe3e5b774e7c51892ab16111e2b65dba978642d204a4d07c0b57f0920442591"
+    },
+    "wrapper": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/advanced-image10/advanced.sh",
+      "bytes": 1021,
+      "sha256": "87e1f5d124b58347daefe190b028e60355a7d677014edc51d281f1a4813ba8fd"
+    }
+  },
+  "reuse_binding": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-media-reuse-candidate10/RESULTS.json",
+    "bytes": 29596,
+    "sha256": "c092e10ba5f957a5814a1498fcd78036c4485ee80deec25057eb0f65963484b2"
+  },
+  "all46_production_inputs_unchanged": true,
+  "full_sequence_marker": "AEGIS_NATIVE_ADVANCED_SERVICES_PASS nts=1 bgp=1 ospf=1 dhcp_relay=1 dhcpv6=1 ra_modes=1 prefix_delegation=1 persistent_pd_identity=1 vrrp_promotion=1 conntrack_replication_commit=1 product_firewall=1 tls_audit_durable=1",
+  "selector_only_marker_absent": true,
+  "completed_observations": [
+    "PASS NTS-KE certificate verification, authenticated NTP samples, selected source and process idempotence",
+    "PASS FRR BGP bidirectional prefix exchange and OSPF learned kernel route",
+    "PASS real DHCP relay DORA, stateful DHCPv6 lease and SLAAC/stateless RA flags/prefixes",
+    "PASS DHCPv6 IA_PD allocation, downstream /64 RA, durable lease and restart reacquisition",
+    "PASS unicast VRRP backup/promotion, FTFW peer cache replication and promotion-to-kernel commit; split-brain and end-to-end flow continuity are separate gates",
+    "PASS independent TLS collector control with exact IP verification and retained stdin; no product audit verdict inferred",
+    "PASS custom-CA authenticated TLS audit delivery, durable offline queue and source-position preservation across generation change"
+  ],
+  "observed_nonfatal_warnings": [
+    "DIAGNOSTIC_STDERR /usr/bin/vtysh [\"--vty_socket\", \"/var/lib/aegis/advanced/generations/g-bf89d88e640f7bcb2b02/routing/state\", \"-d\", \"bgpd\", \"-c\", \"show bgp ipv4 unicast summary json\"]: vtysh_pam: Failed in account validation: Permission denied(6)",
+    "DIAGNOSTIC_STDERR /usr/sbin/conntrackd [\"-C\", \"/var/lib/aegis/advanced/generations/g-c1c8400ea459e5a0abb2/conntrackd.conf\", \"-e\"]: [Wed Nov 25 12:09:14 2026] (pid=2334) [warning] deprecated unix backlog configuration, ignoring."
+  ],
+  "warning_scope": [
+    "The diagnostic vtysh invocation reported PAM account-validation denial on stderr, while its actual command result and strict parsed BGP JSON/route assertions completed. This gate does not establish interactive vtysh authentication.",
+    "The product Advanced lifecycle invokes FRR daemons directly, not vtysh.",
+    "Conntrackd warned that its legacy Unix backlog setting is ignored; the peer-cache replication and automatic promotion-to-kernel commit controls nevertheless completed."
+  ],
+  "qualification_limits": [
+    "This is one named ignored Rust case, not an added count for each protocol assertion.",
+    "HA split-brain protection and end-to-end established-flow continuity are separate, unclaimed gates.",
+    "A disposable namespace protocol suite does not replace installed-disk BIOS/UEFI persistence or an expanded Buildroot userland build.",
+    "The independent TLS collector positive control is distinct from the subsequent actual managed audit delivery and durable offline-queue control.",
+    "Automatic UTM/Geo/QoS/IPS coexistence and the remaining named native cases stay pending."
+  ]
+}

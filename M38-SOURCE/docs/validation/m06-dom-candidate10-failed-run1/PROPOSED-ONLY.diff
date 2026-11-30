@@ -1,0 +1,11 @@
+--- tests/security-m06-dom.cjs (frozen run1)
++++ tests/security-m06-dom.cjs (proposed; not applied)
+@@ -69,7 +69,7 @@
+  const sshStatus=await api('/ssh');check(typeof sshStatus.service.state==='string'&&sshStatus.service.state!=='running'&&!JSON.stringify(sshStatus).includes('BEGIN OPENSSH PRIVATE KEY'),'Lab SSH status does not claim a native running service or expose private identity');
+  nav('advanced');click('[data-action="ssh-config"]');tick('#ssh-form [name="enabled"]',false);submit('#ssh-form');await networkConfirm();sshManagement=(await api('/snapshot')).policy.management;check(!sshManagement.ssh_enabled&&sshManagement.ssh.authorized_keys[0]===sshKey,'Disabling SSH retains reviewed keys and uses connectivity confirmation');
+  nav('advanced');click('[data-action="ssh-config"]');fill('#ssh-form [name="authorized_keys"]','command="echo unexpected" '+sshKey);submit('#ssh-form');await until(()=>one('#toast').classList.contains('error'),'SSH key options rejected');check((await api('/snapshot')).policy.management.ssh.authorized_keys[0]===sshKey,'Unauthorized per-key commands cannot alter SSH policy');one('#modal').close();
+- nav('providers');await until(()=>text().includes('Connect a local'),'Provider workspace');click('[data-action="add-provider"]');
++ nav('providers');await until(()=>text().includes('Connect a local'),'Provider workspace');click('[data-action="add-provider"]');await until(()=>one('#modal').hasAttribute('open')&&d.querySelector('#provider-form'),'Provider modal');
+  fill('#provider-form [name="id"]','credential-ui');fill('#provider-form [name="base_url"]','http://127.0.0.1:11434');fill('#provider-form [name="model"]','synthetic-ui-model');fill('#provider-form [name="api_key_env"]','AEGIS_SYNTHETIC_UI_KEY');tick('#provider-form [name="http"]');submit('#provider-form');
+  await until(()=>!one('#modal').hasAttribute('open')&&d.querySelector('[data-action="provider-credential"]'),'Provider reference saved');
+  check((await api('/providers/credentials')).credentials[0].source==='missing','Provider configuration alone does not fabricate a credential');

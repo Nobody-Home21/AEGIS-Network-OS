@@ -1,0 +1,225 @@
+{
+  "scope": "Exact engineering image10 construction, complete packaged closure comparison, QA-only derivation and staging restoration evidence; runtime results are separate",
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "large_payloads_copied": false,
+  "private_signing_material_included": false,
+  "all_copy_readbacks_verified": true,
+  "files": [
+    {
+      "path": "BRIDGE-CLOSURE-CHECK.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/BRIDGE-CLOSURE-CHECK.json",
+      "bytes": 2029,
+      "sha256": "ffb66a625127c3e18c61cd24e1c77246985a497a71382d7414ef23ba3e658926"
+    },
+    {
+      "path": "BUILD-INITRAMFS.diff",
+      "bytes": 540,
+      "sha256": "37595422ace39b41db61bbac383a566b723ee0164e10f235d4373c8219f087da"
+    },
+    {
+      "path": "BUILD-INPUTS.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/BUILD-INPUTS.json",
+      "bytes": 4773,
+      "sha256": "c2eabf7b7ccb4c5677c298e2a9f411cd5329b7b7fb4832fbdc1d73b4acc7e9c3"
+    },
+    {
+      "path": "BUILD-INVOCATION.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/BUILD-INVOCATION.json",
+      "bytes": 2173,
+      "sha256": "3db1c466631835d1fba77fdf2f31d9ca85ff86a3b3ca335f293c58e70e05954e"
+    },
+    {
+      "path": "BUILD-MANIFEST.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/BUILD-MANIFEST.json",
+      "bytes": 1106678,
+      "sha256": "db15ac12dce5b4392f6fcf6f0ea535778aa1c1fe03057d6be8b4b374a2bfc7c1"
+    },
+    {
+      "path": "CONTROLLER-INPUT.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/CONTROLLER-INPUT.json",
+      "bytes": 450,
+      "sha256": "858cf4c404c8c058152851463c8adcd77da8481916615137abde3cc3f9042aa5"
+    },
+    {
+      "path": "IMAGE-MANIFEST.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/IMAGE-MANIFEST.json",
+      "bytes": 19817,
+      "sha256": "bcb549cf3150fce59f6368cd114664ae1e2253f2e3e89a2bf9b4d3d19d0ef84a"
+    },
+    {
+      "path": "PACKAGED-ROOT-DELTA.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/PACKAGED-ROOT-DELTA.json",
+      "bytes": 874,
+      "sha256": "efdb1fd516d1abba59aae5c00057b241ab775b7819d192ca9076c8305ca972b7"
+    },
+    {
+      "path": "ROOT-STAGING-RESTORATION.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/ROOT-STAGING-RESTORATION.json",
+      "bytes": 1013,
+      "sha256": "b8eb7e5a009d80beb01e95cd4511311783944fd9f8cb070af4420836aa53f5c5"
+    },
+    {
+      "path": "SOURCE-INPUTS.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/SOURCE-INPUTS.json",
+      "bytes": 77926,
+      "sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c"
+    },
+    {
+      "path": "SUPPLEMENTARY-INPUTS.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/SUPPLEMENTARY-INPUTS.json",
+      "bytes": 69527,
+      "sha256": "8cba9904ccee8902d5071bacdcf7bcb580f9e282427f3fe73a20cbacbd31612e"
+    },
+    {
+      "path": "builder/build-initramfs.py",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/build-sources/appliance/validation/build-initramfs.py",
+      "bytes": 32258,
+      "sha256": "fbacd6aa928867bbfab2dbe25b38796d7d05c580b016fad7033314d55ecaecc6"
+    },
+    {
+      "path": "candidate10-root-inventory.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/candidate10-root-inventory.json",
+      "bytes": 1164685,
+      "sha256": "85c8a2be9de9e016d0c485e64d4d12d968669c6017bffdbb14a6d0be988f13c4"
+    },
+    {
+      "path": "candidate10-root-metadata.txt",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/candidate10-root-metadata.txt",
+      "bytes": 530308,
+      "sha256": "685b2a4cd51a9872af82fe394f6b6b99b5a6ffd1c1153b507f56c379eb5b6459"
+    },
+    {
+      "path": "candidate10-root-readback.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/candidate10-root-readback.log",
+      "bytes": 212,
+      "sha256": "aa53bf75c354dd60808c291b0501e23a0efde1a5ee07381c91eae1e64c9fd765"
+    },
+    {
+      "path": "candidate9-root-inventory.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/candidate9-root-inventory.json",
+      "bytes": 1164442,
+      "sha256": "76780dc2d017b5332c5599cd65d9f4cc389f4d752cb16d015c9ef21c9aa42488"
+    },
+    {
+      "path": "candidate9-root-metadata.txt",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/candidate9-root-metadata.txt",
+      "bytes": 530219,
+      "sha256": "b78bb2166156e45600bb48c379d1cadcd03e97c1af41a40fc9aea886ce376b29"
+    },
+    {
+      "path": "candidate9-root-readback.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/candidate9-root-readback.log",
+      "bytes": 212,
+      "sha256": "003479e75dfbe3eea2b628b2e2823775119299228d3c840bbebbefe579b322d4"
+    },
+    {
+      "path": "controller-authority-metadata.txt",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/controller-authority-metadata.txt",
+      "bytes": 306,
+      "sha256": "8fec1c0ba11080edf925ea245485ab6661d500137d2c93ac074fcd919f237608"
+    },
+    {
+      "path": "immutable-root/BUILD-MANIFEST.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/immutable-root/BUILD-MANIFEST.json",
+      "bytes": 1085,
+      "sha256": "d529b02e363dab299549b5a8c7ccfc1bde659781e4992365e033e6d7265609ea"
+    },
+    {
+      "path": "iso-build.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/iso-build.log",
+      "bytes": 326,
+      "sha256": "c8961e58a04a0a41e9ad9e7fe9124f149797f3443034d548f636ff04641cb2a4"
+    },
+    {
+      "path": "orchestrators/assemble-engineering-candidate10.py",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/assemble-engineering-candidate10.py",
+      "bytes": 19030,
+      "sha256": "40f827135aeb15b313eb255341c868d81f7b41b189588fa1ff6194ec72c907e4"
+    },
+    {
+      "path": "orchestrators/compact-final10-staging.py",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/compact-final10-staging.py",
+      "bytes": 4744,
+      "sha256": "ef129a261493f08d3e32228c5c80e52df0af81e9b0c3837e020e5bf960dabb10"
+    },
+    {
+      "path": "orchestrators/derive-final10-qa.py",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/derive-final10-qa.py",
+      "bytes": 5170,
+      "sha256": "05aefd390c08b167a8442762a2045751cca267ea2b71ba99e15937807aa9156d"
+    },
+    {
+      "path": "qa-derivative-evidence/601-QA-DERIVATION.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivative-evidence/601-QA-DERIVATION.json",
+      "bytes": 1599,
+      "sha256": "9b933d5cbccfbcfd0340c387c6c56228b4f6c4e15010ff175921d6f66ab06ad9"
+    },
+    {
+      "path": "qa-derivative-evidence/601-build.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivative-evidence/601-build.log",
+      "bytes": 1138,
+      "sha256": "aca84b0b141a2b2874ccd4501361148890552e1a3cff75adb1ae7dce16a31430"
+    },
+    {
+      "path": "qa-derivative-evidence/602-QA-DERIVATION.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivative-evidence/602-QA-DERIVATION.json",
+      "bytes": 1599,
+      "sha256": "fb0861cd4ce332f0b454751faf0a0e74352fd8fc435516a3a2971ece69b23e6d"
+    },
+    {
+      "path": "qa-derivative-evidence/602-build.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivative-evidence/602-build.log",
+      "bytes": 1138,
+      "sha256": "039112156cacf094efecec9a6e1c4216ef86b95f351b175e5605eea96b25411f"
+    },
+    {
+      "path": "qa-derivative-evidence/COMPOSITION.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivative-evidence/COMPOSITION.json",
+      "bytes": 3297,
+      "sha256": "0d357a09541ebb7d8a1f0f5d6045c70832e03ed7e58aa532085bbd22d7b1e36b"
+    },
+    {
+      "path": "qa-derivative-evidence/base-QA-DERIVATION.json",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivative-evidence/base-QA-DERIVATION.json",
+      "bytes": 1366,
+      "sha256": "418b26a044e3a9d389f553a305043b02486b8db864223476adb0676f6b428c27"
+    },
+    {
+      "path": "qa-derivative-evidence/base-build.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivative-evidence/base-build.log",
+      "bytes": 1112,
+      "sha256": "ca50fd77ec01a7561dd6c86cc701a2fbffb9e5980399abde3def5b681bfced57"
+    },
+    {
+      "path": "qa-derivative-evidence/base-iso-build.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivative-evidence/base-iso-build.log",
+      "bytes": 295,
+      "sha256": "f1d0724f0a211bf32e58ebd149e098cbe66250931cbaee82f95c3c521b5bf712"
+    },
+    {
+      "path": "qa-derivatives-driver.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivatives-driver.log",
+      "bytes": 1969,
+      "sha256": "aac6568326143e6d94d65c9cccd4b1d91d6eb4b86ad7ee439c1bd932bf958353"
+    },
+    {
+      "path": "root-build.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root-build.log",
+      "bytes": 1158,
+      "sha256": "69b48bb6814ef6f63806338e5ba624488ceddabcb8666a4a1cc12e073bfee590"
+    },
+    {
+      "path": "staging-compaction.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/staging-compaction.log",
+      "bytes": 231,
+      "sha256": "c418d24b6b2b659407b49016b3f87a51cd9a5f0511317009b8e2e2d1122061d2"
+    },
+    {
+      "path": "staging-restoration-readback.log",
+      "source_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/staging-restoration-readback.log",
+      "bytes": 85,
+      "sha256": "aea8f5f6c64d4a4ed8abf9a33d7f3044e16c4209dc1271cf326db8861b8e1dea"
+    }
+  ]
+}

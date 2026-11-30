@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/debug/build/aegis-network-os/25ef3a06bdf57ef3/out/ssh-25ef3a06bdf57ef3",
+    "--test-threads=1",
+    "--format=pretty",
+    "--color=never"
+  ],
+  "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-ssh-run",
+  "seconds": 0.016,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795600617174195499,
+    "path": "test-ssh-run.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1295,
+    "mode": 420,
+    "mtime_ns": 1795600617186670661,
+    "path": "test-ssh-run.stdout.log",
+    "sha256": "58fc4688bb7b6d0ed80a45df6f9de724ed6be0da6f1c45019a98a5ef904fa5c5"
+  }
+}

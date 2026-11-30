@@ -1,0 +1,35 @@
+{
+  "scope": "host engine-only strict TLS1.1 origin minimum-version differential; diagnostic cipher/security-level override to isolate protocol floor; account/support/helper paths substituted; no host network/account changes",
+  "program_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+  "actual_uid": 1000,
+  "python_ssl": "OpenSSL 3.5.8 25 Aug 2026",
+  "events": [
+    {
+      "phase": "direct",
+      "server_name": null
+    }
+  ],
+  "direct_protocol": "TLSv1.1",
+  "direct_strict_ip_control": true,
+  "requested_authority": "[::1]:50263",
+  "proxy_result": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: IP address mismatch, certificate is not valid for '::1'. (_ssl.c:1010)",
+  "observed_bracketed_ipv6_sni": false,
+  "observed_numeric_sni_absent": false,
+  "minimum_version": "1.2",
+  "server_errors": [
+    {
+      "phase": "proxy",
+      "reason": "[SSL: UNSUPPORTED_PROTOCOL] unsupported protocol (_ssl.c:1010)"
+    }
+  ],
+  "origin_http_requests": {
+    "direct": 1,
+    "proxy": 0
+  },
+  "diagnostic_cipher_override": "DEFAULT:@SECLEVEL=0; permits TLS1.1 in the isolated control only; product config unchanged",
+  "minimum_version_case_passed": true,
+  "override_manifest_sha256": "dd2bfd554348fa39cc0bcb3c704cb4c1e0d4e77984c201dc2fffd8c890538782",
+  "source_script_sha256": "a2f97e954ecdf1742519eaf5106b9defb53781301d08c5d0d79f0d82dd120403",
+  "config_sha256": "e053460a736532397ebfdb4d40338eb4a609d1169ba00d1df4af1016a54a7754",
+  "native_log_sha256": "468b53bb547e9fc419b8697ce96350ce7664eea838136956c97870d50c28fa10"
+}

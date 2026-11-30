@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Exact diagnostic peer-tree recovery only; no image, guest or native protocol executed",
+  "comparison": "Both complete lists sorted by identical canonical relative-path key; files require equal path/kind/size/mode/SHA256 and symlinks require equal path/kind/link text",
+  "legacy_verifier_note": "Saved prepare.py sorts expected path strings but actual pathlib.Path objects; Path component sorting can differ from full-string sorting. Initial legacy call rejected order only. Historical verifier left unchanged.",
+  "source_files_modified": false,
+  "peers": [
+    {
+      "name": "kea",
+      "result": "PASS",
+      "directory": "/workspace/scratch/b970c68c70bb/runtime/dhcp-peers/engines-root",
+      "records": 1323,
+      "ordinary_files": 1205,
+      "symlinks": 118,
+      "complete_canonical_path_sorted_records_equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "historical_manifest": {
+        "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-native-case-coverage/advanced-image10/DIAGNOSTIC-MANIFEST.json",
+        "bytes": 286721,
+        "sha256": "0fe3e5b774e7c51892ab16111e2b65dba978642d204a4d07c0b57f0920442591"
+      },
+      "signature_verified_package_provenance": {
+        "path": "/workspace/scratch/b970c68c70bb/runtime/dhcp-peers/engine-package-provenance.json",
+        "bytes": 41076,
+        "sha256": "7e9fc330faf9032473cb941dca3a278f9e7339c65150d70f457190bfc84ceac7"
+      },
+      "legacy_prepare_function_ordering_mismatch": true,
+      "symlinks_read_as_link_text_without_dereferencing": true
+    },
+    {
+      "name": "dnssec-engines",
+      "result": "PASS",
+      "directory": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engines-root",
+      "records": 1660,
+      "ordinary_files": 1537,
+      "symlinks": 123,
+      "complete_canonical_path_sorted_records_equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "historical_manifest": {
+        "path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/docs/validation/m06-native-case-coverage/batch-image10/DIAGNOSTIC-MANIFEST.json",
+        "bytes": 377991,
+        "sha256": "7ab45a308efdab88fdc66862552c355515e3926deb735c3b3b6fbb2a520c017a"
+      },
+      "signature_verified_package_provenance": {
+        "path": "/workspace/scratch/b970c68c70bb/runtime/dnssec-peers/engine-package-provenance.json",
+        "bytes": 56083,
+        "sha256": "b21ba1c4b2a9b321f7ce6778b8eeab6b7cb422a47a2e72dde6c18884cadfdaac"
+      },
+      "legacy_prepare_function_ordering_mismatch": true,
+      "symlinks_read_as_link_text_without_dereferencing": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+#!/bin/sh
+set -eu
+pidfile=/run/aegis/network-monitor.pid
+case "${1:-start}" in
+  start)
+    # BusyBox init respawns the foreground monitor in packaged images.
+    [ ! -f /etc/aegis/network-monitor-init ] || exit 0
+    mkdir -p /run/aegis
+    chmod 0700 /run/aegis
+    exec 9>/run/aegis/network-monitor-start.lock
+    flock 9
+    if [ -s "$pidfile" ]; then
+        pid=$(cat "$pidfile")
+        case "$pid" in ''|*[!0-9]*) echo 'Invalid network monitor PID file.' >&2; exit 1;; esac
+        if kill -0 "$pid" 2>/dev/null && [ -r "/proc/$pid/cmdline" ]; then
+            case "$(tr '\000' ' ' <"/proc/$pid/cmdline")" in *'/usr/sbin/aegis-network-monitor'*) exit 0;; esac
+        fi
+        rm -f "$pidfile"
+    fi
+    /usr/sbin/aegis-network-monitor 9>&- </dev/null >/dev/null 2>&1 &
+    echo "$!" >"$pidfile"
+    ;;
+  stop)
+    if [ -s "$pidfile" ]; then
+        pid=$(cat "$pidfile")
+        case "$pid" in ''|*[!0-9]*) exit 1;; esac
+        if [ -r "/proc/$pid/cmdline" ]; then
+            case "$(tr '\000' ' ' <"/proc/$pid/cmdline")" in
+              *aegis-network-monitor*)
+                kill -TERM "$pid"
+                for attempt in 1 2 3 4 5 6 7 8 9 10; do
+                    kill -0 "$pid" 2>/dev/null || break
+                    sleep 0.2
+                done
+                if kill -0 "$pid" 2>/dev/null; then kill -KILL "$pid" 2>/dev/null || true; fi ;;
+              *) echo 'Stale network monitor PID file.' >&2; exit 1;;
+            esac
+        fi
+        rm -f "$pidfile"
+    fi ;;
+  restart) "$0" stop; exec "$0" start ;;
+  *) echo 'Usage: S42aegis-network-monitor {start|stop|restart}' >&2; exit 2 ;;
+esac

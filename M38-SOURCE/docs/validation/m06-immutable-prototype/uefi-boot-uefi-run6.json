@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "iso_sha256": "7eb99060d32f4689fe351972abef61c4d15525ceec99ee0d7e3b0735aad4456c",
+    "rootfs_sha256": "e7b352357a8c9ca32fc611288d66b28b4b18627e60d62172ff564f8b7d457545",
+    "harness_sha256": "900e241d5f99a646ac0692704dc9b957f9924af72754172565b5d646a605baf4",
+    "firmware": "uefi"
+  },
+  "checks": [
+    {
+      "test": "Unattended immutable-root boot reaches the visible VGA login",
+      "passed": true
+    },
+    {
+      "test": "Running root is actually SquashFS",
+      "passed": true
+    },
+    {
+      "test": "Running root is mounted read-only",
+      "passed": true
+    },
+    {
+      "test": "A write to the OS root is rejected by the filesystem",
+      "passed": true
+    },
+    {
+      "test": "The early-boot verified root digest matches the tested payload",
+      "passed": true
+    },
+    {
+      "test": "Explicit runtime and live-state mounts remain writable",
+      "passed": true
+    },
+    {
+      "test": "No mutable overlay masks the OS root",
+      "passed": true
+    },
+    {
+      "test": "Image inputs remain unchanged",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Authenticated live read-only root; no disk installation or persistence",
+  "serial_device": false,
+  "writable_guest_disk": false,
+  "host_network_changes": false,
+  "observations": {
+    "root_type": "squashfs",
+    "root_ro": "1",
+    "write_rejected": "1",
+    "digest": "1"
+  },
+  "mutable_paths": {
+    "runtime_writable": "1",
+    "state_writable": "1",
+    "persistent_overlay": "0"
+  }
+}

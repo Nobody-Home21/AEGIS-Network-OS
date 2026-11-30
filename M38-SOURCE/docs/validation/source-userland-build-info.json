@@ -1,0 +1,127 @@
+{
+  "components": {
+    "busybox": {
+      "path": "/usr/bin/busybox",
+      "package_version": "1.38.0",
+      "bytes": 805456,
+      "sha256": "6865dcd04588dd9798c07dd02341137660da005d764a9151f45816048bfa081f",
+      "version_command_exit_status": 0,
+      "version_command_output": "BusyBox v1.38.0 (2026-11-24 04:14:08 EST) multi-call binary.",
+      "elf_pie": true,
+      "elf_relro_segment": true,
+      "elf_immediate_binding": true,
+      "elf_non_executable_stack": true,
+      "imports_stack_check_failure": false
+    },
+    "nftables": {
+      "path": "/usr/sbin/nft",
+      "package_version": "1.1.4",
+      "bytes": 22536,
+      "sha256": "d141b06ecdb70575258d1f96c615bc69b36e80db352ced46db8d8366149dab4a",
+      "version_command_exit_status": 3,
+      "version_command_output": "src/mnl.c:65: Unable to initialize Netlink socket: Operation not permitted",
+      "elf_pie": true,
+      "elf_relro_segment": true,
+      "elf_immediate_binding": true,
+      "elf_non_executable_stack": true,
+      "imports_stack_check_failure": false
+    },
+    "dnsmasq": {
+      "path": "/usr/sbin/dnsmasq",
+      "package_version": "2.93",
+      "bytes": 431208,
+      "sha256": "32d7dfa31d862464603f4303e7019335936caf904107ed66f296be471fd6ed74",
+      "version_command_exit_status": 0,
+      "version_command_output": "Dnsmasq version 2.93  Copyright (c) 2000-2026 Simon Kelley",
+      "elf_pie": true,
+      "elf_relro_segment": true,
+      "elf_immediate_binding": true,
+      "elf_non_executable_stack": true,
+      "imports_stack_check_failure": false
+    },
+    "iproute2": {
+      "path": "/usr/sbin/ip",
+      "package_version": "7.1.0",
+      "bytes": 705208,
+      "sha256": "7a9edbb98da9b48f0186636d123690dea22db7a07b41b7a54d3a2530ad61c7c3",
+      "version_command_exit_status": 0,
+      "version_command_output": "ip utility, iproute2-7.1.0",
+      "elf_pie": true,
+      "elf_relro_segment": true,
+      "elf_immediate_binding": true,
+      "elf_non_executable_stack": true,
+      "imports_stack_check_failure": false
+    },
+    "libopenssl": {
+      "path": "/usr/bin/openssl",
+      "package_version": "3.6.5",
+      "bytes": 1091096,
+      "sha256": "edbe003c427f8bd8569f15876e57758c470dce80b1d963dab171907d5e8389d1",
+      "version_command_exit_status": 0,
+      "version_command_output": "OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)",
+      "elf_pie": true,
+      "elf_relro_segment": true,
+      "elf_immediate_binding": true,
+      "elf_non_executable_stack": true,
+      "imports_stack_check_failure": false
+    },
+    "suricata": {
+      "path": "/usr/bin/suricata",
+      "package_version": "8.0.7",
+      "bytes": 12656584,
+      "sha256": "091c232324d4dc1fa279e01fd9a28e3d71beb710602b9b5f5aef6bc391993c51",
+      "version_command_exit_status": 0,
+      "version_command_output": "This is Suricata version 8.0.7 RELEASE",
+      "elf_pie": true,
+      "elf_relro_segment": true,
+      "elf_immediate_binding": true,
+      "elf_non_executable_stack": true,
+      "imports_stack_check_failure": false
+    },
+    "grub2": {
+      "path": "/usr/sbin/grub-install",
+      "package_version": "2.14",
+      "bytes": 1190144,
+      "sha256": "99a1deadf556d073d49817c276fce77312d314a86df26d27a96929717e4c626d",
+      "version_command_exit_status": 0,
+      "version_command_output": "<BUILDROOT_OUTPUT>/target/usr/sbin/grub-install (GRUB) 2.14",
+      "elf_pie": true,
+      "elf_relro_segment": true,
+      "elf_immediate_binding": true,
+      "elf_non_executable_stack": true,
+      "imports_stack_check_failure": false
+    },
+    "util-linux": {
+      "path": "/usr/bin/flock",
+      "package_version": "2.41.5",
+      "bytes": 34904,
+      "sha256": "8155d0fb0e92eb8afcfc45971b2fd6d045e7ae06ccf181891dcae22ac2eee97a",
+      "version_command_exit_status": 0,
+      "version_command_output": "flock from util-linux 2.41.5",
+      "elf_pie": true,
+      "elf_relro_segment": true,
+      "elf_immediate_binding": true,
+      "elf_non_executable_stack": true,
+      "imports_stack_check_failure": false
+    },
+    "aegis": {
+      "path": "/usr/bin/aegis",
+      "package_version": "0.2.0",
+      "bytes": 5408496,
+      "sha256": "203a067eba4f23d413402c17b626505f6399169268ca64e8e05551f66cdd67ad",
+      "version_command_exit_status": 0,
+      "version_command_output": "aegis 0.2.0",
+      "elf_pie": true,
+      "elf_relro_segment": true,
+      "elf_immediate_binding": true,
+      "elf_non_executable_stack": true,
+      "imports_stack_check_failure": false
+    }
+  },
+  "glibc": {
+    "package_version": "2.44-57-g34106fee698c83eb0af71d4d0381e66b399be746",
+    "loader_version_output": "ld.so (Buildroot) stable release version 2.44."
+  },
+  "scope": "Actual source-built file/version/ELF inspection; live guest behavior is reported separately.",
+  "host_limit": "nft --version initializes a Netlink socket before printing its version; this host rejects that socket. Package metadata supplies its version until the actual guest log records it."
+}

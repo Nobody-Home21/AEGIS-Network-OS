@@ -1,0 +1,124 @@
+{
+  "kind": "aegis-squid-reload-readiness-correction-preparation",
+  "status": "source_prepared; execution qualification pending",
+  "scope": "Production correction and reviewed source contract. No source test, native daemon, packet, or guest was executed by this preparation step.",
+  "original_failure": "Image 10 R5 supervisor run2 committed protected activation and confirmation, then the immediate proxy connection was refused during the preceding asynchronous empty-ACL Squid reconfigure. The original run1 reset remains unlocalized.",
+  "proofs": [
+    {
+      "path": "docs/validation/m06-utm-supervisor-candidate10/run2-failed/VALIDATION.json",
+      "bytes": 3151,
+      "sha256": "0a35cc662fcfe79688baeefbae180111282eea2ab8af467e348c0d841e90fb77"
+    },
+    {
+      "path": "docs/validation/m06-squid-reload-source-review/RESULTS.json",
+      "bytes": 6390,
+      "sha256": "d1d8a7d3b3d5c6db42536088d44411e9b132a9b6e2bc1ecec66ff98dcd3cf4de"
+    },
+    {
+      "path": "docs/validation/m06-utm-reload-independent/RESULTS.json",
+      "bytes": 4121,
+      "sha256": "d7a4f83ea61df9fe8f0367f2a62ea70e54609bcc6f1dcd0ef572f6cf67321bea"
+    }
+  ],
+  "changes": [
+    {
+      "before": {
+        "path": "docs/validation/m06-utm-supervisor-candidate10/run2-failed/src__utm.rs",
+        "bytes": 142756,
+        "sha256": "fcc5209c8b7c25ca739ffed2b19e677cffe3cd83b46c7623f7ea97eaf03bf708"
+      },
+      "after": {
+        "path": "src/utm.rs",
+        "bytes": 143779,
+        "sha256": "223993e4ada180192426830b02b1456779b7b7d66971f90f4dd94f8274237775"
+      },
+      "delta": {
+        "path": "docs/validation/m06-squid-reload-readiness/src__utm.rs.patch",
+        "bytes": 9399,
+        "sha256": "e71099a06dfffbc9e19f4801582837f5caab007fdc5a9e0070efbc4385780116"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/validation/m06-utm-supervisor-candidate10/run2-failed/src__extensions.rs",
+        "bytes": 28407,
+        "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+      },
+      "after": {
+        "path": "src/extensions.rs",
+        "bytes": 28549,
+        "sha256": "223c1c5a444b6b362e4d9a7ac5944b2d01615423a8b515ac6385cab4dbf9e0ee"
+      },
+      "delta": {
+        "path": "docs/validation/m06-squid-reload-readiness/src__extensions.rs.patch",
+        "bytes": 794,
+        "sha256": "675da3314bf9b050579f2e6870e3dc47f0453d76046404b04253e9f282a6b7af"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/validation/m06-utm-supervisor-candidate10/run2-failed/tests__native_utm.rs",
+        "bytes": 111309,
+        "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+      },
+      "after": {
+        "path": "tests/native_utm.rs",
+        "bytes": 116587,
+        "sha256": "f3b63a9b2ec2d9d6e16f113bdd1afc4f156aa2aa2abe94e53fb93f57e2a3f748"
+      },
+      "delta": {
+        "path": "docs/validation/m06-squid-reload-readiness/tests__native_utm.rs.patch",
+        "bytes": 8304,
+        "sha256": "e479820b61097321e88902f80e5dd352b0838c4ec3de7fd1056322434df33069"
+      }
+    }
+  ],
+  "new_private_module": {
+    "path": "src/utm_reload.rs",
+    "bytes": 28863,
+    "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+  },
+  "new_module_snapshot": {
+    "path": "docs/validation/m06-squid-reload-readiness/utm_reload.source.rs",
+    "bytes": 28863,
+    "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+  },
+  "contract": {
+    "supported_native_profiles": [
+      "Squid 6.13, -N non-SMP",
+      "Squid 7.6, -N non-SMP source review only"
+    ],
+    "no_op": "Same exact-owned process, typed native configuration, endpoint, acknowledged listener inode and ACL bytes/digest; content expiry snapshot can update without SIGHUP.",
+    "changed": "Lifecycle lock; private pending receipt; broker snapshot before ACL; exact-owned pidfd SIGHUP; up to15 seconds for distinct owned LISTEN inode; final receipt/config/file equality; durable applied acknowledgement before pending removal.",
+    "interruption": "Pending receipt keeps readiness false. Full owned-service recovery precedes configuration rewriting. Malformed receipt remains an error and does not confer process ownership.",
+    "rollback": "Any failure propagates through existing complete prior-policy restoration; no API activation-ready acknowledgement is issued before synchronization returns.",
+    "scope_limit": "This is not an SMP or arbitrary Squid version acknowledgement. Reused socket inode may conservatively timeout; no global inode uniqueness is claimed."
+  },
+  "prepared_inline_tests": [
+    "reload_cannot_acknowledge_the_pre_signal_listener",
+    "listener_inventory_requires_owned_listening_inodes",
+    "unchanged_containment_bytes_do_not_replace_the_file",
+    "malformed_or_nonprivate_reload_intent_is_not_silently_removed",
+    "failed_reload_signal_retains_intent_and_prior_acknowledgement",
+    "interrupted_reload_recovers_only_against_original_typed_configuration"
+  ],
+  "native_regression_preparation": {
+    "supervisor": "Existing first fetch remains immediately after protected confirmation, with no retry/wait. After it succeeds, generation must be1. Existing S40 restart and guard assertions remain.",
+    "full_component": "Three unchanged syncs preserve receipt/inode/generation and immediate clean delivery. Changed deny must immediately return native HTTP403; immediate removal must deliver scanned clean content. Previous one-second reload sleeps removed. Valid private pending-intent injection is recovered by the existing exact-owned restart.",
+    "automatic_coexistence": "Existing production-observation automatic AI case must be rerun with rebuilt matching library/controller; no manually seeded evidence or changed assertions requested."
+  },
+  "formatting": {
+    "tool": "aegis-tools/rust/bin/rustfmt",
+    "edition": "2021",
+    "skip_children": true,
+    "result": "passed"
+  },
+  "qualification_pending": [
+    "targeted source tests",
+    "full frozen source gate",
+    "matching new controller/image supervisor",
+    "matching full UTM reload controls",
+    "matching automatic native-evidence coexistence"
+  ],
+  "public_api": "sync_actions signature unchanged; added reload_recovery_pending and proxy_readiness status. Receipts are ephemeral and excluded from backup authority."
+}

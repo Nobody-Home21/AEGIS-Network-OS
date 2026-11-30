@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+    "--tool-root",
+    "/workspace/scratch/b970c68c70bb/runtime/tools",
+    "--iso",
+    "/workspace/scratch/b970c68c70bb/engineering12/aegis-validation-x86_64-bios.iso",
+    "--fixture-iso",
+    "/workspace/scratch/b970c68c70bb/control-repro17-long-media/diagnostic.iso",
+    "--output",
+    "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/diagnosis.json",
+    "--memory-mib",
+    "4096",
+    "--timeout",
+    "600",
+    "--isolated-nics",
+    "--fixture-script",
+    "run.sh"
+  ]
+}

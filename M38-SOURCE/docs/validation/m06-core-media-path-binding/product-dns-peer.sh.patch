@@ -1,0 +1,11 @@
+--- before/appliance/validation/product-dns-peer.sh
++++ after/appliance/validation/product-dns-peer.sh
+@@ -17,7 +17,7 @@
+ [ "$(cat /sys/class/net/br-probe/ifalias)" = aegis-managed:bridge-probe ] || fail 'expected managed bridge required'
+ [ -d /sys/class/net/br-probe/bridge ] || fail 'kernel bridge required'
+ ip -o -4 address show dev br-probe | grep -F '192.168.77.10/24' >/dev/null || fail 'expected LAN address is absent'
+-probe=${AEGIS_DNS_QUERY_PROBE:-/mnt/m04/dns-query-probe}
++probe=${AEGIS_DNS_QUERY_PROBE:-/run/m04-media/dns-query-probe}
+ [ -x "$probe" ] || fail 'bounded DNS query helper is unavailable'
+ peer=m04-dns-$$
+ link=m04dp$$

@@ -1,0 +1,42 @@
+{
+  "release": "AEGIS M38-HF3 UX5-SANITY",
+  "source_files_verified": 6608,
+  "source_integrity": {
+    "baseline_inventory_sha256": "d2abfca90d54476fee98b2a5b591a18c99f84b580712ca6733315ac721a7de48",
+    "stabilized_inventory_sha256": "bab7d8819ab78bcd7bfb886bf58cea6dc21b5224ce5803a5c309d06ff610385f",
+    "archive_sha256": "b1ded781dbeccbe927f0d8f9fa2d76751a429bf0ebb29e99f9eccff7187c22b8",
+    "builder_sha256": "8b6870108b611446286380013923b66f70eb894344db575b21eea31f859a087f"
+  },
+  "validation": {
+    "source_preflight": {
+      "passed": 69,
+      "failed": 0,
+      "checks": 69
+    },
+    "post_image_unit_simulation": "PASS (1 test, 36.969s; separate unittest run)",
+    "unprivileged_fresh_source_verify": "PASS",
+    "unprivileged_HF2_to_SANITY_upgrade": "PASS",
+    "repeat_source_verify": "PASS",
+    "tamper_rejection": "PASS",
+    "builder_bash_syntax": "PASS",
+    "source_patch_dry_run": "PASS",
+    "full_builder_host_check": "INCOMPLETE: environment runtime limit during source preflight",
+    "rust_compilation": "NOT RUN: no Rust toolchain in current container",
+    "full_iso_build": "NOT RUN: Buildroot cross-build infrastructure unavailable",
+    "VM_install_and_live_network": "NOT RUN: requires isolated guest/hardware"
+  },
+  "changed_source_files": [
+    "tests/utm.rs",
+    "tests/m38/test_post_image.py",
+    "scripts/release-sanity.py",
+    "README-M38-SANITY.md"
+  ],
+  "safety": "Production UTM ACL and lock behavior unchanged; lock-conflict test still fails closed; installer, DHCP, SD-WAN and credential code unchanged.",
+  "acceptance_required": [
+    "Cargo test all targets normal concurrency",
+    "Five consecutive UTM lock-conflict test passes",
+    "Buildroot ISO generation and checksum validation",
+    "Guest BIOS and UEFI boot tests",
+    "Disposable-disk install and live DHCP/SD-WAN/UTM contention tests"
+  ]
+}

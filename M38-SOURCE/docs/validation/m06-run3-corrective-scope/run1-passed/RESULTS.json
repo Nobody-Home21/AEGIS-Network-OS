@@ -1,0 +1,219 @@
+{
+  "changed_inputs": [],
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--lib",
+        "network::link_recovery_tests",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "retained_pool_library",
+      "seconds": 218.239,
+      "stderr": {
+        "bytes": 280,
+        "mode": 420,
+        "mtime_ns": 1795622330089685273,
+        "path": "retained_pool_library.stderr.log",
+        "sha256": "9458b8f25b003e9836c2d3aaa30913ce08e4d1e55be079682060dafe96f1cfd5"
+      },
+      "stdout": {
+        "bytes": 1951,
+        "mode": 420,
+        "mtime_ns": 1795622330105466991,
+        "path": "retained_pool_library.stdout.log",
+        "sha256": "3708e27a8ddf5669beca6b1016ce1c82cab3dd970498ce12a37268002f3fc56f"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 218,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 15
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "services_independent",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "independent_services",
+      "seconds": 298.025,
+      "stderr": {
+        "bytes": 304,
+        "mode": 420,
+        "mtime_ns": 1795622628137239233,
+        "path": "independent_services.stderr.log",
+        "sha256": "05d3b160b70d53000d7e957c8ff4031c8c735390f64ad287569d9e3e1ee3b3c0"
+      },
+      "stdout": {
+        "bytes": 1024,
+        "mode": 420,
+        "mtime_ns": 1795622628159416330,
+        "path": "independent_services.stdout.log",
+        "sha256": "9631740f1965900c89e522e9675d0afa98157569440be3a91d9829299077874b"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 11
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "provider_credentials",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "provider_credentials",
+      "seconds": 87.712,
+      "stderr": {
+        "bytes": 304,
+        "mode": 420,
+        "mtime_ns": 1795622714882272007,
+        "path": "provider_credentials.stderr.log",
+        "sha256": "2a922112a2be4915cb4ce8a7920d158057bd730da54dfa0939bfe0716134706e"
+      },
+      "stdout": {
+        "bytes": 774,
+        "mode": 420,
+        "mtime_ns": 1795622715868946008,
+        "path": "provider_credentials.stdout.log",
+        "sha256": "3e19e23fdf51d89ae23c2a6d7e1099dda514f638e21bfde97026210eb2654610"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 8
+        }
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "advanced",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "advanced",
+      "seconds": 30.698,
+      "stderr": {
+        "bytes": 280,
+        "mode": 420,
+        "mtime_ns": 1795622746538660609,
+        "path": "advanced.stderr.log",
+        "sha256": "348547dd56b5708326600921917b52f2975c9f1dc0b3952617e3b7e29e741ab7"
+      },
+      "stdout": {
+        "bytes": 1520,
+        "mode": 420,
+        "mtime_ns": 1795622746554515665,
+        "path": "advanced.stdout.log",
+        "sha256": "bc95c0fee310c9dac1cc0e7bb1785938c923f4bdc6af49cec232a0b29009207c"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 1,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 17
+        }
+      ]
+    }
+  ],
+  "completed_at": "2026-11-25T16:05:46.663782+00:00",
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_HOME": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_TERM_COLOR": "never",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTC": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustc",
+    "RUSTDOC": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustdoc",
+    "RUST_BACKTRACE": "1",
+    "RUST_TEST_THREADS": "1",
+    "TMPDIR": "/tmp"
+  },
+  "full_source_qualification": false,
+  "inputs_after": {
+    "bytes": 79869,
+    "mode": 420,
+    "mtime_ns": 1795622746663408209,
+    "sha256": "1b4f3702537d3cd6f48209bd920c0ee25362ffc040590575bc99b995356c1d3f"
+  },
+  "inputs_before": {
+    "bytes": 79869,
+    "mode": 420,
+    "mtime_ns": 1795622111840574990,
+    "sha256": "1b4f3702537d3cd6f48209bd920c0ee25362ffc040590575bc99b995356c1d3f"
+  },
+  "native_execution": false,
+  "profile": "release",
+  "result": "PASS",
+  "schema_version": 1,
+  "scope": "Corrected retained-pool contract, provider-backup credential fixture, IPv6 automatic DNS compiler and existing Advanced/service regressions; scoped host execution only; native DNS fixture still separate",
+  "source_archive": {
+    "bytes": 21496795,
+    "mode": 420,
+    "mtime_ns": 1795622111834971970,
+    "sha256": "8cb920a85ae70728695a0700562877075224f2a42ac185affcd0d349087e352a"
+  },
+  "started_at": "2026-11-25T15:55:11.840638+00:00",
+  "totals": {
+    "failed": 0,
+    "filtered": 218,
+    "ignored": 1,
+    "passed": 51
+  }
+}

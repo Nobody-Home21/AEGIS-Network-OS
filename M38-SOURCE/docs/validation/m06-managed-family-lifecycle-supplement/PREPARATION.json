@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "result": "PREPARED_NOT_EXECUTED",
+  "recorded_at": "2026-11-25T15:13:03.050548+00:00",
+  "purpose": "Supplement the existing core guest with actual S40 UID/argv/family PID/socket/status/retention/rollback observations, separately from native Advanced protocol exchanges",
+  "files": {
+    "managed-family-lifecycle.py": {
+      "bytes": 30127,
+      "sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf"
+    },
+    "run-managed-family-core.py": {
+      "bytes": 15631,
+      "sha256": "570373568c85b042d98a2359455ccb135c188e492af108c004817ffe761d8973"
+    },
+    "test-managed-family-supplement.py": {
+      "bytes": 14135,
+      "sha256": "71581b12bf6ab8acbb465390b3017d0c83d402c65f867b8ead8f0d1aca5ad3af"
+    }
+  },
+  "source_bindings": {
+    "src/services.rs": {
+      "bytes": 35697,
+      "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5"
+    },
+    "src/services/native.rs": {
+      "bytes": 12275,
+      "sha256": "e3bb4d24f66aff177bfa201ea10ba3a22062576bbf5dd04ccf2c600af0f2e09b"
+    },
+    "src/policy.rs": {
+      "bytes": 100094,
+      "sha256": "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57"
+    },
+    "src/advanced.rs": {
+      "bytes": 181611,
+      "sha256": "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7"
+    },
+    "src/runtime.rs": {
+      "bytes": 106695,
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904"
+    },
+    "src/server.rs": {
+      "bytes": 55257,
+      "sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d"
+    },
+    "src/extensions.rs": {
+      "bytes": 29019,
+      "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292"
+    },
+    "src/services/recovery.rs": {
+      "bytes": 11167,
+      "sha256": "45e76e01dc6fd3fb4ebdd2508d50da57a7028822789590583ba68dacaaabbfe5"
+    },
+    "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis": {
+      "bytes": 27406,
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e"
+    },
+    "appliance/validation/services-topology-check.py": {
+      "bytes": 67464,
+      "sha256": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd"
+    },
+    "appliance/validation/origin-boot-check.py": {
+      "bytes": 28254,
+      "sha256": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+    }
+  },
+  "hook": "External in-memory copy of exact frozen services-topology-check.py, immediately before core_qualified=true; original __file__, helpers and all54 static check ASTs retained",
+  "inert_controls": {
+    "command": [
+      "python3",
+      "/tmp/aegis-managed-family-supplement/test-managed-family-supplement.py"
+    ],
+    "exit_code": 0,
+    "registered_methods": 18,
+    "log": {
+      "path": "inert-controls.log",
+      "bytes": 2835,
+      "sha256": "50bbbd99974cf5527b9afb027f8dcc0f7307c7bddadebfe142de3d44db3b5a04"
+    },
+    "scope": "Pure parser, role/PID, argv/header binding, explicit rollback and ambiguous accepted-response cleanup refusal; no engine/guest/network"
+  },
+  "wrapper_guards": [
+    "Plan-only default; explicit --execute required",
+    "Completed unchanged release source gate, complete frozen source inventory, exact image11 composition/root inventory/controller/S40/dnsmasq digests",
+    "Exact explicit 4096MiB engineering core argv; unknown/abbreviated/duplicate flags refused",
+    "Fresh external binding evidence and unchanged original assertion ASTs"
+  ],
+  "native_stages": [
+    "retained disabled IPv6/relay rows",
+    "both server families enabled",
+    "DHCPv4 disabled while IPv6 remains enabled",
+    "IPv6/RA disabled while DHCPv4 remains enabled",
+    "DHCPv6 without RA",
+    "RA-only with UDP547 absent",
+    "retained families reenabled",
+    "unconfirmed IPv6 withdrawal",
+    "explicit owned applied rollback restores IPv6",
+    "guarded original public configuration restoration"
+  ],
+  "bounds": {
+    "body_seconds": 1500,
+    "cleanup_seconds": 1000,
+    "receipt_bytes": 196608,
+    "console_command_characters": 760,
+    "actual_largest_command_characters": 403,
+    "existing_console_payload_bytes": 1536
+  },
+  "pending_requirements": [
+    "Fresh source run3 complete PASS",
+    "Matching image11 build/readback",
+    "Final independent helper/wrapper review",
+    "One authorized resource-cleared core guest invocation"
+  ],
+  "scope_limits": [
+    "This receipt is not actual S40/native qualification",
+    "No DHCPv4/DHCPv6/RA wire exchange is attributed to this supplement",
+    "No no-interruption guarantee across shared S40 restart",
+    "No installed cold boot or fault-injected supervisor recovery claim",
+    "No private bank or generated daemon config edits; all configuration changes use authenticated supported APIs"
+  ],
+  "preparation_note": "The first evidence assembly referenced a nonexistent src/recovery.rs path and stopped before creating this receipt; corrected locator src/services/recovery.rs. No source/test/native failure inferred."
+}

@@ -1,0 +1,115 @@
+{
+  "result": "PASS",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "controller_bytes": 9053272,
+  "frozen_manifest_sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c",
+  "source_run": "/tmp/aegis-source-candidate9-run3",
+  "runner_sha256": "bf9feacd49a48de73de5fe9f09adc568669b928a16ca2ff3c87ef25283f9926d",
+  "node": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "version": "v24.22.3"
+  },
+  "suites": [
+    {
+      "name": "core-m05-dom",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/core-m05-dom.cjs"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 2.911,
+      "path": "core-m05-dom/dom-results.json",
+      "sha256": "5b8b5525e1e591f32e449de0ea9c82cb684eb6b11301bf613e2e5d922ae91b5f",
+      "passed": 24,
+      "failed": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "console-m04-dom",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/console-m04-dom.cjs"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.212,
+      "path": "console-m04-dom/dom-results.json",
+      "sha256": "f74f37e0b3df6ed5e7666d7a843237b790755bf80a382dd5b479678988ce788d",
+      "passed": 53,
+      "failed": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "security-m06-dom",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/security-m06-dom.cjs"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.312,
+      "path": "security-m06-dom/results.json",
+      "sha256": "cb0642b0f64fe3d0256733a2dcb95164036d3737184f7bdc601de3ada158f11c",
+      "passed": 35,
+      "failed": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "browser-smoke-dom",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/browser-smoke-dom.cjs"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 5.632,
+      "path": "browser-smoke-dom/dom-results.json",
+      "sha256": "729919ced8bd8a76d9c8191120c14fa5e6e166332d169aedfe7bdd8fca757750",
+      "passed": 106,
+      "failed": 0,
+      "result": "PASS"
+    }
+  ],
+  "logs": [
+    {
+      "path": "core-m05-dom.log",
+      "bytes": 145,
+      "sha256": "0fb69d86e5ec35175b4354dba3726360c75a067a1b79015d21542f8192716bda",
+      "exit_code": 0
+    },
+    {
+      "path": "console-m04-dom.log",
+      "bytes": 148,
+      "sha256": "ff45492b6e068491089b99424a27251c5a3c08ee81c64e76088b58311f8a5536",
+      "exit_code": 0
+    },
+    {
+      "path": "security-m06-dom.log",
+      "bytes": 136,
+      "sha256": "996e66dd6bb5f9a7a7e8207082b24236420b6c042d53e9b5ebf6543e7c65b776",
+      "exit_code": 0
+    },
+    {
+      "path": "browser-smoke-dom.log",
+      "bytes": 1459,
+      "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b",
+      "exit_code": 0
+    }
+  ],
+  "scope": "Exact embedded application, real local controller lab API and isolated worker.",
+  "limitations": [
+    "No rendered pixels or responsive geometry",
+    "No real-browser CSP or native file-picker validation",
+    "Native dialog methods are shimmed",
+    "Provider protocol fixtures do not measure model quality",
+    "Native packet enforcement and installed persistence are separate gates"
+  ],
+  "all_frozen_inputs_unchanged": true,
+  "passed": 218,
+  "failed": 0,
+  "passed_suites": 4,
+  "failed_suites": 0,
+  "incomplete_suites": []
+}

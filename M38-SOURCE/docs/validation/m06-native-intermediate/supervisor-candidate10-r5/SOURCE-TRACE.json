@@ -1,0 +1,52 @@
+{
+  "scope": "Read-only source trace after authenticated failed native result; no new program, guest or mutation executed",
+  "sources": [
+    {
+      "source_path": "src/utm.rs",
+      "snapshot": "src__utm.rs",
+      "sha256": "fcc5209c8b7c25ca739ffed2b19e677cffe3cd83b46c7623f7ea97eaf03bf708"
+    },
+    {
+      "source_path": "src/extensions.rs",
+      "snapshot": "src__extensions.rs",
+      "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+    },
+    {
+      "source_path": "src/runtime.rs",
+      "snapshot": "src__runtime.rs",
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+    },
+    {
+      "source_path": "tests/native_utm.rs",
+      "snapshot": "tests__native_utm.rs",
+      "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+    }
+  ],
+  "observed": {
+    "initial_controller_pid": 600,
+    "current_controller_pid": 600,
+    "initial_supervisor_pid": 573,
+    "current_supervisor_pid": 573,
+    "initial_web_pid": 626,
+    "current_web_pid": 626,
+    "exact_pid_readiness_exit": 0,
+    "state_generation": 4,
+    "policy_revision": 3,
+    "utm_enabled": true,
+    "pending_policy": null,
+    "policy_stage_commit_and_enforcement_timestamp": 1795611939,
+    "policy_confirm_commit_timestamp": 1795611939,
+    "first_proxy_error": "tcp connect error: Connection refused (os error111)",
+    "squid_endpoint": "192.168.0.240:41359",
+    "squid_reconfiguration_close_and_reopen_second": "2026-11-25T13:05:39Z"
+  },
+  "code_path": [
+    "utm::apply waits initial socket endpoint readiness.",
+    "extensions::transition calls sync_actions(...,reload=true) immediately after apply when UTM is enabled.",
+    "sync_actions unconditionally rewrites containment files and sends owned SIGHUP, then returns without observing reload completion or listener readiness.",
+    "Runtime policy_stage commits after transition returns; ConfirmPolicy itself commits with network=false and does not initiate this reload.",
+    "The unchanged native fixture calls initial fetch immediately after protected confirmation; that fetch is the failure now observed."
+  ],
+  "inference": "The source and same-second close/reopen observations establish an asynchronous post-activation listener-readiness boundary. No controller replacement or configured RPC timeout is evidenced. Exact subsecond scheduling and the original run1 reset cause remain unproven.",
+  "proposal": "Idempotent acknowledged-ACL synchronization plus exact-owned post-reload listener readiness; keep first-fetch assertion unchanged."
+}

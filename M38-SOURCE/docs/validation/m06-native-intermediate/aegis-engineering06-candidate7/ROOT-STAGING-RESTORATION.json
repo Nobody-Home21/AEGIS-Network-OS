@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "lossless-engineering-staging-compression",
+  "original_root": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate7/root",
+  "ordinary_files": 3780,
+  "ordinary_file_bytes": 193684205,
+  "archive": {
+    "path": "root-staging.cpio.gz",
+    "bytes": 72747079,
+    "sha256": "3fb9d9518b6a020075ea67ade33c15be3b55bab8b2735eb595bb292bfc04a7e4"
+  },
+  "original_full_archive_hash_matched": true,
+  "restored_full_archive_hash_matched": true,
+  "device_nodes_created_on_host": false,
+  "host_owners_changed": false,
+  "restore_script": "appliance/validation/restore-engineering-staging.py",
+  "restore_script_sha256": "bb68a7140f23cf46ec1e9b7478812fecc18f8f884c4d9987804fc8df3edaa7dd",
+  "serializer_sha256": "6559758f0c78c77e6e647be5090829df86c0207baf70e494d8cafef829a57fc6",
+  "immutable_receipt_sha256": "42a4802fe35731bbad8e20ed2359eeaabb84e971ea371e718a42a333496080bb",
+  "unique_iso_and_boot_payloads_preserved": true,
+  "stage_directory_removed_after_verification": true
+}

@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-11-25T10:25:52.846609+00:00",
+  "scope": "Host file, archive, read-only stub and owned child-process checks; no host networking or appliance changes",
+  "runner_sha256": "754fe7b5a75dd0523f018f1d2cb04547fb217abf6a4c12fa77875bc1def9f899",
+  "frozen_input_manifest": {
+    "path": "/tmp/aegis-source-candidate9-run3/frozen-inputs.json",
+    "sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c"
+  },
+  "modules": [
+    {
+      "module": "appliance/validation/test-network-announcements.py",
+      "module_sha256": "502672f697e4186d256ad08c7e34de169ff4692bee70cf0232169cbd86f8cb73",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-network-announcements.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 1.53,
+      "log": {
+        "path": "test-network-announcements.log",
+        "bytes": 2559,
+        "sha256": "72f8a68021df649f105af76a51e41ba037e7ebd73fdc8d600f9c35ac1b2ffbd7"
+      },
+      "registered_methods": 15,
+      "passed_methods": 15,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-arp-observations.py",
+      "module_sha256": "ee34adacfb5d2bd8612ba467050d5c252b467fddca051f79bab0518014499c4d",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-arp-observations.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.064,
+      "log": {
+        "path": "test-arp-observations.log",
+        "bytes": 538,
+        "sha256": "87e799bc3e4b53dbed8ed9e099997285c86e3cd74912a0581e7a7a15216523d7"
+      },
+      "registered_methods": 3,
+      "passed_methods": 3,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-services-resolver.py",
+      "module_sha256": "5e38dacedb599e89efc6c16a673144ced98afe784149823eb636855917d15408",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-services-resolver.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.214,
+      "log": {
+        "path": "test-services-resolver.log",
+        "bytes": 1268,
+        "sha256": "8a143a1f305112c126f5b00637a8ad75a54f3afd7e3b589724cfda310d8afc30"
+      },
+      "registered_methods": 7,
+      "passed_methods": 7,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-services-readiness.py",
+      "module_sha256": "bdcd1daf7c0cbdea5b3982ea30ca70008a7fd03bbd0284e1b25cb22f26b523da",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-services-readiness.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.114,
+      "log": {
+        "path": "test-services-readiness.log",
+        "bytes": 744,
+        "sha256": "1dbb754badfbb590daea535b35a80eda2f29316549e862e62f6bd4554779f552"
+      },
+      "registered_methods": 4,
+      "passed_methods": 4,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-services-ipv6-probe.py",
+      "module_sha256": "86aaec803716f952396189e0e4b244a335c89f388f11383c4991d7f4711231d2",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-services-ipv6-probe.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.114,
+      "log": {
+        "path": "test-services-ipv6-probe.log",
+        "bytes": 452,
+        "sha256": "a237eabfd679af61711aa312feb3c4f7af01bdd2d24917ed49593d5b5be237ae"
+      },
+      "registered_methods": 2,
+      "passed_methods": 2,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-core-image.py",
+      "module_sha256": "f645246db2eb6ce95567b5e7395b1b840b69d2055e3352bfcba33ced7125ca4d",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-core-image.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.064,
+      "log": {
+        "path": "test-core-image.log",
+        "bytes": 1551,
+        "sha256": "eedf545e86dd1395a7f2eac34a850ed3bc4877e463eca401fc70939dd632a40e"
+      },
+      "registered_methods": 10,
+      "passed_methods": 10,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-detection-stats.py",
+      "module_sha256": "9b890997b23a3895fb2acb48ec56a331a65e6610533dd937ed7224bc8e4e231f",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-detection-stats.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.064,
+      "log": {
+        "path": "test-detection-stats.log",
+        "bytes": 615,
+        "sha256": "a10c839464e7e8eefa700adc23e416169f4851e8ec1a9ac4a153b2f037256537"
+      },
+      "registered_methods": 3,
+      "passed_methods": 3,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-diagnostic-console.py",
+      "module_sha256": "aca4253effc686b4cc47bb44e75618f2ae06360dc72c681b663b6f1c731c9fa1",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-diagnostic-console.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.114,
+      "log": {
+        "path": "test-diagnostic-console.log",
+        "bytes": 559,
+        "sha256": "81a14839f6dfd51559b91859fa44cacb50b2cf02c09536654d236cc7c2b3bbde"
+      },
+      "registered_methods": 3,
+      "passed_methods": 3,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-installer-credentials.py",
+      "module_sha256": "6897051189e04e66b9c8af160798f6807870157497fd0682e34ece4c5a309250",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-installer-credentials.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.115,
+      "log": {
+        "path": "test-installer-credentials.log",
+        "bytes": 1075,
+        "sha256": "e76a42e1e40728a6deedd9212cac47437c45861a96eb296e303535f11d6c8114"
+      },
+      "registered_methods": 7,
+      "passed_methods": 7,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-installer-ssh.py",
+      "module_sha256": "681f59c64c7f792fecf5e5a53a727163f67f838744dce2b99d7999427f908354",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-installer-ssh.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.064,
+      "log": {
+        "path": "test-installer-ssh.log",
+        "bytes": 712,
+        "sha256": "f928a55167fef059c82b31fedcf9b2f7e2d85f65ad1cbbaa0495e738b99340c4"
+      },
+      "registered_methods": 4,
+      "passed_methods": 4,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-update-lifecycle.py",
+      "module_sha256": "f027e2a05fb11af96f0ae6619fb201253ea06b7b0e72cf7260caff419fa1c6ff",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-update-lifecycle.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.119,
+      "log": {
+        "path": "test-update-lifecycle.log",
+        "bytes": 900,
+        "sha256": "12d440942f462c8d750f145fec7028b4b8b0823b9896e540fd1387872896686f"
+      },
+      "registered_methods": 5,
+      "passed_methods": 5,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-core-services-stop.py",
+      "module_sha256": "e733e98da5648917913cfc0144d2e3e4a0e9aa7f1781264132d30d69944cd7fb",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-core-services-stop.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 3.593,
+      "log": {
+        "path": "test-core-services-stop.log",
+        "bytes": 1762,
+        "sha256": "ff1c4023c5a9d3ce7d84a574a51fc3ed37631c20643e7dfcb1656723abe3aa44"
+      },
+      "registered_methods": 11,
+      "passed_methods": 11,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-pack-update.py",
+      "module_sha256": "3fab83989fccfc22ab947006855109715f9ec04a326fe5c26f4b76ed00b25b3f",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-pack-update.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 5.246,
+      "log": {
+        "path": "test-pack-update.log",
+        "bytes": 2277,
+        "sha256": "2b0f1e426070cae4e4daeae2563e3952f609c847f5cc2a79c61168f5dc633f34"
+      },
+      "registered_methods": 13,
+      "passed_methods": 13,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-milestone-image.py",
+      "module_sha256": "20d8aad994c117bcf1f59a5b24d20f6789849a217a5ad45870824f7b557f472e",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-milestone-image.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.065,
+      "log": {
+        "path": "test-milestone-image.log",
+        "bytes": 1556,
+        "sha256": "232ae3a3c867547f1a61635ff12a9406e51c0b4ced8e97bfa3d2f0757795af0d"
+      },
+      "registered_methods": 10,
+      "passed_methods": 10,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-native-squid-override.py",
+      "module_sha256": "693d1d912eb852e459852d78f1e10c75ab6af9df801a3f1882d911e0a1d496b3",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-native-squid-override.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.114,
+      "log": {
+        "path": "test-native-squid-override.log",
+        "bytes": 410,
+        "sha256": "2f3c92cf904f7c36569964bc60cf3e68ef5783a8bd745e2ec60b585f94639e3d"
+      },
+      "registered_methods": 2,
+      "passed_methods": 2,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-squid-support.py",
+      "module_sha256": "19a2c9567ca82da7f197c18b1d372ec410210bf25bf9492e17e1952416c65528",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-squid-support.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.065,
+      "log": {
+        "path": "test-squid-support.log",
+        "bytes": 1048,
+        "sha256": "9196e330b17e4f07b88d6c518f7e3200ec6d4300fac7a2e17883099ebbeb91b9"
+      },
+      "registered_methods": 7,
+      "passed_methods": 7,
+      "result": "PASS"
+    },
+    {
+      "module": "scripts/test-qualify-source.py",
+      "module_sha256": "1dece4e3fb1eeb3b7030b9c4a4a2d0dcbb98413751820bbaf1cbfccef9893d7a",
+      "kind": "registered unittest methods",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/test-qualify-source.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.064,
+      "log": {
+        "path": "test-qualify-source.log",
+        "bytes": 1276,
+        "sha256": "aae994e906e33811ce6b53f046117db795f588d73499c0bed2727446c5d0898e"
+      },
+      "registered_methods": 7,
+      "passed_methods": 7,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-services-namespace.py",
+      "module_sha256": "4a9e89e7272a2f8fb944bbbbeb1a5c71bfce9f8756e12e891f1215000fd828e5",
+      "kind": "read-only shell guard cases",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-services-namespace.py",
+        "--output",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-python-candidate9-run3/namespace-guards.json"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 2.894,
+      "log": {
+        "path": "namespace-guards.log",
+        "bytes": 391,
+        "sha256": "9cde77f3f1d30e9fe4718a66849da7927ddcfd46ef36a424fd5581e3db1022f5"
+      },
+      "guard_cases": 219,
+      "result": "PASS"
+    },
+    {
+      "module": "appliance/validation/test-squashfs-ownership.py",
+      "module_sha256": "8908a67b15d64c9e677779c10c16b725f6487b604192b90bfa136d8b1dbdbbc5",
+      "kind": "actual native SquashFS metadata checks",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "appliance/validation/test-squashfs-ownership.py",
+        "--tool-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+        "--output",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-python-candidate9-run3/squashfs-ownership"
+      ],
+      "exit_code": 0,
+      "error": null,
+      "seconds": 0.115,
+      "log": {
+        "path": "squashfs-ownership.log",
+        "bytes": 32,
+        "sha256": "f88b8a00e9381fac26068cf6deb0edfec22b9533ca2fa1c386019b47cbc3bd9e"
+      },
+      "native_metadata_checks": 4,
+      "result": "PASS"
+    }
+  ],
+  "excluded": [
+    {
+      "module": "appliance/validation/test-core-m06-namespace.py",
+      "reason": "Executed once through its registered test-services-namespace.py entry point"
+    },
+    {
+      "module": "appliance/validation/test-bootstrap-tls.py",
+      "reason": "Requires a host TCP listener and both historical profile inputs; final real guest HTTPS/installer gates cover current image TLS separately"
+    }
+  ],
+  "result": "PASS",
+  "changed_inputs": [],
+  "all_inputs_unchanged": true,
+  "unit_methods_passed": 113,
+  "shell_guard_cases_passed": 219,
+  "native_metadata_checks_passed": 4,
+  "finished_at": "2026-11-25T10:26:07.668176+00:00"
+}

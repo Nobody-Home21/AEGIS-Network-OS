@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "action": "Applied independently reviewed legacy service state and configured/SSH display correction at completed scoped-run boundary",
+  "patch_sha256": "976a6d05ddad9809fb13ed98b2bbb1e7e97d4c6546e64dcd15a12c75e4f527f9",
+  "files": [
+    {
+      "path": "web/app.js",
+      "before_sha256": "1510b41c37a1b430e8d46c8bfc98a5e1ecdda29424fb6697fc2ed0ef765e4e08",
+      "after_sha256": "fe796f35bf09e1a6affa4d7f275f3440789f378b474f66d4d8addbefc5a3173d"
+    },
+    {
+      "path": "web/security-ui.js",
+      "before_sha256": "3e9a3943fe7418f76658b995d9e14e0f311cdb2d7bd1f24cb91f702fa2e55a02",
+      "after_sha256": "114704a97725ed3f512785d37e01e79d41ee05d2f2fcc08e1762f937e82348be"
+    },
+    {
+      "path": "tests/core-m05-dom.cjs",
+      "before_sha256": "73bcace24fb464120a2620ff7469c8b98f5082a1fddea365f77323dc608031de",
+      "after_sha256": "a26e5ecbf632eac91fac9cb911120b5ee9f696dc3e87d8379b58e1686add6b11"
+    }
+  ],
+  "javascript_syntax": "PASS",
+  "dom_expected_counts": {
+    "browser_smoke": 106,
+    "console": 53,
+    "core": 43,
+    "security": 54,
+    "total": 256
+  },
+  "dom_executed": false,
+  "runner_sha256": "e84521957b8f5ee0fc26cc1c74cba60cfebfa7deb5c8a1cb803aa9e712a7df36",
+  "application_note": "Source diff applied successfully first; an exact-string runner count assertion then stopped on the runner filename token. Runner inspected and only the observed count changed; source diff was not re-applied."
+}

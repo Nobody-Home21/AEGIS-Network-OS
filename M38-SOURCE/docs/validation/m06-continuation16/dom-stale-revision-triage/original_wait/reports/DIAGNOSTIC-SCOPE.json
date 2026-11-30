@@ -1,0 +1,13 @@
+{
+  "diagnostic_only": true,
+  "mode": "original_wait",
+  "product_modified": false,
+  "frozen_test_modified": false,
+  "source_path": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/browser-smoke-dom.cjs",
+  "source_sha256": "deeae0455da81d4faa4a82b3a804281478596be4f72d27b70cfb94cc5ed4dbf3",
+  "executed_test_source_sha256": "deeae0455da81d4faa4a82b3a804281478596be4f72d27b70cfb94cc5ed4dbf3",
+  "original_wait": "  assert((await api('/detection')).active_id===firstRules.candidate_id,'Rollback restores the exact earlier managed ruleset');\n  await waitFor(()=>text().includes('Signature')||!document.querySelector('[data-action=\"rule-activate\"]'),'Detection refresh settles');",
+  "barrier_replacement": null,
+  "explicit_latency": "250 ms on UI detection status reads after rollback response; test API reads remain direct",
+  "qualifies_original_frozen_test": false
+}

@@ -1,0 +1,8380 @@
+[
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 852,
+    "path": "/audit.sh"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 852,
+    "path": "/dhcp.sh"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 852,
+    "path": "/ha.sh"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3981,
+    "path": "/kea/etc/adduser.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/apparmor.d"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1158,
+    "path": "/kea/etc/apparmor.d/usr.sbin.kea-dhcp4"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1149,
+    "path": "/kea/etc/apparmor.d/usr.sbin.kea-dhcp6"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 865,
+    "path": "/kea/etc/apparmor.d/usr.sbin.kea-lfc"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/apt"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/apt/apt.conf.d"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 182,
+    "path": "/kea/etc/apt/apt.conf.d/70debconf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2967,
+    "path": "/kea/etc/debconf.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/default"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1117,
+    "path": "/kea/etc/default/useradd"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1706,
+    "path": "/kea/etc/deluser.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/gss"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/gss/mech.d"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/init.d"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 4455,
+    "path": "/kea/etc/init.d/kea-dhcp4-server"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 4439,
+    "path": "/kea/etc/init.d/kea-dhcp6-server"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/kea"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22473,
+    "path": "/kea/etc/kea/kea-dhcp4.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 19984,
+    "path": "/kea/etc/kea/kea-dhcp6.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/ld.so.conf.d"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 100,
+    "path": "/kea/etc/ld.so.conf.d/x86_64-linux-gnu.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 191,
+    "path": "/kea/etc/libaudit.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5939,
+    "path": "/kea/etc/login.defs"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/mysql"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/mysql/conf.d"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 8,
+    "path": "/kea/etc/mysql/conf.d/mysql.cnf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 55,
+    "path": "/kea/etc/mysql/conf.d/mysqldump.cnf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1126,
+    "path": "/kea/etc/mysql/mariadb.cnf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/mysql/mariadb.conf.d"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 839,
+    "path": "/kea/etc/mysql/my.cnf.fallback"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/pam.d"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 384,
+    "path": "/kea/etc/pam.d/chfn"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 92,
+    "path": "/kea/etc/pam.d/chpasswd"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 581,
+    "path": "/kea/etc/pam.d/chsh"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 92,
+    "path": "/kea/etc/pam.d/newusers"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 92,
+    "path": "/kea/etc/pam.d/passwd"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/rc0.d"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/rc1.d"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/rc2.d"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/rc3.d"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/rc4.d"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/rc5.d"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/rc6.d"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/rcS.d"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/security"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4671,
+    "path": "/kea/etc/security/access.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2234,
+    "path": "/kea/etc/security/faillock.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3635,
+    "path": "/kea/etc/security/group.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2752,
+    "path": "/kea/etc/security/limits.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/security/limits.d"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1637,
+    "path": "/kea/etc/security/namespace.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/security/namespace.d"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 1971,
+    "path": "/kea/etc/security/namespace.init"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2971,
+    "path": "/kea/etc/security/pam_env.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 512,
+    "path": "/kea/etc/security/pwhistory.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 418,
+    "path": "/kea/etc/security/sepermit.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2179,
+    "path": "/kea/etc/security/time.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/selinux"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2065,
+    "path": "/kea/etc/selinux/semanage.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/systemd"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/systemd/system"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/etc/systemd/user"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 681,
+    "path": "/kea/etc/xattr.conf"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/lib",
+    "target": "usr/lib"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/bin"
+  },
+  {
+    "mode": "-rwxr-sr-x",
+    "bytes": 113848,
+    "path": "/kea/usr/bin/chage"
+  },
+  {
+    "mode": "-rwsr-xr-x",
+    "bytes": 70888,
+    "path": "/kea/usr/bin/chfn"
+  },
+  {
+    "mode": "-rwsr-xr-x",
+    "bytes": 52936,
+    "path": "/kea/usr/bin/chsh"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 24358,
+    "path": "/kea/usr/bin/deb-systemd-helper"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 7135,
+    "path": "/kea/usr/bin/deb-systemd-invoke"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 2870,
+    "path": "/kea/usr/bin/debconf"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 11846,
+    "path": "/kea/usr/bin/debconf-apt-progress"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 623,
+    "path": "/kea/usr/bin/debconf-communicate"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 1718,
+    "path": "/kea/usr/bin/debconf-copydb"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 668,
+    "path": "/kea/usr/bin/debconf-escape"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 3216,
+    "path": "/kea/usr/bin/debconf-set-selections"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 1825,
+    "path": "/kea/usr/bin/debconf-show"
+  },
+  {
+    "mode": "-rwxr-sr-x",
+    "bytes": 31256,
+    "path": "/kea/usr/bin/expiry"
+  },
+  {
+    "mode": "-rwsr-xr-x",
+    "bytes": 88568,
+    "path": "/kea/usr/bin/gpasswd"
+  },
+  {
+    "mode": "-rwsr-xr-x",
+    "bytes": 118168,
+    "path": "/kea/usr/bin/passwd"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/sasl2"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/systemd"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/systemd/system"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 560,
+    "path": "/kea/usr/lib/systemd/system/kea-dhcp4-server.service"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 548,
+    "path": "/kea/usr/lib/systemd/system/kea-dhcp6-server.service"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 331,
+    "path": "/kea/usr/lib/systemd/system/pam_namespace.service"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/tmpfiles.d"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 112,
+    "path": "/kea/usr/lib/tmpfiles.d/libselinux1.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 239,
+    "path": "/kea/usr/lib/tmpfiles.d/passwd.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/engines-3"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22832,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/engines-3/afalg.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 51936,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26688,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/engines-3/padlock.so"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26760,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ANSI_X3.110.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ARMSCII-8.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ASMO_449.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 92296,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/BIG5.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 239752,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/BIG5HKSCS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/BRF.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP10007.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1125.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1250.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1251.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1252.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1253.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1254.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1255.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1256.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1257.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP1258.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP737.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP770.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP771.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP772.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP773.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP774.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP775.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 100488,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CP932.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CSN_369103.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/CWI.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/DEC-MCS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-AT-DE-A.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-AT-DE.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-CA-FR.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-DK-NO-A.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-DK-NO.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES-A.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES-S.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FI-SE-A.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FI-SE.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FR.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-IS-FRISS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-IT.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-PT.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-UK.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EBCDIC-US.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ECMA-CYRILLIC.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EUC-CN.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EUC-JISX0213.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 92296,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EUC-JP-MS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EUC-JP.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EUC-KR.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/EUC-TW.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 182408,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GB18030.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 59528,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GBBIG5.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GBGBK.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 120968,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GBK.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GEORGIAN-ACADEMY.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GEORGIAN-PS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GOST_19768-74.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GREEK-CCITT.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GREEK7-OLD.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/GREEK7.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/HP-GREEK8.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/HP-ROMAN8.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/HP-ROMAN9.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/HP-THAI8.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/HP-TURKISH8.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM037.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM038.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1004.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1008.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14472,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1008_420.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1025.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1026.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1046.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1047.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1097.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1112.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1122.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1123.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1124.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1129.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1130.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1132.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1133.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1137.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1140.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1141.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1142.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1143.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1144.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1145.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1146.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1147.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1148.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1149.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1153.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1154.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1155.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1156.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1157.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1158.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1160.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1161.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1162.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1163.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1164.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1166.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1167.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM12712.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 157832,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1364.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 133256,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1371.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 178312,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1388.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 235656,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1390.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 235656,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM1399.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM16804.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM256.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM273.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM274.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM275.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM277.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM278.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM280.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM281.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM284.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM285.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM290.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM297.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM420.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM423.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM424.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM437.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM4517.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM4899.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM4909.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM4971.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM500.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM5347.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM803.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM850.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM851.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM852.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM855.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM856.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM857.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM858.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM860.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM861.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM862.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM863.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM864.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM865.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM866.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM866NAV.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM868.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM869.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM870.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM871.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM874.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM875.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM880.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM891.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM901.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM902.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM903.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM9030.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM904.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM905.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM9066.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM918.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM921.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM922.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 100488,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM930.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 75912,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM932.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 120968,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM933.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 88200,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM935.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 116872,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM937.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 100488,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM939.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 75912,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM943.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IBM9448.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/IEC_P27-1.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/INIS-8.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/INIS-CYRILLIC.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/INIS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISIRI-3342.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 55432,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO-2022-CN-EXT.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 39048,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO-2022-CN.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 34952,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO-2022-JP-3.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 59528,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO-2022-JP.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO-2022-KR.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO-IR-197.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO-IR-209.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 39048,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO646.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-1.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-10.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-11.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-13.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-14.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-15.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-16.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-2.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-3.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-4.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-5.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-6.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-7.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-8.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-9.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO8859-9E.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO_10367-BOX.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO_11548-1.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO_2033.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO_5427-EXT.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO_5427.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO_5428.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26760,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO_6937-2.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26760,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/ISO_6937.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/JOHAB.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/KOI-8.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/KOI8-R.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/KOI8-RU.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/KOI8-T.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/KOI8-U.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/LATIN-GREEK-1.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/LATIN-GREEK.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/MAC-CENTRALEUROPE.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/MAC-IS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/MAC-SAMI.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/MAC-UK.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/MACINTOSH.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/MIK.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/NATS-DANO.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/NATS-SEFI.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/PT154.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/RK1048.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/SAMI-WS2.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/SHIFT_JISX0213.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 100488,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/SJIS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26760,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/T.61.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/TCVN5712-1.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/TIS-620.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/TSCII.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 75912,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/UHC.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/UNICODE.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/UTF-16.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/UTF-32.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26760,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/UTF-7.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/VISCII.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3916,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/gconv-modules"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 27028,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.d"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 53974,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.d/gconv-modules-extra.conf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 473080,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/libCNS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 71672,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/libGB.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 63480,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/libISOIR165.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 108536,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/libJIS.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 129016,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/libJISX0213.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 51192,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/gconv/libKSC.so"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 59720,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_bootp.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 190840,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_flex_option.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 843856,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_ha.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 326392,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_lease_cmds.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1135304,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_mysql_cb.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 395784,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_perfmon.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1178632,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_pgsql_cb.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 198920,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_run_script.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 141784,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_stat_cmds.so"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/krb5"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/krb5/plugins"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/krb5/plugins/libkrb5"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/krb5/plugins/preauth"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 85592,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/krb5/plugins/preauth/spake.so"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 225672,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14552,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libBrokenLocale.so.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libacl.so.1",
+    "target": "libacl.so.1.1.2302"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 38832,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libacl.so.1.1.2302"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14408,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libanl.so.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libattr.so.1",
+    "target": "libattr.so.1.1.2502"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26544,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libattr.so.1.1.2502"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libaudit.so.1",
+    "target": "libaudit.so.1.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 174008,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libaudit.so.1.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libbsd.so.0",
+    "target": "libbsd.so.0.12.2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 84904,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.2"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libbz2.so.1",
+    "target": "libbz2.so.1.0.4"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+    "target": "libbz2.so.1.0.4"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 74688,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 1995216,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libc.so.6"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 53904,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libc_malloc_debug.so.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libcap-ng.so.0",
+    "target": "libcap-ng.so.0.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 30632,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libcap-ng.so.0.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libcap.so.2",
+    "target": "libcap.so.2.75"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 47288,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libcap.so.2.75"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libcom_err.so.2",
+    "target": "libcom_err.so.2.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18344,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libcom_err.so.2.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libcrypt.so.1",
+    "target": "libcrypt.so.1.1.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 206776,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6525504,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libcrypto.so.3"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1864304,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libdb-5.3.so"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libdebconfclient.so.0",
+    "target": "libdebconfclient.so.0.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14448,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libdebconfclient.so.0.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14408,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libdl.so.2"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libdrop_ambient.so.0",
+    "target": "libdrop_ambient.so.0.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14256,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libdrop_ambient.so.0.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 182856,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libgcc_s.so.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2",
+    "target": "libgssapi_krb5.so.2.2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 346904,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libk5crypto.so.3",
+    "target": "libk5crypto.so.3.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 187144,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libk5crypto.so.3.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-asiodns.so.49",
+    "target": "libkea-asiodns.so.49.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 314224,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-asiodns.so.49.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-asiolink.so.72",
+    "target": "libkea-asiolink.so.72.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 490864,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-asiolink.so.72.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-cc.so.68",
+    "target": "libkea-cc.so.68.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 420088,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-cc.so.68.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-cfgclient.so.66",
+    "target": "libkea-cfgclient.so.66.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 404352,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-cfgclient.so.66.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-cryptolink.so.50",
+    "target": "libkea-cryptolink.so.50.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 59560,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-cryptolink.so.50.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-d2srv.so.47",
+    "target": "libkea-d2srv.so.47.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 388688,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-d2srv.so.47.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-database.so.62",
+    "target": "libkea-database.so.62.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 219640,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-database.so.62.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-dhcp++.so.92",
+    "target": "libkea-dhcp++.so.92.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1698568,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-dhcp++.so.92.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-dhcp_ddns.so.57",
+    "target": "libkea-dhcp_ddns.so.57.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 371424,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-dhcp_ddns.so.57.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-dhcpsrv.so.111",
+    "target": "libkea-dhcpsrv.so.111.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4592928,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-dhcpsrv.so.111.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-dns++.so.57",
+    "target": "libkea-dns++.so.57.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 911592,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-dns++.so.57.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-eval.so.69",
+    "target": "libkea-eval.so.69.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 416712,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-eval.so.69.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-exceptions.so.33",
+    "target": "libkea-exceptions.so.33.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22688,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-exceptions.so.33.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-hooks.so.100",
+    "target": "libkea-hooks.so.100.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 224008,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-hooks.so.100.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-http.so.72",
+    "target": "libkea-http.so.72.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1256752,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-http.so.72.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-log.so.61",
+    "target": "libkea-log.so.61.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 219736,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-log.so.61.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-mysql.so.71",
+    "target": "libkea-mysql.so.71.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 182456,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-mysql.so.71.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-pgsql.so.71",
+    "target": "libkea-pgsql.so.71.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 248024,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-pgsql.so.71.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-process.so.74",
+    "target": "libkea-process.so.74.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 350968,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-process.so.74.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-stats.so.41",
+    "target": "libkea-stats.so.41.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 166056,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-stats.so.41.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-tcp.so.19",
+    "target": "libkea-tcp.so.19.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 519136,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-tcp.so.19.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-util-io.so.0",
+    "target": "libkea-util-io.so.0.0.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14256,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-util-io.so.0.0.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-util.so.86",
+    "target": "libkea-util.so.86.0.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 515312,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkea-util.so.86.0.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkeyutils.so.1",
+    "target": "libkeyutils.so.1.10"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22448,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkeyutils.so.1.10"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkrb5.so.3",
+    "target": "libkrb5.so.3.3"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 883984,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkrb5.so.3.3"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkrb5support.so.0",
+    "target": "libkrb5support.so.0.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 52208,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libkrb5support.so.0.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/liblber.so.2",
+    "target": "liblber.so.2.0.200"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 63824,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/liblber.so.2.0.200"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libldap.so.2",
+    "target": "libldap.so.2.0.200"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 400912,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libldap.so.2.0.200"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/liblog4cplus-2.0.so.3",
+    "target": "liblog4cplus-2.0.so.3.4.7"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 686176,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/liblog4cplus-2.0.so.3.4.7"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 977112,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libm.so.6"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 358736,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmariadb.so.3"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmariadb3"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmariadb3/plugin"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14536,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmariadb3/plugin/caching_sha2_password.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 70888,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmariadb3/plugin/client_ed25519.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14536,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmariadb3/plugin/dialog.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14536,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmariadb3/plugin/mysql_clear_password.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14608,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmariadb3/plugin/parsec.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14536,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmariadb3/plugin/sha256_password.so"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmd.so.0",
+    "target": "libmd.so.0.1.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 59472,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18640,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmemusage.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1018072,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libmvec.so.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 96472,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libnsl.so.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 43664,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libnss_compat.so.2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libnss_dns.so.2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libnss_files.so.2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26840,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libnss_hesiod.so.2"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpam.so.0",
+    "target": "libpam.so.0.85.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 67584,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpam.so.0.85.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpam_misc.so.0",
+    "target": "libpam_misc.so.0.82.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14432,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpam_misc.so.0.82.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpamc.so.0",
+    "target": "libpamc.so.0.82.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18504,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpamc.so.0.82.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14472,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpcprofile.so"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+    "target": "libpcre2-8.so.0.14.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 711216,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpq.so.5",
+    "target": "libpq.so.5.17"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 362832,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpq.so.5.17"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpsx.so.2",
+    "target": "libpsx.so.2.75"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18496,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpsx.so.2.75"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14408,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libpthread.so.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 59840,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libresolv.so.2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14552,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/librt.so.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libsasl2.so.2",
+    "target": "libsasl2.so.2.0.25"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 109232,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libsasl2.so.2.0.25"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 202984,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libselinux.so.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 288768,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libsemanage.so.2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 825456,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libsepol.so.2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1109952,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libssl.so.3"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+    "target": "libstdc++.so.6.0.33"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2497768,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libsystemd.so.0",
+    "target": "libsystemd.so.0.40.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1131784,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libsystemd.so.0.40.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 47840,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libthread_db.so.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14408,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libutil.so.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libz.so.1",
+    "target": "libz.so.1.3.1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 125376,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libz.so.1.3.1"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libzstd.so.1",
+    "target": "libzstd.so.1.5.7"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 825336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/ossl-modules"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 141224,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/sasl2"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/sasl2/libsasldb.so",
+    "target": "libsasldb.so.2.0.25"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/sasl2/libsasldb.so.2",
+    "target": "libsasldb.so.2.0.25"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 30632,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/sasl2/libsasldb.so.2.0.25"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26704,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_access.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_canonicalize_user.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14416,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_debug.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14040,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_deny.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_echo.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18432,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_env.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22608,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_exec.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_faildelay.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22528,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_faillock.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18432,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_filter.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_ftp.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18512,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_group.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14416,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_issue.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14408,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_keyinit.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 34896,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_limits.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_listfile.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_localuser.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_loginuid.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_mail.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_mkhomedir.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18432,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_motd.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 43088,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_namespace.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_nologin.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_permit.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22608,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_pwhistory.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_rhosts.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_rootok.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_securetty.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 26624,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_selinux.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18432,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_sepermit.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_setquota.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_shells.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18432,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_stress.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18432,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_succeed_if.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18512,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_time.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22528,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_timestamp.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_tty_audit.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_umask.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 55376,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_unix.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18432,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_userdb.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_usertype.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_warn.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14336,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_wheel.so"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22528,
+    "path": "/kea/usr/lib/x86_64-linux-gnu/security/pam_xauth.so"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/lib64"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/lib64/ld-linux-x86-64.so.2",
+    "target": "../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/sbin"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/sbin/addgroup",
+    "target": "adduser"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 59426,
+    "path": "/kea/usr/sbin/adduser"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 68016,
+    "path": "/kea/usr/sbin/chgpasswd"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 97368,
+    "path": "/kea/usr/sbin/chpasswd"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/sbin/delgroup",
+    "target": "deluser"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 21209,
+    "path": "/kea/usr/sbin/deluser"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 4563,
+    "path": "/kea/usr/sbin/dpkg-preconfigure"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 4536,
+    "path": "/kea/usr/sbin/dpkg-reconfigure"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 22776,
+    "path": "/kea/usr/sbin/faillock"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 105632,
+    "path": "/kea/usr/sbin/groupadd"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 93176,
+    "path": "/kea/usr/sbin/groupdel"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 105624,
+    "path": "/kea/usr/sbin/groupmod"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 63928,
+    "path": "/kea/usr/sbin/grpck"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 59672,
+    "path": "/kea/usr/sbin/grpconv"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 59672,
+    "path": "/kea/usr/sbin/grpunconv"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 16517,
+    "path": "/kea/usr/sbin/invoke-rc.d"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 1258728,
+    "path": "/kea/usr/sbin/kea-dhcp4"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 1229896,
+    "path": "/kea/usr/sbin/kea-dhcp6"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 174736,
+    "path": "/kea/usr/sbin/kea-lfc"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 14600,
+    "path": "/kea/usr/sbin/mkhomedir_helper"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 109536,
+    "path": "/kea/usr/sbin/newusers"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 467,
+    "path": "/kea/usr/sbin/pam_namespace_helper"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 14584,
+    "path": "/kea/usr/sbin/pam_timestamp_check"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 59784,
+    "path": "/kea/usr/sbin/pwck"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 55560,
+    "path": "/kea/usr/sbin/pwconv"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 22776,
+    "path": "/kea/usr/sbin/pwhistory_helper"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 55576,
+    "path": "/kea/usr/sbin/pwunconv"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 9215,
+    "path": "/kea/usr/sbin/service"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 1983,
+    "path": "/kea/usr/sbin/shadowconfig"
+  },
+  {
+    "mode": "-rwxr-sr-x",
+    "bytes": 43256,
+    "path": "/kea/usr/sbin/unix_chkpwd"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 43256,
+    "path": "/kea/usr/sbin/unix_update"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 39416,
+    "path": "/kea/usr/sbin/update-passwd"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 18147,
+    "path": "/kea/usr/sbin/update-rc.d"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 159640,
+    "path": "/kea/usr/sbin/useradd"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 113728,
+    "path": "/kea/usr/sbin/userdel"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 147192,
+    "path": "/kea/usr/sbin/usermod"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/sbin/vigr",
+    "target": "vipw"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 74520,
+    "path": "/kea/usr/sbin/vipw"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/base-passwd"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 434,
+    "path": "/kea/usr/share/base-passwd/group.master"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 839,
+    "path": "/kea/usr/share/base-passwd/passwd.master"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/bash-completion"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/bash-completion/completions"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 293,
+    "path": "/kea/usr/share/bash-completion/completions/debconf"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/bash-completion/completions/debconf-show",
+    "target": "debconf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/bug"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/bug/init-system-helpers"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 24,
+    "path": "/kea/usr/share/bug/init-system-helpers/control"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/debconf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3716,
+    "path": "/kea/usr/share/debconf/confmodule"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2736,
+    "path": "/kea/usr/share/debconf/confmodule.sh"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 414,
+    "path": "/kea/usr/share/debconf/debconf.conf"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 2011,
+    "path": "/kea/usr/share/debconf/fix_db.pl"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 2515,
+    "path": "/kea/usr/share/debconf/frontend"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/adduser"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2742,
+    "path": "/kea/usr/share/doc/adduser/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6365,
+    "path": "/kea/usr/share/doc/adduser/README.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1577,
+    "path": "/kea/usr/share/doc/adduser/TODO"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9016,
+    "path": "/kea/usr/share/doc/adduser/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14636,
+    "path": "/kea/usr/share/doc/adduser/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/adduser/examples"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 591,
+    "path": "/kea/usr/share/doc/adduser/examples/INSTALL"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5655,
+    "path": "/kea/usr/share/doc/adduser/examples/README"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3981,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.conf"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 26434,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 21865,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf.examples"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2778,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf.examples/bash.bashrc"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2254,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf.examples/profile"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf.examples/skel"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 427,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf.examples/skel/dot.bash_logout"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1290,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf.examples/skel/dot.bash_profile"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 802,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf.examples/skel/dot.bashrc"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf.examples/skel.other"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 771,
+    "path": "/kea/usr/share/doc/adduser/examples/adduser.local.conf.examples/skel.other/index.html"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1706,
+    "path": "/kea/usr/share/doc/adduser/examples/deluser.conf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/base-passwd"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3951,
+    "path": "/kea/usr/share/doc/base-passwd/README"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2499,
+    "path": "/kea/usr/share/doc/base-passwd/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 798,
+    "path": "/kea/usr/share/doc/base-passwd/copyright"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 19984,
+    "path": "/kea/usr/share/doc/base-passwd/users-and-groups.html"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5837,
+    "path": "/kea/usr/share/doc/base-passwd/users-and-groups.txt.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/debconf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 352,
+    "path": "/kea/usr/share/doc/debconf/README.Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3482,
+    "path": "/kea/usr/share/doc/debconf/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2764,
+    "path": "/kea/usr/share/doc/debconf/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/gcc-14-base"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3422,
+    "path": "/kea/usr/share/doc/gcc-14-base/README.Debian.amd64.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2212,
+    "path": "/kea/usr/share/doc/gcc-14-base/TODO.Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 30907,
+    "path": "/kea/usr/share/doc/gcc-14-base/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 69004,
+    "path": "/kea/usr/share/doc/gcc-14-base/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/init-system-helpers"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2365,
+    "path": "/kea/usr/share/doc/init-system-helpers/README.invoke-rc.d.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1835,
+    "path": "/kea/usr/share/doc/init-system-helpers/README.policy-rc.d.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3552,
+    "path": "/kea/usr/share/doc/init-system-helpers/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3133,
+    "path": "/kea/usr/share/doc/init-system-helpers/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/kea-common"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 797,
+    "path": "/kea/usr/share/doc/kea-common/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6022,
+    "path": "/kea/usr/share/doc/kea-common/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 210288,
+    "path": "/kea/usr/share/doc/kea-common/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 21092,
+    "path": "/kea/usr/share/doc/kea-common/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/kea-dhcp4-server"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 797,
+    "path": "/kea/usr/share/doc/kea-dhcp4-server/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6024,
+    "path": "/kea/usr/share/doc/kea-dhcp4-server/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 210288,
+    "path": "/kea/usr/share/doc/kea-dhcp4-server/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 21092,
+    "path": "/kea/usr/share/doc/kea-dhcp4-server/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/kea-dhcp6-server"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 797,
+    "path": "/kea/usr/share/doc/kea-dhcp6-server/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6024,
+    "path": "/kea/usr/share/doc/kea-dhcp6-server/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 210288,
+    "path": "/kea/usr/share/doc/kea-dhcp6-server/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 21092,
+    "path": "/kea/usr/share/doc/kea-dhcp6-server/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libacl1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 224,
+    "path": "/kea/usr/share/doc/libacl1/changelog.Debian.amd64.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7925,
+    "path": "/kea/usr/share/doc/libacl1/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 8296,
+    "path": "/kea/usr/share/doc/libacl1/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2048,
+    "path": "/kea/usr/share/doc/libacl1/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libattr1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 8404,
+    "path": "/kea/usr/share/doc/libattr1/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5039,
+    "path": "/kea/usr/share/doc/libattr1/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1947,
+    "path": "/kea/usr/share/doc/libattr1/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libaudit-common"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3566,
+    "path": "/kea/usr/share/doc/libaudit-common/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6238,
+    "path": "/kea/usr/share/doc/libaudit-common/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1596,
+    "path": "/kea/usr/share/doc/libaudit-common/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libaudit1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3564,
+    "path": "/kea/usr/share/doc/libaudit1/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6238,
+    "path": "/kea/usr/share/doc/libaudit1/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1596,
+    "path": "/kea/usr/share/doc/libaudit1/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libbsd0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 8159,
+    "path": "/kea/usr/share/doc/libbsd0/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 84925,
+    "path": "/kea/usr/share/doc/libbsd0/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 22378,
+    "path": "/kea/usr/share/doc/libbsd0/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libbz2-1.0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1463,
+    "path": "/kea/usr/share/doc/libbz2-1.0/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5624,
+    "path": "/kea/usr/share/doc/libbz2-1.0/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2228,
+    "path": "/kea/usr/share/doc/libbz2-1.0/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libc6"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1334,
+    "path": "/kea/usr/share/doc/libc6/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 139833,
+    "path": "/kea/usr/share/doc/libc6/NEWS.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2648,
+    "path": "/kea/usr/share/doc/libc6/README.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2357,
+    "path": "/kea/usr/share/doc/libc6/README.hesiod.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 38161,
+    "path": "/kea/usr/share/doc/libc6/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 153,
+    "path": "/kea/usr/share/doc/libc6/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 51200,
+    "path": "/kea/usr/share/doc/libc6/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libcap-ng0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 233,
+    "path": "/kea/usr/share/doc/libcap-ng0/changelog.Debian.amd64.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2183,
+    "path": "/kea/usr/share/doc/libcap-ng0/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2650,
+    "path": "/kea/usr/share/doc/libcap-ng0/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1621,
+    "path": "/kea/usr/share/doc/libcap-ng0/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libcap2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 250,
+    "path": "/kea/usr/share/doc/libcap2/changelog.Debian.amd64.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3892,
+    "path": "/kea/usr/share/doc/libcap2/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 240,
+    "path": "/kea/usr/share/doc/libcap2/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4496,
+    "path": "/kea/usr/share/doc/libcap2/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libcom-err2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 248,
+    "path": "/kea/usr/share/doc/libcom-err2/changelog.Debian.amd64.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 12715,
+    "path": "/kea/usr/share/doc/libcom-err2/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 20459,
+    "path": "/kea/usr/share/doc/libcom-err2/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libcrypt1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2516,
+    "path": "/kea/usr/share/doc/libcrypt1/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 10336,
+    "path": "/kea/usr/share/doc/libcrypt1/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6010,
+    "path": "/kea/usr/share/doc/libcrypt1/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libdb5.3t64"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9,
+    "path": "/kea/usr/share/doc/libdb5.3t64/build_signature_amd64.txt"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1550,
+    "path": "/kea/usr/share/doc/libdb5.3t64/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 17177,
+    "path": "/kea/usr/share/doc/libdb5.3t64/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libdebconfclient0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4510,
+    "path": "/kea/usr/share/doc/libdebconfclient0/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5856,
+    "path": "/kea/usr/share/doc/libdebconfclient0/copyright"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libgcc-s1",
+    "target": "gcc-14-base"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libgssapi-krb5-2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4400,
+    "path": "/kea/usr/share/doc/libgssapi-krb5-2/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 63047,
+    "path": "/kea/usr/share/doc/libgssapi-krb5-2/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libk5crypto3"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4394,
+    "path": "/kea/usr/share/doc/libk5crypto3/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 63047,
+    "path": "/kea/usr/share/doc/libk5crypto3/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libkeyutils1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1294,
+    "path": "/kea/usr/share/doc/libkeyutils1/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2148,
+    "path": "/kea/usr/share/doc/libkeyutils1/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libkrb5-3"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3867,
+    "path": "/kea/usr/share/doc/libkrb5-3/README.Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6167,
+    "path": "/kea/usr/share/doc/libkrb5-3/README.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4395,
+    "path": "/kea/usr/share/doc/libkrb5-3/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 63047,
+    "path": "/kea/usr/share/doc/libkrb5-3/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libkrb5support0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4394,
+    "path": "/kea/usr/share/doc/libkrb5support0/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 63047,
+    "path": "/kea/usr/share/doc/libkrb5support0/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libldap2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 639,
+    "path": "/kea/usr/share/doc/libldap2/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 11460,
+    "path": "/kea/usr/share/doc/libldap2/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5007,
+    "path": "/kea/usr/share/doc/libldap2/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 62859,
+    "path": "/kea/usr/share/doc/libldap2/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/liblog4cplus-2.0.5t64"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 240,
+    "path": "/kea/usr/share/doc/liblog4cplus-2.0.5t64/changelog.Debian.amd64.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2054,
+    "path": "/kea/usr/share/doc/liblog4cplus-2.0.5t64/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2676,
+    "path": "/kea/usr/share/doc/liblog4cplus-2.0.5t64/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 21022,
+    "path": "/kea/usr/share/doc/liblog4cplus-2.0.5t64/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libmariadb3"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18501,
+    "path": "/kea/usr/share/doc/libmariadb3/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 36439,
+    "path": "/kea/usr/share/doc/libmariadb3/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libmd0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 229,
+    "path": "/kea/usr/share/doc/libmd0/changelog.Debian.amd64.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1394,
+    "path": "/kea/usr/share/doc/libmd0/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9589,
+    "path": "/kea/usr/share/doc/libmd0/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 8018,
+    "path": "/kea/usr/share/doc/libmd0/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libpam-modules"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 659,
+    "path": "/kea/usr/share/doc/libpam-modules/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7442,
+    "path": "/kea/usr/share/doc/libpam-modules/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7383,
+    "path": "/kea/usr/share/doc/libpam-modules/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9727,
+    "path": "/kea/usr/share/doc/libpam-modules/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libpam-modules/examples"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3714,
+    "path": "/kea/usr/share/doc/libpam-modules/examples/upperLOWER.c"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libpam-modules-bin"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7442,
+    "path": "/kea/usr/share/doc/libpam-modules-bin/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7383,
+    "path": "/kea/usr/share/doc/libpam-modules-bin/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9727,
+    "path": "/kea/usr/share/doc/libpam-modules-bin/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libpam0g"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2500,
+    "path": "/kea/usr/share/doc/libpam0g/Debian-PAM-MiniPolicy.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1454,
+    "path": "/kea/usr/share/doc/libpam0g/README"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 552,
+    "path": "/kea/usr/share/doc/libpam0g/README.Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 191,
+    "path": "/kea/usr/share/doc/libpam0g/TODO.Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7441,
+    "path": "/kea/usr/share/doc/libpam0g/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7383,
+    "path": "/kea/usr/share/doc/libpam0g/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9727,
+    "path": "/kea/usr/share/doc/libpam0g/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libpcre2-8-0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 458,
+    "path": "/kea/usr/share/doc/libpcre2-8-0/README.Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1962,
+    "path": "/kea/usr/share/doc/libpcre2-8-0/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 54675,
+    "path": "/kea/usr/share/doc/libpcre2-8-0/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6627,
+    "path": "/kea/usr/share/doc/libpcre2-8-0/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libpq5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 13001,
+    "path": "/kea/usr/share/doc/libpq5/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 261,
+    "path": "/kea/usr/share/doc/libpq5/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 12934,
+    "path": "/kea/usr/share/doc/libpq5/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libsasl2-2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2605,
+    "path": "/kea/usr/share/doc/libsasl2-2/README.Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3628,
+    "path": "/kea/usr/share/doc/libsasl2-2/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 24643,
+    "path": "/kea/usr/share/doc/libsasl2-2/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libsasl2-modules-db"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3630,
+    "path": "/kea/usr/share/doc/libsasl2-modules-db/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 24643,
+    "path": "/kea/usr/share/doc/libsasl2-modules-db/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libselinux1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3109,
+    "path": "/kea/usr/share/doc/libselinux1/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1957,
+    "path": "/kea/usr/share/doc/libselinux1/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libsemanage-common"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1970,
+    "path": "/kea/usr/share/doc/libsemanage-common/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1921,
+    "path": "/kea/usr/share/doc/libsemanage-common/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libsemanage2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1969,
+    "path": "/kea/usr/share/doc/libsemanage2/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1921,
+    "path": "/kea/usr/share/doc/libsemanage2/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libsepol2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1834,
+    "path": "/kea/usr/share/doc/libsepol2/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3750,
+    "path": "/kea/usr/share/doc/libsepol2/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libssl3t64"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 299,
+    "path": "/kea/usr/share/doc/libssl3t64/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7932,
+    "path": "/kea/usr/share/doc/libssl3t64/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 277528,
+    "path": "/kea/usr/share/doc/libssl3t64/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2543,
+    "path": "/kea/usr/share/doc/libssl3t64/copyright"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libstdc++6",
+    "target": "gcc-14-base"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libsystemd0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3292,
+    "path": "/kea/usr/share/doc/libsystemd0/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 49263,
+    "path": "/kea/usr/share/doc/libsystemd0/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 12521,
+    "path": "/kea/usr/share/doc/libsystemd0/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/libzstd1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5498,
+    "path": "/kea/usr/share/doc/libzstd1/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18222,
+    "path": "/kea/usr/share/doc/libzstd1/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5332,
+    "path": "/kea/usr/share/doc/libzstd1/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/login.defs"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 683,
+    "path": "/kea/usr/share/doc/login.defs/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7380,
+    "path": "/kea/usr/share/doc/login.defs/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 148368,
+    "path": "/kea/usr/share/doc/login.defs/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5869,
+    "path": "/kea/usr/share/doc/login.defs/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/mariadb-common"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18504,
+    "path": "/kea/usr/share/doc/mariadb-common/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 36439,
+    "path": "/kea/usr/share/doc/mariadb-common/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/mysql-common"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 853,
+    "path": "/kea/usr/share/doc/mysql-common/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1754,
+    "path": "/kea/usr/share/doc/mysql-common/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/mysql-common/frozen-mode"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1985,
+    "path": "/kea/usr/share/doc/mysql-common/frozen-mode/README"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1135,
+    "path": "/kea/usr/share/doc/mysql-common/frozen-mode/downgrade"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/openssl-provider-legacy"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7932,
+    "path": "/kea/usr/share/doc/openssl-provider-legacy/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 277528,
+    "path": "/kea/usr/share/doc/openssl-provider-legacy/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2543,
+    "path": "/kea/usr/share/doc/openssl-provider-legacy/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/passwd"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 683,
+    "path": "/kea/usr/share/doc/passwd/NEWS.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2085,
+    "path": "/kea/usr/share/doc/passwd/README.Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1020,
+    "path": "/kea/usr/share/doc/passwd/TODO.Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7380,
+    "path": "/kea/usr/share/doc/passwd/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 148368,
+    "path": "/kea/usr/share/doc/passwd/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5869,
+    "path": "/kea/usr/share/doc/passwd/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/passwd/examples"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 1816,
+    "path": "/kea/usr/share/doc/passwd/examples/passwd.expire.cron"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc/zlib1g"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1673,
+    "path": "/kea/usr/share/doc/zlib1g/changelog.Debian.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 29508,
+    "path": "/kea/usr/share/doc/zlib1g/changelog.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2927,
+    "path": "/kea/usr/share/doc/zlib1g/copyright"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/doc-base"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 423,
+    "path": "/kea/usr/share/doc-base/base-passwd.users-and-groups"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/gcc"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/gcc/python"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/gcc/python/libstdcxx"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1,
+    "path": "/kea/usr/share/gcc/python/libstdcxx/__init__.py"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/gcc/python/libstdcxx/v6"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1149,
+    "path": "/kea/usr/share/gcc/python/libstdcxx/v6/__init__.py"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 111870,
+    "path": "/kea/usr/share/gcc/python/libstdcxx/v6/printers.py"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 28943,
+    "path": "/kea/usr/share/gcc/python/libstdcxx/v6/xmethods.py"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/gdb"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/gdb/auto-load"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/gdb/auto-load/usr"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/gdb/auto-load/usr/lib"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/gdb/auto-load/usr/lib/x86_64-linux-gnu"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2387,
+    "path": "/kea/usr/share/gdb/auto-load/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33-gdb.py"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/lintian"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/lintian/overrides"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 31,
+    "path": "/kea/usr/share/lintian/overrides/base-passwd"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 39,
+    "path": "/kea/usr/share/lintian/overrides/debconf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 56,
+    "path": "/kea/usr/share/lintian/overrides/init-system-helpers"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 48,
+    "path": "/kea/usr/share/lintian/overrides/kea-common"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 87,
+    "path": "/kea/usr/share/lintian/overrides/libacl1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 88,
+    "path": "/kea/usr/share/lintian/overrides/libattr1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 227,
+    "path": "/kea/usr/share/lintian/overrides/libbsd0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 971,
+    "path": "/kea/usr/share/lintian/overrides/libc6"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 134,
+    "path": "/kea/usr/share/lintian/overrides/libdb5.3t64"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 45,
+    "path": "/kea/usr/share/lintian/overrides/libgcc-s1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 56,
+    "path": "/kea/usr/share/lintian/overrides/libgssapi-krb5-2"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 63,
+    "path": "/kea/usr/share/lintian/overrides/libkrb5-3"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 132,
+    "path": "/kea/usr/share/lintian/overrides/libkrb5support0"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 385,
+    "path": "/kea/usr/share/lintian/overrides/liblog4cplus-2.0.5t64"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 269,
+    "path": "/kea/usr/share/lintian/overrides/libmariadb3"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 923,
+    "path": "/kea/usr/share/lintian/overrides/libpam-modules"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 132,
+    "path": "/kea/usr/share/lintian/overrides/libpam-modules-bin"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 570,
+    "path": "/kea/usr/share/lintian/overrides/libpam0g"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 54,
+    "path": "/kea/usr/share/lintian/overrides/libssl3t64"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 179,
+    "path": "/kea/usr/share/lintian/overrides/mysql-common"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 360,
+    "path": "/kea/usr/share/lintian/overrides/passwd"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/bs"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/bs/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2971,
+    "path": "/kea/usr/share/locale/bs/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ca"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ca/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 84369,
+    "path": "/kea/usr/share/locale/ca/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/cs"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/cs/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 31369,
+    "path": "/kea/usr/share/locale/cs/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 65007,
+    "path": "/kea/usr/share/locale/cs/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/da"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/da/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 58588,
+    "path": "/kea/usr/share/locale/da/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/de"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/de/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 37278,
+    "path": "/kea/usr/share/locale/de/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 64287,
+    "path": "/kea/usr/share/locale/de/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/dz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/dz/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 29413,
+    "path": "/kea/usr/share/locale/dz/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/el"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/el/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 48291,
+    "path": "/kea/usr/share/locale/el/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 78839,
+    "path": "/kea/usr/share/locale/el/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/es"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/es/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 37681,
+    "path": "/kea/usr/share/locale/es/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 56311,
+    "path": "/kea/usr/share/locale/es/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/eu"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/eu/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 44034,
+    "path": "/kea/usr/share/locale/eu/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/fi"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/fi/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 17112,
+    "path": "/kea/usr/share/locale/fi/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/fr"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/fr/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 37751,
+    "path": "/kea/usr/share/locale/fr/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 86458,
+    "path": "/kea/usr/share/locale/fr/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/gl"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/gl/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 17157,
+    "path": "/kea/usr/share/locale/gl/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/he"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/he/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 28000,
+    "path": "/kea/usr/share/locale/he/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4188,
+    "path": "/kea/usr/share/locale/he/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/hu"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/hu/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 16898,
+    "path": "/kea/usr/share/locale/hu/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/id"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/id/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 14392,
+    "path": "/kea/usr/share/locale/id/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/it"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/it/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 28431,
+    "path": "/kea/usr/share/locale/it/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 19160,
+    "path": "/kea/usr/share/locale/it/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ja"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ja/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 41206,
+    "path": "/kea/usr/share/locale/ja/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 67564,
+    "path": "/kea/usr/share/locale/ja/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ka"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ka/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 58755,
+    "path": "/kea/usr/share/locale/ka/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 122598,
+    "path": "/kea/usr/share/locale/ka/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/kk"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/kk/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 78115,
+    "path": "/kea/usr/share/locale/kk/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/km"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/km/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 25182,
+    "path": "/kea/usr/share/locale/km/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ko"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ko/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 36643,
+    "path": "/kea/usr/share/locale/ko/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 28476,
+    "path": "/kea/usr/share/locale/ko/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/nb"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/nb/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 61685,
+    "path": "/kea/usr/share/locale/nb/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ne"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ne/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 25464,
+    "path": "/kea/usr/share/locale/ne/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/nl"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/nl/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 83492,
+    "path": "/kea/usr/share/locale/nl/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/nn"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/nn/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 11360,
+    "path": "/kea/usr/share/locale/nn/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/pl"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/pl/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 25111,
+    "path": "/kea/usr/share/locale/pl/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 17248,
+    "path": "/kea/usr/share/locale/pl/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/pt"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/pt/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 62327,
+    "path": "/kea/usr/share/locale/pt/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/pt_BR"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/pt_BR/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 35687,
+    "path": "/kea/usr/share/locale/pt_BR/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 53495,
+    "path": "/kea/usr/share/locale/pt_BR/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ro"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ro/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 86777,
+    "path": "/kea/usr/share/locale/ro/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ru"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/ru/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 47629,
+    "path": "/kea/usr/share/locale/ru/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 84062,
+    "path": "/kea/usr/share/locale/ru/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/sk"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/sk/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 40520,
+    "path": "/kea/usr/share/locale/sk/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/sq"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/sq/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 960,
+    "path": "/kea/usr/share/locale/sq/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/sv"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/sv/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 35539,
+    "path": "/kea/usr/share/locale/sv/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 51065,
+    "path": "/kea/usr/share/locale/sv/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/tl"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/tl/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 17082,
+    "path": "/kea/usr/share/locale/tl/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/tr"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/tr/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 28472,
+    "path": "/kea/usr/share/locale/tr/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 18589,
+    "path": "/kea/usr/share/locale/tr/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/uk"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/uk/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 47696,
+    "path": "/kea/usr/share/locale/uk/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 98708,
+    "path": "/kea/usr/share/locale/uk/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/vi"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/vi/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 69762,
+    "path": "/kea/usr/share/locale/vi/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/zh_CN"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/zh_CN/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 33375,
+    "path": "/kea/usr/share/locale/zh_CN/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 66763,
+    "path": "/kea/usr/share/locale/zh_CN/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/zh_TW"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/locale/zh_TW/LC_MESSAGES"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 33385,
+    "path": "/kea/usr/share/locale/zh_TW/LC_MESSAGES/libpq5-17.mo"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 62720,
+    "path": "/kea/usr/share/locale/zh_TW/LC_MESSAGES/shadow.mo"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/cs"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/cs/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 430,
+    "path": "/kea/usr/share/man/cs/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 969,
+    "path": "/kea/usr/share/man/cs/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/cs/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 797,
+    "path": "/kea/usr/share/man/cs/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1005,
+    "path": "/kea/usr/share/man/cs/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1017,
+    "path": "/kea/usr/share/man/cs/man5/shadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/cs/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1504,
+    "path": "/kea/usr/share/man/cs/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 721,
+    "path": "/kea/usr/share/man/cs/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 884,
+    "path": "/kea/usr/share/man/cs/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1329,
+    "path": "/kea/usr/share/man/cs/man8/grpck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 764,
+    "path": "/kea/usr/share/man/cs/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/da"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/da/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1654,
+    "path": "/kea/usr/share/man/da/man1/chfn.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/da/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1575,
+    "path": "/kea/usr/share/man/da/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1335,
+    "path": "/kea/usr/share/man/da/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/da/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1434,
+    "path": "/kea/usr/share/man/da/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/da/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1220,
+    "path": "/kea/usr/share/man/da/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2675,
+    "path": "/kea/usr/share/man/de/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1714,
+    "path": "/kea/usr/share/man/de/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1440,
+    "path": "/kea/usr/share/man/de/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 907,
+    "path": "/kea/usr/share/man/de/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1587,
+    "path": "/kea/usr/share/man/de/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3955,
+    "path": "/kea/usr/share/man/de/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4041,
+    "path": "/kea/usr/share/man/de/man5/adduser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1791,
+    "path": "/kea/usr/share/man/de/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1441,
+    "path": "/kea/usr/share/man/de/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2027,
+    "path": "/kea/usr/share/man/de/man5/login.defs.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1814,
+    "path": "/kea/usr/share/man/de/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2318,
+    "path": "/kea/usr/share/man/de/man5/shadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man8"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man8/addgroup.8.gz",
+    "target": "adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9575,
+    "path": "/kea/usr/share/man/de/man8/adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 783,
+    "path": "/kea/usr/share/man/de/man8/adduser.local.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1841,
+    "path": "/kea/usr/share/man/de/man8/chgpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2169,
+    "path": "/kea/usr/share/man/de/man8/chpasswd.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man8/delgroup.8.gz",
+    "target": "deluser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3759,
+    "path": "/kea/usr/share/man/de/man8/deluser.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man8/deluser.local.8.gz",
+    "target": "adduser.local.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2565,
+    "path": "/kea/usr/share/man/de/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1505,
+    "path": "/kea/usr/share/man/de/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2209,
+    "path": "/kea/usr/share/man/de/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1979,
+    "path": "/kea/usr/share/man/de/man8/grpck.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man8/grpconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man8/grpunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2686,
+    "path": "/kea/usr/share/man/de/man8/newusers.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2216,
+    "path": "/kea/usr/share/man/de/man8/pwck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1657,
+    "path": "/kea/usr/share/man/de/man8/pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man8/pwunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1860,
+    "path": "/kea/usr/share/man/de/man8/update-passwd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5715,
+    "path": "/kea/usr/share/man/de/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2364,
+    "path": "/kea/usr/share/man/de/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4100,
+    "path": "/kea/usr/share/man/de/man8/usermod.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/de/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1259,
+    "path": "/kea/usr/share/man/de/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/es"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/es/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1683,
+    "path": "/kea/usr/share/man/es/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/es/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1562,
+    "path": "/kea/usr/share/man/es/man8/update-passwd.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fi"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fi/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1067,
+    "path": "/kea/usr/share/man/fi/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 984,
+    "path": "/kea/usr/share/man/fi/man1/chsh.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2633,
+    "path": "/kea/usr/share/man/fr/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1735,
+    "path": "/kea/usr/share/man/fr/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1438,
+    "path": "/kea/usr/share/man/fr/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 914,
+    "path": "/kea/usr/share/man/fr/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1595,
+    "path": "/kea/usr/share/man/fr/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4057,
+    "path": "/kea/usr/share/man/fr/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3919,
+    "path": "/kea/usr/share/man/fr/man5/adduser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2114,
+    "path": "/kea/usr/share/man/fr/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1463,
+    "path": "/kea/usr/share/man/fr/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2028,
+    "path": "/kea/usr/share/man/fr/man5/login.defs.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1777,
+    "path": "/kea/usr/share/man/fr/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2276,
+    "path": "/kea/usr/share/man/fr/man5/shadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1419,
+    "path": "/kea/usr/share/man/fr/man5/subgid.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1414,
+    "path": "/kea/usr/share/man/fr/man5/subuid.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr/man8"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr/man8/addgroup.8.gz",
+    "target": "adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9777,
+    "path": "/kea/usr/share/man/fr/man8/adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1828,
+    "path": "/kea/usr/share/man/fr/man8/chgpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2162,
+    "path": "/kea/usr/share/man/fr/man8/chpasswd.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr/man8/delgroup.8.gz",
+    "target": "deluser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3973,
+    "path": "/kea/usr/share/man/fr/man8/deluser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2579,
+    "path": "/kea/usr/share/man/fr/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1452,
+    "path": "/kea/usr/share/man/fr/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2178,
+    "path": "/kea/usr/share/man/fr/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1943,
+    "path": "/kea/usr/share/man/fr/man8/grpck.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr/man8/grpconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr/man8/grpunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2681,
+    "path": "/kea/usr/share/man/fr/man8/newusers.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2194,
+    "path": "/kea/usr/share/man/fr/man8/pwck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1641,
+    "path": "/kea/usr/share/man/fr/man8/pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr/man8/pwunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1894,
+    "path": "/kea/usr/share/man/fr/man8/update-passwd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5659,
+    "path": "/kea/usr/share/man/fr/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2397,
+    "path": "/kea/usr/share/man/fr/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4054,
+    "path": "/kea/usr/share/man/fr/man8/usermod.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/fr/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1237,
+    "path": "/kea/usr/share/man/fr/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/hu"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/hu/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 813,
+    "path": "/kea/usr/share/man/hu/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1028,
+    "path": "/kea/usr/share/man/hu/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2990,
+    "path": "/kea/usr/share/man/hu/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/hu/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1982,
+    "path": "/kea/usr/share/man/hu/man5/passwd.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/id"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/id/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 758,
+    "path": "/kea/usr/share/man/id/man1/chsh.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/id/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3174,
+    "path": "/kea/usr/share/man/id/man8/useradd.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/it"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/it/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2601,
+    "path": "/kea/usr/share/man/it/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1700,
+    "path": "/kea/usr/share/man/it/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1390,
+    "path": "/kea/usr/share/man/it/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 875,
+    "path": "/kea/usr/share/man/it/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1584,
+    "path": "/kea/usr/share/man/it/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3839,
+    "path": "/kea/usr/share/man/it/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/it/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1755,
+    "path": "/kea/usr/share/man/it/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1356,
+    "path": "/kea/usr/share/man/it/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1989,
+    "path": "/kea/usr/share/man/it/man5/login.defs.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1700,
+    "path": "/kea/usr/share/man/it/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2103,
+    "path": "/kea/usr/share/man/it/man5/shadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/it/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1795,
+    "path": "/kea/usr/share/man/it/man8/chgpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2127,
+    "path": "/kea/usr/share/man/it/man8/chpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2530,
+    "path": "/kea/usr/share/man/it/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1443,
+    "path": "/kea/usr/share/man/it/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2151,
+    "path": "/kea/usr/share/man/it/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1933,
+    "path": "/kea/usr/share/man/it/man8/grpck.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/it/man8/grpconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/it/man8/grpunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2596,
+    "path": "/kea/usr/share/man/it/man8/newusers.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2104,
+    "path": "/kea/usr/share/man/it/man8/pwck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1603,
+    "path": "/kea/usr/share/man/it/man8/pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/it/man8/pwunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5539,
+    "path": "/kea/usr/share/man/it/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2309,
+    "path": "/kea/usr/share/man/it/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4010,
+    "path": "/kea/usr/share/man/it/man8/usermod.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/it/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1244,
+    "path": "/kea/usr/share/man/it/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ja"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ja/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1688,
+    "path": "/kea/usr/share/man/ja/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1072,
+    "path": "/kea/usr/share/man/ja/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1094,
+    "path": "/kea/usr/share/man/ja/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 662,
+    "path": "/kea/usr/share/man/ja/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1196,
+    "path": "/kea/usr/share/man/ja/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3662,
+    "path": "/kea/usr/share/man/ja/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ja/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2669,
+    "path": "/kea/usr/share/man/ja/man5/login.defs.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1536,
+    "path": "/kea/usr/share/man/ja/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1365,
+    "path": "/kea/usr/share/man/ja/man5/shadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ja/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1114,
+    "path": "/kea/usr/share/man/ja/man8/chpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 948,
+    "path": "/kea/usr/share/man/ja/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 787,
+    "path": "/kea/usr/share/man/ja/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 949,
+    "path": "/kea/usr/share/man/ja/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1584,
+    "path": "/kea/usr/share/man/ja/man8/grpck.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ja/man8/grpconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ja/man8/grpunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1091,
+    "path": "/kea/usr/share/man/ja/man8/newusers.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1607,
+    "path": "/kea/usr/share/man/ja/man8/pwck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1332,
+    "path": "/kea/usr/share/man/ja/man8/pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ja/man8/pwunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1810,
+    "path": "/kea/usr/share/man/ja/man8/update-passwd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2435,
+    "path": "/kea/usr/share/man/ja/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1063,
+    "path": "/kea/usr/share/man/ja/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2205,
+    "path": "/kea/usr/share/man/ja/man8/usermod.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ja/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 694,
+    "path": "/kea/usr/share/man/ja/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ko"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ko/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 943,
+    "path": "/kea/usr/share/man/ko/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 815,
+    "path": "/kea/usr/share/man/ko/man1/chsh.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ko/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2532,
+    "path": "/kea/usr/share/man/ko/man5/passwd.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ko/man8"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ko/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 619,
+    "path": "/kea/usr/share/man/ko/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2406,
+    "path": "/kea/usr/share/man/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1824,
+    "path": "/kea/usr/share/man/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1319,
+    "path": "/kea/usr/share/man/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1792,
+    "path": "/kea/usr/share/man/man1/deb-systemd-helper.1p.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1181,
+    "path": "/kea/usr/share/man/man1/deb-systemd-invoke.1p.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2720,
+    "path": "/kea/usr/share/man/man1/debconf-apt-progress.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1363,
+    "path": "/kea/usr/share/man/man1/debconf-communicate.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1892,
+    "path": "/kea/usr/share/man/man1/debconf-copydb.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1203,
+    "path": "/kea/usr/share/man/man1/debconf-escape.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1895,
+    "path": "/kea/usr/share/man/man1/debconf-set-selections.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1307,
+    "path": "/kea/usr/share/man/man1/debconf-show.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1641,
+    "path": "/kea/usr/share/man/man1/debconf.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 835,
+    "path": "/kea/usr/share/man/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2652,
+    "path": "/kea/usr/share/man/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3542,
+    "path": "/kea/usr/share/man/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3353,
+    "path": "/kea/usr/share/man/man5/adduser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1514,
+    "path": "/kea/usr/share/man/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1270,
+    "path": "/kea/usr/share/man/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 553,
+    "path": "/kea/usr/share/man/man5/libaudit.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2553,
+    "path": "/kea/usr/share/man/man5/libsasl.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6106,
+    "path": "/kea/usr/share/man/man5/login.defs.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1642,
+    "path": "/kea/usr/share/man/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2673,
+    "path": "/kea/usr/share/man/man5/semanage.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1898,
+    "path": "/kea/usr/share/man/man5/shadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1388,
+    "path": "/kea/usr/share/man/man5/subgid.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1385,
+    "path": "/kea/usr/share/man/man5/subuid.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man8"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man8/addgroup.8.gz",
+    "target": "adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 8008,
+    "path": "/kea/usr/share/man/man8/adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 648,
+    "path": "/kea/usr/share/man/man8/adduser.local.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2756,
+    "path": "/kea/usr/share/man/man8/chgpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2413,
+    "path": "/kea/usr/share/man/man8/chpasswd.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man8/delgroup.8.gz",
+    "target": "deluser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3072,
+    "path": "/kea/usr/share/man/man8/deluser.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man8/deluser.local.8.gz",
+    "target": "adduser.local.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1523,
+    "path": "/kea/usr/share/man/man8/dpkg-preconfigure.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1778,
+    "path": "/kea/usr/share/man/man8/dpkg-reconfigure.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2850,
+    "path": "/kea/usr/share/man/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1700,
+    "path": "/kea/usr/share/man/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2366,
+    "path": "/kea/usr/share/man/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2184,
+    "path": "/kea/usr/share/man/man8/grpck.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man8/grpconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man8/grpunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2782,
+    "path": "/kea/usr/share/man/man8/invoke-rc.d.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1906,
+    "path": "/kea/usr/share/man/man8/kea-dhcp4.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1908,
+    "path": "/kea/usr/share/man/man8/kea-dhcp6.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2225,
+    "path": "/kea/usr/share/man/man8/kea-lfc.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3383,
+    "path": "/kea/usr/share/man/man8/newusers.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2335,
+    "path": "/kea/usr/share/man/man8/pwck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2130,
+    "path": "/kea/usr/share/man/man8/pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man8/pwunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1431,
+    "path": "/kea/usr/share/man/man8/service.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 375,
+    "path": "/kea/usr/share/man/man8/shadowconfig.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1338,
+    "path": "/kea/usr/share/man/man8/update-passwd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2561,
+    "path": "/kea/usr/share/man/man8/update-rc.d.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6726,
+    "path": "/kea/usr/share/man/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3162,
+    "path": "/kea/usr/share/man/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4644,
+    "path": "/kea/usr/share/man/man8/usermod.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1179,
+    "path": "/kea/usr/share/man/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/nl"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/nl/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3833,
+    "path": "/kea/usr/share/man/nl/man5/adduser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1699,
+    "path": "/kea/usr/share/man/nl/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/nl/man8"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/nl/man8/addgroup.8.gz",
+    "target": "adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9092,
+    "path": "/kea/usr/share/man/nl/man8/adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 761,
+    "path": "/kea/usr/share/man/nl/man8/adduser.local.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/nl/man8/delgroup.8.gz",
+    "target": "deluser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3476,
+    "path": "/kea/usr/share/man/nl/man8/deluser.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/nl/man8/deluser.local.8.gz",
+    "target": "adduser.local.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pl"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pl/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2708,
+    "path": "/kea/usr/share/man/pl/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1446,
+    "path": "/kea/usr/share/man/pl/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 913,
+    "path": "/kea/usr/share/man/pl/man1/expiry.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pl/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1726,
+    "path": "/kea/usr/share/man/pl/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pl/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2547,
+    "path": "/kea/usr/share/man/pl/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1456,
+    "path": "/kea/usr/share/man/pl/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2166,
+    "path": "/kea/usr/share/man/pl/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1925,
+    "path": "/kea/usr/share/man/pl/man8/grpck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1128,
+    "path": "/kea/usr/share/man/pl/man8/update-passwd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2272,
+    "path": "/kea/usr/share/man/pl/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3873,
+    "path": "/kea/usr/share/man/pl/man8/usermod.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pl/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1249,
+    "path": "/kea/usr/share/man/pl/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3736,
+    "path": "/kea/usr/share/man/pt/man5/adduser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1748,
+    "path": "/kea/usr/share/man/pt/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt/man8"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt/man8/addgroup.8.gz",
+    "target": "adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 8892,
+    "path": "/kea/usr/share/man/pt/man8/adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 752,
+    "path": "/kea/usr/share/man/pt/man8/adduser.local.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt/man8/delgroup.8.gz",
+    "target": "deluser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3431,
+    "path": "/kea/usr/share/man/pt/man8/deluser.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt/man8/deluser.local.8.gz",
+    "target": "adduser.local.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt_BR"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt_BR/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1447,
+    "path": "/kea/usr/share/man/pt_BR/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt_BR/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2513,
+    "path": "/kea/usr/share/man/pt_BR/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1127,
+    "path": "/kea/usr/share/man/pt_BR/man5/shadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/pt_BR/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1627,
+    "path": "/kea/usr/share/man/pt_BR/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1182,
+    "path": "/kea/usr/share/man/pt_BR/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1295,
+    "path": "/kea/usr/share/man/pt_BR/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ro"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ro/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4009,
+    "path": "/kea/usr/share/man/ro/man5/adduser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1792,
+    "path": "/kea/usr/share/man/ro/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ro/man8"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ro/man8/addgroup.8.gz",
+    "target": "adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 9322,
+    "path": "/kea/usr/share/man/ro/man8/adduser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 806,
+    "path": "/kea/usr/share/man/ro/man8/adduser.local.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ro/man8/delgroup.8.gz",
+    "target": "deluser.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3640,
+    "path": "/kea/usr/share/man/ro/man8/deluser.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ro/man8/deluser.local.8.gz",
+    "target": "adduser.local.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1986,
+    "path": "/kea/usr/share/man/ro/man8/update-passwd.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ru"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ru/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2931,
+    "path": "/kea/usr/share/man/ru/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1931,
+    "path": "/kea/usr/share/man/ru/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1623,
+    "path": "/kea/usr/share/man/ru/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1064,
+    "path": "/kea/usr/share/man/ru/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1824,
+    "path": "/kea/usr/share/man/ru/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4532,
+    "path": "/kea/usr/share/man/ru/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ru/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1934,
+    "path": "/kea/usr/share/man/ru/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1636,
+    "path": "/kea/usr/share/man/ru/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2325,
+    "path": "/kea/usr/share/man/ru/man5/login.defs.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1995,
+    "path": "/kea/usr/share/man/ru/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2512,
+    "path": "/kea/usr/share/man/ru/man5/shadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ru/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2098,
+    "path": "/kea/usr/share/man/ru/man8/chgpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2443,
+    "path": "/kea/usr/share/man/ru/man8/chpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2785,
+    "path": "/kea/usr/share/man/ru/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1718,
+    "path": "/kea/usr/share/man/ru/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2423,
+    "path": "/kea/usr/share/man/ru/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2153,
+    "path": "/kea/usr/share/man/ru/man8/grpck.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ru/man8/grpconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ru/man8/grpunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3073,
+    "path": "/kea/usr/share/man/ru/man8/newusers.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2447,
+    "path": "/kea/usr/share/man/ru/man8/pwck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1844,
+    "path": "/kea/usr/share/man/ru/man8/pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ru/man8/pwunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2019,
+    "path": "/kea/usr/share/man/ru/man8/update-passwd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5988,
+    "path": "/kea/usr/share/man/ru/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2658,
+    "path": "/kea/usr/share/man/ru/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4335,
+    "path": "/kea/usr/share/man/ru/man8/usermod.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/ru/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1447,
+    "path": "/kea/usr/share/man/ru/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/sv"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/sv/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2457,
+    "path": "/kea/usr/share/man/sv/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1355,
+    "path": "/kea/usr/share/man/sv/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 881,
+    "path": "/kea/usr/share/man/sv/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3736,
+    "path": "/kea/usr/share/man/sv/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/sv/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1817,
+    "path": "/kea/usr/share/man/sv/man5/deluser.conf.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1303,
+    "path": "/kea/usr/share/man/sv/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1691,
+    "path": "/kea/usr/share/man/sv/man5/passwd.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/sv/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2485,
+    "path": "/kea/usr/share/man/sv/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1448,
+    "path": "/kea/usr/share/man/sv/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2115,
+    "path": "/kea/usr/share/man/sv/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1915,
+    "path": "/kea/usr/share/man/sv/man8/grpck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2068,
+    "path": "/kea/usr/share/man/sv/man8/pwck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2254,
+    "path": "/kea/usr/share/man/sv/man8/userdel.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/sv/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1212,
+    "path": "/kea/usr/share/man/sv/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/tr"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/tr/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1553,
+    "path": "/kea/usr/share/man/tr/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1103,
+    "path": "/kea/usr/share/man/tr/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2839,
+    "path": "/kea/usr/share/man/tr/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/tr/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2488,
+    "path": "/kea/usr/share/man/tr/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1101,
+    "path": "/kea/usr/share/man/tr/man5/shadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/tr/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1098,
+    "path": "/kea/usr/share/man/tr/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 706,
+    "path": "/kea/usr/share/man/tr/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 805,
+    "path": "/kea/usr/share/man/tr/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2638,
+    "path": "/kea/usr/share/man/tr/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 891,
+    "path": "/kea/usr/share/man/tr/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2006,
+    "path": "/kea/usr/share/man/tr/man8/usermod.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/uk"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/uk/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3046,
+    "path": "/kea/usr/share/man/uk/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1970,
+    "path": "/kea/usr/share/man/uk/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1637,
+    "path": "/kea/usr/share/man/uk/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1067,
+    "path": "/kea/usr/share/man/uk/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1821,
+    "path": "/kea/usr/share/man/uk/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4574,
+    "path": "/kea/usr/share/man/uk/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/uk/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1656,
+    "path": "/kea/usr/share/man/uk/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2286,
+    "path": "/kea/usr/share/man/uk/man5/login.defs.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1950,
+    "path": "/kea/usr/share/man/uk/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2617,
+    "path": "/kea/usr/share/man/uk/man5/shadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/uk/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2116,
+    "path": "/kea/usr/share/man/uk/man8/chgpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2448,
+    "path": "/kea/usr/share/man/uk/man8/chpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2855,
+    "path": "/kea/usr/share/man/uk/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1772,
+    "path": "/kea/usr/share/man/uk/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2522,
+    "path": "/kea/usr/share/man/uk/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2212,
+    "path": "/kea/usr/share/man/uk/man8/grpck.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/uk/man8/grpconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/uk/man8/grpunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3084,
+    "path": "/kea/usr/share/man/uk/man8/newusers.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2495,
+    "path": "/kea/usr/share/man/uk/man8/pwck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1798,
+    "path": "/kea/usr/share/man/uk/man8/pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/uk/man8/pwunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6338,
+    "path": "/kea/usr/share/man/uk/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2689,
+    "path": "/kea/usr/share/man/uk/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4746,
+    "path": "/kea/usr/share/man/uk/man8/usermod.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/uk/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1432,
+    "path": "/kea/usr/share/man/uk/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_CN"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_CN/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2511,
+    "path": "/kea/usr/share/man/zh_CN/man1/chage.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1676,
+    "path": "/kea/usr/share/man/zh_CN/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1457,
+    "path": "/kea/usr/share/man/zh_CN/man1/chsh.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 926,
+    "path": "/kea/usr/share/man/zh_CN/man1/expiry.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1627,
+    "path": "/kea/usr/share/man/zh_CN/man1/gpasswd.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3971,
+    "path": "/kea/usr/share/man/zh_CN/man1/passwd.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_CN/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1444,
+    "path": "/kea/usr/share/man/zh_CN/man5/gshadow.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2031,
+    "path": "/kea/usr/share/man/zh_CN/man5/login.defs.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1789,
+    "path": "/kea/usr/share/man/zh_CN/man5/passwd.5.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2219,
+    "path": "/kea/usr/share/man/zh_CN/man5/shadow.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_CN/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1849,
+    "path": "/kea/usr/share/man/zh_CN/man8/chgpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2190,
+    "path": "/kea/usr/share/man/zh_CN/man8/chpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2582,
+    "path": "/kea/usr/share/man/zh_CN/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1521,
+    "path": "/kea/usr/share/man/zh_CN/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2175,
+    "path": "/kea/usr/share/man/zh_CN/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1980,
+    "path": "/kea/usr/share/man/zh_CN/man8/grpck.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_CN/man8/grpconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_CN/man8/grpunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2662,
+    "path": "/kea/usr/share/man/zh_CN/man8/newusers.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2210,
+    "path": "/kea/usr/share/man/zh_CN/man8/pwck.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1694,
+    "path": "/kea/usr/share/man/zh_CN/man8/pwconv.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_CN/man8/pwunconv.8.gz",
+    "target": "pwconv.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5694,
+    "path": "/kea/usr/share/man/zh_CN/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2372,
+    "path": "/kea/usr/share/man/zh_CN/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4070,
+    "path": "/kea/usr/share/man/zh_CN/man8/usermod.8.gz"
+  },
+  {
+    "mode": "lrwxrwxrwx",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_CN/man8/vigr.8.gz",
+    "target": "vipw.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1301,
+    "path": "/kea/usr/share/man/zh_CN/man8/vipw.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_TW"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_TW/man1"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 938,
+    "path": "/kea/usr/share/man/zh_TW/man1/chfn.1.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 710,
+    "path": "/kea/usr/share/man/zh_TW/man1/chsh.1.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_TW/man5"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2714,
+    "path": "/kea/usr/share/man/zh_TW/man5/passwd.5.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/man/zh_TW/man8"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1117,
+    "path": "/kea/usr/share/man/zh_TW/man8/chpasswd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1179,
+    "path": "/kea/usr/share/man/zh_TW/man8/groupadd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 593,
+    "path": "/kea/usr/share/man/zh_TW/man8/groupdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 758,
+    "path": "/kea/usr/share/man/zh_TW/man8/groupmod.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2403,
+    "path": "/kea/usr/share/man/zh_TW/man8/useradd.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 732,
+    "path": "/kea/usr/share/man/zh_TW/man8/userdel.8.gz"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1841,
+    "path": "/kea/usr/share/man/zh_TW/man8/usermod.8.gz"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/mysql-common"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 276,
+    "path": "/kea/usr/share/mysql-common/configure-symlinks"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/pam-configs"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 154,
+    "path": "/kea/usr/share/pam-configs/mkhomedir"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2024,
+    "path": "/kea/usr/share/perl5/Debconf/AutoSelect.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 510,
+    "path": "/kea/usr/share/perl5/Debconf/Base.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Client"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3891,
+    "path": "/kea/usr/share/perl5/Debconf/Client/ConfModule.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 15717,
+    "path": "/kea/usr/share/perl5/Debconf/ConfModule.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7181,
+    "path": "/kea/usr/share/perl5/Debconf/Config.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1212,
+    "path": "/kea/usr/share/perl5/Debconf/Db.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1647,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/Backup.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 4830,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/Cache.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 959,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/Copy.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 961,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/Debug.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1994,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/DirTree.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3702,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/Directory.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3730,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/File.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 6215,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/LDAP.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3680,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/PackageDir.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1810,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/Pipe.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5260,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver/Stack.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2408,
+    "path": "/kea/usr/share/perl5/Debconf/DbDriver.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Element"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 740,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog/Boolean.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 341,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog/Error.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2194,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog/Multiselect.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 340,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog/Note.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 700,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog/Password.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1857,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog/Progress.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1692,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog/Select.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 797,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog/String.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 340,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Dialog/Text.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1018,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor/Boolean.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 176,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor/Error.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 926,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor/Multiselect.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 175,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor/Note.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 182,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor/Password.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 246,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor/Progress.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 843,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor/Select.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 450,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor/String.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 326,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Editor/Text.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 693,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome/Boolean.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1177,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome/Error.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2485,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome/Multiselect.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1087,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome/Note.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 590,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome/Password.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1123,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome/Progress.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 985,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome/Select.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 659,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome/String.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 301,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome/Text.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2869,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Gnome.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 926,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Multiselect.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 189,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive/Boolean.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1686,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive/Error.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 193,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive/Multiselect.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 186,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive/Note.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 190,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive/Password.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 269,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive/Progress.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 613,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive/Select.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 188,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive/String.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 237,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive/Text.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 352,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Noninteractive.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1991,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Select.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1206,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype/Boolean.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 181,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype/Error.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2257,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype/Multiselect.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 414,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype/Note.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 638,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype/Password.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 816,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype/Progress.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3282,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype/Select.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 583,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype/String.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 326,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Teletype/Text.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 671,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web/Boolean.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 171,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web/Error.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 967,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web/Multiselect.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 170,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web/Note.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 494,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web/Password.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 242,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web/Progress.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 887,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web/Select.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 478,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web/String.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 326,
+    "path": "/kea/usr/share/perl5/Debconf/Element/Web/Text.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 206,
+    "path": "/kea/usr/share/perl5/Debconf/Element.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1483,
+    "path": "/kea/usr/share/perl5/Debconf/Encoding.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Format"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2105,
+    "path": "/kea/usr/share/perl5/Debconf/Format/822.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 144,
+    "path": "/kea/usr/share/perl5/Debconf/Format.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7832,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Dialog.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2179,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Editor.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7519,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Gnome.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2085,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Kde.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 744,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Noninteractive.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7152,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Passthrough.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3580,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Readline.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 892,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/ScreenSize.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1659,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Teletype.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 166,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Text.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2666,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd/Web.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 2870,
+    "path": "/kea/usr/share/perl5/Debconf/FrontEnd.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 311,
+    "path": "/kea/usr/share/perl5/Debconf/Gettext.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 209,
+    "path": "/kea/usr/share/perl5/Debconf/Iterator.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 926,
+    "path": "/kea/usr/share/perl5/Debconf/Log.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 305,
+    "path": "/kea/usr/share/perl5/Debconf/Path.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 676,
+    "path": "/kea/usr/share/perl5/Debconf/Priority.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 5862,
+    "path": "/kea/usr/share/perl5/Debconf/Question.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debconf/Template"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1100,
+    "path": "/kea/usr/share/perl5/Debconf/Template/Transient.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 8198,
+    "path": "/kea/usr/share/perl5/Debconf/Template.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 388,
+    "path": "/kea/usr/share/perl5/Debconf/TmpFile.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debian"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 17054,
+    "path": "/kea/usr/share/perl5/Debian/AdduserCommon.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 7225,
+    "path": "/kea/usr/share/perl5/Debian/AdduserLogging.pm"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 3114,
+    "path": "/kea/usr/share/perl5/Debian/AdduserRetvalues.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debian/DebConf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/perl5/Debian/DebConf/Client"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 636,
+    "path": "/kea/usr/share/perl5/Debian/DebConf/Client/ConfModule.pm"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/usr/share/pixmaps"
+  },
+  {
+    "mode": "-rw-r--r--",
+    "bytes": 1206,
+    "path": "/kea/usr/share/pixmaps/debian-logo.png"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/var"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/var/cache"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/var/cache/adduser"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/var/cache/debconf"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/var/lib"
+  },
+  {
+    "mode": "drwxr-xr-x",
+    "bytes": 0,
+    "path": "/kea/var/lib/systemd"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 13417216,
+    "path": "/native-advanced-services"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 852,
+    "path": "/nts.sh"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 852,
+    "path": "/pd.sh"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 852,
+    "path": "/routing.sh"
+  },
+  {
+    "mode": "-rwxr-xr-x",
+    "bytes": 852,
+    "path": "/run.sh"
+  }
+]

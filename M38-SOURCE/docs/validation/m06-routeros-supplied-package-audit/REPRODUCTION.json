@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "result": "STATIC_METADATA_REPRODUCTION_PASS",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/scripts/inspect-npk.py",
+    "--input",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-routeros-audit-inputs/routeros-7.24 (1).npk",
+    "--output-dir",
+    "/tmp/aegis-routeros-static-reinspection"
+  ],
+  "exit_code": 0,
+  "seconds": 0.48,
+  "parser_sha256": "94a7ae2d2458c49441f34dccd4b7c146037e2cdb891c9ec535505fa848875c45",
+  "inventory_bytes": 365107,
+  "inventory_sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e",
+  "byte_identical_to_original_inventory": true,
+  "stdout_sha256": "e1343c35c0e5b525ad0d41449e9876cdf67bba92c6a7b47dfed0d89ad996b857",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "vendor_execution": false,
+  "filesystem_mount": false,
+  "vendor_code_import": false,
+  "decoded_vendor_files_persisted": false,
+  "scope": "The trusted bounded Python inspector reads bytes and writes metadata only; this is not RouterOS execution, signature verification or protocol qualification."
+}

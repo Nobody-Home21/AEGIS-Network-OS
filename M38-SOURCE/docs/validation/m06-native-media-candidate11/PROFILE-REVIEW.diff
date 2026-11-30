@@ -1,0 +1,11 @@
+--- unexecuted-prepare-before-profile-review.py
++++ prepare.py
+@@ -103,7 +103,7 @@
+         item = record(path)
+         if (entry['result'] != 'PASS' or item['sha256'] != preserved['sha256']
+                 or item['bytes'] != preserved['bytes'] or item['mode'] != 0o755
+-                or entry['profile']['opt_level'] != '3' or entry['profile']['debug_assertions']):
++                or entry['profile']['opt_level'] != 's' or entry['profile']['debug_assertions']):
+             raise RuntimeError('Fresh release diagnostic identity/profile mismatch: ' + target)
+         binaries[name] = {'target': entry['target'], 'profile': entry['profile'],
+                           'registered_tests': entry['registered_tests'],

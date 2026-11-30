@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "recorded_at": "2026-11-25T12:22:02.985244+00:00",
+  "scope": "Exact signed-source option mapping, shell argv capture using an inert function, and synthetic mountinfo refusals only",
+  "reviewer": "geo_qos_implementation",
+  "before": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/coexistence-before.sh",
+    "bytes": 4487,
+    "sha256": "90a65cf847dff0ea9effe532a038c1e24d1a2d4705eee6f45015f5686dda16a0"
+  },
+  "after": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/coexistence-native-selftest.sh",
+    "bytes": 5008,
+    "sha256": "30d6edd0598b70227bace075139f6837f7e75149682eb940e77608cb393964ea"
+  },
+  "review_script": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/check.py",
+    "bytes": 9149,
+    "sha256": "7816d6bf20b5771decb7aca0dc9c04ea2a7c843bea01a9e5f0d9e01f97793ad4"
+  },
+  "source_review": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/SOURCE-REVIEW.json",
+    "bytes": 5667,
+    "sha256": "cd86436293f4e5cf6ab7077aca968beb780f1914b4f1e9dee453e9bee8d1dd62"
+  },
+  "source_table_entries": 47,
+  "shell_controls": [
+    {
+      "shell": "host-sh",
+      "syntax_passed": true,
+      "captured_mount_argv": [
+        [
+          "mount",
+          "-o",
+          "make-rprivate",
+          "/"
+        ],
+        [
+          "mount",
+          "-o",
+          "bind",
+          "/read only fixture",
+          "/tmp/owned media"
+        ],
+        [
+          "mount",
+          "-o",
+          "remount,bind,ro,nodev,nosuid",
+          "/read only fixture",
+          "/tmp/owned media"
+        ]
+      ],
+      "mount_executed": false
+    },
+    {
+      "shell": "exact-busybox-sh",
+      "syntax_passed": true,
+      "captured_mount_argv": [
+        [
+          "mount",
+          "-o",
+          "make-rprivate",
+          "/"
+        ],
+        [
+          "mount",
+          "-o",
+          "bind",
+          "/read only fixture",
+          "/tmp/owned media"
+        ],
+        [
+          "mount",
+          "-o",
+          "remount,bind,ro,nodev,nosuid",
+          "/read only fixture",
+          "/tmp/owned media"
+        ]
+      ],
+      "mount_executed": false
+    }
+  ],
+  "mountinfo_controls": [
+    {
+      "interpreter": "host-awk",
+      "case": "private-root",
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "all-private",
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "root-shared",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "child-shared",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "root-slave",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "child-slave",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "propagated-child",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "unbindable-child",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "empty",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "missing-root",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "truncated-root",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "missing-separator",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "missing-fs-fields",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "malformed-child",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "optional-fields-only",
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "escaped-path-private",
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "both-shared-and-slave",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "host-awk",
+      "case": "invalid-sharing-value-still-refused",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "private-root",
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "all-private",
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "root-shared",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "child-shared",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "root-slave",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "child-slave",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "propagated-child",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "unbindable-child",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "empty",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "missing-root",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "truncated-root",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "missing-separator",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "missing-fs-fields",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "malformed-child",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "optional-fields-only",
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "escaped-path-private",
+      "expected_accept": true,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "both-shared-and-slave",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "interpreter": "exact-busybox-awk",
+      "case": "invalid-sharing-value-still-refused",
+      "expected_accept": false,
+      "exit": 1,
+      "passed": true
+    }
+  ],
+  "mountinfo_controls_passed": 36,
+  "exact_delta": "Propagation option/comment and readback block, plus explicit source for bind remount; all other bytes reconstruct the original wrapper exactly",
+  "namespace_checks_readonly_media_guards_hashes_and_rust_arguments_unchanged": true,
+  "host_mounts_executed": false,
+  "new_guest_executed": false,
+  "native_case_pass_claimed": false,
+  "new_checks_added_to_frozen591": false,
+  "limits": [
+    "Actual mount propagation and the Rust coexistence case require the separately recorded guest retry.",
+    "The source-table and shell-argv checks do not execute the mount applet or prove a kernel mount result."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "result": "APPLIED",
+  "files": [
+    {
+      "path": "tests/console-m04-dom.cjs",
+      "before_sha256": "1afba19f3eb689c99cb7a20f14e7aa45492c5046672b8c93ad38f8119fd81124",
+      "after_sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0",
+      "change": "Only the direct diagnostic GET /network observer retries exact HTTP422 busy response, at most3 delays50/100/150ms; mutation/error behavior unchanged."
+    },
+    {
+      "path": "tests/core-m05-dom.cjs",
+      "before_sha256": "d917c4b316e8ede584244ce6a10abc40332c97f1be3c4810ebe49af23550ead3",
+      "after_sha256": "ebc8bb4070db758ab6ee323d3049777d4e01faea96ef8db6cec2400fc0a3cb61",
+      "change": "Only the direct diagnostic GET /network observer retries exact HTTP422 busy response, at most3 delays50/100/150ms; mutation/error behavior unchanged."
+    }
+  ],
+  "production_source_changed": false
+}

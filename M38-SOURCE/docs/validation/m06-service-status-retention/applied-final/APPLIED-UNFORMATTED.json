@@ -1,0 +1,57 @@
+{
+  "compiled_or_executed_after_change": false,
+  "files": [
+    {
+      "applied": {
+        "bytes": 181611,
+        "mode": 420,
+        "sha256": "e9ffeebfb486e68ecde021cf3821b7c96181b2687a20263d16843b1f601e78e7"
+      },
+      "before": {
+        "bytes": 181659,
+        "sha256": "cdfec18fcb03bdf79fc08c8dd92a525a3dd5e4676dbf05cbf28f4423908fa8ba"
+      },
+      "path": "src/advanced.rs",
+      "proposal": "docs/validation/m06-optional-row-defaults/advanced-proposed.rs"
+    },
+    {
+      "applied": {
+        "bytes": 35697,
+        "mode": 420,
+        "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5"
+      },
+      "before": {
+        "bytes": 34025,
+        "sha256": "87fa283fe535652036376036b975136659b0daf7b61e151d21ce376a1c8208c8"
+      },
+      "path": "src/services.rs",
+      "proposal": "docs/validation/m06-service-status-retention/proposed-services.rs"
+    },
+    {
+      "applied": {
+        "bytes": 106231,
+        "mode": 420,
+        "sha256": "536505477d294bf3e0d7a9f87a288947f17dbae70d74aaaa5ac8a9d63fd94232"
+      },
+      "before": {
+        "bytes": 105622,
+        "sha256": "333d1ace02a02acbf67efabb48001a0ac242b07ee1e1063aafe2b00b71dbce6e"
+      },
+      "path": "src/runtime.rs",
+      "proposal": "docs/validation/m06-service-status-retention/proposed-runtime.rs"
+    },
+    {
+      "applied": {
+        "bytes": 9440,
+        "mode": 420,
+        "sha256": "3b4a40104632664642d6be8ebc621c2aeac97b0053f8b1688a7b86ecada90e11"
+      },
+      "before": null,
+      "path": "tests/services_optional_defaults.rs",
+      "proposal": "docs/validation/m06-optional-row-defaults/services_optional_defaults-proposed.rs"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Only root-approved post-scope defaults/status/API-retention and six regression tests",
+  "source_gate_completed": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-independent-dhcp-services/run2-passed/RESULTS.json"
+}

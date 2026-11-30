@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-25T12:10:19.227038+00:00",
+  "result": "PASS",
+  "scope": "Independent source/refusal review and execution of existing offline shell-stub tests; no production edit, native guest or actual network command",
+  "root_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/RESULTS.json",
+    "bytes": 9332,
+    "sha256": "76d4612ade50b66ed13fff737725c88dcc513bdb01319ee542ee77c86dea7ccb"
+  },
+  "before_selector_file": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/before-core-m05-inspection-selftest.sh",
+    "bytes": 21723,
+    "sha256": "9b263397d1549612cade2e4aab167fadaf4381c0f28a7a6feaa70247a844f8f9"
+  },
+  "after_selector_file": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/core-m05-inspection-selftest.sh",
+    "bytes": 23181,
+    "sha256": "60271d90e143e04e949aa235274bb0dc56407aa65e4a08ad07ccd17d3f4af1a3"
+  },
+  "registered_test_module": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/test-services-ipv6-probe.py",
+    "bytes": 8245,
+    "sha256": "c9548608fd8f3b3f7fd24d215d7346594697668b5c0d23ca237ec2f50d59a51d"
+  },
+  "shipped_busybox": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/busybox",
+    "bytes": 2024544,
+    "sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd"
+  },
+  "only_eve_marker_changed": true,
+  "packet_commands_namespace_guard_and_all32_runtime_assertions_unchanged": true,
+  "static_check_statements": 26,
+  "runtime_assertion_accounting": "23 unindented statements plus3 loop statements for each of3 fixture modes yields32 runtime assertions.",
+  "registered_module_runs": [
+    {
+      "shell": "host-sh-awk",
+      "test_methods": 8,
+      "exit": 0,
+      "log": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/independent-host-sh-awk.log",
+        "bytes": 1512,
+        "sha256": "99aec78aa89891258b79c89c20e504dd7c950659a79af3100047a8bdb54f779b"
+      }
+    },
+    {
+      "shell": "shipped-busybox",
+      "test_methods": 8,
+      "exit": 0,
+      "log": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/independent-shipped-busybox.log",
+        "bytes": 1512,
+        "sha256": "87ab0b7c1c4fe87b8ac995400d3ab057fd4a8dd4fab01c0fb093972a25b93441"
+      }
+    }
+  ],
+  "actual_exported_line_observations": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/independent-actual-line-observations.json",
+    "bytes": 2287,
+    "sha256": "3813f58d3bba1ab0d633c8caa33f77305b68fae0a5e24d3cf03b67fa16f129be"
+  },
+  "original_failed_log": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/failed-core-inspection6.log",
+    "bytes": 6048,
+    "sha256": "ad856ef36a20bf419142004fabf4cdc0fb1e8a9a001d22a20ca2650e3efa9d0c"
+  },
+  "actual_lines_are_a_redacted_export_not_unmodified_json": true,
+  "actual_selector_controls_used_verbatim_lines": true,
+  "review_findings": [
+    "IPv6 parsing is bounded to39 ASCII hex/colon characters and exactly eight validated1\u20134digit hextets.",
+    "At most one compression gap is allowed and it must expand at least one hextet; leading/trailing empty or extra groups are rejected.",
+    "Case and zero-padding changes retain numeric identity; wrong hosts, wrong prefixes, malformed addresses, wrong SID/action/protocol and cross-record mixing remain refused by the executed regression.",
+    "The first matching endpoint field is used; a later nested flow endpoint cannot replace a wrong top-level endpoint.",
+    "The existing IPv4 branch, packet commands, deadlines and namespace guard are outside the modified function and byte-identical."
+  ],
+  "all46_production_inputs_unchanged": true,
+  "new_native_pass_claimed": false,
+  "prior_aggregate_failure_preserved": true,
+  "next_native_retry_pending": true
+}

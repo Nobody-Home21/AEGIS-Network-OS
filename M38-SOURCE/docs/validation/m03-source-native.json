@@ -1,0 +1,170 @@
+{
+  "mode": "selftest",
+  "iso_sha256": "8d1830709992f22d2a36cc1ce454034e46ba84a1ccf0d3411fb026b8934b2f4c",
+  "iso_sha256_after": "8d1830709992f22d2a36cc1ce454034e46ba84a1ccf0d3411fb026b8934b2f4c",
+  "harness_sha256": "154c05ad503044a2103df198111948016dc43f87e787fdf4f71faf228b74cd32",
+  "https_test_read_timeout_seconds": 20,
+  "transport": "QMP keyboard and actual VGA; serial device disabled",
+  "diagnostic_media": "Separate read-only CD, mounted only after authenticated login; explicit nc/httpd fixture services and read-only stat observation; product executables unchanged",
+  "diagnostic_files_sha256": {
+    "console-check": "cdee3fe58adba398da1a2105ecdbdbc25c3470e584584fe51cd81def07867d6f",
+    "detection-check": "f3ad157f937d53a455b42bd27e60252e40994507545939165e28536addde325c",
+    "guest-selftest": "106a9c0113ef23cf00b89248f408f3f40fb50545d2877036edbf87ddcdfe965d",
+    "worker-selftest": "d34e4df74d54bc468485db6ed4a52552133fcae0aafbe3ed40bb116082fee95b",
+    "busybox": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "control-probe": "f56e7842444f605295a6e1ed3b4579d70e9a2a1f5ec9514d48b5996000b0746e"
+  },
+  "default_boot_received_no_input": true,
+  "checks": [
+    {
+      "test": "Default untouched ISO boot visibly reaches the VGA login prompt",
+      "result": "PASS"
+    },
+    {
+      "test": "VGA framebuffer visibly identifies the shared admin account",
+      "result": "PASS"
+    },
+    {
+      "test": "Requested default password is available without a setup interaction",
+      "result": "PASS"
+    },
+    {
+      "test": "No serial or boot-menu selection is required",
+      "result": "PASS"
+    },
+    {
+      "test": "Console banner reports the DHCP-provided LAN management address",
+      "result": "PASS"
+    },
+    {
+      "test": "HTTPS management starts before console login or interface enrollment",
+      "result": "PASS"
+    },
+    {
+      "test": "Served bootstrap certificate is an explicit non-CA end entity",
+      "result": "PASS"
+    },
+    {
+      "test": "Served bootstrap certificate explicitly permits TLS server authentication",
+      "result": "PASS"
+    },
+    {
+      "test": "Bootstrap key usage permits TLS without certificate-signing authority",
+      "result": "PASS"
+    },
+    {
+      "test": "Embedded web UI is available by default",
+      "result": "PASS"
+    },
+    {
+      "test": "Unauthenticated management API remains protected",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator bearer token is not disclosed before console authentication",
+      "result": "PASS"
+    },
+    {
+      "test": "Default admin/aegis authenticates HTTPS management before console login",
+      "result": "PASS"
+    },
+    {
+      "test": "Default-password status is explicit without a forced change gate",
+      "result": "PASS"
+    },
+    {
+      "test": "Default web management uses the live appliance controller",
+      "result": "PASS"
+    },
+    {
+      "test": "Automatic DHCP LAN and routed startup are active without interface enrollment",
+      "result": "PASS"
+    },
+    {
+      "test": "Incorrect local console password is rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "Default admin/aegis opens the actual local shell",
+      "result": "PASS"
+    },
+    {
+      "test": "Logging out returns to a visible authenticated-login prompt",
+      "result": "PASS"
+    },
+    {
+      "test": "First login does not silently change or hide the configured default password",
+      "result": "PASS"
+    },
+    {
+      "test": "Local shell requires and accepts authentication again",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated passwd command rotates the shared console and web credential",
+      "result": "PASS"
+    },
+    {
+      "test": "Console password rotation invalidates the previous web session",
+      "result": "PASS"
+    },
+    {
+      "test": "Web login rejects the old default password after console rotation",
+      "result": "PASS"
+    },
+    {
+      "test": "The console-updated password authenticates the real HTTPS login endpoint",
+      "result": "PASS"
+    },
+    {
+      "test": "Successful shared password rotation clears the default-password notice",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA-launched guest validation completes",
+      "result": "PASS"
+    },
+    {
+      "test": "Guest automatic-network, shared-credential and restart checks pass",
+      "result": "PASS"
+    },
+    {
+      "test": "Native detection validation, sensor reload and rollback pass in the guest",
+      "result": "PASS"
+    },
+    {
+      "test": "All 52 real packet/Suricata/worker checks pass inside their guest network namespace",
+      "result": "PASS"
+    },
+    {
+      "test": "Controller restart invalidates memory-only web sessions",
+      "result": "PASS"
+    },
+    {
+      "test": "Shared password remains valid for web login after service restart",
+      "result": "PASS"
+    },
+    {
+      "test": "Automatic HTTPS management remains available after retained-state service restart",
+      "result": "PASS"
+    },
+    {
+      "test": "Changed password is not disclosed in the renewed login banner",
+      "result": "PASS"
+    },
+    {
+      "test": "Rotated console password authenticates again after service restart",
+      "result": "PASS"
+    }
+  ],
+  "passed": 35,
+  "guest_checks": 94,
+  "kernel_checks": 52,
+  "detection_checks": 45,
+  "failure": null,
+  "credentials_redacted": true,
+  "qemu_error": "",
+  "last_visible_screen": null,
+  "screenshots": "Private temporary test intermediates removed; not deliverables",
+  "hypervisor": "QEMU TCG,2vCPU,768MiB; BIOS -> ISO default entry -> VGA tty1"
+}

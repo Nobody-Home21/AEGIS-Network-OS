@@ -1,0 +1,26 @@
+--- native_utm.before.rs
++++ tests/native_utm.rs
+@@ -1804,6 +1804,12 @@
+         "/usr/sbin/nft",
+         &["--json", "list", "chain", "inet", "aegis_geo", "output"],
+     )?)?;
++    let readback = serde_json::to_string(&observed)?;
++    ensure!(
++        readback.len() <= 16 * 1024,
++        "combined Geo output readback exceeds diagnostic bound"
++    );
++    println!("NATIVE_GEO_OUTPUT {readback}");
+     observed["nftables"]
+         .as_array()
+         .context("Geo kernel rule list missing")?
+@@ -1811,7 +1817,9 @@
+         .find_map(|entry| {
+             entry
+                 .get("rule")
+-                .filter(|r| r["comment"] == "geo:proxy-origin:blocked:ipv4")
++                // This fixture imports one IPv4 database. The compiler adds a
++                // family suffix only when both database families are present.
++                .filter(|r| r["comment"] == "geo:proxy-origin:blocked")
+         })
+         .context("Geo proxy-origin output rule missing")?["expr"]
+         .as_array()

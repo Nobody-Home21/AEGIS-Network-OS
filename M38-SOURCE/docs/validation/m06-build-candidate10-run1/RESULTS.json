@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T13:31:44.543347+00:00",
+  "scope": "Completed optimized-only partial production build; not the complete source matrix, DOM, native, image or lifecycle qualification",
+  "build_result": "BUILT",
+  "source_suite_result": "NOT_RUN_BY_THIS_GATE",
+  "dom_result": "NOT_RUN_BY_THIS_GATE",
+  "native_result": "NOT_RUN_BY_THIS_GATE",
+  "source_output": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-candidate10-build-run1",
+  "controller": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-candidate10-build-run1/bin/aegis",
+    "bytes": 9200144,
+    "sha256": "562c79193c4d4fe4daff80065947a74f0bae1069b72de6e79adb780432c23ff2",
+    "mode": 493,
+    "duplicated_into_this_directory": false
+  },
+  "captured_production_inputs": 48,
+  "all_archive_members_readback_verified": true,
+  "captured_commands_and_streams_verified": true,
+  "copies": {
+    "BUILD-MANIFEST.json": {
+      "bytes": 18589,
+      "sha256": "332185b6bac053b23a093186c1d6afad06356a611c5fa2a2f1eb6b4a67694ea3",
+      "mode": 420
+    },
+    "INPUT-MANIFEST.json": {
+      "bytes": 11510,
+      "sha256": "0d32dd11989ba2af9934af7509c8d2a7d0ed40faa27309097e7ddc8a5c3882e9",
+      "mode": 420
+    },
+    "build-controller10.py": {
+      "bytes": 4691,
+      "sha256": "f8d8897576447506bd737fee42f9d1e85ff5aada3d4e9d1ec77923659974b632",
+      "mode": 420
+    },
+    "cargo-version.command.json": {
+      "bytes": 701,
+      "sha256": "fdd75bd222830653be988a2adc31403b20d4238a96dfad343cbe8f564324142f",
+      "mode": 420
+    },
+    "cargo-version.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "cargo-version.stdout.log": {
+      "bytes": 338,
+      "sha256": "43dfd9b07c0d268f1436e3229aa614fbf3349f3e848cde0b66cf6ade8918f693",
+      "mode": 420
+    },
+    "controller-version.command.json": {
+      "bytes": 733,
+      "sha256": "8532471d0603a647b4de9273c0235e1a15dd48134ab0a3f054c620e43929aac8",
+      "mode": 420
+    },
+    "controller-version.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "controller-version.stdout.log": {
+      "bytes": 12,
+      "sha256": "87819f4a8981cf0f9fdc1baea88e63658dbbefa98ff6f1344bb3967854f049e7",
+      "mode": 420
+    },
+    "production-inputs.tar.gz": {
+      "bytes": 476923,
+      "sha256": "7ee0abce8f50e0469c6e89391fea85a52151cc5327e7ce22221a441d9e39593e",
+      "mode": 420
+    },
+    "qualify-source-as-used.py": {
+      "bytes": 26048,
+      "sha256": "87cf1fce2fe3b4e5d9b7c783da3d752629a5a0f6f7ea74e05d5ffb50845df6b9",
+      "mode": 420
+    },
+    "release-build.command.json": {
+      "bytes": 792,
+      "sha256": "6866d4c64701dff69c9d95b3b1a16a977b0a5f7498d661f84f83e54b3fdfa077",
+      "mode": 420
+    },
+    "release-build.stderr.log": {
+      "bytes": 162,
+      "sha256": "3083691dded1f27ac4e20773253a5fdf30eb7aed9da082d9583bdd10dd6dc2f2",
+      "mode": 420
+    },
+    "release-build.stdout.log": {
+      "bytes": 182970,
+      "sha256": "26472886b372870729b6c1b602d57110a37047147caf0e347bec9867572bd154",
+      "mode": 420
+    },
+    "rustc-version.command.json": {
+      "bytes": 701,
+      "sha256": "939c20bf20be98d35b62cd95c1cf8e50ed9631295f472c4db72914a97aefbbec",
+      "mode": 420
+    },
+    "rustc-version.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "rustc-version.stdout.log": {
+      "bytes": 198,
+      "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6",
+      "mode": 420
+    },
+    "rustdoc-version.command.json": {
+      "bytes": 709,
+      "sha256": "df6efd3b147cf78a8c80e7d4ed0806f286f820428b6de28e78689adb8a268802",
+      "mode": 420
+    },
+    "rustdoc-version.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "rustdoc-version.stdout.log": {
+      "bytes": 202,
+      "sha256": "13a2de209fdb1d33ecdd590c9e705ff4e0af5be9d69019cf1de5932468c25042",
+      "mode": 420
+    }
+  },
+  "current_production_delta": [
+    {
+      "path": "src/backup.rs",
+      "before": {
+        "bytes": 91773,
+        "sha256": "2d3ab9a646d16a709ebc9adf2f303899ce9f8dac8c6be84b40eacffd6e2f1be8",
+        "mode": 420
+      },
+      "after": {
+        "bytes": 91761,
+        "sha256": "9bb35db4dca53f105c490c2fc217b530135d5bcf73541a908549adcf16a15923",
+        "mode": 420
+      }
+    }
+  ],
+  "delta_meaning": "Only removal of unused BTreeSet from backup.rs; exact literal replacement proven and diff preserved. External tests/docs are outside this partial production capture. A new full source gate must bind final bytes.",
+  "all_original_evidence_unchanged": true
+}

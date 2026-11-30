@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "passed": false,
+  "inputs_sha256": {
+    "kernel": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+    "bootstrap": "3d87c3a1bdd5be36594196352e08961ecf8353fe0e595ad842601a7cc266e1ad",
+    "rootfs": "c90093b59c0672b7009c14d4709516dadd58e0b5d1f12fd8b17e76c1becab847",
+    "harness": "fe8f586411d0255f8cbb5775e9db1a495079b1740fe59e7831b7fe2f03451597"
+  },
+  "scope": "Corrupted-root rejection by unchanged early bootstrap under direct kernel launch",
+  "secure_boot_qualified": false,
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "mutation": {
+    "rootfs_byte_offset": 4096,
+    "xor": 1
+  },
+  "original_bootstrap_pin_verified": true,
+  "checks": [
+    {
+      "test": "The disposable root payload differs while its length is preserved",
+      "passed": true
+    },
+    {
+      "test": "The unchanged bootstrap refuses the root whose SHA256 does not match its embedded pin",
+      "passed": true
+    },
+    {
+      "test": "Failure remains at the early recovery boundary",
+      "passed": false
+    }
+  ],
+  "corrupted_rootfs_sha256": "7532610afc4c2e37a9cc013d6a0b0df6030acf81599c861e3076fa87e8e90f05",
+  "diagnostic_iso_sha256": "8e70284ec0324d0f3991b271cb2c053452a308bb5eadf7b9948d3e568dfd1902",
+  "failure": "Failure remains at the early recovery boundary",
+  "console_observation": "SeaBIOS (version 1.16.3-debian-1.16.3-2) Booting from ROM... No EFI environment detected. early console in extract_kernel input_data: 0x0000000002ea22c4 input_len: 0x0000000000e67ead output: 0x0000000001000000 output_len: 0x0000000002cbcc9c kernel_total_size: 0x0000000002a30000 needed_size: 0x0000000002e00000 trampoline_32bit: 0x000000000009d000 Physical KASLR using RDRAND RDTSC... Virtual KASLR using RDRAND RDTSC... Decompressing Linux... Parsing ELF... Performing relocations... done. Booting the kernel (entry_offset: 0x0000000000000000). AEGIS immutable root: Available optical root payload failed its embedded SHA-256 check. Network services remain stopped."
+}

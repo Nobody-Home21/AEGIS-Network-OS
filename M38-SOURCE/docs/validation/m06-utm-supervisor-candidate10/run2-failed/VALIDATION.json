@@ -1,0 +1,77 @@
+{
+  "kind": "aegis-native-product-supervisor-attempt",
+  "recorded_at": "2026-11-25T13:10:13.546303+00:00",
+  "status": "FAIL",
+  "native_case": "guest_utm_product_supervisor_gate",
+  "native_duration_seconds": 109.04,
+  "native_exit": 101,
+  "first_failing_operation": "Initial strict-TLS proxied clean fetch after successful protected policy stage and confirmation",
+  "failure": "TCP connection refused while Squid performs asynchronous post-activation reconfiguration",
+  "api_stage_and_confirmation_completed": true,
+  "controller_identity_unchanged": true,
+  "exact_pid_ready_observed": true,
+  "planned_supervisor_restart_reached": false,
+  "inputs_unchanged": true,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "native_utm_sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74",
+  "limits": [
+    "Original run1 connection-reset failure remains preserved and separately unattributed.",
+    "Projected audit fields are bounded shape observations, not independent cryptographic audit-chain verification.",
+    "The product-supervisor case remains failed; independent UTM, adaptive coexistence and cold-profile passes do not qualify its unexecuted restart assertions.",
+    "No source edit, compiler invocation or guest retry was performed as part of this read-only diagnosis."
+  ],
+  "files": [
+    {
+      "path": "SOURCE-TRACE.json",
+      "bytes": 2582,
+      "sha256": "707918f995979ff4af9a8f7d08c51c73cb25e2b449dcd6416ce0cbb59265f1e6"
+    },
+    {
+      "path": "aegis-native10-utm-fixture5.lineage.json",
+      "bytes": 2604,
+      "sha256": "996d853bf5b2f18f0aed570976df827e93c3b027ec10bb2439723de3d806386b"
+    },
+    {
+      "path": "aegis-native10-utm-fixture5.manifest.json",
+      "bytes": 3094,
+      "sha256": "674d85f36eb12a7b2c59551654f0bd4d1606b5a637c301ac0c42ce8c46a6c92d"
+    },
+    {
+      "path": "src__extensions.rs",
+      "bytes": 28407,
+      "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+    },
+    {
+      "path": "src__runtime.rs",
+      "bytes": 93989,
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+    },
+    {
+      "path": "src__utm.rs",
+      "bytes": 142756,
+      "sha256": "fcc5209c8b7c25ca739ffed2b19e677cffe3cd83b46c7623f7ea97eaf03bf708"
+    },
+    {
+      "path": "tests__native_utm.rs",
+      "bytes": 111309,
+      "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+    },
+    {
+      "path": "utm-supervisor-run2.guest.log",
+      "bytes": 10732,
+      "sha256": "6f1bdda467b465f46e92a8a5c8284db8eb4ea7f3c77029a9ecad2b988c650109"
+    },
+    {
+      "path": "utm-supervisor-run2.json",
+      "bytes": 3342,
+      "sha256": "b128b780b90d28c48436c1f4e82772a7640dc124961fa079690f65e5e04d59b6"
+    },
+    {
+      "path": "utm-supervisor-run2.launch.json",
+      "bytes": 1276,
+      "sha256": "3e055b35cae5e589c8cdb0fb761527d2b9bf56c55719be0ac72fdf56a0291fd8"
+    }
+  ]
+}

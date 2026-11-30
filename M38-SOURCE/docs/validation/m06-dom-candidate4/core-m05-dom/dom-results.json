@@ -1,0 +1,110 @@
+{
+  "binary_sha256": "a5adbb1f6d9773d8a3685daff6ebef505dc2b39b37007f8d9b05440db5db359a",
+  "binary_bytes": 8272208,
+  "checks": [
+    {
+      "name": "Routes page distinguishes lab intent from actual kernel observations",
+      "result": "PASS"
+    },
+    {
+      "name": "Neighbors page does not invent host observations",
+      "result": "PASS"
+    },
+    {
+      "name": "Static route form persists a typed stable-interface route",
+      "result": "PASS"
+    },
+    {
+      "name": "Route disable uses the guarded network transaction",
+      "result": "PASS"
+    },
+    {
+      "name": "IPv6 discard route clears nexthop and interface fields",
+      "result": "PASS"
+    },
+    {
+      "name": "Bridge form records explicit access-port and router PVID membership",
+      "result": "PASS"
+    },
+    {
+      "name": "Moving L3 to a bridge migrates route stable-interface references",
+      "result": "PASS"
+    },
+    {
+      "name": "Rejected filtering change preserves existing management membership",
+      "result": "PASS"
+    },
+    {
+      "name": "Bridge removal returns route references with L3 addressing",
+      "result": "PASS"
+    },
+    {
+      "name": "aliases form reaches typed service configuration",
+      "result": "PASS"
+    },
+    {
+      "name": "ptr_records form reaches typed service configuration",
+      "result": "PASS"
+    },
+    {
+      "name": "srv_records form reaches typed service configuration",
+      "result": "PASS"
+    },
+    {
+      "name": "txt_records form reaches typed service configuration",
+      "result": "PASS"
+    },
+    {
+      "name": "DNS TXT content renders as escaped data",
+      "result": "PASS"
+    },
+    {
+      "name": "Conditional forwarding saves an explicit private-answer exception",
+      "result": "PASS"
+    },
+    {
+      "name": "Unobserved DNSSEC support cannot be enabled through the UI",
+      "result": "PASS"
+    },
+    {
+      "name": "Router resolution remains enabled when LAN DNS serving is disabled",
+      "result": "PASS"
+    },
+    {
+      "name": "Dedicated resolver discloses dynamic-name sharing limitation",
+      "result": "PASS"
+    },
+    {
+      "name": "Re-enabling LAN DNS returns to a shared resolver",
+      "result": "PASS"
+    },
+    {
+      "name": "Fresh lab policy contains an editable DHCP pool",
+      "result": "PASS"
+    },
+    {
+      "name": "DHCP domain, NTP, and classless-route options persist through the real API",
+      "result": "PASS"
+    },
+    {
+      "name": "Route removal is reflected in persisted configuration",
+      "result": "PASS"
+    },
+    {
+      "name": "An in-flight refresh cannot attach stale indexed DNS edits to a newer revision",
+      "result": "PASS"
+    },
+    {
+      "name": "No JavaScript runtime errors",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "scope": "Real local controller and JS DOM; no host enforcement",
+  "limitations": [
+    "No rendered geometry or pixels",
+    "No real browser CSP execution",
+    "Native dialog methods are shimmed",
+    "One transient network read error is an explicit fixture"
+  ]
+}

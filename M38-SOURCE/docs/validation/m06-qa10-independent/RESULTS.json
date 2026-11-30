@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Read-only payload and selected protected-file verification of constructed QA derivatives; no native update, restore, boot or signing-key-custody claim.",
+  "composition": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-derivative-evidence/COMPOSITION.json",
+    "bytes": 3297,
+    "sha256": "0d357a09541ebb7d8a1f0f5d6045c70832e03ed7e58aa532085bbd22d7b1e36b"
+  },
+  "verifier": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-qa10-independent/verify.py",
+    "bytes": 8416,
+    "sha256": "62eec734a8802838d32f3304e32cf94139137e224fbbea6b45bb9fa3fa68a249"
+  },
+  "archive_reader": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/unsquashfs",
+    "bytes": 157112,
+    "sha256": "1ecc68e64fbc975c0b1959cbf21cefb4c2376b0bcc5cec695f757b60165aae1e"
+  },
+  "original_payloads_verified": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+      "bytes": 114470912,
+      "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/vmlinuz",
+      "bytes": 15197184,
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-initramfs.cpio.gz",
+      "bytes": 2388535,
+      "sha256": "d89b99396680e09952feae30dbfd2fe2f469693635e6b9c2a9af37cab9db8d6f"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/rootfs.squashfs",
+      "bytes": 75968512,
+      "sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5"
+    }
+  ],
+  "derivatives": [
+    {
+      "label": "base",
+      "must_not_deploy": true,
+      "receipt": {
+        "path": "/tmp/aegis-qa06-candidate10-base/QA-DERIVATION.json",
+        "bytes": 1366,
+        "sha256": "418b26a044e3a9d389f553a305043b02486b8db864223476adb0676f6b428c27"
+      },
+      "payloads": [
+        {
+          "path": "/tmp/aegis-qa06-candidate10-base/vmlinuz",
+          "bytes": 15197184,
+          "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+        },
+        {
+          "path": "/tmp/aegis-qa06-candidate10-base/initramfs.gz",
+          "bytes": 2388529,
+          "sha256": "65110172a27ccc4ad13583408098936319b4e0b8c12b0496b3c77dd53c2fa544"
+        },
+        {
+          "path": "/tmp/aegis-qa06-candidate10-base/rootfs.squashfs",
+          "bytes": 75968512,
+          "sha256": "7bea88eeeead71182bb47e3ede602736b539c0a117f56d74a48e49a472a86c42"
+        },
+        {
+          "path": "/tmp/aegis-qa06-candidate10-base/aegis-validation-x86_64-bios.iso",
+          "bytes": 114470912,
+          "sha256": "96d895d1c0fbcbc4ba3b8873952bc7b597f9dd3efd62ed131629facefb5c5639"
+        }
+      ],
+      "actual_controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+      "actual_public_trust_sha256": "8df754473b763a44a050da0ebdc66b27269fe44711945014ebd46dc79a8eac0d",
+      "actual_release": {
+        "schema_version": 1,
+        "product": "aegis-network-os",
+        "architecture": "x86_64",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "version": "0.6.0",
+        "sequence": 600,
+        "state_schema": 4
+      },
+      "bootstrap_pin_matches_rootfs": true,
+      "private_key_fields_accepted": false
+    },
+    {
+      "label": "601",
+      "must_not_deploy": true,
+      "receipt": {
+        "path": "/tmp/aegis-qa06-candidate10-601/QA-DERIVATION.json",
+        "bytes": 1599,
+        "sha256": "9b933d5cbccfbcfd0340c387c6c56228b4f6c4e15010ff175921d6f66ab06ad9"
+      },
+      "payloads": [
+        {
+          "path": "/tmp/aegis-qa06-candidate10-601/vmlinuz",
+          "bytes": 15197184,
+          "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+        },
+        {
+          "path": "/tmp/aegis-qa06-candidate10-601/initramfs.gz",
+          "bytes": 2388528,
+          "sha256": "70850907887fa7fb240a148698f41241f499f0f9410546518d5be39a44f844be"
+        },
+        {
+          "path": "/tmp/aegis-qa06-candidate10-601/rootfs.squashfs",
+          "bytes": 75968512,
+          "sha256": "d2999f7d32fc14bce86be2c100db279a8554214ccdc5400dea56acfbc2e72d6a"
+        }
+      ],
+      "actual_controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+      "actual_public_trust_sha256": "8df754473b763a44a050da0ebdc66b27269fe44711945014ebd46dc79a8eac0d",
+      "actual_release": {
+        "schema_version": 1,
+        "product": "aegis-network-os",
+        "architecture": "x86_64",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "version": "0.6.0-lifecycle.601",
+        "sequence": 601,
+        "state_schema": 4
+      },
+      "bootstrap_pin_matches_rootfs": true,
+      "private_key_fields_accepted": false
+    },
+    {
+      "label": "602",
+      "must_not_deploy": true,
+      "receipt": {
+        "path": "/tmp/aegis-qa06-candidate10-602/QA-DERIVATION.json",
+        "bytes": 1599,
+        "sha256": "fb0861cd4ce332f0b454751faf0a0e74352fd8fc435516a3a2971ece69b23e6d"
+      },
+      "payloads": [
+        {
+          "path": "/tmp/aegis-qa06-candidate10-602/vmlinuz",
+          "bytes": 15197184,
+          "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+        },
+        {
+          "path": "/tmp/aegis-qa06-candidate10-602/initramfs.gz",
+          "bytes": 2388535,
+          "sha256": "11e84779387efafb1fecb6ec23556f99b67b2fd4b6bed05d349c8ab721f72293"
+        },
+        {
+          "path": "/tmp/aegis-qa06-candidate10-602/rootfs.squashfs",
+          "bytes": 75968512,
+          "sha256": "6c72a35c00284adcdb8414d7c6e0cab95aaf2816eead04eed1578d7eff4cc548"
+        }
+      ],
+      "actual_controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+      "actual_public_trust_sha256": "8df754473b763a44a050da0ebdc66b27269fe44711945014ebd46dc79a8eac0d",
+      "actual_release": {
+        "schema_version": 1,
+        "product": "aegis-network-os",
+        "architecture": "x86_64",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "version": "0.6.0-lifecycle.602",
+        "sequence": 602,
+        "state_schema": 4
+      },
+      "bootstrap_pin_matches_rootfs": true,
+      "private_key_fields_accepted": false
+    }
+  ],
+  "original_production_files_changed": false,
+  "new_guest_started": false,
+  "private_signing_keys_read": false,
+  "native_lifecycle_results": "PENDING separate execution"
+}

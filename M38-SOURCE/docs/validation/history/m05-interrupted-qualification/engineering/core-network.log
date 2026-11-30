@@ -1,0 +1,206 @@
+CORE_NATIVE_NAMESPACE_BASELINE isolated=1 active_links=0 addresses=0 routes=0 firewall_tables=0
+PRODUCT_VLAN_RULES_SHA256=[REDACTED CONSOLE CREDENTIAL]
+CORE_NATIVE_SCOPE topology=manual_linux static_routes=manual_linux access_admission=exact_product_compiler_artifact product_api_transactions=separate_parent_gate
+PASS 1: nft --check --file /run/m05-product-bridge-vlan.nft
+PASS 2: nft --file /run/m05-product-bridge-vlan.nft
+		iifname "lan0" ether type { 8021q, 8021ad } counter packets 0 bytes 0 drop comment "aegis-access:lan0"
+PASS 3: grep -F aegis-access:lan0 /run/aegis-core-m05-12361/compiled-admission.txt
+PASS 4: ip link add br-core type bridge stp_state 0 vlan_filtering 1 vlan_default_pvid 0
+PASS 5: zero default PVID has no implicit VLAN1 membership
+PASS 6: bridge vlan add dev br-core vid 10 pvid untagged self
+PASS 7: bridge vlan add dev br-core vid 20 self
+PASS 8: bridge vlan add dev lan0 vid 10 pvid untagged master
+PASS 9: bridge vlan add dev trunk0 vid 10 master
+PASS 10: bridge vlan add dev trunk0 vid 20 master
+PASS 11: bridge vlan add dev guest0 vid 20 pvid untagged master
+[{"ifname":"lan0","vlans":[{"vlan":10,"flags":["PVID","Egress Untagged"],"state":"forwarding","mcast_router":1,"neigh_suppress":false}]},{"ifname":"trunk0","vlans":[{"vlan":10,"state":"forwarding","mcast_router":1,"neigh_suppress":false},{"vlan":20,"state":"forwarding","mcast_router":1,"neigh_suppress":false}]},{"ifname":"guest0","vlans":[{"vlan":20,"flags":["PVID","Egress Untagged"],"state":"forwarding","mcast_router":1,"neigh_suppress":false}]},{"ifname":"br-core","vlans":[{"vlan":10,"flags":["PVID","Egress Untagged"],"state":"forwarding","mcast_router":1,"neigh_suppress":false},{"vlan":20,"state":"forwarding","mcast_router":1,"neigh_suppress":false}]}]
+[{"ifindex":10,"ifname":"br-core","flags":["BROADCAST","MULTICAST"],"mtu":1500,"qdisc":"noop","operstate":"DOWN","linkmode":"DEFAULT","group":"default","txqlen":1000,"link_type":"ether","address":"12:3a:b1:90:6b:f8","broadcast":"ff:ff:ff:ff:ff:ff","promiscuity":0,"allmulti":0,"min_mtu":68,"max_mtu":65535,"linkinfo":{"info_kind":"bridge","info_data":{"forward_delay":1500,"hello_time":200,"max_age":2000,"ageing_time":30000,"stp_state":0,"priority":32768,"vlan_filtering":1,"vlan_protocol":"802.1Q","bridge_id":"8000.12:3a:b1:90:6b:f8","root_id":"8000.12:3a:b1:90:6b:f8","root_port":0,"root_path_cost":0,"topology_change":0,"topology_change_detected":0,"hello_timer":0.00,"tcn_timer":0.00,"topology_change_timer":0.00,"gc_timer":0.00,"fdb_n_learned":0,"fdb_max_learned":0,"vlan_default_pvid":0,"vlan_stats_enabled":0,"vlan_stats_per_port":0,"group_fwd_mask":"0","group_addr":"01:80:c2:00:00:00","mcast_snooping":1,"no_linklocal_learn":0,"mcast_vlan_snooping":0,"mst_enabled":0,"mcast_router":1,"mcast_query_use_ifaddr":0,"mcast_querier":0,"mcast_hash_elasticity":16,"mcast_hash_max":4096,"mcast_last_member_cnt":2,"mcast_startup_query_cnt":2,"mcast_last_member_intvl":100,"mcast_membership_intvl":26000,"mcast_querier_intvl":25500,"mcast_query_intvl":12500,"mcast_query_response_intvl":1000,"mcast_startup_query_intvl":3124,"mcast_stats_enabled":0,"mcast_igmp_version":2,"mcast_mld_version":1,"nf_call_iptables":0,"nf_call_ip6tables":0,"nf_call_arptables":0}},"inet6_addr_gen_mode":"eui64","num_tx_queues":1,"num_rx_queues":1,"gso_max_size":65536,"gso_max_segs":65535,"tso_max_size":524280,"tso_max_segs":65535,"gro_max_size":65536,"gso_ipv4_max_size":65536,"gro_ipv4_max_size":65536}]
+PASS 12: grep -E "vlan_filtering"[[:space:]]*:[[:space:]]*1([,}]) /run/aegis-core-m05-12361/bridge.json
+[{"ifindex":10,"ifname":"br-core","flags":["BROADCAST","MULTICAST"],"mtu":1500,"qdisc":"noop","operstate":"DOWN","linkmode":"DEFAULT","group":"default","txqlen":1000,"link_type":"ether","address":"12:3a:b1:90:6b:f8","broadcast":"ff:ff:ff:ff:ff:ff","promiscuity":0,"allmulti":0,"min_mtu":68,"max_mtu":65535,"linkinfo":{"info_kind":"bridge","info_data":{"forward_delay":1500,"hello_time":200,"max_age":2000,"ageing_time":30000,"stp_state":0,"priority":32768,"vlan_filtering":1,"vlan_protocol":"802.1Q","bridge_id":"8000.12:3a:b1:90:6b:f8","root_id":"8000.12:3a:b1:90:6b:f8","root_port":0,"root_path_cost":0,"topology_change":0,"topology_change_detected":0,"hello_timer":0.00,"tcn_timer":0.00,"topology_change_timer":0.00,"gc_timer":0.00,"fdb_n_learned":0,"fdb_max_learned":0,"vlan_default_pvid":0,"vlan_stats_enabled":0,"vlan_stats_per_port":0,"group_fwd_mask":"0","group_addr":"01:80:c2:00:00:00","mcast_snooping":1,"no_linklocal_learn":0,"mcast_vlan_snooping":0,"mst_enabled":0,"mcast_router":1,"mcast_query_use_ifaddr":0,"mcast_querier":0,"mcast_hash_elasticity":16,"mcast_hash_max":4096,"mcast_last_member_cnt":2,"mcast_startup_query_cnt":2,"mcast_last_member_intvl":100,"mcast_membership_intvl":26000,"mcast_querier_intvl":25500,"mcast_query_intvl":12500,"mcast_query_response_intvl":1000,"mcast_startup_query_intvl":3124,"mcast_stats_enabled":0,"mcast_igmp_version":2,"mcast_mld_version":1,"nf_call_iptables":0,"nf_call_ip6tables":0,"nf_call_arptables":0}},"inet6_addr_gen_mode":"eui64","num_tx_queues":1,"num_rx_queues":1,"gso_max_size":65536,"gso_max_segs":65535,"tso_max_size":524280,"tso_max_segs":65535,"gro_max_size":65536,"gso_ipv4_max_size":65536,"gro_ipv4_max_size":65536}]
+PASS 13: grep -E "vlan_default_pvid"[[:space:]]*:[[:space:]]*0([,}]) /run/aegis-core-m05-12361/bridge.json
+PASS 14: tagged-only trunk has no native PVID
+PING 192.168.10.1 (192.168.10.1): 56 data bytes
+64 bytes from 192.168.10.1: seq=0 ttl=64 time=1.569 ms
+
+--- 192.168.10.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.569/1.569/1.569 ms
+PASS 15: positive_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I peer_a -c 1 -W 2 192.168.10.1
+PING 192.168.10.2 (192.168.10.2): 56 data bytes
+64 bytes from 192.168.10.2: seq=0 ttl=64 time=0.682 ms
+
+--- 192.168.10.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.682/0.682/0.682 ms
+PASS 16: positive_ping ip netns exec core-trunk-12361 /mnt/m04/busybox ping -I v10 -c 1 -W 2 192.168.10.2
+PING 192.168.20.2 (192.168.20.2): 56 data bytes
+64 bytes from 192.168.20.2: seq=0 ttl=64 time=0.594 ms
+
+--- 192.168.20.2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.594/0.594/0.594 ms
+PASS 17: positive_ping ip netns exec core-trunk-12361 /mnt/m04/busybox ping -I v20 -c 1 -W 2 192.168.20.2
+PING 192.168.20.1 (192.168.20.1): 56 data bytes
+64 bytes from 192.168.20.1: seq=0 ttl=64 time=0.538 ms
+
+--- 192.168.20.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.538/0.538/0.538 ms
+PASS 18: positive_ping ip netns exec core-guest-12361 /mnt/m04/busybox ping -I peer_g -c 1 -W 2 192.168.20.1
+PING 2001:db8:10::1 (2001:db8:10::1): 56 data bytes
+64 bytes from 2001:db8:10::1: seq=0 ttl=64 time=1.412 ms
+
+--- 2001:db8:10::1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.412/1.412/1.412 ms
+PASS 19: positive_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -6 -I peer_a -c 1 -W 2 2001:db8:10::1
+PING 192.168.10.1 (192.168.10.1): 56 data bytes
+
+--- 192.168.10.1 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 20: negative_ping ip netns exec core-trunk-12361 /mnt/m04/busybox ping -I peer_t -c 1 -W 2 192.168.10.1
+PING 192.168.10.1 (192.168.10.1): 56 data bytes
+
+--- 192.168.10.1 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 21: negative_ping ip netns exec core-trunk-12361 /mnt/m04/busybox ping -I v30 -c 1 -W 2 192.168.10.1
+PING 192.168.10.1 (192.168.10.1): 56 data bytes
+
+--- 192.168.10.1 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 22: negative_ping ip netns exec core-trunk-12361 /mnt/m04/busybox ping -I v1 -c 1 -W 2 192.168.10.1
+PING 192.168.10.2 (192.168.10.2): 56 data bytes
+
+--- 192.168.10.2 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 23: negative_ping ip netns exec core-guest-12361 /mnt/m04/busybox ping -I peer_g -c 1 -W 2 192.168.10.2
+PING 192.168.10.1 (192.168.10.1): 56 data bytes
+
+--- 192.168.10.1 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 24: negative_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I forged10 -c 1 -W 2 192.168.10.1
+PASS 25: test 7 -gt 0
+PING 192.168.10.1 (192.168.10.1): 56 data bytes
+
+--- 192.168.10.1 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 26: negative_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I forgedad -c 1 -W 2 192.168.10.1
+PASS 27: test 17 -gt 7
+PING 192.168.10.1 (192.168.10.1): 56 data bytes
+64 bytes from 192.168.10.1: seq=0 ttl=64 time=0.488 ms
+
+--- 192.168.10.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.488/0.488/0.488 ms
+PASS 28: positive_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I peer_a -c 1 -W 2 192.168.10.1
+PRODUCT_ACCESS_PACKET_PROOF source_sha256=[REDACTED CONSOLE CREDENTIAL] customer_tag_denied=1 provider_tag_denied=1 untagged_control=1 counter=17
+net.ipv4.ip_forward = 1
+PASS 29: sysctl -w net.ipv4.ip_forward=1
+net.ipv6.conf.all.forwarding = 1
+PASS 30: sysctl -w net.ipv6.conf.all.forwarding=1
+PASS 31: ip -4 route add unicast 198.51.100.9/32 via 192.0.2.2 dev wan0 metric 73 proto 242 table main
+PASS 32: ip -4 route add unicast 198.51.100.9/32 via 192.0.2.2 dev wan0 metric 190 proto 242 table main
+PASS 33: ip -6 route add unicast 2001:db8:3::9/128 via 2001:db8:2::2 dev wan0 metric 73 proto 242 table main
+198.51.100.9 via 192.0.2.2 dev wan0 proto 242 metric 73 
+PASS 34: grep -F metric 73 /run/aegis-core-m05-12361/selected-route4
+PING 198.51.100.9 (198.51.100.9): 56 data bytes
+64 bytes from 198.51.100.9: seq=0 ttl=63 time=0.807 ms
+
+--- 198.51.100.9 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.807/0.807/0.807 ms
+PASS 35: positive_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I peer_a -c 1 -W 2 198.51.100.9
+PING 2001:db8:3::9 (2001:db8:3::9): 56 data bytes
+64 bytes from 2001:db8:3::9: seq=0 ttl=63 time=1.480 ms
+
+--- 2001:db8:3::9 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.480/1.480/1.480 ms
+PASS 36: positive_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -6 -I peer_a -c 1 -W 2 2001:db8:3::9
+PASS 37: ip -4 route del unicast 198.51.100.9/32 via 192.0.2.2 dev wan0 metric 73 proto 242 table main
+198.51.100.9 via 192.0.2.2 dev wan0 proto 242 metric 190 
+PASS 38: grep -F metric 190 /run/aegis-core-m05-12361/selected-route4-backup
+PING 198.51.100.9 (198.51.100.9): 56 data bytes
+64 bytes from 198.51.100.9: seq=0 ttl=63 time=1.236 ms
+
+--- 198.51.100.9 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.236/1.236/1.236 ms
+PASS 39: positive_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I peer_a -c 1 -W 2 198.51.100.9
+PASS 40: ip -4 route del unicast 198.51.100.9/32 via 192.0.2.2 dev wan0 metric 190 proto 242 table main
+PASS 41: ip -6 route del unicast 2001:db8:3::9/128 via 2001:db8:2::2 dev wan0 metric 73 proto 242 table main
+PASS 42: ip -4 route add blackhole 198.51.100.9/32 metric 73 proto 242 table main
+PASS 43: ip -6 route add blackhole 2001:db8:3::9/128 metric 73 proto 242 table main
+[{"type":"blackhole","dst":"198.51.100.9","protocol":"242","metric":73,"flags":[]}]
+PASS 44: grep -E "type"[[:space:]]*:[[:space:]]*"blackhole" /run/aegis-core-m05-12361/reject4-blackhole.json
+[{"type":"blackhole","dst":"2001:db8:3::9","dev":"lo","protocol":"242","metric":73,"flags":[],"pref":"medium"}]
+PASS 45: grep -E "type"[[:space:]]*:[[:space:]]*"blackhole" /run/aegis-core-m05-12361/reject6-blackhole.json
+PING 198.51.100.9 (198.51.100.9): 56 data bytes
+
+--- 198.51.100.9 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 46: negative_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I peer_a -c 1 -W 2 198.51.100.9
+PING 2001:db8:3::9 (2001:db8:3::9): 56 data bytes
+
+--- 2001:db8:3::9 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 47: negative_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -6 -I peer_a -c 1 -W 2 2001:db8:3::9
+PASS 48: ip -4 route del blackhole 198.51.100.9/32 metric 73 proto 242 table main
+PASS 49: ip -6 route del blackhole 2001:db8:3::9/128 metric 73 proto 242 table main
+PASS 50: ip -4 route add unreachable 198.51.100.9/32 metric 73 proto 242 table main
+PASS 51: ip -6 route add unreachable 2001:db8:3::9/128 metric 73 proto 242 table main
+[{"type":"unreachable","dst":"198.51.100.9","protocol":"242","metric":73,"flags":[]}]
+PASS 52: grep -E "type"[[:space:]]*:[[:space:]]*"unreachable" /run/aegis-core-m05-12361/reject4-unreachable.json
+[{"type":"unreachable","dst":"2001:db8:3::9","dev":"lo","protocol":"242","metric":73,"flags":[],"pref":"medium"}]
+PASS 53: grep -E "type"[[:space:]]*:[[:space:]]*"unreachable" /run/aegis-core-m05-12361/reject6-unreachable.json
+PING 198.51.100.9 (198.51.100.9): 56 data bytes
+
+--- 198.51.100.9 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 54: negative_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I peer_a -c 1 -W 2 198.51.100.9
+PING 2001:db8:3::9 (2001:db8:3::9): 56 data bytes
+
+--- 2001:db8:3::9 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 55: negative_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -6 -I peer_a -c 1 -W 2 2001:db8:3::9
+PASS 56: ip -4 route del unreachable 198.51.100.9/32 metric 73 proto 242 table main
+PASS 57: ip -6 route del unreachable 2001:db8:3::9/128 metric 73 proto 242 table main
+PASS 58: ip -4 route add prohibit 198.51.100.9/32 metric 73 proto 242 table main
+PASS 59: ip -6 route add prohibit 2001:db8:3::9/128 metric 73 proto 242 table main
+[{"type":"prohibit","dst":"198.51.100.9","protocol":"242","metric":73,"flags":[]}]
+PASS 60: grep -E "type"[[:space:]]*:[[:space:]]*"prohibit" /run/aegis-core-m05-12361/reject4-prohibit.json
+[{"type":"prohibit","dst":"2001:db8:3::9","dev":"lo","protocol":"242","metric":73,"flags":[],"pref":"medium"}]
+PASS 61: grep -E "type"[[:space:]]*:[[:space:]]*"prohibit" /run/aegis-core-m05-12361/reject6-prohibit.json
+PING 198.51.100.9 (198.51.100.9): 56 data bytes
+
+--- 198.51.100.9 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 62: negative_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I peer_a -c 1 -W 2 198.51.100.9
+PING 2001:db8:3::9 (2001:db8:3::9): 56 data bytes
+
+--- 2001:db8:3::9 ping statistics ---
+1 packets transmitted, 0 packets received, 100% packet loss
+PASS 63: negative_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -6 -I peer_a -c 1 -W 2 2001:db8:3::9
+PASS 64: ip -4 route del prohibit 198.51.100.9/32 metric 73 proto 242 table main
+PASS 65: ip -6 route del prohibit 2001:db8:3::9/128 metric 73 proto 242 table main
+PASS 66: ip -4 route add unicast 198.51.100.9/32 via 192.0.2.2 dev wan0 metric 73 proto 242 table main
+PASS 67: ip -6 route add unicast 2001:db8:3::9/128 via 2001:db8:2::2 dev wan0 metric 73 proto 242 table main
+PING 198.51.100.9 (198.51.100.9): 56 data bytes
+64 bytes from 198.51.100.9: seq=0 ttl=63 time=0.853 ms
+
+--- 198.51.100.9 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.853/0.853/0.853 ms
+PASS 68: positive_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -I peer_a -c 1 -W 2 198.51.100.9
+PING 2001:db8:3::9 (2001:db8:3::9): 56 data bytes
+64 bytes from 2001:db8:3::9: seq=0 ttl=63 time=0.843 ms
+
+--- 2001:db8:3::9 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.843/0.843/0.843 ms
+PASS 69: positive_ping ip netns exec core-access-12361 /mnt/m04/busybox ping -6 -I peer_a -c 1 -W 2 2001:db8:3::9
+[{"dst":"192.0.2.0/29","dev":"wan0","protocol":"kernel","scope":"link","prefsrc":"192.0.2.1","flags":[]},{"dst":"192.168.10.0/24","dev":"br-core","protocol":"kernel","scope":"link","prefsrc":"192.168.10.1","flags":[]},{"dst":"192.168.20.0/24","dev":"router20","protocol":"kernel","scope":"link","prefsrc":"192.168.20.1","flags":[]},{"dst":"198.51.100.9","gateway":"192.0.2.2","dev":"wan0","protocol":"242","metric":73,"flags":[]}]
+[{"dst":"2001:db8:2::/64","dev":"wan0","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"dst":"2001:db8:3::9","gateway":"2001:db8:2::2","dev":"wan0","protocol":"242","metric":73,"flags":[],"pref":"medium"},{"dst":"2001:db8:10::/64","dev":"br-core","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"dst":"fe80::/64","dev":"lan0","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"dst":"fe80::/64","dev":"br-core","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"dst":"fe80::/64","dev":"router20","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"dst":"fe80::/64","dev":"trunk0","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"dst":"fe80::/64","dev":"guest0","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"dst":"fe80::/64","dev":"wan0","protocol":"kernel","metric":256,"flags":[],"pref":"medium"}]
+[{"dst":"192.168.20.2","dev":"router20","lladdr":"62:b3:ad:70:d1:87","state":["REACHABLE"]},{"dst":"192.0.2.2","dev":"wan0","lladdr":"2e:3b:25:08:9e:c6","state":["REACHABLE"]},{"dst":"192.168.10.2","dev":"br-core","lladdr":"9a:78:88:1c:56:af","state":["REACHABLE"]},{"dst":"fe80::9878:88ff:fe1c:56af","dev":"br-core","lladdr":"9a:78:88:1c:56:af","state":["REACHABLE"]},{"dst":"2001:db8:10::2","dev":"br-core","lladdr":"9a:78:88:1c:56:af","state":["DELAY"]},{"dst":"fe80::f061:31ff:fe03:ded4","dev":"br-core","lladdr":"f2:61:31:03:de:d4","state":["STALE"]},{"dst":"fe80::60b3:adff:fe70:d187","dev":"router20","lladdr":"62:b3:ad:70:d1:87","state":["STALE"]},{"dst":"fe80::2c3b:25ff:fe08:9ec6","dev":"wan0","lladdr":"2e:3b:25:08:9e:c6","state":["REACHABLE"]},{"dst":"fe80::f061:31ff:fe03:ded4","dev":"router20","lladdr":"f2:61:31:03:de:d4","state":["STALE"]},{"dst":"2001:db8:2::2","dev":"wan0","lladdr":"2e:3b:25:08:9e:c6","state":["REACHABLE"]}]
+NATIVE_ROUTE_PACKET_PROOF fixture=manual_linux ipv4_forwarded=1 ipv6_forwarded=1 lower_metric_selected=1 backup_metric_selected=1 blackhole_denied=1 unreachable_denied=1 prohibit_denied=1 restored_controls=1
+AEGIS_CORE_M05_NETWORK_PASS checks=69

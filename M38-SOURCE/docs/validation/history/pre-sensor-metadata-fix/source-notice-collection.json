@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "release": "0.2.0",
+  "image_hashes_unchanged": {
+    "aegis-x86_64.iso": "b7dae5ac1dbc809a91ba983da903d7f3b79e22a37a51f209b6b6449eb1ec491f",
+    "bzImage": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c",
+    "rootfs.cpio.gz": "a75bf71cf8f20b16049ebf193d80aa420466a7eec70a7fdbb2c77bd20cfdd5d7",
+    "kernel.config": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2",
+    "buildroot.config": "87780439e2bd15d495e2eaee95738aa11db18ab845417fbe956debee56d251bd",
+    "kernel-configuration-check.json": "6b0445a8ac1d170ad7c63e89a06104c3d34cca1f6c7f31473323eeb9f4111e56",
+    "profile-correction.json": "27e8efee3303c69f5f0cd7ff23f5d26d7101e3c36eeef4b8462a9f0d95653dd3"
+  },
+  "controller_archive_scope": "Actual built Cargo manifests, license, source, web assets and complete vendored dependency tree",
+  "buildroot_warnings": [
+    "WARNING: the Buildroot source code has not been saved",
+    "WARNING: no hash file for LICENSE"
+  ],
+  "supplements": [
+    {
+      "path": "buildroot-source/buildroot-2026.08.2.tar.xz",
+      "sha256": "bc9497c8e3a734c277e541e2f7fcf9a6275dc92f75bd2f753b05981c54be8705",
+      "purpose": "Pinned Buildroot framework archive omitted by its generic legal collector"
+    }
+  ],
+  "scope": "Collected provenance and notices; not a legal opinion or blanket compliance certification"
+}

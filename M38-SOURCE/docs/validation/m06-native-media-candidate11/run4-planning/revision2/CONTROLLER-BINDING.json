@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T16:14:30.874954+00:00",
+  "result": "PRODUCTION_CONTROLLER_BOUND_QUALIFICATION_PENDING",
+  "source_manifest": {
+    "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.json",
+    "bytes": 82075,
+    "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea",
+    "mode": 420
+  },
+  "production_build_observation": {
+    "scope": "OPTIMIZED_PRODUCTION_BUILD_ONLY_FULL_SOURCE_PENDING",
+    "source_controller_receipt": "/tmp/aegis-source-candidate10-run4/controller.json",
+    "preserved_observed_receipt": {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/revision2/controller-at-production-build.json",
+      "bytes": 357,
+      "sha256": "66ae351910b5a99b85e2fdc0c770538f8d08c127fe421bc7bbfceda72fc55a54",
+      "mode": 420
+    },
+    "controller": {
+      "path": "/tmp/aegis-source-candidate10-run4/bin/aegis",
+      "bytes": 9300664,
+      "sha256": "1d94dd4831c9907f816b4f9b2ca6f5ba3b142f306e3c2f5eaf73f5a82edc5332",
+      "mode": 493
+    },
+    "version_output": "aegis 0.6.0",
+    "source_matrix_complete_at_observation": false,
+    "elf_executed_by_reviewer": false
+  },
+  "outputs": [
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/revision2/CASE-INVENTORY-PLAN.json",
+      "bytes": 69377,
+      "sha256": "997ef059f2eb36821ab15e4d85b77aa7a719d77b43ef33453e43fb7d1b225877",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/revision2/REBUILD-PLAN.json",
+      "bytes": 47645,
+      "sha256": "23a1a3dad2faa47800bb46dc95585168c2db981c35cdf45164ef52bd886b1189",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/revision2/PLAN-READINESS.json",
+      "bytes": 13792,
+      "sha256": "5fee4f0ba7fc77609383537d6e130df9677e0a16f85282e687465ef32d2e17d3",
+      "mode": 420
+    }
+  ],
+  "prior_plans_unchanged": {
+    "CASE-INVENTORY-PLAN.json": {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/CASE-INVENTORY-PLAN.json",
+      "bytes": 67973,
+      "sha256": "d5d8e2b28de2133cb0edb5345abbacca9d471eaad51dc7229c08bdea6c5e1eb9",
+      "mode": 420
+    },
+    "REBUILD-PLAN.json": {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/REBUILD-PLAN.json",
+      "bytes": 46412,
+      "sha256": "34f469f4ebf643a13f4a9867bccaddb4107d382e86b536478281bab08f70f57d",
+      "mode": 420
+    },
+    "PLAN-READINESS.json": {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/PLAN-READINESS.json",
+      "bytes": 11846,
+      "sha256": "9159539c82d502eaa73ae58a0369cb8a17808eed257ea331ac964cb050453c9d",
+      "mode": 420
+    },
+    "COMPLETION.json": {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/COMPLETION.json",
+      "bytes": 2890,
+      "sha256": "beb530f90fea5134e634f59a3a7ee2160e5af52bcabd84315b739c281fc6d874",
+      "mode": 420
+    }
+  },
+  "case_mappings_and_source_bindings_unchanged": true,
+  "original_guard_controls": {
+    "path": "docs/validation/m06-native-media-candidate11/run4-planning/RECONCILIATION-GUARD-CONTROLS.json",
+    "bytes": 5168,
+    "sha256": "9ebabd0e2d35d1a435adf0d2075aad6bad1d61a9cf1a799fd16b0182dd7591b2",
+    "mode": 420
+  },
+  "original_guard_controls_scope": "29 inert checks applied to the unchanged runner and prior source-identical case mappings; no compiled harness execution.",
+  "full_source_result": "PENDING",
+  "compiled_inventory": "PENDING",
+  "image11": "PENDING",
+  "installed_lifecycle": "PENDING",
+  "native_cases": "PENDING",
+  "generator": {
+    "path": "/tmp/bind-native-plan-run4-controller.py",
+    "bytes": 5193,
+    "sha256": "21ce68ec611971d73f749db65295f617aa512ea2e394985cce8df45889c7841f",
+    "mode": 420
+  },
+  "execution": {
+    "controller": false,
+    "test_elf": false,
+    "cargo": false,
+    "guest": false
+  }
+}

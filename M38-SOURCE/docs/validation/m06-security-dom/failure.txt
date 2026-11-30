@@ -1,0 +1,71 @@
+
+AAEGIS NETWORK OSYour network.Your authority.Sign in to the local defense console.UsernamePasswordOpen console →Initial credentials: admin / aegis. Your session stays in this tab’s memory; management requests go only to this appliance.Autonomous defense. Explicit control.0.6 ENGINEERINGAOBSERVEVALIDATEDEFENDLEARNEvery action has a reason.Bounded actions. Recorded outcomes.
+
+AAEGISNETWORK OS×WORKSPACE◈Dashboard⌘Network›·Interfaces·VLANs·Bridges·IP addresses·Routes·ARP & IPv6 neighbors·DHCP clients◇Services›·DNS server & client·DHCP server·Operational services·DHCP leases▥Firewall›·Filter rules·Granular filters·NAT·Raw·Mangle·Address lists·Service ports·Connections·Country access·Queues & QoS·Web protection·Packet inspection◉Defense›·Defense queue·Detection rules·Evidence·Learning·Qualification⎔AI providers⚙System›·Disk & installation·Updates & recovery·Audit trail·Web access·System & policyConnectedaegis
+☰ MenuServices / Operational servicesLAB · NO ENFORCEMENTobserveRefreshLockInitial administrator password is active. Change it whenever you are ready; console and web login share the same password.Change passwordOperational servicesManaged network services with native validation, persistent configuration, and connectivity rollback.Import VPN secretComplete configurationAuthenticated time serviceConfiguredDisabledConfigureDHCP relayConfigured0 enabled entriesConfigureIPv6 RA and DHCPv6Configured0 enabled entriesConfigureIPv6 prefix delegationConfigured0 enabled entriesConfigureWireGuard VPNsConfigured0 enabled entriesConfigureGRE, IPIP, SIT and VXLAN tunnelsConfigured0 enabled entriesConfigureVirtual routing instancesConfigured0 enabled entriesConfigureBGP and OSPF routingConfiguredDisabledConfigureHigh availabilityConfiguredDisabledConfigureRemote audit loggingConfiguredDisabledConfigureObserved services{
+  "configuration": {
+    "dhcp_relay": [],
+    "ha": {
+      "enabled": false,
+      "interface": "",
+      "local_address": "",
+      "peer_address": "",
+      "priority": 0,
+      "router_id": 0,
+      "state_sync": false,
+      "sync_interface": "",
+      "sync_local": "",
+      "sync_peer": "",
+      "virtual_addresses": []
+    },
+    "ipv6": [],
+    "logging": {
+      "enabled": false,
+      "host": "",
+      "port": 0,
+      "server_name": "",
+      "tls": false
+    },
+    "prefix_delegation": [],
+    "routing": {
+      "bgp": [],
+      "enabled": false,
+      "local_as": 0,
+      "originate": [],
+      "ospf": [],
+      "router_id": ""
+    },
+    "time": {
+      "enabled": false,
+      "max_step_seconds": 1,
+      "require_nts": true,
+      "serve_networks": [],
+      "servers": []
+    },
+    "tunnels": [],
+    "vrfs": [],
+    "wireguard": []
+  },
+  "configured_capabilities": [],
+  "live": false,
+  "native_qualified": false,
+  "services": []
+}AEGIS 0.6.0 · Defense applianceUpdated 12:52:13 AM
+No such file or directory (os error 2)Authenticated time service×Service configuration{
+  "enabled": false,
+  "max_step_seconds": 1,
+  "require_nts": true,
+  "serve_networks": [],
+  "servers": []
+}Configuration example (adapt addresses and peers){
+  "enabled": true,
+  "require_nts": true,
+  "servers": [
+    {
+      "host": "time.cloudflare.com",
+      "nts": true
+    }
+  ],
+  "serve_networks": [],
+  "max_step_seconds": 1
+}Validate and apply

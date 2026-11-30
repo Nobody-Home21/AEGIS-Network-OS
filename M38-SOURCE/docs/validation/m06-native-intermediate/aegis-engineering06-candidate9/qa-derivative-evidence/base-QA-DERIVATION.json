@@ -1,0 +1,34 @@
+{
+  "kind": "qa-only-public-trust-derivative",
+  "must_not_deploy": true,
+  "private_signing_material_included": false,
+  "baseline": {
+    "iso_sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+    "rootfs_sha256": "af1fbb331b6317a375f24632d01fbb2f0fd94fd5b50cd26bb6e5316b31e4dc17",
+    "initramfs_sha256": "7edc98dd147625a6e9d1aa0a95af23f3a26a7fea98c0e1e46015bd6d979b4ab6",
+    "full_archive_sha256": "9c46824a8e5817a32105952004b9efddfc1990f9778c6cb64e73eeac97c56f4f",
+    "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "changes": [
+    {
+      "path": "etc/aegis/update-trust.json",
+      "before_sha256": "f806a74c563a31b351cb284cec7278505068dfc6b5b12c0fa4008ff36c186c2f",
+      "after_sha256": "8df754473b763a44a050da0ebdc66b27269fe44711945014ebd46dc79a8eac0d"
+    }
+  ],
+  "files": {
+    "vmlinuz": {
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+      "bytes": 15197184
+    },
+    "initramfs.gz": {
+      "sha256": "353edd76c021a28f12809fe2ac6bde260cc712a9d062b5812b67f6bd2acfe0be",
+      "bytes": 2388531
+    },
+    "rootfs.squashfs": {
+      "sha256": "b5a6a62bd290796b91d03e742c6c262883ae2c99ab55a2fe7959619472194fd9",
+      "bytes": 75902976
+    }
+  },
+  "builder_sha256": "6559758f0c78c77e6e647be5090829df86c0207baf70e494d8cafef829a57fc6"
+}

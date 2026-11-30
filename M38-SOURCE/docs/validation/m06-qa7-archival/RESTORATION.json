@@ -1,0 +1,365 @@
+{
+  "result": "PASS",
+  "archive": "/tmp/aegis-qa06-candidate7-archived/qa7-derivatives.tar.zst",
+  "archive_bytes": 111337063,
+  "archive_sha256": "188cb5770f8789d0db4502dbbd26c063c3fbc17b095f813953eceecfc5a3133a",
+  "members": [
+    {
+      "name": "aegis-qa06-candidate7-base",
+      "kind": "directory",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593951960030516,
+      "bytes": 0
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/AEGIS-QA-ONLY-DISPOSABLE-TRUST-600.iso",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593758953739453,
+      "bytes": 110190592,
+      "sha256": "cbf95891d9e26da493f315d08d65e4fcb5af5d70ecd9ba04f7e1fb07f1b2a033"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/QA-DERIVATION.json",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593723985240875,
+      "bytes": 1366,
+      "sha256": "845e6ea1853d616b963af0779d7f0b192d9997b282d6426d74ea044b61157800"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/QA-ISO.json",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593951964632071,
+      "bytes": 464,
+      "sha256": "21ae4ccaacc25d034a8b7282002bcd109e4930457888ac8d885b0f7862bbd597"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/aegis-validation-initramfs.cpio.gz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593723161311019,
+      "bytes": 2388536,
+      "sha256": "2661dd95b433bbee513bd627bf8091b7bd155dd5436db4aea2f571754934351c"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/immutable-root",
+      "kind": "directory",
+      "mode": 448,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593723325312973,
+      "bytes": 0
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/immutable-root/BUILD-MANIFEST.json",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593723328105178,
+      "bytes": 838,
+      "sha256": "af2f85f1e7fe2a5dd13e2db07b2c15149d0933ef6bb4b2364b4e22f3d90988c7"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/immutable-root/initramfs.gz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593723161311019,
+      "bytes": 2388536,
+      "sha256": "2661dd95b433bbee513bd627bf8091b7bd155dd5436db4aea2f571754934351c"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/immutable-root/mksquashfs.log",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593722717305732,
+      "bytes": 1025,
+      "sha256": "e1e63e0552ad78b352870077820f609e507b76a3a920c00f1644e933cd9cd112"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/immutable-root/rootfs.squashfs",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593722717305732,
+      "bytes": 71688192,
+      "sha256": "47d6240c6076207c6b59067116546c8df25201bbeb09af4a09943b9e40c87b2a"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/initramfs.gz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593723161311019,
+      "bytes": 2388536,
+      "sha256": "2661dd95b433bbee513bd627bf8091b7bd155dd5436db4aea2f571754934351c"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/rootfs.squashfs",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593722717305732,
+      "bytes": 71688192,
+      "sha256": "47d6240c6076207c6b59067116546c8df25201bbeb09af4a09943b9e40c87b2a"
+    },
+    {
+      "name": "aegis-qa06-candidate7-base/vmlinuz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795591687341301693,
+      "bytes": 15197184,
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    {
+      "name": "aegis-qa06-candidate7-601",
+      "kind": "directory",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593806626305837,
+      "bytes": 0
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/QA-DERIVATION.json",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593806632768646,
+      "bytes": 1599,
+      "sha256": "1f304e74a521bdf09c15f1a586821d52618e8fd2a5712296b1af4d3e8093c51b"
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/aegis-validation-initramfs.cpio.gz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593805982298167,
+      "bytes": 2388542,
+      "sha256": "05649f083a0339b0ddb17be8921365d78bf3b7bee8349924ffaf3d9c2a70e826"
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/immutable-root",
+      "kind": "directory",
+      "mode": 448,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593806382302932,
+      "bytes": 0
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/immutable-root/BUILD-MANIFEST.json",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593806388648609,
+      "bytes": 838,
+      "sha256": "040253dc954193ad08056eaaeea120eae6e9a3ebc083d0b4630f9ee1f66c1518"
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/immutable-root/initramfs.gz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593805982298167,
+      "bytes": 2388542,
+      "sha256": "05649f083a0339b0ddb17be8921365d78bf3b7bee8349924ffaf3d9c2a70e826"
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/immutable-root/mksquashfs.log",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593805474292117,
+      "bytes": 1024,
+      "sha256": "a9882df12c93631dcfa9b7d4348261e23e1258c793fbe9050b1118f2866170ff"
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/immutable-root/rootfs.squashfs",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593805474292117,
+      "bytes": 71688192,
+      "sha256": "54c343aeb2dca1e09dbb2108b46f30d631f79a0d73d5b95fef8b775aef44817f"
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/initramfs.gz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593805982298167,
+      "bytes": 2388542,
+      "sha256": "05649f083a0339b0ddb17be8921365d78bf3b7bee8349924ffaf3d9c2a70e826"
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/rootfs.squashfs",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795593805474292117,
+      "bytes": 71688192,
+      "sha256": "54c343aeb2dca1e09dbb2108b46f30d631f79a0d73d5b95fef8b775aef44817f"
+    },
+    {
+      "name": "aegis-qa06-candidate7-601/vmlinuz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795591687341301693,
+      "bytes": 15197184,
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    {
+      "name": "aegis-qa06-candidate7-602",
+      "kind": "directory",
+      "mode": 493,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594003388640856,
+      "bytes": 0
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/QA-DERIVATION.json",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594003392465279,
+      "bytes": 1599,
+      "sha256": "323c76b74cea2443efe6420feb7214930593c89464cc34d361aaa0129c2dc426"
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/aegis-validation-initramfs.cpio.gz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594002644632025,
+      "bytes": 2388529,
+      "sha256": "6697fce4ecb416145a34497d4493374d36e18f422c72afccdcd51511f82ce503"
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/immutable-root",
+      "kind": "directory",
+      "mode": 448,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594003036636677,
+      "bytes": 0
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/immutable-root/BUILD-MANIFEST.json",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594003040526580,
+      "bytes": 838,
+      "sha256": "3d1224652723b01d5074b60aa968392e445d5a37dea80c2c198da7861ed2fb58"
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/immutable-root/initramfs.gz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594002644632025,
+      "bytes": 2388529,
+      "sha256": "6697fce4ecb416145a34497d4493374d36e18f422c72afccdcd51511f82ce503"
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/immutable-root/mksquashfs.log",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594002020624618,
+      "bytes": 1024,
+      "sha256": "a6d318c72a96a4996df8d5be4739c67fc118cf6b9714feb37cf1781de7c8c530"
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/immutable-root/rootfs.squashfs",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594002016624570,
+      "bytes": 71688192,
+      "sha256": "a37e64c5d3d587bfe4ac5d25859a7efb62eb13fe5c79f3b04441f4b9b6ecb54e"
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/initramfs.gz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594002644632025,
+      "bytes": 2388529,
+      "sha256": "6697fce4ecb416145a34497d4493374d36e18f422c72afccdcd51511f82ce503"
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/rootfs.squashfs",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795594002016624570,
+      "bytes": 71688192,
+      "sha256": "a37e64c5d3d587bfe4ac5d25859a7efb62eb13fe5c79f3b04441f4b9b6ecb54e"
+    },
+    {
+      "name": "aegis-qa06-candidate7-602/vmlinuz",
+      "kind": "file",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1795591687341301693,
+      "bytes": 15197184,
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    }
+  ],
+  "original_logical_bytes": 607418732,
+  "full_bytes_and_modes_readback": true,
+  "sources_unchanged": true,
+  "scope": "Unused older QA7 derivatives only. No QA private signing key or final9 image is included.",
+  "restore": [
+    "/usr/bin/zstd",
+    "-d",
+    "--long=27",
+    "--stdout",
+    "/tmp/aegis-qa06-candidate7-archived/qa7-derivatives.tar.zst"
+  ],
+  "restore_note": "Pipe decompressed tar into tar --extract --preserve-permissions in /tmp, with all three original paths absent. Verify each file using the member ledger.",
+  "expanded_originals_removed": true
+}

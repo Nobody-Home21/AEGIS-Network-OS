@@ -1,0 +1,47 @@
+{
+  "scope": "Deterministic private shell model, no host networking operations; not a native Linux execution claim",
+  "controls": [
+    {
+      "shell": "host-shell",
+      "old_returncode": 1,
+      "old_stdout": "",
+      "old_stderr": "Cannot find device \"m04-test\"\nPRODUCT_DNS_PEER_FAIL: peer setup/query or cleanup did not complete\n",
+      "old_events": [
+        "netns del m04-test-ns",
+        "link show dev m04-test",
+        "link del m04-test",
+        "link show dev m04-test"
+      ],
+      "new_returncode": 0,
+      "new_stdout": "PRODUCT_DNS_PEER_CLEANUP_OK\nAEGIS_PRODUCT_DNS_PEER_PASS\n",
+      "new_stderr": "",
+      "new_events": [
+        "link show dev m04-test",
+        "link del m04-test",
+        "netns del m04-test-ns",
+        "link show dev m04-test"
+      ]
+    },
+    {
+      "shell": "shipped-busybox",
+      "old_returncode": 1,
+      "old_stdout": "",
+      "old_stderr": "Cannot find device \"m04-test\"\nPRODUCT_DNS_PEER_FAIL: peer setup/query or cleanup did not complete\n",
+      "old_events": [
+        "netns del m04-test-ns",
+        "link show dev m04-test",
+        "link del m04-test",
+        "link show dev m04-test"
+      ],
+      "new_returncode": 0,
+      "new_stdout": "PRODUCT_DNS_PEER_CLEANUP_OK\nAEGIS_PRODUCT_DNS_PEER_PASS\n",
+      "new_stderr": "",
+      "new_events": [
+        "link show dev m04-test",
+        "link del m04-test",
+        "netns del m04-test-ns",
+        "link show dev m04-test"
+      ]
+    }
+  ]
+}

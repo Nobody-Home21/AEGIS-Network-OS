@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "Exact authenticated source succeeds without network retrieval",
+      "result": "PASS"
+    },
+    {
+      "name": "Same-length one-byte dsc mutation is rejected before any success receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "All original source inputs remain unchanged",
+      "result": "PASS"
+    }
+  ],
+  "source_directory": "/tmp/aegis-squid-tls-source",
+  "verifier_script_sha256": "45dde93894d5d863ac6a8a99a7d20fd13f5c1deddb27a43b16d2ddc96681b363",
+  "negative_exit": 1,
+  "negative_error_kind": "Pinned regular-file identity mismatch",
+  "verification_receipt_sha256": "05d63d9f6594e269717cf3f877058fcfc4a5515502324e5f8f7e244c8ac121d2",
+  "debian_archive_signature_verified": true,
+  "upstream_release_signature_independently_verified": false
+}

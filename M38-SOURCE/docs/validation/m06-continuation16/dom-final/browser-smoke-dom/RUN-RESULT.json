@@ -1,0 +1,44 @@
+{
+  "suite": "browser-smoke-dom",
+  "result": "PASS",
+  "exit_code": 0,
+  "timed_out": false,
+  "started_at": "2026-11-25T18:38:46.593730+00:00",
+  "finished_at": "2026-11-25T18:38:54.718216+00:00",
+  "seconds": 8.124,
+  "passed_checks": 106,
+  "reported_checks": 106,
+  "scope_counts": {
+    "suite_documented_scope": 106
+  },
+  "javascript_errors": [],
+  "report_failure": null,
+  "successful_report_present": true,
+  "report_binary_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "reports": [
+    {
+      "path": "/workspace/scratch/b970c68c70bb/dom17/browser-smoke-dom/reports/dom-results.json",
+      "bytes": 14560,
+      "sha256": "3eb90ae8039396625160fcb799ddac30f7d8ae650a314bd80bdc24c2203761e5",
+      "mode": 420,
+      "mtime_ns": 1795631932636796741,
+      "regular_file": true
+    }
+  ],
+  "stdout": {
+    "path": "/workspace/scratch/b970c68c70bb/dom17/browser-smoke-dom/stdout.log",
+    "bytes": 1459,
+    "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b",
+    "mode": 420,
+    "mtime_ns": 1795631932636796741,
+    "regular_file": true
+  },
+  "stderr": {
+    "path": "/workspace/scratch/b970c68c70bb/dom17/browser-smoke-dom/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420,
+    "mtime_ns": 1795631926593103436,
+    "regular_file": true
+  }
+}

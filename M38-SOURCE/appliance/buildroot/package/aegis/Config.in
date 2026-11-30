@@ -1,0 +1,17 @@
+config BR2_PACKAGE_AEGIS
+	bool "aegis"
+	depends on BR2_PACKAGE_HOST_RUSTC_TARGET_ARCH_SUPPORTS
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	select BR2_PACKAGE_HOST_RUSTC
+	select BR2_PACKAGE_NFTABLES
+	select BR2_PACKAGE_NFTABLES_JSON
+	select BR2_PACKAGE_DNSMASQ
+	select BR2_PACKAGE_DNSMASQ_DHCP
+	select BR2_PACKAGE_IPROUTE2
+	select BR2_PACKAGE_OPENSSL
+	select BR2_PACKAGE_LIBOPENSSL
+	select BR2_PACKAGE_LIBOPENSSL_BIN
+	select BR2_PACKAGE_CA_CERTIFICATES
+	help
+	  Compact authenticated management service, policy compiler and bounded
+	  AI defense broker. Kernel enforcement does not depend on inference.

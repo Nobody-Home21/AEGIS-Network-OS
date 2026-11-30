@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-utm-native-diagnostic",
+  "version": 15,
+  "binary": {
+    "bytes": 29801104,
+    "sha256": "7a645f9d4154ae83014d37b99ef130bdca14cbe82256c7d7cb91ce650b3053b7"
+  },
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "command": "cargo test --locked --offline --jobs 1 --test native_utm --test native_ssh --no-run",
+  "build_log": {
+    "bytes": 401,
+    "sha256": "c90f81e70ffa4f0200fa6e97c98630796168a0287efb95631f0a81ce9f8825fa"
+  },
+  "source_archive": {
+    "bytes": 486904,
+    "sha256": "dc46633ef3b277c080f1668ec1842766507caa3328840700e96e327a007d8185"
+  },
+  "source_files": {
+    "Cargo.lock": {
+      "bytes": 50306,
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+    },
+    "Cargo.toml": {
+      "bytes": 1475,
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+    },
+    "appliance/buildroot/board/x86_64/overlay/etc/aegis/release.json": {
+      "bytes": 192,
+      "sha256": "7c70e29948e1bab87546af72c532d91c8adf3f7cecf6db56fd98e5c35f39954e"
+    },
+    "appliance/validation/ssh-native-selftest.sh": {
+      "bytes": 1085,
+      "sha256": "f3e6f8a71637d210a49065a394e249a7078f62204a47edf818f769e563af9c28"
+    },
+    "appliance/validation/utm-clamd-coldload-selftest.sh": {
+      "bytes": 619,
+      "sha256": "8b43ec5f61b9af872b4c4d8cfdc9ae417dd9ade4ab738fbb60f5fc1eba936f25"
+    },
+    "appliance/validation/utm-native-selftest.sh": {
+      "bytes": 1892,
+      "sha256": "3e51bbd00c83efeef9e3f07f384e301b0649be420b68f43a73c02f61bb108e66"
+    },
+    "appliance/validation/utm-supervisor-selftest.sh": {
+      "bytes": 949,
+      "sha256": "b81264e959fa7cf039a20ac27394e4fa6b6e1c7666a5d58d31a54045d49db826"
+    },
+    "appliance/validation/utm-tls-identity-selftest.sh": {
+      "bytes": 1392,
+      "sha256": "dd4ad500d80c437ad87ef6cd2ee15f4e2819e955f7fc39fba47fba655fc12779"
+    },
+    "src/adaptive.rs": {
+      "bytes": 32156,
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+    },
+    "src/advanced.rs": {
+      "bytes": 161260,
+      "sha256": "227e21e7cd7c867d7f5e6be1dd9b98377f21a57dee0735ea5c6e67945e1ccb09"
+    },
+    "src/ai.rs": {
+      "bytes": 33948,
+      "sha256": "bdf057046f56a85ffb1ec4701db5b410a9393bf79e4e39c98659a4bd8584eb73"
+    },
+    "src/appliance_status.rs": {
+      "bytes": 31272,
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+    },
+    "src/archive_inspect.rs": {
+      "bytes": 28122,
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+    },
+    "src/archive_inspect_tests.rs": {
+      "bytes": 12238,
+      "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302"
+    },
+    "src/assessment.rs": {
+      "bytes": 23621,
+      "sha256": "4efcfa9761ed7eefbacd8d53dc04964a56e8533f8495be9a74448dbe8eecfe16"
+    },
+    "src/auth.rs": {
+      "bytes": 27252,
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+    },
+    "src/backup.rs": {
+      "bytes": 88354,
+      "sha256": "6abed6f71ba3598e856c5d7efffeb98aeccb15ec26d6a3f8d61b442c83c80448"
+    },
+    "src/bridge_vlan.rs": {
+      "bytes": 25204,
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+    },
+    "src/content_scan.rs": {
+      "bytes": 49858,
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+    },
+    "src/control.rs": {
+      "bytes": 29678,
+      "sha256": "4e25f00cb45e97b0e80b3c33f04500cc895a5154ab3e0bb93046084a37e4f287"
+    },
+    "src/dashboard.rs": {
+      "bytes": 10762,
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+    },
+    "src/detection.rs": {
+      "bytes": 47821,
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+    },
+    "src/extensions.rs": {
+      "bytes": 28407,
+      "sha256": "650fbdaf5ecef59da5fddbdad1bcf522bdbb0c414c6231264ed66f49dae99bb4"
+    },
+    "src/frontend.rs": {
+      "bytes": 9245,
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+    },
+    "src/geo.rs": {
+      "bytes": 45272,
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+    },
+    "src/granular_firewall.rs": {
+      "bytes": 41926,
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+    },
+    "src/lib.rs": {
+      "bytes": 644,
+      "sha256": "4bc52b103776631ec6b61db634a48a24158773f64693f23fcf72ff5b8a78c010"
+    },
+    "src/main.rs": {
+      "bytes": 23338,
+      "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034"
+    },
+    "src/maintenance.rs": {
+      "bytes": 30416,
+      "sha256": "00a9771ba1f5d8f538ecff3ba75c282d028b85d10cc55e15734522495fd4901d"
+    },
+    "src/network.rs": {
+      "bytes": 113998,
+      "sha256": "ef6102f2c574a19d74dfc42a9b6bc63742dcb6f2a7abb2c41bb87df9adb6c43e"
+    },
+    "src/origin.rs": {
+      "bytes": 10904,
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+    },
+    "src/policy.rs": {
+      "bytes": 98153,
+      "sha256": "069604276d079460360c4883078b13d30b36a86b76d2b4156ecb254b856ae02e"
+    },
+    "src/qos.rs": {
+      "bytes": 68694,
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+    },
+    "src/qualification.rs": {
+      "bytes": 53299,
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+    },
+    "src/routing.rs": {
+      "bytes": 40031,
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+    },
+    "src/runtime.rs": {
+      "bytes": 93989,
+      "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+    },
+    "src/sensor.rs": {
+      "bytes": 21146,
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+    },
+    "src/server.rs": {
+      "bytes": 51621,
+      "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+    },
+    "src/services.rs": {
+      "bytes": 22127,
+      "sha256": "367c45fcc33dc2121de7511e85ad8dc0bd927e7b2cce3e3aa6dd6132f3422054"
+    },
+    "src/ssh.rs": {
+      "bytes": 31755,
+      "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7"
+    },
+    "src/ssh_scope.rs": {
+      "bytes": 10682,
+      "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5"
+    },
+    "src/storage.rs": {
+      "bytes": 6420,
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    "src/telemetry.rs": {
+      "bytes": 30206,
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    "src/updates.rs": {
+      "bytes": 68327,
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+    },
+    "src/utm.rs": {
+      "bytes": 128369,
+      "sha256": "15f944590f461ca72cf2420fd51d33cfe6be231c1ad0bc74f023cf083edaecf6"
+    },
+    "src/worker.rs": {
+      "bytes": 15130,
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641"
+    },
+    "tests/ai_test_ca.pem": {
+      "bytes": 1164,
+      "sha256": "af88d39d47b2b5e296f63141e4bc786db66159047d791499b4aad8876ee5dc30"
+    },
+    "tests/ai_test_server.key": {
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025"
+    },
+    "tests/ai_test_server.pem": {
+      "bytes": 1208,
+      "sha256": "784ae6e3309b87fc4b6add8303a9d37291296f39f375724c2394a1d044e83bda"
+    },
+    "tests/native-metadata/squid-6.13-san1-version.txt": {
+      "bytes": 2321,
+      "sha256": "240d8e24a933a4fc472de2228498aa285b46de3503e7d5bf702e5be9a9e6d8f3"
+    },
+    "tests/native_ssh.rs": {
+      "bytes": 29679,
+      "sha256": "4b3d6e2e5978618124ee37c492d55b00626648a5e46e95ef593455c8a659dbb1"
+    },
+    "tests/native_utm.rs": {
+      "bytes": 92582,
+      "sha256": "99ebd69e785b1b1ed1f001750e9ac2be96e782f9f1ce56a1e98878de3e3bedfe"
+    },
+    "web/app.css": {
+      "bytes": 18717,
+      "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4"
+    },
+    "web/app.js": {
+      "bytes": 156340,
+      "sha256": "f1792e791e46a68a18fd80c148496b9300ca00bc6c9624f80f2d8b47e1c5ca8d"
+    },
+    "web/index.html": {
+      "bytes": 8224,
+      "sha256": "d1f8c9767dfca1aaf36c61692d8d6f52474967c40fab8a24a28f04ad17cd5814"
+    },
+    "web/security-ui.js": {
+      "bytes": 52138,
+      "sha256": "ba749a051996baf0a22b069dba7c7c4cea5c293f7179d00ea83053aab259846f"
+    }
+  },
+  "native_qualification": false,
+  "notes": "Current source includes exact real Squid OpenSSL inline-version metadata parser regression, managed SSH integration and guarded diagnostic. Compilation is not native qualification."
+}

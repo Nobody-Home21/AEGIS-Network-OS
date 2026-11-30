@@ -1,0 +1,41 @@
+{
+  "body_exact_size_hint": null,
+  "cases": [
+    {
+      "completion": "Ok(5)",
+      "elapsed_millis": 250,
+      "held_250ms": true,
+      "initial_wire": "HTTP/1.1 200 OK\r\ncontent-type: application/octet-stream\r\ntransfer-encoding: chunked\r\nconnection: close\r\ndate: Wed, 25 Nov 2026 11:28:42 GMT\r\n\r\n44\r\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\n",
+      "mode": "release",
+      "tail": "0\r\n\r\n"
+    },
+    {
+      "completion": "Ok(0)",
+      "elapsed_millis": 250,
+      "held_250ms": true,
+      "initial_wire": "HTTP/1.1 200 OK\r\ncontent-type: application/octet-stream\r\ntransfer-encoding: chunked\r\nconnection: close\r\ndate: Wed, 25 Nov 2026 11:28:43 GMT\r\n\r\n44\r\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\n",
+      "mode": "cancel",
+      "tail": ""
+    },
+    {
+      "completion": "Ok(0)",
+      "elapsed_millis": 1502,
+      "held_250ms": true,
+      "initial_wire": "HTTP/1.1 200 OK\r\ncontent-type: application/octet-stream\r\ntransfer-encoding: chunked\r\nconnection: close\r\ndate: Wed, 25 Nov 2026 11:28:43 GMT\r\n\r\n44\r\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\n",
+      "mode": "timeout",
+      "tail": ""
+    }
+  ],
+  "request_specific_oneshot_release": true,
+  "route_response_headers": [
+    [
+      "content-type",
+      "application/octet-stream"
+    ],
+    [
+      "transfer-encoding",
+      "chunked"
+    ]
+  ],
+  "scope": "Direct host HTTP/1 exact pinned Axum/Hyper; harmless 68-byte payload; no Squid or product change"
+}

@@ -1,0 +1,707 @@
+{
+  "schema_version": 1,
+  "suite": "AEGIS management HTTP origin protocol regression",
+  "scope": "Actual TLS HTTP/1.1 and HTTP/2 against an isolated lab server; no host firewall enforcement and no rendered-browser claim.",
+  "target_kind": "spawned_lab_controller",
+  "binary": {
+    "file": "aegis",
+    "bytes": 6116944,
+    "sha256": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6"
+  },
+  "harness_sha256": "484f442a6b03c820a1d939d54d4ac504a9b70dcfefebbf22b681bd69219beb58",
+  "node_version": "v24.22.3",
+  "tls": {
+    "verification_enabled": true,
+    "hostname": "localhost",
+    "trust_anchor_sha256": "af88d39d47b2b5e296f63141e4bc786db66159047d791499b4aad8876ee5dc30",
+    "fixture_leaf_sha256": "784ae6e3309b87fc4b6add8303a9d37291296f39f375724c2394a1d044e83bda",
+    "test_only_certificate": true,
+    "wire_authority": "localhost:33145"
+  },
+  "checks": [
+    {
+      "name": "TLS negotiated actual HTTP/2",
+      "protocol": "h2",
+      "result": "PASS"
+    },
+    {
+      "name": "TLS connection verifies the fixture CA and hostname",
+      "protocol": "tls",
+      "result": "PASS"
+    },
+    {
+      "name": "Browser-shaped login issues a session",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true,
+      "session_issued": true
+    },
+    {
+      "name": "Same-origin authenticated status is available",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Same-origin authenticated mutation reaches the controller",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true,
+      "observed_frozen": true
+    },
+    {
+      "name": "Origin acceptance does not replace authentication",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        401
+      ],
+      "observed_status": 401,
+      "cors_allow_headers_absent": true,
+      "error": "Administrator authentication required"
+    },
+    {
+      "name": "Non-browser authenticated API access remains available",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "DNS host case is compared canonically",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Request host case is compared canonically",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Explicit HTTPS default port equals an omitted default port",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Omitted request default port equals explicit origin default port",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Different origin host is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Different origin port is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "HTTP origin cannot address an HTTPS listener",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Opaque null origin is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Origin URL with a path is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Origin URL with user information is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Space-separated origin list is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Comma-separated origin list is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Duplicate Origin fields are rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Cross-site fetch metadata is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Same-site cross-origin fetch metadata is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Cross-site request without Origin is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Same-site request without Origin is rejected",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Forwarded headers cannot authorize a foreign origin",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Cross-origin credentials cannot create a browser session",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Same-origin logout succeeds",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Logout revokes the issued session",
+      "protocol": "http1",
+      "result": "PASS",
+      "expected_statuses": [
+        401
+      ],
+      "observed_status": 401,
+      "cors_allow_headers_absent": true,
+      "error": "Administrator authentication required"
+    },
+    {
+      "name": "Browser-shaped login issues a session",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true,
+      "session_issued": true
+    },
+    {
+      "name": "Same-origin authenticated status is available",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Same-origin authenticated mutation reaches the controller",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true,
+      "observed_frozen": true
+    },
+    {
+      "name": "Origin acceptance does not replace authentication",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        401
+      ],
+      "observed_status": 401,
+      "cors_allow_headers_absent": true,
+      "error": "Administrator authentication required"
+    },
+    {
+      "name": "Non-browser authenticated API access remains available",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "DNS host case is compared canonically",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Request host case is compared canonically",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Explicit HTTPS default port equals an omitted default port",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Omitted request default port equals explicit origin default port",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Matching optional Host and :authority are accepted",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Different origin host is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Different origin port is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "HTTP origin cannot address an HTTPS listener",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Opaque null origin is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Origin URL with a path is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Origin URL with user information is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Space-separated origin list is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Comma-separated origin list is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Duplicate Origin fields are rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Cross-site fetch metadata is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Same-site cross-origin fetch metadata is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Cross-site request without Origin is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Same-site request without Origin is rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Forwarded headers cannot authorize a foreign origin",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Conflicting Host and :authority are rejected",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Forged HTTP/2 :scheme cannot override the TLS listener",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        400,
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "generation_and_frozen_unchanged": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Cross-origin credentials cannot create a browser session",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        403
+      ],
+      "observed_status": 403,
+      "cors_allow_headers_absent": true,
+      "error": "Cross-origin requests are not permitted"
+    },
+    {
+      "name": "Same-origin logout succeeds",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        200
+      ],
+      "observed_status": 200,
+      "cors_allow_headers_absent": true
+    },
+    {
+      "name": "Logout revokes the issued session",
+      "protocol": "h2",
+      "result": "PASS",
+      "expected_statuses": [
+        401
+      ],
+      "observed_status": 401,
+      "cors_allow_headers_absent": true,
+      "error": "Administrator authentication required"
+    }
+  ],
+  "negotiated_protocols": {
+    "http1": "1.1",
+    "http2": "h2"
+  },
+  "http2_browser_request_sends_host_header": false,
+  "credentials_retained": false,
+  "live_enforcement": false,
+  "completed": true,
+  "failure": null,
+  "request_timeout_ms": 5000,
+  "server_version": "0.4.0",
+  "initial_freeze_restored": true,
+  "server_exit": {
+    "code": 0,
+    "signal": null,
+    "requested_stop": true
+  },
+  "harness_sha256_after": "484f442a6b03c820a1d939d54d4ac504a9b70dcfefebbf22b681bd69219beb58",
+  "binary_sha256_after": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+  "trust_anchor_sha256_after": "af88d39d47b2b5e296f63141e4bc786db66159047d791499b4aad8876ee5dc30",
+  "passed": 57,
+  "failed": 0,
+  "total": 57,
+  "success": true
+}

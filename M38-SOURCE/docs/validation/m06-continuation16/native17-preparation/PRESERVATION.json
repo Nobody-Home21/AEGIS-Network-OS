@@ -1,0 +1,216 @@
+{
+  "scope": "Exact selected build and preparation evidence; payloads saved separately",
+  "source_directory": "/workspace/scratch/b970c68c70bb/native17",
+  "files": [
+    {
+      "path": "PREPARATION.json",
+      "bytes": 14811,
+      "sha256": "373a310e155d3a76e477823c39d847725a7b30864cafe4b5d16c2bad19ab019d"
+    },
+    {
+      "path": "advanced-export/conntrackd.conf",
+      "bytes": 422,
+      "sha256": "2326bcfca974a1e282bc91b6fe609005045831b2cc86ae46fa944989d21c13c2"
+    },
+    {
+      "path": "advanced-export/dhcpcd.conf",
+      "bytes": 158,
+      "sha256": "94c57048232ce74b52c5b1c90fdfabe25d46df4b36cf4e6f13ca8eeb5291edf4"
+    },
+    {
+      "path": "advanced-export/frr.conf",
+      "bytes": 987,
+      "sha256": "0a03111cdf94e229d800eae1f863ae65f721a6690204a78b96b7458c919b7126"
+    },
+    {
+      "path": "advanced-export/keepalived.conf",
+      "bytes": 759,
+      "sha256": "1ce8094e34b0e596bbb7b3b63ea8710f517a0059e30956066ca7461f8832460a"
+    },
+    {
+      "path": "advanced-export/plan.json",
+      "bytes": 11925,
+      "sha256": "d1eeae95657d7842e02406a969ef7919dbae4b844cf504ad7563e9bfac84f3d9"
+    },
+    {
+      "path": "advanced-export/routing/bgpd.conf",
+      "bytes": 654,
+      "sha256": "d68be88a711b191eb11f2a6fe174bfffc358904201817b4ef05982aea329a82a"
+    },
+    {
+      "path": "advanced-export/routing/ospf6d.conf",
+      "bytes": 161,
+      "sha256": "9ce405b957dba3d5629e4caaaf9e1d17b8cf85f45b9cce63d2bba2f55348f2e6"
+    },
+    {
+      "path": "advanced-export/routing/ospfd.conf",
+      "bytes": 170,
+      "sha256": "12f73af149ba49a6e35f46108037d7f22e38cd1aa7638df533264838dc1a443e"
+    },
+    {
+      "path": "advanced-export/routing/zebra.conf",
+      "bytes": 51,
+      "sha256": "bdff138eb4fc128f6d5eafb5b198289ba06c443e2bcc85705d7253af9e3c707f"
+    },
+    {
+      "path": "advanced-export/syslog-ng.conf",
+      "bytes": 486,
+      "sha256": "bdfb3a70a6a1904a424dc2e7a77e7af702b1c7bc376ad40b7d671b5095b0937f"
+    },
+    {
+      "path": "advanced-export/time/chrony.conf",
+      "bytes": 440,
+      "sha256": "a6e5df8b2d47b65b5bb1a45d2074e0c277c2e046f9891e7ebb2be19b931983d0"
+    },
+    {
+      "path": "advanced-export.log",
+      "bytes": 155,
+      "sha256": "1e28f3751df3830c3e49576e99cfa32e7b066661ae4327a80527e391d40f769a"
+    },
+    {
+      "path": "aegis-engineering12-native-diagnostics.manifest.json",
+      "bytes": 667185,
+      "sha256": "4b756d1906b38bff02aadaac316b3a3cb4c2960d5a909ff0e0c38d60a094b76d"
+    },
+    {
+      "path": "build-diagnostic-iso.log",
+      "bytes": 288,
+      "sha256": "91a2b08a84a76d2a759c4eb116ccfb34bce912364ccd21dba062ec12e79733f8"
+    },
+    {
+      "path": "current-capacity-profile/PROFILE.json",
+      "bytes": 33038,
+      "sha256": "0451ec69eafafe401802e90ead30a491292d6024e723d282ff1a0454e27237e6"
+    },
+    {
+      "path": "current-capacity-profile/derive-native-geo-current-dataset.py",
+      "bytes": 11143,
+      "sha256": "83f2779ac10259964b512d1c8260d10ea5f8ac35ad90493ceb1b1dc1411f1a43"
+    },
+    {
+      "path": "current-capacity-profile/native-geo-full-database-current-dataset.sh",
+      "bytes": 9153,
+      "sha256": "4b27e8bd35f5aee8519f42d32d968ab43af648e62de9c1dbbe12992d4c31426b"
+    },
+    {
+      "path": "current-capacity-profile/native-profile.diff",
+      "bytes": 4356,
+      "sha256": "2b08d6d10a52e1204920f241b87ab55090edbcf7e14d55b14449edcff1c0892e"
+    },
+    {
+      "path": "derive-current-capacity.log",
+      "bytes": 372,
+      "sha256": "2da020e637b5805ef1e52772202430a1580b75d92fce42b6c551ffac8620e10d"
+    },
+    {
+      "path": "diagnostic-readback.log",
+      "bytes": 802,
+      "sha256": "29864b356d83057e8cd4763bb1fec2164edc8b4037a4123b652876988fe5fa32"
+    },
+    {
+      "path": "expected-coexistence.sha256",
+      "bytes": 65,
+      "sha256": "01d4aea090147617502da2cca3d7da29f28b19c5b47cdc5979d8a99d3d4e00de"
+    },
+    {
+      "path": "expected-controller.sha256",
+      "bytes": 65,
+      "sha256": "4d5063ddcd9987ae050de0f75b30b5989fa9667db9fbbdde575dc8cb60b31b46"
+    },
+    {
+      "path": "geo-full-import.log",
+      "bytes": 306,
+      "sha256": "682ad192004753bfa21f8533d265646bab7cced92b941dcd053d1ca129e37552"
+    },
+    {
+      "path": "granular_firewall-export/granular-rules.json",
+      "bytes": 14956,
+      "sha256": "49a9e87d78e73d0ce389ea88b5b2b65f5e2f247c081bd5c40e499d5695a22635"
+    },
+    {
+      "path": "granular_firewall-export/granular.nft",
+      "bytes": 3655,
+      "sha256": "8357250bbd7879a6dc401de0c82a8bb9fba8c607f4631cb9a0931849fd800817"
+    },
+    {
+      "path": "granular_firewall-export.log",
+      "bytes": 147,
+      "sha256": "50e2943ac4a75b05353a1843196ec5c20966209d8082153816e57bf88f833bc8"
+    },
+    {
+      "path": "utm-export/utm-data/ca/inspection-ca.key",
+      "bytes": 2484,
+      "sha256": "0c74d160ae1f0a6c37e4d332953d687979e7634468246680be7a0a84b8e3eced"
+    },
+    {
+      "path": "utm-export/utm-data/ca/inspection-ca.pem",
+      "bytes": 1590,
+      "sha256": "2fc03b953f9c945538ece8178081d0d298bce6f6744bfeeeedd50270fe4322e0"
+    },
+    {
+      "path": "utm-export/utm-run/ai-acls.conf",
+      "bytes": 44,
+      "sha256": "340f8c580d9d875df70b36aab878ebf48dc213d6f73a0be15a89f0d042b941b6"
+    },
+    {
+      "path": "utm-export/utm-run/ai-content-containment.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "utm-export/utm-run/clamd.conf",
+      "bytes": 1061,
+      "sha256": "760317f622bac27bd89005ebb08fed91887804d061303621af109aa2ac69f3cc"
+    },
+    {
+      "path": "utm-export/utm-run/freshclam.conf",
+      "bytes": 432,
+      "sha256": "cfb9ef20364d35c27ad032b423820e9d93d228b886375772d95f5854c0387004"
+    },
+    {
+      "path": "utm-export/utm-run/icap-auth.conf",
+      "bytes": 100,
+      "sha256": "e981ba66780c99b4dd46060839a07ada224e2ddb5d4870ab0c575baf46adb7fe"
+    },
+    {
+      "path": "utm-export/utm-run/icap-secret",
+      "bytes": 64,
+      "sha256": "ce02bc05443f68390a93509602a572f084c539193268c5ff5e955ab06b050bf4"
+    },
+    {
+      "path": "utm-export/utm-run/redis.conf",
+      "bytes": 588,
+      "sha256": "2771d0257bf8b0d7a9cdfb8f59ca28221baa61ffbe8afc50c58dd22d7d0d8642"
+    },
+    {
+      "path": "utm-export/utm-run/squid-cache.conf",
+      "bytes": 2132,
+      "sha256": "26702dad7f21f721febfcc0281aa00e53eccd9c6954d18586ab4e8e180001046"
+    },
+    {
+      "path": "utm-export/utm-run/squid.conf",
+      "bytes": 2417,
+      "sha256": "d99ec2dcc3e59409cae03ccdbfa2d0665a19ff2b1f35866faf8b75cca7d44412"
+    },
+    {
+      "path": "utm-export/utm-run/upstream-ca-0.pem",
+      "bytes": 1590,
+      "sha256": "2fc03b953f9c945538ece8178081d0d298bce6f6744bfeeeedd50270fe4322e0"
+    },
+    {
+      "path": "utm-export/utm-run/upstream-ca-bundle.pem",
+      "bytes": 1590,
+      "sha256": "2fc03b953f9c945538ece8178081d0d298bce6f6744bfeeeedd50270fe4322e0"
+    },
+    {
+      "path": "utm-export/utm-run/utm.json",
+      "bytes": 2369,
+      "sha256": "0ecdd874717c1cb139082b7cb1a4b0f85dd66264c07ff0b04c3f4547bf3fd1af"
+    },
+    {
+      "path": "utm-export.log",
+      "bytes": 150,
+      "sha256": "e5d4508bfeeae12a5a31e1f37fbfaa493e5c3f0565cd6c09daf99bab86cb7999"
+    }
+  ]
+}

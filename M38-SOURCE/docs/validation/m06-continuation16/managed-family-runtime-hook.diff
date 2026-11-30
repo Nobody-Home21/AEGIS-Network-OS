@@ -1,0 +1,37 @@
+--- unchanged-frozen-services-topology-check.py
++++ external-managed-family-hook
+@@ -308,6 +308,7 @@
+     frozen['dns_query_probe_source'] = HERE / 'dns-query-probe.rs'
+     if args.core:
+         frozen['core_services_probe_source'] = HERE / 'core-m05-services-probe.rs'
++    frozen.update(MANAGED_FAMILY_BOUND_PATHS)
+     before = {name: sha(path) for name, path in frozen.items()}
+     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+     output = args.output_dir.resolve() / (args.label + '-' + stamp + '-' + secrets.token_hex(3))
+@@ -917,6 +918,17 @@
+                       and api('/api/services')['system_dns']['mode'] == 'shared',
+                       'Product shared DNS remains healthy after core packet fixtures')
+                 check(automatic.no_web(wan_port, WAN), 'WAN management remains closed after core qualification')
++                phase('Managed S40 DHCP family lifecycle supplement')
++                report['observations']['managed_family_s40_requested'] = True
++                save()
++                report['observations']['managed_family_s40'] = MANAGED_FAMILY_MODULE.run(
++                    api=api, frame=lambda command: origin.framed_probe(vga, command),
++                    wait_for=wait_for, startup_budget=startup_budget,
++                    bind_applied_transaction=bind_applied_transaction, output=output,
++                    controller_sha256=MANAGED_FAMILY_IDENTITIES['controller'],
++                    launcher_sha256=MANAGED_FAMILY_IDENTITIES['launcher'],
++                    native_sha256=MANAGED_FAMILY_IDENTITIES['dnsmasq'],
++                    source_bindings=MANAGED_FAMILY_SOURCE_BINDINGS)
+                 report['core_qualified'] = True
+             report['completed'] = True
+         except Exception as error:
+@@ -993,6 +1005,8 @@
+                        'deadline-triggered rollback and cold-boot persistence are separate gates.')
+     if args.core:
+         report['scope'] += ' Core extension: product route ownership, resolver process and packet bindings, filtered bridge apply/rollback; isolated DNS/DHCP option wire checks and Linux topology with exact product-generated access admission rules.'
++    if report['observations'].get('managed_family_s40'):
++        report['scope'] += ' Separate supplement: actual S40 DHCPv4/DHCPv6/RA lifecycle, exact managed process identities and sockets, retained settings and guarded rollback; no additional wire exchange or cold-boot claim.'
+     save()
+     print(json.dumps({'report': str(output / 'services-topology-results.json'), 'passed': sum(c['result'] == 'PASS' for c in report['checks']),
+                       'success': report['success'], 'failure': report['failure']}), flush=True)

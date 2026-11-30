@@ -1,0 +1,38 @@
+--- coexistence-native-selftest.before.sh
++++ coexistence-native-selftest.after.sh
+@@ -25,9 +25,23 @@
+     *) exit 1 ;;
+ esac
+ 
+-# This is a private mount namespace before any mount is changed. BusyBox's
+-# exact shipped syntax is -o rprivate, rather than --make-rprivate.
+-"$bb" mount -o rprivate /
++# This is a private mount namespace before any mount is changed. The exact
++# shipped BusyBox parser recognizes make-rprivate and handles this one-operand
++# propagation operation before consulting fstab.
++"$bb" mount -o make-rprivate /
++awk '
++    NF < 10 { invalid = 1; next }
++    {
++        separator = 0
++        for (field = 7; field <= NF; field++) {
++            if ($field == "-") { separator = field; break }
++            if ($field ~ /^(shared:|master:|propagate_from:)/ || $field == "unbindable") invalid = 1
++        }
++        if (separator < 7 || NF < separator + 3) invalid = 1
++        if ($5 == "/") root = 1
++    }
++    END { exit (invalid || !root) }
++' /proc/self/mountinfo
+ test -d "$fixture" && test ! -L "$fixture"
+ awk -v target="$fixture" '$2 == target {
+     split($4, flags, ","); for (key in flags) if (flags[key] == "ro") valid = 1
+@@ -63,7 +77,7 @@
+ trap 'exit 143' TERM
+ "$bb" mount -o bind "$fixture" "$media"
+ mounted=1
+-"$bb" mount -o remount,bind,ro,nodev,nosuid "$media"
++"$bb" mount -o remount,bind,ro,nodev,nosuid "$fixture" "$media"
+ awk -v target="$media" '$2 == target {
+     split($4, options, ","); for (key in options) flags[options[key]] = 1
+     if (flags["ro"] && flags["nodev"] && flags["nosuid"]) valid = 1

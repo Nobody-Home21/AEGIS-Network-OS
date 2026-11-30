@@ -1,0 +1,98 @@
+# AEGIS policy revision 1. Atomic replacement of AEGIS-owned tables only.
+add table inet aegis
+delete table inet aegis
+table inet aegis {
+  ct helper helper_ftp4 {
+    type "ftp" protocol tcp
+    l3proto ip
+  }
+  ct helper helper_ftp6 {
+    type "ftp" protocol tcp
+    l3proto ip6
+  }
+  ct helper helper_tftp4 {
+    type "tftp" protocol udp
+    l3proto ip
+  }
+  ct helper helper_sipudp {
+    type "sip" protocol udp
+    l3proto ip
+  }
+  ct helper helper_siptcp {
+    type "sip" protocol tcp
+    l3proto ip
+  }
+  chain helpers {
+    type filter hook prerouting priority filter; policy accept;
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 203.0.113.10/32 meta l4proto tcp  tcp dport 21 ct helper set "helper_ftp4"
+    iifname "lan0" meta nfproto ipv6 ip6 saddr fd42:50::/64 ip6 daddr 2001:db8::10/128 meta l4proto tcp  tcp dport 21 ct helper set "helper_ftp6"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 203.0.113.11/32 meta l4proto udp  udp dport 69 ct helper set "helper_tftp4"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 203.0.113.12/32 meta l4proto udp  udp dport 5060 ct helper set "helper_sipudp"
+    iifname "lan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 203.0.113.13/32 meta l4proto tcp  tcp dport 5060 ct helper set "helper_siptcp"
+  }
+  chain raw_prerouting {
+    type filter hook prerouting priority raw; policy accept;
+    iifname "lan0" fib daddr type local ip saddr 192.168.50.0/24 tcp dport 8443 counter return comment "protected:management-raw"
+  }
+  chain mangle_prerouting {
+    type filter hook prerouting priority mangle; policy accept;
+  }
+  chain mangle_forward {
+    type filter hook forward priority mangle; policy accept;
+  }
+  chain mangle_output {
+    type route hook output priority mangle; policy accept;
+  }
+  chain mangle_postrouting {
+    type filter hook postrouting priority mangle; policy accept;
+  }
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iifname "lo" accept
+    ct state invalid counter drop
+    iifname != { "lan0" } tcp dport 8443 counter drop comment "protected:management-ingress"
+    iifname "lan0" ip saddr 192.168.50.0/24 tcp dport 8443 counter accept comment "protected:management"
+    tcp dport 8443 counter drop comment "protected:management-source"
+    tcp dport 22 counter drop comment "protected:ssh-source"
+    ct state established accept
+    ip protocol icmp icmp type { destination-unreachable, time-exceeded, parameter-problem } accept
+    meta l4proto 58 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-router-solicit, nd-neighbor-solicit, nd-neighbor-advert } accept
+    iifname "wan0" udp sport 67 udp dport 68 accept
+    iifname "lan0" udp dport 53 accept
+    iifname "lan0" tcp dport 53 accept
+    iifname "lan0" udp sport 68 udp dport 67 accept
+  }
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state invalid counter drop
+    iifname "lan0" oifname "wan0" meta nfproto ipv4 ip saddr 192.168.50.0/24 counter accept comment "manual:lan-internet"
+    ct state established accept
+    ct state related meta l4proto { 1, 58 } accept
+    ct state related ct helper "ftp" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 203.0.113.10/32 counter accept comment "helper:ftp4"
+    ct state related ct helper "ftp" meta nfproto ipv4 ip saddr 203.0.113.10/32 ip daddr 192.168.50.0/24 counter accept comment "helper:ftp4"
+    ct state related ct helper "ftp" meta nfproto ipv6 ip6 saddr fd42:50::/64 ip6 daddr 2001:db8::10/128 counter accept comment "helper:ftp6"
+    ct state related ct helper "ftp" meta nfproto ipv6 ip6 saddr 2001:db8::10/128 ip6 daddr fd42:50::/64 counter accept comment "helper:ftp6"
+    ct state related ct helper "tftp" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 203.0.113.11/32 counter accept comment "helper:tftp4"
+    ct state related ct helper "tftp" meta nfproto ipv4 ip saddr 203.0.113.11/32 ip daddr 192.168.50.0/24 counter accept comment "helper:tftp4"
+    ct state related ct helper "sip" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 203.0.113.12/32 counter accept comment "helper:sipudp"
+    ct state related ct helper "sip" meta nfproto ipv4 ip saddr 203.0.113.12/32 ip daddr 192.168.50.0/24 counter accept comment "helper:sipudp"
+    ct state related ct helper "sip" meta nfproto ipv4 ip saddr 192.168.50.0/24 ip daddr 203.0.113.13/32 counter accept comment "helper:siptcp"
+    ct state related ct helper "sip" meta nfproto ipv4 ip saddr 203.0.113.13/32 ip daddr 192.168.50.0/24 counter accept comment "helper:siptcp"
+  }
+  chain output {
+    type filter hook output priority filter; policy accept;
+    oifname "lan0" ip daddr 192.168.50.0/24 ct direction reply tcp sport 8443 counter accept comment "protected:management-reply"
+  }
+}
+add table ip aegis_nat
+delete table ip aegis_nat
+table ip aegis_nat {
+  chain prerouting {
+    type nat hook prerouting priority dstnat; policy accept;
+    iifname "lan0" fib daddr type local ip saddr 192.168.50.0/24 tcp dport 8443 counter return comment "protected:management-dnat"
+  }
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    oifname "wan0" ip saddr 192.168.50.0/24 counter masquerade comment "nat:wan-masquerade"
+  }
+}

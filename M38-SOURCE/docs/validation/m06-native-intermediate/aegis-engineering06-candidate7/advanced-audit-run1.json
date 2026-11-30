@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "a379bd1dd0b3cb9ead584d9b56d27fb3735cc35e65660ed4a7e578f80d61eca6",
+    "diagnostic_iso": "be0fe5eeddf1e2251924cfe2b4e58fffbe2c75ec3e5782d25c5c89eaeedd4078",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "fixture_script": "audit.sh",
+  "network_mode": "no virtual network interfaces",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06.1",
+    "root": "c90093b59c0672b7009c14d4709516dadd58e0b5d1f12fd8b17e76c1becab847"
+  },
+  "outcome": {
+    "exit": "101",
+    "bytes": "7297",
+    "digest": "1e58435ab84a4c96ed551bdb42c4dea08d69976ac2a1fd3def99db2335a13ff6"
+  },
+  "compressed_log": {
+    "bytes": "1475",
+    "digest": "435ad8630e62131c1cdefcb7bb191e2c99c6db42ffefde33651bbae093f49673"
+  },
+  "guest_log_sha256": "1e58435ab84a4c96ed551bdb42c4dea08d69976ac2a1fd3def99db2335a13ff6",
+  "guest_log": "advanced-audit-run1.guest.log",
+  "inputs_unchanged": true,
+  "failure": "Native diagnostic failed or an input changed",
+  "console_diagnostic": "+4+fdF tPoxd lzgzOGIuxpleiUMez4iQsaY18Gud5xC9I80YZv4chGFOTSS2KZ7NX1 lekkeO+/uMJre-cbhD\n?PpJUveohBuy-p?rrZiof 3Fkewttf LsNTLObhPvoKSGoPVIRVP\u00a3e2zt2nf R6B2nhsJNhhPWR? GE QgSem1 i\nN jhxaIUnbPwt XF35wsuvpkdrZ 1 OVhewHRPmTA9eS ISUUxoxuN? jYbCQ/wl gW3u TBhRZH3CFUhxa IVDNG\nS1n?Cb41 jf UF ivPf +Or041V3FCvAS62Z/77e4Z1F YouNUAZLxc3ve eaf 670f6+0rygNJ ped [yDnkF +D6yp\n[Seh/OBpsUcs IsMGKRhwzsEpopgGRysgQsUxr 7 JNJ rocDz5O0prDmcD lf XT SmM9RKpG jduteC2UxkKhy4t\n4EeThSBSANBS?7 3 pul40QLHGuaF BL7Had?kbEhw jk LQVyguUEpsOSyasf 2uiNZye8s91Bicur :\nAEGIS_ORIGIN_END_eaad82fro\n[REDACTED CONSOLE CREDENTIAL]# printf \"AEGIS_ORIGIN_BEGIN_#s\\n\u2019 Sa@dc6fe: printf \u2018data=\": dd if=-run-aeg\nis-native.log.gz bs=1 skip=768 count=768 2>/dev/null i openssl] base64 -A: printf\n\"3\"p printf *SnAEGIS_ORIGIN_END_\u201cs\\n\u2019 BaG@dc6fe\nAEGIS_ORIGIN_BEGIN_8a@dc6fe\ndata=Hk 1FAzRZzNFwkMoBUORRaf IWSxoMy6UwdJOr+S4AzC lshtPhoF/MbkYVebDmRu I LyeWAMyRCzem\nanwazK/105wA/St ISLQhcCSMG lo3U9IZz0aQsUtQLc3LrWeEkuJ puTvawdRhd+nh+39Mootdh3d+07aW6\nI5ud jxrNZVINIu- lf SW8u7hYnH6C?77GFxGTcf Kost Kq8avecy1+CW4 lgMo2vRY4uLsaAlgkxTq ?Ncg3T\nh?Zoir jFuOFRSKutXXDQ9do1XTho?smBkWbg6YGxd Y6Wqqz YqN?cc [FulbdOr yD? byYkW jPGEPYM+rpld\njJG6ybCpZ8z+nkKRityYX?TLLENLcoc | paHPZkWNSLOYbDN1OF mEDCbcQ6 12Z+HOegkwYOmHoHTE\u00a3 Foab-pQeP\nQaxZqF Xp9TBURr IhvZQMpdgl-D/NhBXQXOUGZKGETEDoDaCicrikucl lolC+zQ?sm74 la2zZkFBhox? lHd\nYIRGst 1 p1UvPQRGRGJuYTXXPEXoOHKCqy jhsVuba+008b2 YnaVIOiWWDbVUZUHbU JTBMPt YvGuwi SSDe8c\noeCUmQUP p+DAxrO6zPaEroVCQ2bf nxRvubhpJrDlyTYc9IMg PMvSy12Z2CZ jbkBmUrZNDgm/uxy+cyGmyFZ\nVIKLZJIf ort +UMbF tyx?x- DweB INCogB6KmabWvgMyy i jLyooxbJqFW jd9e6nXvQFPQS5 jdkDfodgpJwly\nNCYOEUg nOqdGIoO8F Eqgh3xcPHcT6Mf 1/czKBHm35Epi rdf zWeJovwW j JMS Th +NNs4ZJQTIAUDIWKtICo\nSCCfg jnCUmhC ixdUcOCFOuyFhFAx9c j4Mxlc j6P9WmDKwR/pFMvOf SxpNoJP1izAnHenMf ZWs2ZoaW0oaE\nm4UvoKVW ime 1 Qub6d jNwQLIMtDRgoA jSC+L6FLO? LHXxR j jrtpteW juMvt n4UGoEcAAAE:\nAEGIS_ORIGIN_END_S8a@dc6fe\n[REDACTED CONSOLE CREDENTIAL] _\n"
+}

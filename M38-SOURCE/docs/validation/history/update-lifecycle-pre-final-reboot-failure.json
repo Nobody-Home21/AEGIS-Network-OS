@@ -1,0 +1,121 @@
+{
+  "firmware": "bios",
+  "iso_sha256": "0ffef894b1f9a3931248773240fc58793a1b283b0ea1524b9bccf0c004707029",
+  "baseline_initramfs_sha256": "7e5219637ec53363432e2ec9839bd1304ba096253f3292f5f08043442bb40a34",
+  "passed": 19,
+  "checks": [
+    {
+      "test": "Automatic installer completed before authenticated management",
+      "result": "PASS"
+    },
+    {
+      "test": "Requested administrator login is available without setup prompts",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk-only boot runs the initial confirmed A/B release",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed image includes the public update trust anchor",
+      "result": "PASS"
+    },
+    {
+      "test": "Update status requires administrator authentication",
+      "result": "PASS"
+    },
+    {
+      "test": "WAN HTTPS remains inaccessible before maintenance",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual shared administrator password changes through HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Encrypted configuration downloads through bounded authenticated chunks",
+      "result": "PASS"
+    },
+    {
+      "test": "Backup validates the shared credential and management certificate",
+      "result": "PASS"
+    },
+    {
+      "test": "Incorrect backup passphrase is rejected without changing configuration",
+      "result": "PASS"
+    },
+    {
+      "test": "A real configuration difference is saved before restore",
+      "result": "PASS"
+    },
+    {
+      "test": "Validated restore queues a controlled service restart",
+      "result": "PASS"
+    },
+    {
+      "test": "Independent health checks confirm the restored configuration",
+      "result": "PASS"
+    },
+    {
+      "test": "Restoration actually restores the prior configuration value",
+      "result": "PASS"
+    },
+    {
+      "test": "Changed administrator credential survives actual restore and restart",
+      "result": "PASS"
+    },
+    {
+      "test": "Changed payload bytes are rejected by the live signed-update verifier",
+      "result": "PASS"
+    },
+    {
+      "test": "Rejected bundle leaves no staged transaction or sequence change",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated signed release is staged only into the inactive slot",
+      "result": "PASS"
+    },
+    {
+      "test": "Signed candidate activation queues the real appliance reboot",
+      "result": "PASS"
+    }
+  ],
+  "failure": "Timed out waiting for authenticated state: HTTP 200",
+  "serial_device": false,
+  "keyboard_input": false,
+  "scope": "Actual disposable QEMU appliance with HTTPS signature verification, encrypted restore, service restart, disk boot, health confirmation and kernel-load rollback",
+  "candidate_fixtures": {
+    "201": {
+      "bundle_sha256": "e009dfbfc419009484a773bfc5624a9483b91f54608073c5180181d2127b004e",
+      "bytes": 57662745,
+      "initramfs_sha256": "facc08e6e733f313726ac09cee46be38ccf82abe79b953419ef5b4bf6bd00baf",
+      "kernel_sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed",
+      "fault": null
+    },
+    "202": {
+      "bundle_sha256": "38e21b08f7eb6073d18fe9f43c737f96a83f1be4b9b4974d7308e6cac8c04cf3",
+      "bytes": 45491584,
+      "initramfs_sha256": "529aacd6e70beee27b10ae4fb96d7072faaeb2d3cb2292d4ef5ed02ea2fc29dc",
+      "kernel_sha256": "322aa067d1e4db3f788b86572d684ae98f2d3dffbec3cfca1f4ccf14f586c685",
+      "fault": "invalid kernel"
+    }
+  },
+  "candidate_fixture_method": "Exact baseline initramfs repacked with distinct protected release identity; same controller executable; negative fixture deliberately signs an invalid kernel",
+  "private_credentials_in_report": false,
+  "temporary_disks_and_screenshots_removed": true,
+  "evidence_scope": "Historical development failure; not final release acceptance",
+  "resolved_defect": {
+    "cause": "Maintenance reboot dispatch used /sbin/reboot, absent in the validation image.",
+    "fix": "The frozen final controller invokes /bin/busybox reboot.",
+    "read_only_private_disk_inspection": {
+      "pending_phase": "armed",
+      "generation": 4,
+      "sequence_floor": 201,
+      "good_slot": "a",
+      "trial_slot": "b",
+      "trial_tries": 1
+    },
+    "inspection_method": "Read only copies of the disposable VM partitions; no original disk modification."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "package": "squid",
+  "version": "6.13-2+deb13u4",
+  "verification": "Debian InRelease -> Sources.xz -> exact source files",
+  "inrelease_signature_verified": true,
+  "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "source_index_sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c",
+  "source_lock_sha256": "af141adedace9490a1a62fe14e51d9300d83a0bce967fa39ad24c4ff867d3c12",
+  "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+  "verifier": "sqv",
+  "signature_stdout": "04B54C3CDCA79751B16BC6B5225629DF75B188BD\n41587F7DB8C774BCCF131416762F67A0B2C39DE4\nB8B80B5B623EAB6AD8775C45B7C5D7D6350947F8",
+  "signature_stderr": "",
+  "source_record": {
+    "Package": "squid",
+    "Binary": "squid, squid-openssl, squid-common, squidclient, squid-cgi, squid-purge",
+    "Version": "6.13-2+deb13u4",
+    "Maintainer": "Luigi Gangitano <luigi@debian.org>",
+    "Uploaders": "Santiago Garcia Mantinan <manty@debian.org>",
+    "Build-Depends": "ed, libltdl-dev, pkgconf, g++ (>= 5) <!cross> | clang (>= 3.8) <!cross>, gcc (>= 5) <!cross> | clang (>= 3.8) <!cross>, debhelper-compat (= 13), dh-apparmor, libcppunit-dev, libcap2-dev [linux-any], libcrypt-dev, libecap3-dev (>= 1.0.1-2), libexpat1-dev, libgnutls28-dev (>= 3.5), libkrb5-dev, comerr-dev, libldap2-dev, libnetfilter-conntrack-dev [linux-any], libpam0g-dev, libsasl2-dev, libsystemd-dev [linux-any], libtdb-dev, libxml2-dev, nettle-dev, libssl-dev",
+    "Architecture": "any all",
+    "Standards-Version": "4.7.2",
+    "Format": "3.0 (quilt)",
+    "Files": "\n9fb65e1393db7c53ea07ee361489f602 2611 squid_6.13-2+deb13u4.dsc\nee5b2728512b6377290cabbe1c2279a0 2548680 squid_6.13.orig.tar.xz\nca8d44bc361c869ca230da8d8e4d68fa 745 squid_6.13.orig.tar.xz.asc\nd61f49992e8dc102e5e5fb14c1463a68 54780 squid_6.13-2+deb13u4.debian.tar.xz",
+    "Vcs-Browser": "https://salsa.debian.org/squid-team/squid",
+    "Vcs-Git": "https://salsa.debian.org/squid-team/squid.git",
+    "Checksums-Sha256": "\nd20521a1427a1d40078045ae82f1f6c0b60053879ddc9e3ca720e0b1c746f583 2611 squid_6.13-2+deb13u4.dsc\n232e0567946ccc0115653c3c18f01e83f2d9cc49c43d9dead8b319af0b35ad52 2548680 squid_6.13.orig.tar.xz\ne262fd0eb4e9521193f9c8fc650d55661d12b007f7e5c03f0a3f5745130b4b13 745 squid_6.13.orig.tar.xz.asc\n2c18dc32cb9e85590642525c7059431e23f8342f9573e680a8792c7e65c242f0 54780 squid_6.13-2+deb13u4.debian.tar.xz",
+    "Homepage": "http://www.squid-cache.org",
+    "Package-List": "\nsquid deb web optional arch=any\nsquid-cgi deb web optional arch=any\nsquid-common deb web optional arch=all\nsquid-openssl deb web optional arch=any\nsquid-purge deb web optional arch=any\nsquidclient deb web optional arch=any",
+    "Testsuite": "autopkgtest",
+    "Testsuite-Triggers": "@builddeps@, apache2, apparmor-utils, elinks, fakeroot, netcat, python3-minimal, ssl-cert, vsftpd",
+    "Directory": "pool/main/s/squid",
+    "Priority": "extra",
+    "Section": "misc"
+  },
+  "files": {
+    "squid_6.13-2+deb13u4.dsc": {
+      "sha256": "d20521a1427a1d40078045ae82f1f6c0b60053879ddc9e3ca720e0b1c746f583",
+      "bytes": 2611
+    },
+    "squid_6.13.orig.tar.xz": {
+      "sha256": "232e0567946ccc0115653c3c18f01e83f2d9cc49c43d9dead8b319af0b35ad52",
+      "bytes": 2548680
+    },
+    "squid_6.13.orig.tar.xz.asc": {
+      "sha256": "e262fd0eb4e9521193f9c8fc650d55661d12b007f7e5c03f0a3f5745130b4b13",
+      "bytes": 745
+    },
+    "squid_6.13-2+deb13u4.debian.tar.xz": {
+      "sha256": "2c18dc32cb9e85590642525c7059431e23f8342f9573e680a8792c7e65c242f0",
+      "bytes": 54780
+    }
+  },
+  "verifier_script_sha256": "45dde93894d5d863ac6a8a99a7d20fd13f5c1deddb27a43b16d2ddc96681b363",
+  "host_packages_installed": false,
+  "maintainer_scripts_executed": false,
+  "source_extracted_or_built": false
+}

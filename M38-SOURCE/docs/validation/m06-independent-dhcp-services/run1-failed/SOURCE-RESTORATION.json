@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Exact retained scope1 source reconstructed from unchanged current inputs plus four hash-bound before copies",
+  "members": 342,
+  "source_mutated": false,
+  "archive": {
+    "path": "source-inputs.tar.gz",
+    "bytes": 21487007,
+    "sha256": "2506a84d426992f977fbc116da4b3f573feb6d37633e6cd14388d4afd84c4215"
+  },
+  "overrides": {
+    "src/services/recovery.rs": "docs/validation/m06-independent-dhcp-services/run1-failed/recovery-before.rs",
+    "web/app.js": "docs/validation/m06-service-control-ui-review/applied-before/web/app.js",
+    "web/security-ui.js": "docs/validation/m06-service-control-ui-review/applied-before/web/security-ui.js",
+    "tests/core-m05-dom.cjs": "docs/validation/m06-service-control-ui-review/applied-before/tests/core-m05-dom.cjs"
+  }
+}

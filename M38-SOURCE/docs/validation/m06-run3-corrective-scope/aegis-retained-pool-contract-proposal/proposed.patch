@@ -1,0 +1,122 @@
+--- a/tests/network/link_recovery.rs
++++ b/tests/network/link_recovery.rs
+@@ -445,7 +445,7 @@
+ }
+ 
+ #[test]
+-fn retained_pool_clears_on_readdress_or_explicit_disable_and_renames_by_stable_identity() {
++fn retained_pool_survives_disable_but_clears_on_readdress_and_renames_by_stable_identity() {
+     let original = config();
+     let mut saved = vec![];
+     refresh_saved_pools(&mut saved, &original, &[custom_pool()]).unwrap();
+@@ -453,7 +453,10 @@
+     let mut renamed = original.clone();
+     renamed.interfaces[0].name = "office0".into();
+     let transferred = transfer_saved_pools(&saved, &original, &renamed).unwrap();
+-    assert_eq!(transferred[0].pool.interface, "office0");
++    let mut renamed_pool = custom_pool();
++    renamed_pool.interface = "office0".into();
++    assert_eq!(transferred[0].interface_id, original.interfaces[0].id);
++    assert_eq!(transferred[0].pool, renamed_pool);
+     let mut readdressed = original.clone();
+     readdressed.interfaces[0].fallback_address = Some("192.168.8.1/24".into());
+     assert!(transfer_saved_pools(&saved, &original, &readdressed)
+@@ -461,9 +464,14 @@
+         .is_empty());
+     let mut disabled = original.clone();
+     disabled.interfaces[0].dhcp_server = false;
+-    assert!(transfer_saved_pools(&saved, &original, &disabled)
+-        .unwrap()
+-        .is_empty());
++    let retained = transfer_saved_pools(&saved, &original, &disabled).unwrap();
++    assert_eq!(retained.len(), 1);
++    assert_eq!(retained[0].interface_id, original.interfaces[0].id);
++    assert_eq!(retained[0].pool, custom_pool());
++    validate_saved_dhcp_json(&disabled, &serde_json::to_value(&retained).unwrap()).unwrap();
++    let reenabled = transfer_saved_pools(&retained, &disabled, &original).unwrap();
++    assert_eq!(reenabled.len(), 1);
++    assert_eq!(reenabled[0].pool, custom_pool());
+     let automatic = automatic_pool("lan0", "192.168.0.1/24").unwrap().unwrap();
+     refresh_saved_pools(&mut saved, &original, &[automatic]).unwrap();
+     assert!(
+@@ -471,3 +479,80 @@
+         "automatic default does not require extra state"
+     );
+ }
++
++#[test]
++fn explicit_service_pool_removal_clears_retained_configuration_after_restart() {
++    // Exercise the supported service transaction, not an empty active-inventory
++    // shortcut: a disabled server retains configuration until explicit removal.
++    let directory = tempfile::tempdir().unwrap();
++    let runtime = Runtime::open(directory.path(), false, "/unused/nft".into()).unwrap();
++    let network: NetworkConfig =
++        serde_json::from_value(runtime.network_status().unwrap()["config"].clone()).unwrap();
++    let staged = runtime
++        .stage_network(network.clone(), network.revision)
++        .unwrap();
++    runtime
++        .confirm_network(staged["commit_id"].as_str().unwrap())
++        .unwrap();
++    let mut policy = runtime.snapshot().unwrap().policy;
++    assert_eq!(policy.dhcp.len(), 1);
++    policy.dhcp[0].start = "192.168.0.40".into();
++    policy.dhcp[0].end = "192.168.0.59".into();
++    policy.dhcp[0].lease_seconds = 7200;
++    let expected = policy.dhcp.clone();
++    let staged = runtime
++        .configure_services_with_switch(
++            policy.dns,
++            policy.dhcp,
++            policy.dhcp_reservations,
++            Some(false),
++            policy.revision,
++        )
++        .unwrap();
++    runtime
++        .confirm_network(staged["commit_id"].as_str().unwrap())
++        .unwrap();
++    assert_eq!(runtime.snapshot().unwrap().policy.dhcp, expected);
++    assert_eq!(
++        runtime.network_status().unwrap()["retained_dhcp"]
++            .as_array()
++            .unwrap()
++            .len(),
++        1
++    );
++    drop(runtime);
++
++    let runtime = Runtime::open(directory.path(), false, "/unused/nft".into()).unwrap();
++    let policy = runtime.snapshot().unwrap().policy;
++    assert_eq!(policy.dhcpv4_enabled, Some(false));
++    assert_eq!(policy.dhcp, expected);
++    let staged = runtime
++        .configure_services_with_switch(
++            policy.dns,
++            vec![],
++            policy.dhcp_reservations,
++            Some(false),
++            policy.revision,
++        )
++        .unwrap();
++    runtime
++        .confirm_network(staged["commit_id"].as_str().unwrap())
++        .unwrap();
++    assert!(runtime.snapshot().unwrap().policy.dhcp.is_empty());
++    assert!(runtime.network_status().unwrap()["retained_dhcp"]
++        .as_array()
++        .unwrap()
++        .is_empty());
++    drop(runtime);
++
++    let runtime = Runtime::open(directory.path(), false, "/unused/nft".into()).unwrap();
++    assert_eq!(
++        runtime.snapshot().unwrap().policy.dhcpv4_enabled,
++        Some(false)
++    );
++    assert!(runtime.snapshot().unwrap().policy.dhcp.is_empty());
++    assert!(runtime.network_status().unwrap()["retained_dhcp"]
++        .as_array()
++        .unwrap()
++        .is_empty());
++}

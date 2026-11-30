@@ -1,0 +1,305 @@
+{
+  "image_path": "/1.npk",
+  "source_bytes": 24721,
+  "source_sha256": "3084b250babd7223735f13334898feb2b4c64fe9a793ab1664fdf52d17af4600",
+  "package_name": "calea",
+  "version_bytes_hex": "00661807",
+  "supplied_media_filename_version_label": "7.24",
+  "architecture_labels": [
+    "i386"
+  ],
+  "channel_labels": [
+    "stable"
+  ],
+  "embedded_description_labels": [
+    "lawfully authorized electronic surveilance"
+  ],
+  "section_count": 11,
+  "sections": [
+    {
+      "type": 25,
+      "header_offset": 8,
+      "payload_offset": 14,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "type": 1,
+      "header_offset": 14,
+      "payload_offset": 20,
+      "bytes": 36,
+      "sha256": "48361edeace12506b3c6813bf05dfe74f6e3a353f7a0a36d73a5735e29c8ccf6",
+      "package_name": "calea",
+      "version_bytes_hex": "00661807"
+    },
+    {
+      "type": 24,
+      "header_offset": 56,
+      "payload_offset": 62,
+      "bytes": 6,
+      "sha256": "f379ccb92b9116442dc65bdc35648a85d3786b34779db7f704a901fa07b00cb6",
+      "text": "stable"
+    },
+    {
+      "type": 16,
+      "header_offset": 68,
+      "payload_offset": 74,
+      "bytes": 4,
+      "sha256": "dcfe83f89f01bf7858bac6f03be1c14a5d03eef68b7d24116d5a80111445189c",
+      "text": "i386"
+    },
+    {
+      "type": 2,
+      "header_offset": 78,
+      "payload_offset": 84,
+      "bytes": 42,
+      "sha256": "2e40b6e688eaae60e5465cffb0a7ea6b270a2bb64fb3b674a1e1a2cda7f88f7c",
+      "text": "lawfully authorized electronic surveilance"
+    },
+    {
+      "type": 23,
+      "header_offset": 126,
+      "payload_offset": 132,
+      "bytes": 40,
+      "sha256": "1585d38640c3962aa4b8555f80508357651eb476f7867767d84ea91f725effc6",
+      "text": "a7fc91c7e0bc9d4241bbc9d53ad4e878849280a8"
+    },
+    {
+      "type": 3,
+      "header_offset": 172,
+      "payload_offset": 178,
+      "bytes": 34,
+      "sha256": "8e2d870de11f5ad7835c304d79ba49d3b81422a53e59658cd728995b443aa62c"
+    },
+    {
+      "type": 22,
+      "header_offset": 212,
+      "payload_offset": 218,
+      "bytes": 3872,
+      "sha256": "3dfad550a5e1cd92b601651c5d77b3577d128d449b54d05073501b846b2a24af"
+    },
+    {
+      "type": 21,
+      "header_offset": 4090,
+      "payload_offset": 4096,
+      "bytes": 20480,
+      "sha256": "0a8ba321960c39d6f570b1c8423a86c7dbc6fbe912171cdb7ca1eba83fda486e"
+    },
+    {
+      "type": 9,
+      "header_offset": 24576,
+      "payload_offset": 24582,
+      "bytes": 132,
+      "sha256": "56bc4f9ee37ec9e5ba50043706d0f7811b8c7517bb9c0ed264af3c084ae0dbd1"
+    },
+    {
+      "type": 16,
+      "header_offset": 24714,
+      "payload_offset": 24720,
+      "bytes": 1,
+      "sha256": "a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c",
+      "text": "I"
+    }
+  ],
+  "squashfs_superblock": {
+    "magic": 1936814952,
+    "inode_count": 7,
+    "mkfs_time": 1787045186,
+    "block_size": 262144,
+    "fragment_count": 1,
+    "compression": 4,
+    "block_log": 18,
+    "flags": 704,
+    "id_count": 1,
+    "major": 4,
+    "minor": 0,
+    "root_inode": 192,
+    "bytes_used": 17590,
+    "id_table": 17582,
+    "xattr_table": 18446744073709551615,
+    "inode_table": 17192,
+    "directory_table": 17338,
+    "fragment_table": 17502,
+    "export_table": 17568
+  },
+  "filesystem_entries": 7,
+  "inode_refs_seen": 7,
+  "entry_kinds": {
+    "directory": 5,
+    "file": 2
+  },
+  "regular_file_bytes_hashed": 51018,
+  "metadata_decoded_bytes": 384,
+  "filesystem_inventory": [
+    {
+      "path": "/",
+      "inode_ref": 192,
+      "inode_number": 7,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697619,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 120,
+      "bytes": 27,
+      "nlink": 3,
+      "parent_inode": 8
+    },
+    {
+      "path": "/nova",
+      "inode_ref": 160,
+      "inode_number": 1,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697621,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 86,
+      "bytes": 37,
+      "nlink": 4,
+      "parent_inode": 7
+    },
+    {
+      "path": "/nova/bin",
+      "inode_ref": 32,
+      "inode_number": 2,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697630,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 0,
+      "bytes": 28,
+      "nlink": 2,
+      "parent_inode": 1
+    },
+    {
+      "path": "/nova/bin/calea",
+      "inode_ref": 0,
+      "inode_number": 3,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697630,
+      "kind": "file",
+      "bytes": 38656,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "b592aa3ce0e1d618c7133b9285fa49c7ee1c175a59f9660c5b70a846a52695d6",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/lib",
+      "inode_ref": 128,
+      "inode_number": 4,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697621,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 59,
+      "bytes": 30,
+      "nlink": 3,
+      "parent_inode": 1
+    },
+    {
+      "path": "/nova/lib/console",
+      "inode_ref": 96,
+      "inode_number": 5,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697621,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 25,
+      "bytes": 37,
+      "nlink": 2,
+      "parent_inode": 4
+    },
+    {
+      "path": "/nova/lib/console/1216348160.mem",
+      "inode_ref": 64,
+      "inode_number": 6,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697621,
+      "kind": "file",
+      "bytes": 12362,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 38656,
+      "block_list_offset": 32,
+      "sha256": "5212f565b0315d2b56b2419e4a28fef4977390834cd77b0f575805629f38b5c8",
+      "header_kind": "other"
+    }
+  ],
+  "program_inventory": [
+    {
+      "path": "/nova/bin/calea",
+      "kind": "file",
+      "bytes": 38656,
+      "mode_octal": "0o755",
+      "sha256": "b592aa3ce0e1d618c7133b9285fa49c7ee1c175a59f9660c5b70a846a52695d6",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/lib/console/1216348160.mem",
+      "kind": "file",
+      "bytes": 12362,
+      "mode_octal": "0o755",
+      "sha256": "5212f565b0315d2b56b2419e4a28fef4977390834cd77b0f575805629f38b5c8",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    }
+  ],
+  "program_inventory_count": 2,
+  "limits": {
+    "signature_authenticated": false,
+    "vendor_code_executed": false,
+    "vendor_code_imported": false,
+    "decoded_vendor_files_saved": false,
+    "filesystem_mounted": false,
+    "runtime_features_qualified": false,
+    "symlink_targets_followed": false
+  }
+}

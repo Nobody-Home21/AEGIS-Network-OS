@@ -1,0 +1,30 @@
+{
+  "started_at": "2026-11-25T18:44:32.992384+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+    "--tool-root",
+    "/workspace/scratch/b970c68c70bb/runtime/tools",
+    "--iso",
+    "/workspace/scratch/b970c68c70bb/engineering12/aegis-validation-x86_64-bios.iso",
+    "--fixture-iso",
+    "/workspace/scratch/b970c68c70bb/native17/aegis-engineering12-native-diagnostics.iso",
+    "--output",
+    "/workspace/scratch/b970c68c70bb/engineering12-native/lane-b/batch/native-report.json",
+    "--fixture-script",
+    "batch.sh",
+    "--isolated-nics",
+    "--memory-mib",
+    "4096",
+    "--timeout",
+    "1800"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/workspace/scratch/b970c68c70bb/engineering12-native/lane-b/batch/tmp"
+  },
+  "fixture_script": "batch.sh",
+  "maximum_active_guests_this_lane": 1
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope": "Pinned Buildroot Kconfig resolution with managed SSH only; no target userland or image build",
+  "result": "PASS",
+  "buildroot_version": "2026.08.2",
+  "archive_sha256": "bc9497c8e3a734c277e541e2f7fcf9a6275dc92f75bd2f753b05981c54be8705",
+  "inputs_sha256": {
+    "appliance/buildroot/configs/aegis_x86_64_defconfig": "96b0eabb48bec2ba48798c76c8edd12f01a03e0193cca30dce522cb4da4796b4",
+    "appliance/buildroot/configs/aegis_defense.fragment": "87c3f43b09d73c754e4200cc9a78b893d99dfe7e4ab9ad7e1167e36dc2693ea2",
+    "appliance/buildroot/board/x86_64/linux.fragment": "fb49efd305d5f99961eb79f854b1ac73233bb725a8edb4d23edc08b63ffb4d97"
+  },
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2",
+        "O=/tmp/aegis-buildroot06-ssh-config-audit",
+        "BR2_EXTERNAL=/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot",
+        "aegis_x86_64_defconfig"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2",
+        "O=/tmp/aegis-buildroot06-ssh-config-audit",
+        "BR2_EXTERNAL=/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot",
+        "olddefconfig"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2",
+        "O=/tmp/aegis-buildroot06-ssh-config-audit",
+        "BR2_EXTERNAL=/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot",
+        "olddefconfig"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "requested_symbols": 97,
+  "requested_y": 78,
+  "differences": [],
+  "ssh_symbols": {
+    "BR2_PACKAGE_OPENSSH": "y",
+    "BR2_PACKAGE_OPENSSH_CLIENT": "y",
+    "BR2_PACKAGE_OPENSSH_SERVER": "y",
+    "BR2_PACKAGE_OPENSSH_KEY_UTILS": "y",
+    "BR2_PACKAGE_OPENSSH_SANDBOX": "y"
+  },
+  "kernel_fragment_required": {
+    "CONFIG_CGROUPS": true,
+    "CONFIG_CGROUP_PIDS": true,
+    "CONFIG_UNIX98_PTYS": true
+  },
+  "second_olddefconfig_unchanged": true,
+  "resolved_config_sha256": "67d75db404fbeecd11434d031e6c3f2321914c6bd8f97a0485062946bade2133",
+  "log_sha256": "6dcc7ea65818c7ca2d8ebaf70ec6735145554f62865c13b915b8af2bca878948",
+  "inputs_unchanged": true
+}

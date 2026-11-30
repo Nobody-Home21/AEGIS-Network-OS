@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "purpose": "Verify already-used host kernel compiler bytes against official signed Debian package index; no compiler PATH change",
+  "debian_index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "index_inrelease_signature_verified": true,
+  "packages": [
+    {
+      "Package": "binutils-x86-64-linux-gnu",
+      "Version": "2.44-3",
+      "Filename": "pool/main/b/binutils/binutils-x86-64-linux-gnu_2.44-3_amd64.deb",
+      "Size": "1013844",
+      "SHA256": "e6741ce95ff0f7a131c8d9faa3528ccbbc453078bbc62a97da81340ed7462c53"
+    },
+    {
+      "Package": "cpp-14-x86-64-linux-gnu",
+      "Version": "14.2.0-19",
+      "Filename": "pool/main/g/gcc-14/cpp-14-x86-64-linux-gnu_14.2.0-19_amd64.deb",
+      "Size": "11047460",
+      "SHA256": "ef274b5379f5f97fc71619d39ecc84d039d3e184570d207b909c90afaa5d79e0"
+    },
+    {
+      "Package": "gcc-14-x86-64-linux-gnu",
+      "Version": "14.2.0-19",
+      "Filename": "pool/main/g/gcc-14/gcc-14-x86-64-linux-gnu_14.2.0-19_amd64.deb",
+      "Size": "21389968",
+      "SHA256": "a17ef039f1ba482051c3efb5c2c24070002e60dd0bd09fd456ec31481a11b725"
+    },
+    {
+      "Package": "make",
+      "Version": "4.4.1-2",
+      "Filename": "pool/main/m/make-dfsg/make_4.4.1-2_amd64.deb",
+      "Size": "463104",
+      "SHA256": "70a9709e665383b06068ccd423d62ea191b65355f318a25565dbf324b254cec6"
+    }
+  ],
+  "file_comparisons": [
+    {
+      "host_path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "host_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "official_package_file_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "identical": true
+    },
+    {
+      "host_path": "/usr/bin/x86_64-linux-gnu-as",
+      "host_sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9",
+      "official_package_file_sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9",
+      "identical": true
+    },
+    {
+      "host_path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "host_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "official_package_file_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "identical": true
+    },
+    {
+      "host_path": "/usr/bin/make",
+      "host_sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+      "official_package_file_sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+      "identical": true
+    },
+    {
+      "host_path": "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1",
+      "host_sha256": "02675980109a4a5496cddf67d5286de57942759edc830deaa525e36f9a2a0291",
+      "official_package_file_sha256": "02675980109a4a5496cddf67d5286de57942759edc830deaa525e36f9a2a0291",
+      "identical": true
+    }
+  ],
+  "all_compared_toolchain_bytes_match": true
+}

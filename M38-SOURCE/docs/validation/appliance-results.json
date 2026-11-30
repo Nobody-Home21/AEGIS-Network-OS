@@ -1,0 +1,239 @@
+{
+  "date": "2026-11-24",
+  "release": "0.2.0",
+  "revision": "Privilege-separated management, BIOS/UEFI unattended installation, signed A/B recovery, encrypted restore and isolated detection lifecycle; shell-history and public sensor-file packaging corrections",
+  "artifact_kind": "Pinned Debian-component engineering appliance; BIOS and UEFI; persistent state and independent GRUB A/B slots",
+  "production_release": false,
+  "full_buildroot_image_produced": true,
+  "buildroot": {
+    "version": "2026.08.2",
+    "kernel_source_version": "6.12.117",
+    "config_resolved": true,
+    "full_build_started": true,
+    "status": "PASS: full source build, exact corrected-image native/logout/detection/packet gates, BIOS/UEFI signed update and encrypted restore, and single-NIC fallback",
+    "separate_evidence_required": true,
+    "kernel_configuration_required_controls_passed": 113,
+    "manifest": "docs/validation/source-build-manifest.json",
+    "bios_installer_checks_passed": 34,
+    "source_iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58",
+    "source_iso_bytes": 84133888,
+    "pre_correction_iso_sha256": "d58de69c304eda27ed2eb907fdefa2ed6965c6df237501934b563b500c413033",
+    "uefi_installer_checks_passed": 34,
+    "bios_direct_bootloader_ab_checks_passed": 28,
+    "uefi_direct_bootloader_ab_checks_passed": 28,
+    "firmware_gate_scope": "These four broad firmware gates used the original d58de69c source image; final source metadata/profile corrections have their own native and lifecycle gates.",
+    "corrected_native_report": "docs/validation/final-source-vga-boot-results.json",
+    "corrected_signed_update_and_restore": {
+      "bios": {
+        "report": "final-source-update-lifecycle-bios.json",
+        "passed": 31,
+        "failure": null,
+        "iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58"
+      },
+      "uefi": {
+        "report": "final-source-update-lifecycle-uefi.json",
+        "passed": 31,
+        "failure": null,
+        "iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58"
+      }
+    },
+    "corrected_single_nic_no_dhcp_fallback": {
+      "report": "final-source-one-nic-fallback.json",
+      "passed": 14,
+      "failure": null,
+      "iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58"
+    }
+  },
+  "artifacts": {
+    "iso": {
+      "bytes": 78589952,
+      "sha256": "e8a1b8cee18ce26e90bdc290a97c48d9cd8b8da5e9ebeae86146c420d825596c"
+    },
+    "initramfs": {
+      "bytes": 45504197,
+      "sha256": "886fbe0df8ee5b657fff3dea847641c88732bdb06840fc11098956d6f3ed1b0a"
+    },
+    "kernel": {
+      "bytes": 12171200,
+      "sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed"
+    },
+    "controller": {
+      "bytes": 5357984,
+      "sha256": "fa3a128f96769b63a447135f51cbb43d1083609c21a79aff6728f7c80a7cc1be"
+    }
+  },
+  "tests": {
+    "rust_passed": 204,
+    "rust_host_ignored": 4,
+    "rust_host_ignore_reason": "Host AF_UNIX denied; independent guest credential/UID/capability checks run separately",
+    "release_dom_passed": 79,
+    "console_vga_https_checks_passed": 32,
+    "console_hardening_boundary_checks_passed": 86,
+    "native_detection_lifecycle_checks_passed": 27,
+    "kernel_packet_sensor_worker_checks_passed": 52,
+    "network_scenarios": 7,
+    "network_checks_passed": 125,
+    "installer_bios_checks_passed": 34,
+    "installer_uefi_checks_passed": 34,
+    "bootloader_ab_bios_checks_passed": 28,
+    "signed_update_and_restore_bios_checks_passed": 31,
+    "signed_update_and_restore_uefi_checks_passed": 31,
+    "serial_device_enabled": false,
+    "installation_keyboard_input": false,
+    "default_web_enabled_on_lan": true,
+    "initial_administrator": "admin",
+    "initial_password": "aegis",
+    "disk_only_bios_and_uefi_cold_boot": true,
+    "changed_credentials_and_configuration_persisted": true,
+    "nonblank_disks_preserved": true,
+    "multiple_blank_disk_ambiguity_preserved": true,
+    "duplicate_existing_state_management_fail_closed": true,
+    "one_nic_lan_dhcp_or_192_168_0_1_fallback": true,
+    "default_nic0_wan_nic1_lan_when_multiple": true,
+    "carrier_up_delayed_wan_dhcp_recovery": true,
+    "web_frontend": {
+      "uid": 65531,
+      "gid": 65531,
+      "effective_capabilities": 0,
+      "permitted_capabilities": 0,
+      "ambient_capabilities": 0,
+      "no_new_privs_all_threads": true,
+      "root_control_transport": "peer-credential checked bounded AF_UNIX API"
+    },
+    "ai_worker": {
+      "uid": 65532,
+      "gid": 65532,
+      "effective_capabilities": 0,
+      "permitted_capabilities": 0,
+      "ambient_capabilities": 0,
+      "no_new_privs": true,
+      "guest_integration_endpoint": "Explicit local protocol and private-CA fixtures; actual model trials separately reported"
+    },
+    "signature_validator": {
+      "uid": 65533,
+      "gid": 65533,
+      "effective_capabilities": 0,
+      "no_new_privs": true,
+      "native_suricata_test_observed": true
+    },
+    "live_sensor": {
+      "version": "7.0.10",
+      "uid": 65530,
+      "gid": 65530,
+      "observed_effective_capabilities_hex": "0000000000801000",
+      "scope": "Engineering image native NFQUEUE lifecycle; source image requires separate observation"
+    },
+    "inline_ids_ips": "Real Suricata NFQUEUE listener; ordinary HTTP passes, harmless IDS marker alerts and passes, harmless IPS marker drops; EVE imported",
+    "automatic_candidate_health_confirmation": true,
+    "failed_signed_kernel_same_boot_rollback": true,
+    "limits_are_not_passes": true,
+    "bootloader_ab_uefi_checks_passed": 28,
+    "engineering_vm_image_sha256": "ab0e367539fb17ab9092a51521f093f100dc6e8712a4852af37f34dcf10a54a9",
+    "engineering_vm_scope": "Broad pre-profile-correction coverage; these counts are not presented as reruns of the final corrected image."
+  },
+  "measurements": {
+    "vm_memory_mib": 768,
+    "virtual_cpus": 2,
+    "kernel_mem_total_kib": 730244,
+    "fresh_mem_available_kib": 508252,
+    "root_actuator_fresh_rss_kib": 6812,
+    "retained_evidence_records": 288,
+    "retained_state_bytes": 1224565,
+    "retained_state_mem_available_kib": 497692,
+    "retained_aegis_process_rss_kib": [
+      6712,
+      13912
+    ],
+    "retained_rss_note": "The guest log does not label these two process samples by role.",
+    "suricata_test_sensor_rss_kib": 45504,
+    "sensor_active_mem_available_kib": 467260,
+    "minimum_ram_tested": false,
+    "throughput_benchmark_performed": false,
+    "model_weights_included": false,
+    "iso_sha256": "e8a1b8cee18ce26e90bdc290a97c48d9cd8b8da5e9ebeae86146c420d825596c",
+    "scope": "Fresh corrected engineering image, software-emulated QEMU guest and harmless test workload",
+    "source_log": "docs/validation/final-iso-vga-boot.log"
+  },
+  "provenance": {
+    "pinned_debian_input_archives": 194,
+    "host_unknown_elf_inputs": 0,
+    "licenses_preserved": true,
+    "manifest": "appliance/validation/debian-packages.json",
+    "root_file_manifest": "docs/validation/image-file-manifest.json",
+    "source_acquisition": "appliance/validation/fetch-deps.py --sources",
+    "engineering_update_trust": "Validation development public key; deployment operators must replace it with their own offline signing trust",
+    "source_notices": "docs/validation/source-notice-bundle.json",
+    "source_materials": "docs/validation/source-materials-manifest.json",
+    "source_notices_embedded": false,
+    "controller_notice_inventory_packages": 202,
+    "controller_notice_files_verified": 380
+  },
+  "logs": {
+    "combined_guest": "docs/validation/iso-vga-boot.log",
+    "external_vga": "docs/validation/vga-boot-results.json",
+    "network": "docs/validation/network-results.json",
+    "installer_bios": "docs/validation/installer-bios.json",
+    "installer_uefi": "docs/validation/installer-uefi.json",
+    "bootloader_ab_bios": "docs/validation/bootloader-ab-bios.json",
+    "signed_update_bios": "docs/validation/update-lifecycle-bios.json",
+    "signed_update_uefi": "docs/validation/update-lifecycle-uefi.json",
+    "credentials_redacted": true,
+    "screenshots_delivered": false,
+    "bootloader_ab_uefi": "docs/validation/bootloader-ab-uefi.json",
+    "corrected_engineering_combined_guest": "docs/validation/final-iso-vga-boot.log",
+    "corrected_engineering_vga": "docs/validation/final-vga-boot-results.json",
+    "corrected_engineering_network": "docs/validation/final-two-nic-dhcp.json",
+    "corrected_signed_update_bios": "docs/validation/final-update-lifecycle-bios.json",
+    "corrected_signed_update_uefi": "docs/validation/final-update-lifecycle-uefi.json"
+  },
+  "limits": [
+    "Engineering firmware and disk installation are qualified here only on disposable QEMU virtio disks.",
+    "The source image completed its own exact-artifact native/runtime, BIOS/UEFI update/restore and single-NIC fallback gates. Broader pre-correction firmware/network cases retain their distinct original hashes.",
+    "No physical hardware, VMware ESXi, Secure Boot, full power-loss matrix, disk-full, throughput, sustained-load or HA qualification.",
+    "Unique AEGIS_BOOT labels are required within the boot environment; cloned or multiple boot disks are not qualified.",
+    "Kernel-load failures fall back immediately; unconfirmed candidates fall back on the next boot; a fully hung machine requires reset or an independently qualified watchdog.",
+    "A duplicate-state fault was tested; a separate corrupted or unmountable state filesystem fault was not injected.",
+    "Harmless test signatures and model trials do not establish production detection accuracy, universal provider behavior or flawless autonomous decisions.",
+    "DOM tests do not establish rendered-browser geometry, accessibility/focus or browser CSP enforcement."
+  ],
+  "corrected_engineering_vm_tests": {
+    "status": "PASS",
+    "iso_sha256": "e8a1b8cee18ce26e90bdc290a97c48d9cd8b8da5e9ebeae86146c420d825596c",
+    "scope": "Fresh native/logout regression and BIOS/UEFI signed-update/encrypted-restore lifecycle gates",
+    "external_vga_https_checks": 32,
+    "console_boundary_hardening_checks": 94,
+    "native_detection_checks": 27,
+    "kernel_packet_sensor_worker_checks": 52,
+    "failure": null,
+    "two_nic_dhcp_mutation_checks": 27,
+    "reports": [
+      "final-vga-boot-results.json",
+      "final-iso-vga-boot.log",
+      "final-two-nic-dhcp.json",
+      "final-update-lifecycle-bios.json",
+      "final-update-lifecycle-uefi.json"
+    ],
+    "null_device_after_logout": "character device 0666",
+    "native_sensor_version": "7.0.10",
+    "native_sensor_effective_capabilities_hex": "0000000000801000",
+    "signed_update_and_restore": {
+      "bios": {
+        "report": "final-update-lifecycle-bios.json",
+        "passed": 31,
+        "failure": null,
+        "iso_sha256": "e8a1b8cee18ce26e90bdc290a97c48d9cd8b8da5e9ebeae86146c420d825596c"
+      },
+      "uefi": {
+        "report": "final-update-lifecycle-uefi.json",
+        "passed": 31,
+        "failure": null,
+        "iso_sha256": "e8a1b8cee18ce26e90bdc290a97c48d9cd8b8da5e9ebeae86146c420d825596c"
+      }
+    }
+  },
+  "artifact_corrections": {
+    "shared_history_profile": "docs/validation/engineering-profile-correction.json",
+    "source_history_profile": "docs/validation/source-profile-correction.json",
+    "source_public_sensor_file_modes": "docs/validation/source-sensor-metadata-correction.json"
+  }
+}

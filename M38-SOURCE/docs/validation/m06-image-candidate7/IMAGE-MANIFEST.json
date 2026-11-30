@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-0.6-engineering-image-composition",
+  "provenance": "Verified Debian userland plus explicitly catalogued source-built Aegis kernel; not a full Buildroot source image",
+  "release_identity": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.6.0",
+    "sequence": 600,
+    "state_schema": 4
+  },
+  "files": {
+    "aegis-validation-x86_64-bios.iso": {
+      "bytes": 110190592,
+      "sha256": "a379bd1dd0b3cb9ead584d9b56d27fb3735cc35e65660ed4a7e578f80d61eca6"
+    },
+    "vmlinuz": {
+      "bytes": 15197184,
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    "aegis-validation-initramfs.cpio.gz": {
+      "bytes": 2388528,
+      "sha256": "3d87c3a1bdd5be36594196352e08961ecf8353fe0e595ad842601a7cc266e1ad"
+    },
+    "rootfs.squashfs": {
+      "bytes": 71688192,
+      "sha256": "c90093b59c0672b7009c14d4709516dadd58e0b5d1f12fd8b17e76c1becab847"
+    },
+    "BUILD-MANIFEST.json": {
+      "bytes": 1042892,
+      "sha256": "7163c489b42d0834af9ac799a342f9fcb0249a948d47b10e598f8f7b103bed97"
+    },
+    "immutable-root/BUILD-MANIFEST.json": {
+      "bytes": 838,
+      "sha256": "42a4802fe35731bbad8e20ed2359eeaabb84e971ea371e718a42a333496080bb"
+    }
+  },
+  "controller_sha256": "35bc5fa918ffa61cb959b6507ccaf53ef4a1e1aa9b2707f7121b18b45b7c5df3",
+  "controller_build_manifest_sha256": "d7216cbf61328bc65c39d27fede053b0a5915f62f5d7db1102edf86f2292dc55",
+  "kernel_build_manifest_sha256": "3b23459c0c57d329cd7e9776e4fd95ae9174e33de190563bab36943864cd883c",
+  "native_engine_provenance_sha256": "aa2f96a67b45acdfc8f9d119cd807d26af818b10a9cb91e42f1bf72bad68c815",
+  "native_engine_packages": 176,
+  "build_and_boot_sources_sha256": {
+    "appliance/validation/build-initramfs.py": "b894f79691e6b6d08992da245ce7cde1589a6b991171285e91f23eee807b9717",
+    "appliance/validation/build-iso.sh": "0cd61e4606b13963fa7ae004520b200a9f710f3af85c99a6293c33f53839d4da",
+    "appliance/validation/build-squashfs-root.py": "405e7530152e6159b2edfe8198e121fbdc7cb9c3feff0cc53cc9af764cf31cc5",
+    "appliance/validation/init": "813f97e7dded8461a757d6d2430e2c1c14a897d459db0ae6e87b38cb0d57ae46",
+    "appliance/validation/init-squashfs": "e60ed83ca7d5cade9f536f9190ef56541b46ea46273880563e5df759998e2b0b",
+    "appliance/validation/install.sh": "2df279cdf774176209cd8872aa5402543da9e1779a345b4eebefdba4d23e0a9a",
+    "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis": "faea1295abc5155fbad3ed97aa394bfb20d7b9588992d833590e354132c01511",
+    "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise": "025f03659ddfca3bd7b9935d5b023e4905bde63cb42be60db99240042e1ba0aa"
+  },
+  "layout": "verified-read-only-squashfs",
+  "secure_boot_qualified": false,
+  "continuous_block_verification": false,
+  "user_country_csv_embedded": false,
+  "disposable_qa_trust_embedded": false,
+  "runtime_qualification": "Separate hash-bound native, installer and lifecycle reports; not inferred from this composition manifest",
+  "selected_package_versions": {
+    "syslog-ng-core": "4.8.1-5+deb13u1",
+    "conntrackd": "1:1.4.8-2",
+    "keepalived": "1:2.3.3-1",
+    "frr": "10.3-3+deb13u1",
+    "dhcpcd-base": "1:10.1.0-11+deb13u5",
+    "chrony": "4.6.1-3+deb13u2",
+    "redis-server": "5:8.0.2-3+deb13u3",
+    "clamav-freshclam": "1.4.6+dfsg-1~deb13u1",
+    "clamav-daemon": "1.4.6+dfsg-1~deb13u1",
+    "squid-openssl": "6.13-2+deb13u4",
+    "conntrack": "1:1.4.8-2"
+  }
+}

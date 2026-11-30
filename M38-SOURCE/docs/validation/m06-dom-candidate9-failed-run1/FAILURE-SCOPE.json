@@ -1,0 +1,75 @@
+{
+  "result": "FAIL",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "completed_suites": 3,
+  "incomplete_suites": [
+    "core-m05-dom"
+  ],
+  "completed_suite_passed_assertions": 194,
+  "core_partial_passed_assertions": 4,
+  "failure": "Direct diagnostic GET /network received HTTP422 with exact documented busy/retry response after UI confirmation. No completed core report; this run does not pass the DOM gate.",
+  "analysis": "Product UI already retries this exact read-only response. Native network lock serializes reconciliation and background monitor. Diagnostic observers lacked the same bounded read retry. No production code change is justified by this failure.",
+  "changes_planned": "Only finite idempotent GET /network busy-response retries in the affected diagnostic observers; all mutations and other errors remain single attempt.",
+  "files": [
+    {
+      "path": "RESULTS.json",
+      "bytes": 3672,
+      "sha256": "ae07ce375b4488119613e5e547e7043e629e2282242212722dde4eae3f10595f"
+    },
+    {
+      "path": "browser-smoke-dom/dom-results.json",
+      "bytes": 14560,
+      "sha256": "44332cb1fc416071c948c215c8bba5e2dc5640d0f93f61c1b95406a9fa17fc93"
+    },
+    {
+      "path": "browser-smoke-dom.log",
+      "bytes": 1459,
+      "sha256": "f905ffe185bd6ca9a9246821e0ae088aa91de9de87affbf9f8269de47a1c106b"
+    },
+    {
+      "path": "console-m04-dom/dom-results.json",
+      "bytes": 5325,
+      "sha256": "f74f37e0b3df6ed5e7666d7a843237b790755bf80a382dd5b479678988ce788d"
+    },
+    {
+      "path": "console-m04-dom.log",
+      "bytes": 148,
+      "sha256": "ba4980e15ae84ccbfa1f4ccad4a48691c12bc56a030eb0c52f32198bb7290b14"
+    },
+    {
+      "path": "core-m05-dom/dom-failure-results.json",
+      "bytes": 475,
+      "sha256": "d6527c79ecee51d9b61cf9211ddf57c08de326f2be8f7bdb0fa92b9abe86da8a"
+    },
+    {
+      "path": "core-m05-dom/dom-failure.txt",
+      "bytes": 2551,
+      "sha256": "684f6e96c24fda794b738f1aa37494e9547558f3b2556e319a7adaec3bc88c2c"
+    },
+    {
+      "path": "core-m05-dom.log",
+      "bytes": 470,
+      "sha256": "541a5e6c1bdca27d5fc9c49e017e5435b0330a7b08b1c08b9953e7ee07f26f40"
+    },
+    {
+      "path": "frozen-inputs.json",
+      "bytes": 77926,
+      "sha256": "ce870e895d9fe222c4643cc703c7ea0c804437a8a5125425fbd26912731b7e98"
+    },
+    {
+      "path": "runner-as-used.py",
+      "bytes": 7877,
+      "sha256": "3a401f912610c6cbcfd95fd96f866e769507860ec9917317951049e0284c60c2"
+    },
+    {
+      "path": "security-m06-dom/results.json",
+      "bytes": 4127,
+      "sha256": "cb0642b0f64fe3d0256733a2dcb95164036d3737184f7bdc601de3ada158f11c"
+    },
+    {
+      "path": "security-m06-dom.log",
+      "bytes": 136,
+      "sha256": "4a7eaa2d680d4f368631d79dbafef9ae6efb68371fdbc091842a90234db6a796"
+    }
+  ]
+}

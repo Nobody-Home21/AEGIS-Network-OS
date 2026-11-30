@@ -1,0 +1,29 @@
+{
+  "source_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "native_execution": false,
+  "outcomes": [
+    {
+      "stage": "engineering12-derive-check",
+      "exit_code": 0,
+      "seconds": 0.453,
+      "log": "/workspace/scratch/b970c68c70bb/runtime/engineering12-derive-check.log",
+      "log_sha256": "3018b78dde138b8ca196152b34d847eadc8595d1c3d669250251bfe6a748a095"
+    },
+    {
+      "stage": "engineering12-derive",
+      "exit_code": 0,
+      "seconds": 70.038,
+      "log": "/workspace/scratch/b970c68c70bb/runtime/engineering12-derive.log",
+      "log_sha256": "828b0524a8a369906f826a46af91c98c25934e46491d08c31a28ffa7aa2fe853"
+    },
+    {
+      "stage": "native17-prepare",
+      "exit_code": 0,
+      "seconds": 11.857,
+      "log": "/workspace/scratch/b970c68c70bb/runtime/native17-prepare.log",
+      "log_sha256": "7e5beb40d511528f4a6242fe0f3ebf62e197832c19c43c9727ac5c90d2bf9097"
+    }
+  ],
+  "result": "PASS"
+}

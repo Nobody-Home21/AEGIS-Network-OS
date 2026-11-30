@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "External diagnostic cleanup correction and registered shell-stub regression; appliance/controller/runtime bytes are unchanged and the next native retry is separate",
+  "before_sha256": "bf6f082e9917f6dcc40126fc46f6492c236712ae65ca9af9f1e864d5ac470d27",
+  "after_sha256": "872d858a62e5ab179fa9ec920ece88d6e7050ed892819582b316b1996dcf2ddf",
+  "test_module_sha256": "b3cc2018eaa209d095cd8ccc1d67cd93168d5605330d6146ff4d9e6d3b5464d8",
+  "registered_test_methods": 9,
+  "new_cleanup_test_methods": 6,
+  "shells": [
+    "/bin/sh",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/busybox"
+  ],
+  "shipped_busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+  "both_shell_syntax_checks": "PASS",
+  "both_registered_module_runs": "PASS9",
+  "old_cascading_model": "FAIL as expected on both shells",
+  "new_cascading_model": "PASS on both shells",
+  "genuine_link_delete_error_refused": true,
+  "genuine_namespace_delete_error_refused": true,
+  "foreign_uncreated_link_not_deleted": true,
+  "prior_setup_failure_retained": true,
+  "original_prefix_and_traffic_suffix_byte_identical": true,
+  "failed_native_report_sha256": "ca4ca58a4f5bbb4336051f404f96a01fd3899596a65711572795410945240708",
+  "failed_native_peer_log_sha256": "f01b2fe333cfd207ae13edbe2590563844be70c535209c6ea0bf334bab62bb3b",
+  "observed_prior_native_dns_and_arp_success": true,
+  "native_retry_pending": true,
+  "evidence": [
+    {
+      "path": "BEFORE.json",
+      "bytes": 451,
+      "sha256": "481d98146dc991390d439cf8a6aa583c0363fef3bcfc6e96ee790abb16ae2190"
+    },
+    {
+      "path": "after-product-dns-peer.sh",
+      "bytes": 4395,
+      "sha256": "872d858a62e5ab179fa9ec920ece88d6e7050ed892819582b316b1996dcf2ddf"
+    },
+    {
+      "path": "after-test-arp-observations.py",
+      "bytes": 7420,
+      "sha256": "b3cc2018eaa209d095cd8ccc1d67cd93168d5605330d6146ff4d9e6d3b5464d8"
+    },
+    {
+      "path": "before/product-dns-peer.sh",
+      "bytes": 4245,
+      "sha256": "bf6f082e9917f6dcc40126fc46f6492c236712ae65ca9af9f1e864d5ac470d27"
+    },
+    {
+      "path": "before/test-arp-observations.py",
+      "bytes": 2782,
+      "sha256": "ee34adacfb5d2bd8612ba467050d5c252b467fddca051f79bab0518014499c4d"
+    },
+    {
+      "path": "cascading-teardown-controls.json",
+      "bytes": 1485,
+      "sha256": "7d143563098f8aaaed71bfe070c607024700a2bff69943aa80f07b6158d454db"
+    },
+    {
+      "path": "host-shell-tests.log",
+      "bytes": 1514,
+      "sha256": "0cb055d152ee5b96a3d6325ab7bdb79b61027eaf7ab729b76ff3ea7072ea82d0"
+    },
+    {
+      "path": "original-failure/failure-product-dns-peer.log.txt",
+      "bytes": 534,
+      "sha256": "f01b2fe333cfd207ae13edbe2590563844be70c535209c6ea0bf334bab62bb3b"
+    },
+    {
+      "path": "original-failure/product-dns-peer.log",
+      "bytes": 534,
+      "sha256": "f01b2fe333cfd207ae13edbe2590563844be70c535209c6ea0bf334bab62bb3b"
+    },
+    {
+      "path": "original-failure/services-topology-results.json",
+      "bytes": 10965,
+      "sha256": "ca4ca58a4f5bbb4336051f404f96a01fd3899596a65711572795410945240708"
+    },
+    {
+      "path": "product-dns-peer.diff",
+      "bytes": 766,
+      "sha256": "32502bc4b8365431d6b641508ec2b89bf04af6b8998e9551dbfaefb3a07f9f7a"
+    },
+    {
+      "path": "shipped-busybox-tests.log",
+      "bytes": 1514,
+      "sha256": "83798e1577def77531ba63831db35a9a8d7584326539ce72959d85c038f561f1"
+    }
+  ]
+}

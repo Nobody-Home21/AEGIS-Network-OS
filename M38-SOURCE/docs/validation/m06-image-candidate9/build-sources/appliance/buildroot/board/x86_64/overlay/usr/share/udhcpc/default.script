@@ -1,0 +1,3 @@
+#!/bin/sh
+# Both the validation appliance and Buildroot use the same validated hook.
+exec /usr/sbin/aegis-network-dhcp "$@"

@@ -1,0 +1,170 @@
+--- a/src/advanced.rs
++++ b/src/advanced.rs
+@@ -811,7 +811,7 @@
+ 
+ /// IPv6 relays, IA_NA/stateless DHCP and RA use a distinct native process.
+ /// The public service switches never remove their configured interface rows.
+-pub fn dnsmasq_ipv6(c: &AdvancedConfig) -> String {
++pub fn dnsmasq_ipv6(c: &AdvancedConfig, dns: &crate::policy::DnsConfig) -> String {
+     let mut s = String::new();
+     for r in c
+         .dhcp_relay
+@@ -864,6 +864,14 @@
+                     .map(|a| format!("[{a}]"))
+                     .collect::<Vec<_>>()
+                     .join(",")
++            ));
++        } else if dns.enabled && dns.listen_interfaces.contains(&r.interface) {
++            // The separate IPv6 engine has port=0, which suppresses dnsmasq's
++            // implicit DNS defaults. Preserve automatic router DNS only where
++            // the core service listens. The explicit fe80:: placeholder uses
++            // this interface's observed link-local address in both DHCPv6 and RA.
++            s.push_str(&format!(
++                "dhcp-option=tag:av6_{n},option6:dns-server,[fe80::]\n"
+             ));
+         }
+     }
+--- a/src/policy.rs
++++ b/src/policy.rs
+@@ -2642,7 +2642,10 @@
+             "interface={interface}\nno-dhcpv4-interface={interface}\n"
+         ));
+     }
+-    s.push_str(&crate::advanced::dnsmasq_ipv6(&policy.advanced));
++    s.push_str(&crate::advanced::dnsmasq_ipv6(
++        &policy.advanced,
++        &policy.dns,
++    ));
+     Ok(s)
+ }
+ 
+--- a/tests/advanced.rs
++++ b/tests/advanced.rs
+@@ -381,7 +381,7 @@
+     assert!(validate(&c, &p).is_ok());
+     c.dhcpv6_enabled = Some(true);
+     c.router_advertisements_enabled = Some(true);
+-    let config = dnsmasq_ipv6(&c);
++    let config = dnsmasq_ipv6(&c, &p.dns);
+     assert!(config.contains("enable-ra"));
+     assert!(config.contains("::100,::ffff,constructor:lan0,64"));
+     let mut p = p;
+--- a/tests/services_independent.rs
++++ b/tests/services_independent.rs
+@@ -23,6 +23,116 @@
+         enabled: true,
+     });
+     p
++}
++
++#[test]
++fn empty_ipv6_dns_default_requires_core_dns_on_the_same_interface() {
++    for mode in [RaMode::Slaac, RaMode::Stateless, RaMode::Stateful] {
++        for dns_enabled in [false, true] {
++            for listed in [false, true] {
++                for client_enabled in [false, true] {
++                    for v6 in [false, true] {
++                        for ra in [false, true] {
++                            let mut p = policy6(mode.clone());
++                            p.dhcpv4_enabled = Some(false);
++                            p.interfaces.push(aegis::policy::Interface {
++                                name: "dmz0".into(),
++                                zone: "dmz".into(),
++                                addresses: vec!["192.0.2.1/24".into()],
++                                dhcp_client: false,
++                            });
++                            p.dns.enabled = dns_enabled;
++                            p.dns.client_enabled = Some(client_enabled);
++                            p.dns.listen_mode = "manual".into();
++                            p.dns.listen_interfaces =
++                                vec![if listed { "lan0" } else { "dmz0" }.into()];
++                            p.advanced.ipv6[0].dns_servers.clear();
++                            p.advanced.dhcpv6_enabled = Some(v6);
++                            p.advanced.router_advertisements_enabled = Some(ra);
++                            let before = p.clone();
++                            let rendered = policy::compile_dhcpv6(&p).unwrap();
++                            let expected =
++                                dns_enabled && listed && (ra || (v6 && mode != RaMode::Slaac));
++                            let options = rendered
++                                .lines()
++                                .filter(|line| line.contains("option6:dns-server"))
++                                .collect::<Vec<_>>();
++                            assert_eq!(
++                                options,
++                                if expected {
++                                    vec!["dhcp-option=tag:av6_0,option6:dns-server,[fe80::]"]
++                                } else {
++                                    vec![]
++                                }
++                            );
++                            assert!(rendered.contains("\nport=0\n"));
++                            assert_eq!(p, before);
++                            p.advanced.ipv6[0].enabled = false;
++                            assert!(!policy::compile_dhcpv6(&p)
++                                .unwrap()
++                                .contains("option6:dns-server"));
++                        }
++                    }
++                }
++            }
++        }
++    }
++}
++
++#[test]
++fn explicit_ipv6_dns_is_preserved_when_router_dns_is_off_or_unlisted() {
++    for dns_enabled in [false, true] {
++        for listed in [false, true] {
++            let mut p = policy6(RaMode::Stateful);
++            p.dhcpv4_enabled = Some(false);
++            p.interfaces.push(aegis::policy::Interface {
++                name: "dmz0".into(),
++                zone: "dmz".into(),
++                addresses: vec!["192.0.2.1/24".into()],
++                dhcp_client: false,
++            });
++            p.dns.enabled = dns_enabled;
++            p.dns.listen_mode = "manual".into();
++            p.dns.listen_interfaces = vec![if listed { "lan0" } else { "dmz0" }.into()];
++            p.advanced.dhcpv6_enabled = Some(true);
++            p.advanced.router_advertisements_enabled = Some(true);
++            p.advanced.ipv6[0].dns_servers =
++                vec!["2001:4860:4860::8888".into(), "2606:4700:4700::1111".into()];
++            let rendered = policy::compile_dhcpv6(&p).unwrap();
++            assert_eq!(
++                rendered.lines().filter(|line| line.contains("option6:dns-server")).collect::<Vec<_>>(),
++                vec!["dhcp-option=tag:av6_0,option6:dns-server,[2001:4860:4860::8888],[2606:4700:4700::1111]"]
++            );
++            assert!(!rendered.contains("[fe80::]"));
++        }
++    }
++}
++
++#[test]
++fn automatic_ipv6_dns_stays_scoped_to_each_tagged_interface() {
++    let mut p = policy6(RaMode::Stateless);
++    p.interfaces.push(aegis::policy::Interface {
++        name: "dmz0".into(),
++        zone: "dmz".into(),
++        addresses: vec!["fd7a:ae61:51::1/64".into()],
++        dhcp_client: false,
++    });
++    p.advanced.dhcpv6_enabled = Some(true);
++    p.advanced.router_advertisements_enabled = Some(true);
++    p.advanced.ipv6[0].dns_servers.clear();
++    let mut other = p.advanced.ipv6[0].clone();
++    other.interface = "dmz0".into();
++    p.advanced.ipv6.push(other);
++    p.dns.listen_mode = "manual".into();
++    p.dns.listen_interfaces = vec!["lan0".into()];
++    let rendered = policy::compile_dhcpv6(&p).unwrap();
++    assert!(rendered.contains("dhcp-option=tag:av6_0,option6:dns-server,[fe80::]"));
++    assert!(!rendered.contains("dhcp-option=tag:av6_1,option6:dns-server"));
++    p.advanced.ipv6[1].dns_servers = vec!["2606:4700:4700::1111".into()];
++    p.dns.enabled = false;
++    let rendered = policy::compile_dhcpv6(&p).unwrap();
++    assert!(!rendered.contains("dhcp-option=tag:av6_0,option6:dns-server"));
++    assert!(rendered.contains("dhcp-option=tag:av6_1,option6:dns-server,[2606:4700:4700::1111]"));
+ }
+ 
+ #[test]

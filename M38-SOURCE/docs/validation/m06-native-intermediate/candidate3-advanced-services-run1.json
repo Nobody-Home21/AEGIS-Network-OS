@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "passed": false,
+  "interrupted": true,
+  "scope": "Native advanced service peer gate on an intermediate engineering image",
+  "failure": "Host execution server transport disconnected; session subsequently became unknown before guest result could be collected",
+  "inputs_sha256": {
+    "appliance_iso": "f9b4e518280f001218f1ede9e2667f842582b263e8348864f781f6bf012dbc57",
+    "diagnostic_iso": "f76a079fd5ab0e8f90a767c238920ee830e3eec1ac5716278ad23c5dca11a38a",
+    "harness_at_launch": "4c3770d4a645da66956861e388cfaaba10f5bc5f0e37720e013257944737b514"
+  },
+  "observed_before_interruption": "Authenticated VGA login and read-only diagnostic medium mount reached; native service result unavailable",
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "serial_device": false,
+  "memory_mib": 4096
+}

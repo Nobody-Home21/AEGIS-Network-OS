@@ -1,0 +1,16 @@
+{
+  "scope": "host engine-only loopback SNI observation; account/support/helper paths substituted; no host network/account changes",
+  "program_sha256": "13e1d222c201ccb305c80a2b7096567fd77a8efea4b02d180bfe10cbe2a157e7",
+  "actual_uid": 1000,
+  "python_ssl": "OpenSSL 3.5.8 25 Aug 2026",
+  "events": [
+    {
+      "phase": "direct",
+      "server_name": null
+    }
+  ],
+  "direct_strict_ip_control": true,
+  "source_script_sha256": "e941094db67bf35eb96ebcbfe13d27b0b613b1878e212cffde3eb83985c3d77f",
+  "config_sha256": "17602df4ae6de2186543b43308676700aaef008a20dadfdb5ed945507c04a49d",
+  "native_log_sha256": "b343404a72dc368d3da9bcfe08bfc5f7dd7927746dcc484cebd132c518ceca2e"
+}

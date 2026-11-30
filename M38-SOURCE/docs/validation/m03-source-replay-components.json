@@ -1,0 +1,749 @@
+{
+  "source_iso_sha256": "425a5f8e8b42f3050c58ebff1e6f4a914343164ffa87ecf350867c9561206b58",
+  "source_initramfs_sha256": "1bcbdfdb45a8c4d3beea1ea24206853e13c6b85d31df945071f1b4f4ce5b798e",
+  "extraction": "Read-only newc parsing; selected engine/libraries only; symlinks resolved inside archive and materialized as regular copies; no host symlink/device extraction",
+  "files": [
+    {
+      "source_member": "usr/bin/suricata",
+      "resolved_member": "usr/bin/suricata",
+      "output": "bin/suricata",
+      "bytes": 12656584,
+      "sha256": "091c232324d4dc1fa279e01fd9a28e3d71beb710602b9b5f5aef6bc391993c51"
+    },
+    {
+      "source_member": "usr/lib/ld-linux-x86-64.so.2",
+      "resolved_member": "usr/lib/ld-linux-x86-64.so.2",
+      "output": "lib/ld-linux-x86-64.so.2",
+      "bytes": 267544,
+      "sha256": "70b64e78b4c89fc3506c15e40d8363811809a28d974b9757562898e432025c6a"
+    },
+    {
+      "source_member": "usr/lib/libanl.so.1",
+      "resolved_member": "usr/lib/libanl.so.1",
+      "output": "lib/libanl.so.1",
+      "bytes": 14200,
+      "sha256": "fcb920aee0a215abbd556f90c68f908ad14b168e7073a2229ec62d86fcebe39d"
+    },
+    {
+      "source_member": "usr/lib/libatomic.so",
+      "resolved_member": "usr/lib/libatomic.so.1.2.0",
+      "output": "lib/libatomic.so",
+      "bytes": 34800,
+      "sha256": "70f439443fff91f2549a134e305250529cacba76ef4a10489a26d44fd2b1c355"
+    },
+    {
+      "source_member": "usr/lib/libatomic.so.1",
+      "resolved_member": "usr/lib/libatomic.so.1.2.0",
+      "output": "lib/libatomic.so.1",
+      "bytes": 34800,
+      "sha256": "70f439443fff91f2549a134e305250529cacba76ef4a10489a26d44fd2b1c355"
+    },
+    {
+      "source_member": "usr/lib/libatomic.so.1.2.0",
+      "resolved_member": "usr/lib/libatomic.so.1.2.0",
+      "output": "lib/libatomic.so.1.2.0",
+      "bytes": 34800,
+      "sha256": "70f439443fff91f2549a134e305250529cacba76ef4a10489a26d44fd2b1c355"
+    },
+    {
+      "source_member": "usr/lib/libblkid.so",
+      "resolved_member": "usr/lib/libblkid.so.1.1.0",
+      "output": "lib/libblkid.so",
+      "bytes": 387920,
+      "sha256": "3da7a9d2599d42ef2938490ed279c1e2156c8e72f1935a16e8a9029d335081f9"
+    },
+    {
+      "source_member": "usr/lib/libblkid.so.1",
+      "resolved_member": "usr/lib/libblkid.so.1.1.0",
+      "output": "lib/libblkid.so.1",
+      "bytes": 387920,
+      "sha256": "3da7a9d2599d42ef2938490ed279c1e2156c8e72f1935a16e8a9029d335081f9"
+    },
+    {
+      "source_member": "usr/lib/libblkid.so.1.1.0",
+      "resolved_member": "usr/lib/libblkid.so.1.1.0",
+      "output": "lib/libblkid.so.1.1.0",
+      "bytes": 387920,
+      "sha256": "3da7a9d2599d42ef2938490ed279c1e2156c8e72f1935a16e8a9029d335081f9"
+    },
+    {
+      "source_member": "usr/lib/libc.so.6",
+      "resolved_member": "usr/lib/libc.so.6",
+      "output": "lib/libc.so.6",
+      "bytes": 1978552,
+      "sha256": "7bc4b76f552fea5202aba4ce0886b7dfed74694830a086a3cd220309c3a7e246"
+    },
+    {
+      "source_member": "usr/lib/libcap-ng.so",
+      "resolved_member": "usr/lib/libcap-ng.so.0.0.0",
+      "output": "lib/libcap-ng.so",
+      "bytes": 34728,
+      "sha256": "e12eef0b7c3e80653ba654ef8b825df078211f2cd752cfff0aa1332dccbfb413"
+    },
+    {
+      "source_member": "usr/lib/libcap-ng.so.0",
+      "resolved_member": "usr/lib/libcap-ng.so.0.0.0",
+      "output": "lib/libcap-ng.so.0",
+      "bytes": 34728,
+      "sha256": "e12eef0b7c3e80653ba654ef8b825df078211f2cd752cfff0aa1332dccbfb413"
+    },
+    {
+      "source_member": "usr/lib/libcap-ng.so.0.0.0",
+      "resolved_member": "usr/lib/libcap-ng.so.0.0.0",
+      "output": "lib/libcap-ng.so.0.0.0",
+      "bytes": 34728,
+      "sha256": "e12eef0b7c3e80653ba654ef8b825df078211f2cd752cfff0aa1332dccbfb413"
+    },
+    {
+      "source_member": "usr/lib/libcom_err.so",
+      "resolved_member": "usr/lib/libcom_err.so.2.1",
+      "output": "lib/libcom_err.so",
+      "bytes": 18280,
+      "sha256": "435c14578add674ba7dff664a2bd33ce9aa81d71e4cd478bb199decedab88784"
+    },
+    {
+      "source_member": "usr/lib/libcom_err.so.2",
+      "resolved_member": "usr/lib/libcom_err.so.2.1",
+      "output": "lib/libcom_err.so.2",
+      "bytes": 18280,
+      "sha256": "435c14578add674ba7dff664a2bd33ce9aa81d71e4cd478bb199decedab88784"
+    },
+    {
+      "source_member": "usr/lib/libcom_err.so.2.1",
+      "resolved_member": "usr/lib/libcom_err.so.2.1",
+      "output": "lib/libcom_err.so.2.1",
+      "bytes": 18280,
+      "sha256": "435c14578add674ba7dff664a2bd33ce9aa81d71e4cd478bb199decedab88784"
+    },
+    {
+      "source_member": "usr/lib/libcrypto.so",
+      "resolved_member": "usr/lib/libcrypto.so.3",
+      "output": "lib/libcrypto.so",
+      "bytes": 6196336,
+      "sha256": "03bb27dc765e4a010de1b6bc2526bc173ecd8ab6fd5baf814e39a646ece42496"
+    },
+    {
+      "source_member": "usr/lib/libcrypto.so.3",
+      "resolved_member": "usr/lib/libcrypto.so.3",
+      "output": "lib/libcrypto.so.3",
+      "bytes": 6196336,
+      "sha256": "03bb27dc765e4a010de1b6bc2526bc173ecd8ab6fd5baf814e39a646ece42496"
+    },
+    {
+      "source_member": "usr/lib/libcurl.so",
+      "resolved_member": "usr/lib/libcurl.so.4.8.0",
+      "output": "lib/libcurl.so",
+      "bytes": 745480,
+      "sha256": "92523d9f2b912c5454cfdf439ba9a808513cf669c1a19963a6544c91b95e26a4"
+    },
+    {
+      "source_member": "usr/lib/libcurl.so.4",
+      "resolved_member": "usr/lib/libcurl.so.4.8.0",
+      "output": "lib/libcurl.so.4",
+      "bytes": 745480,
+      "sha256": "92523d9f2b912c5454cfdf439ba9a808513cf669c1a19963a6544c91b95e26a4"
+    },
+    {
+      "source_member": "usr/lib/libcurl.so.4.8.0",
+      "resolved_member": "usr/lib/libcurl.so.4.8.0",
+      "output": "lib/libcurl.so.4.8.0",
+      "bytes": 745480,
+      "sha256": "92523d9f2b912c5454cfdf439ba9a808513cf669c1a19963a6544c91b95e26a4"
+    },
+    {
+      "source_member": "usr/lib/libdl.so.2",
+      "resolved_member": "usr/lib/libdl.so.2",
+      "output": "lib/libdl.so.2",
+      "bytes": 14200,
+      "sha256": "6daef41c9adae7da6db285f0753e1f627b1e1d3652f817b302d480ef3a8fccf4"
+    },
+    {
+      "source_member": "usr/lib/libdrop_ambient.so",
+      "resolved_member": "usr/lib/libdrop_ambient.so.0.0.0",
+      "output": "lib/libdrop_ambient.so",
+      "bytes": 14032,
+      "sha256": "30e9063360d566e8d918872a815be1031c3019aa034e8afbfd644f2a8791aaeb"
+    },
+    {
+      "source_member": "usr/lib/libdrop_ambient.so.0",
+      "resolved_member": "usr/lib/libdrop_ambient.so.0.0.0",
+      "output": "lib/libdrop_ambient.so.0",
+      "bytes": 14032,
+      "sha256": "30e9063360d566e8d918872a815be1031c3019aa034e8afbfd644f2a8791aaeb"
+    },
+    {
+      "source_member": "usr/lib/libdrop_ambient.so.0.0.0",
+      "resolved_member": "usr/lib/libdrop_ambient.so.0.0.0",
+      "output": "lib/libdrop_ambient.so.0.0.0",
+      "bytes": 14032,
+      "sha256": "30e9063360d566e8d918872a815be1031c3019aa034e8afbfd644f2a8791aaeb"
+    },
+    {
+      "source_member": "usr/lib/libe2p.so",
+      "resolved_member": "usr/lib/libe2p.so.2.3",
+      "output": "lib/libe2p.so",
+      "bytes": 44784,
+      "sha256": "1f3c425342d9a15797afcd1971d45a98812f0cdc479d25a2fc7c059193120971"
+    },
+    {
+      "source_member": "usr/lib/libe2p.so.2",
+      "resolved_member": "usr/lib/libe2p.so.2.3",
+      "output": "lib/libe2p.so.2",
+      "bytes": 44784,
+      "sha256": "1f3c425342d9a15797afcd1971d45a98812f0cdc479d25a2fc7c059193120971"
+    },
+    {
+      "source_member": "usr/lib/libe2p.so.2.3",
+      "resolved_member": "usr/lib/libe2p.so.2.3",
+      "output": "lib/libe2p.so.2.3",
+      "bytes": 44784,
+      "sha256": "1f3c425342d9a15797afcd1971d45a98812f0cdc479d25a2fc7c059193120971"
+    },
+    {
+      "source_member": "usr/lib/libext2fs.so",
+      "resolved_member": "usr/lib/libext2fs.so.2.4",
+      "output": "lib/libext2fs.so",
+      "bytes": 442064,
+      "sha256": "2ab1a88e99ab9a8b059c6be070861b15b23aafcd8dc0e444bd0f15f68a13dbe0"
+    },
+    {
+      "source_member": "usr/lib/libext2fs.so.2",
+      "resolved_member": "usr/lib/libext2fs.so.2.4",
+      "output": "lib/libext2fs.so.2",
+      "bytes": 442064,
+      "sha256": "2ab1a88e99ab9a8b059c6be070861b15b23aafcd8dc0e444bd0f15f68a13dbe0"
+    },
+    {
+      "source_member": "usr/lib/libext2fs.so.2.4",
+      "resolved_member": "usr/lib/libext2fs.so.2.4",
+      "output": "lib/libext2fs.so.2.4",
+      "bytes": 442064,
+      "sha256": "2ab1a88e99ab9a8b059c6be070861b15b23aafcd8dc0e444bd0f15f68a13dbe0"
+    },
+    {
+      "source_member": "usr/lib/libfdisk.so",
+      "resolved_member": "usr/lib/libfdisk.so.1.1.0",
+      "output": "lib/libfdisk.so",
+      "bytes": 514088,
+      "sha256": "8ae358b02f1588b14ffe36a6afa63a9eea2f6df8195b79b7aa315515f1c33ed0"
+    },
+    {
+      "source_member": "usr/lib/libfdisk.so.1",
+      "resolved_member": "usr/lib/libfdisk.so.1.1.0",
+      "output": "lib/libfdisk.so.1",
+      "bytes": 514088,
+      "sha256": "8ae358b02f1588b14ffe36a6afa63a9eea2f6df8195b79b7aa315515f1c33ed0"
+    },
+    {
+      "source_member": "usr/lib/libfdisk.so.1.1.0",
+      "resolved_member": "usr/lib/libfdisk.so.1.1.0",
+      "output": "lib/libfdisk.so.1.1.0",
+      "bytes": 514088,
+      "sha256": "8ae358b02f1588b14ffe36a6afa63a9eea2f6df8195b79b7aa315515f1c33ed0"
+    },
+    {
+      "source_member": "usr/lib/libgcc_s.so",
+      "resolved_member": "usr/lib/libgcc_s.so",
+      "output": "lib/libgcc_s.so",
+      "bytes": 132,
+      "sha256": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd"
+    },
+    {
+      "source_member": "usr/lib/libgcc_s.so.1",
+      "resolved_member": "usr/lib/libgcc_s.so.1",
+      "output": "lib/libgcc_s.so.1",
+      "bytes": 178616,
+      "sha256": "3142da2a1ce6eb9ac21b733c59f1d8e8683d951f14d7dc396bfc7e9f3b7d83a4"
+    },
+    {
+      "source_member": "usr/lib/libhtp.so",
+      "resolved_member": "usr/lib/libhtp.so.2.0.0",
+      "output": "lib/libhtp.so",
+      "bytes": 175128,
+      "sha256": "b926398a78c8d55d2bbe767b9d60ea6302030f5ac4efa45827939c3d0616c87c"
+    },
+    {
+      "source_member": "usr/lib/libhtp.so.2",
+      "resolved_member": "usr/lib/libhtp.so.2.0.0",
+      "output": "lib/libhtp.so.2",
+      "bytes": 175128,
+      "sha256": "b926398a78c8d55d2bbe767b9d60ea6302030f5ac4efa45827939c3d0616c87c"
+    },
+    {
+      "source_member": "usr/lib/libhtp.so.2.0.0",
+      "resolved_member": "usr/lib/libhtp.so.2.0.0",
+      "output": "lib/libhtp.so.2.0.0",
+      "bytes": 175128,
+      "sha256": "b926398a78c8d55d2bbe767b9d60ea6302030f5ac4efa45827939c3d0616c87c"
+    },
+    {
+      "source_member": "usr/lib/libjansson.so",
+      "resolved_member": "usr/lib/libjansson.so.4.15.1",
+      "output": "lib/libjansson.so",
+      "bytes": 112656,
+      "sha256": "196b5dd84af3073065ecc1067bd5c72e769870c688e9a2cd01e21fc333b5609d"
+    },
+    {
+      "source_member": "usr/lib/libjansson.so.4",
+      "resolved_member": "usr/lib/libjansson.so.4.15.1",
+      "output": "lib/libjansson.so.4",
+      "bytes": 112656,
+      "sha256": "196b5dd84af3073065ecc1067bd5c72e769870c688e9a2cd01e21fc333b5609d"
+    },
+    {
+      "source_member": "usr/lib/libjansson.so.4.15.1",
+      "resolved_member": "usr/lib/libjansson.so.4.15.1",
+      "output": "lib/libjansson.so.4.15.1",
+      "bytes": 112656,
+      "sha256": "196b5dd84af3073065ecc1067bd5c72e769870c688e9a2cd01e21fc333b5609d"
+    },
+    {
+      "source_member": "usr/lib/libkmod.so",
+      "resolved_member": "usr/lib/libkmod.so.2.5.1",
+      "output": "lib/libkmod.so",
+      "bytes": 108544,
+      "sha256": "2cccc8ae11faa0996294da9d217650fe0858b5afd39af57c8689b24729698550"
+    },
+    {
+      "source_member": "usr/lib/libkmod.so.2",
+      "resolved_member": "usr/lib/libkmod.so.2.5.1",
+      "output": "lib/libkmod.so.2",
+      "bytes": 108544,
+      "sha256": "2cccc8ae11faa0996294da9d217650fe0858b5afd39af57c8689b24729698550"
+    },
+    {
+      "source_member": "usr/lib/libkmod.so.2.5.1",
+      "resolved_member": "usr/lib/libkmod.so.2.5.1",
+      "output": "lib/libkmod.so.2.5.1",
+      "bytes": 108544,
+      "sha256": "2cccc8ae11faa0996294da9d217650fe0858b5afd39af57c8689b24729698550"
+    },
+    {
+      "source_member": "usr/lib/libm.so.6",
+      "resolved_member": "usr/lib/libm.so.6",
+      "output": "lib/libm.so.6",
+      "bytes": 1144840,
+      "sha256": "308f54f7ddeb9ca75bda0c9ee559efb1fb9ba4d0ab7123e4e71fd82c423ce6e0"
+    },
+    {
+      "source_member": "usr/lib/libmnl.so",
+      "resolved_member": "usr/lib/libmnl.so.0.2.0",
+      "output": "lib/libmnl.so",
+      "bytes": 26552,
+      "sha256": "979377e3f58c22abb744b8017079eb991a5e14e6867540711cc4213783722b6b"
+    },
+    {
+      "source_member": "usr/lib/libmnl.so.0",
+      "resolved_member": "usr/lib/libmnl.so.0.2.0",
+      "output": "lib/libmnl.so.0",
+      "bytes": 26552,
+      "sha256": "979377e3f58c22abb744b8017079eb991a5e14e6867540711cc4213783722b6b"
+    },
+    {
+      "source_member": "usr/lib/libmnl.so.0.2.0",
+      "resolved_member": "usr/lib/libmnl.so.0.2.0",
+      "output": "lib/libmnl.so.0.2.0",
+      "bytes": 26552,
+      "sha256": "979377e3f58c22abb744b8017079eb991a5e14e6867540711cc4213783722b6b"
+    },
+    {
+      "source_member": "usr/lib/libmount.so",
+      "resolved_member": "usr/lib/libmount.so.1.1.0",
+      "output": "lib/libmount.so",
+      "bytes": 485960,
+      "sha256": "5f9928a16c35b935ae8b354ccacb5e94184399c75ab7b09d7491accdd2da7631"
+    },
+    {
+      "source_member": "usr/lib/libmount.so.1",
+      "resolved_member": "usr/lib/libmount.so.1.1.0",
+      "output": "lib/libmount.so.1",
+      "bytes": 485960,
+      "sha256": "5f9928a16c35b935ae8b354ccacb5e94184399c75ab7b09d7491accdd2da7631"
+    },
+    {
+      "source_member": "usr/lib/libmount.so.1.1.0",
+      "resolved_member": "usr/lib/libmount.so.1.1.0",
+      "output": "lib/libmount.so.1.1.0",
+      "bytes": 485960,
+      "sha256": "5f9928a16c35b935ae8b354ccacb5e94184399c75ab7b09d7491accdd2da7631"
+    },
+    {
+      "source_member": "usr/lib/libmvec.so.1",
+      "resolved_member": "usr/lib/libmvec.so.1",
+      "output": "lib/libmvec.so.1",
+      "bytes": 1017856,
+      "sha256": "997b39258f70736c358d5eba1570d2adf5c6e1c77cfe667dfd281059da7a7122"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_conntrack.so",
+      "resolved_member": "usr/lib/libnetfilter_conntrack.so.3.8.0",
+      "output": "lib/libnetfilter_conntrack.so",
+      "bytes": 124336,
+      "sha256": "a355896418263c66a98340e647915d1211aa59e2b583e2ab3f1341b8861f69d2"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_conntrack.so.3",
+      "resolved_member": "usr/lib/libnetfilter_conntrack.so.3.8.0",
+      "output": "lib/libnetfilter_conntrack.so.3",
+      "bytes": 124336,
+      "sha256": "a355896418263c66a98340e647915d1211aa59e2b583e2ab3f1341b8861f69d2"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_conntrack.so.3.8.0",
+      "resolved_member": "usr/lib/libnetfilter_conntrack.so.3.8.0",
+      "output": "lib/libnetfilter_conntrack.so.3.8.0",
+      "bytes": 124336,
+      "sha256": "a355896418263c66a98340e647915d1211aa59e2b583e2ab3f1341b8861f69d2"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_log.so",
+      "resolved_member": "usr/lib/libnetfilter_log.so.1.2.0",
+      "output": "lib/libnetfilter_log.so",
+      "bytes": 21952,
+      "sha256": "61d66362d72f14be2dd89b0074665640171910f481601f9232b0f189150bf5ef"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_log.so.1",
+      "resolved_member": "usr/lib/libnetfilter_log.so.1.2.0",
+      "output": "lib/libnetfilter_log.so.1",
+      "bytes": 21952,
+      "sha256": "61d66362d72f14be2dd89b0074665640171910f481601f9232b0f189150bf5ef"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_log.so.1.2.0",
+      "resolved_member": "usr/lib/libnetfilter_log.so.1.2.0",
+      "output": "lib/libnetfilter_log.so.1.2.0",
+      "bytes": 21952,
+      "sha256": "61d66362d72f14be2dd89b0074665640171910f481601f9232b0f189150bf5ef"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_log_libipulog.so",
+      "resolved_member": "usr/lib/libnetfilter_log_libipulog.so.1.0.0",
+      "output": "lib/libnetfilter_log_libipulog.so",
+      "bytes": 13744,
+      "sha256": "91a3b4f0359baa60a191675d86ba5ba5492d762a3c8906c050384ec5316f4bd7"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_log_libipulog.so.1",
+      "resolved_member": "usr/lib/libnetfilter_log_libipulog.so.1.0.0",
+      "output": "lib/libnetfilter_log_libipulog.so.1",
+      "bytes": 13744,
+      "sha256": "91a3b4f0359baa60a191675d86ba5ba5492d762a3c8906c050384ec5316f4bd7"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_log_libipulog.so.1.0.0",
+      "resolved_member": "usr/lib/libnetfilter_log_libipulog.so.1.0.0",
+      "output": "lib/libnetfilter_log_libipulog.so.1.0.0",
+      "bytes": 13744,
+      "sha256": "91a3b4f0359baa60a191675d86ba5ba5492d762a3c8906c050384ec5316f4bd7"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_queue.so",
+      "resolved_member": "usr/lib/libnetfilter_queue.so.1.5.0",
+      "output": "lib/libnetfilter_queue.so",
+      "bytes": 34152,
+      "sha256": "ad36a71a71fc4eb014f8ee6b6032d5867cd78fdc9dd1b8883292dd6c71dc9829"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_queue.so.1",
+      "resolved_member": "usr/lib/libnetfilter_queue.so.1.5.0",
+      "output": "lib/libnetfilter_queue.so.1",
+      "bytes": 34152,
+      "sha256": "ad36a71a71fc4eb014f8ee6b6032d5867cd78fdc9dd1b8883292dd6c71dc9829"
+    },
+    {
+      "source_member": "usr/lib/libnetfilter_queue.so.1.5.0",
+      "resolved_member": "usr/lib/libnetfilter_queue.so.1.5.0",
+      "output": "lib/libnetfilter_queue.so.1.5.0",
+      "bytes": 34152,
+      "sha256": "ad36a71a71fc4eb014f8ee6b6032d5867cd78fdc9dd1b8883292dd6c71dc9829"
+    },
+    {
+      "source_member": "usr/lib/libnfnetlink.so",
+      "resolved_member": "usr/lib/libnfnetlink.so.0.2.0",
+      "output": "lib/libnfnetlink.so",
+      "bytes": 34160,
+      "sha256": "d781f33baa96984015e0cc870faa733f9393773725748afff8e87530fb4261d8"
+    },
+    {
+      "source_member": "usr/lib/libnfnetlink.so.0",
+      "resolved_member": "usr/lib/libnfnetlink.so.0.2.0",
+      "output": "lib/libnfnetlink.so.0",
+      "bytes": 34160,
+      "sha256": "d781f33baa96984015e0cc870faa733f9393773725748afff8e87530fb4261d8"
+    },
+    {
+      "source_member": "usr/lib/libnfnetlink.so.0.2.0",
+      "resolved_member": "usr/lib/libnfnetlink.so.0.2.0",
+      "output": "lib/libnfnetlink.so.0.2.0",
+      "bytes": 34160,
+      "sha256": "d781f33baa96984015e0cc870faa733f9393773725748afff8e87530fb4261d8"
+    },
+    {
+      "source_member": "usr/lib/libnftables.so",
+      "resolved_member": "usr/lib/libnftables.so.1.1.0",
+      "output": "lib/libnftables.so",
+      "bytes": 1056112,
+      "sha256": "8bf0f63a5f8100ef056719bec4d7e7fecc899c8e1b920dc2b4e9f45d44b070bd"
+    },
+    {
+      "source_member": "usr/lib/libnftables.so.1",
+      "resolved_member": "usr/lib/libnftables.so.1.1.0",
+      "output": "lib/libnftables.so.1",
+      "bytes": 1056112,
+      "sha256": "8bf0f63a5f8100ef056719bec4d7e7fecc899c8e1b920dc2b4e9f45d44b070bd"
+    },
+    {
+      "source_member": "usr/lib/libnftables.so.1.1.0",
+      "resolved_member": "usr/lib/libnftables.so.1.1.0",
+      "output": "lib/libnftables.so.1.1.0",
+      "bytes": 1056112,
+      "sha256": "8bf0f63a5f8100ef056719bec4d7e7fecc899c8e1b920dc2b4e9f45d44b070bd"
+    },
+    {
+      "source_member": "usr/lib/libnftnl.so",
+      "resolved_member": "usr/lib/libnftnl.so.11.6.0",
+      "output": "lib/libnftnl.so",
+      "bytes": 217248,
+      "sha256": "38a4efb7dd33e511392c25f0c2d827bd520b26b5202b295ae4d942685af2db07"
+    },
+    {
+      "source_member": "usr/lib/libnftnl.so.11",
+      "resolved_member": "usr/lib/libnftnl.so.11.6.0",
+      "output": "lib/libnftnl.so.11",
+      "bytes": 217248,
+      "sha256": "38a4efb7dd33e511392c25f0c2d827bd520b26b5202b295ae4d942685af2db07"
+    },
+    {
+      "source_member": "usr/lib/libnftnl.so.11.6.0",
+      "resolved_member": "usr/lib/libnftnl.so.11.6.0",
+      "output": "lib/libnftnl.so.11.6.0",
+      "bytes": 217248,
+      "sha256": "38a4efb7dd33e511392c25f0c2d827bd520b26b5202b295ae4d942685af2db07"
+    },
+    {
+      "source_member": "usr/lib/libnss_dns.so.2",
+      "resolved_member": "usr/lib/libnss_dns.so.2",
+      "output": "lib/libnss_dns.so.2",
+      "bytes": 14120,
+      "sha256": "bd63dc65f83e35e74c5c9d2a863263d6a8571fdab048dd7e631a8baaf3f77db5"
+    },
+    {
+      "source_member": "usr/lib/libnss_files.so.2",
+      "resolved_member": "usr/lib/libnss_files.so.2",
+      "output": "lib/libnss_files.so.2",
+      "bytes": 14120,
+      "sha256": "0c11234f7b205669a55dd2dd6774c2155c0ab0671c78fee6d1f32f48e1170ed7"
+    },
+    {
+      "source_member": "usr/lib/libpcap.so",
+      "resolved_member": "usr/lib/libpcap.so.1.10.7",
+      "output": "lib/libpcap.so",
+      "bytes": 317720,
+      "sha256": "425b2a897d45aec8fbed06f2c65411953481d29f8c414905db991873a34bdd82"
+    },
+    {
+      "source_member": "usr/lib/libpcap.so.1",
+      "resolved_member": "usr/lib/libpcap.so.1.10.7",
+      "output": "lib/libpcap.so.1",
+      "bytes": 317720,
+      "sha256": "425b2a897d45aec8fbed06f2c65411953481d29f8c414905db991873a34bdd82"
+    },
+    {
+      "source_member": "usr/lib/libpcap.so.1.10.7",
+      "resolved_member": "usr/lib/libpcap.so.1.10.7",
+      "output": "lib/libpcap.so.1.10.7",
+      "bytes": 317720,
+      "sha256": "425b2a897d45aec8fbed06f2c65411953481d29f8c414905db991873a34bdd82"
+    },
+    {
+      "source_member": "usr/lib/libpcre2-8.so",
+      "resolved_member": "usr/lib/libpcre2-8.so.0.16.1",
+      "output": "lib/libpcre2-8.so",
+      "bytes": 448688,
+      "sha256": "dc77e3b9ff728d303a2e58711c8909bb44816f9fb2c3fd8c49bc10d05422d09d"
+    },
+    {
+      "source_member": "usr/lib/libpcre2-8.so.0",
+      "resolved_member": "usr/lib/libpcre2-8.so.0.16.1",
+      "output": "lib/libpcre2-8.so.0",
+      "bytes": 448688,
+      "sha256": "dc77e3b9ff728d303a2e58711c8909bb44816f9fb2c3fd8c49bc10d05422d09d"
+    },
+    {
+      "source_member": "usr/lib/libpcre2-8.so.0.16.1",
+      "resolved_member": "usr/lib/libpcre2-8.so.0.16.1",
+      "output": "lib/libpcre2-8.so.0.16.1",
+      "bytes": 448688,
+      "sha256": "dc77e3b9ff728d303a2e58711c8909bb44816f9fb2c3fd8c49bc10d05422d09d"
+    },
+    {
+      "source_member": "usr/lib/libpcre2-posix.so",
+      "resolved_member": "usr/lib/libpcre2-posix.so.3.0.9",
+      "output": "lib/libpcre2-posix.so",
+      "bytes": 14264,
+      "sha256": "444116752c235724caf8ee3a6c17c7b6e640880e12769fecd7cc26e37e8545da"
+    },
+    {
+      "source_member": "usr/lib/libpcre2-posix.so.3",
+      "resolved_member": "usr/lib/libpcre2-posix.so.3.0.9",
+      "output": "lib/libpcre2-posix.so.3",
+      "bytes": 14264,
+      "sha256": "444116752c235724caf8ee3a6c17c7b6e640880e12769fecd7cc26e37e8545da"
+    },
+    {
+      "source_member": "usr/lib/libpcre2-posix.so.3.0.9",
+      "resolved_member": "usr/lib/libpcre2-posix.so.3.0.9",
+      "output": "lib/libpcre2-posix.so.3.0.9",
+      "bytes": 14264,
+      "sha256": "444116752c235724caf8ee3a6c17c7b6e640880e12769fecd7cc26e37e8545da"
+    },
+    {
+      "source_member": "usr/lib/libpthread.so.0",
+      "resolved_member": "usr/lib/libpthread.so.0",
+      "output": "lib/libpthread.so.0",
+      "bytes": 16360,
+      "sha256": "a2a7493005525707e767724fe9c3a0d3138714e2fe3fa7b1bb813b5e3432780f"
+    },
+    {
+      "source_member": "usr/lib/libresolv.so.2",
+      "resolved_member": "usr/lib/libresolv.so.2",
+      "output": "lib/libresolv.so.2",
+      "bytes": 59624,
+      "sha256": "a456c0597bcda8c5d2f54bfcb4310991a554b0fb95d2418f93baf5f4160c9480"
+    },
+    {
+      "source_member": "usr/lib/librt.so.1",
+      "resolved_member": "usr/lib/librt.so.1",
+      "output": "lib/librt.so.1",
+      "bytes": 14336,
+      "sha256": "7ca0926c30be645791cc1f7ce7e5d2615a89494458e070ded55ab52277c35b77"
+    },
+    {
+      "source_member": "usr/lib/libsmartcols.so",
+      "resolved_member": "usr/lib/libsmartcols.so.1.1.0",
+      "output": "lib/libsmartcols.so",
+      "bytes": 309256,
+      "sha256": "7aa91d77b86bdccd2556779c04fa7c5c938aa54d3bb5d45108397eabe8e450b0"
+    },
+    {
+      "source_member": "usr/lib/libsmartcols.so.1",
+      "resolved_member": "usr/lib/libsmartcols.so.1.1.0",
+      "output": "lib/libsmartcols.so.1",
+      "bytes": 309256,
+      "sha256": "7aa91d77b86bdccd2556779c04fa7c5c938aa54d3bb5d45108397eabe8e450b0"
+    },
+    {
+      "source_member": "usr/lib/libsmartcols.so.1.1.0",
+      "resolved_member": "usr/lib/libsmartcols.so.1.1.0",
+      "output": "lib/libsmartcols.so.1.1.0",
+      "bytes": 309256,
+      "sha256": "7aa91d77b86bdccd2556779c04fa7c5c938aa54d3bb5d45108397eabe8e450b0"
+    },
+    {
+      "source_member": "usr/lib/libss.so",
+      "resolved_member": "usr/lib/libss.so.2.0",
+      "output": "lib/libss.so",
+      "bytes": 34672,
+      "sha256": "98fb45f999a54eb1f05a9328da4d5ce64d41b10914f5c17c4012720134ed05e4"
+    },
+    {
+      "source_member": "usr/lib/libss.so.2",
+      "resolved_member": "usr/lib/libss.so.2.0",
+      "output": "lib/libss.so.2",
+      "bytes": 34672,
+      "sha256": "98fb45f999a54eb1f05a9328da4d5ce64d41b10914f5c17c4012720134ed05e4"
+    },
+    {
+      "source_member": "usr/lib/libss.so.2.0",
+      "resolved_member": "usr/lib/libss.so.2.0",
+      "output": "lib/libss.so.2.0",
+      "bytes": 34672,
+      "sha256": "98fb45f999a54eb1f05a9328da4d5ce64d41b10914f5c17c4012720134ed05e4"
+    },
+    {
+      "source_member": "usr/lib/libssl.so",
+      "resolved_member": "usr/lib/libssl.so.3",
+      "output": "lib/libssl.so",
+      "bytes": 1081056,
+      "sha256": "826bd3817feb121607d50a4b647fb395b34ff0f813712baca8bc5c1f7a6065e4"
+    },
+    {
+      "source_member": "usr/lib/libssl.so.3",
+      "resolved_member": "usr/lib/libssl.so.3",
+      "output": "lib/libssl.so.3",
+      "bytes": 1081056,
+      "sha256": "826bd3817feb121607d50a4b647fb395b34ff0f813712baca8bc5c1f7a6065e4"
+    },
+    {
+      "source_member": "usr/lib/libutil.so.1",
+      "resolved_member": "usr/lib/libutil.so.1",
+      "output": "lib/libutil.so.1",
+      "bytes": 14200,
+      "sha256": "c620a2d071211066124e3cb84c9f792211a73bf608fca0d3116f2183e41e844f"
+    },
+    {
+      "source_member": "usr/lib/libuuid.so",
+      "resolved_member": "usr/lib/libuuid.so.1.3.0",
+      "output": "lib/libuuid.so",
+      "bytes": 38904,
+      "sha256": "5f93b2d6229ec2072d75e2af71a69b3fa14b7f5dd21bc6c1c649460a42fd6829"
+    },
+    {
+      "source_member": "usr/lib/libuuid.so.1",
+      "resolved_member": "usr/lib/libuuid.so.1.3.0",
+      "output": "lib/libuuid.so.1",
+      "bytes": 38904,
+      "sha256": "5f93b2d6229ec2072d75e2af71a69b3fa14b7f5dd21bc6c1c649460a42fd6829"
+    },
+    {
+      "source_member": "usr/lib/libuuid.so.1.3.0",
+      "resolved_member": "usr/lib/libuuid.so.1.3.0",
+      "output": "lib/libuuid.so.1.3.0",
+      "bytes": 38904,
+      "sha256": "5f93b2d6229ec2072d75e2af71a69b3fa14b7f5dd21bc6c1c649460a42fd6829"
+    },
+    {
+      "source_member": "usr/lib/libyaml-0.so.2",
+      "resolved_member": "usr/lib/libyaml-0.so.2.0.9",
+      "output": "lib/libyaml-0.so.2",
+      "bytes": 137064,
+      "sha256": "9ddefb2f20e1894f2a647e08ae349baf31fa59878e149a9bdaa5fa3eb2205163"
+    },
+    {
+      "source_member": "usr/lib/libyaml-0.so.2.0.9",
+      "resolved_member": "usr/lib/libyaml-0.so.2.0.9",
+      "output": "lib/libyaml-0.so.2.0.9",
+      "bytes": 137064,
+      "sha256": "9ddefb2f20e1894f2a647e08ae349baf31fa59878e149a9bdaa5fa3eb2205163"
+    },
+    {
+      "source_member": "usr/lib/libyaml.so",
+      "resolved_member": "usr/lib/libyaml-0.so.2.0.9",
+      "output": "lib/libyaml.so",
+      "bytes": 137064,
+      "sha256": "9ddefb2f20e1894f2a647e08ae349baf31fa59878e149a9bdaa5fa3eb2205163"
+    },
+    {
+      "source_member": "usr/lib/libz.so",
+      "resolved_member": "usr/lib/libz.so.1.4",
+      "output": "lib/libz.so",
+      "bytes": 108472,
+      "sha256": "390dc8dad5e4864225d66d6a438ee73521b9adda356272fa3ce879e9b323ae80"
+    },
+    {
+      "source_member": "usr/lib/libz.so.1",
+      "resolved_member": "usr/lib/libz.so.1.4",
+      "output": "lib/libz.so.1",
+      "bytes": 108472,
+      "sha256": "390dc8dad5e4864225d66d6a438ee73521b9adda356272fa3ce879e9b323ae80"
+    },
+    {
+      "source_member": "usr/lib/libz.so.1.4",
+      "resolved_member": "usr/lib/libz.so.1.4",
+      "output": "lib/libz.so.1.4",
+      "bytes": 108472,
+      "sha256": "390dc8dad5e4864225d66d6a438ee73521b9adda356272fa3ce879e9b323ae80"
+    }
+  ]
+}

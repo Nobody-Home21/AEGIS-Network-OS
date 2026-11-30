@@ -1,0 +1,79 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--test",
+        "utm_policy_integration",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+      "exit_code": 0,
+      "failure": null,
+      "label": "utm_policy_integration",
+      "seconds": 315.023,
+      "stderr": {
+        "bytes": 308,
+        "mode": 420,
+        "mtime_ns": 1795619754207216983,
+        "path": "utm_policy_integration.stderr.log",
+        "sha256": "5cadf0980aa016c734686570e4998944bc7339b25215e82e0b2b4eb0f2d52f42"
+      },
+      "stdout": {
+        "bytes": 1023,
+        "mode": 420,
+        "mtime_ns": 1795619755025182809,
+        "path": "utm_policy_integration.stdout.log",
+        "sha256": "a733260a628c456406e333a1bfb419459e8f198969185e9f723a44a279e3ddc8"
+      },
+      "test_summaries": [
+        {
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "measured": 0,
+          "outcome": "ok",
+          "passed": 11
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_HOME": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_TERM_COLOR": "never",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTC": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustc",
+    "RUSTDOC": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustdoc",
+    "RUST_BACKTRACE": "1",
+    "RUST_TEST_THREADS": "1",
+    "TMPDIR": "/tmp"
+  },
+  "full_source_qualification": false,
+  "inputs_before": {
+    "bytes": 79869,
+    "mode": 420,
+    "mtime_ns": 1795619440023025419,
+    "sha256": "7970fad2e1dee9f32277148f010cd14dcf07ed3522fbec2c5d0275df95da7c25"
+  },
+  "native_execution": false,
+  "profile": "release",
+  "result": "INCOMPLETE",
+  "schema_version": 1,
+  "scope": "Current-policy CA-generation deadlock regression and existing UTM/API integration; scoped host execution only",
+  "source_archive": {
+    "bytes": 21495089,
+    "mode": 420,
+    "mtime_ns": 1795619440019492608,
+    "sha256": "7e00063b74c1761772cafc54f6cbf06b72b4816a4950c935daa2ac6a07d6c22a"
+  },
+  "started_at": "2026-11-25T15:10:40.023087+00:00"
+}

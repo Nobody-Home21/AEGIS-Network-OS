@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "scope": "Exact payload bytes retained in the original immutable ISO; only verified duplicate external copies removed",
+  "iso_filename": "aegis-validation-x86_64-bios.iso",
+  "iso_sha256": "e79de4f64313186b6767865758e9db707f46901ff393799778e749f1cc932702",
+  "reference_receipt": "IMAGE-MANIFEST.json",
+  "reference_receipt_sha256": "e7ad87546cf596a15175f670b001e8ce163a1d1f2e6dd268b824676e06ee8fdf",
+  "payloads": [
+    {
+      "iso_path": "/boot/vmlinuz",
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+      "bytes": 15197184,
+      "removed_duplicate_aliases": [
+        "vmlinuz"
+      ],
+      "original_host_metadata": [
+        {
+          "path": "vmlinuz",
+          "mode": 420,
+          "uid": 1000,
+          "gid": 1000
+        }
+      ],
+      "extraction_log_sha256": "b0eea5a322e0cb8f519ef9f22e916c49fdcf071260681d3e72947b2d18a87bc4"
+    },
+    {
+      "iso_path": "/boot/initramfs.gz",
+      "sha256": "321003ee95eef61a483b6bda75a5ce4022cd335bde4061cbfe8b85a495213de0",
+      "bytes": 2388537,
+      "removed_duplicate_aliases": [
+        "aegis-validation-initramfs.cpio.gz",
+        "immutable-root/initramfs.gz"
+      ],
+      "original_host_metadata": [
+        {
+          "path": "aegis-validation-initramfs.cpio.gz",
+          "mode": 420,
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "path": "immutable-root/initramfs.gz",
+          "mode": 420,
+          "uid": 1000,
+          "gid": 1000
+        }
+      ],
+      "extraction_log_sha256": "518c5f796f3415b048acd75076b1595d9acbff8dc4bc2f1bf625f9a58d3c7764"
+    },
+    {
+      "iso_path": "/boot/rootfs.squashfs",
+      "sha256": "e914016e6389b109a4a6f3f90cd72b6503777787c99738b9f33719ab28f8b2f4",
+      "bytes": 75669504,
+      "removed_duplicate_aliases": [
+        "rootfs.squashfs",
+        "immutable-root/rootfs.squashfs"
+      ],
+      "original_host_metadata": [
+        {
+          "path": "rootfs.squashfs",
+          "mode": 420,
+          "uid": 1000,
+          "gid": 1000
+        },
+        {
+          "path": "immutable-root/rootfs.squashfs",
+          "mode": 420,
+          "uid": 1000,
+          "gid": 1000
+        }
+      ],
+      "extraction_log_sha256": "0db627cce03da64dbbb1be011d644889a07ba898fddb48ea0771687961fb203f"
+    }
+  ],
+  "duplicate_unique_inode_bytes": 93255225,
+  "restoration_command_template": "xorriso -osirrox on -indev <ISO> -extract <iso_path> <new_destination>",
+  "restoration_checks": "Require exact stored payload bytes and SHA-256 before reuse; restore original mode where needed",
+  "all_original_native_evidence_retained": true,
+  "xorriso_sha256": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544",
+  "compactor_sha256": "295686d7281ea46be66b8f0e427c1224da8a22a014fd77743796c02c8dcf78ef",
+  "removal_completed": true
+}

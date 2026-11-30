@@ -1,0 +1,80 @@
+--- docs/validation/m06-image-candidate10/orchestrators/derive-final10-qa.py
++++ docs/validation/m06-image11-preparation/derive-final11-qa.py
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env python3
+ """Prepare public-trust-only A/B diagnostics from the exact final image."""
+ from pathlib import Path
++import argparse
+ import hashlib
+ import json
+ import os
+@@ -11,7 +12,7 @@
+ BASE = Path('/workspace/scratch/3f2eeb6a9ba3')
+ REPO = BASE / 'aegis-work/aegis-network-os'
+ HERE = REPO / 'appliance/validation'
+-IMAGE = BASE / 'aegis-engineering06-candidate10'
++IMAGE = Path('/tmp/aegis-engineering06-candidate11')
+ TOOLS = BASE / 'aegis-tools/debian-root'
+ 
+ 
+@@ -21,20 +22,47 @@
+ 
+ 
+ def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--image-manifest-sha256', required=True)
++    parser.add_argument('--controller-sha256', required=True)
++    parser.add_argument('--execute', action='store_true')
++    args = parser.parse_args()
++    import re
++    for expected in (args.image_manifest_sha256, args.controller_sha256):
++        if re.fullmatch(r'[0-9a-f]{64}', expected) is None:
++            parser.error('Exact image and controller SHA256 identities are required')
++    if not args.execute:
++        print(json.dumps({'mode': 'plan_only', 'baseline': str(IMAGE),
++                          'expected_image_manifest_sha256': args.image_manifest_sha256,
++                          'expected_controller_sha256': args.controller_sha256,
++                          'outputs': [str(Path('/tmp') / ('aegis-qa06-candidate11-' + x))
++                                      for x in ('base', '601', '602')],
++                          'private_signing_material_accepted_or_included': False,
++                          'build_or_guest_executed': False}))
++        return
++    if digest(IMAGE / 'IMAGE-MANIFEST.json') != args.image_manifest_sha256:
++        raise RuntimeError('Image11 composition identity differs from the reviewed exact build')
+     image_manifest = json.loads((IMAGE / 'IMAGE-MANIFEST.json').read_text())
+     controller = image_manifest['controller_sha256']
+-    if controller != 'aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b':
+-        raise RuntimeError('Unexpected baseline controller')
++    if (controller != args.controller_sha256
++            or image_manifest.get('kind') != 'aegis-0.6-engineering-candidate11-image-composition'
++            or image_manifest.get('source_test_profile') != 'release'
++            or image_manifest.get('source_delta_allowances') != []
++            or image_manifest.get('build_sources_unchanged') is not True
++            or image_manifest.get('source_counts', {}).get('failed') != 0):
++        raise RuntimeError('A completely source-qualified exact image11 baseline is required')
+     names = ['aegis-validation-x86_64-bios.iso', 'vmlinuz', 'aegis-validation-initramfs.cpio.gz', 'rootfs.squashfs']
+     before = {name: digest(IMAGE / name) for name in names}
+     if any(before[name] != image_manifest['files'][name]['sha256'] for name in names):
+         raise RuntimeError('Final immutable payload differs from composition evidence')
+-    environment = dict(os.environ, LD_LIBRARY_PATH=str(TOOLS / 'usr/lib/x86_64-linux-gnu'))
++    environment = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'TZ': 'UTC', 'TMPDIR': '/tmp',
++                   'PYTHONDONTWRITEBYTECODE': '1',
++                   'LD_LIBRARY_PATH': str(TOOLS / 'usr/lib/x86_64-linux-gnu')}
+     evidence = IMAGE / 'qa-derivative-evidence'
+     evidence.mkdir(exist_ok=False)
+     reports = []
+     for label in ['base', '601', '602']:
+-        output = Path('/tmp') / ('aegis-qa06-candidate10-' + label)
++        output = Path('/tmp') / ('aegis-qa06-candidate11-' + label)
+         command = [sys.executable, str(HERE / 'derive-immutable-fixture.py'),
+                    '--baseline-dir', str(IMAGE),
+                    '--public-trust', str(BASE / 'aegis-qa06-inputs/public-update-trust.json'),
+@@ -42,7 +70,7 @@
+                    '--output-dir', str(output)]
+         if label != 'base':
+             command += ['--release-identity', str(BASE / ('aegis-qa06-inputs/release-' + label + '.json'))]
+-        print('Preparing QA-only final10 derivative ' + label, flush=True)
++        print('Preparing QA-only final11 derivative ' + label, flush=True)
+         with (evidence / (label + '-build.log')).open('xb') as log:
+             subprocess.run(command, cwd=REPO, env=environment, stdout=log, stderr=subprocess.STDOUT, check=True)
+         receipt = output / 'QA-DERIVATION.json'

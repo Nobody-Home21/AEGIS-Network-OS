@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-0.6-engineering12-continuation-image",
+  "provenance": "Exact preserved native dependency closure with qualified source replacements; not a full Buildroot build",
+  "files": {
+    "aegis-validation-x86_64-bios.iso": {
+      "bytes": 114589696,
+      "sha256": "d9b36d9bad145d00bb92fbfd66b89f79303a9fa15802b5c57f9708a49cf61056"
+    },
+    "vmlinuz": {
+      "bytes": 15197184,
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    "aegis-validation-initramfs.cpio.gz": {
+      "bytes": 2388535,
+      "sha256": "a5a34c33551d877112eace87db1c2b494c369705eee60ee8e315b5aa35b77590"
+    },
+    "rootfs.squashfs": {
+      "bytes": 76087296,
+      "sha256": "9f85aa07fc5d59f7f3cdf3a5b1ddb39ae2e5796bfe8bd77bcaeff134526e3be5"
+    },
+    "root-staging.cpio.gz": {
+      "bytes": 77137221,
+      "sha256": "9c8ec4c6ccc56aa70ccb41bbfede91260d39c242b14469307956f2167fbbdc1c"
+    },
+    "BUILD-MANIFEST.json": {
+      "bytes": 820,
+      "sha256": "d99403a22b1d96afe4be63eee40ee8ffdcbc87242c8d6a3f22aec0d9c6b9ab92"
+    },
+    "immutable-root/BUILD-MANIFEST.json": {
+      "bytes": 1085,
+      "sha256": "e882dc949fb966c9f43256327c5043bb8de2409c2069967a4d6fb6f33cb73e6e"
+    },
+    "SOURCE-INPUTS.json": {
+      "bytes": 82603,
+      "sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9"
+    },
+    "SOURCE-RESULTS.json": {
+      "bytes": 371458,
+      "sha256": "4ded6280a18c83a61adcf9f5bc9f8ae4ed2c0b932279903c63115acde66e52f7"
+    },
+    "CONTROLLER-INPUT.json": {
+      "bytes": 464,
+      "sha256": "5b28735bd264b41c1d12fb64adb8cd82e85061c43f73628cf40122bcd49a8140"
+    },
+    "ENGINEERING-RELEASE.json": {
+      "bytes": 206,
+      "sha256": "1b0d2fa94103bd15d4682208e6e58cfd0df38bfde6bf77fc599c557b00be999a"
+    },
+    "PACKAGED-ROOT-DELTA.json": {
+      "bytes": 687,
+      "sha256": "2ee19469e1198d439ef1e6bd3d7e20271dee82483893a52be3d5643c11d18533"
+    },
+    "BOOTSTRAP-PIN-READBACK.json": {
+      "bytes": 217,
+      "sha256": "e2cfe4fbe547557ed8c0395e1a1d5c4c15d71a93a1ab6a0f709ad5573b454ae9"
+    },
+    "image10-root-inventory.json": {
+      "bytes": 1164685,
+      "sha256": "85c8a2be9de9e016d0c485e64d4d12d968669c6017bffdbb14a6d0be988f13c4"
+    },
+    "engineering12-root-inventory.json": {
+      "bytes": 1164685,
+      "sha256": "2e20fb66fa6cbf67ef7fe35d9fb72d149e12e561ef4514302c6f87cb99d3ed8c"
+    }
+  },
+  "baseline_iso_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "baseline_manifest_sha256": "bcb549cf3150fce59f6368cd114664ae1e2253f2e3e89a2bf9b4d3d19d0ef84a",
+  "baseline_inventory_sha256": "85c8a2be9de9e016d0c485e64d4d12d968669c6017bffdbb14a6d0be988f13c4",
+  "native_packages_rebuilt": false,
+  "native_engine_packages": 176,
+  "native_ssh_packages": 7,
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "source_qualification_frozen_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "source_archive_sha256": "bf4f6ca46cddbb47671f006078529b7a969de8801c4b5e1b2244810275880876",
+  "source_test_profile": "release",
+  "source_counts": {
+    "passed": 664,
+    "failed": 0,
+    "ignored": 20,
+    "suite_results": 40
+  },
+  "source_delta_allowances": [],
+  "build_sources_unchanged": true,
+  "frozen_inputs": 345,
+  "release": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.6.0-engineering12",
+    "sequence": 600,
+    "state_schema": 4
+  },
+  "allowed_root_changes": [
+    "etc/aegis/release.json",
+    "etc/init.d/S40aegis",
+    "usr/bin/aegis"
+  ],
+  "tools": {
+    "usr/bin/xorriso": {
+      "resolved": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/xorriso",
+      "bytes": 14416,
+      "sha256": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544"
+    },
+    "usr/bin/unsquashfs": {
+      "resolved": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/unsquashfs",
+      "bytes": 157112,
+      "sha256": "1ecc68e64fbc975c0b1959cbf21cefb4c2376b0bcc5cec695f757b60165aae1e"
+    },
+    "usr/bin/mksquashfs": {
+      "resolved": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/mksquashfs",
+      "bytes": 295064,
+      "sha256": "ea9ac9b6697186082d68b88cb20a747bc981bfbb6cf383233eb22532bf53d0ec"
+    },
+    "usr/bin/grub-mkstandalone": {
+      "resolved": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/grub-mkstandalone",
+      "bytes": 523656,
+      "sha256": "b022f3a4b9863d217c179bd1057988ca0685672825e7c48ff78da19d457e6c83"
+    },
+    "usr/sbin/mkfs.vfat": {
+      "resolved": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/sbin/mkfs.fat",
+      "bytes": 64352,
+      "sha256": "70319b905ad6e925111f81fc588dd8371775341c7f0aad21724bdd1ce46f63d2"
+    },
+    "usr/bin/mmd": {
+      "resolved": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/mtools",
+      "bytes": 214336,
+      "sha256": "0fcd90361bb5077f1289342f6e7713f98269847dbda25d6f1657018f42c53e85"
+    },
+    "usr/bin/mcopy": {
+      "resolved": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/mtools",
+      "bytes": 214336,
+      "sha256": "0fcd90361bb5077f1289342f6e7713f98269847dbda25d6f1657018f42c53e85"
+    },
+    "usr/lib/ISOLINUX/isolinux.bin": {
+      "resolved": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/lib/ISOLINUX/isolinux.bin",
+      "bytes": 38912,
+      "sha256": "f946d69a8fba45cb8b007b4a96653791d753c701e694287e45ea614233152f1c"
+    },
+    "usr/lib/syslinux/modules/bios/ldlinux.c32": {
+      "resolved": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/lib/syslinux/modules/bios/ldlinux.c32",
+      "bytes": 118724,
+      "sha256": "04f7a2be02cf16f4216b52c3a9f5add8fae55ca1557d6561759201733fe856cc"
+    }
+  },
+  "builder_sha256": "c4f00db0e4f2c389b9a72c17a57791f4f34b802537c0b04e698a7033d3dc7a39",
+  "runtime_qualified": false,
+  "secure_boot_qualified": false,
+  "disposable_qa_trust_embedded": false,
+  "elapsed_seconds": 69.612
+}

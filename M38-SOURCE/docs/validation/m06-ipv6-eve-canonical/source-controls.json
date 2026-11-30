@@ -1,0 +1,210 @@
+[
+  {
+    "case": "canonical-equivalent-destination",
+    "synthetic_event": {
+      "event_type": "alert",
+      "src_ip": "fd42:50::100",
+      "dest_ip": "fd42::2",
+      "proto": "TCP",
+      "alert": {
+        "signature_id": 1000001,
+        "action": "allowed"
+      }
+    },
+    "family": "ipv6",
+    "observations": [
+      {
+        "selector": "before",
+        "exit": 1,
+        "matches": false
+      },
+      {
+        "selector": "actual_after",
+        "exit": 0,
+        "matches": true
+      }
+    ]
+  },
+  {
+    "case": "original-noncanonical-text",
+    "synthetic_event": {
+      "event_type": "alert",
+      "src_ip": "fd42:50::100",
+      "dest_ip": "fd42:0::2",
+      "proto": "TCP",
+      "alert": {
+        "signature_id": 1000001,
+        "action": "allowed"
+      }
+    },
+    "family": "ipv6",
+    "observations": [
+      {
+        "selector": "before",
+        "exit": 0,
+        "matches": true
+      },
+      {
+        "selector": "actual_after",
+        "exit": 1,
+        "matches": false
+      }
+    ]
+  },
+  {
+    "case": "wrong-source",
+    "synthetic_event": {
+      "event_type": "alert",
+      "src_ip": "fd42:50::101",
+      "dest_ip": "fd42::2",
+      "proto": "TCP",
+      "alert": {
+        "signature_id": 1000001,
+        "action": "allowed"
+      }
+    },
+    "family": "ipv6",
+    "observations": [
+      {
+        "selector": "before",
+        "exit": 1,
+        "matches": false
+      },
+      {
+        "selector": "actual_after",
+        "exit": 1,
+        "matches": false
+      }
+    ]
+  },
+  {
+    "case": "wrong-destination",
+    "synthetic_event": {
+      "event_type": "alert",
+      "src_ip": "fd42:50::100",
+      "dest_ip": "fd42::3",
+      "proto": "TCP",
+      "alert": {
+        "signature_id": 1000001,
+        "action": "allowed"
+      }
+    },
+    "family": "ipv6",
+    "observations": [
+      {
+        "selector": "before",
+        "exit": 1,
+        "matches": false
+      },
+      {
+        "selector": "actual_after",
+        "exit": 1,
+        "matches": false
+      }
+    ]
+  },
+  {
+    "case": "wrong-protocol",
+    "synthetic_event": {
+      "event_type": "alert",
+      "src_ip": "fd42:50::100",
+      "dest_ip": "fd42::2",
+      "proto": "UDP",
+      "alert": {
+        "signature_id": 1000001,
+        "action": "allowed"
+      }
+    },
+    "family": "ipv6",
+    "observations": [
+      {
+        "selector": "before",
+        "exit": 1,
+        "matches": false
+      },
+      {
+        "selector": "actual_after",
+        "exit": 1,
+        "matches": false
+      }
+    ]
+  },
+  {
+    "case": "wrong-signature",
+    "synthetic_event": {
+      "event_type": "alert",
+      "src_ip": "fd42:50::100",
+      "dest_ip": "fd42::2",
+      "proto": "TCP",
+      "alert": {
+        "signature_id": 1000002,
+        "action": "allowed"
+      }
+    },
+    "family": "ipv6",
+    "observations": [
+      {
+        "selector": "before",
+        "exit": 1,
+        "matches": false
+      },
+      {
+        "selector": "actual_after",
+        "exit": 1,
+        "matches": false
+      }
+    ]
+  },
+  {
+    "case": "wrong-action",
+    "synthetic_event": {
+      "event_type": "alert",
+      "src_ip": "fd42:50::100",
+      "dest_ip": "fd42::2",
+      "proto": "TCP",
+      "alert": {
+        "signature_id": 1000001,
+        "action": "blocked"
+      }
+    },
+    "family": "ipv6",
+    "observations": [
+      {
+        "selector": "before",
+        "exit": 1,
+        "matches": false
+      },
+      {
+        "selector": "actual_after",
+        "exit": 1,
+        "matches": false
+      }
+    ]
+  },
+  {
+    "case": "unchanged-ipv4-branch",
+    "synthetic_event": {
+      "event_type": "alert",
+      "src_ip": "10.20.0.2",
+      "dest_ip": "192.0.2.2",
+      "proto": "TCP",
+      "alert": {
+        "signature_id": 1000001,
+        "action": "allowed"
+      }
+    },
+    "family": "ipv4",
+    "observations": [
+      {
+        "selector": "before",
+        "exit": 0,
+        "matches": true
+      },
+      {
+        "selector": "actual_after",
+        "exit": 0,
+        "matches": true
+      }
+    ]
+  }
+]

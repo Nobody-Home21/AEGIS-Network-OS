@@ -1,0 +1,163 @@
+--- before/update-lifecycle-check.py
++++ after/update-lifecycle-check.py
+@@ -223,6 +223,12 @@
+     parser.add_argument('--invalid-candidate-dir', type=Path,
+                         help='Explicit generation4 next payload directory; its kernel is replaced by a signed failure fixture')
+     parser.add_argument('--memory-mib', type=int, default=2048)
++    parser.add_argument('--verify-extension-restore', action='store_true',
++                        help='Provision synthetic Geo/CA/WireGuard/SSH/provider references through APIs and verify native restore plus update persistence')
++    parser.add_argument('--ssh-client-root', type=Path,
++                        help='Verified OpenSSH extraction for optional restore observations')
++    parser.add_argument('--ssh-library-root', type=Path,
++                        help='Verified native library closure for the optional pinned SSH client')
+     parser.add_argument('--signing-key', type=Path, required=True)
+     parser.add_argument('--output', type=Path, required=True)
+     parser.add_argument('--firmware', choices=['bios', 'uefi'], default='bios')
+@@ -232,6 +238,10 @@
+         parser.error('Memory must be between768 and16384 MiB')
+     if bool(args.valid_candidate_dir) != bool(args.invalid_candidate_dir):
+         parser.error('Both explicit candidate directories are required together')
++    if args.verify_extension_restore and not (args.ssh_client_root and args.ssh_library_root):
++        parser.error('Extension restore requires both explicit pinned SSH roots')
++    if (args.ssh_client_root or args.ssh_library_root) and not args.verify_extension_restore:
++        parser.error('SSH roots are accepted only with --verify-extension-restore')
+     explicit = (args.iso, args.kernel, args.initramfs)
+     if args.image_dir is not None and any(explicit):
+         parser.error('Use --image-dir or all three explicit artifact paths, not both')
+@@ -253,13 +263,18 @@
+         if not path.is_file():
+             parser.error(f'{name} artifact is missing: {path}')
+     rootfs = args.rootfs.resolve() if args.rootfs else None
+-    frozen_paths = {'iso':iso, 'kernel':kernel, 'initramfs':initramfs}
++    frozen_paths = {'iso':iso, 'kernel':kernel, 'initramfs':initramfs,
++                    'lifecycle_harness':Path(__file__).resolve(),
++                    'boot_helpers':Path(__file__).with_name('boot-check.py').resolve(),
++                    'update_packer':Path(__file__).resolve().parents[2]/'scripts/pack-update.py'}
+     if rootfs: frozen_paths['rootfs'] = rootfs
+     baseline = read_root_identity(rootfs, tool) if rootfs else read_identity(initramfs)
+     if baseline['state_schema'] >= 4 and (not rootfs or not args.valid_candidate_dir):
+         parser.error('Generation4 needs --rootfs and both explicit candidate payload directories')
+     if baseline['state_schema'] < 4 and (rootfs or args.valid_candidate_dir):
+         parser.error('Separate root payloads are reserved for generation4 fixtures')
++    if args.verify_extension_restore and baseline['state_schema'] != 4:
++        parser.error('Extension restore fixture requires generation4')
+     valid_identity, invalid_identity = candidate_identities(baseline)
+     candidate_payloads = {}
+     if args.valid_candidate_dir:
+@@ -272,6 +287,15 @@
+                 parser.error('Explicit candidate factory identity differs from the expected sequence: ' + label)
+             candidate_payloads[identity['sequence']] = payloads
+             frozen_paths.update({label+'_'+name:path for name,path in payloads.items()})
++    extension_module, ssh_tools = None, None
++    if args.verify_extension_restore:
++        helper = Path(__file__).with_name('restore-extension-fixture.py').resolve()
++        frozen_paths['restore_extension_helper'] = helper
++        extension_spec = importlib.util.spec_from_file_location('aegis_restore_extension_fixture', helper)
++        extension_module = importlib.util.module_from_spec(extension_spec)
++        extension_spec.loader.exec_module(extension_module)
++        ssh_tools = extension_module.PinnedSsh(args.ssh_client_root, args.ssh_library_root)
++        frozen_paths.update(ssh_tools.paths)
+     frozen_hashes = {name:sha(path) for name,path in frozen_paths.items()}
+     base_sequence = baseline['sequence']
+     valid_sequence, invalid_sequence = valid_identity['sequence'], invalid_identity['sequence']
+@@ -291,7 +315,14 @@
+     context = None
+     temporary = tempfile.TemporaryDirectory(prefix='aegis-update-lifecycle-')
+     temp = Path(temporary.name)
+-    lan_port, wan_port, qmp_port = helpers.free_port(), helpers.free_port(), helpers.free_port()
++    ports = []
++    while len(ports) < (4 if args.verify_extension_restore else 3):
++        port = helpers.free_port()
++        if port not in ports:
++            ports.append(port)
++    lan_port, wan_port, qmp_port = ports[:3]
++    ssh_port = ports[3] if args.verify_extension_restore else None
++    extension_fixture = None
+ 
+     def check(value, message):
+         if not value:
+@@ -339,6 +370,7 @@
+         nonlocal process, qmp, vga, token, stderr_capture, stderr_thread, active_launch
+         stop('requested_cold_boot')
+         token = None
++        ssh_forward = f',hostfwd=tcp:127.0.0.1:{ssh_port}-192.168.0.240:22' if ssh_port else ''
+         cmd = [str(tool/'usr/bin/qemu-system-x86_64'), '-L', str(tool/'usr/share/qemu'),
+                '-machine', 'pc' if args.firmware == 'bios' else 'q35', '-accel', 'tcg', '-cpu', 'max',
+                '-m', str(args.memory_mib), '-smp', '2', '-display', 'none', '-serial', 'none', '-monitor', 'none',
+@@ -346,7 +378,7 @@
+                '-qmp', f'tcp:127.0.0.1:{qmp_port},server=on,wait=off',
+                '-netdev', f'user,id=wan,restrict=on,hostfwd=tcp:127.0.0.1:{wan_port}-10.0.2.15:8443',
+                '-device', 'virtio-net-pci,netdev=wan,mac=52:54:00:12:34:01',
+-               '-netdev', f'user,id=lan,restrict=on,net=192.168.0.0/24,host=192.168.0.254,dhcpstart=192.168.0.240,hostfwd=tcp:127.0.0.1:{lan_port}-192.168.0.240:8443',
++               '-netdev', f'user,id=lan,restrict=on,net=192.168.0.0/24,host=192.168.0.254,dhcpstart=192.168.0.240,hostfwd=tcp:127.0.0.1:{lan_port}-192.168.0.240:8443' + ssh_forward,
+                '-device', 'virtio-net-pci,netdev=lan,mac=52:54:00:12:34:02',
+                '-drive', f'file={temp / "system.raw"},format=raw,if=virtio', '-boot', 'd' if cd else 'c']
+         if args.firmware == 'bios':
+@@ -480,6 +512,11 @@
+         check(value.get('changed') is True,'Actual shared administrator password changes through HTTPS')
+         password=changed;token=None;authenticated()
+ 
++        if args.verify_extension_restore:
++            extension_fixture = extension_module.RestoreExtensions(
++                ssh_tools, temp/'restore-ssh-client', ssh_port, request, authenticated, check)
++            extension_fixture.prepare()
++
+         backup_password=secrets.token_urlsafe(24)
+         exported=call('/api/backup/export',{'passphrase':backup_password})
+         saved=bytearray();offset=0
+@@ -493,8 +530,13 @@
+         check(len(saved)==exported['bytes'] and saved[:10]==b'AEGISBAK\0\x01','Encrypted configuration downloads through bounded authenticated chunks')
+         inspected=call('/api/backup/inspect',{'upload_id':exported['id'],'passphrase':backup_password})
+         check(inspected['includes_administrator_credential'] and inspected['includes_management_certificate'],'Backup validates the shared credential and management certificate')
++        if extension_fixture:
++            extension_fixture.verify_summary(inspected)
+         code,_=request('/api/backup/inspect','POST',{'upload_id':exported['id'],'passphrase':'Deliberately incorrect password'})
+         check(code!=200,'Incorrect backup passphrase is rejected without changing configuration')
++        if extension_fixture:
++            extension_fixture.verify('after rejected incorrect passphrase')
++            extension_fixture.change_before_restore()
+         call('/api/autonomy/freeze',{'frozen':True})
+         check(call('/api/status')['frozen'] is True,'A real configuration difference is saved before restore')
+         staged=call('/api/backup/restore',{'upload_id':exported['id'],'passphrase':backup_password})
+@@ -507,6 +549,8 @@
+         check(status['restore']['phase']=='confirmed','Independent health checks confirm the restored configuration')
+         check(call('/api/status')['frozen'] is False,'Restoration actually restores the prior configuration value')
+         check(call('/api/auth/status')['default_password'] is False,'Changed administrator credential survives actual restore and restart')
++        if extension_fixture:
++            extension_fixture.verify('after encrypted restore and controlled restart')
+         call('/api/updates/delete',{'id':exported['id']})
+ 
+         valid=temp/f'candidate-{valid_sequence}.aegisupd'
+@@ -534,9 +578,13 @@
+         check(wan_blocked(),'WAN HTTPS remains inaccessible after image activation')
+         network=call('/api/network')
+         check(network['runtime']['mode']=='router' and network['runtime']['forwarding_enabled'],'Actual routing remains enabled after candidate activation')
++        if extension_fixture:
++            extension_fixture.verify('after signed candidate activation')
+         boot()
+         stable=authenticated('/api/updates',lambda v:v.get('running_slot')=='b' and v.get('installed')==valid_identity)
+         check(stable['last_result']['phase']=='confirmed','Confirmed candidate remains selected after a further cold boot')
++        if extension_fixture:
++            extension_fixture.verify('after confirmed candidate disk-only cold boot')
+         ident=upload(temp/f'candidate-{invalid_sequence}.aegisupd');before=call('/api/updates')
+         staged=call('/api/updates/stage',{'upload_id':ident,'expected_generation':before['generation']},timeout=180)
+         check(staged['pending']['target']=='a','Next trusted release targets the other inactive slot')
+@@ -552,6 +600,8 @@
+         check(recovered['sequence_floor']==invalid_sequence,'Failed trial retains the anti-replay sequence floor')
+         check(call('/api/auth/status')['default_password'] is False,'Recovery retains the changed administrator credential')
+         check(wan_blocked(),'LAN-only management survives the failed update and recovery')
++        if extension_fixture:
++            extension_fixture.verify('after failed-kernel rollback to the last-good image')
+     except (Exception, KeyboardInterrupt) as exc:
+         failure='Lifecycle harness interrupted by operator request' if isinstance(exc,KeyboardInterrupt) else str(exc)
+         if vga and qmp:
+@@ -569,6 +619,9 @@
+     report['baseline_identity'] = baseline
+     report['input_artifacts_sha256'] = frozen_hashes
+     report['memory_mib'] = args.memory_mib
++    report['extension_restore'] = (extension_fixture.report() if extension_fixture else
++                                    {'requested': args.verify_extension_restore,
++                                     'fixture_started': False})
+     if rootfs:
+         report['candidate_fixture_method'] = 'Explicit generation4 immutable payloads; protected identities read from each SquashFS root; signed bootstrap/root pin checked by packer and receiving updater; negative fixture signs an invalid kernel'
+     report['vm_process_diagnostics'] = vm_diagnostics

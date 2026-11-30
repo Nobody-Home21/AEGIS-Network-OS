@@ -1,0 +1,18 @@
+
+/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/sbin/clamd:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000016028 <.text+0x9468>:
+   16028:	mov    0x50(%rdi),%edx
+   1602b:	lea    0x9217(%rip),%rsi        # 1f249 <_IO_stdin_used@@Base+0x1249>
+   16032:	mov    %r12d,%edi
+   16035:	xor    %eax,%eax
+   16037:	call   1b280 <__cxa_finalize@plt+0xe700>
+   1603c:	movzbl 0x40(%rbx),%r14d
+   16041:	movsbl %r14b,%esi
+   16045:	mov    %r15,%rdx
+   16048:	mov    %r12d,%edi
+   1604b:	call   15030 <__cxa_finalize@plt+0x84b0>
+   16050:	jmp    15f28 <__cxa_finalize@plt+0x93a8>

@@ -1,0 +1,20 @@
+{
+  "kind": "pinned-edition2021-format-only",
+  "before_sha256": "4c2a53450d54ad24921cf8573159e015b5a77c8005832143274d1909fd9ac6b6",
+  "after_sha256": "fcc5209c8b7c25ca739ffed2b19e677cffe3cd83b46c7623f7ea97eaf03bf708",
+  "command": [
+    "rustfmt",
+    "--edition",
+    "2021",
+    "src/utm.rs"
+  ],
+  "check": [
+    "rustfmt",
+    "--check",
+    "--edition",
+    "2021",
+    "src/utm.rs",
+    "src/advanced.rs"
+  ],
+  "check_exit": 0
+}

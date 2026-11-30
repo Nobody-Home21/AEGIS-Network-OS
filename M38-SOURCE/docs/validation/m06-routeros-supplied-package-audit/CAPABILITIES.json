@@ -1,0 +1,1533 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-25T14:27:31.894945+00:00",
+  "result": "READ_ONLY_SOURCE_AND_STATIC_PACKAGE_AUDIT",
+  "scope": "Routing, VPN, interfaces, HA, addressing and operational protocols; not complete security/AI feature review or vendor compatibility certification.",
+  "package_identity": {
+    "path": "docs/validation/m06-routeros-supplied-package-audit/IDENTITY.json",
+    "bytes": 2979,
+    "sha256": "1740dfd92ab5bdfdf0d744358774b068caea9b32b3d36b7d27a2614c202095d9"
+  },
+  "static_reproduction": {
+    "path": "docs/validation/m06-routeros-supplied-package-audit/REPRODUCTION.json",
+    "bytes": 1204,
+    "sha256": "835aa630072025f04b652ee0174b6ff94a7adabf51c135684a40c98b3751b094"
+  },
+  "distinct_supplied_package_contents": 1,
+  "upload_count": 2,
+  "supplied_version_label": "7.24",
+  "current_vendor_manual_version": "7.26",
+  "catalog_note": "Supplementary current vendor catalog lists PBR, ECMP, RIP/RIPng, BFD, MPLS and multiple VPN families. Architecture and hardware exceptions apply. The current DHCP guide distinguishes address assignment from prefix delegation, and client, server and relay roles. This does not authenticate or execute the supplied 7.24 package.",
+  "catalog_sources": [
+    {
+      "title": "Software Specifications",
+      "url": "https://manual.mikrotik.com/docs/getting-started/software-specifications/",
+      "source_ref": "turn593422234view0",
+      "accessed": "2026-11-25",
+      "version": "7.26"
+    },
+    {
+      "title": "Feature support based on architecture",
+      "url": "https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/",
+      "source_ref": "turn593422234view1",
+      "accessed": "2026-11-25",
+      "version": "7.26"
+    },
+    {
+      "title": "DHCP",
+      "url": "https://manual.mikrotik.com/docs/network-management/dhcp/",
+      "source_ref": "turn593422234view2",
+      "accessed": "2026-11-25",
+      "version": "7.26"
+    }
+  ],
+  "source_observation": {
+    "files": [
+      {
+        "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+        "bytes": 27406,
+        "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e"
+      },
+      {
+        "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+        "bytes": 6987,
+        "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217"
+      },
+      {
+        "path": "appliance/buildroot/configs/aegis_x86_64_defconfig",
+        "bytes": 3482,
+        "sha256": "96b0eabb48bec2ba48798c76c8edd12f01a03e0193cca30dce522cb4da4796b4"
+      },
+      {
+        "path": "appliance/validation/core-m05-network-selftest.sh",
+        "bytes": 18663,
+        "sha256": "4cb0b49eaec3c0c080c0e360f0161d496ed0494a4830353da6aaafe71010a68e"
+      },
+      {
+        "path": "appliance/validation/geo-full-database-native-selftest.sh",
+        "bytes": 668,
+        "sha256": "3a27efb4ed6a1adb81c1ed25df4e33be901192654f26726a13b48099fef226f2"
+      },
+      {
+        "path": "docs/ROUTEROS-ASSESSMENT.md",
+        "bytes": 9728,
+        "sha256": "a2d72cce65d96b29b579551b67cf03b9787767fc9b2cae0cb8d3fd8c31157543"
+      },
+      {
+        "path": "docs/UTM-PROXY.md",
+        "bytes": 39035,
+        "sha256": "8480c9184eeb7c32f29eaa70193894c2634c8de68040a0997cb3b05f867a55b4"
+      },
+      {
+        "path": "docs/validation/m06-ha-wireguard-control/PROPOSAL.json",
+        "bytes": 1311,
+        "sha256": "8088a432ae13648a3c58c23f1c27396d11933cc4d1a6d7e1015f956109534519"
+      },
+      {
+        "path": "scripts/inspect-npk.py",
+        "bytes": 17825,
+        "sha256": "94a7ae2d2458c49441f34dccd4b7c146037e2cdb891c9ec535505fa848875c45"
+      },
+      {
+        "path": "src/advanced.rs",
+        "bytes": 181659,
+        "sha256": "cdfec18fcb03bdf79fc08c8dd92a525a3dd5e4676dbf05cbf28f4423908fa8ba"
+      },
+      {
+        "path": "src/bridge_vlan.rs",
+        "bytes": 25204,
+        "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+      },
+      {
+        "path": "src/content_scan.rs",
+        "bytes": 49858,
+        "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+      },
+      {
+        "path": "src/control.rs",
+        "bytes": 30980,
+        "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+      },
+      {
+        "path": "src/extensions.rs",
+        "bytes": 29019,
+        "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292"
+      },
+      {
+        "path": "src/geo.rs",
+        "bytes": 45272,
+        "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+      },
+      {
+        "path": "src/granular_firewall.rs",
+        "bytes": 41926,
+        "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+      },
+      {
+        "path": "src/maintenance.rs",
+        "bytes": 30774,
+        "sha256": "4141875368ba412afb42b3e9877a8305da852e9d12f3fddf01673bf2dd29fb76"
+      },
+      {
+        "path": "src/network.rs",
+        "bytes": 114258,
+        "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e"
+      },
+      {
+        "path": "src/policy.rs",
+        "bytes": 100094,
+        "sha256": "a3e6de75cdf2c6fce53baa36a55138009f00adc5c21fc00f9b06dc536ef37a57"
+      },
+      {
+        "path": "src/qos.rs",
+        "bytes": 68694,
+        "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+      },
+      {
+        "path": "src/routing.rs",
+        "bytes": 40031,
+        "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+      },
+      {
+        "path": "src/runtime.rs",
+        "bytes": 104707,
+        "sha256": "fdeafc2299b065b3c4b6b6294bf1e16a0186324df2f5b661caecdd275898af4c"
+      },
+      {
+        "path": "src/server.rs",
+        "bytes": 54871,
+        "sha256": "82e2370cf77917bd144b38af82c3985177450e1f88d84f1606757117c97435b6"
+      },
+      {
+        "path": "src/services.rs",
+        "bytes": 33809,
+        "sha256": "4862102dce34382cc5ba55a8b753d44ad3111847c1056f6746983ca83fd9a0fa"
+      },
+      {
+        "path": "src/ssh.rs",
+        "bytes": 31755,
+        "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7"
+      },
+      {
+        "path": "src/ssh_scope.rs",
+        "bytes": 10682,
+        "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5"
+      },
+      {
+        "path": "src/telemetry.rs",
+        "bytes": 30206,
+        "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+      },
+      {
+        "path": "src/utm.rs",
+        "bytes": 146539,
+        "sha256": "09b6e82352fb3d9e09e7f9238bcd536736a04a7b79fd7670e3f3005afa914908"
+      },
+      {
+        "path": "tests/advanced.rs",
+        "bytes": 23940,
+        "sha256": "890596c790c7a50665a16168f40f538e81037c2cdeb4ca59799886357b9b465a"
+      },
+      {
+        "path": "tests/advanced_ha_wg.rs",
+        "bytes": 5483,
+        "sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8"
+      },
+      {
+        "path": "tests/native_advanced_services.rs",
+        "bytes": 96249,
+        "sha256": "ed7347c26a06381a4955a3d034e4310ec8e959ed187d96109bd4b2150740ab55"
+      },
+      {
+        "path": "tests/native_dnssec.rs",
+        "bytes": 19787,
+        "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f"
+      },
+      {
+        "path": "tests/native_geo_management.rs",
+        "bytes": 27478,
+        "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359"
+      },
+      {
+        "path": "tests/native_geo_qos_advanced.rs",
+        "bytes": 41955,
+        "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd"
+      },
+      {
+        "path": "tests/native_ssh.rs",
+        "bytes": 33114,
+        "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00"
+      },
+      {
+        "path": "web/app.js",
+        "bytes": 169149,
+        "sha256": "1510b41c37a1b430e8d46c8bfc98a5e1ecdda29424fb6697fc2ed0ef765e4e08"
+      },
+      {
+        "path": "web/security-ui.js",
+        "bytes": 60351,
+        "sha256": "3e9a3943fe7418f76658b995d9e14e0f311cdb2d7bd1f24cb91f702fa2e55a02"
+      }
+    ],
+    "frozen_complete_gate": false,
+    "note": "Files were read while owners were implementing approved service controls. Hashes identify this observation, not a final source freeze."
+  },
+  "historical_evidence": [
+    {
+      "path": "docs/validation/m06-native-case-coverage/RESULTS.json",
+      "bytes": 183308,
+      "sha256": "e9db0bbc1779c551b906ffc103b4992ae6cdfeecee193f3d482d043c424cf568"
+    },
+    {
+      "path": "docs/validation/m06-native-case-coverage/batch-image10/NATIVE-RESULT.json",
+      "bytes": 1208,
+      "sha256": "24149ac6ab347311206fcff584841a31392a712e4e7105cb078e6f57ba36485d"
+    },
+    {
+      "path": "docs/validation/m06-native-case-coverage/advanced-image10/NATIVE-RESULT.json",
+      "bytes": 1216,
+      "sha256": "3a597be72b6053aebc460b3a3d3f35182e6c5d52d1bc8b7d327201aac93446e5"
+    },
+    {
+      "path": "docs/validation/m06-core-candidate10-retry4/COMPLETION-VERIFICATION.json",
+      "bytes": 2870,
+      "sha256": "47089cd122c15b496660b8970277ea32ffe5fb45b6e4c798dc274e39a058b60f"
+    },
+    {
+      "path": "docs/validation/m06-managed-ssh-candidate10/VALIDATION.json",
+      "bytes": 3333,
+      "sha256": "11cc4e06461f9b949cd8b881e53cf00d59028dec748b663f45365c9a47e211ee"
+    },
+    {
+      "path": "docs/validation/m06-native-family-service-controls/RESULTS.json",
+      "bytes": 1443,
+      "sha256": "ab80eaa32457c83d64b710f62a328c5bd9743f214e40c5ed19ea65b37baa25f6"
+    },
+    {
+      "path": "docs/validation/m06-coexistence-updater-control/RESULTS.json",
+      "bytes": 762,
+      "sha256": "ee32f9684def4ed825c1a1f9d2acb4dc1073bec6b65484c82b0b6d0724316811"
+    }
+  ],
+  "qualification_accounting": {
+    "new_native_runs": 0,
+    "new_cargo_runs": 0,
+    "vendor_programs_executed": 0,
+    "mounts_or_imports": 0,
+    "old_source_591_tests_added": 0,
+    "current_source_run1": "INTERRUPTED, no complete test-build/final receipt",
+    "image10_results": "Historical only; not substituted for new controller/image gates"
+  },
+  "rows": [
+    {
+      "id": "I01",
+      "domain": "Interfaces",
+      "feature": "Physical Ethernet, addressing and link ownership",
+      "supplied_package_paths": [
+        "/nova/bin/net",
+        "/bndl/extra-nic"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Stable physical identity, enabled state, label/zone, MTU, static IPv4/IPv6 and IPv4 DHCP/fallback are managed by network transactions. Interface/route/neighbour observations are exposed in the UI/API.",
+      "limits_and_missing_controls": "The typed topology has Ethernet, VLAN and bridge kinds only. No speed/duplex/autonegotiation, RSS/offload or universal NIC-driver qualification is exposed. A binary or kernel driver being packaged does not establish hardware support.",
+      "historical_native_scope": "Historical image10 core gate: actual topology/address/management/rollback observations. Representative production NICs and load remain unqualified.",
+      "source_paths": [
+        "src/network.rs",
+        "src/server.rs",
+        "web/app.js"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "I02",
+      "domain": "Interfaces",
+      "feature": "Linux bridge and STP",
+      "supplied_package_paths": [
+        "/nova/bin/bridge2"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Owned bridge creation, same-zone member selection, L3 transfer, membership readback, management reachability and an STP on/off control. The compiler sets Linux stp_state and bounded timers.",
+      "limits_and_missing_controls": "No RSTP/MSTP engine or per-port bridge priority/path-cost/edge/guard controls. No general bridge-family firewall UI, bridge MAC NAT, or broad transparent bridge IPS qualification.",
+      "historical_native_scope": "Historical core includes actual bridge forwarding, topology rollback and native membership. This is not spanning-tree interoperability certification.",
+      "source_paths": [
+        "src/network.rs",
+        "src/bridge_vlan.rs",
+        "web/app.js"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "I03",
+      "domain": "Interfaces",
+      "feature": "802.1Q VLANs and bridge admission",
+      "supplied_package_paths": [
+        "/lib/modules/5.6.3-64/kernel/net/8021q/8021q.ko",
+        "/nova/bin/bridge2"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "VLAN child interfaces, explicit access/trunk/hybrid membership, tagged sets, PVID, router-port membership, default PVID zero, and bridge-family ingress admission are typed and read back.",
+      "limits_and_missing_controls": "VID 1\u20134094, at most 64 tagged VLANs per port and 256 total memberships. The compiler selects 802.1Q; it does not expose 802.1ad service tags.",
+      "historical_native_scope": "Historical image10 core gate includes tagged-frame positive/negative controls and the actual generated admission artifact.",
+      "source_paths": [
+        "src/network.rs",
+        "src/bridge_vlan.rs",
+        "appliance/validation/core-m05-network-selftest.sh"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "I04",
+      "domain": "Interfaces",
+      "feature": "Q-in-Q / stacked VLAN interfaces",
+      "supplied_package_paths": [
+        "/lib/modules/5.6.3-64/kernel/net/8021q/8021q.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Single-level 802.1Q controls are available.",
+      "limits_and_missing_controls": "Network validation explicitly rejects a VLAN parent that is itself a VLAN. No stacked VLAN or outer 802.1ad control exists. An 802.1Q module alone does not prove this feature in the supplied package.",
+      "historical_native_scope": "No stacked-tag native qualification.",
+      "source_paths": [
+        "src/network.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "I05",
+      "domain": "Interfaces",
+      "feature": "Bonding / LACP",
+      "supplied_package_paths": [
+        "/lib/modules/5.6.3-64/kernel/drivers/net/bonding/bonding.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "No managed bond kind, member policy or LACP mode is present.",
+      "limits_and_missing_controls": "Aegis does not expose bond hashing, link monitoring or failover controls. VRRP address election does not substitute for link aggregation.",
+      "historical_native_scope": "No bond/LACP native qualification.",
+      "source_paths": [
+        "src/network.rs",
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "I06",
+      "domain": "Interfaces",
+      "feature": "MACVLAN and general veth lifecycle",
+      "supplied_package_paths": [
+        "/lib/modules/5.6.3-64/kernel/drivers/net/macvlan.ko",
+        "/lib/modules/5.6.3-64/kernel/drivers/net/veth.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "veth interfaces are used by isolated diagnostics, not exposed as a product topology kind.",
+      "limits_and_missing_controls": "No managed MACVLAN or veth API/UI. A test namespace topology is not a product capability.",
+      "historical_native_scope": "Only diagnostic use of veth; no managed feature claim.",
+      "source_paths": [
+        "src/network.rs",
+        "src/advanced.rs",
+        "tests/native_geo_qos_advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "I07",
+      "domain": "Interfaces",
+      "feature": "Wireless, mesh, LTE and switching hardware",
+      "supplied_package_paths": [
+        "/bndl/wifi/nova/bin/ww2",
+        "/nova/bin/mesh",
+        "/nova/bin/lcdstat",
+        "/nova/bin/led"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Current appliance profile targets software networking on x86-64.",
+      "limits_and_missing_controls": "No Wi-Fi AP/client/CAPsMAN, proprietary mesh/Nv2/Nstreme, cellular modem policy, switch-chip SDK or L2/L3 hardware-offload controls. Exact proprietary feature behavior cannot be inferred from the ww2/mesh path names.",
+      "historical_native_scope": "No wireless, modem or switch ASIC qualification.",
+      "source_paths": [
+        "appliance/buildroot/configs/aegis_x86_64_defconfig",
+        "src/network.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R01",
+      "domain": "Routing",
+      "feature": "IPv4/IPv6 static routes",
+      "supplied_package_paths": [
+        "/nova/bin/route"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Up to64 enabled/disabled routes: destination, stable interface, gateway, metric, on-link flag, and unicast/blackhole/unreachable/prohibit kind. Routes use reserved protocol242 with exact ownership journals and readback.",
+      "limits_and_missing_controls": "All managed static routes target the main table. Status explicitly distinguishes installation from reachability. No recursive gateway-health or multi-next-hop policy.",
+      "historical_native_scope": "Historical core gate proves static-route install/readback, foreign route protection and rollback. No general path-availability guarantee.",
+      "source_paths": [
+        "src/routing.rs",
+        "src/network.rs",
+        "web/app.js"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R02",
+      "domain": "Routing",
+      "feature": "Policy routing / ip-rule tables",
+      "supplied_package_paths": [
+        "/nova/bin/route"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Firewall marks and packet classifiers exist, but the route schema exposes no table/rule selector.",
+      "limits_and_missing_controls": "No managed ip rule, source-based table choice, routing-mark-to-table mapping or rule-priority API. A packet mark by itself is not policy routing.",
+      "historical_native_scope": "No managed policy-routing native case.",
+      "source_paths": [
+        "src/routing.rs",
+        "src/granular_firewall.rs",
+        "src/qos.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R03",
+      "domain": "Routing",
+      "feature": "ECMP / multi-next-hop routes",
+      "supplied_package_paths": [
+        "/nova/bin/route"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Kernel multipath observations are recognized as foreign/read-only.",
+      "limits_and_missing_controls": "Duplicate destination/metric configurations are rejected; the schema has one optional gateway and interface, no next-hop list/weight/resilient hashing.",
+      "historical_native_scope": "No ECMP traffic/failure qualification.",
+      "source_paths": [
+        "src/routing.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R04",
+      "domain": "Routing",
+      "feature": "VRF devices and membership",
+      "supplied_package_paths": [
+        "/nova/bin/route",
+        "/nova/bin/net"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Up to16 owned Linux VRF devices, table IDs and validated member lists. Management-interface moves, foreign master changes and reused ownership are rejected.",
+      "limits_and_missing_controls": "VRF membership is implemented, but static routes remain main-table-only and dynamic routing has no VRF field. No route leaking, VPN route targets/distinguishers or per-VRF services API. Membership does not establish full multi-tenant routing parity.",
+      "historical_native_scope": "Historical Geo/QoS/link gate proves VRF routing and conflict/withdrawal behavior in its isolated topology.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/routing.rs",
+        "tests/native_geo_qos_advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R05",
+      "domain": "Routing",
+      "feature": "BGP IPv4/IPv6 unicast",
+      "supplied_package_paths": [
+        "/nova/bin/route"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "FRR bgpd with global enable, local AS/router ID, up to 32 numeric peers, remote AS, explicit import/export prefix lists, max-prefix, optional multihop and originated prefixes. Native syntax and owned daemon lifecycle are managed.",
+      "limits_and_missing_controls": "No per-peer enable flag, peer password, address-family decoupling from transport, VRF, route-reflector/confederation, community/AS-path/MED/local-pref controls, EVPN or BFD binding. Status is process ownership, not adjacency convergence.",
+      "historical_native_scope": "Historical Advanced gate proves IPv4 BGP peer exchange and route assertions. IPv6 BGP peer interoperability is not established by that case.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/advanced.rs",
+        "tests/native_advanced_services.rs",
+        "web/security-ui.js"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R06",
+      "domain": "Routing",
+      "feature": "OSPFv2",
+      "supplied_package_paths": [
+        "/nova/bin/route"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "FRR ospfd with interface, area, cost and passive control; managed tunnel/WireGuard interfaces are accepted by OSPF validation.",
+      "limits_and_missing_controls": "No authentication, hello/dead timers, network type, stub/NSSA, redistribution or detailed adjacency UI. Up to64 OSPF interface entries across families.",
+      "historical_native_scope": "Historical Advanced gate proves OSPFv2 route convergence with a real peer.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R07",
+      "domain": "Routing",
+      "feature": "OSPFv3",
+      "supplied_package_paths": [
+        "/nova/bin/route",
+        "/bndl/ipv6"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "The same typed interface model selects FRR ospf6d with ipv6=true and generated IPv6 interface directives.",
+      "limits_and_missing_controls": "The source/compiler path is present; the historical peer suite's OSPF case is IPv4. No IPv6 adjacency/route exchange result is claimed.",
+      "historical_native_scope": "Source/compiler and native parser evidence only for this family; new source and OSPFv3 peer case remain distinct.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/advanced.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R08",
+      "domain": "Routing",
+      "feature": "RIPv1/v2 and RIPng",
+      "supplied_package_paths": [
+        "/nova/bin/route"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "No RIP/RIPng typed configuration or daemon lifecycle.",
+      "limits_and_missing_controls": "A generic route binary path does not prove the exact vendor protocol. These names come from the separately identified current catalog, not executed package behavior.",
+      "historical_native_scope": "No native RIP qualification.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/server.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R09",
+      "domain": "Routing",
+      "feature": "BFD",
+      "supplied_package_paths": [
+        "/nova/bin/route"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "No bfdd service or BFD session configuration is generated.",
+      "limits_and_missing_controls": "No fast-failure BFD peer controls or routing-protocol integration. Process supervision is not BFD.",
+      "historical_native_scope": "No native BFD qualification.",
+      "source_paths": [
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R10",
+      "domain": "Routing",
+      "feature": "MPLS / LDP / VPLS / VPN address families",
+      "supplied_package_paths": [
+        "/lib/modules/5.6.3-64/drivers/net/mpls_fp.ko",
+        "/lib/modules/5.6.3-64/kernel/net/mpls/mpls_router.ko",
+        "/lib/modules/5.6.3-64/kernel/net/mpls/mpls_iptunnel.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "No label/FEC/LDP/VPLS/RSVP or VPN address-family schema/lifecycle.",
+      "limits_and_missing_controls": "VRF devices and VXLAN do not implement these control planes. Supplied MPLS module paths are static structural evidence only.",
+      "historical_native_scope": "No MPLS interoperability or traffic-engineering qualification.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/network.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "R11",
+      "domain": "Routing",
+      "feature": "IGMP proxy / PIM multicast routing",
+      "supplied_package_paths": [
+        "/nova/bin/igmpproxy",
+        "/nova/bin/route"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Firewall selectors can identify IGMP and PIM IP protocol numbers.",
+      "limits_and_missing_controls": "No IGMP proxy, PIM daemon, multicast route or snooping policy control. Allowing a protocol through a firewall does not provide its routing service.",
+      "historical_native_scope": "No multicast routing qualification.",
+      "source_paths": [
+        "src/granular_firewall.rs",
+        "src/policy.rs",
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "V01",
+      "domain": "VPN and tunnels",
+      "feature": "WireGuard",
+      "supplied_package_paths": [
+        "/lib/modules/5.6.3-64/kernel/drivers/net/wireguard/wireguard.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Up to16 managed interfaces and 128 peers/interface, private/PSK references, numeric or DNS endpoints, IPv4/IPv6 allowed prefixes, addresses, MTU, listen port, keepalive and optional owned protocol243 peer routes. Private IDs are write-only and immutable; rotate by new ID.",
+      "limits_and_missing_controls": "No per-peer enable switch or dynamic peer provisioning. Current status reports exact link ownership, not handshake age, byte totals or peer reachability. No full remote-access identity/AAA portal.",
+      "historical_native_scope": "Historical link gate proves actual handshake and payload plus ownership/recovery. Every peer/transport combination is not covered.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/extensions.rs",
+        "tests/native_geo_qos_advanced.rs",
+        "web/security-ui.js"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "V02",
+      "domain": "VPN and tunnels",
+      "feature": "GRE and GRETAP",
+      "supplied_package_paths": [
+        "/lib/modules/5.6.3-64/kernel/net/ipv4/ip_tunnel.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Typed endpoint/parent/key/MTU/address controls create owned GRE or GRETAP links and scoped protocol47 admission.",
+      "limits_and_missing_controls": "Outer addresses are IPv4 only. No IP6GRE, checksum/sequence options or arbitrary tunnel nesting. The base topology cannot add an advanced GRETAP as a bridge member, so a managed complete L2 bridge service is not exposed. Tunnels are unencrypted.",
+      "historical_native_scope": "Historical gate proves GRE payload; it does not establish GRETAP bridging interoperability.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/network.rs",
+        "tests/native_geo_qos_advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "V03",
+      "domain": "VPN and tunnels",
+      "feature": "IPIP and SIT",
+      "supplied_package_paths": [
+        "/lib/modules/5.6.3-64/kernel/net/ipv4/ip_tunnel.ko",
+        "/lib/modules/5.6.3-64/kernel/net/ipv6/ip6_udp_tunnel.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Owned point-to-point IPIP and SIT links with endpoints, parent, MTU and addresses; IPIP inner IPv4 and SIT inner IPv6 validation.",
+      "limits_and_missing_controls": "Outer endpoints are IPv4. No automatic 6to4 policy, IP-in-IPv6 tunnel type or encryption. Module paths alone do not prove exact vendor modes.",
+      "historical_native_scope": "Typed compilation/native syntax path; historical payload case covers GRE/WG, not every tunnel kind.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "V04",
+      "domain": "VPN and tunnels",
+      "feature": "VXLAN",
+      "supplied_package_paths": [
+        "/lib/modules/5.6.3-64/drivers/net/vxlan2.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Owned unicast VXLAN with IPv4/IPv6 outer endpoints, VNI1\u201316777215, explicit UDP port, parent, MTU and addresses.",
+      "limits_and_missing_controls": "No multicast group, FDB learning configuration, EVPN/BGP control plane, bridge integration through the base topology, or hardware VTEP offload. VXLAN itself is unencrypted.",
+      "historical_native_scope": "Typed plan/parser coverage; no complete VXLAN fabric/EVPN interoperability gate.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/network.rs",
+        "tests/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "V05",
+      "domain": "VPN and tunnels",
+      "feature": "IPsec / IKEv2",
+      "supplied_package_paths": [
+        "/bndl/security/nova/bin/ipsec",
+        "/bndl/security/nova/bin/ipsec-worker"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "ESP/AH firewall protocol matching is supported.",
+      "limits_and_missing_controls": "No IKE daemon, peer/SA/proposal/certificate/PSK lifecycle, XFRM policy or IPsec UI/API. Firewall protocol allowance is not an IPsec VPN.",
+      "historical_native_scope": "No native IPsec peer or rekey qualification.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/granular_firewall.rs",
+        "src/policy.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "V06",
+      "domain": "VPN and tunnels",
+      "feature": "PPP and PPPoE",
+      "supplied_package_paths": [
+        "/bndl/ppp/nova/bin/ppp",
+        "/bndl/ppp/lib/modules/5.6.3-64/kernel/drivers/net/ppp/pppoe.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "No PPP link, PPPoE client/server, authentication or IP pool lifecycle.",
+      "limits_and_missing_controls": "IPv4 DHCP WAN support does not cover PPPoE uplinks. No MLPPP, BCP or PPP accounting.",
+      "historical_native_scope": "No native PPP/PPPoE qualification.",
+      "source_paths": [
+        "src/network.rs",
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "V07",
+      "domain": "VPN and tunnels",
+      "feature": "PPTP and L2TP",
+      "supplied_package_paths": [
+        "/bndl/ppp/lib/modules/5.6.3-64/net/pptp.ko",
+        "/bndl/ppp/lib/modules/5.6.3-64/net/l2tp.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "No managed PPTP or L2TP endpoint/server configuration.",
+      "limits_and_missing_controls": "GRE support is not PPTP, and UDP/protocol filtering does not implement L2TP or L2TP/IPsec.",
+      "historical_native_scope": "No native peer qualification.",
+      "source_paths": [
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "V08",
+      "domain": "VPN and tunnels",
+      "feature": "OpenVPN and SSTP",
+      "supplied_package_paths": [
+        "/bndl/ppp/lib/modules/5.6.3-64/misc/ovpn.ko",
+        "/bndl/ppp/lib/modules/5.6.3-64/misc/sstp.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "WireGuard is the managed encrypted VPN in this implementation.",
+      "limits_and_missing_controls": "No OpenVPN/SSTP profiles, certificates/AAA, endpoint or server lifecycle. Squid TLS inspection is unrelated to SSL VPN transport.",
+      "historical_native_scope": "No native OpenVPN/SSTP qualification.",
+      "source_paths": [
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "V09",
+      "domain": "VPN and tunnels",
+      "feature": "Vendor overlay and management protocols",
+      "supplied_package_paths": [
+        "/nova/bin/bth",
+        "/nova/bin/romon",
+        "/nova/bin/mactel",
+        "/nova/bin/macping"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Aegis implements its own HTTPS/SSH control planes.",
+      "limits_and_missing_controls": "No EoIP, RoMON, MAC-Telnet/Winbox, BTH or ZeroTier compatibility claim. Some catalog features depend on architecture and license; a file name such as bth is not proof it is usable on the supplied i386 system image.",
+      "historical_native_scope": "No vendor-protocol interoperability qualification.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/server.rs",
+        "src/ssh.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S01",
+      "domain": "Address and name services",
+      "feature": "Router DNS and LAN DNS",
+      "supplied_package_paths": [
+        "/nova/bin/resolver",
+        "/nova/bin/resolver_ctl"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Independent router-client and LAN-server policy; dnsmasq-based caching, upstream selection, local A/AAAA/CNAME/PTR/SRV/TXT and per-zone forwarding. LAN listener scope and upstream DHCP DNS observations are managed.",
+      "limits_and_missing_controls": "No general authoritative-zone transfer service or encrypted DNS client/server configuration. DNS and DHCPv4 still share the core process; their enabled settings are distinct. New IPv6 separation is pending qualification.",
+      "historical_native_scope": "Historical core DNS/UDP/TCP/cache/client/server/forward-zone tests passed on old image10.",
+      "source_paths": [
+        "src/policy.rs",
+        "src/services.rs",
+        "src/network.rs",
+        "web/app.js"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S02",
+      "domain": "Address and name services",
+      "feature": "DNSSEC validation",
+      "supplied_package_paths": [
+        "/nova/bin/resolver"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Typed DNSSEC switch, shipped trust anchor inputs and observed dnsmasq DNSSEC capability.",
+      "limits_and_missing_controls": "The package resolver path does not by itself prove vendor DNSSEC semantics. Aegis's offline peer gate uses an explicitly diagnostic trust anchor; it is not a live Internet trust-chain survey.",
+      "historical_native_scope": "Historical native case accepts a valid signed answer and rejects a bogus signature with real dnsmasq and BIND peer.",
+      "source_paths": [
+        "src/policy.rs",
+        "src/services.rs",
+        "tests/native_dnssec.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S03",
+      "domain": "Address and name services",
+      "feature": "DHCPv4 client",
+      "supplied_package_paths": [
+        "/bndl/dhcp/nova/bin/dhcpclient"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "DHCP and DHCP-with-fallback interface modes, lease/route/DNS observations, competing-server detection and persistent effective configuration.",
+      "limits_and_missing_controls": "No vendor class/client-ID/option-request customization or PPPoE substitution. Fallback and active upstream-lease suppression are separate states.",
+      "historical_native_scope": "Historical core DHCP lease/fallback/service suppression and restart paths.",
+      "source_paths": [
+        "src/network.rs",
+        "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S04",
+      "domain": "Address and name services",
+      "feature": "DHCPv4 server",
+      "supplied_package_paths": [
+        "/bndl/dhcp/nova/bin/dhcp",
+        "/nova/bin/ippool"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Per-interface range, lease duration, gateway, DNS, domain, NTP and classless routes; MAC/IP/hostname reservations. New retained global enable flag is being qualified with per-family process/status controls.",
+      "limits_and_missing_controls": "No arbitrary option bytes, DHCP RADIUS policy, lease scripts or explicit client-ID reservation model. The managed option set is bounded.",
+      "historical_native_scope": "Historical native DORA/options/range controls; the new independent enable switches and process split need new source/native gates.",
+      "source_paths": [
+        "src/policy.rs",
+        "src/network.rs",
+        "src/services.rs",
+        "web/app.js",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S05",
+      "domain": "Address and name services",
+      "feature": "DHCPv4 relay",
+      "supplied_package_paths": [
+        "/bndl/dhcp/nova/bin/dhcp"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Typed enabled relay row with client/local address, up to 4 servers and egress interface; now compiled only into the core IPv4 process.",
+      "limits_and_missing_controls": "No option82 circuit/remote-ID policy or arbitrary relay options. Base topology interfaces only; unrelated managed virtual interfaces remain excluded.",
+      "historical_native_scope": "Historical real relay DORA checks offered/ACK identity, lease range and router option. New split helper retains those assertions.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/policy.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S06",
+      "domain": "Address and name services",
+      "feature": "DHCPv6 IA_NA / stateless options",
+      "supplied_package_paths": [
+        "/bndl/dhcp/nova/bin/dhcp",
+        "/bndl/ipv6/nova/bin/ippool6"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Typed stateful/stateless LAN service, leases and DNS options, constructor-based /64 ownership. New independent DHCPv6 process and retained server switch are written and awaiting qualification.",
+      "limits_and_missing_controls": "Stateful suffix range is generated as ::100\u2013::ffff; no custom IPv6 pool/DUID reservation model. This is address assignment, not a DHCPv6 PD server.",
+      "historical_native_scope": "Historical real IA_NA exchange and RA flags passed; independent family/RA/socket cases are newly prepared, unexecuted.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/policy.rs",
+        "src/services.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S07",
+      "domain": "Address and name services",
+      "feature": "IPv6 router advertisements / SLAAC",
+      "supplied_package_paths": [
+        "/bndl/ipv6/nova/bin/radvd"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "SLAAC, stateless and stateful modes; lease/RA interval/router lifetime/DNS controls with assigned or delegated /64 ownership. New independent RA switch retains interface rows.",
+      "limits_and_missing_controls": "No arbitrary ND prefix-list/preference/reachable/retransmit options. RA-only must not imply a DHCPv6 UDP547 listener; the added native test checks that explicitly.",
+      "historical_native_scope": "Historical actual autonomous prefixes and M/O flags passed; new independently disabled/RA-only controls remain pending.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/policy.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S08",
+      "domain": "Address and name services",
+      "feature": "DHCPv6 prefix-delegation client",
+      "supplied_package_paths": [
+        "/bndl/dhcp/nova/bin/dhcpclient",
+        "/bndl/ipv6/nova/bin/ippool6"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "dhcpcd acquires IA_PD (with IA_NA), persists identity/lease, and assigns selected subnet IDs to downstream /64s. Up to4 uplinks and 16 downstream rows per uplink.",
+      "limits_and_missing_controls": "Downstream prefix length is fixed to64. No general standalone upstream IPv6 client configuration without the PD model, arbitrary prefix hints or multiple prefix-policy controls.",
+      "historical_native_scope": "Historical real Kea IA_PD, downstream RA, saved lease and restart reacquisition passed. New split RA helper still needs its matching run.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S09",
+      "domain": "Address and name services",
+      "feature": "DHCPv6 prefix-delegation server",
+      "supplied_package_paths": [
+        "/bndl/dhcp/nova/bin/dhcp",
+        "/bndl/ipv6/nova/bin/ippool6"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Only PD client acquisition and downstream RA are implemented.",
+      "limits_and_missing_controls": "No server prefix pools/delegated lengths, DUID/IAID binding or downstream router IA_PD lease lifecycle. Diagnostic Kea is a peer, never a product PD-server implementation.",
+      "historical_native_scope": "No product PD-server qualification.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/policy.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "S10",
+      "domain": "Address and name services",
+      "feature": "DHCPv6 relay",
+      "supplied_package_paths": [
+        "/bndl/dhcp/nova/bin/dhcp",
+        "/bndl/ipv6"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Typed IPv6 relay rows compile to the independent IPv6 process with family-scoped firewall permissions.",
+      "limits_and_missing_controls": "No relay option customization; original native relay DORA gate is IPv4. IPv6 relay interoperability needs a separate peer exchange.",
+      "historical_native_scope": "Typed validation/compiler path exists; no full relay6 peer claim from the historical suite.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/policy.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "T01",
+      "domain": "Time",
+      "feature": "NTP client, NTS authentication and scoped NTP server",
+      "supplied_package_paths": [
+        "/nova/bin/ntp"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "chrony enable flag, up to 8 sources, NTS-required default, per-source system/private public trust selection, scoped served networks and initial clock-step threshold. Tracking CSV is observed.",
+      "limits_and_missing_controls": "The server side is scoped NTP, not an NTS-KE server. No arbitrary chrony directives, GPS/PPS reference clocks or per-source port control.",
+      "historical_native_scope": "Historical native NTS authentication, actual time-source selection and trusted peer interaction passed.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "T02",
+      "domain": "Time",
+      "feature": "PTP / GPS / hardware timestamping",
+      "supplied_package_paths": [
+        "/nova/bin/ptp",
+        "/nova/bin/ntp"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "NTP/NTS is managed; no PTP daemon or reference-clock schema.",
+      "limits_and_missing_controls": "No PTP boundary/transparent clock, GPS/PPS setup or NIC hardware-timestamp policy. Device support in the vendor catalog is hardware-specific.",
+      "historical_native_scope": "No PTP/GPS qualification.",
+      "source_paths": [
+        "src/advanced.rs",
+        "appliance/buildroot/configs/aegis_x86_64_defconfig"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "H01",
+      "domain": "High availability",
+      "feature": "VRRP address election",
+      "supplied_package_paths": [
+        "/nova/bin/vrrp"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "keepalived fixed VRRPv3 unicast, selected interface/local/peer, VRID, priority and VIPs; BACKUP startup, nopreempt and one-second advert interval; fixed protected hooks.",
+      "limits_and_missing_controls": "No VRRPv2/multicast selection, per-instance lists, arbitrary tracking scripts, configurable preemption/advert timer or quorum/fencing. IPv4/IPv6 election addresses validate, but historical peer gate is IPv4.",
+      "historical_native_scope": "Historical actual backup/master transition and VIP promotion passed with script-security enabled.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "H02",
+      "domain": "High availability",
+      "feature": "Connection-state replication / promotion commit",
+      "supplied_package_paths": [
+        "/nova/bin/vrrp"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "conntrackd FTFW with explicit IPv4 sync interface/source/peer, UDP3780, owned lifecycle, external cache and identity-checked fixed promotion commit. conntrackd starts before keepalived.",
+      "limits_and_missing_controls": "Sync transport is IPv4. No authenticated/encrypted FTFW by itself, application state, proxy-cache/session replication, configuration replication, quorum or partition fencing. A replicated kernel entry does not prove lossless established-flow continuity.",
+      "historical_native_scope": "Historical peer cache replication and automatic promotion hook installing the selected conntrack entry passed; split-brain and continuous application traffic remain unqualified.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "H03",
+      "domain": "High availability",
+      "feature": "HA synchronization over managed WireGuard",
+      "supplied_package_paths": [
+        "/nova/bin/vrrp",
+        "/lib/modules/5.6.3-64/kernel/drivers/net/wireguard/wireguard.ko"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "new_fix_pending_qualification",
+      "implementation_and_control": "Audit exposed a guide/validation mismatch. The narrow correction permits an enabled managed WireGuard sync interface only when its local IPv4 is assigned and a peer allowed-prefix covers sync_peer. Other physical-only validations remain unchanged.",
+      "limits_and_missing_controls": "All WG topology is identity-read back before daemons; conntrackd readiness precedes VRRP. No handshake-gated promotion or WG+FTFW peer qualification is yet established. Other virtual tunnel interfaces are not silently admitted.",
+      "historical_native_scope": "Four new source cases are prepared, not executed. Historical WG and HA tests were separate.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/advanced_ha_wg.rs",
+        "docs/validation/m06-ha-wireguard-control/PROPOSAL.json"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O01",
+      "domain": "Operations and access",
+      "feature": "Managed SSH and SFTP",
+      "supplied_package_paths": [
+        "/bndl/security/nova/bin/ssh",
+        "/bndl/security/nova/bin/sshd"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "OpenSSH admin-only port22 bound to management addresses/source networks; supported public keys, optional rotated password, session/auth limits, internal SFTP and PTY. Private host identity is protected and included only in encrypted backups; cgroup ownership withdraws detached descendants.",
+      "limits_and_missing_controls": "One administrator role; no SSH user CA, RADIUS/PAM/2FA, port/tunnel/agent/X11 forwarding or arbitrary daemon options. The admin account has UID0; a distinct root login name is denied.",
+      "historical_native_scope": "Historical native key/password/SFTP/PTY, forwarding refusal, disable/recovery and encrypted host-identity restore passed. Installed-disk/WAN qualification is a separate flow.",
+      "source_paths": [
+        "src/ssh.rs",
+        "src/ssh_scope.rs",
+        "tests/native_ssh.rs",
+        "web/security-ui.js"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O02",
+      "domain": "Operations and access",
+      "feature": "HTTPS/API and administration",
+      "supplied_package_paths": [
+        "/nova/bin/www",
+        "/nova/bin/login",
+        "/nova/bin/user"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Authenticated HTTPS UI and protected controller operations, management interface/CIDR constraints, revision checks, staged confirm/rollback and audit. Aegis API and config schemas are independent.",
+      "limits_and_missing_controls": "No WinBox/WebFig compatibility, multiple-role RBAC/MFA, vendor terminal scripting or MAC-level login. Advanced services mostly use complete typed JSON editors with examples, not a fully guided per-field workflow.",
+      "historical_native_scope": "Historical DOM/control/native management guards passed; newly added credential/service pages require the new complete UI/source gate.",
+      "source_paths": [
+        "src/server.rs",
+        "src/control.rs",
+        "src/runtime.rs",
+        "web/app.js",
+        "web/security-ui.js"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O03",
+      "domain": "Operations and access",
+      "feature": "Reliable TLS audit export",
+      "supplied_package_paths": [
+        "/nova/bin/log",
+        "/nova/bin/logmaker"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "syslog-ng forwards the controller audit.jsonl to a verified TLS hostname with system/selected public CAs, stable persistent positions and a 64MiB reliable queue.",
+      "limits_and_missing_controls": "Not a generic syslog receiver or all-engine-log exporter. No plaintext UDP option, message-based exactly-once acknowledgement or application-state replication.",
+      "historical_native_scope": "Historical strict TLS delivery, disconnected queue retention across generation change and later drain/source-position checks passed.",
+      "source_paths": [
+        "src/advanced.rs",
+        "tests/native_advanced_services.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O04",
+      "domain": "Operations and access",
+      "feature": "SNMP and traffic-flow export",
+      "supplied_package_paths": [
+        "/nova/bin/snmp",
+        "/nova/bin/trafflow",
+        "/nova/bin/graphing"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Local interface/connection/Suricata counters and UI charts exist.",
+      "limits_and_missing_controls": "No SNMP agent/traps/MIB access policy or NetFlow/IPFIX exporter. Local EVE flows and charts do not constitute these wire protocols.",
+      "historical_native_scope": "No SNMP/flow-export peer gate.",
+      "source_paths": [
+        "src/telemetry.rs",
+        "src/server.rs",
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O05",
+      "domain": "Operations and access",
+      "feature": "RADIUS, 802.1X and captive portal",
+      "supplied_package_paths": [
+        "/nova/bin/radius",
+        "/nova/bin/dot1x",
+        "/bndl/hotspot/nova/bin/hotspot"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Local administrator authentication and managed SSH are present.",
+      "limits_and_missing_controls": "No subscriber AAA/accounting, HotSpot portal, 802.1X authenticator/supplicant or RADIUS policy. Generic firewall authentication boundaries do not provide those services.",
+      "historical_native_scope": "No AAA or captive-portal native qualification.",
+      "source_paths": [
+        "src/server.rs",
+        "src/ssh.rs",
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O06",
+      "domain": "Operations and access",
+      "feature": "Dynamic DNS and vendor cloud services",
+      "supplied_package_paths": [
+        "/bndl/advanced-tools/nova/bin/ddns",
+        "/nova/bin/cloud"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Static DNS records and upstream resolution are managed.",
+      "limits_and_missing_controls": "No external DDNS update provider, vendor cloud tunnel or cloud-management enrollment. The current vendor architecture table itself has exclusions; package presence is insufficient.",
+      "historical_native_scope": "No DDNS/cloud integration gate.",
+      "source_paths": [
+        "src/policy.rs",
+        "src/advanced.rs",
+        "src/server.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O07",
+      "domain": "Operations and access",
+      "feature": "UPnP / NAT-PMP",
+      "supplied_package_paths": [
+        "/nova/bin/upnp",
+        "/nova/bin/natpmp"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Explicit typed NAT rules can be configured.",
+      "limits_and_missing_controls": "No client-controlled port-mapping discovery/service or NAT-PMP/UPnP daemon. NAT alone is not those protocols.",
+      "historical_native_scope": "No UPnP/NAT-PMP gate.",
+      "source_paths": [
+        "src/policy.rs",
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O08",
+      "domain": "Operations and access",
+      "feature": "FTP / TFTP / SMB / general file services",
+      "supplied_package_paths": [
+        "/nova/bin/ftpd",
+        "/nova/bin/tftpd",
+        "/nova/bin/fileman"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "Managed SSH includes internal SFTP; encrypted backup/update transfers use protected application APIs.",
+      "limits_and_missing_controls": "No FTP/TFTP/SMB server UI/lifecycle or general network filesystem appliance. SFTP is a different service.",
+      "historical_native_scope": "SFTP was tested in the managed SSH case; no FTP/TFTP/SMB qualification.",
+      "source_paths": [
+        "src/ssh.rs",
+        "src/server.rs",
+        "src/advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O09",
+      "domain": "Operations and access",
+      "feature": "SOCKS / generic proxy variants",
+      "supplied_package_paths": [
+        "/nova/bin/socks",
+        "/nova/bin/socksify",
+        "/nova/bin/wproxy",
+        "/nova/bin/rproxy"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "partly_implemented_different_scope",
+      "implementation_and_control": "Aegis uses an explicit managed Squid HTTP/CONNECT proxy with TLS inspection, ICAP/ClamAV and optional cache/Redis metadata; its detailed security scope is owned by the UTM audit.",
+      "limits_and_missing_controls": "No SOCKS service or general reverse-proxy/parent-proxy control. Explicit managed TLS inspection is not universal transparent traffic decryption.",
+      "historical_native_scope": "Historical full UTM/TLS native evidence is separate from vendor proxy feature parity and from current reload changes.",
+      "source_paths": [
+        "src/utm.rs",
+        "src/content_scan.rs",
+        "docs/UTM-PROXY.md"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O10",
+      "domain": "Operations and access",
+      "feature": "Interactive network diagnostics",
+      "supplied_package_paths": [
+        "/nova/bin/ping",
+        "/nova/bin/traceroute",
+        "/nova/bin/sniffer",
+        "/nova/bin/btest",
+        "/nova/bin/trafficgen",
+        "/bndl/advanced-tools/nova/bin/scanner",
+        "/bndl/advanced-tools/nova/bin/fping",
+        "/bndl/advanced-tools/nova/bin/macscan",
+        "/bndl/advanced-tools/nova/bin/pspeed"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "no_managed_control",
+      "implementation_and_control": "Bounded native observations, service logs, routes/neighbours and dedicated isolated qualification tools exist; a root administrator can use packaged shell tools where present.",
+      "limits_and_missing_controls": "No general UI/API ping/traceroute/capture/torch/bandwidth-test/traffic-generator/scanner workflow. Diagnostic test executables are not shipped product features. No vendor MAC-probe compatibility.",
+      "historical_native_scope": "The isolated probes establish their specific tests only, not a supported arbitrary diagnostics service.",
+      "source_paths": [
+        "src/server.rs",
+        "src/control.rs",
+        "src/routing.rs",
+        "src/telemetry.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O11",
+      "domain": "Operations and access",
+      "feature": "Schedulers, notifications and active monitoring",
+      "supplied_package_paths": [
+        "/bndl/advanced-tools/nova/bin/netwatch",
+        "/bndl/advanced-tools/nova/bin/wakeonlan",
+        "/nova/bin/watchdog",
+        "/nova/bin/email",
+        "/nova/bin/profiler"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "partly_implemented_different_scope",
+      "implementation_and_control": "Aegis has fixed service supervision, bounded health checks, rollback timers and source-specific update operations.",
+      "limits_and_missing_controls": "No general user script scheduler/netwatch action language, email/SMS delivery, Wake-on-LAN API or full profiler. Fixed safety/lifecycle code does not imply arbitrary automation support.",
+      "historical_native_scope": "Historical lifecycle/rollback observations are scoped; current supervisor reload correction is still awaiting new native qualification.",
+      "source_paths": [
+        "src/runtime.rs",
+        "src/maintenance.rs",
+        "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O12",
+      "domain": "Operations and access",
+      "feature": "UPS, serial and embedded-device peripherals",
+      "supplied_package_paths": [
+        "/bndl/ups/nova/bin/ups",
+        "/bndl/ups/nova/bin/ups-waker",
+        "/nova/bin/sermgr",
+        "/nova/bin/sertcp",
+        "/nova/bin/portman",
+        "/nova/bin/led",
+        "/nova/bin/lcdstat"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_implemented",
+      "implementation_and_control": "The x86 appliance has local console/bootstrap and storage/update support.",
+      "limits_and_missing_controls": "No managed UPS protocol, serial-over-IP, modem dialer, display/LED or board-specific peripheral controls.",
+      "historical_native_scope": "No corresponding hardware/peripheral qualification.",
+      "source_paths": [
+        "src/advanced.rs",
+        "src/maintenance.rs",
+        "appliance/buildroot/configs/aegis_x86_64_defconfig"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "O13",
+      "domain": "Operations and access",
+      "feature": "Vendor internal programs and opaque package roles",
+      "supplied_package_paths": [
+        "/nova/bin/agent",
+        "/nova/bin/crossfig",
+        "/nova/bin/detnet",
+        "/nova/bin/figman",
+        "/nova/bin/loader",
+        "/nova/bin/moduler",
+        "/nova/bin/parser",
+        "/nova/bin/panicsl",
+        "/nova/bin/sstore",
+        "/nova/bin/sys2",
+        "/nova/bin/undo"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "not_a_compatibility_target",
+      "implementation_and_control": "Aegis has independent typed configuration, process ownership, authenticated backups and updates.",
+      "limits_and_missing_controls": "These names are catalogued as paths only. Their proprietary behavior, privilege boundaries, licensing, internal ABI and dependencies were not reverse-engineered or executed. No one-to-one compatibility claim.",
+      "historical_native_scope": "No vendor-code execution or import; static metadata only.",
+      "source_paths": [
+        "scripts/inspect-npk.py",
+        "docs/ROUTEROS-ASSESSMENT.md"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "Q01",
+      "domain": "Kernel policy",
+      "feature": "HTB/FQ-CoDel QoS and packet tags",
+      "supplied_package_paths": [
+        "/nova/bin/net"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Typed ingress IFB/egress HTB classes with FQ-CoDel, classifiers, reserved mark bits, masked connection-mark save/restore, DSCP/ECN, VLAN PCP maps and bounded NIC TX queue choice; exact owned tree reconciliation.",
+      "limits_and_missing_controls": "No PCQ, arbitrary scheduler algorithms, every vendor burst/equalization knob or hardware queue guarantee. Queue bounds come from observed device capability; throughput/latency scale is unqualified.",
+      "historical_native_scope": "Historical native v4/v6 queue/class bytes, DSCP/ECN, mark preservation, PCP, TX queues and foreign-tree refusal passed.",
+      "source_paths": [
+        "src/qos.rs",
+        "tests/native_geo_qos_advanced.rs"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    },
+    {
+      "id": "Q02",
+      "domain": "Kernel policy",
+      "feature": "Country-based IPv4/IPv6 filtering",
+      "supplied_package_paths": [
+        "/nova/bin/net"
+      ],
+      "package_interpretation": "Static path presence only; neither enabled runtime behavior nor compatibility was established.",
+      "aegis_status": "implemented_bounded",
+      "implementation_and_control": "Independent imported family datasets, shared country selections, scoped input/forward/output address direction, unknown-address policy, interval sets, recovery receipts and protected management exceptions.",
+      "limits_and_missing_controls": "This is an Aegis feature, not a package-equivalence inference. No geographic certainty or identity attribution is implied by an IP range. Supplied CSV stays an external import/diagnostic input, never embedded in the product.",
+      "historical_native_scope": "Historical dual-family packet counters, management boundary, and supplied284067-row/245-country native capacity case passed.",
+      "source_paths": [
+        "src/geo.rs",
+        "tests/native_geo_qos_advanced.rs",
+        "tests/native_geo_management.rs",
+        "appliance/validation/geo-full-database-native-selftest.sh"
+      ],
+      "new_source_native_qualification": "Pending; historical image10 evidence is not inherited by current service/credential/reload changes."
+    }
+  ],
+  "row_count": 57,
+  "status_counts": {
+    "implemented_bounded": 29,
+    "not_implemented": 23,
+    "new_fix_pending_qualification": 1,
+    "partly_implemented_different_scope": 2,
+    "no_managed_control": 1,
+    "not_a_compatibility_target": 1
+  },
+  "optional_service_defaults_and_state": [
+    {
+      "service": "HTTPS/controller",
+      "default_configuration": "Appliance startup service",
+      "activation_control": "Management listener/source policy; independent process health",
+      "qualification_limit": "Installed firmware alone does not mean any selected management path is reachable"
+    },
+    {
+      "service": "LAN DNS",
+      "default_configuration": "Policy::example enabled; live interface policy may alter listeners",
+      "activation_control": "dns.enabled",
+      "qualification_limit": "Core DNS/DHCPv4 process"
+    },
+    {
+      "service": "Router DNS",
+      "default_configuration": "client_enabled omission inherits dns.enabled",
+      "activation_control": "dns.client_enabled",
+      "qualification_limit": "Dedicated loopback resolver only when needed"
+    },
+    {
+      "service": "DHCPv4 server",
+      "default_configuration": "Example has a LAN pool; hardware bootstrap uses DHCP/fallback and suppression",
+      "activation_control": "dhcpv4_enabled plus configured pools/interface effective state",
+      "qualification_limit": "New retained switch pending qualification"
+    },
+    {
+      "service": "DHCPv6 server",
+      "default_configuration": "New factory AdvancedConfig explicit false",
+      "activation_control": "advanced.dhcpv6_enabled plus enabled IPv6 rows",
+      "qualification_limit": "Legacy omitted switch infers old intent; separate IPv6 process"
+    },
+    {
+      "service": "Router advertisements",
+      "default_configuration": "New factory AdvancedConfig explicit false",
+      "activation_control": "advanced.router_advertisements_enabled plus enabled IPv6 rows",
+      "qualification_limit": "Independent of DHCPv6 address service"
+    },
+    {
+      "service": "Relay / PD client",
+      "default_configuration": "Empty default lists",
+      "activation_control": "Per-row enabled and configuration",
+      "qualification_limit": "PD client is not a PD server"
+    },
+    {
+      "service": "Suricata",
+      "default_configuration": "ips.enabled false",
+      "activation_control": "ips.enabled plus selected interfaces/rules; enforce/drop behavior also depends on mode/rules",
+      "qualification_limit": "A packaged engine is not a running sensor"
+    },
+    {
+      "service": "Squid / ICAP / ClamAV",
+      "default_configuration": "utm.enabled false; antivirus.enabled true inside that disabled parent",
+      "activation_control": "Parent UTM and AV switches, CA/signatures/readiness",
+      "qualification_limit": "Nested default true does not start a service by itself"
+    },
+    {
+      "service": "Automatic AV updates",
+      "default_configuration": "automatic_updates false;12 checks/day retained",
+      "activation_control": "utm.enabled && antivirus.enabled && automatic_updates",
+      "qualification_limit": "Manual signed update operation remains separate"
+    },
+    {
+      "service": "HTTP cache / Redis",
+      "default_configuration": "Both disabled by default",
+      "activation_control": "Own flags inside enabled UTM",
+      "qualification_limit": "HTTP cache effective only when mandatory AV is disabled; Redis is disposable metadata"
+    },
+    {
+      "service": "Geo / QoS",
+      "default_configuration": "Both disabled defaults",
+      "activation_control": "Own typed flags and configuration",
+      "qualification_limit": "Kernel policy features, not daemons"
+    },
+    {
+      "service": "NTS / BGP / OSPF / HA / audit",
+      "default_configuration": "Disabled or empty Advanced defaults",
+      "activation_control": "Per-section or row enable",
+      "qualification_limit": "Process-running observations do not certify peer health"
+    },
+    {
+      "service": "WireGuard / tunnels / VRF",
+      "default_configuration": "Empty default lists",
+      "activation_control": "Per-row enabled",
+      "qualification_limit": "Owned kernel links, not service-process count"
+    },
+    {
+      "service": "SSH",
+      "default_configuration": "management.ssh_enabled false",
+      "activation_control": "Explicit authentication configuration and enable",
+      "qualification_limit": "Private host identity and permitted listeners must validate"
+    },
+    {
+      "service": "Adaptive learning / AI enforcement",
+      "default_configuration": "Adaptive memory enabled, AI mode observe",
+      "activation_control": "Observe/propose/defend and evidence/protection/budget rules",
+      "qualification_limit": "Enabled memory does not authorize autonomous enforcement in observe mode"
+    }
+  ],
+  "important_current_changes": [
+    "Independent DHCPv4/DHCPv6/RA retained switches, separate IPv6 daemon/config/leases/status/firewall are written by OS owner; new source/native gates pending.",
+    "HA WireGuard sync validation mismatch is corrected narrowly; new source tests exist, no combined WireGuard/HA native proof yet.",
+    "Automatic AV updating now requires its own default-off opt-in; coexistence fixture explicitly opts in without weakening old assertions.",
+    "Persistent provider credential controls and acknowledged Squid reload changes are outside this protocol comparison and still require their new full source/native gates."
+  ]
+}

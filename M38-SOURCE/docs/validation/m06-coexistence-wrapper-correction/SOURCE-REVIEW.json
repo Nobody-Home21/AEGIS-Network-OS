@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Authenticated source/config and exact binary option-table review only; no mount, unshare, chroot, guest or product mutation executed",
+  "package": "busybox",
+  "source_version": "1:1.37.0-6",
+  "binary_version": "1:1.37.0-6+b9",
+  "source_url": "https://sources.debian.org/src/busybox/1%3A1.37.0-6/util-linux/mount.c",
+  "source_archives": [
+    {
+      "path": "/tmp/aegis-busybox-mount-review/busybox_1.37.0-6.dsc",
+      "bytes": 2279,
+      "sha256": "3ba2c096eef0c391f744f093edbe0df7b21ab118652487cc076818e92cb57e8e"
+    },
+    {
+      "path": "/tmp/aegis-busybox-mount-review/busybox_1.37.0.orig.tar.bz2",
+      "bytes": 2565764,
+      "sha256": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4"
+    },
+    {
+      "path": "/tmp/aegis-busybox-mount-review/busybox_1.37.0-6.debian.tar.xz",
+      "bytes": 65032,
+      "sha256": "10b2cd64b41c26ae134e1cd6135b68575bbe79356c20985f35e32f32a1746c34"
+    }
+  ],
+  "source_record": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/busybox-source-record.txt",
+    "bytes": 1439,
+    "sha256": "e6a30e405b37ca9ad66f9afcccdbb2743fc3798a4fbf6072d57ccb1fbfe04337"
+  },
+  "inrelease": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-repository/trixie-InRelease",
+    "bytes": 140420,
+    "sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870"
+  },
+  "source_index": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/squid-source-repository/Sources.xz",
+    "bytes": 10538456,
+    "sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c"
+  },
+  "keyring": {
+    "path": "/usr/share/keyrings/debian-archive-keyring.gpg",
+    "bytes": 55918,
+    "sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017"
+  },
+  "signature_verified": true,
+  "signature_stdout": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/signature.stdout",
+    "bytes": 123,
+    "sha256": "9fb1e564bc75479f3a55496684b8d72b3c91d182d32a8bba3324354de4ae04c0"
+  },
+  "signature_stderr": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/signature.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "applied_mount_patches": [
+    {
+      "name": "stop-checking-ancient-kernel-version.patch",
+      "source_patch_sha256": "36519f2621218bfd4b231df466aff7fdca158de3572cdaa031f83949f30ac7e5",
+      "selected_patch_sha256": "48190778c0497ec6bc5de675a7474ff78559798c8d21240670c8bb49a063fbf8",
+      "stdout": "patching file util-linux/mount.c\n",
+      "stderr": ""
+    },
+    {
+      "name": "platform-linux.diff",
+      "source_patch_sha256": "d4901a926efbe1669a52750e79b9a52691958386eeded57d56835e399b72fea4",
+      "selected_patch_sha256": "7a2ac2f9a890deb551b52f049bd53a0d07674e25ade24b0f94722c10a8208988",
+      "stdout": "patching file util-linux/mount.c\n",
+      "stderr": ""
+    }
+  ],
+  "patched_mount_source": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/mount.c",
+    "bytes": 69101,
+    "sha256": "cda9e18349091e880ab6704d522dbae53c493f33e5e0f33a8387e01b33dd2f40"
+  },
+  "config_static": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/debian/config/pkg/static",
+    "bytes": 31963,
+    "sha256": "92c3d7cb5f476f0664da5ecc300e6a179eaa3679099739f2ed4499abe8e81e3b"
+  },
+  "config_linux": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/debian/config/os/linux",
+    "bytes": 24,
+    "sha256": "2bdb1f13d27346a2141b62d2c073a9f2315f4e4c4102e7dab7cebf12ba0cf5e9"
+  },
+  "rules": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/debian/rules",
+    "bytes": 6579,
+    "sha256": "78ad0234ff1b5db1e2114ff4f1090fcd017c958006271e8fddd48066476f9e6a"
+  },
+  "exact_shipped_binary": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/busybox",
+    "bytes": 2024544,
+    "sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd"
+  },
+  "original_wrapper": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/coexistence-before.sh",
+    "bytes": 4487,
+    "sha256": "90a65cf847dff0ea9effe532a038c1e24d1a2d4705eee6f45015f5686dda16a0"
+  },
+  "findings": {
+    "bare_rprivate_option_recognized": false,
+    "actual_recursive_private_option": "make-rprivate",
+    "recognized_flags": [
+      "MS_SILENT",
+      "MS_PRIVATE",
+      "MS_RECURSIVE"
+    ],
+    "recognized_flags_hex": "0x4c000",
+    "one_operand_recognized_propagation_bypasses_fstab": true,
+    "two_operand_remount_bypasses_mtab": true,
+    "one_operand_remount_uses_mtab_not_fstab": true,
+    "source_debian_mount_nfs_patch_irrelevant_to_disabled_feature": true,
+    "recommended_propagation_argv": [
+      "mount",
+      "-o",
+      "make-rprivate",
+      "/"
+    ],
+    "recommended_remount_argv": [
+      "mount",
+      "-o",
+      "remount,bind,ro,nodev,nosuid",
+      "$fixture",
+      "$media"
+    ],
+    "kernel_syscall_or_guest_result_claimed": false
+  },
+  "host_mounts_executed": false,
+  "production_files_changed": false
+}

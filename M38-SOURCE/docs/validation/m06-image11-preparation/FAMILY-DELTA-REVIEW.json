@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "scope": "Unexecuted image11 wrapper narrowed to exactly controller and family-service launcher replacements",
+  "result": "PASS",
+  "image_builder_executed": false,
+  "native_execution": false,
+  "source_gate_required": "Complete final matching release-profile source result; all enumerated inputs unchanged",
+  "before_sha256": "46cca6b5d8597d269a8153f9691053f0259da2234df403cfba6baa7c6bcc7c13",
+  "after_sha256": "3fc60e091ccd615418237c378d99337a6fd6806a1fe7b978134b794cec637807",
+  "changed_functions": [
+    "compare_roots",
+    "main"
+  ],
+  "builder_argv_ast_unchanged": true,
+  "expected_changed_paths": [
+    "etc/init.d/S40aegis",
+    "usr/bin/aegis"
+  ],
+  "launcher_hash_source": "Exact S40aegis row of the final complete frozen manifest",
+  "controls": [
+    {
+      "name": "exact_two_replacements",
+      "result": "PASS",
+      "accepted_exact_delta": true
+    },
+    {
+      "name": "old_launcher_refused",
+      "result": "PASS",
+      "refused": true
+    },
+    {
+      "name": "extra_packaged_file_refused",
+      "result": "PASS",
+      "accepted_exact_delta": false
+    },
+    {
+      "name": "removed_program_refused",
+      "result": "PASS",
+      "accepted_exact_delta": false
+    },
+    {
+      "name": "bridge_change_refused",
+      "result": "PASS",
+      "refused": true
+    },
+    {
+      "name": "foreign_launcher_authority_refused",
+      "result": "PASS",
+      "refused": true
+    },
+    {
+      "name": "writable_launcher_refused",
+      "result": "PASS",
+      "refused": true
+    },
+    {
+      "name": "writable_launcher_ancestor_refused",
+      "result": "PASS",
+      "refused": true
+    },
+    {
+      "name": "wrong_controller_refused",
+      "result": "PASS",
+      "refused": true
+    },
+    {
+      "name": "additional_program_change_refused",
+      "result": "PASS",
+      "accepted_exact_delta": false
+    }
+  ],
+  "old_scope_preserved": "docs/validation/m06-image11-preparation/before-family-delta/assemble-engineering-candidate11.py"
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "kind": "independent-source17-engineering12-closure-review",
+  "result": "PASS",
+  "recorded_at": "2026-11-25T18:41:36.324777+00:00",
+  "reviewer": "/root/proxy_review/qa_recipe",
+  "scope": "Read-only review of the complete final source17 qualification and engineering12 baseline before separately authorized QA12 derivation; this receipt records the checks already completed and does not represent a rerun.",
+  "paths": {
+    "repository": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+    "source_qualification": "/workspace/scratch/b970c68c70bb/qualification17",
+    "engineering_image": "/workspace/scratch/b970c68c70bb/engineering12",
+    "post_source_builds": "/workspace/scratch/b970c68c70bb/runtime/post-source17-builds.json",
+    "public_qa_inputs": "/workspace/scratch/b970c68c70bb/runtime/qa12-public"
+  },
+  "exact_tuple": {
+    "source_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+    "source_results_sha256": "4ded6280a18c83a61adcf9f5bc9f8ae4ed2c0b932279903c63115acde66e52f7",
+    "controller_receipt_sha256": "5b28735bd264b41c1d12fb64adb8cd82e85061c43f73628cf40122bcd49a8140",
+    "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+    "source_archive_sha256": "bf4f6ca46cddbb47671f006078529b7a969de8801c4b5e1b2244810275880876",
+    "image_manifest_sha256": "0efa3a363ea947534d6b6a2cc2821d9cb6d99e6f221216782a9d77eb51afeacf",
+    "post_source_builds_sha256": "2d39efd003b2b03a467c7fc45919f6004209445e67a3a637e49b5475f81a3498"
+  },
+  "reviewed_code": {
+    "preparer": "docs/validation/m06-continuation16/prepare-qa12.py",
+    "preparer_sha256": "29d9c3bd179a6c2a6ceaf0b29271679f9350f2cf967358fcf5b4eba1266991a1",
+    "source_image_guard": "docs/validation/m06-continuation16/run-installer-optical-isolation.py",
+    "source_image_guard_sha256": "9db9466486d5cb2e4aab5610ff4b3d2d4de9f80fdd0b156431217cd7e535cb4f",
+    "source_validator": "appliance/validation/derive-engineering-continuation.py",
+    "source_validator_sha256": "c4f00db0e4f2c389b9a72c17a57791f4f34b802537c0b04e698a7033d3dc7a39"
+  },
+  "source_gate": {
+    "result": "PASS",
+    "test_profile": "release",
+    "frozen_inputs": 345,
+    "complete_targets": 40,
+    "passed": 664,
+    "failed": 0,
+    "ignored": 20,
+    "commands_verified": 125,
+    "command_logs_rehashed": 250,
+    "all_command_exit_codes_zero": true,
+    "all_command_failures_null": true,
+    "all_inputs_unchanged": true,
+    "production_inputs_unchanged": true,
+    "final_changed_paths": [],
+    "source_matrix_complete": true,
+    "source_archive_inventory_and_contents_verified": true,
+    "current_source_target_inventory_independently_enumerated": true,
+    "external_cargo_configuration_bindings_verified": true,
+    "source_controller_and_retained_root_controller_match": true,
+    "native_execution": false,
+    "native_ignored_tests_are_passes": false,
+    "source_delta_allowances": []
+  },
+  "image_gate": {
+    "result": "PASS",
+    "image_artifacts_rehashed": 15,
+    "copied_source_receipts_verified": 3,
+    "packaged_and_retained_root_records": 4733,
+    "assembly_tools_verified": 9,
+    "native_engine_packages_preserved": 176,
+    "native_ssh_packages_preserved": 7,
+    "historical_image10_iso_and_payload_identities_verified": true,
+    "complete_inherited_root_inventory_verified": true,
+    "retained_staging_inventory_verified": true,
+    "allowed_root_changes": [
+      "etc/aegis/release.json",
+      "etc/init.d/S40aegis",
+      "usr/bin/aegis"
+    ],
+    "root_delta_receipt_matches_complete_inventories": true,
+    "bootstrap_only_changed_entry": "etc/aegis/rootfs.sha256",
+    "bootstrap_entry_metadata_and_all_other_entries_unchanged": true,
+    "bootstrap_pin_matches_rootfs": true,
+    "full_archive_and_immutable_build_receipts_match": true,
+    "build_sources_unchanged": true,
+    "disposable_qa_trust_embedded": false,
+    "runtime_qualified": false,
+    "secure_boot_qualified": false,
+    "release": {
+      "schema_version": 1,
+      "product": "aegis-network-os",
+      "architecture": "x86_64",
+      "compatibility": "aegis-x86_64-grub-v1",
+      "version": "0.6.0-engineering12",
+      "sequence": 600,
+      "state_schema": 4
+    },
+    "payloads": {
+      "aegis-validation-x86_64-bios.iso": {
+        "bytes": 114589696,
+        "sha256": "d9b36d9bad145d00bb92fbfd66b89f79303a9fa15802b5c57f9708a49cf61056"
+      },
+      "vmlinuz": {
+        "bytes": 15197184,
+        "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+      },
+      "aegis-validation-initramfs.cpio.gz": {
+        "bytes": 2388535,
+        "sha256": "a5a34c33551d877112eace87db1c2b494c369705eee60ee8e315b5aa35b77590"
+      },
+      "rootfs.squashfs": {
+        "bytes": 76087296,
+        "sha256": "9f85aa07fc5d59f7f3cdf3a5b1ddb39ae2e5796bfe8bd77bcaeff134526e3be5"
+      },
+      "root-staging.cpio.gz": {
+        "bytes": 77137221,
+        "sha256": "9c8ec4c6ccc56aa70ccb41bbfede91260d39c242b14469307956f2167fbbdc1c"
+      }
+    }
+  },
+  "post_source_build_gate": {
+    "result": "PASS",
+    "native_execution": false,
+    "outcomes_verified": 3,
+    "logs_rehashed": 3,
+    "all_exit_codes_zero": true,
+    "source_and_controller_tuple_matches": true,
+    "stages": [
+      "engineering12-derive-check",
+      "engineering12-derive",
+      "native17-prepare"
+    ]
+  },
+  "verification_method": [
+    "Loaded the source validator only after its file hash matched the exact frozen source row, then called verify_source on the explicit source17 tuple.",
+    "Independently checked all recorded command exit statuses and rehashed every stdout/stderr log.",
+    "Rehashed the exact image and post-source receipt identities supplied by the parent, and rehashed every post-source outcome log.",
+    "Loaded prepare-qa12.py only after matching its independently reviewed hash, then called baseline_inputs on the explicit final source/image/public tuple while subprocess.run and subprocess.Popen were patched to raise if called."
+  ],
+  "review_execution_scope": {
+    "actual_private_signing_key_read": false,
+    "private_signing_material_logged_or_copied": false,
+    "native_subprocesses_started": false,
+    "guest_started": false,
+    "image_build_started": false,
+    "source_or_wrapper_files_changed": false,
+    "review_receipt_is_only_new_write": true,
+    "qa_derivative_completion_verified": false,
+    "runtime_qualification_claimed": false,
+    "secure_boot_qualification_claimed": false
+  },
+  "conclusion": "No blocker found for the separately authorized QA12 derivation. Completed QA derivatives and all native BIOS/UEFI lifecycle results require their own subsequent verification."
+}

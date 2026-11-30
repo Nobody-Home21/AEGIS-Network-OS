@@ -1,0 +1,118 @@
+--- a/web/app.js
++++ b/web/app.js
+@@ -276,6 +276,8 @@
+     modal('IPv6 interface service settings',`<form id="dhcpv6-entry-form" data-index="${index??''}"><div class="form-grid">${selectField('interface','Interface',state.snapshot.policy.interfaces.filter(i=>i.zone!=='wan').map(i=>i.name),row.interface)}${selectField('mode','Address configuration',[['slaac','SLAAC only'],['stateless','SLAAC with DHCPv6 options'],['stateful','Stateful DHCPv6 addresses']],row.mode)}${inputField('lease_seconds','Lease duration (seconds)',row.lease_seconds,'type="number" min="120" max="604800" required')}${inputField('ra_interval','RA interval (seconds)',row.ra_interval,'type="number" min="4" max="1800" required')}${inputField('router_lifetime','Router lifetime (seconds; zero withdraws)',row.router_lifetime,'type="number" min="0" max="9000" required')}${checkField('enabled','Enable this configured interface entry',row.enabled!==false)}<label>IPv6 DNS servers, one per line<textarea name="dns_servers" rows="4">${esc((row.dns_servers||[]).join('\n'))}</textarea></label></div><p class="notice">New entries are disabled. The DHCPv6 and router advertisement service switches remain independent. A nonzero router lifetime must be at least the RA interval.</p><div class="form-actions"><button class="primary" type="submit">Save IPv6 settings</button></div></form>`);
+   }
+   async function saveAdvancedServices(config){
++    config.dhcpv6_enabled??=dhcpv6Enabled();
++    config.router_advertisements_enabled??=raEnabled();
+     const result=await api('/advanced','PUT',{expected_revision:state.snapshot.policy.revision,config});
+     await serviceChangeResult(result,'IPv6 address services');
+   }
+--- a/web/security-ui.js
++++ b/web/security-ui.js
+@@ -26,6 +26,11 @@
+     }
+   }
+   async function save(kind,config,revision){
++    if(kind==='advanced'&&config&&typeof config==='object'&&!Array.isArray(config)){
++      const previous=state.snapshot.policy.advanced;
++      config.dhcpv6_enabled??=previous.dhcpv6_enabled??(previous.ipv6||[]).some(row=>row.enabled!==false&&row.mode!=='slaac');
++      config.router_advertisements_enabled??=previous.router_advertisements_enabled??(previous.ipv6||[]).some(row=>row.enabled!==false);
++    }
+     const result=['adaptive','granular_rules'].includes(kind)?await api('/policy','PUT',{expected_revision:revision??state.snapshot.policy.revision,policy:{...structuredClone(state.snapshot.policy),[kind]:config}}):await api('/'+kind,'PUT',{expected_revision:revision??state.snapshot.policy.revision,config});
+     document.getElementById('modal').close();
+     if(kind==='advanced'){await serviceChangeResult(result,'Operational services');return;}
+@@ -104,10 +109,19 @@
+   function observedServiceTable(rows){
+     return rows.length?table(['Service','Configured','Enabled','Observed state','PID / detail'],rows.map(row=>`<tr data-observed-service="${esc(row.id||row.label)}"><td>${esc(row.label||row.id)}</td><td>${esc(row.configured===true?'Yes':row.configured===false?'No':row.configured??'Unknown')}</td><td>${esc(row.enabled===true?'Yes':row.enabled===false?'No':row.enabled??'Unknown')}</td><td>${badge(row.state||'unknown',row.state==='running'?'good':'neutral')}</td><td>${esc(row.pid??'—')}<small>${esc(row.detail||'')}</small></td></tr>`)):empty('No service observations','Refresh to obtain current service state.');
+   }
++  function optionalConfigured(key,value){
++    if(Array.isArray(value))return value.length>0;
++    if(!value)return false;
++    if(key==='time')return (value.servers||[]).length>0;
++    if(key==='routing')return Boolean(value.router_id);
++    if(key==='ha')return Boolean(value.interface&&value.local_address&&value.peer_address&&(value.virtual_addresses||[]).length);
++    if(key==='logging')return Boolean(value.host);
++    return false;
++  }
+   function optionalServiceCard(key,label){
+     const value=state.snapshot.policy.advanced[key],entries=Array.isArray(value)?value:null;
+     const controls=entries?entries.map((entry,index)=>`<div class="fact-row"><span>${esc(entry.name||entry.interface||entry.uplink||`Entry ${index+1}`)} ${badge(entry.enabled!==false?'Enabled entry':'Disabled entry')}</span><button class="compact" data-action="advanced-toggle" data-id="${esc(key)}:${index}">${entry.enabled!==false?'Disable':'Enable'}</button></div>`).join(''):`<button data-action="advanced-toggle" data-id="${esc(key)}">${value?.enabled?'Disable':'Enable'} service</button>`;
+-    return `<section class="panel"><h2>${esc(label)}</h2>${fact('Saved configuration',entries?`${entries.length} entries`:'Retained')}${fact('Enabled configuration',entries?`${entries.filter(entry=>entry.enabled!==false).length} entries`:value?.enabled?'Yes':'No')}${controls}<button data-action="advanced-section" data-id="${esc(key)}">Configure</button>${key==='ipv6'?'<button data-action="navigate" data-page="dhcpv6">Independent DHCPv6 / RA controls</button>':''}</section>`;
++    return `<section class="panel"><h2>${esc(label)}</h2>${fact('Saved configuration',entries?`${entries.length} entries`:optionalConfigured(key,value)?'Retained':'Not configured')}${fact('Enabled configuration',entries?`${entries.filter(entry=>entry.enabled!==false).length} entries`:value?.enabled?'Yes':'No')}${controls}<button data-action="advanced-section" data-id="${esc(key)}">Configure</button>${key==='ipv6'?'<button data-action="navigate" data-page="dhcpv6">Independent DHCPv6 / RA controls</button>':''}</section>`;
+   }
+   function advancedPage(){
+     const config=state.snapshot.policy.advanced,observed=data.advanced;
+@@ -117,7 +131,8 @@
+   function servicesPage(){
+     const policy=state.snapshot.policy,core=state.services||{},live=state.status.live_enforcement,utm=data.utm?.status,advanced=data.advanced,rows=[];
+     const add=(id,label,configured,enabled,observed,detail='')=>rows.push({id,label,configured,enabled,state:!enabled?(observed?.unexpected?'unexpected_running':'disabled'):observed?.state||(live?'unknown':'not_observed'),pid:observed?.pid,detail:observed?.detail||observed?.reason||detail});
+-    add('management','HTTPS management',true,true,{state:'running'},'This authenticated management request completed.');
++    add('management','Management console/API',true,true,{state:'running'},'This authenticated management request completed.');
++    add('management-ssh','SSH management',policy.management.ssh.authorized_keys.length>0||policy.management.ssh.password_authentication,policy.management.ssh_enabled,data.ssh?.service,'Awaiting the SSH-specific owned listener observation.');
+     add('dns','LAN DNS server',core.dns_service?.configured??policy.dns.listen_interfaces.length>0,policy.dns.enabled,core.dns_service,'Awaiting the DNS-specific listener observation.');
+     add('system_dns','Router DNS resolver',true,policy.dns.client_enabled??policy.dns.enabled,core.system_dns);
+     for(const [id,label] of [['dhcpv4','DHCPv4 server'],['dhcpv6','DHCPv6 server'],['router_advertisements','IPv6 router advertisements'],['dhcpv4_relay','DHCPv4 relay'],['dhcpv6_relay','DHCPv6 relay']]){
+@@ -131,10 +146,10 @@
+       if(id==='squid'&&enabled&&live&&utm?.proxy_readiness?.ready!==true)observed.state=utm?.proxy_readiness?.state||'not_ready';
+       add(id,label,true,Boolean(enabled),observed,id==='freshclam'?`${c.antivirus.update_checks_per_day??12} checks/day configured; manual updates remain separate.`:'Exact owned native process observation.');
+     }
+-    for(const row of advanced?.services||[])rows.push({...row,label:row.id,configured:true,enabled:true,detail:'Owned process state; protocol and peer health require their own observations.'});
++    for(const row of advanced?.services||[])if(row.id!=='management-ssh')rows.push({...row,label:row.id,configured:true,enabled:true,detail:'Owned process state; protocol and peer health require their own observations.'});
+     for(const [key,label] of Object.entries(advancedNames)){
+       const config=policy.advanced[key],enabled=Array.isArray(config)?config.some(row=>row.enabled!==false):Boolean(config?.enabled);
+-      if(!enabled)rows.push({id:'optional-'+key,label,configured:Array.isArray(config)?config.length>0:'Retained settings',enabled:false,state:'disabled',detail:'Enable after configuration; saved settings are retained.'});
++      if(!enabled)rows.push({id:'optional-'+key,label,configured:optionalConfigured(key,config),enabled:false,state:'disabled',detail:'Enable after configuration; saved settings are retained.'});
+     }
+     return heading('Service status','Saved configuration, enable switches, and observed runtime state are separate. Optional services remain on demand.',`<button data-action="navigate" data-page="advanced">Configure optional services</button>`)+`<section class="panel">${observedServiceTable(rows)}<p class="notice">Lab mode does not inspect host daemons or listeners. Firewall, country access, and QoS are kernel policy features with their own configuration pages. No process-running badge certifies every protocol or peer.</p></section>`;
+   }
+--- a/tests/core-m05-dom.cjs
++++ b/tests/core-m05-dom.cjs
+@@ -16,6 +16,11 @@
+   async function networkConfirm(){await until(()=>d.querySelector('[data-action="network-confirm"]'),'Network stage');await click('[data-action="network-confirm"]');await until(()=>!d.querySelector('[data-action="network-confirm"]'),'Network confirmation UI');if((await api('/network')).pending)throw new Error('Network confirmation did not reach the controller');}
+   async function policyConfirm(){await until(()=>d.querySelector('[data-action="confirm"]'),'Policy stage');await click('[data-action="confirm"]');await until(async()=>!(await api('/snapshot')).pending_policy&&!d.querySelector('[data-action="confirm"]'),'Policy confirmation');}
+   fill('#password','aegis');submit('#login-form');await until(()=>!one('#app').hidden&&text().includes('System dashboard'),'Login');
++  await nav('services');await until(()=>d.querySelector('[data-observed-service="management-ssh"]'),'Default service inventory');
++  const serviceCells=id=>[...one(`[data-observed-service="${id}"]`).querySelectorAll('td')].map(cell=>cell.textContent.trim());
++  check(serviceCells('management-ssh')[1]==='No'&&serviceCells('management-ssh')[2]==='No'&&serviceCells('management-ssh')[3]==='disabled','Disabled SSH remains visible without inventing configured keys or a running server');
++  check(['time','routing','ha','logging'].every(key=>serviceCells('optional-'+key)[1]==='No'&&serviceCells('optional-'+key)[2]==='No'&&serviceCells('optional-'+key)[3]==='disabled'),'Untouched optional singleton services are unconfigured and disabled');
++  check(serviceCells('management')[0]==='Management console/API','Authenticated lab management does not imply an observed HTTPS transport');
+   await nav('routes');check(text().includes('Kernel routes unavailable'),'Routes page distinguishes lab intent from actual kernel observations');await nav('neighbors');check(text().includes('Neighbor observations unavailable'),'Neighbors page does not invent host observations');
+   const initial=await api('/network'),lan=initial.config.interfaces.find(i=>i.role==='lan');
+   await nav('routes');await click('[data-action="route-add"]');fill('#route-form [name="destination"]','10.20.0.0/16');fill('#route-form [name="interface_id"]',lan.id);fill('#route-form [name="metric"]',150);submit('#route-form');await networkConfirm();
+@@ -55,6 +60,34 @@
+   fill('#dhcpv6-entry-form [name="interface"]',lan.name);fill('#dhcpv6-entry-form [name="mode"]','stateful');fill('#dhcpv6-entry-form [name="lease_seconds"]',3600);fill('#dhcpv6-entry-form [name="dns_servers"]','2001:db8:70::53');submit('#dhcpv6-entry-form');await networkConfirm();
+   let advanced=(await api('/snapshot')).policy.advanced;
+   check(advanced.ipv6.length===1&&!advanced.ipv6[0].enabled&&!advanced.dhcpv6_enabled&&!advanced.router_advertisements_enabled,'Saving an IPv6 configuration does not implicitly enable DHCPv6 or router advertisements');
++  async function seedLegacyDisabledIpv6(interval){
++    const snapshot=await api('/snapshot'),config=structuredClone(snapshot.policy.advanced);
++    delete config.dhcpv6_enabled;delete config.router_advertisements_enabled;config.ipv6[0].enabled=false;config.ipv6[0].ra_interval=interval;
++    const staged=await api('/advanced','PUT',{expected_revision:snapshot.policy.revision,config});
++    await api('/network/confirm','POST',{id:staged.commit_id});
++    await nav('dhcpv6');await click('#refresh');
++    await until(()=>{const toggle=d.querySelector('[data-action="dhcpv6-entry-toggle"][data-id="0"]');return toggle?.textContent==='Enable entry'&&toggle.closest('tr').textContent.includes(`RA interval ${interval} s`);},'Distinct retained legacy IPv6 entry refresh');
++    const saved=(await api('/snapshot')).policy.advanced;
++    if(Object.hasOwn(saved,'dhcpv6_enabled')||Object.hasOwn(saved,'router_advertisements_enabled'))throw new Error('Legacy fixture did not retain omitted service switches');
++  }
++  await seedLegacyDisabledIpv6(201);
++  await click('[data-action="dhcpv6-entry"][data-id="0"]');await until(()=>d.querySelector('#dhcpv6-entry-form'),'Legacy IPv6 edit');
++  tick('#dhcpv6-entry-form [name="enabled"]');submit('#dhcpv6-entry-form');await networkConfirm();
++  let legacySaved=(await api('/snapshot')).policy.advanced;
++  check(legacySaved.ipv6[0].enabled&&legacySaved.dhcpv6_enabled===false&&legacySaved.router_advertisements_enabled===false,'Editing a retained legacy IPv6 entry preserves both independent disabled services');
++  await seedLegacyDisabledIpv6(202);await nav('advanced');
++  await click('[data-action="advanced-section"][data-id="ipv6"]');await until(()=>d.querySelector('#advanced-section-form'),'Legacy IPv6 JSON section');
++  const sectionRows=structuredClone((await api('/snapshot')).policy.advanced.ipv6);sectionRows[0].enabled=true;
++  fill('#advanced-section-form [name="config"]',JSON.stringify(sectionRows));submit('#advanced-section-form');await networkConfirm();
++  legacySaved=(await api('/snapshot')).policy.advanced;
++  check(legacySaved.ipv6[0].enabled&&legacySaved.dhcpv6_enabled===false&&legacySaved.router_advertisements_enabled===false,'IPv6 JSON section edits preserve omitted legacy global service intent');
++  await seedLegacyDisabledIpv6(203);await nav('advanced');
++  await click('[data-action="security-expert"][data-id="advanced"]');await until(()=>d.querySelector('#security-expert'),'Legacy full Advanced JSON editor');
++  const fullLegacy=structuredClone((await api('/snapshot')).policy.advanced);fullLegacy.ipv6[0].enabled=true;
++  fill('#security-expert [name="config"]',JSON.stringify(fullLegacy));submit('#security-expert');await networkConfirm();
++  legacySaved=(await api('/snapshot')).policy.advanced;
++  check(legacySaved.ipv6[0].enabled&&legacySaved.dhcpv6_enabled===false&&legacySaved.router_advertisements_enabled===false,'Full Advanced JSON edits preserve absent legacy service switches');
++  await nav('dhcpv6');await click('[data-action="dhcpv6-entry-toggle"][data-id="0"]');await networkConfirm();
+   await click('[data-action="dhcpv6-entry-toggle"][data-id="0"]');await networkConfirm();
+   check((await api('/snapshot')).policy.advanced.ipv6[0].enabled&&!(await api('/services')).dhcpv6.enabled,'Enabling an IPv6 interface entry preserves the independent server switch');
+   await click('[data-action="dhcpv6-controls"]');await until(()=>d.querySelector('#dhcpv6-services-form'),'IPv6 service controls');tick('#dhcpv6-services-form [name="dhcpv6_enabled"]');tick('#dhcpv6-services-form [name="router_advertisements_enabled"]');submit('#dhcpv6-services-form');await networkConfirm();services=await api('/services');

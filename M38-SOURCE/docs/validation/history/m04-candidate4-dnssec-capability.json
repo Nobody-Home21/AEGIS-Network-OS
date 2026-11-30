@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "topic": "DNSSEC field availability in the shipped 0.4 profiles",
+  "conclusion": "The schema/editor field exists, but DNSSEC is unavailable in both shipped images. Both lack the configured trust-anchor file, and the source image also lacks compiled DNSSEC support.",
+  "product_changed": false,
+  "guest_executed": false,
+  "api_request_executed": false,
+  "dnssec_validation_of_signed_answers_tested": false,
+  "profiles": {
+    "engineering": {
+      "dnsmasq_sha256": "55550c2547fd5d3508519d817a7ef623c2075edc8840aa77567703dffa7dd788",
+      "dnsmasq_bytes": 496824,
+      "embedded_compiled_options": "IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile",
+      "compiled_dnssec_support": true,
+      "iso_sha256": "5f4e9edef89eb74d1a693110df8b2f7e2de2df30054ba6e17244fde0dc9a12c2",
+      "initramfs_sha256": "54cc6d06c568fcbe104627a0c88be45cb935c992151cac013941ef10980ce7b0",
+      "dnsmasq_archive_path": "usr/sbin/dnsmasq",
+      "configured_trust_anchor_path": "/etc/dnsmasq.d/trust-anchors.conf",
+      "configured_trust_anchor_present": false,
+      "any_trust_anchor_or_etc_dnsmasq_config_entry_present": false,
+      "inventory_method": "Read-only streaming inspection of the exact candidate4 gzip/newc archive; no extraction or guest execution.",
+      "build_option_evidence": "Embedded compiled-options string read from the archived ELF; not a source-profile --version execution.",
+      "dnssec_available_in_shipped_image": false
+    },
+    "source": {
+      "dnsmasq_sha256": "32d7dfa31d862464603f4303e7019335936caf904107ed66f296be471fd6ed74",
+      "dnsmasq_bytes": 431208,
+      "embedded_compiled_options": "IPv6 GNU-getopt no-DBus no-UBus no-i18n no-IDN DHCP DHCPv6 no-Lua no-TFTP no-conntrack ipset no-nftset auth no-DNSSEC loop-detect inotify dumpfile",
+      "compiled_dnssec_support": false,
+      "iso_sha256": "7be3820cc22a9d0a646068b536c13d4994e4928f81c3d96dfc93546956ac754f",
+      "initramfs_sha256": "c2e51767c5ebb8a5833fddbc4b86efc9233c5cd406cfc2f75d3684333d466958",
+      "dnsmasq_archive_path": "usr/sbin/dnsmasq",
+      "configured_trust_anchor_path": "/etc/dnsmasq.d/trust-anchors.conf",
+      "configured_trust_anchor_present": false,
+      "any_trust_anchor_or_etc_dnsmasq_config_entry_present": false,
+      "inventory_method": "Read-only streaming inspection of the exact candidate4 gzip/newc archive; no extraction or guest execution.",
+      "build_option_evidence": "Embedded compiled-options string read from the archived ELF; not a source-profile --version execution.",
+      "dnssec_available_in_shipped_image": false
+    }
+  },
+  "direct_engineering_configuration_check": {
+    "operation": "dnsmasq --test only; no service or daemon launch",
+    "binary_sha256": "55550c2547fd5d3508519d817a7ef623c2075edc8840aa77567703dffa7dd788",
+    "binary_matches_exact_image": true,
+    "environment": "Executor with the pinned Debian loader/library path; the configured absolute trust-anchor path is also absent in this environment.",
+    "controller_sha256": "0ea4b9e928ff0bf22f5b64bcc0b3580c497835902df5d0733e4be4b94636d6e1",
+    "policy_fixture_sha256": "7255beef97fb2d03c4526bed5f0694e1b61884527451c0035f8a95f82e3f69aa",
+    "policy_change": {
+      "dns.dnssec": true
+    },
+    "configuration_generated_by": "Frozen controller compile-dnsmasq command; temporary files removed after the check.",
+    "arguments": [
+      "--test",
+      "--conf-file=<temporary generated configuration>"
+    ],
+    "exit": 3,
+    "stderr": "dnsmasq: cannot read /etc/dnsmasq.d/trust-anchors.conf: No such file or directory",
+    "scope": "Direct native configuration rejection, not a guest startup or authenticated API test."
+  },
+  "live_service_control_source_review": {
+    "evidence_kind": "Source inspection, not live API execution",
+    "source_sha256": {
+      "src/policy.rs": "ec682ae3fd1ef572fe21b60c4a04d57567e38db8523c786c0b3943c2a6ce658a",
+      "src/runtime.rs": "ce463d64294db39b3e5ce046a5377bc7a398740eda3c081cd1a198cb0e001fb7",
+      "src/services.rs": "8b640d49a572e59f4c536fcfb26d4c7833cc32e112bf5b86112144ba59fe1864",
+      "src/server.rs": "cbfa0f07fb9871ec9b6920175389b3d1515cdcaafd64527f33a301242b164288"
+    },
+    "order": [
+      "Validate typed candidate",
+      "Compile candidate dnsmasq configuration",
+      "When live, run installed dnsmasq --test with an eight-second bound",
+      "Only after successful native validation call stage_service_policy"
+    ],
+    "failure_mapping": "Native nonzero exit becomes dnsmasq rejected configuration: <native error>; server ApiError maps it to HTTP422.",
+    "unusable_candidate_staged": false,
+    "service_restart_requested_on_rejection": false,
+    "lab_difference": "Lab mode omits installed native validation; schema acceptance does not prove image capability."
+  },
+  "source_execution": "Not attempted; exact archive anchor absence and embedded no-DNSSEC option establish the shipped limitation.",
+  "out_of_scope": [
+    "DNSSEC chain validation",
+    "Trust-anchor provisioning or rotation",
+    "A DNSSEC-capable replacement source image",
+    "Authenticated guest/API rejection execution"
+  ]
+}

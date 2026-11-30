@@ -1,0 +1,264 @@
+{
+  "checks": [
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "sha256": "c29a2a6f0907453490a006954a0353787ca1ac99214f9e0a6d2e7b587c6e4071",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S41aegis-console",
+      "sha256": "83dad2ea143228f89736f47962a93a111163d45fcbf0d013388c71fa48a71c24",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S42aegis-network-monitor",
+      "sha256": "8a2997df93528a3298fecc7982ccc3f22e3f845196f8563b6ada3b2c3fd7697d",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-boot-slot",
+      "sha256": "1f5a41adb3366ae24bdcfd74208a14930f048cbe4ba3d62ecabe8e6178fd96f3",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-credentials",
+      "sha256": "048cd3a770d6a1d97ace40b72611202e3dc86758e8e8103354169f5afa24d0eb",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-info",
+      "sha256": "79aea48a3e715004883401cfa99803be92e4da182b83ecbde5474c46b865b45d",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-kernel-hardening",
+      "sha256": "461b98eb0b86f513ee5e1b74c2cc23cdd44c12a83daf2dcac0385a88f9134faa",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-dhcp",
+      "sha256": "6b7aace011a70d18dc62bf5b41077fee847305e111a99d4010f8c84b8508f976",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-sensor-supervise",
+      "sha256": "4323b91e630ee52c9657a67101587355c64b23cc73acc0477a1633e6ea1c1cd7",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-setup",
+      "sha256": "a165857430b44689168ee5cef7c9a8a90d1ffcba39f8d05c72e27d5a318c0e20",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise",
+      "sha256": "849b5c70c9a00cc0bdc246d341337c69d80c32eb78f651e893060d8103f79793",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/passwd",
+      "sha256": "6706eb3a9b0fe8065f8a60ac2b135dd33ef84f802ab6d610f946fc62f5e815ab",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/share/udhcpc/default.script",
+      "sha256": "cb71453966f6e274f5f441b12a1b945fdd85befae2e9bd8b9071aa3559555ea0",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/post-build.sh",
+      "sha256": "0816d0a87d75089fdafd24bca9396af3101b86575f0cb0f4acc38e0722d91bd6",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/post-image.sh",
+      "sha256": "37076165e8632d2ed817500fd2dc1f358bbcb0d7beba71ddd7dd1512ff992c7b",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/build-iso.sh",
+      "sha256": "b62e1655bc2043037a8a7ed090ef731ac9eca54dd5f83989ce9b8b78b183db7d",
+      "shell": "bash",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/console-check.sh",
+      "sha256": "cdee3fe58adba398da1a2105ecdbdbc25c3470e584584fe51cd81def07867d6f",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/core-m05-inspection-selftest.sh",
+      "sha256": "894e1ca20dcbc7243caa7b6943d83170dbf845795f3df6ffa9bba5555834c982",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/core-m05-network-selftest.sh",
+      "sha256": "2b0508471940709677921eb7bac606d4239bf3dce137b2ee4bccf66bb5611102",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/core-m05-services-selftest.sh",
+      "sha256": "89cbe586c72282e3c68eb21db5ce07c50ba839940a14812321ca3033ded8097b",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/detection-selftest.sh",
+      "sha256": "f3ad157f937d53a455b42bd27e60252e40994507545939165e28536addde325c",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/diagnostic-console.sh",
+      "sha256": "cc2070cd7db7848560fed9962cc71ffa313985dad2c6ad4380b9842c113b9988",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/init",
+      "sha256": "09d0fa7cbf79ad862ee01747c39406e29ed9a4a8b1a9f610c49460a405510f87",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/install.sh",
+      "sha256": "78fdf40ca728cd98be765d634310492e244cca4d2a935f8eb89891a49f549ae1",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/product-dns-peer.sh",
+      "sha256": "c408448679c832931b98098b4f71347ad28a96e7859855db93030ccaa2770d0b",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/resilience-guest.sh",
+      "sha256": "03300f374aeeabfa09c8fadb05843105aaf3b06bb7e231413cefc2a085d3da17",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/selftest.sh",
+      "sha256": "106a9c0113ef23cf00b89248f408f3f40fb50545d2877036edbf87ddcdfe965d",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/services-m04-selftest.sh",
+      "sha256": "44f3256f89da76c96970ccda3b629376d5c9ad4eddce1452b9a5b2bd2c8b0421",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/udhcpc.script",
+      "sha256": "cb71453966f6e274f5f441b12a1b945fdd85befae2e9bd8b9071aa3559555ea0",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "appliance/validation/worker-selftest.sh",
+      "sha256": "d34e4df74d54bc468485db6ed4a52552133fcae0aafbe3ed40bb116082fee95b",
+      "shell": "sh",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "scripts/build-appliance.sh",
+      "sha256": "3f45796e82ecaf0dff85b71edbe90e1228edc270de99a666728c6cb3fe5909b6",
+      "shell": "bash",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "scripts/build-iso.sh",
+      "sha256": "cb87eb29588930605b8b1348eee03fc4dcf2e9d8c87c049a12ffeacadd16c940",
+      "shell": "bash",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "scripts/run-lab.sh",
+      "sha256": "6a46df1f7004110d637fa6dccbdcf7ff1863843f2ebe91ce7d84bdeb76e47e2a",
+      "shell": "bash",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "scripts/run-validation-vm.sh",
+      "sha256": "e9548b19649ec436135f00c57b3d1d3ba7475069244401de67f4447496763b9e",
+      "shell": "bash",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "scripts/run-vm.sh",
+      "sha256": "1430f74c3bef8e2b60c4f1714d93e01b2b9d056d99c150c1366fd2c438098349",
+      "shell": "bash",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "path": "scripts/test.sh",
+      "sha256": "0140c694858a89aa0202acb623ae61063d82c30c1933ada06923d5b3efff10b6",
+      "shell": "bash",
+      "exit": 0,
+      "error": ""
+    }
+  ],
+  "passed": 37
+}

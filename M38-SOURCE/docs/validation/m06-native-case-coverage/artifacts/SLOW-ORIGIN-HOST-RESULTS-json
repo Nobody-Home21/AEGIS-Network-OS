@@ -1,0 +1,25 @@
+{
+  "body_exact_size_hint": 68,
+  "body_length": 68,
+  "elapsed_millis": 0,
+  "handler_request_count": 2,
+  "read_outcome": "Ok(Ok(0))",
+  "route_response_headers": [
+    [
+      "content-type",
+      "application/octet-stream"
+    ],
+    [
+      "transfer-encoding",
+      "chunked"
+    ],
+    [
+      "content-length",
+      "68"
+    ]
+  ],
+  "scope": "Direct host HTTP/1 Axum/Hyper framing reproduction; no Squid, firewall or production change",
+  "trailer_future_polled": false,
+  "wire_bytes": 0,
+  "wire_utf8": ""
+}

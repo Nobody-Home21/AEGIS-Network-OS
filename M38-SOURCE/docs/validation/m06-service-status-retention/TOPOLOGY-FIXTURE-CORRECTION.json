@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "scope": "Prepared test-only topology correction before source application/execution",
+  "test_sha256": "3b4a40104632664642d6be8ebc621c2aeac97b0053f8b1688a7b86ecada90e11",
+  "previous_prepared_sha256": "6bd4955c4b1f4638a8917441901134179aa8b3974747b8c8900930a36ae4debd",
+  "delta": "Select static IPv4 mode, clear fallback and retain the current effective IPv4 CIDR before adding the test IPv6 prefix",
+  "production_changes": false,
+  "compiled_or_executed": false
+}

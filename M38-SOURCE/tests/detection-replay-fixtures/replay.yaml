@@ -1,0 +1,49 @@
+%YAML 1.1
+---
+# Offline replay only. All signatures are harmless synthetic markers.
+runmode: single
+max-pending-packets: 64
+stats:
+  enabled: yes
+  interval: 10
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - stats:
+            totals: yes
+            threads: no
+            deltas: no
+            null-values: yes
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes
+security:
+  limit-noproc: yes
+  lua:
+    allow-rules: no
+    allow-restricted-functions: no
+stream:
+  memcap: 16mb
+  reassembly:
+    memcap: 16mb
+    depth: 1mb
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+      libhtp:
+        default-config:
+          personality: IDS
+          request-body-limit: 16kb
+          response-body-limit: 16kb
+    dns:
+      tcp:
+        enabled: yes
+      udp:
+        enabled: yes

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only diagnostic medium; not a release image",
+  "builder_sha256": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3",
+  "iso_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "iso_bytes": 148451328,
+  "inputs": [
+    {
+      "path": "native-utm",
+      "kind": "file",
+      "bytes": 5538120,
+      "mode": "0o755",
+      "sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74"
+    },
+    {
+      "path": "native-coexistence",
+      "kind": "file",
+      "bytes": 3584520,
+      "mode": "0o755",
+      "sha256": "55d612e00e6dd734cfea557f8234dd4a037152919cf947c77d0fdb15e186514b"
+    },
+    {
+      "path": "native-ssh",
+      "kind": "file",
+      "bytes": 26125480,
+      "mode": "0o755",
+      "sha256": "bf9e20504927da55646f8f963f57d0175e6c1d063f7a981463ac78e6741bb6d1"
+    },
+    {
+      "path": "utm-tls-identity.sh",
+      "kind": "file",
+      "bytes": 1392,
+      "mode": "0o644",
+      "sha256": "dd4ad500d80c437ad87ef6cd2ee15f4e2819e955f7fc39fba47fba655fc12779"
+    },
+    {
+      "path": "utm-packets.sh",
+      "kind": "file",
+      "bytes": 1892,
+      "mode": "0o644",
+      "sha256": "3e51bbd00c83efeef9e3f07f384e301b0649be420b68f43a73c02f61bb108e66"
+    },
+    {
+      "path": "utm-supervisor.sh",
+      "kind": "file",
+      "bytes": 949,
+      "mode": "0o644",
+      "sha256": "b81264e959fa7cf039a20ac27394e4fa6b6e1c7666a5d58d31a54045d49db826"
+    },
+    {
+      "path": "utm-clamd-coldload.sh",
+      "kind": "file",
+      "bytes": 619,
+      "mode": "0o755",
+      "sha256": "8b43ec5f61b9af872b4c4d8cfdc9ae417dd9ade4ab738fbb60f5fc1eba936f25"
+    },
+    {
+      "path": "coexistence.sh",
+      "kind": "file",
+      "bytes": 5008,
+      "mode": "0o644",
+      "sha256": "30d6edd0598b70227bace075139f6837f7e75149682eb940e77608cb393964ea"
+    },
+    {
+      "path": "ssh-native.sh",
+      "kind": "file",
+      "bytes": 1085,
+      "mode": "0o644",
+      "sha256": "f3e6f8a71637d210a49065a394e249a7078f62204a47edf818f769e563af9c28"
+    },
+    {
+      "path": "signatures/bytecode.cvd",
+      "kind": "file",
+      "bytes": 281702,
+      "mode": "0o644",
+      "sha256": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb"
+    },
+    {
+      "path": "signatures/daily.cvd",
+      "kind": "file",
+      "bytes": 23446449,
+      "mode": "0o644",
+      "sha256": "97a3e7e506970492d274ce1153b02972ea723e57c569a76fdc8fd2f9e0e04454"
+    },
+    {
+      "path": "signatures/main.cvd",
+      "kind": "file",
+      "bytes": 89072577,
+      "mode": "0o644",
+      "sha256": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365"
+    },
+    {
+      "path": "expected-controller.sha256",
+      "kind": "file",
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "2b51fdc1e3ddf964691dcf6e42fc02326338f548524279daa6e38697ef104c9c"
+    },
+    {
+      "path": "expected-coexistence.sha256",
+      "kind": "file",
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "33076a4db76d5ae7e95882fe674ad719d384045bc090eb434d7dd82327c6d394"
+    }
+  ]
+}

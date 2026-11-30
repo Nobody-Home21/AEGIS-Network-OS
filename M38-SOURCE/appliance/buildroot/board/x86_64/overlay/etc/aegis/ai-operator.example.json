@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "enabled": false,
+  "provider": {
+    "kind": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "api_key_env": null,
+    "timeout_seconds": 30,
+    "api_key_file": null
+  },
+  "socket": "/run/aegis-control/control.sock",
+  "token_file": "/var/lib/aegis/controller/token",
+  "audit_log": "/var/lib/aegis/controller/ai-operator-audit.jsonl",
+  "interval_seconds": 60,
+  "max_actions_per_cycle": 6
+}

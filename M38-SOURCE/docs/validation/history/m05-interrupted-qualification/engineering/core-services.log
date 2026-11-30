@@ -1,0 +1,109 @@
+NATIVE_NAMESPACE_BASELINE kind=loopback-only child_isolated=1 active_links=0 addresses=0 routes=0
+PASS: typed policy, firewall and DNS/DHCP validation
+PASS 1: aegis check --config /mnt/m04/fixtures/dns-advanced.json
+PASS 2: aegis compile-dnsmasq --config /mnt/m04/fixtures/dns-advanced.json --output /run/aegis-core-m05-services-13365/dns-advanced.conf
+PASS 3: aegis compile-system-dns --config /mnt/m04/fixtures/dns-advanced.json --output /run/aegis-core-m05-services-13365/dns-advanced.system.conf
+dnsmasq: syntax check OK.
+PASS 4: dnsmasq --test --conf-file=/run/aegis-core-m05-services-13365/dns-advanced.conf
+dnsmasq: syntax check OK.
+PASS 5: dnsmasq --test --conf-file=/run/aegis-core-m05-services-13365/dns-advanced.system.conf
+PASS: typed policy, firewall and DNS/DHCP validation
+PASS 6: aegis check --config /mnt/m04/fixtures/dns-lan-only.json
+PASS 7: aegis compile-dnsmasq --config /mnt/m04/fixtures/dns-lan-only.json --output /run/aegis-core-m05-services-13365/dns-lan-only.conf
+PASS 8: aegis compile-system-dns --config /mnt/m04/fixtures/dns-lan-only.json --output /run/aegis-core-m05-services-13365/dns-lan-only.system.conf
+dnsmasq: syntax check OK.
+PASS 9: dnsmasq --test --conf-file=/run/aegis-core-m05-services-13365/dns-lan-only.conf
+dnsmasq: syntax check OK.
+PASS 10: dnsmasq --test --conf-file=/run/aegis-core-m05-services-13365/dns-lan-only.system.conf
+PASS: typed policy, firewall and DNS/DHCP validation
+PASS 11: aegis check --config /mnt/m04/fixtures/dns-client-only.json
+PASS 12: aegis compile-dnsmasq --config /mnt/m04/fixtures/dns-client-only.json --output /run/aegis-core-m05-services-13365/dns-client-only.conf
+PASS 13: aegis compile-system-dns --config /mnt/m04/fixtures/dns-client-only.json --output /run/aegis-core-m05-services-13365/dns-client-only.system.conf
+dnsmasq: syntax check OK.
+PASS 14: dnsmasq --test --conf-file=/run/aegis-core-m05-services-13365/dns-client-only.conf
+dnsmasq: syntax check OK.
+PASS 15: dnsmasq --test --conf-file=/run/aegis-core-m05-services-13365/dns-client-only.system.conf
+PASS: typed policy, firewall and DNS/DHCP validation
+PASS 16: aegis check --config /mnt/m04/fixtures/dns-disabled.json
+PASS 17: aegis compile-dnsmasq --config /mnt/m04/fixtures/dns-disabled.json --output /run/aegis-core-m05-services-13365/dns-disabled.conf
+PASS 18: aegis compile-system-dns --config /mnt/m04/fixtures/dns-disabled.json --output /run/aegis-core-m05-services-13365/dns-disabled.system.conf
+dnsmasq: syntax check OK.
+PASS 19: dnsmasq --test --conf-file=/run/aegis-core-m05-services-13365/dns-disabled.conf
+dnsmasq: syntax check OK.
+PASS 20: dnsmasq --test --conf-file=/run/aegis-core-m05-services-13365/dns-disabled.system.conf
+dnsmasq: syntax check OK.
+PASS 21: ip netns exec core-svc-client-13365 dnsmasq --test --conf-file=/run/aegis-core-m05-services-13365/upstream.conf
+PASS 22: ip netns exec core-svc-client-13365 dnsmasq --conf-file=/run/aegis-core-m05-services-13365/upstream.conf --pid-file=/run/aegis-core-m05-services-13365/upstream.pid --user=nobody --group=nogroup --log-facility=/run/aegis-core-m05-services-13365/upstream.log
+CORE_DNS_A_PASS server=192.168.50.9 name=private.public.example address=10.77.0.9 transport=udp
+PASS 23: /mnt/m04/core-services-probe upstream-control
+PASS 24: start_main dns-advanced
+CORE_DNS_A_PASS server=127.0.0.1 name=aegis.home.arpa address=192.168.50.1 transport=udp
+CORE_DNS_A_PASS server=127.0.0.1 name=aegis.home.arpa address=192.168.50.1 transport=tcp
+CORE_DNS_RECORDS_PASS server=127.0.0.1 types=A,AAAA,CNAME,PTR,SRV,TXT
+PASS 25: /mnt/m04/core-services-probe loopback-records
+CORE_DNS_A_PASS server=192.168.50.1 name=aegis.home.arpa address=192.168.50.1 transport=udp
+CORE_DNS_A_PASS server=192.168.50.1 name=aegis.home.arpa address=192.168.50.1 transport=tcp
+CORE_DNS_RECORDS_PASS server=192.168.50.1 types=A,AAAA,CNAME,PTR,SRV,TXT
+PASS 26: ip netns exec core-svc-client-13365 /mnt/m04/core-services-probe lan-records
+CORE_DNS_A_PASS server=127.0.0.1 name=private.corp.example address=10.66.0.9 transport=udp
+CORE_DNS_FORWARDING_PASS allowed=corp.example denied=public.example
+PASS 27: /mnt/m04/core-services-probe loopback-forwarding
+CORE_DNS_A_PASS server=192.168.50.1 name=private.corp.example address=10.66.0.9 transport=udp
+CORE_DNS_FORWARDING_PASS allowed=corp.example denied=public.example
+PASS 28: ip netns exec core-svc-client-13365 /mnt/m04/core-services-probe lan-forwarding
+Nov 25 04:23:30 dnsmasq[13476]: possible DNS-rebind attack detected: private.public.example
+Nov 25 04:23:30 dnsmasq[13476]: possible DNS-rebind attack detected: private.public.example
+PASS 29: grep -F possible DNS-rebind attack detected: private.public.example /run/aegis-core-m05-services-13365/router-dns-advanced.log
+DHCP_LEASE_ADDRESS=192.168.50.153
+CORE_DHCP_WIRE_PASS options=1,3,6,15,42,51,54,121 route=10.20.0.0/16@192.168.50.2 default=192.168.50.1 hostname=dynamic-probe
+PASS 30: dhcp_wire
+CORE_DNS_A_PASS server=127.0.0.1 name=dynamic-probe.home.arpa address=192.168.50.153 transport=udp
+PASS 31: /mnt/m04/core-services-probe loopback-lease 192.168.50.153
+CORE_DNS_A_PASS server=192.168.50.1 name=dynamic-probe.home.arpa address=192.168.50.153 transport=udp
+PASS 32: ip netns exec core-svc-client-13365 /mnt/m04/core-services-probe lan-lease 192.168.50.153
+CORE_DNS_MODE_PASS=shared
+PASS 33: stop_owned /run/aegis-core-m05-services-13365/router.pid /run/aegis-core-m05-services-13365/dns-advanced.conf
+PASS 34: start_main dns-lan-only
+CORE_DNS_LISTENER_DENIED server=127.0.0.1 transports=udp,tcp
+PASS 35: /mnt/m04/core-services-probe loopback-denied
+CORE_DNS_A_PASS server=192.168.50.1 name=aegis.home.arpa address=192.168.50.1 transport=udp
+CORE_DNS_A_PASS server=192.168.50.1 name=aegis.home.arpa address=192.168.50.1 transport=tcp
+CORE_DNS_RECORDS_PASS server=192.168.50.1 types=A,AAAA,CNAME,PTR,SRV,TXT
+PASS 36: ip netns exec core-svc-client-13365 /mnt/m04/core-services-probe lan-records
+CORE_DNS_A_PASS server=192.168.50.1 name=dynamic-probe.home.arpa address=192.168.50.153 transport=udp
+PASS 37: ip netns exec core-svc-client-13365 /mnt/m04/core-services-probe lan-lease 192.168.50.153
+DHCP_LEASE_ADDRESS=192.168.50.153
+CORE_DHCP_WIRE_PASS options=1,3,6,15,42,51,54,121 route=10.20.0.0/16@192.168.50.2 default=192.168.50.1 hostname=dynamic-probe
+PASS 38: dhcp_wire
+CORE_DNS_MODE_PASS=lan-only
+PASS 39: stop_owned /run/aegis-core-m05-services-13365/router.pid /run/aegis-core-m05-services-13365/dns-lan-only.conf
+PASS 40: start_main dns-client-only
+PASS 41: dnsmasq --conf-file=/run/aegis-core-m05-services-13365/dns-client-only.system.conf --pid-file=/run/aegis-core-m05-services-13365/system.pid --user=nobody --group=nogroup --log-queries --log-facility=/run/aegis-core-m05-services-13365/system.log
+CORE_DNS_A_PASS server=127.0.0.1 name=aegis.home.arpa address=192.168.50.1 transport=udp
+CORE_DNS_A_PASS server=127.0.0.1 name=aegis.home.arpa address=192.168.50.1 transport=tcp
+CORE_DNS_RECORDS_PASS server=127.0.0.1 types=A,AAAA,CNAME,PTR,SRV,TXT
+PASS 42: /mnt/m04/core-services-probe loopback-records
+CORE_DNS_A_PASS server=127.0.0.1 name=private.corp.example address=10.66.0.9 transport=udp
+CORE_DNS_FORWARDING_PASS allowed=corp.example denied=public.example
+PASS 43: /mnt/m04/core-services-probe loopback-forwarding
+CORE_DNS_LISTENER_DENIED server=192.168.50.1 transports=udp,tcp
+PASS 44: ip netns exec core-svc-client-13365 /mnt/m04/core-services-probe lan-denied
+DHCP_LEASE_ADDRESS=192.168.50.153
+CORE_DHCP_WIRE_PASS options=1,3,6,15,42,51,54,121 route=10.20.0.0/16@192.168.50.2 default=192.168.50.1 hostname=dynamic-probe
+PASS 45: dhcp_wire
+CORE_DEDICATED_LEASE_LIMITATION_CONFIRMED dynamic_name_not_shared=1
+PASS 46: /mnt/m04/core-services-probe dedicated-lease-unshared
+CORE_DNS_MODE_PASS=dedicated
+PASS 47: stop_owned /run/aegis-core-m05-services-13365/router.pid /run/aegis-core-m05-services-13365/dns-client-only.conf
+PASS 48: stop_owned /run/aegis-core-m05-services-13365/system.pid /run/aegis-core-m05-services-13365/dns-client-only.system.conf
+PASS 49: start_main dns-disabled
+CORE_DNS_LISTENER_DENIED server=127.0.0.1 transports=udp,tcp
+PASS 50: /mnt/m04/core-services-probe loopback-denied
+CORE_DNS_LISTENER_DENIED server=192.168.50.1 transports=udp,tcp
+PASS 51: ip netns exec core-svc-client-13365 /mnt/m04/core-services-probe lan-denied
+DHCP_LEASE_ADDRESS=192.168.50.153
+CORE_DHCP_WIRE_PASS options=1,3,6,15,42,51,54,121 route=10.20.0.0/16@192.168.50.2 default=192.168.50.1 hostname=dynamic-probe
+PASS 52: dhcp_wire
+CORE_DNS_MODE_PASS=disabled
+AEGIS_CORE_M05_SERVICES_CHECKS=52
+AEGIS_CORE_M05_SERVICES_PASS

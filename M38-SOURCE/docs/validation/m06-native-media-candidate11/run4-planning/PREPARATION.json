@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T16:11:54.156079+00:00",
+  "result": "SOURCE_SCAN_AND_BINDING_PASS_ONLY",
+  "outputs": [
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/CASE-INVENTORY-PLAN.json",
+      "bytes": 67973,
+      "sha256": "d5d8e2b28de2133cb0edb5345abbacca9d471eaad51dc7229c08bdea6c5e1eb9",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/REBUILD-PLAN.json",
+      "bytes": 46412,
+      "sha256": "34f469f4ebf643a13f4a9867bccaddb4107d382e86b536478281bab08f70f57d",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/PLAN-READINESS.json",
+      "bytes": 11846,
+      "sha256": "9159539c82d502eaa73ae58a0369cb8a17808eed257ea331ac964cb050453c9d",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/SOURCE-SCAN.json",
+      "bytes": 9677,
+      "sha256": "ba7c9c3abf75c3880d07b58dc070a1c4cb9e9fcfaabbb28a52c76f5899739f17",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/reconcile.py",
+      "bytes": 12440,
+      "sha256": "d99693dbbdbf2bde9ae8d7111a3b61920ed1767505572f0a1880ad7c026b4ccf",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/reconcile-before.py",
+      "bytes": 8073,
+      "sha256": "d0477390d95f5be7a74ac6cd3de93d53e41cc719cdaa17b7a219e2d815df4e1e",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/run4-planning/reconcile.diff",
+      "bytes": 10452,
+      "sha256": "ec5d8c8e16bb144a4bcd191a9399aebd62c33f9a06da78c1866f59621c0cbc9f",
+      "mode": 420
+    }
+  ],
+  "old_plan_records_unchanged": {
+    "CASE-INVENTORY-PLAN.json": {
+      "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN.json",
+      "bytes": 40013,
+      "sha256": "809dd18cfacc7b9683d814c4aba3061d77a9f2d43e8713942bb07c87ec341dcc",
+      "mode": 420
+    },
+    "REBUILD-PLAN.json": {
+      "path": "docs/validation/m06-native-media-candidate11/REBUILD-PLAN.json",
+      "bytes": 16347,
+      "sha256": "75de1ee14e4abd1f802df54a0c7ec5e7637b0f4bf60362d24fe06a9fba63b79e",
+      "mode": 420
+    },
+    "PLAN-READINESS.json": {
+      "path": "docs/validation/m06-native-media-candidate11/PLAN-READINESS.json",
+      "bytes": 6594,
+      "sha256": "91b2cc025e70b735677f30fdd9471e47da7dbc9e40e7cd279365cd378a21c145",
+      "mode": 420
+    }
+  },
+  "generator": {
+    "path": "/tmp/prepare-native-run4-plan.py",
+    "bytes": 22892,
+    "sha256": "4ba7c6dc2baf7beee1a0a21a6cb0da7c534fcbda46d58b47ace99b60e3af1214",
+    "mode": 420
+  },
+  "all343_frozen_source_inputs_unchanged": true,
+  "complete_source_result": "PENDING",
+  "native_results": "PENDING",
+  "cargo_or_elf_or_exporter_or_media_or_guest_execution": false
+}

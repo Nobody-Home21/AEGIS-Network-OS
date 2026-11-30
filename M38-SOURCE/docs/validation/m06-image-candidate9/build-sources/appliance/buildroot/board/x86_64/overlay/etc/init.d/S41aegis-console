@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+case "${1:-start}" in
+  start|restart) exec /usr/sbin/aegis-console-credentials prepare ;;
+  stop) exit 0 ;;
+  *) echo 'Usage: S41aegis-console {start|stop|restart}' >&2; exit 2 ;;
+esac

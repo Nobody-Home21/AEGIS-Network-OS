@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "d9b36d9bad145d00bb92fbfd66b89f79303a9fa15802b5c57f9708a49cf61056",
+    "diagnostic_iso": "488abdfeb729dabc9f23cf7054263b0a243d335be6012ed43277050ef6445efd",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "passed": true,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "fixture_script": "run.sh",
+  "network_mode": "two restricted QEMU user-mode networks; no host forwarding",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06.1",
+    "root": "9f85aa07fc5d59f7f3cdf3a5b1ddb39ae2e5796bfe8bd77bcaeff134526e3be5"
+  },
+  "outcome": {
+    "exit": "0",
+    "bytes": "36224",
+    "digest": "389ec0fe8d57e973b1074eafa9a4ad7c459abc893b1a01836f1d7375df4a007c"
+  },
+  "compressed_log": {
+    "bytes": "1940",
+    "digest": "1d3f7edf8daf4e6a57c72c33329691612fb530f4c7694e37a2b89039e9baa109"
+  },
+  "guest_log_sha256": "389ec0fe8d57e973b1074eafa9a4ad7c459abc893b1a01836f1d7375df4a007c",
+  "guest_log": "diagnosis.guest.log",
+  "inputs_unchanged": true
+}

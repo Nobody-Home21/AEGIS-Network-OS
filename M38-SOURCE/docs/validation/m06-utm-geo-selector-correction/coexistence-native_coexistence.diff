@@ -1,0 +1,51 @@
+--- frozen9/tests/native_coexistence.rs
++++ corrected/tests/native_coexistence.rs
+@@ -585,6 +585,22 @@
+     Ok(p)
+ }
+ 
++fn record_geo_output() -> Result<()> {
++    let bytes = native(
++        "/usr/sbin/nft",
++        &["--json", "list", "chain", "inet", "aegis_geo", "output"],
++    )?;
++    ensure!(
++        bytes.len() <= 16 * 1024,
++        "coexistence Geo output readback exceeds diagnostic bound"
++    );
++    let observed: Value = serde_json::from_slice(&bytes)?;
++    println!(
++        "NATIVE_COEXISTENCE_GEO_OUTPUT {}",
++        serde_json::to_string(&observed)?
++    );
++    Ok(())
++}
+ fn counter(table: &str, comment: &str) -> Result<u64> {
+     let v: Value = serde_json::from_slice(&native(
+         "/usr/sbin/nft",
+@@ -1047,9 +1063,11 @@
+         clean(&request(&work, "coex-b", ORIGIN, "clean", true, false, &inspection_ca)?)?;
+         ensure!(content_scan::evidence_tail(&paths, 64)?.iter().any(|e| e["src_ip"] == CONTROL && e["dst_ip"] == ORIGIN && e["verdict"]["verdict"] == "clean" && e["verdict"]["cache_hit"] == true), "actual control-client fresh scan/Redis metadata hit absent");
+         ensure!(queue_bytes()? > before_queues && counter("aegis_qos", "qos:proxy-origin")? > 0, "actual proxy traffic did not traverse HTB and classifier");
+-        let geo_before = counter("aegis_geo", "geo:origin-egress:blocked:ipv4")?;
++        record_geo_output()?;
++        // One IPv4 database uses the unsuffixed compiler comment.
++        let geo_before = counter("aegis_geo", "geo:origin-egress:blocked")?;
+         denied(&request(&work, "coex-b", GEO_DENIED, "clean", true, false, &inspection_ca)?)?;
+-        ensure!(counter("aegis_geo", "geo:origin-egress:blocked:ipv4")? > geo_before, "Geo country denial had no actual packet counter");
++        ensure!(counter("aegis_geo", "geo:origin-egress:blocked")? > geo_before, "Geo country denial had no actual packet counter");
+         clean(&request(&work, "coex-b", ORIGIN, "clean", false, false, &inspection_ca)?)?;
+         denied(&request(&work, "coex-b", ORIGIN, "aegis-coexistence-drop", false, false, &inspection_ca)?)?;
+         ensure!(sensor_events(&work)?.iter().any(|e| e["src_ip"] == CONTROL && e["alert"]["signature_id"] == IPS_SID && e["alert"]["action"] == "blocked"), "actual Suricata IPS drop event absent");
+@@ -1103,9 +1121,9 @@
+         let class_active = queue_bytes()?;
+         clean(&request(&work, "coex-b", ORIGIN, "clean", true, false, &inspection_ca)?)?;
+         clean(&request(&work, "coex-b", ORIGIN, "clean", false, false, &inspection_ca)?)?;
+-        let geo_active = counter("aegis_geo", "geo:origin-egress:blocked:ipv4")?;
++        let geo_active = counter("aegis_geo", "geo:origin-egress:blocked")?;
+         denied(&request(&work, "coex-b", GEO_DENIED, "clean", true, false, &inspection_ca)?)?;
+-        ensure!(counter("aegis_geo", "geo:origin-egress:blocked:ipv4")? > geo_active && queue_bytes()? > class_active, "adaptive action replaced Geo or bypassed the actual queue");
++        ensure!(counter("aegis_geo", "geo:origin-egress:blocked")? > geo_active && queue_bytes()? > class_active, "adaptive action replaced Geo or bypassed the actual queue");
+         ensure!(qos::healthy(&p.qos, &extensions::interfaces(&p))?, "adaptive transition damaged native queue ownership");
+         f.alive(sensor)?;
+         for index in &origins { f.alive(*index)?; }

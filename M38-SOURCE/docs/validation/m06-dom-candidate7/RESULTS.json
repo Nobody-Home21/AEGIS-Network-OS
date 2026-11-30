@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "controller_sha256": "35bc5fa918ffa61cb959b6507ccaf53ef4a1e1aa9b2707f7121b18b45b7c5df3",
+  "passed": 213,
+  "failed": 0,
+  "scope": "Embedded application served by the frozen controller, actual lab API and isolated worker. No native packet enforcement, rendered geometry, native file picker, browser CSP execution or AI model quality claim.",
+  "suites": [
+    {
+      "path": "browser-smoke-dom/dom-results.json",
+      "passed": 106,
+      "failed": 0,
+      "sha256": "21022a31e4fdfe167a5c1732b70ba685ca2769fe1acee5ebedf22e93d8c6a41b"
+    },
+    {
+      "path": "console-m04-dom/dom-results.json",
+      "passed": 53,
+      "failed": 0,
+      "sha256": "4338dc79510f970ef01ae4d695ed7347f99377b73cca3d884d82a9fd4e2ad5a2"
+    },
+    {
+      "path": "core-m05-dom/dom-results.json",
+      "passed": 24,
+      "failed": 0,
+      "sha256": "96ef6cf3679a132251093036e679e508b4a7c1f0b965fa492c568299e77540cb"
+    },
+    {
+      "path": "security-m06-dom/results.json",
+      "passed": 30,
+      "failed": 0,
+      "sha256": "a8f21d41a1c6a7c2b4ebf9f5a7b1b64175c8f29349881f199c82ca35687e214f"
+    }
+  ]
+}

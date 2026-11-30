@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Host tool, ELF dependency, firmware and synthetic OCR preflight; no VM or filesystem qualification",
+  "modes_covered": [
+    "bios",
+    "uefi",
+    "legacy-media"
+  ],
+  "harness_inputs": {
+    "installer-boot-check.py": "775fd968438c9888e3eb900a419c3d8b80f94f2a4299a70808d71daf8cde466f",
+    "boot-check.py": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "origin-boot-check.py": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+  },
+  "inputs_unchanged": true,
+  "direct_tool_path_count": 9,
+  "paths": [
+    {
+      "path": "usr/bin/qemu-system-x86_64",
+      "kind": "file",
+      "bytes": 28994112,
+      "sha256": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067"
+    },
+    {
+      "path": "usr/lib/x86_64-linux-gnu",
+      "kind": "directory"
+    },
+    {
+      "path": "usr/sbin/debugfs",
+      "kind": "file",
+      "bytes": 255824,
+      "sha256": "deb37b9515718738f369dfe0546a50a74fdd7d5837046adac272ef6a3381ccee"
+    },
+    {
+      "path": "usr/sbin/e2fsck",
+      "kind": "file",
+      "bytes": 360880,
+      "sha256": "be1f2c99e0dc73640cffb549da5f3f4b15da0f89e7334c6730feb69eff784571"
+    },
+    {
+      "path": "usr/share/OVMF/OVMF_CODE_4M.fd",
+      "kind": "file",
+      "bytes": 3653632,
+      "sha256": "624e06de18b4fa535e90db7160d00d3d07d206422b89999bf1e27d920264e4e0"
+    },
+    {
+      "path": "usr/share/OVMF/OVMF_VARS_4M.fd",
+      "kind": "file",
+      "bytes": 540672,
+      "sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+    },
+    {
+      "path": "usr/share/qemu",
+      "kind": "directory"
+    },
+    {
+      "path": "usr/share/seabios/bios-256k.bin",
+      "kind": "file",
+      "bytes": 262144,
+      "sha256": "fc6d2ea888862e6b26d53fb877ab712324726eb8f44eb6baf076c64a31f1c3fb"
+    },
+    {
+      "path": "usr/share/seabios/vgabios-stdvga.bin",
+      "kind": "file",
+      "bytes": 39424,
+      "sha256": "88277c3ebff60fe83696d99d44b7eee4426112ee1763c87347c30a5b75781932"
+    },
+    {
+      "path": "usr/share/qemu/pxe-virtio.rom",
+      "kind": "file",
+      "bytes": 110080,
+      "sha256": "f105108dfe10b6ca7ebc306ec2181b87577d9d587f5da7bea7fd38667494d98c",
+      "indirect_qemu_search": true
+    },
+    {
+      "path": "usr/share/qemu/efi-virtio.rom",
+      "kind": "file",
+      "bytes": 262144,
+      "sha256": "682b2c6b6f5460c137a5253ec215e6f8e146b9a6ce153a971c3fe2d77592153a",
+      "indirect_qemu_search": true
+    }
+  ],
+  "version_and_loader_probes": [
+    {
+      "tool": "usr/bin/qemu-system-x86_64",
+      "exit": 0,
+      "version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)\nCopyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers",
+      "runtime_dependencies": [
+        {
+          "name": "libcapstone.so.5",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libcapstone.so.5",
+          "sha256": "6db7eb6c4b7899a9f7b236e63f0aec33940fb6c7029384e33d69807e4d5fc201"
+        },
+        {
+          "name": "libgnutls.so.30",
+          "path": "/lib/x86_64-linux-gnu/libgnutls.so.30",
+          "sha256": "4b14edde42e7cbeefd8a6d88d035e096f2e6412a535388bb1d073a1c196e2822"
+        },
+        {
+          "name": "libpixman-1.so.0",
+          "path": "/lib/x86_64-linux-gnu/libpixman-1.so.0",
+          "sha256": "806ef6cd6ff8dace4332b8d611afe2f1c5ec0c1b743ea7ed0ebd48ed307618cd"
+        },
+        {
+          "name": "libpng16.so.16",
+          "path": "/lib/x86_64-linux-gnu/libpng16.so.16",
+          "sha256": "7dd8e62ca2f3b2b3bb642e485b1324b01950aad82eb63bad2c783ac94d80c001"
+        },
+        {
+          "name": "libz.so.1",
+          "path": "/lib/x86_64-linux-gnu/libz.so.1",
+          "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd"
+        },
+        {
+          "name": "libjpeg.so.62",
+          "path": "/lib/x86_64-linux-gnu/libjpeg.so.62",
+          "sha256": "0928fd49fa79e10f72eb3276f1cf603d928201a628cd78e0118a2e9c01fd2dac"
+        },
+        {
+          "name": "libsasl2.so.2",
+          "path": "/lib/x86_64-linux-gnu/libsasl2.so.2",
+          "sha256": "3f93968591811eb3972c3467c69c2968dd9cb2b51f7b7bb48de22ba8e17d13fd"
+        },
+        {
+          "name": "libudev.so.1",
+          "path": "/lib/x86_64-linux-gnu/libudev.so.1",
+          "sha256": "902fd5e300dacfd8f8292ce18fb8aca4775d67218cb44414a2a6fd89e09cc9a9"
+        },
+        {
+          "name": "libpmem.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libpmem.so.1",
+          "sha256": "525bc393f269a69a1e15deb7b0e00b2e8b61ca5673f426ba4470be7a32e95a55"
+        },
+        {
+          "name": "libseccomp.so.2",
+          "path": "/lib/x86_64-linux-gnu/libseccomp.so.2",
+          "sha256": "c851a2378b4ef3a42ada5f8ff1604ad38f6bbcafa2aeea3f6680160d628c2f27"
+        },
+        {
+          "name": "libfdt.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libfdt.so.1",
+          "sha256": "1eedcd10de71a828fc152edcc24f7a752314f59e33d4a0ed8d79c4ccb6c13eec"
+        },
+        {
+          "name": "libnuma.so.1",
+          "path": "/lib/x86_64-linux-gnu/libnuma.so.1",
+          "sha256": "c3c046679e00b24819cc9410f9efb63a402a96ebd7cabf7f787234fc933ced0e"
+        },
+        {
+          "name": "libgio-2.0.so.0",
+          "path": "/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+          "sha256": "ada55aa768da50c23a114736ac39dd8d8c62f77a5519747f99e8836e86a1fd35"
+        },
+        {
+          "name": "libgobject-2.0.so.0",
+          "path": "/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+          "sha256": "ea1b3b14267d075022abfb2a8ab1c61d568124ebba97553d7b45a4f6444abebe"
+        },
+        {
+          "name": "libglib-2.0.so.0",
+          "path": "/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+          "sha256": "980ab64e995225de1543779e3bafafac9d705904d42ca3b5eb76e7a336cc5e1d"
+        },
+        {
+          "name": "librdmacm.so.1",
+          "path": "/lib/x86_64-linux-gnu/librdmacm.so.1",
+          "sha256": "7046c7ea771d79c1ef90a33efa667dd44a81048d5d4d7c017dd5529cbfdd6bda"
+        },
+        {
+          "name": "libibverbs.so.1",
+          "path": "/lib/x86_64-linux-gnu/libibverbs.so.1",
+          "sha256": "f03279101ba818e361754126f0877b6d92534561d5e347f1f5a312f6b80d008e"
+        },
+        {
+          "name": "libzstd.so.1",
+          "path": "/lib/x86_64-linux-gnu/libzstd.so.1",
+          "sha256": "27f07c9a49c2c956bcfb64cd4712976586a66facbf15fc7f09bc37413b5f2b21"
+        },
+        {
+          "name": "libslirp.so.0",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libslirp.so.0",
+          "sha256": "12ee83fb069a5be30b9e450f69a5e07eec4861f2e9b574c46a4052f086c341f3"
+        },
+        {
+          "name": "libvdeplug.so.2",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libvdeplug.so.2",
+          "sha256": "1b31e7147c87894132dd151be0403f0da2b87a55711e38a7fe6ebb09e75c8bfc"
+        },
+        {
+          "name": "libbpf.so.1",
+          "path": "/lib/x86_64-linux-gnu/libbpf.so.1",
+          "sha256": "0c49fc88c249ba8f584103d5db55a84bd84735d8529e64122a3433c50b21a5b7"
+        },
+        {
+          "name": "libnettle.so.8",
+          "path": "/lib/x86_64-linux-gnu/libnettle.so.8",
+          "sha256": "34ac695c167a593d3587bd88592d33d53e5dc4035984f84446100962f57376fd"
+        },
+        {
+          "name": "libgmp.so.10",
+          "path": "/lib/x86_64-linux-gnu/libgmp.so.10",
+          "sha256": "d15e1585c6c267296459570c8ac217ca9123044bcd4e896d2f686b32333445d2"
+        },
+        {
+          "name": "libhogweed.so.6",
+          "path": "/lib/x86_64-linux-gnu/libhogweed.so.6",
+          "sha256": "2663d9bdca20ba67d2d72f1d4c24b6fd0a3e97d5ee23e7b739788176cf904380"
+        },
+        {
+          "name": "libfuse3.so.4",
+          "path": "/lib/x86_64-linux-gnu/libfuse3.so.4",
+          "sha256": "5ff190343ed1396bb4b13d4f264070b513541391ab5dd3d07755b174a50dff28"
+        },
+        {
+          "name": "libaio.so.1t64",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libaio.so.1t64",
+          "sha256": "2ec6c02399430aa4e118fa80974af1005d8d43f112f6247fe3920b7f902b6313"
+        },
+        {
+          "name": "liburing.so.2",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/liburing.so.2",
+          "sha256": "27e394244c998e6deeff5f49d2cac4ee5c399d35f8d502e8adb86d12e6fa554f"
+        },
+        {
+          "name": "libgmodule-2.0.so.0",
+          "path": "/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+          "sha256": "cb391dc09732706a0b2b9e2bf44ebe5539708cdeb8e8dd9c4ba910a958b78bb4"
+        },
+        {
+          "name": "libm.so.6",
+          "path": "/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+        },
+        {
+          "name": "libc.so.6",
+          "path": "/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+        },
+        {
+          "name": "libp11-kit.so.0",
+          "path": "/lib/x86_64-linux-gnu/libp11-kit.so.0",
+          "sha256": "e4ae39be74740511cf8e49e80fdfc16aeee7b822ee313793da1b78ce148ba05f"
+        },
+        {
+          "name": "libidn2.so.0",
+          "path": "/lib/x86_64-linux-gnu/libidn2.so.0",
+          "sha256": "299cdc741f1dd0834a49d5cb44f3da26b1960bb110c1f521a084400d9b603cbf"
+        },
+        {
+          "name": "libunistring.so.5",
+          "path": "/lib/x86_64-linux-gnu/libunistring.so.5",
+          "sha256": "9c200ec975ff24c0a259d4f6cf0d0fc1736d0c86da30fff3d499ad3d9a368b65"
+        },
+        {
+          "name": "libtasn1.so.6",
+          "path": "/lib/x86_64-linux-gnu/libtasn1.so.6",
+          "sha256": "cea637336b0855f91260714181894bcea9f345a3a97ce68d6447f6031728cabd"
+        },
+        {
+          "name": "ld-linux-x86-64.so.2",
+          "path": "/lib64/ld-linux-x86-64.so.2",
+          "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+        },
+        {
+          "name": "libcrypto.so.3",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "a4e00ad0bb09d820ba5c41672567e965d4ca03153f7842751ef243355a569805"
+        },
+        {
+          "name": "libcap.so.2",
+          "path": "/lib/x86_64-linux-gnu/libcap.so.2",
+          "sha256": "41217b0af128444f66dee8adda52b2ceaf19da00e5b0b155e2b87b857671286b"
+        },
+        {
+          "name": "libndctl.so.6",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libndctl.so.6",
+          "sha256": "e19454e98d2aee225751b85bffe4221af6490133c8394e53876ee9a005cea7f1"
+        },
+        {
+          "name": "libdaxctl.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libdaxctl.so.1",
+          "sha256": "64198a872b99e1bdc81c80355146b26bfb775c86961d82e00eca77e8dad4d42b"
+        },
+        {
+          "name": "libmount.so.1",
+          "path": "/lib/x86_64-linux-gnu/libmount.so.1",
+          "sha256": "1654d2cf948e3608cc0d38340807d4ddac1114315a3a77f7b274c4c859cb2181"
+        },
+        {
+          "name": "libselinux.so.1",
+          "path": "/lib/x86_64-linux-gnu/libselinux.so.1",
+          "sha256": "5cb5293b4e7590463b94f7b23152d54807a6a2ccaf8cac9e343908c6692c086c"
+        },
+        {
+          "name": "libffi.so.8",
+          "path": "/lib/x86_64-linux-gnu/libffi.so.8",
+          "sha256": "922024ec5a23f7de1095b1cff2f6cbfb377b5d58cd51fd0ec2e8fe35427653e2"
+        },
+        {
+          "name": "libatomic.so.1",
+          "path": "/lib/x86_64-linux-gnu/libatomic.so.1",
+          "sha256": "9558489f171274c220104894258f483055853ed8a23d4ff754c850ce55765aa2"
+        },
+        {
+          "name": "libpcre2-8.so.0",
+          "path": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+          "sha256": "92e9b4167f9bbc237ca8f5526d82ee99ec9f8dbd0270ef1dd0ab24e2217f48e3"
+        },
+        {
+          "name": "libnl-3.so.200",
+          "path": "/lib/x86_64-linux-gnu/libnl-3.so.200",
+          "sha256": "11639cedd19a9072df31c3e6a7ad6ad674af8543f12202624a883244e79f99ba"
+        },
+        {
+          "name": "libnl-route-3.so.200",
+          "path": "/lib/x86_64-linux-gnu/libnl-route-3.so.200",
+          "sha256": "5079e4a0efdb25d1ad281f1d5cb11888c9188b2bcc4df79c876a97684609d62b"
+        },
+        {
+          "name": "libelf.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libelf.so.1",
+          "sha256": "9750ae785e2718a570c42b3f757eb263a3ba8abf057945e84f749f6ae5a896c5"
+        },
+        {
+          "name": "libuuid.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libuuid.so.1",
+          "sha256": "632fd43a9d8d6f3496833b7e62e7840f397163373dddf8b8eb0b2b7f36593117"
+        },
+        {
+          "name": "libkmod.so.2",
+          "path": "/lib/x86_64-linux-gnu/libkmod.so.2",
+          "sha256": "809c34b8243c8833ee21781e7688f34a0282db75ef5158d16f838f91ef43c251"
+        },
+        {
+          "name": "libblkid.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libblkid.so.1",
+          "sha256": "116b712c143ac68bb59f6d8e32ed8e05e0772c730a9ba55ec544dd28916af58c"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "tool": "usr/sbin/e2fsck",
+      "exit": 0,
+      "version": "e2fsck 1.47.2 (1-Jan-2025)\n\tUsing EXT2FS Library version 1.47.2, 1-Jan-2025",
+      "runtime_dependencies": [
+        {
+          "name": "libext2fs.so.2",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libext2fs.so.2",
+          "sha256": "fa8293e8dfd3a3a5f699e769c60d39a723c5e9ed192e91bd3840765efd162c95"
+        },
+        {
+          "name": "libcom_err.so.2",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libcom_err.so.2",
+          "sha256": "dc4828400674492839b630c001db424cd38e5cecfcf46dbf705a637647e04bea"
+        },
+        {
+          "name": "libblkid.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libblkid.so.1",
+          "sha256": "116b712c143ac68bb59f6d8e32ed8e05e0772c730a9ba55ec544dd28916af58c"
+        },
+        {
+          "name": "libuuid.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libuuid.so.1",
+          "sha256": "632fd43a9d8d6f3496833b7e62e7840f397163373dddf8b8eb0b2b7f36593117"
+        },
+        {
+          "name": "libe2p.so.2",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libe2p.so.2",
+          "sha256": "e436d442d0453c844163c2a5e62b67891d1ceacf19560d4d38bb3444d8099c90"
+        },
+        {
+          "name": "libc.so.6",
+          "path": "/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+        },
+        {
+          "name": "ld-linux-x86-64.so.2",
+          "path": "/lib64/ld-linux-x86-64.so.2",
+          "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "tool": "usr/sbin/debugfs",
+      "exit": 0,
+      "version": "debugfs 1.47.2 (1-Jan-2025)\n\tUsing EXT2FS Library version 1.47.2",
+      "runtime_dependencies": [
+        {
+          "name": "libext2fs.so.2",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libext2fs.so.2",
+          "sha256": "fa8293e8dfd3a3a5f699e769c60d39a723c5e9ed192e91bd3840765efd162c95"
+        },
+        {
+          "name": "libe2p.so.2",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libe2p.so.2",
+          "sha256": "e436d442d0453c844163c2a5e62b67891d1ceacf19560d4d38bb3444d8099c90"
+        },
+        {
+          "name": "libss.so.2",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libss.so.2",
+          "sha256": "dfb6a1cb7aff3e210a4bcccf7a16e9fc775b5070fd467cf81c7dbb8195cb5fc2"
+        },
+        {
+          "name": "libcom_err.so.2",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libcom_err.so.2",
+          "sha256": "dc4828400674492839b630c001db424cd38e5cecfcf46dbf705a637647e04bea"
+        },
+        {
+          "name": "libblkid.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libblkid.so.1",
+          "sha256": "116b712c143ac68bb59f6d8e32ed8e05e0772c730a9ba55ec544dd28916af58c"
+        },
+        {
+          "name": "libuuid.so.1",
+          "path": "/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/lib/x86_64-linux-gnu/libuuid.so.1",
+          "sha256": "632fd43a9d8d6f3496833b7e62e7840f397163373dddf8b8eb0b2b7f36593117"
+        },
+        {
+          "name": "libc.so.6",
+          "path": "/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+        },
+        {
+          "name": "ld-linux-x86-64.so.2",
+          "path": "/lib64/ld-linux-x86-64.so.2",
+          "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "ocr": {
+    "tesseract_path": "/usr/bin/tesseract",
+    "sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+    "version": "tesseract 5.5.0",
+    "english_data_available": true,
+    "pillow_version": "13.0.0",
+    "synthetic_login_text_recognized": true
+  },
+  "repository": {
+    "index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+    "inrelease_signature_verified": true,
+    "e2fsprogs_package_closure": {
+      "e2fsprogs": {
+        "Version": "1.47.2-3+b12",
+        "Architecture": "amd64",
+        "Filename": "pool/main/e/e2fsprogs/e2fsprogs_1.47.2-3+b12_amd64.deb",
+        "Size": "591288",
+        "SHA256": "e9e638eb3e22b5f14d01ce0b28aa512a5a22fcc0e70d1c733444579b67ea236b",
+        "Depends": "logsave"
+      },
+      "libext2fs2t64": {
+        "Version": "1.47.2-3+b12",
+        "Architecture": "amd64",
+        "Filename": "pool/main/e/e2fsprogs/libext2fs2t64_1.47.2-3+b12_amd64.deb",
+        "Size": "212664",
+        "SHA256": "9f5783fa48239e42260d41846fbc6c8b19c233251063524456096195660eaa09",
+        "Depends": "libc6 (>= 2.38)"
+      },
+      "libcom-err2": {
+        "Version": "1.47.2-3+b12",
+        "Architecture": "amd64",
+        "Filename": "pool/main/e/e2fsprogs/libcom-err2_1.47.2-3+b12_amd64.deb",
+        "Size": "25036",
+        "SHA256": "bd43e020b8fed399db3eebf098111f10fba4c436fff99ccad72cc7e27c9764ec",
+        "Depends": "libc6 (>= 2.38)"
+      },
+      "libss2": {
+        "Version": "1.47.2-3+b12",
+        "Architecture": "amd64",
+        "Filename": "pool/main/e/e2fsprogs/libss2_1.47.2-3+b12_amd64.deb",
+        "Size": "29724",
+        "SHA256": "c5d38d71984c1bf774c1254238636e605fc4e0dc24d853f709921eb740327f4a",
+        "Depends": "libcom-err2, libc6 (>= 2.34)"
+      },
+      "libblkid1": {
+        "Version": "2.41.5-0+deb13u1",
+        "Architecture": "amd64",
+        "Filename": "pool/main/u/util-linux/libblkid1_2.41.5-0+deb13u1_amd64.deb",
+        "Size": "171612",
+        "SHA256": "81535f3c2c0efc732965907c8749103a0a26377c761622c9ce39b4c92dcde52f",
+        "Depends": "libc6 (>= 2.38)"
+      },
+      "libuuid1": {
+        "Version": "2.41.5-0+deb13u1",
+        "Architecture": "amd64",
+        "Filename": "pool/main/u/util-linux/libuuid1_2.41.5-0+deb13u1_amd64.deb",
+        "Size": "37848",
+        "SHA256": "c1bf4c4c3ff48c57fabf93307dfb56996b60cfa33927afc4158b5db36fb2721e",
+        "Depends": "libc6 (>= 2.38)"
+      },
+      "logsave": {
+        "Version": "1.47.2-3+b12",
+        "Architecture": "amd64",
+        "Filename": "pool/main/e/e2fsprogs/logsave_1.47.2-3+b12_amd64.deb",
+        "Size": "24864",
+        "SHA256": "aa028720743b79bd054749af34c501c093f0ab5e044e4dc44273765be5e95de5",
+        "Depends": "libc6 (>= 2.34)"
+      }
+    }
+  },
+  "filesystem_inspection": "Both firmware modes inspect ext4 boot/state copies with e2fsck and debugfs; no host FAT helper is referenced",
+  "legacy_mode": "Uses the same host tools and firmware selection; no additional executable paths",
+  "host_libc": "System libc and loader remain in use; non-libc filesystem-tool dependencies resolve to the scoped tool root",
+  "side_effects": {
+    "vm_started": false,
+    "host_package_install": false,
+    "host_mount_or_block_device": false,
+    "network_or_firewall_change": false,
+    "product_or_harness_modified": false
+  }
+}

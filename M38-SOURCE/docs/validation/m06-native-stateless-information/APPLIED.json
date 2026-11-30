@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "APPLIED_SOURCE_STABLE_NOT_COMPILED",
+  "authorization": "Root and OS clean scope2 completion; apply only reviewed stateless-information revision2",
+  "before": {
+    "path": "docs/validation/m06-native-stateless-information/before-native_advanced_services.rs",
+    "bytes": 96249,
+    "sha256": "ed7347c26a06381a4955a3d034e4310ec8e959ed187d96109bd4b2150740ab55",
+    "mode": "0o644"
+  },
+  "after": {
+    "path": "tests/native_advanced_services.rs",
+    "bytes": 104569,
+    "sha256": "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05",
+    "mode": "0o644"
+  },
+  "proposal": {
+    "path": "docs/validation/m06-native-stateless-information/PROPOSAL.json",
+    "bytes": 2142,
+    "sha256": "3e779b4f764bcffc250eca1d694248e92deb89c6cd905886b8e9860ee1b078a7",
+    "mode": "0o644"
+  },
+  "proposed_copy": {
+    "path": "docs/validation/m06-native-stateless-information/proposed-native_advanced_services.rs",
+    "bytes": 104569,
+    "sha256": "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05",
+    "mode": "0o644"
+  },
+  "diff": {
+    "path": "docs/validation/m06-native-stateless-information/proposed.diff",
+    "bytes": 10133,
+    "sha256": "338a3ebcf9eca26477eb08dbc1394df6ae9a2a40fb25e3c0419684648f917a8d",
+    "mode": "0o644"
+  },
+  "formatter": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustfmt",
+    "bytes": 5418320,
+    "sha256": "6e2d5b048877b33b14d5da5670381516b7ec3ee22572b8aff933d090fe6cb664",
+    "mode": "0o755"
+  },
+  "formatter_command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/rust/bin/rustfmt",
+    "--check",
+    "--edition",
+    "2021",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_advanced_services.rs"
+  ],
+  "formatter_exit": 0,
+  "formatter_log": {
+    "path": "docs/validation/m06-native-stateless-information/applied-rustfmt-check.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": "0o644"
+  },
+  "new_ordinary_parser_tests": 1,
+  "ignored_case_count": 1,
+  "ignored_case_count_delta": 0,
+  "wire_scope": "Actual correlated Information-request/reply with exact DNS/client ID, server ID present with bounded shape, no IA and no RA; receive sentinel4097 rejects >4096",
+  "limits": [
+    "No Cargo compile or test execution occurred here.",
+    "No guest or native packet PASS is claimed.",
+    "Server ID is present, not authenticated or compared to a pre-known server DUID.",
+    "Full Advanced and final S40 product service controls require fresh matching native qualification."
+  ]
+}

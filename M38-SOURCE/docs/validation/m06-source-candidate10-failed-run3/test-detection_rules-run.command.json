@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/aegis-network-os/a8c5f6a59098dc2f/out/detection_rules-a8c5f6a59098dc2f",
+    "--test-threads=1",
+    "--format=pretty",
+    "--color=never"
+  ],
+  "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-detection_rules-run",
+  "seconds": 0.016,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795621704453539052,
+    "path": "test-detection_rules-run.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1292,
+    "mode": 420,
+    "mtime_ns": 1795621704466410695,
+    "path": "test-detection_rules-run.stdout.log",
+    "sha256": "925669c276d8ae823ae75de9d5a9b43bbf00c2913e98f1cf43c55ae2255e076b"
+  }
+}

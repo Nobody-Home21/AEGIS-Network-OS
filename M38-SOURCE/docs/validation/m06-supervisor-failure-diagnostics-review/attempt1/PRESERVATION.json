@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T12:58:18.451554+00:00",
+  "result": "FAIL_DIAGNOSTIC_CONTROLS",
+  "scope": "Inert independent tests only; no guest/product/native engine invocation. NUL truncation in the exact shipped BusyBox parser violates malformed-input/control-byte refusal. All values are synthetic; no actual credential read or export.",
+  "counts": {
+    "pass": 55,
+    "fail": 1,
+    "total": 56
+  },
+  "additional_log_nul_comparison": {
+    "host_refused": true,
+    "shipped_busybox_exported_synthetic_prefix": true
+  },
+  "product_changes": false,
+  "source_entries": [
+    {
+      "path": "run.py",
+      "bytes": 11823,
+      "sha256": "f1f9d6cf28a695f52294cedcb854bc0b8816dd572f0719970ca68fb424d446d4"
+    },
+    {
+      "path": "wrapper.sh",
+      "bytes": 12334,
+      "sha256": "1c6b8462aef5e580d5a63918163dc64b7ca6ee3f15329d4bbf952f867cb71882"
+    },
+    {
+      "path": "metadata.awk",
+      "bytes": 5502,
+      "sha256": "2a0fd8de559991c7a5fb5597c75525e952af1a5a29c5e239af2a11d6b455a8c0"
+    },
+    {
+      "path": "logs.awk",
+      "bytes": 971,
+      "sha256": "2e0448f9616babb1bb2aa136fb7fce4eea00674e9e5214738b93d6986f770aaa"
+    },
+    {
+      "path": "CASES.json",
+      "bytes": 169442,
+      "sha256": "55eb4fdda2d71f0b993e0dc82afe5d825886d5a59bac0dedff5478ea98241442"
+    },
+    {
+      "path": "RESULTS.json",
+      "bytes": 26546,
+      "sha256": "e6296fb0300891561afe98f109b155e2fcec997540693e536b42e91f21998fad"
+    },
+    {
+      "path": "LOG-NUL-RESULTS.json",
+      "bytes": 540,
+      "sha256": "cd1135065286fe4f49cd81d220fa3ebaf2d2e8bbeb8a25a700568d22b2e5ddc2"
+    },
+    {
+      "path": "shipped_busybox-state-nul-byte-refused.stdout",
+      "bytes": 152,
+      "sha256": "8978108aa377552af7516475a3cbef7b7d44c6f8cc641a65734965570bde49d3"
+    },
+    {
+      "path": "shipped_busybox-state-nul-byte-refused.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

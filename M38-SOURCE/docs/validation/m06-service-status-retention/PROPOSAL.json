@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "External post-scope proposal only; held input bytes unchanged",
+  "applied": false,
+  "native_execution": false,
+  "records": [
+    {
+      "file": "src/services.rs",
+      "before": "87fa283fe535652036376036b975136659b0daf7b61e151d21ce376a1c8208c8",
+      "proposed": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5",
+      "diff": "services.rs.patch"
+    },
+    {
+      "file": "src/runtime.rs",
+      "before": "333d1ace02a02acbf67efabb48001a0ac242b07ee1e1063aafe2b00b71dbce6e",
+      "proposed": "536505477d294bf3e0d7a9f87a288947f17dbae70d74aaaa5ac8a9d63fd94232",
+      "diff": "runtime.rs.patch"
+    }
+  ],
+  "status_contract": {
+    "configured": "Any retained row for that role, including disabled rows",
+    "configured_interfaces": "All retained role interface names",
+    "eligible": "At least one eligible enabled interface row",
+    "eligible_interfaces": "Enabled eligible role interface names; interfaces is the same list for existing clients",
+    "no_enabled_interfaces": "Master is enabled and configuration exists, but all eligible rows are disabled",
+    "running": "Requires master enablement, configured and eligible rows, exact process/configuration and protocol socket",
+    "health": "Health function and native observation authority are unchanged"
+  },
+  "mutation_contract": "Incoming None for either IPv6/RA master retains that master\u2019s previous effective value; stored legacy None inference remains unchanged",
+  "regression_file": "docs/validation/m06-optional-row-defaults/services_optional_defaults-proposed.rs",
+  "regression_sha256": "6bd4955c4b1f4638a8917441901134179aa8b3974747b8c8900930a36ae4debd",
+  "regression_methods": 6,
+  "unexecuted": true
+}

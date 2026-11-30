@@ -1,0 +1,64 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/appliance/validation/build-native-fixture.py",
+    "--tool-root",
+    "/workspace/scratch/b970c68c70bb/runtime/tools",
+    "--output",
+    "/workspace/scratch/b970c68c70bb/control-repro17-media/diagnostic.iso",
+    "--input",
+    "run.sh=/workspace/scratch/b970c68c70bb/control-repro17-inputs/run.sh",
+    "--input",
+    "reproduce=/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/reproduce",
+    "--input",
+    "reproduce.rs=/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/reproduce.rs",
+    "--input",
+    "BINDINGS.json=/workspace/scratch/b970c68c70bb/control-repro17-inputs/BINDINGS.json",
+    "--input",
+    "expected-reproducer.sha256=/workspace/scratch/b970c68c70bb/control-repro17-inputs/expected-reproducer.sha256",
+    "--input",
+    "expected-controller.sha256=/workspace/scratch/b970c68c70bb/control-repro17-inputs/expected-controller.sha256",
+    "--input",
+    "expected-root.sha256=/workspace/scratch/b970c68c70bb/control-repro17-inputs/expected-root.sha256"
+  ],
+  "inputs": {
+    "run.sh": {
+      "bytes": 2188,
+      "mode": "0o755",
+      "sha256": "8cfda77654349946235efc21ca923797e60457131ae42ef47677ef515e42dfc8"
+    },
+    "reproduce": {
+      "bytes": 16971392,
+      "mode": "0o755",
+      "sha256": "d1514258aa9ec6f915952dd1e3e54d191f670ba1be5c5005c9015318c68c3df3"
+    },
+    "reproduce.rs": {
+      "bytes": 10911,
+      "mode": "0o644",
+      "sha256": "59871450c794bb847dfffac9898182da347bcbce90da0030a5143dfa9a5a7d82"
+    },
+    "BINDINGS.json": {
+      "bytes": 2929,
+      "mode": "0o644",
+      "sha256": "000f0f6362cb5ca1fa1c153ea1c45b496dd405b1a787c5f720be99ab521888ad"
+    },
+    "expected-reproducer.sha256": {
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "d5fee8ef713d7c1f20b9b68b37d7c6b1b1c86800284603cefb36eb0c56b5a7e7"
+    },
+    "expected-controller.sha256": {
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "4d5063ddcd9987ae050de0f75b30b5989fa9667db9fbbdde575dc8cb60b31b46"
+    },
+    "expected-root.sha256": {
+      "bytes": 65,
+      "mode": "0o644",
+      "sha256": "d21cbd6ae7ddbe5c58b2eb1c64172eed0b01e3a0977f737197dea5574895cc39"
+    }
+  },
+  "frozen_builder_sha256": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3",
+  "guest_authorized_scope": "one disposable lab diagnosis guest; no QA lifecycle guest"
+}

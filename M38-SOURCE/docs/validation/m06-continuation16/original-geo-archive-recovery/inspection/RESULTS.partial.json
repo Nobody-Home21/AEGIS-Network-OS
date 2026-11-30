@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "scope": "Known superseded diagnostic-media ZIP only; no execution or mounting",
+  "started_at": "2026-11-25T19:09:48.839929+00:00",
+  "target": {
+    "bytes": 13825304,
+    "sha256": "4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428"
+  },
+  "archive": {
+    "path": "/workspace/scratch/b970c68c70bb/recovered/aegis-0.6-superseded-services-diagnostic-media.zip",
+    "bytes": 257547827,
+    "sha256": "1a2d157b53cceb58f191beeb3a00d1d4a38ac9ed10bc31d5709523ca8504e8f7",
+    "mode": "0o644",
+    "mtime_ns": 1795629928386054978
+  },
+  "xorriso": {
+    "path": "/workspace/scratch/b970c68c70bb/runtime/tools/usr/bin/xorriso",
+    "bytes": 14416,
+    "sha256": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544",
+    "mode": "0o755",
+    "mtime_ns": 1730158195000000000
+  },
+  "records": [
+    {
+      "original_path": "/tmp/aegis-native06-services-fixture4.iso",
+      "archive_member": "media/d643bf9a1d1cfcda1923cdfd0fa014c6fffcae3878a2c02e6f2230d8f1d601da.iso.gz",
+      "compressed": {
+        "bytes": 28555345,
+        "sha256": "760ea0cd404385a88e3fe8e3016c7a03ba70d24b6936d79fa9de808089c7d622"
+      },
+      "verified_iso": {
+        "bytes": 81274880,
+        "sha256": "d643bf9a1d1cfcda1923cdfd0fa014c6fffcae3878a2c02e6f2230d8f1d601da",
+        "mode": "0o644",
+        "mtime_ns": 1795633789634951907
+      },
+      "listing_entries": 1652,
+      "ordinary_files": 1213,
+      "candidate_count": 0,
+      "candidates": [],
+      "inventory": "iso-01-inventory.json",
+      "listing": "iso-01-listing.stdout.txt",
+      "nested_archive_paths": []
+    },
+    {
+      "original_path": "/tmp/aegis-native06-services-fixture5.iso",
+      "archive_member": "media/186a9f8a64cabcfe714f267453a10d798d75796ae2ffeae11da1131418838079.iso.gz",
+      "compressed": {
+        "bytes": 28555668,
+        "sha256": "ff5cafc7341dfb58cbaf35406a1923596ce69816710424a9f12422deedbd5e0f"
+      },
+      "verified_iso": {
+        "bytes": 81274880,
+        "sha256": "186a9f8a64cabcfe714f267453a10d798d75796ae2ffeae11da1131418838079",
+        "mode": "0o644",
+        "mtime_ns": 1795633790306917767
+      },
+      "listing_entries": 1652,
+      "ordinary_files": 1213,
+      "candidate_count": 0,
+      "candidates": [],
+      "inventory": "iso-02-inventory.json",
+      "listing": "iso-02-listing.stdout.txt",
+      "nested_archive_paths": []
+    },
+    {
+      "original_path": "/tmp/aegis-native06-services-fixture6.iso",
+      "archive_member": "media/1db898357cd6503c2e32c646cfdd82c29df4e27fa44e329aeaeebe687c284828.iso.gz",
+      "compressed": {
+        "bytes": 28555748,
+        "sha256": "7b6123fb461a3276286a1528f4782ab92dc6bbc631cb95f2ba0b8a05137ff257"
+      },
+      "verified_iso": {
+        "bytes": 81274880,
+        "sha256": "1db898357cd6503c2e32c646cfdd82c29df4e27fa44e329aeaeebe687c284828",
+        "mode": "0o644",
+        "mtime_ns": 1795633790926886269
+      },
+      "listing_entries": 1652,
+      "ordinary_files": 1213,
+      "candidate_count": 0,
+      "candidates": [],
+      "inventory": "iso-03-inventory.json",
+      "listing": "iso-03-listing.stdout.txt",
+      "nested_archive_paths": []
+    },
+    {
+      "original_path": "/tmp/aegis-native06-services-fixture7.iso",
+      "archive_member": "media/be0fe5eeddf1e2251924cfe2b4e58fffbe2c75ec3e5782d25c5c89eaeedd4078.iso.gz",
+      "compressed": {
+        "bytes": 28566292,
+        "sha256": "6597db0c3ddf4e4fddce2001c584a39bc7c8051b6202b058a724ab4d1e1f43c6"
+      },
+      "verified_iso": {
+        "bytes": 81311744,
+        "sha256": "be0fe5eeddf1e2251924cfe2b4e58fffbe2c75ec3e5782d25c5c89eaeedd4078",
+        "mode": "0o644",
+        "mtime_ns": 1795633791682847861
+      },
+      "listing_entries": 1652,
+      "ordinary_files": 1213,
+      "candidate_count": 0,
+      "candidates": [],
+      "inventory": "iso-04-inventory.json",
+      "listing": "iso-04-listing.stdout.txt",
+      "nested_archive_paths": []
+    },
+    {
+      "original_path": "/tmp/aegis-native06-services-fixture8.iso",
+      "archive_member": "media/1bb61274fa43aa23f49d9a3d6c7f86c4dd9dd5b4942d102c51fc73bb1324a0a5.iso.gz",
+      "compressed": {
+        "bytes": 28606695,
+        "sha256": "2d7cf56c8f772d0dcf61d1f27f720a3f3db9a1a27d5b25feb599600df425d011"
+      },
+      "verified_iso": {
+        "bytes": 81473536,
+        "sha256": "1bb61274fa43aa23f49d9a3d6c7f86c4dd9dd5b4942d102c51fc73bb1324a0a5",
+        "mode": "0o644",
+        "mtime_ns": 1795633792414810673
+      },
+      "listing_entries": 1652,
+      "ordinary_files": 1213,
+      "candidate_count": 0,
+      "candidates": [],
+      "inventory": "iso-05-inventory.json",
+      "listing": "iso-05-listing.stdout.txt",
+      "nested_archive_paths": []
+    },
+    {
+      "original_path": "/tmp/aegis-native06-services-fixture9.iso",
+      "archive_member": "media/c77fdb44c7e1123adc901ef2608083086d9bb49db99ff9ab7a79d7239eef6483.iso.gz",
+      "compressed": {
+        "bytes": 28641838,
+        "sha256": "1820a5584eb04223780bc6a51f99f3395f90cd99daffa08e451c935a9990e932"
+      },
+      "verified_iso": {
+        "bytes": 81604608,
+        "sha256": "c77fdb44c7e1123adc901ef2608083086d9bb49db99ff9ab7a79d7239eef6483",
+        "mode": "0o644",
+        "mtime_ns": 1795633793270767185
+      },
+      "listing_entries": 1652,
+      "ordinary_files": 1213,
+      "candidate_count": 0,
+      "candidates": [],
+      "inventory": "iso-06-inventory.json",
+      "listing": "iso-06-listing.stdout.txt",
+      "nested_archive_paths": []
+    },
+    {
+      "original_path": "/tmp/aegis-native06-services-fixture10.iso",
+      "archive_member": "media/25fb30ef21cf855a519b1ab9a2044fbb0f90624a3d95eb181a2bfe40c93d6868.iso.gz",
+      "compressed": {
+        "bytes": 28636198,
+        "sha256": "605d53d0945550f56d4b3320cb063e0145c1c4b8932ab254b658dee0fae8f3d7"
+      },
+      "verified_iso": {
+        "bytes": 81606656,
+        "sha256": "25fb30ef21cf855a519b1ab9a2044fbb0f90624a3d95eb181a2bfe40c93d6868",
+        "mode": "0o644",
+        "mtime_ns": 1795633794122724303
+      },
+      "listing_entries": 1652,
+      "ordinary_files": 1213,
+      "candidate_count": 0,
+      "candidates": [],
+      "inventory": "iso-07-inventory.json",
+      "listing": "iso-07-listing.stdout.txt",
+      "nested_archive_paths": []
+    },
+    {
+      "original_path": "/tmp/aegis-native06-services-fixture11.iso",
+      "archive_member": "media/33a50c5c269a5cf6cd2fcae84e9b102be2e255d9e5545585b41c2bf7554f119f.iso.gz",
+      "compressed": {
+        "bytes": 28639328,
+        "sha256": "626ac9d44eefa0d7110939e52445a9b3b3541d6c7000ba5fd0bb5cfd3def96d6"
+      },
+      "verified_iso": {
+        "bytes": 81612800,
+        "sha256": "33a50c5c269a5cf6cd2fcae84e9b102be2e255d9e5545585b41c2bf7554f119f",
+        "mode": "0o644",
+        "mtime_ns": 1795633794766691979
+      },
+      "listing_entries": 1652,
+      "ordinary_files": 1213,
+      "candidate_count": 0,
+      "candidates": [],
+      "inventory": "iso-08-inventory.json",
+      "listing": "iso-08-listing.stdout.txt",
+      "nested_archive_paths": []
+    },
+    {
+      "original_path": "/tmp/aegis-native06-services-fixture12.iso",
+      "archive_member": "media/5aff16a29e481433abaaa34273e023df975ab07ce1723cfa246e7fa5640dfed2.iso.gz",
+      "compressed": {
+        "bytes": 28780934,
+        "sha256": "f65d9b31071cad36c4dd1cada0a37f56be5695e8741b59880f55d8a4180457a5"
+      },
+      "verified_iso": {
+        "bytes": 82296832,
+        "sha256": "5aff16a29e481433abaaa34273e023df975ab07ce1723cfa246e7fa5640dfed2",
+        "mode": "0o644",
+        "mtime_ns": 1795633795838638172
+      },
+      "listing_entries": 1652,
+      "ordinary_files": 1213,
+      "candidate_count": 0,
+      "candidates": [],
+      "inventory": "iso-09-inventory.json",
+      "listing": "iso-09-listing.stdout.txt",
+      "nested_archive_paths": []
+    }
+  ],
+  "matches": [],
+  "canonical_source_modified": false,
+  "guest_started": false,
+  "original_payloads_modified": false
+}

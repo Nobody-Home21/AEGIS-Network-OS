@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "kind": "prepared_lifecycle_queue_not_execution_evidence",
+  "created_utc": "2026-11-25T12:36:04.891059+00:00",
+  "guest_authority": "Proxy owns the existing cold-profile/supervisor sequence. No queue invocation starts before its explicit completed-cleanup lease handoff. Exactly one guest at a time.",
+  "no_guest_or_engine_was_started_by_this_preparation": true,
+  "queue": [
+    {
+      "order": 1,
+      "name": "core_retry4",
+      "status": "prepared_not_run",
+      "argv": [
+        "python3",
+        "-u",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/services-topology-check.py",
+        "--tool-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+        "--iso",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+        "--controller",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/bin/aegis",
+        "--services-probe",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-checkpoint/aegis-0.5.0-checkpoint/resume-tools/services-probe",
+        "--dns-query-probe",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-checkpoint/aegis-0.5.0-checkpoint/resume-tools/dns-query-probe-final",
+        "--output-dir",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/core-native",
+        "--label",
+        "engineering",
+        "--expected-version",
+        "0.6.0",
+        "--core",
+        "--core-services-probe",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-checkpoint/aegis-0.5.0-checkpoint/resume-tools/core-services-probe-v1",
+        "--memory-mib",
+        "4096",
+        "--vcpus",
+        "2"
+      ],
+      "driver_log": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/core-native-driver-run4.log",
+      "memory_mib": 4096,
+      "scope": "Entire outer topology/services/core gate, retaining unchanged32 IPv4 and32 IPv6 packet assertions with the strict representation-aware EVE selector."
+    },
+    {
+      "order": 2,
+      "name": "immutable_root_mutation_refusal",
+      "status": "prepared_not_run",
+      "argv": [
+        "python3",
+        "-u",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/squashfs-rejection-check.py",
+        "--tool-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+        "--payload-dir",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10",
+        "--output",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root-rejection-run1.json"
+      ],
+      "driver_log": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root-rejection-driver-run1.log",
+      "scope": "One-byte changed ordinary optical payload must be read, hashed, explicitly rejected for digest mismatch, and enter recovery without product init; original inputs unchanged."
+    },
+    {
+      "order": 3,
+      "name": "installed_bios_legacy",
+      "status": "prepared_not_run",
+      "argv": [
+        "python3",
+        "-u",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/installer-boot-check.py",
+        "--tool-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+        "--image-dir",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10",
+        "--rootfs",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/rootfs.squashfs",
+        "--memory-mib",
+        "4096",
+        "--verify-state",
+        "--verify-topology",
+        "--verify-core",
+        "--verify-extensions",
+        "--verify-ssh",
+        "--geo-csv",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-inputs/IP2LOCATION-LITE-DB.CSV",
+        "--ssh-client-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root",
+        "--ssh-library-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root",
+        "--legacy-iso",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-inputs/aegis-0.4.0-validation-x86_64.iso",
+        "--output",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/installer-bios-run1",
+        "--firmware",
+        "bios"
+      ],
+      "driver_log": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/installer-bios-driver-run1.log",
+      "memory_mib": 4096,
+      "scope": "Complete installer persistence, actual supplied CSV, Geo choices, HTB/FQ-CoDel/PCP, strict pinned SSH LAN login and packet-arrival-bound WAN refusal; duplicate/blank/data protection; pinned0.4 legacy byte preservation and return boot. No diagnostic-only early return."
+    },
+    {
+      "order": 4,
+      "name": "installed_uefi_legacy",
+      "status": "prepared_not_run",
+      "argv": [
+        "python3",
+        "-u",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/installer-boot-check.py",
+        "--tool-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+        "--image-dir",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10",
+        "--rootfs",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/rootfs.squashfs",
+        "--memory-mib",
+        "4096",
+        "--verify-state",
+        "--verify-topology",
+        "--verify-core",
+        "--verify-extensions",
+        "--verify-ssh",
+        "--geo-csv",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-inputs/IP2LOCATION-LITE-DB.CSV",
+        "--ssh-client-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root",
+        "--ssh-library-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root",
+        "--legacy-iso",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-inputs/aegis-0.4.0-validation-x86_64.iso",
+        "--output",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/installer-uefi-run1",
+        "--firmware",
+        "uefi"
+      ],
+      "driver_log": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/installer-uefi-driver-run1.log",
+      "memory_mib": 4096,
+      "scope": "Complete installer persistence, actual supplied CSV, Geo choices, HTB/FQ-CoDel/PCP, strict pinned SSH LAN login and packet-arrival-bound WAN refusal; duplicate/blank/data protection; pinned0.4 legacy byte preservation and return boot. No diagnostic-only early return."
+    },
+    {
+      "order": 5,
+      "name": "qa_ab_restore_bios",
+      "status": "prepared_not_run",
+      "argv": [
+        "python3",
+        "-u",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/update-lifecycle-check.py",
+        "--tool-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+        "--image-dir",
+        "/tmp/aegis-qa06-candidate10-base",
+        "--rootfs",
+        "/tmp/aegis-qa06-candidate10-base/rootfs.squashfs",
+        "--valid-candidate-dir",
+        "/tmp/aegis-qa06-candidate10-601",
+        "--invalid-candidate-dir",
+        "/tmp/aegis-qa06-candidate10-602",
+        "--signing-key",
+        "/tmp/aegis06-disposable-signing/private.json",
+        "--verify-extension-restore",
+        "--ssh-client-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root",
+        "--ssh-library-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root",
+        "--output",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-lifecycle-bios-run1",
+        "--firmware",
+        "bios",
+        "--memory-mib",
+        "4096"
+      ],
+      "driver_log": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-lifecycle-bios-driver-run1.log",
+      "memory_mib": 4096,
+      "scope": "All original34 baseline assertion ASTs retained: wrong passphrase, signed bytes,601 activation/cold boot,602 failed-kernel rollback and sequence floor, actual encrypted restore/deadlines. Optional supported-API synthetic assets add actual both-Geo deletion/restoration, CA identity replacement/restoration, active WG key identity/reference, SSH pin/login continuity and provider reference."
+    },
+    {
+      "order": 6,
+      "name": "qa_ab_restore_uefi",
+      "status": "prepared_not_run",
+      "argv": [
+        "python3",
+        "-u",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/update-lifecycle-check.py",
+        "--tool-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+        "--image-dir",
+        "/tmp/aegis-qa06-candidate10-base",
+        "--rootfs",
+        "/tmp/aegis-qa06-candidate10-base/rootfs.squashfs",
+        "--valid-candidate-dir",
+        "/tmp/aegis-qa06-candidate10-601",
+        "--invalid-candidate-dir",
+        "/tmp/aegis-qa06-candidate10-602",
+        "--signing-key",
+        "/tmp/aegis06-disposable-signing/private.json",
+        "--verify-extension-restore",
+        "--ssh-client-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root",
+        "--ssh-library-root",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root",
+        "--output",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-lifecycle-uefi-run1",
+        "--firmware",
+        "uefi",
+        "--memory-mib",
+        "4096"
+      ],
+      "driver_log": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/qa-lifecycle-uefi-driver-run1.log",
+      "memory_mib": 4096,
+      "scope": "All original34 baseline assertion ASTs retained: wrong passphrase, signed bytes,601 activation/cold boot,602 failed-kernel rollback and sequence floor, actual encrypted restore/deadlines. Optional supported-API synthetic assets add actual both-Geo deletion/restoration, CA identity replacement/restoration, active WG key identity/reference, SSH pin/login continuity and provider reference."
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/bin/aegis",
+      "bytes": 9053272,
+      "mode": "0o755",
+      "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+      "bytes": 114470912,
+      "mode": "0o644",
+      "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-initramfs.cpio.gz",
+      "bytes": 2388535,
+      "mode": "0o644",
+      "sha256": "d89b99396680e09952feae30dbfd2fe2f469693635e6b9c2a9af37cab9db8d6f"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/rootfs.squashfs",
+      "bytes": 75968512,
+      "mode": "0o644",
+      "sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/vmlinuz",
+      "bytes": 15197184,
+      "mode": "0o644",
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-inputs/IP2LOCATION-LITE-DB.CSV",
+      "bytes": 13825304,
+      "mode": "0o644",
+      "sha256": "4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-inputs/aegis-0.4.0-validation-x86_64.iso",
+      "bytes": 79187968,
+      "mode": "0o644",
+      "sha256": "4347f6c817d3556cd05d7ee8fb9acacf750e704f95efd8348116308352488172"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/services-topology-check.py",
+      "bytes": 67464,
+      "mode": "0o755",
+      "sha256": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/core-m05-inspection-selftest.sh",
+      "bytes": 23181,
+      "mode": "0o755",
+      "sha256": "60271d90e143e04e949aa235274bb0dc56407aa65e4a08ad07ccd17d3f4af1a3"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/product-dns-peer.sh",
+      "bytes": 4395,
+      "mode": "0o755",
+      "sha256": "872d858a62e5ab179fa9ec920ece88d6e7050ed892819582b316b1996dcf2ddf"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/squashfs-rejection-check.py",
+      "bytes": 8142,
+      "mode": "0o755",
+      "sha256": "c70ec932a8b905fd4cb1cbfb3b1f042d648d17a423a96b90bcdff49a91d13a33"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/installer-boot-check.py",
+      "bytes": 86518,
+      "mode": "0o755",
+      "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/update-lifecycle-check.py",
+      "bytes": 40598,
+      "mode": "0o755",
+      "sha256": "8ee5dd509edc1d7e6425153d79f6042e5e7348c4b6b63b52de7503500442b788"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/restore-extension-fixture.py",
+      "bytes": 27573,
+      "mode": "0o644",
+      "sha256": "c3dd17a0578e5b9bc5704ef3bb243b2b44ff56ce90be8be722746065a50e0220"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-checkpoint/aegis-0.5.0-checkpoint/resume-tools/services-probe",
+      "bytes": 1432256,
+      "mode": "0o644",
+      "sha256": "8a4d18aa590014c462c27d0f54985e5d19f39ccd2a26db2d263eb7e3910feee6"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-checkpoint/aegis-0.5.0-checkpoint/resume-tools/dns-query-probe-final",
+      "bytes": 1220832,
+      "mode": "0o644",
+      "sha256": "74e36c16b6607411c224842c13fbe7751b0bd56fab9b0aa6d396eb04317e5c81"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-checkpoint/aegis-0.5.0-checkpoint/resume-tools/core-services-probe-v1",
+      "bytes": 1475968,
+      "mode": "0o644",
+      "sha256": "6ec0c09bf8bbd4b0c7101919b8ee3e027aa2117dc3439d7bc6c34bce17e92b1a"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/bin/ssh",
+      "bytes": 1047584,
+      "mode": "0o755",
+      "sha256": "af3b04ec5653755032fc18ad02445e4e51170e75d8bac4265647d423caa9a83e"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/ssh-native/engines-root/usr/bin/ssh-keygen",
+      "bytes": 567744,
+      "mode": "0o755",
+      "sha256": "4a16f170f7c80d6643d3ffada36d396c9d7b1d63238a218628e37af38d6107c0"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-restore-extension-fixture/RESULTS.json",
+      "bytes": 6129,
+      "mode": "0o644",
+      "sha256": "ec7719f7d114cbec0d227f13ba15b5e1a19f44d7c0ed989b47ebbe2931f56542"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-restore-extension-fixture/INDEPENDENT-REVIEW.json",
+      "bytes": 6647,
+      "mode": "0o644",
+      "sha256": "9e1779c2bbdbb0ee05e33d509b51f51137b035e41858f040aae852738b3985f3"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-restore-source-coverage/RESULTS.json",
+      "bytes": 4222,
+      "mode": "0o644",
+      "sha256": "b6417f417c8791c5759a3b7e3ba083e9aa3d872caa48ee5c7097d9865e784360"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-qa10-independent/RESULTS.json",
+      "bytes": 6702,
+      "mode": "0o644",
+      "sha256": "1a280dd1745e01a2b7d18124a226ddde51d0db4c6ed88b2e2536e8c08dea5929"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-buildroot-feasibility/RESULTS.json",
+      "bytes": 26122,
+      "mode": "0o644",
+      "sha256": "40658f19b6d13bf3b0b0c16ad26d507f489e7ab49a0b3f57990d7636d519f48d"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/RESULTS.json",
+      "bytes": 9332,
+      "mode": "0o644",
+      "sha256": "76d4612ade50b66ed13fff737725c88dcc513bdb01319ee542ee77c86dea7ccb"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-ipv6-eve-representation/INDEPENDENT-REVIEW.json",
+      "bytes": 4222,
+      "mode": "0o644",
+      "sha256": "cbc30829ba10625e1e7a8eb9412fb09872fc973ef02047eb4ccbe8f97428feaa"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-base/QA-DERIVATION.json",
+      "bytes": 1366,
+      "mode": "0o644",
+      "sha256": "418b26a044e3a9d389f553a305043b02486b8db864223476adb0676f6b428c27"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-base/vmlinuz",
+      "bytes": 15197184,
+      "mode": "0o644",
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-base/aegis-validation-initramfs.cpio.gz",
+      "bytes": 2388529,
+      "mode": "0o644",
+      "sha256": "65110172a27ccc4ad13583408098936319b4e0b8c12b0496b3c77dd53c2fa544"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-base/initramfs.gz",
+      "bytes": 2388529,
+      "mode": "0o644",
+      "sha256": "65110172a27ccc4ad13583408098936319b4e0b8c12b0496b3c77dd53c2fa544"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-base/rootfs.squashfs",
+      "bytes": 75968512,
+      "mode": "0o644",
+      "sha256": "7bea88eeeead71182bb47e3ede602736b539c0a117f56d74a48e49a472a86c42"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-base/aegis-validation-x86_64-bios.iso",
+      "bytes": 114470912,
+      "mode": "0o644",
+      "sha256": "96d895d1c0fbcbc4ba3b8873952bc7b597f9dd3efd62ed131629facefb5c5639"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-601/QA-DERIVATION.json",
+      "bytes": 1599,
+      "mode": "0o644",
+      "sha256": "9b933d5cbccfbcfd0340c387c6c56228b4f6c4e15010ff175921d6f66ab06ad9"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-601/vmlinuz",
+      "bytes": 15197184,
+      "mode": "0o644",
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-601/aegis-validation-initramfs.cpio.gz",
+      "bytes": 2388528,
+      "mode": "0o644",
+      "sha256": "70850907887fa7fb240a148698f41241f499f0f9410546518d5be39a44f844be"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-601/initramfs.gz",
+      "bytes": 2388528,
+      "mode": "0o644",
+      "sha256": "70850907887fa7fb240a148698f41241f499f0f9410546518d5be39a44f844be"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-601/rootfs.squashfs",
+      "bytes": 75968512,
+      "mode": "0o644",
+      "sha256": "d2999f7d32fc14bce86be2c100db279a8554214ccdc5400dea56acfbc2e72d6a"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-602/QA-DERIVATION.json",
+      "bytes": 1599,
+      "mode": "0o644",
+      "sha256": "fb0861cd4ce332f0b454751faf0a0e74352fd8fc435516a3a2971ece69b23e6d"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-602/vmlinuz",
+      "bytes": 15197184,
+      "mode": "0o644",
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-602/aegis-validation-initramfs.cpio.gz",
+      "bytes": 2388535,
+      "mode": "0o644",
+      "sha256": "11e84779387efafb1fecb6ec23556f99b67b2fd4b6bed05d349c8ab721f72293"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-602/initramfs.gz",
+      "bytes": 2388535,
+      "mode": "0o644",
+      "sha256": "11e84779387efafb1fecb6ec23556f99b67b2fd4b6bed05d349c8ab721f72293"
+    },
+    {
+      "path": "/tmp/aegis-qa06-candidate10-602/rootfs.squashfs",
+      "bytes": 75968512,
+      "mode": "0o644",
+      "sha256": "6c72a35c00284adcdb8414d7c6e0cab95aaf2816eead04eed1578d7eff4cc548"
+    }
+  ],
+  "resource_plan": {
+    "workspace_free_bytes_observed": 200437760,
+    "tmp_free_bytes_observed": 2719473664,
+    "installer_tmp_free_reservation_bytes": 2147483648,
+    "reservation_scope": "Planning reserve, not a measured upper bound. Temporary images are sparse4GiB logical files and sparse inspection/duplicate copies. Check actual allocations/headroom while running; no concurrent compression, compiler or guest.",
+    "installer_memory_mib": 4096,
+    "private_signing_key": "Used only by authorized disposable QA packer at execution; no private key bytes were read, hashed, exported or copied by this preparation."
+  },
+  "native_restore_limits": [
+    "Provider secret reference only; actual secret restoration has separately bound source coverage.",
+    "Nonempty observed-pattern memory has separately bound source coverage; no fabricated runtime observations or native persistence claim.",
+    "WG active key/reference is replaced then restored; original authoritative key is not API-deleted, and no peer handshake is claimed.",
+    "SSH proves pinned host identity continuity and authenticated login, not deletion of the native host key.",
+    "UTM is disabled in this API fixture; no scan/AV private-bank restoration proof is claimed by it."
+  ],
+  "scope": "Prepared exact commands and readback identities only. Source591/DOM218 baselines retain their original frozen manifests and are not rerun or widened by this plan."
+}

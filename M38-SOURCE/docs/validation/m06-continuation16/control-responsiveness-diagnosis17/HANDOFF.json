@@ -1,0 +1,39 @@
+{
+  "all345_current_source18_inputs_unchanged_by_preservation": true,
+  "candidate_actions_not_executed": [
+    "copy candidate dependency libraries",
+    "compile candidate reproducer",
+    "create candidate diagnosis ISO",
+    "launch candidate guest",
+    "execute candidate short or170-second probe loop"
+  ],
+  "candidate_actions_performed": [
+    "read source18 frozen manifest",
+    "read prebuild artifact log"
+  ],
+  "candidate_diagnosis_compiled_by_this_agent": false,
+  "candidate_diagnosis_media_created_by_this_agent": false,
+  "candidate_guest_or_probe_started_by_this_agent": false,
+  "candidate_work_stopped_on_parent_instruction_after_reported_safety_review_rejection": true,
+  "connection_slot_occupancy_measured": false,
+  "current_source18_manifest_sha256": "2ee311975902052a2d4d99dc4cd82349cb6e369ccbac601e6725aa967e87ad81",
+  "diagnosis_related_processes_at_handoff": [],
+  "historical_source_files_extracted_only_from_verified_source17_archive": true,
+  "new_guest_or_test_executed_during_preservation": false,
+  "no_retry_or_alternative_candidate_execution": true,
+  "original_source17_native_ConfirmPolicy_reset_reproduced_by_lab": false,
+  "production_credentials_or_private_QA_key_read_or_copied": false,
+  "public_evidence_sources_copied_unchanged": true,
+  "recorded_at_utc": "2026-11-25T19:16:57.335766+00:00",
+  "schema_version": 1,
+  "source17_complete_qualification": {
+    "failed": 0,
+    "frozen_inputs": 345,
+    "ignored": 20,
+    "passed": 664,
+    "targets": 40
+  },
+  "source17_unchanged_receipt": "long/guest/SOURCE17-UNCHANGED-AFTER.json",
+  "source18_qualification_status": "pending; no source18 PASS claimed",
+  "task": "preserve completed source17 diagnosis and stop candidate replay"
+}

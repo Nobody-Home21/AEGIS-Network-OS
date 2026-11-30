@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-11-24T07:09:36.040Z",
+  "engine": "jsdom 31.0.1",
+  "input": "Embedded HTML and JavaScript served by the running controller; real lab API and isolated worker",
+  "binary_sha256": "dedca33625e57696b4cd1e245ecf078f189cfbcb95f9df6f7c87242d9ffdc6b0",
+  "binary_bytes": 4593776,
+  "live_enforcement": false,
+  "results": [
+    {
+      "test": "Management service starts in a private temporary lab state",
+      "result": "PASS"
+    },
+    {
+      "test": "Running binary embeds the exact current HTML and JavaScript",
+      "result": "PASS"
+    },
+    {
+      "test": "Management response supplies a restrictive CSP",
+      "result": "PASS"
+    },
+    {
+      "test": "Invalid administrator password leaves protected workspace hidden",
+      "result": "PASS"
+    },
+    {
+      "test": "Successful login clears the password input",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator session is not written to browser storage",
+      "result": "PASS"
+    },
+    {
+      "test": "Lab enforcement status is explicit",
+      "result": "PASS"
+    },
+    {
+      "test": "Lock control is outside the sidebar hidden by mobile CSS",
+      "result": "PASS"
+    },
+    {
+      "test": "Startup display shows the configured management endpoint",
+      "result": "PASS"
+    },
+    {
+      "test": "Startup metadata renders as escaped literal text",
+      "result": "PASS"
+    },
+    {
+      "test": "Network view marks the lab boundary without inventing a DHCP lease",
+      "result": "PASS"
+    },
+    {
+      "test": "Initial-password notice provides a voluntary password change action",
+      "result": "PASS"
+    },
+    {
+      "test": "Password update clears credential fields and closes the modal",
+      "result": "PASS"
+    },
+    {
+      "test": "Old default password no longer authenticates",
+      "result": "PASS"
+    },
+    {
+      "test": "Default-password notice disappears after a real password change",
+      "result": "PASS"
+    },
+    {
+      "test": "Password is stored as the shared salted hash, without plaintext",
+      "result": "PASS"
+    },
+    {
+      "test": "Every configured physical-interface identity has a management control",
+      "result": "PASS"
+    },
+    {
+      "test": "Initial interface roles and LAN-only web management are explicit",
+      "result": "PASS"
+    },
+    {
+      "test": "Interface form stages actual rename, MTU and addressing while preserving MAC identity",
+      "result": "PASS"
+    },
+    {
+      "test": "Interface label is safely escaped",
+      "result": "PASS"
+    },
+    {
+      "test": "Connectivity confirmation commits the staged network settings",
+      "result": "PASS"
+    },
+    {
+      "test": "Committed network changes visibly retain the server audit warning",
+      "result": "PASS"
+    },
+    {
+      "test": "WAN selection is disabled until explicitly permitted",
+      "result": "PASS"
+    },
+    {
+      "test": "Explicit WAN selection persists through the real management-settings API",
+      "result": "PASS"
+    },
+    {
+      "test": "Rollback restores the prior interface name",
+      "result": "PASS"
+    },
+    {
+      "test": "Lab fixture button ingests two explicitly labeled records",
+      "result": "PASS"
+    },
+    {
+      "test": "Untrusted evidence renders as literal text without injected markup",
+      "result": "PASS"
+    },
+    {
+      "test": "Periodic refresh preserves an edited inline policy form",
+      "result": "PASS"
+    },
+    {
+      "test": "Autonomy policy is staged and confirmed through the UI",
+      "result": "PASS"
+    },
+    {
+      "test": "Manual form produces an actual compiled nftables rule",
+      "result": "PASS"
+    },
+    {
+      "test": "Manual evaluation position inserts the new rule before the broad default allow",
+      "result": "PASS"
+    },
+    {
+      "test": "Manual rule name is safely escaped in the table",
+      "result": "PASS"
+    },
+    {
+      "test": "Compiled preview displays real compiler output",
+      "result": "PASS"
+    },
+    {
+      "test": "Provider form persists a real loopback Ollama configuration",
+      "result": "PASS"
+    },
+    {
+      "test": "Isolated worker calls the configured local model endpoint once",
+      "result": "PASS"
+    },
+    {
+      "test": "Untrusted model reasoning is safely escaped",
+      "result": "PASS"
+    },
+    {
+      "test": "Reviewed action activates with bounded lifetime and zone in lab mode",
+      "result": "PASS"
+    },
+    {
+      "test": "False-positive feedback withdraws and suppresses the exact action",
+      "result": "PASS"
+    },
+    {
+      "test": "Learning view displays feedback safely",
+      "result": "PASS"
+    },
+    {
+      "test": "overview workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "firewall workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "network workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "defense workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "evidence workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "learning workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "providers workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "audit workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "settings workspace renders a single heading and safe content",
+      "result": "PASS"
+    },
+    {
+      "test": "rules firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "nat firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "raw firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "mangle firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "service_ports firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "address_lists firewall tab renders",
+      "result": "PASS"
+    },
+    {
+      "test": "Freeze control persists the autonomous-action freeze",
+      "result": "PASS"
+    },
+    {
+      "test": "Resume control removes the autonomous-action freeze",
+      "result": "PASS"
+    },
+    {
+      "test": "Logout clears protected DOM content and a stale refresh cannot repopulate it",
+      "result": "PASS"
+    },
+    {
+      "test": "Lock hides console and clears credential input",
+      "result": "PASS"
+    },
+    {
+      "test": "Automatic authenticated refresh stops after lock",
+      "result": "PASS"
+    },
+    {
+      "test": "DOM runtime completed without JavaScript errors",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "failure": null,
+  "limitations": [
+    "DOM integration only: no real browser rendered pixels or mobile geometry.",
+    "Dialog showModal/close and structuredClone use minimal compatibility shims.",
+    "CSP headers are checked structurally; browser CSP enforcement is not tested.",
+    "The model response is an explicitly labeled local protocol fixture, not a real LLM quality evaluation.",
+    "Startup metadata escaping uses an explicit status fixture; actual boot behavior is validated separately in QEMU.",
+    "Network audit-warning presentation uses an explicit response fixture after a real successful confirmation; storage fault behavior is validated separately.",
+    "Live firewall enforcement is disabled; host networking is never changed."
+  ]
+}

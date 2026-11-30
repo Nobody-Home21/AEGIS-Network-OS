@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "operation": "reviewed-core-0.5.0-overlay",
+  "profile": "engineering",
+  "fresh_buildroot_build": false,
+  "base_release": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.4.0",
+    "sequence": 400,
+    "state_schema": 2
+  },
+  "release": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.5.0",
+    "sequence": 500,
+    "state_schema": 3
+  },
+  "input_iso_sha256": "4347f6c817d3556cd05d7ee8fb9acacf750e704f95efd8348116308352488172",
+  "output_iso_sha256": "7ad9d8ffe63b32b09d1348966ed2dbe623b652abe10bdb2b20b47642d6f37be7",
+  "input_iso_bytes": 79187968,
+  "output_iso_bytes": 79405056,
+  "input_initramfs_sha256": "485a7ec5ac11345d00f872e4095c5b8f5b7d0ed6dd0163a8a1976ec3738900f7",
+  "output_initramfs_sha256": "ef6c95ea73e4824eda11094587673d1cfa9fccaae2cda922cf626078a1a42b53",
+  "controller_sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e",
+  "kernel_sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed",
+  "source_date_epoch": 1795564800,
+  "iso_changed_regular_files": [
+    "/boot/SHA256SUMS",
+    "/boot/initramfs.gz"
+  ],
+  "all_other_iso_regular_payloads_byte_identical": true,
+  "iso_boot_metadata": "Reviewed El Torito/system-area layout replayed; bootloader payloads unchanged",
+  "iso_payload_inventory_before": {
+    "/EFI/BOOT/BOOTX64.EFI": {
+      "lba": 14189,
+      "bytes": 3596288,
+      "sha256": "42cb82501b6c6ddf56f875a2006ae16fdc5f8ca0c00ab74db35fd89751ae863a"
+    },
+    "/EFI/efiboot.img": {
+      "lba": 34,
+      "bytes": 16777216,
+      "sha256": "9f315cb718ff57d5b405016f323c1c291bf4c188fa28d32a7868cc63b760a11c"
+    },
+    "/boot/SHA256SUMS": {
+      "lba": 16004,
+      "bytes": 153,
+      "sha256": "34d1369f5749f8633bfeea817e03bf07d94ba18bf0f72643177400417d4cadf7"
+    },
+    "/boot/grub/grub.cfg": {
+      "lba": 8245,
+      "bytes": 245,
+      "sha256": "4ba51c47ada61d4ae7ebbd30594c653f6106dbb5e71ed4e97daad9fa745779bb"
+    },
+    "/boot/initramfs.gz": {
+      "lba": 16005,
+      "bytes": 46102411,
+      "sha256": "485a7ec5ac11345d00f872e4095c5b8f5b7d0ed6dd0163a8a1976ec3738900f7"
+    },
+    "/boot/vmlinuz": {
+      "lba": 8246,
+      "bytes": 12171200,
+      "sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed"
+    },
+    "/isolinux/isolinux.bin": {
+      "lba": 8226,
+      "bytes": 38912,
+      "sha256": "f5f094179678cde3a858666ec008d27a19a7419e3cb6c48058c6c10db70d4b15"
+    },
+    "/isolinux/isolinux.cfg": {
+      "lba": 15945,
+      "bytes": 302,
+      "sha256": "9d742c5a4c0d20e50cc496d0992ce5075f7b946899843b26ca4d6812d70c4735"
+    },
+    "/isolinux/ldlinux.c32": {
+      "lba": 15946,
+      "bytes": 118724,
+      "sha256": "04f7a2be02cf16f4216b52c3a9f5add8fae55ca1557d6561759201733fe856cc"
+    }
+  },
+  "iso_payload_inventory_after": {
+    "/EFI/BOOT/BOOTX64.EFI": {
+      "lba": 14189,
+      "bytes": 3596288,
+      "sha256": "42cb82501b6c6ddf56f875a2006ae16fdc5f8ca0c00ab74db35fd89751ae863a"
+    },
+    "/EFI/efiboot.img": {
+      "lba": 34,
+      "bytes": 16777216,
+      "sha256": "9f315cb718ff57d5b405016f323c1c291bf4c188fa28d32a7868cc63b760a11c"
+    },
+    "/boot/SHA256SUMS": {
+      "lba": 16004,
+      "bytes": 153,
+      "sha256": "90f1a22cdb672919555262802b01f70763f6391d74a61294c7c8e6877a0d5515"
+    },
+    "/boot/grub/grub.cfg": {
+      "lba": 8245,
+      "bytes": 245,
+      "sha256": "4ba51c47ada61d4ae7ebbd30594c653f6106dbb5e71ed4e97daad9fa745779bb"
+    },
+    "/boot/initramfs.gz": {
+      "lba": 16005,
+      "bytes": 46318142,
+      "sha256": "ef6c95ea73e4824eda11094587673d1cfa9fccaae2cda922cf626078a1a42b53"
+    },
+    "/boot/vmlinuz": {
+      "lba": 8246,
+      "bytes": 12171200,
+      "sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed"
+    },
+    "/isolinux/isolinux.bin": {
+      "lba": 8226,
+      "bytes": 38912,
+      "sha256": "f5f094179678cde3a858666ec008d27a19a7419e3cb6c48058c6c10db70d4b15"
+    },
+    "/isolinux/isolinux.cfg": {
+      "lba": 15945,
+      "bytes": 302,
+      "sha256": "9d742c5a4c0d20e50cc496d0992ce5075f7b946899843b26ca4d6812d70c4735"
+    },
+    "/isolinux/ldlinux.c32": {
+      "lba": 15946,
+      "bytes": 118724,
+      "sha256": "04f7a2be02cf16f4216b52c3a9f5add8fae55ca1557d6561759201733fe856cc"
+    }
+  },
+  "unchanged_elf_userland_except": [
+    "usr/bin/aegis",
+    "usr/sbin/bridge"
+  ],
+  "appliance_shell_entrypoints_reviewed": [
+    "etc/init.d/S40aegis",
+    "init",
+    "usr/sbin/aegis-auto-install",
+    "usr/sbin/aegis-console-credentials",
+    "usr/sbin/aegis-console-info",
+    "usr/sbin/aegis-network-monitor"
+  ],
+  "embedded_dns_fixture": {
+    "paths": [
+      "tests/policy-fixtures/default-dnsmasq.conf"
+    ],
+    "sha256": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5",
+    "unchanged": true
+  },
+  "local_resolver": "nameserver 127.0.0.1",
+  "public_update_trust_unchanged": true,
+  "signed_update_bundle_created": false,
+  "kernel_support": {
+    "kind": "exact-debian-kernel-with-pinned-module-addition",
+    "kernel_version": "6.12.117+deb13-amd64",
+    "kernel_sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed",
+    "kernel_package_sha256": "ca712d36790184f6ac125ce2b20ea4e2202ae6bb7817b7de268f1f0115ccda73",
+    "module_added": "kernel/net/bridge/netfilter/nft_meta_bridge.ko",
+    "module_sha256": "6d66db3e05271483bafaa729b9233b673eafd5cb46f9dc7580a928c8a0019559",
+    "module_dependency_sha256": {
+      "kernel/net/netfilter/nf_tables.ko": "fe2859d7c523132eeb676e8cd8915922925ca7f9505ae46c8336f4a65a251342",
+      "kernel/net/bridge/bridge.ko": "66862a9b8f7e2214455bc245df46f10865a9651c5d6054f57347c048c2c3cd55"
+    },
+    "bridge_sha256": "34f7420a2b3f83983099e327fe7940fc2ed1ed3cd8b3c72f81d2052272b34257",
+    "iproute2_package_sha256": "7b2dcade4a83ded723fcab21c5a53c47f29352c9c5e1661a089a1e481b3fb48a",
+    "depmod_sha256": "a775c12b9d71d9548654ff98ecc0e5e3378bdaccd52ccb62fa80a5f41e849caf",
+    "dependency_indexes_regenerated_in_private_directory": true
+  },
+  "build_inputs": [
+    {
+      "path": "kmod",
+      "sha256": "a775c12b9d71d9548654ff98ecc0e5e3378bdaccd52ccb62fa80a5f41e849caf"
+    },
+    {
+      "path": "xorriso",
+      "sha256": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544"
+    },
+    {
+      "path": "nft_meta_bridge.ko.xz",
+      "sha256": "5018b5557161d2b7d0ad42bbd8fe643f6e4ec782aff412d66c73c0c78f6d9554"
+    },
+    {
+      "path": "bridge",
+      "sha256": "34f7420a2b3f83983099e327fe7940fc2ed1ed3cd8b3c72f81d2052272b34257"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/aegis/release.json",
+      "sha256": "33fce3b16137ce185e3f9c7739a3dd0687b12274774560aa52cfcfa0f657780b"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "sha256": "c29a2a6f0907453490a006954a0353787ca1ac99214f9e0a6d2e7b587c6e4071"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-credentials",
+      "sha256": "048cd3a770d6a1d97ace40b72611202e3dc86758e8e8103354169f5afa24d0eb"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-info",
+      "sha256": "79aea48a3e715004883401cfa99803be92e4da182b83ecbde5474c46b865b45d"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217"
+    },
+    {
+      "path": "appliance/validation/controller-hotfix.py",
+      "sha256": "0a8ff15b513fef9399b3c4a0ee8dbc1528ba10a4f48d75272fbc8f8f16a7df6f"
+    },
+    {
+      "path": "appliance/validation/core-image.py",
+      "sha256": "da0e2720ba360c1dceb27565b86619a69e76cd42dcd472e5386b97b6053fd4e9"
+    },
+    {
+      "path": "appliance/validation/init",
+      "sha256": "09d0fa7cbf79ad862ee01747c39406e29ed9a4a8b1a9f610c49460a405510f87"
+    },
+    {
+      "path": "appliance/validation/install.sh",
+      "sha256": "78fdf40ca728cd98be765d634310492e244cca4d2a935f8eb89891a49f549ae1"
+    },
+    {
+      "path": "appliance/validation/repack-profile.py",
+      "sha256": "d008bfd9ca98e1f9eaeed2711032be46afe4ba4bf5b903e97e458f434d53f632"
+    },
+    {
+      "path": "target/release/aegis",
+      "sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e"
+    },
+    {
+      "path": "tests/policy-fixtures/default-dnsmasq.conf",
+      "sha256": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5"
+    }
+  ],
+  "xorriso_sha256": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544",
+  "qualification": "Exact-image runtime gates required separately",
+  "replaced_entries": [
+    {
+      "path": "/etc/aegis/release.json",
+      "before_sha256": "752e5b7be4d88fb5a53692c09e237b357ec23d8e1d394c9bb45172d2a76d3f5e",
+      "after_sha256": "33fce3b16137ce185e3f9c7739a3dd0687b12274774560aa52cfcfa0f657780b",
+      "before_bytes": 192,
+      "after_bytes": 192,
+      "before_mode": "0o100644",
+      "after_mode": "0o100644",
+      "other_metadata_unchanged": true
+    },
+    {
+      "path": "/etc/init.d/S40aegis",
+      "before_sha256": "e95d7485286b2b6e792bef5f6a2abb39471cb6a41275415a6b2f8621a952b33a",
+      "after_sha256": "c29a2a6f0907453490a006954a0353787ca1ac99214f9e0a6d2e7b587c6e4071",
+      "before_bytes": 22607,
+      "after_bytes": 23506,
+      "before_mode": "0o100755",
+      "after_mode": "0o100755",
+      "other_metadata_unchanged": true
+    },
+    {
+      "path": "/init",
+      "before_sha256": "2edd08995acb1b5cc31eca1002194c793b2168a560423f0c143cf7e018d15d58",
+      "after_sha256": "09d0fa7cbf79ad862ee01747c39406e29ed9a4a8b1a9f610c49460a405510f87",
+      "before_bytes": 1998,
+      "after_bytes": 2014,
+      "before_mode": "0o100755",
+      "after_mode": "0o100755",
+      "other_metadata_unchanged": true
+    },
+    {
+      "path": "/lib/modules/6.12.117+deb13-amd64/modules.alias",
+      "before_sha256": "292cbfe94b1d70b8996d25be965a271e433a38c24f3531a133542ed1f9481254",
+      "after_sha256": "7d13b3848315ccde661f9653f5caf9864986efdbf5aa40ee9ccc7f9b95a22522",
+      "before_bytes": 48320,
+      "after_bytes": 48358,
+      "before_mode": "0o100644",
+      "after_mode": "0o100644",
+      "other_metadata_unchanged": true
+    },
+    {
+      "path": "/lib/modules/6.12.117+deb13-amd64/modules.alias.bin",
+      "before_sha256": "bf63d6e302b44e56d03442ac10adb70f0e419a9d078cf0531a5fbf109dee00a1",
+      "after_sha256": "e4c959b7abe6cd89004d6e557937a279c55981c723947ad455a739bf681dd1a4",
+      "before_bytes": 49933,
+      "after_bytes": 49963,
+      "before_mode": "0o100644",
+      "after_mode": "0o100644",
+      "other_metadata_unchanged": true
+    },
+    {
+      "path": "/lib/modules/6.12.117+deb13-amd64/modules.dep",
+      "before_sha256": "de7a8ee565dec7fd26b9d309ea5d61737eb175933552acdda9a8e4dd32dbc7e8",
+      "after_sha256": "fa2fe60be9892a42596b3a7f89b10c93db49b4ab4b2e3abee11a057e22cdeea2",
+      "before_bytes": 35761,
+      "after_bytes": 35973,
+      "before_mode": "0o100644",
+      "after_mode": "0o100644",
+      "other_metadata_unchanged": true
+    },
+    {
+      "path": "/lib/modules/6.12.117+deb13-amd64/modules.dep.bin",
+      "before_sha256": "5e531a0b666c6ab5da9de56b620fd5c1019d83e4bf722e74e830162477e2c7c1",
+      "after_sha256": "efd3d5342dfe69aea08acb209c0c2ebee3c1d983ad92e994c83ca7bc13a05914",
+      "before_bytes": 46500,
+      "after_bytes": 46751,
+      "before_mode": "0o100644",
+      "after_mode": "0o100644",
+      "other_metadata_unchanged": true
+    },
+    {
+      "path": "/lib/modules/6.12.117+deb13-amd64/modules.symbols.bin",
+      "before_sha256": "e5a6317883740b12c8dc844ebd2087b3003b45ed52e98ec9ca89bfed18dcb89d",
+      "after_sha256": "459035aa0be0f70c7f3d8cf321633f546b1b554f581577410f4b0b2a9c34e86e",
+      "before_bytes": 60958,
+      "after_bytes": 60958,
+      "before_mode": "0o100644",
+      "after_mode": "0o100644",
+      "other_metadata_unchanged": true
+    },
+    {
+      "path": "/usr/bin/aegis",
+      "before_sha256": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+      "after_sha256": "b144e1e09fb2ce1f4e01235634ed7f406277bea9e0900d599e3c53f5f1280c3e",
+      "before_bytes": 6116944,
+      "after_bytes": 6459072,
+      "before_mode": "0o100755",
+      "after_mode": "0o100755",
+      "other_metadata_unchanged": true
+    },
+    {
+      "path": "/etc/aegis/image-kind",
+      "before_sha256": "c0447f7e9f7509d22c3248504da52aa66e566d87aded7ca5a1e5221213501291",
+      "after_sha256": "17cf3cee520c578d3d03a1ae4ad4451c12f60d39ca899be58bffb805e251b892",
+      "before_bytes": 109,
+      "after_bytes": 155,
+      "before_mode": "0o100644",
+      "after_mode": "0o100644",
+      "other_metadata_unchanged": true
+    }
+  ],
+  "added_entries": [
+    {
+      "path": "/usr/sbin/bridge",
+      "sha256": "34f7420a2b3f83983099e327fe7940fc2ed1ed3cd8b3c72f81d2052272b34257",
+      "bytes": 174712,
+      "mode": "0o100755"
+    },
+    {
+      "path": "/lib/modules/6.12.117+deb13-amd64/kernel/net/bridge/netfilter",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": "0o40755"
+    },
+    {
+      "path": "/lib/modules/6.12.117+deb13-amd64/kernel/net/bridge/netfilter/nft_meta_bridge.ko",
+      "sha256": "6d66db3e05271483bafaa729b9233b673eafd5cb46f9dc7580a928c8a0019559",
+      "bytes": 20247,
+      "mode": "0o100644"
+    }
+  ],
+  "removed_entries": [],
+  "changed_entries": 10,
+  "added_entry_count": 3,
+  "removed_entry_count": 0,
+  "all_other_records_byte_identical": true,
+  "original_archive_entries": 1870,
+  "output_archive_entries": 1873
+}

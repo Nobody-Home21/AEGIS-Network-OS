@@ -1,0 +1,63 @@
+{
+  "schema_version": 11,
+  "scope": "Intermediate engineering-image diagnostics. Original failed or interrupted run outcomes are preserved. Passing subcases and independent readback analysis do not convert a failed aggregate gate to a pass.",
+  "image_provenance": "Debian signed-package userland plus source-built Linux 6.12.117; these are not the frozen 0.5 source or engineering inputs and not a fully source-built 0.6 userland.",
+  "observed_passing_subcases": [
+    "Geo IPv4 same-flow denial/reallow, IPv6 and simultaneous dual-family enforcement, uncovered-family unknown controls",
+    "Actual granular nft check and apply; semantic readback with 13 chains, 2 named sets, 34 rules; three UDP masked/full-width mark-copy cases",
+    "NTS-KE certificate validation and authenticated time samples",
+    "Squid native generated configuration preflight after helper closure correction",
+    "ClamAV full signed-database cold start at 94,986 ms; clean/EICAR/encrypted-ZIP verdicts",
+    "Geo administration gate: exact authorized IPv4/IPv6/ND and source/interface restrictions survive raw DROP, NOTRACK, DNAT and granular-output policies",
+    "After independent archive enforcement: full signed ClamAV readiness97,309ms; raw clean/EICAR, benign ZIP independently scanned members, ZIP EICAR, encryptedZIP denial and expansionZIP LimitExceeded",
+    "After constrained FQ-CoDel observation normalization: unchanged QoS reapply, foreign-qdisc refusal, VLAN PCP egress/ingress and bounded TX queue checks pass before advanced-link initialization",
+    "Candidate6 actual local control boundary passes all five root/non-root transport checks; unknown-peer case runs as nobody",
+    "Candidate6 with local kernel4: complete unchanged Geo/QoS/advanced packet gate passes in24.55s, including WireGuard handshake+payload, GRE payload, VRF routing, ownership-safe disable and interrupted native link creation recovery",
+    "Actual supplied13,825,304-byte CSV parsed inside Aegis:284,067rows/245countries; native nft check/apply/readback proves78,062 intervals for123country selection,7,621 for all245, and exact restored-default digest with0blocked intervals",
+    "Candidate6/kernel4 DNSSEC gate completes six checks: valid AD, bogus SERVFAIL without answer, signed NXDOMAIN, validated cache, authoritative reachability and signed-private-answer rebinding protection.",
+    "Candidate7 immutable-root negative gate proves exact ordinary optical root payload was read and hashed, rejects one byte flip with explicit digest-mismatch reason, enters recovery without product init, and preserves all original inputs (five checks).",
+    "Candidate7 real UTM startup verifies protected /dev/shm and all five owned native processes; verified-origin TLS bump delivers scanned clean content, unauthenticated ICAP is rejected, and Redis hits still trigger mandatory fresh scanning.",
+    "Candidate7 advanced peer gate proves NTS-KE authenticated time, bidirectional BGP learned routes with native Established JSON readback, and OSPF route exchange before the later DHCP fixture receive failure.",
+    "Candidate7 DHCP-only services-v9 case passes: real relay DORA, stateful DHCPv6 lease, and SLAAC/stateless RA prefixes/flags. The corrected diagnostic waits for native peer readiness and retransmits bounded requests; original failed v8 aggregate remains unchanged.",
+    "Candidate7 HA-only services-v9 reaches peer master, Aegis backup, FTFW external cache replication and Aegis VIP promotion before failing the separate promotion-to-kernel state assertion. This does not qualify complete HA or flow continuity.",
+    "Candidate7 complete32-check IPv4 IDS/IPS native gate: exact delivered-controller compilation, native nft check/apply, real Suricata7.0.10 NFQUEUE clean/alert/drop and EVE evidence, absent-listener fail-closed/bypass, restored clean traffic and exact-owned cleanup. Production sensor supervision/privilege drop is explicitly outside this isolated fixture scope.",
+    "Candidate7 audit-v13 independently proves strict CA/IP-verified TLS collector data exchange and then delivers the first actual product audit event. Queued delivery after a service-generation change still fails; the aggregate remains failed.",
+    "Intermediate native2 with corrected root ownership completes the unchanged v13 HA selector in10.37s: unicast VRRP backup/promotion, FTFW peer cache replication and automatic promotion-to-kernel conntrack commit. Script-security remains enabled; split-brain/fencing and end-to-end flow continuity are separate gates.",
+    "Native2 services-v14 audit selector completes in71.71s: strict CA/exact-IP TLS data control, actual product event delivery, observed disconnected destination, live native queue count1 retained across service-generation restart, authenticated eventual delivery and source-position continuity."
+  ],
+  "remaining_failures_at_this_checkpoint": [
+    "Corrected Squid6.13 is packaged and native2 boots. Short TLS retry passes direct strict IPv4/IPv6 identity controls, then refuses activation because the linked rotation-metadata parser does not accept its native version format. Root is diagnosing the exact parser boundary; no proxy packet pass is inferred. Controller7 also needs the reviewed rotation correction in the next final controller.",
+    "Managed SSH backend packages, signed provenance, cgroup2/PIDS runtime and source-profile settings are prepared; actual login, rejection, complete session cleanup and installed host-key persistence are not yet qualified.",
+    "Final image complete UTM/advanced peers, product-supervisor, BIOS/UEFI installed persistence and QA-only signed A/B gates remain pending."
+  ],
+  "qualification_boundary": "Final 0.6 native aggregate, product restart, installed persistence and signed A/B lifecycle gates remain separate. Frozen 0.5 milestone pass reports are stored in m05-resumed directories.",
+  "resolved_intermediate_failures": [
+    "TC ingress action pipeline now explicitly continues and actual IPv4/IPv6 selected IFB byte deltas pass",
+    "Candidate4 FRR account membership corrected; candidate5b peers exchange BGP/OSPF routes before fixture reaches missing vtysh",
+    "Diagnostic management PATH resolution corrected; unchanged fixture then passes",
+    "Standalone scan guard closes the observed Clam archive-size bypass; full proxy-delivery gate remains separate",
+    "Matching vtysh and conntrack are packaged in candidate6; complete routing/HA peer gate still pending",
+    "Preserved all original ISO bytes; redundant external payload files removed only after direct ISO extraction and exact hash comparison, with per-image restoration receipts",
+    "Local kernel patch installs ownership alias during completed NEWLINK; unchanged full v8 passes. Initial shell oversized-alias negative case failed because iproute2 rejected in userspace before its incorrectly expected RTNETLINK status; corrected fixture labels this boundary explicitly.",
+    "Common immutable init mounts and verifies /dev/shm before native engines; candidate7 real UTM startup passes this boundary and progresses into scanned TLS delivery.",
+    "DNSSEC diagnostic answers now use public address literals without contacting them, and an explicit signed-private-answer case confirms the unchanged product rebinding guard.",
+    "FRR vtysh configuration and dynamically loaded PAM helper closure are packaged; candidate7 reaches and passes native BGP JSON/OSPF routing assertions.",
+    "First SquashFS rejection run observed the correct digest mismatch but its wrapper sampled before the subsequent recovery message. The bounded wrapper now waits for both and the unchanged corruption case passes.",
+    "Inspection run1 stopped in the outer diagnostic wrapper because BusyBox ash selected its built-in ip applet. Run2 uses explicit /usr/sbin/ip for namespace setup/exec/cleanup; observed-default guard and32 traffic assertions are unchanged.",
+    "The exact synthesized-root owner defect is reproduced with an unprivileged mksquashfs control. Explicit root UID/GID0 and0755 now produce correct root/controller ancestry while preserving an unrelated UID65520 data file; native2 real-image readback confirms the correction.",
+    "OpenSSL diagnostic collector null-stdin EOF no longer blocks the initial TLS/audit test. Strict independent TLS/data and first product audit delivery now pass; later durable-queue assertion remains separate.",
+    "Native2 automatic HA retry confirms that root-owned filesystem ancestry resolves Keepalived refusal without weakening script-security or changing the helper sequence. Original candidate7 manual-only failure remains preserved.",
+    "Audit diagnosis now waits for an observed disconnect and proves active stored/queued count rather than finding a raw message in disk-buffer bytes. Original candidate7 later-queue failure remains preserved; unchanged TLS verification and source-position assertions pass on native2.",
+    "PD fixture now waits for non-tentative peer link-local before Kea start, verifies actual owned UDP547 readiness, and keeps the complete passive socket guard alive. Original no-sockets and EBADF failures remain preserved; native2 reaches real server status replies but the delegation gate is still failed.",
+    "PD-v15 explicitly binds the diagnostic local subnet to its listening pwan interface. The unchanged product dhcpcd receives actual IA_PD, downstream /64 RA is observed, the lease is saved and reacquired after service restart in10.43s. Earlier no-socket/no-subnet failures remain preserved; this diskless selector does not establish disk-only persistence."
+  ],
+  "observed_component_results": [],
+  "native2_pd_result": {
+    "passed": true,
+    "selector": "pd",
+    "full_suite": false,
+    "elapsed_seconds": 10.43,
+    "log_sha256": "84a61e70391a20c7a20d13ca0920e071dbc9bb9edc491dbcf6318f8947d53c5e",
+    "disk_only_persistence_tested": false
+  }
+}

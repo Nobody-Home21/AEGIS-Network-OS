@@ -1,0 +1,167 @@
+{
+  "action": {
+    "created_at": 1795609754,
+    "expires_at": 1795609774,
+    "proposal": {
+      "action": "block_host",
+      "duration_seconds": 20,
+      "evidence_ids": [
+        "av-d213bb39a881f63699d002b07cbe141c",
+        "eve-92e6535bdb92e1efcdac49f7498399dc"
+      ],
+      "id": "adaptive-794141a7c30c1f47e9c56c35",
+      "policy_revision": 1,
+      "reason": "Independent packet and malware sensors corroborate activity by this host",
+      "target": "192.168.50.100",
+      "zone": "lan"
+    }
+  },
+  "actual_routed_and_proxy_packet_denial": true,
+  "automatic_code_generation": false,
+  "benign_client_control": true,
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "disk_persistence": false,
+  "external_model_quality": false,
+  "geo_output_packets": true,
+  "htb_fq_codel_bytes": true,
+  "native_scan_event": {
+    "dst_ip": "192.0.2.2",
+    "event_type": "aegis_content_scan",
+    "evidence_scope": "authenticated_proxied_response_object",
+    "malicious_bytes_released": false,
+    "src_ip": "192.168.50.100",
+    "timestamp": 1795609752,
+    "verdict": {
+      "bytes": 68,
+      "cache_hit": false,
+      "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+      "object_sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "policy_digest": "fce88f53e00a17c2e5fa1112da6fcea521ca6645fea7b03d14241dc691423bb3",
+      "reason": "antivirus inspection blocked the object",
+      "scanned_at": 1795609752,
+      "signature": "Eicar-Test-Signature",
+      "verdict": "malware"
+    }
+  },
+  "passed": true,
+  "production_reader_and_local_broker": true,
+  "real_wall_clock_expiry": true,
+  "recovery": {
+    "actuator_running_during_expiry": true,
+    "kernel_observation_after_expiry_ms": 1623,
+    "kernel_set_absence_observed_unix_ms": 1795609775623,
+    "native_scan_record": {
+      "dst_ip": "192.0.2.2",
+      "event_type": "aegis_content_scan",
+      "evidence_scope": "authenticated_proxied_response_object",
+      "malicious_bytes_released": false,
+      "src_ip": "192.168.50.100",
+      "timestamp": 1795609776,
+      "verdict": {
+        "bytes": 37,
+        "cache_hit": true,
+        "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+        "object_sha256": "b818923824c737008ae0c70019a4745f929402beefd4c4bcc96991f0523a5796",
+        "policy_digest": "fce88f53e00a17c2e5fa1112da6fcea521ca6645fea7b03d14241dc691423bb3",
+        "reason": "complete object scanned",
+        "scanned_at": 1795609776,
+        "signature": null,
+        "verdict": "clean"
+      }
+    },
+    "proxy_delivery_after_expiry_ms": 2194,
+    "proxy_fresh_scan_delivery_observed_unix_ms": 1795609776194,
+    "routed_clean_observed_unix_ms": 1795609775755,
+    "scheduled_expiry_unix_ms": 1795609774000
+  },
+  "scope": "one IPv4 diagnostic cross-sensor incident; explicit proxy object AV and routed packet IPS are separate paths",
+  "signature_inputs": [
+    {
+      "bytes": 23446449,
+      "name": "daily.cvd",
+      "sha256": "97a3e7e506970492d274ce1153b02972ea723e57c569a76fdc8fd2f9e0e04454"
+    },
+    {
+      "bytes": 89072577,
+      "name": "main.cvd",
+      "sha256": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365"
+    },
+    {
+      "bytes": 281702,
+      "name": "bytecode.cvd",
+      "sha256": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb"
+    }
+  ],
+  "source_evidence": [
+    {
+      "dst_ip": "",
+      "id": "av-d213bb39a881f63699d002b07cbe141c",
+      "kind": "malware",
+      "severity": 9,
+      "source": "clamav",
+      "src_ip": "192.168.50.100",
+      "summary": "ClamAV signature Eicar-Test-Signature; object 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f; delivery blocked",
+      "timestamp": 1795609752
+    },
+    {
+      "dst_ip": "192.0.2.2",
+      "id": "eve-92e6535bdb92e1efcdac49f7498399dc",
+      "kind": "alert",
+      "severity": 9,
+      "source": "suricata",
+      "src_ip": "192.168.50.100",
+      "summary": "Suricata signature 9900601: AEGIS COEXISTENCE harmless alert. Action: allowed",
+      "timestamp": 1795609753
+    }
+  ],
+  "suricata_decrypted_proxy_http": false,
+  "suricata_packet_event": {
+    "alert": {
+      "action": "allowed",
+      "category": "",
+      "gid": 1,
+      "rev": 1,
+      "severity": 1,
+      "signature": "AEGIS COEXISTENCE harmless alert",
+      "signature_id": 9900601
+    },
+    "app_proto": "http",
+    "dest_ip": "192.0.2.2",
+    "dest_port": 18080,
+    "direction": "to_server",
+    "event_type": "alert",
+    "flow": {
+      "bytes_toclient": 60,
+      "bytes_toserver": 266,
+      "dest_ip": "192.0.2.2",
+      "dest_port": 18080,
+      "pkts_toclient": 1,
+      "pkts_toserver": 3,
+      "src_ip": "192.168.50.100",
+      "src_port": 48614,
+      "start": "2026-11-25T12:29:13.748230+0000"
+    },
+    "flow_id": 398875900260303,
+    "http": {
+      "hostname": "192.0.2.2",
+      "http_method": "GET",
+      "http_port": 18080,
+      "http_user_agent": "curl/8.14.1",
+      "length": 0,
+      "protocol": "HTTP/1.1",
+      "url": "/aegis-coexistence-alert"
+    },
+    "pkt_src": "wire/pcap",
+    "proto": "TCP",
+    "src_ip": "192.168.50.100",
+    "src_port": 48614,
+    "timestamp": "2026-11-25T12:29:13.752554+0000",
+    "tx_id": 0
+  },
+  "trigger_reply": {
+    "exit_code": 0,
+    "http_status": 200,
+    "received_bytes": 37
+  },
+  "trigger_to_observed_action_millis": 1023
+}

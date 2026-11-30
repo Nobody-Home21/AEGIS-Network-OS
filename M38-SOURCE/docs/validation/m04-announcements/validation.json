@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-11-25T00:21:13.502418+00:00",
+  "source_frozen": true,
+  "changed_files_sha256": {
+    "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis": "e95d7485286b2b6e792bef5f6a2abb39471cb6a41275415a6b2f8621a952b33a",
+    "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217",
+    "appliance/buildroot/board/x86_64/busybox.fragment": "98896f65bae70273d5dea88ffa6f9dd9b5db552ef615f07af535d0de3e051161",
+    "appliance/buildroot/configs/aegis_x86_64_defconfig": "f61bb05dc9ce2c118b7e3ab32d1bcf9074ca3c0ffdee5bbe91bf939ab0de9ae6",
+    "appliance/validation/test-network-announcements.py": "502672f697e4186d256ad08c7e34de169ff4692bee70cf0232169cbd86f8cb73"
+  },
+  "controller_sha256": "0ea4b9e928ff0bf22f5b64bcc0b3580c497835902df5d0733e4be4b94636d6e1",
+  "controller_rebuilt": false,
+  "tests": {
+    "command": "python3 appliance/validation/test-network-announcements.py",
+    "passed": 15,
+    "failed": 0,
+    "seconds": 3.574,
+    "exit_code": 0
+  },
+  "shell_syntax": {
+    "S40aegis": "pass",
+    "aegis-network-monitor": "pass"
+  },
+  "git_diff_check": "pass",
+  "actual_product_guest_one_frame_validation_complete": false,
+  "capabilities": "busybox-capabilities.json",
+  "private_before_after_diffs": [
+    "S40aegis.patch",
+    "aegis-network-monitor.patch"
+  ],
+  "causal_diagnostic": ".validation/m04-rollback-diagnostic/results/engineering-20261125T000659Z-328e82/packet-headers.json",
+  "limits": {
+    "interfaces": 32,
+    "assigned_ipv4_per_interface": 8,
+    "concurrent_interface_workers": 8,
+    "frames_per_address": 1,
+    "per_address_applet_deadline_seconds": 1,
+    "maximum_split_priority_batches": 5,
+    "conservative_applet_deadline_allowance_seconds": 40,
+    "wall_clock_startup_guarantee": false
+  },
+  "deferred_state": "Root-owned mode0700 volatile directory /run/aegis/announcement-pending, per-interface mode0600 markers only for carrier-down deferral; monitor checks configured enabled L3 owner and carrier-up independently of fingerprint; no retry loop while disconnected or after a hard applet/send failure",
+  "remaining_gate": "Audited candidate4 images, passive actual product ARP + explicit rollback reconnection, exact pinned BusyBox c1 measurement, and serialized final installer/native gates"
+}

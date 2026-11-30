@@ -1,0 +1,7 @@
+{
+  "kind": "read-only preparation parser correction",
+  "initial_attempt": "SHA256-only selector stopped on GCC catalog without publishing a feasibility result",
+  "correction": "Retain and validate either declared SHA256 or SHA512; GCC/binutils publish SHA512 pins",
+  "source_modified": false,
+  "network_or_build_started": false
+}

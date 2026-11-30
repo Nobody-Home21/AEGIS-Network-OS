@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "passed": 21,
+  "failed": 0,
+  "ignored": 1,
+  "command": "cargo test --locked --offline --jobs 1 --test utm -- --test-threads=1",
+  "source": {
+    "src/utm.rs": {
+      "bytes": 130901,
+      "sha256": "e5ad63931e0861eb2f65cf794e18daa5117530ba17136e08c4e1b34dd38f8734"
+    },
+    "tests/utm.rs": {
+      "bytes": 19054,
+      "sha256": "d2a49708a574d554cfdff43914d70d7a3d00ce7c5178dfadd5208a5e347f39b9"
+    }
+  },
+  "log": {
+    "bytes": 1745,
+    "sha256": "aa4e288cfc5d6967c334505d192b5c0f030f7e0ce6559c478911a4acd5a243f1"
+  },
+  "native_followup": "v17 short TLS gate; exact pinger_disable setting should avoid prior failed raw-socket helper"
+}

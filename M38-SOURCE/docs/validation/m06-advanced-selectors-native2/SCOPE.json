@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "Individually selected isolated native advanced service cases, engineering candidate7-native2 with kernel6.12.117-aegis06.1",
+  "full_peer_suite_pass": false,
+  "installed_disk_persistence_pass": false,
+  "current_controller_release_qualification": false,
+  "host_network_changes": false,
+  "cases": [
+    {
+      "case": "ha",
+      "fixture_version": "v13",
+      "receipt": "advanced-ha-run1.json",
+      "receipt_sha256": "61b8adfe48a72ed1c54f72b95e339efd4b3654b4cb6308346dd469acb9976db7",
+      "guest_log": "advanced-ha-run1.guest.log",
+      "guest_log_sha256": "db54bcdef41c8d4003212618f6182b2666c5985fc0bdcb475700b424153ad96d",
+      "appliance_iso_sha256": "e79de4f64313186b6767865758e9db707f46901ff393799778e749f1cc932702",
+      "passed": true
+    },
+    {
+      "case": "audit",
+      "fixture_version": "v14",
+      "receipt": "advanced-audit-run1.json",
+      "receipt_sha256": "3b4aebadd97a8f30906d927b513fa1c9c1178b2be33502dbf869d3938e68be03",
+      "guest_log": "advanced-audit-run1.guest.log",
+      "guest_log_sha256": "cfb9c72e4bc1549a8e0d2c313d395063f0240008a44db55f12a4b0340486b177",
+      "appliance_iso_sha256": "e79de4f64313186b6767865758e9db707f46901ff393799778e749f1cc932702",
+      "passed": true
+    },
+    {
+      "case": "pd",
+      "fixture_version": "v15",
+      "receipt": "advanced-pd-run2.json",
+      "receipt_sha256": "58f3a2e0cba43535291d46fab3f176861d2cc3fbae6c00b2d73f1333273ed6b7",
+      "guest_log": "advanced-pd-run2.guest.log",
+      "guest_log_sha256": "84a61e70391a20c7a20d13ca0920e071dbc9bb9edc491dbcf6318f8947d53c5e",
+      "appliance_iso_sha256": "e79de4f64313186b6767865758e9db707f46901ff393799778e749f1cc932702",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "HA v13 matches the shipped controller7 notification helper; later SSH-bearing receipt schemas require a matching rebuilt helper.",
+    "Audit v14 links its source-bound library and does not call a shipped controller notification helper.",
+    "HA proves VRRP promotion plus FTFW external-cache-to-kernel commit, not split-brain fencing or end-to-end application flow continuity.",
+    "Audit proves verified TLS delivery and reliable queued-message retention across a service generation change; it does not prove disk-only reboot persistence or application-level exactly-once delivery.",
+    "PD v15 proves IA_PD allocation, downstream /64 router advertisement, saved lease state and reacquisition after service restart. The guest has no writable disk, so this does not establish disk-only reboot persistence."
+  ]
+}

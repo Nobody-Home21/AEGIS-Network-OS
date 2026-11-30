@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "recorded_at": "2026-11-25T18:48:59.485401+00:00",
+  "pins": {
+    "qualification17/bin/aegis": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+    "qualification17/frozen-inputs.json": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+    "engineering12/IMAGE-MANIFEST.json": "0efa3a363ea947534d6b6a2cc2821d9cb6d99e6f221216782a9d77eb51afeacf",
+    "engineering12/aegis-validation-x86_64-bios.iso": "d9b36d9bad145d00bb92fbfd66b89f79303a9fa15802b5c57f9708a49cf61056",
+    "native17/aegis-engineering12-native-diagnostics.iso": "c0053f7c32c1fc444ce44ce96c5db55eeb885774900e557c9b7fc8d3f578fa37"
+  },
+  "helper_sha256": {
+    "appliance/validation/native-engine-guest-check.py": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d",
+    "appliance/validation/boot-check.py": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "appliance/validation/origin-boot-check.py": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+  },
+  "frozen_source_inputs_unchanged": 345
+}

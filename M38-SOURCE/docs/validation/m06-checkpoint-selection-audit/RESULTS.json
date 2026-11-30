@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "result": "NO_CONFIRMED_LIVE_SECRET_IDENTIFIED_WITH_EXPLICIT_LIMITS",
+  "captured_at": "2026-11-25T12:05:50.790173+00:00",
+  "scope": "Read-only audit of the current checkpoint packager selection, including nested source archives; no credential was printed, used, tested against a service, or changed.",
+  "packager": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/package-work-checkpoint.py",
+    "bytes": 5032,
+    "sha256": "4194572550e211b9542784440e86cc49d3d213485040a9398c5a7bba302fe664"
+  },
+  "selection": {
+    "files": 3255,
+    "bytes": 134385140,
+    "manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-checkpoint-selection-audit/SELECTED-INPUTS.json",
+      "bytes": 723219,
+      "sha256": "ae4ad11db968e821eca844b72aa361b6fdb078b9a7f7dd73902c25efc7419d6c"
+    },
+    "initial_files": 3229,
+    "initial_archive_members": 1192,
+    "initial_expanded_archive_bytes": 197352365,
+    "unique_initial_contents_scanned": 2209,
+    "archive_limits": {
+      "max_object_bytes": 134217728,
+      "max_expanded_bytes": 2147483648,
+      "max_depth": 4
+    },
+    "metadata_delta": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-checkpoint-selection-audit/METADATA-DELTA.json",
+      "bytes": 10114,
+      "sha256": "9b0c7ffd7b8371f071b9aae51d74a1fb279299b9fa6250492e88f7f3a345a743"
+    },
+    "all_final_selected_bytes_and_modes_rechecked": true,
+    "audit_documents_added_after_selected_snapshot": true
+  },
+  "confirmed_live_deployment_credential_found": false,
+  "runtime_authority_file_candidates": [],
+  "deliberate_test_private_key": {
+    "file": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/ai_test_server.key",
+      "bytes": 1704,
+      "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025"
+    },
+    "complete_private_key_occurrences_same_hash": 6,
+    "certificate": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/ai_test_server.pem",
+      "bytes": 1208,
+      "sha256": "784ae6e3309b87fc4b6add8303a9d37291296f39f375724c2394a1d044e83bda"
+    },
+    "public_ca": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/ai_test_ca.pem",
+      "bytes": 1164,
+      "sha256": "af88d39d47b2b5e296f63141e4bc786db66159047d791499b4aad8876ee5dc30"
+    },
+    "matches_test_leaf_public_key": true,
+    "leaf_is_non_ca": true,
+    "only_san_is_localhost_dns": true,
+    "public_test_fixture_not_a_deployment_or_signing_key": true,
+    "use_sites": [
+      "tests/ai_tls.rs",
+      "tests/milestone_recovery.rs",
+      "tests/http-origin-regression.cjs",
+      "appliance/validation/origin-boot-check.py",
+      "src/backup.rs #[cfg(test)] module"
+    ],
+    "absent_from_release_dep_info_and_controller_payload": true,
+    "absent_from_image10_file_inventory": true,
+    "private_ca_key_not_found_in_selection": true
+  },
+  "other_pattern_matches": [
+    {
+      "file": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/test-diagnostic-console.py",
+        "bytes": 2069,
+        "sha256": "aca4253effc686b4cc47bb44e75618f2ae06360dc72c681b663b6f1c731c9fa1"
+      },
+      "classification": "Deliberate redaction-test credentials and bearer fixture; named test_private_values_json_credentials_and_bearers_are_redacted."
+    },
+    {
+      "file": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/test-installer-credentials.py",
+        "bytes": 5107,
+        "sha256": "6897051189e04e66b9c8af160798f6807870157497fd0682e34ece4c5a309250"
+      },
+      "classification": "Deliberate transport-error redaction/bounding test fixture."
+    },
+    {
+      "file": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/ai_providers.rs",
+        "bytes": 20557,
+        "sha256": "1a7c30dad85bb42be018f53dde2e7959480232b16d72c5a4416b99dc8f3270da"
+      },
+      "classification": "Public test expectation in openai_compatible_preserves_prefix_token_parameter_and_secret_header."
+    },
+    {
+      "file": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/api_security.rs",
+        "bytes": 13102,
+        "sha256": "6b7e82b7e9d8e9a7d53afb1309f50712f869cc93f0ddb513240fa2ba9dd1b47b"
+      },
+      "classification": "Public password/session-revocation test fixture."
+    },
+    {
+      "file": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/automatic-network-check.py",
+        "bytes": 26727,
+        "sha256": "a134ec1b9e1dedc7871cabc0a041045dacaa9f04972f126e0870d0858b4bc66e"
+      },
+      "classification": "Regex capture expression inside diagnostic CLIENT_INIT text, not a credential literal."
+    }
+  ],
+  "legacy_token_label_finding": {
+    "files": [
+      {
+        "path": "docs/validation/final-iso-vga-boot.log",
+        "bytes": 20380,
+        "sha256": "46abdca38490dc2a6cb95d22878c09475603453632e22df20ab30b42e90a2657",
+        "line": 295
+      },
+      {
+        "path": "docs/validation/final-source-iso-vga-boot.log",
+        "bytes": 20379,
+        "sha256": "aba117c503828c5fbee6bd78deeba89cb14681fae06308601f34cd7881bbe783",
+        "line": 295
+      },
+      {
+        "path": "docs/validation/history/m03-engineering-native-before-stat-gates.log",
+        "bytes": 21879,
+        "sha256": "6b9db09e4f91721ad6d54e9ff025fb4759a8437659440849120909ea24680865",
+        "line": 313
+      },
+      {
+        "path": "docs/validation/history/m03-source-native-before-stat-gates.log",
+        "bytes": 21877,
+        "sha256": "4c8a19f1cfcdf38f3589fe6692cfb250a5d9347a1c821d52166ef0c65e669c5a",
+        "line": 313
+      },
+      {
+        "path": "docs/validation/iso-vga-boot.log",
+        "bytes": 19896,
+        "sha256": "a4a47165e1ed6fbea7661d14a9f29efc6a4ebc60d84474964c2817f4be040d32",
+        "line": 285
+      },
+      {
+        "path": "docs/validation/m03-engineering-native.log",
+        "bytes": 24726,
+        "sha256": "07f6dc75835796a29f476efde61c5d13855fc35c71105b3f571b46f6738beba8",
+        "line": 323
+      },
+      {
+        "path": "docs/validation/m03-source-native.log",
+        "bytes": 24729,
+        "sha256": "878a4c35cc93a533640d1ee9c1b74d6cb75e882121aaf76b240afd46e58bfed9",
+        "line": 323
+      },
+      {
+        "path": "docs/validation/v0.1/iso-vga-boot.log",
+        "bytes": 15641,
+        "sha256": "81038fd22bd46b8cea93826c30957d9238ae91ee15d3438a8d5faa407f9775d0",
+        "line": 221
+      }
+    ],
+    "distinct_literals": 1,
+    "literal_bytes": 27,
+    "literal_is_hex": false,
+    "contents_or_value_digest_emitted": false,
+    "generation_or_redaction_provenance": "Unestablished from retained source/log context; not classified as a confirmed live secret.",
+    "retained_frozen05_checkpoint_text_scan": {
+      "files": 1031,
+      "bytes": 50588190,
+      "other_matches": "Only identical historical log copies."
+    },
+    "current_token_authority_rejects_by_format": true,
+    "authority_source_files": [
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/runtime.rs",
+        "bytes": 93989,
+        "sha256": "28e122c99fe4f5484882a937fd5ada364d2c224c66d3da4dbcc3731a550b41ab"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/server.rs",
+        "bytes": 51621,
+        "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/auth.rs",
+        "bytes": 27252,
+        "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+      }
+    ],
+    "reason": "Frozen runtime token loading requires exactly64 hexadecimal bytes; server and web-session bearer authentication require length64. The27-byte historical literal cannot be accepted on those paths.",
+    "credential_was_used": false,
+    "historical_evidence_changed": false,
+    "export_transform_applied": false,
+    "decision": "Retain original filename/hash-bound evidence in this private project delivery; no redaction solely for a literal proven unusable as a shipped-controller bearer token."
+  },
+  "country_database": {
+    "external_input": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-inputs/IP2LOCATION-LITE-DB.CSV",
+      "bytes": 13825304,
+      "sha256": "4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428"
+    },
+    "included_in_packager_selection": false,
+    "full_content_matches_in_selected_files_and_expanded_members": [],
+    "source_filename_literal_in_production_rust": false,
+    "matching_file_hash_in_image10_inventory": false,
+    "synthetic_csv_files": [
+      {
+        "path": "docs/validation/m06-utm-candidate9/run1-failed/compiler-comment-proof/input.csv",
+        "bytes": 46,
+        "sha256": "625eae75d3a3bcb07ad6c7ddf0416ec256205ec31ae327ae616cd3675722d370"
+      }
+    ],
+    "interface_evidence": [
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/geo.rs",
+        "bytes": 45272,
+        "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/main.rs",
+        "bytes": 23338,
+        "sha256": "69af3cb7379dd08ff5c7236ba29235414c3a37e5d82649c6244bf6e4087a2034"
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/server.rs",
+        "bytes": 51621,
+        "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+      }
+    ],
+    "finding": "Production imports caller-provided bytes/path through Aegis; the supplied full database is an external diagnostic upload/input. The selected46-byte CSV is an explicit synthetic diagnostic fixture."
+  },
+  "limits": [
+    "This bounded filename/format/content-pattern and source-use review is not a proof that arbitrary unknown secret formats can never occur.",
+    "The initial source/doc selection changed only by separately recorded metadata/audit preservation; those deltas were scanned and the final selection was read back unchanged.",
+    "Later files added after this snapshot require their own binding; the audit output itself contains only metadata and no matched values.",
+    "Private QA/update-signing keys outside the selected project trees were neither read nor copied by this audit.",
+    "Original frozen591 source,218 DOM and prior native receipts were not rewritten; no guest, networking, native service, or compiler was started."
+  ]
+}

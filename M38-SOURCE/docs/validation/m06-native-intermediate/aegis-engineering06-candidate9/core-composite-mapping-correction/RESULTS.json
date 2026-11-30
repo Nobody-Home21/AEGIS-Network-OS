@@ -1,0 +1,81 @@
+{
+  "scope": "Native CLI composite fixtures and explicit independent IPv4/IPv6 media mappings; no traffic assertion or product change",
+  "parent_harness_sha256": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd",
+  "generation_receipt_sha256": "f262287e3b867c3f945750eed194fd61b47e7314ce4f12131f1fdd167b2fc733",
+  "composite_mappings": [
+    {
+      "media_path": "fixtures/07-services-protocols.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv4/07-services-protocols.nft",
+      "bytes": 5413,
+      "sha256": "9c40ce21fb1de33073e7a6eee772c6fd1ff996a1b144f35570d9b4dafad31a27"
+    },
+    {
+      "media_path": "inspection4/01-default.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv4/01-default.nft",
+      "bytes": 3031,
+      "sha256": "035242ca6ae8812c64b657fd2545f294f81bfb08bb29acbf2185884d281bd2d7"
+    },
+    {
+      "media_path": "inspection4/03-features-ips-closed.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv4/03-features-ips-closed.nft",
+      "bytes": 5150,
+      "sha256": "7c05f7c592d6fb2bcedc7da3be1d8e4ac2fafbba96d78bbf43f7708b6e3a3250"
+    },
+    {
+      "media_path": "inspection4/04-features-ips-bypass.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv4/04-features-ips-bypass.nft",
+      "bytes": 5164,
+      "sha256": "fa4d64e14348ba072f5b403b5a97bed1333ee19ac9dfae6a9bd26e983099c0bc"
+    },
+    {
+      "media_path": "inspection6/01-default.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv6/01-default.nft",
+      "bytes": 2939,
+      "sha256": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c"
+    },
+    {
+      "media_path": "inspection6/03-features-ips-closed.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv6/03-features-ips-closed.nft",
+      "bytes": 3106,
+      "sha256": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957"
+    },
+    {
+      "media_path": "inspection6/04-features-ips-bypass.nft",
+      "source": "appliance/validation/fixtures/core-cli-composite/ipv6/04-features-ips-bypass.nft",
+      "bytes": 3120,
+      "sha256": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef"
+    }
+  ],
+  "actual_parent_mapping_code_executed_without_guest": true,
+  "all_child_scripts_unchanged_from_final_source": true,
+  "all_native_comparison_assertions_retained": true,
+  "registered_methods_passed": 23,
+  "tests": [
+    {
+      "module": "test-services-resolver.py",
+      "methods_passed": 7,
+      "module_sha256": "5e38dacedb599e89efc6c16a673144ced98afe784149823eb636855917d15408",
+      "log_sha256": "43726d0f775be60e9c7f76e318f4b126b9a60dc724ffe94ead9ed10e08d8b56d"
+    },
+    {
+      "module": "test-services-readiness.py",
+      "methods_passed": 4,
+      "module_sha256": "bdcd1daf7c0cbdea5b3982ea30ca70008a7fd03bbd0284e1b25cb22f26b523da",
+      "log_sha256": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6"
+    },
+    {
+      "module": "test-services-ipv6-probe.py",
+      "methods_passed": 2,
+      "module_sha256": "86aaec803716f952396189e0e4b244a335c89f388f11383c4991d7f4711231d2",
+      "log_sha256": "4a161cc7b3a2a7650a43c693841d3032e38bfd52137c410e6ff625e4a510de87"
+    },
+    {
+      "module": "test-core-image.py",
+      "methods_passed": 10,
+      "module_sha256": "f645246db2eb6ce95567b5e7395b1b840b69d2055e3352bfcba33ced7125ca4d",
+      "log_sha256": "2024a9eeea644f5cbf51eed067dfda3bd75e020ae47a41452381af6b2917ba78"
+    }
+  ],
+  "original_comparison_failure": "core-native/engineering-20261125T103134Z-919f17/native-services.log",
+  "native_retry_pending": true
+}

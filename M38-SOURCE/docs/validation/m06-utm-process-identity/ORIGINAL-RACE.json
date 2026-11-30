@@ -1,0 +1,33 @@
+{
+  "kind": "bounded-exact-read-order-own-child-probe",
+  "trials": 1,
+  "duration_seconds": 0.0026892040004895534,
+  "source_sha256": "fd07376a8948be4013b3bcdbaeb2ed0f7e06af7f2c0a5b361e5b52cff400d744",
+  "mismatches": [
+    {
+      "trial": 0,
+      "before": {
+        "pid": 7,
+        "start_time": 2477662,
+        "session": 6,
+        "uid": 1000,
+        "netns": 4026532465,
+        "args_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv": "",
+        "boot": "46cc18dd-c112-4d94-8606-01ffc897da08\n",
+        "exe": "/usr/bin/sleep"
+      },
+      "after": {
+        "pid": 7,
+        "start_time": 2477662,
+        "session": 6,
+        "uid": 1000,
+        "netns": 4026532465,
+        "args_sha256": "b3c1a9a9236613548e0e3a1de9588be935869d037d02530d4637b557b93af22f",
+        "argv": "sleep 30 ",
+        "boot": "46cc18dd-c112-4d94-8606-01ffc897da08\n",
+        "exe": "/usr/bin/sleep"
+      }
+    }
+  ]
+}

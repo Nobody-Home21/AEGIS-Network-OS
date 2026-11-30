@@ -1,0 +1,60 @@
+{
+  "status": "static_draft_checks_pass",
+  "canonical_source_unchanged": true,
+  "frozen_input_count": 345,
+  "source_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "expected_controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "assessment_detached_job_identical_except_indentation": true,
+  "eve_poll_ingest_telemetry_block_identical_except_indentation": true,
+  "rustfmt_parse_and_format_check": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "git_apply_check": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "registered_new_host_tests": 5,
+  "registered_new_native_ignored_tests": 0,
+  "compiled": false,
+  "tests_executed": false,
+  "native_executed": false,
+  "files": [
+    {
+      "path": "src/control.rs",
+      "bytes": 43951,
+      "sha256": "13c7f187457f5fb4fce563c3778030918bc607d55353398649b80d6bf67b86f2",
+      "mode": 420,
+      "mtime_ns": 1795633339034939315
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 56374,
+      "sha256": "cfe582623f0a3afdf804af5b4e40b4e4f6ef6bd8c1684fefb71b8a5fbbed7b95",
+      "mode": 420,
+      "mtime_ns": 1795633225263528805
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 25308,
+      "sha256": "e2ae8d2942947cf60536724a294c28b84568cbc3b6ab8f72fe36f9f25b3313bc",
+      "mode": 420,
+      "mtime_ns": 1795633339034312985
+    }
+  ],
+  "patch": {
+    "path": "CONTROL-FIX18.patch",
+    "bytes": 30851,
+    "sha256": "50867b9a927ac4462c7287ec334620650c970c12a516c13cadc9384dd2bb10b8",
+    "mode": 420,
+    "mtime_ns": 1795633390462272317
+  },
+  "baseline_controller_verified": {
+    "path": "/workspace/scratch/b970c68c70bb/qualification17/bin/aegis",
+    "bytes": 9301560,
+    "sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6"
+  },
+  "independent_read_only_review": "No concrete blocker found in scoped three-file draft; no compile or runtime claim."
+}

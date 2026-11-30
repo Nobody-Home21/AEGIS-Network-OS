@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/target/release/build/aegis-network-os/5a52e40226d3cfdb/out/control_boundary-5a52e40226d3cfdb",
+    "--test-threads=1",
+    "--format=pretty",
+    "--color=never"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-control_boundary-run",
+  "seconds": 0.264,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795631812095585348,
+    "path": "test-control_boundary-run.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1596,
+    "mode": 420,
+    "mtime_ns": 1795631812349889735,
+    "path": "test-control_boundary-run.stdout.log",
+    "sha256": "f87261e4c3ce4d6c7040bc8f4db371b9c0c81c583737b45ff89da36c2ff53c0b"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "date": "2026-11-24",
+  "scope": "Engineering sanity review of automatic installation, interface lifecycle, management authentication and existing firewall/AI regression boundaries",
+  "claim": "Concrete identified defects corrected and regression checks supplied; this is not a claim that all possible defects or vulnerabilities have been found.",
+  "findings": [
+    {
+      "area": "Installer",
+      "finding": "The previous ISO had no persistent unattended disk-install path.",
+      "correction": "Added a no-input BIOS installer that selects one fully zero-filled eligible disk, commits boot payload and persistent state, and reuses an existing state volume.",
+      "evidence": "installer-results.json"
+    },
+    {
+      "area": "Data preservation",
+      "finding": "Automatic target selection must not equate an unknown filesystem with an empty disk.",
+      "correction": "Scan the entire candidate disk, reject mounted/held/nonzero/ambiguous targets, and recheck disk identity around writes.",
+      "evidence": "installer-results.json"
+    },
+    {
+      "area": "Existing-state failure",
+      "finding": "Falling back to fresh state after an installed-volume failure could expose a previously changed administrator account with factory credentials.",
+      "correction": "Keep the bootstrap firewall and remote management closed on ambiguous or unreadable existing state; retain local recovery.",
+      "evidence": "installer-results.json"
+    },
+    {
+      "area": "Credentials",
+      "finding": "Console and web onboarding did not match the requested admin/aegis defaults.",
+      "correction": "Use the same private persistent SHA512-crypt credential for console and interactive web access, with voluntary password change, bounded login work and expiring revocable sessions.",
+      "evidence": "rust-tests.log; dom-results.json; vga-boot-results.json; installer-results.json"
+    },
+    {
+      "area": "NIC defaults",
+      "finding": "The old startup path required manual enrollment and exactly two fixed interface names.",
+      "correction": "Discover physical NICs by hardware order and persist MAC identities; assign WAN/LAN automatically, make a sole NIC LAN and retain extra ports for configuration.",
+      "evidence": "network-results.json; rust-tests.log"
+    },
+    {
+      "area": "LAN addressing",
+      "finding": "The previous static management subnet did not implement DHCP-first addressing and 192.168.0.1 fallback.",
+      "correction": "Attempt a bounded DHCP lease, validate it, use its actual kernel address or fall back to 192.168.0.1/24; update effective policy and generated TLS SANs.",
+      "evidence": "network-results.json"
+    },
+    {
+      "area": "DHCP coexistence",
+      "finding": "A DHCP-client LAN must not also compete as a DHCP server.",
+      "correction": "Start LAN/DMZ DHCP pools only for selected static/fallback service interfaces. DHCP-leased LANs retain management/DNS without serving leases.",
+      "evidence": "network-results.json; rust-tests.log"
+    },
+    {
+      "area": "DHCP validation",
+      "finding": "Numeric-only lease parsing admitted unsuitable host addresses and masks before policy reconciliation.",
+      "correction": "Reject unusable IPv4 hosts, network/broadcast endpoints and noncontiguous masks before assignment; omit invalid ancillary gateway/DNS options.",
+      "evidence": "network-results.json; rust-tests.log; appliance overlay DHCP hook"
+    },
+    {
+      "area": "Target-tool portability",
+      "finding": "Real DHCP offers were rejected because the shipped BusyBox awk omits the exponentiation operation used by the lease validator. Host-only parsing tests did not reveal this.",
+      "correction": "Use an integer doubling loop and run the pure lease validators with the exact pinned target BusyBox shell/awk/grep. Twenty-three target cases cover valid LAN/WAN hosts, reserved addresses, masks, network/broadcast endpoints /31-/32 addresses and gateway subnet membership.",
+      "evidence": "dhcp-parser.json; network-results.json"
+    },
+    {
+      "area": "Management boundary",
+      "finding": "An ordinary broad INPUT rule could otherwise override a LAN-only intention.",
+      "correction": "Enforce selected web ingress through an independent early firewall and a protected compiler guard before manual rules; WAN requires explicit permission and selection.",
+      "evidence": "network-results.json; rust-tests.log"
+    },
+    {
+      "area": "Network transactions",
+      "finding": "Runtime interface edits had no independent restart-and-recover transaction.",
+      "correction": "Add expected revisions, validation, a 120-second confirmation, previous policy/network snapshots, reboot-aware rollback and an independently supervised monitor.",
+      "evidence": "network-results.json; rust-tests.log"
+    },
+    {
+      "area": "Crash recovery",
+      "finding": "A killed network setup process could leave a stale lock/latch, and a dead monitor could defeat rollback.",
+      "correction": "Use a cross-process flock fence, live-owner checks, stale-operation recovery and BusyBox init respawn of a single monitor owner.",
+      "evidence": "network-results.json"
+    },
+    {
+      "area": "NIC identity recovery",
+      "finding": "Virtual-device MAC duplication and temporary rename names could hide or misidentify physical NICs.",
+      "correction": "Use physical device-backed discovery consistently; retain discovery of reserved temporary names while forbidding them in operator configuration.",
+      "evidence": "network-results.json"
+    },
+    {
+      "area": "Rule order",
+      "finding": "Regenerating automatic rules during a rename or address reconciliation could move them relative to manual rules.",
+      "correction": "Preserve prior evaluation positions and rewrite interface references by saved MAC identity.",
+      "evidence": "rust-tests.log"
+    },
+    {
+      "area": "Large rollback state",
+      "finding": "A network snapshot could be written within the 8 MiB state budget but later rejected by a 256 KiB read bound.",
+      "correction": "Apply the same bounded state-file budget to writes and reads; test rollback with more than 256 KiB of valid manual rules.",
+      "evidence": "rust-tests.log"
+    },
+    {
+      "area": "Upgrade configuration",
+      "finding": "Creating new network settings could discard previously enrolled roles and static management addresses.",
+      "correction": "Parse legacy MAC records strictly as data and migrate saved roles, addresses and management settings without shell evaluation.",
+      "evidence": "rust-tests.log"
+    },
+    {
+      "area": "Audit failure semantics",
+      "finding": "Network or password mutations could succeed durably but return an apparent failure when the trailing audit append failed.",
+      "correction": "Audit before ordinary mutation, report committed success with an explicit audit warning after post-commit failures, pause further policy mutation and retain rollback access.",
+      "evidence": "rust-tests.log; dom-results.json"
+    },
+    {
+      "area": "Session UI",
+      "finding": "Late requests could repopulate protected page content after logout.",
+      "correction": "Clear protected page/dialog state and reject responses belonging to the prior session.",
+      "evidence": "dom-results.json"
+    },
+    {
+      "area": "VM launchers",
+      "finding": "Management forwarding and login instructions still targeted the old static subnet and token workflow.",
+      "correction": "Point the launchers at the supplied LAN DHCP address, create an explicit disposable VM installation disk, and document current console/web credentials.",
+      "evidence": "scripts/run-validation-vm.sh; scripts/run-vm.sh"
+    },
+    {
+      "area": "Delayed WAN DHCP recovery",
+      "finding": "A pure-DHCP WAN client exited after initial lease failure, so later DHCP availability on an unchanged link could leave WAN offline indefinitely.",
+      "correction": "Keep pure-DHCP clients retrying in the background and retain DHCP client ingress before a lease. Serialize changed addresses with policy activation, preserve late-lease reconciliation, and avoid restarts for unchanged renewals. LAN fallback still stops unsuccessful clients before serving DHCP.",
+      "evidence": "network-results.json delayed-wan-dhcp scenario; rust-tests.log"
+    }
+  ],
+  "qualification_still_required": [
+    "Independent security/dependency review and penetration testing",
+    "Real-browser visual, accessibility and CSP enforcement checks",
+    "Hardware, VMware and UEFI qualification",
+    "Sustained traffic, throughput, overload, long-duration soak and full power-loss/storage fault campaigns",
+    "Real threat-rule and model-quality evaluation; supplied marker/protocol fixtures do not measure detection accuracy",
+    "Signed updates, verified boot, stronger management/actuator separation, MFA/RBAC, HA and independent audit retention"
+  ]
+}

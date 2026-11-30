@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "status": "FINAL_SOURCE_ANNOTATION_MAPPING_READY_NATIVE_PENDING",
+  "case_plan": {
+    "path": "docs/validation/m06-native-media-candidate11/CASE-INVENTORY-PLAN.json",
+    "bytes": 40013,
+    "sha256": "809dd18cfacc7b9683d814c4aba3061d77a9f2d43e8713942bb07c87ec341dcc"
+  },
+  "rebuild_plan": {
+    "path": "docs/validation/m06-native-media-candidate11/REBUILD-PLAN.json",
+    "bytes": 16347,
+    "sha256": "75de1ee14e4abd1f802df54a0c7ec5e7637b0f4bf60362d24fe06a9fba63b79e"
+  },
+  "stateless_application": {
+    "path": "docs/validation/m06-native-stateless-information/APPLIED.json",
+    "bytes": 2607,
+    "sha256": "aab6dfa0435ce36b3f48b3000478886a598cf2d6f94ac87b955989c3cce1abd6"
+  },
+  "source_annotation_count": 20,
+  "native_named_cases": 16,
+  "preparation_import_cases": 4,
+  "preserved_harnesses_required": 12,
+  "actual_annotation_inventory": [
+    {
+      "target": "test:advanced",
+      "case": "export_native_parser_fixtures",
+      "source_file": "tests/advanced.rs",
+      "source_ignore_line": 559
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "readiness_probe_rejects_a_different_live_actuator_pid",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 249
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 278
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 303
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "socket_substitution_and_oversized_frames_do_not_mutate_state",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 316
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 354
+    },
+    {
+      "target": "test:geo_qos",
+      "case": "supplied_ip2location_database_full_import",
+      "source_file": "tests/geo_qos.rs",
+      "source_ignore_line": 795
+    },
+    {
+      "target": "test:granular_firewall",
+      "case": "export_native_fixture",
+      "source_file": "tests/granular_firewall.rs",
+      "source_ignore_line": 563
+    },
+    {
+      "target": "test:native_advanced_services",
+      "case": "guest_operational_services_peer_gate",
+      "source_file": "tests/native_advanced_services.rs",
+      "source_ignore_line": 2633
+    },
+    {
+      "target": "test:native_coexistence",
+      "case": "guest_adaptive_utm_geo_qos_ips_coexistence",
+      "source_file": "tests/native_coexistence.rs",
+      "source_ignore_line": 850
+    },
+    {
+      "target": "test:native_dnssec",
+      "case": "guest_dnssec_valid_and_bogus_answers",
+      "source_file": "tests/native_dnssec.rs",
+      "source_ignore_line": 553
+    },
+    {
+      "target": "test:native_geo_management",
+      "case": "guest_geo_management_preserves_exact_administration_without_acl_bypass",
+      "source_file": "tests/native_geo_management.rs",
+      "source_ignore_line": 327
+    },
+    {
+      "target": "test:native_geo_qos_advanced",
+      "case": "guest_geo_qos_advanced_packet_gate",
+      "source_file": "tests/native_geo_qos_advanced.rs",
+      "source_ignore_line": 446
+    },
+    {
+      "target": "test:native_ssh",
+      "case": "guest_managed_ssh_authentication_scope_and_restore",
+      "source_file": "tests/native_ssh.rs",
+      "source_ignore_line": 852
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_identity_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1146
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_product_supervisor_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1524
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_granular_mark_copy_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1870
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_clamd_cold_load_profile",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2337
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_antivirus_redis_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2608
+    },
+    {
+      "target": "test:utm",
+      "case": "export_native_qa_fixture",
+      "source_file": "tests/utm.rs",
+      "source_ignore_line": 599
+    }
+  ],
+  "first_native_priority": "guest_utm_product_supervisor_gate",
+  "family_native_stages": 8,
+  "new_ordinary_parser_tests": 1,
+  "new_ignored_cases": 0,
+  "source_plan_paths_and_hashes_match": true,
+  "wrappers_match": true,
+  "execution": {
+    "cargo": false,
+    "compiled_harness_listing": false,
+    "exporter": false,
+    "image": false,
+    "guest": false
+  },
+  "qualification_requirements": [
+    "Await a new complete final source PASS (root plans source10 run3); source10 run2 was interrupted and no partial executable may substitute.",
+    "Reconcile all20 names with compiled executable --list before assigning results.",
+    "Build diagnostics from the successful release-profile source artifacts only; do not reuse old image10 results or ELFs.",
+    "Preserve new controller/image/root/kernel/media/artifact hashes for every result.",
+    "Scope each external product/core/S40/installer/QA gate separately from20 ignored cases."
+  ],
+  "revision": 2,
+  "prior_revision": {
+    "path": "docs/validation/m06-native-media-candidate11/PLAN-READINESS-before-source-run2-interruption.json",
+    "bytes": 5584,
+    "sha256": "47137150941249a79240ee1783e7edc3110f67149f26bab2bcf4364972b7a7d2"
+  },
+  "interrupted_source_run2": {
+    "source_directory": "/tmp/aegis-source-candidate10-run2",
+    "status": "INTERRUPTED_NO_FULL_SOURCE_PASS",
+    "reported_by": "root",
+    "reported_session": 82077,
+    "reported_exit": 130,
+    "reported_cause": "DOM found deterministic CA handler Runtime.inner re-entry; narrow production correction and regression are being prepared by its owner.",
+    "independently_executed_by_this_reviewer": false,
+    "ELF_listing_or_export_or_media_started": false,
+    "next_source_result": "PENDING"
+  },
+  "scope_note": "The20-case source annotation mapping remains a reviewed plan; no assertion that interrupted run2 artifacts are qualified."
+}

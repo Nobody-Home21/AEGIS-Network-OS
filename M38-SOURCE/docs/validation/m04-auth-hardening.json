@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T01:07:39.896996+00:00",
+  "scope": "Focused authentication availability hardening; no full suite, release build or guest run performed by this change owner.",
+  "source": {
+    "path": "src/auth.rs",
+    "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+  },
+  "password_hash_budget_seconds": 15,
+  "console_transaction_budget_seconds": 8,
+  "budget_starts_before_spawn_and_input": true,
+  "sha512_crypt_rounds": 100000,
+  "concurrent_credential_operations": 2,
+  "unchanged": [
+    "public authentication error responses",
+    "password validation",
+    "login attempt limits",
+    "credential/session semantics",
+    "console transaction deadline",
+    "no automatic retry"
+  ],
+  "diagnostic": {
+    "prefix": "AEGIS_AUTH_UNAVAILABLE",
+    "grammar": "AEGIS_AUTH_UNAVAILABLE stage=<allowlisted-stage> reason=<allowlisted-reason>",
+    "stages": [
+      "login_rate_limit",
+      "login_credential",
+      "login_salt",
+      "login_hash",
+      "login_session",
+      "login_worker",
+      "change_credential",
+      "change_salt",
+      "change_current_hash",
+      "change_new_hash",
+      "change_console",
+      "change_store",
+      "change_marker",
+      "change_sessions",
+      "change_worker"
+    ],
+    "reasons": [
+      "helper_start",
+      "helper_input",
+      "helper_wait",
+      "helper_deadline",
+      "helper_output",
+      "helper_output_limit",
+      "helper_exit",
+      "credential_state",
+      "hash_format",
+      "hash_output",
+      "session_state",
+      "worker_join",
+      "credential_write",
+      "marker_remove"
+    ],
+    "dynamic_error_or_credential_values_logged": false
+  },
+  "cleanup": "Input, owned-child wait and deadline failures kill and reap the direct child. ECHILD returns without signaling a possibly reused PID.",
+  "focused_tests": {
+    "command": "cargo test --offline --lib auth::tests",
+    "passed": 7,
+    "failed": 0,
+    "ignored": 0,
+    "log": ".validation/m04-auth-hardening/focused-tests-final.log",
+    "log_sha256": "579e99975eea2ef95bd89cdf386bdd868b8d3a3960e7a0431c25ad9c26f273d7",
+    "rustfmt": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "independent_review": {
+    "reviewer": "services_firewall_m04",
+    "source_sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9",
+    "blocking_findings_remaining": 0
+  },
+  "release_binary_unchanged_sha256": "0ea4b9e928ff0bf22f5b64bcc0b3580c497835902df5d0733e4be4b94636d6e1",
+  "historical_failure_cause": "Unproven. The retained engineering HTTP 503 and successful VGA login with the same password establish web authentication unavailability, not the specific internal helper failure. The 15-second budget is bounded resilience hardening, not a proved diagnosis of earlier missing responses."
+}

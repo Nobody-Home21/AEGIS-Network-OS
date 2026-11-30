@@ -1,0 +1,93 @@
+{
+  "additional_execution_plan": {
+    "additional_sparse_disk_logical_bytes": 4294967296,
+    "additional_vm_boots_each_firmware": 4,
+    "firmware": [
+      "bios",
+      "uefi"
+    ],
+    "forward": "Additional fresh regular image10 disk; save distinct credential, image11 optical RAM-only writes and every old disk byte unchanged, old disk-only return with exact payload/original credential/public service config. Extra disk removed only after its own exact identity check and QEMU cleanup.",
+    "guest_memory_mib": 4096,
+    "native_scope_pending": true,
+    "one_guest_at_a_time": true,
+    "reverse": "Exact image10 optical ISO against already provisioned image11 disk before the original disk-only callback; actual root/release mismatch, detached RAM state, supported DNS/password writes, every disk byte unchanged. Original cold reboot then proves persistent credentials/topology/Geo/QoS/pinned SSH exactly once."
+  },
+  "authority": {
+    "all343_frozen_inputs_unchanged": true,
+    "complete_source_pass_and_exact_new_image_required_for_execute": true,
+    "no_guest_or_cargo_or_host_native_operations": true,
+    "no_production_source_edits": true,
+    "only_fixture_owned_regular_disks_at_execution": true,
+    "private_values_logged": false
+  },
+  "controller_expected_current": "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc",
+  "controls": {
+    "failed": 0,
+    "passed": 17,
+    "registered_methods": 17,
+    "scope": "Inert Python callbacks and ordinary temporary files only; no native images, sockets, engines or QEMU executed"
+  },
+  "current_frozen_input_differences": [],
+  "current_frozen_inputs_checked": 343,
+  "files": [
+    {
+      "bytes": 23568,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/optical-isolation.py",
+      "sha256": "a2da9ff09ff4298dd08cc9f76b51e0b7e8b22329facc8afca2eabf5d910504a7"
+    },
+    {
+      "bytes": 19582,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/run-installer-optical-isolation.py",
+      "sha256": "ded0aa206d7cb5f215749b7d3fce4beb17cbbbd05a53d2a0372117a76f1d1c80"
+    },
+    {
+      "bytes": 16482,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/test-optical-isolation.py",
+      "sha256": "5b2882997de5bd025ebaae56521e750a4f21ab0cbcac8fa208266ce05a59a47f"
+    },
+    {
+      "bytes": 2688,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/inert-controls.log",
+      "sha256": "bc403e38a3a74dafc2ab9a2b8106551f422054e02c0827cd4ce7fbd6f183fa66"
+    },
+    {
+      "bytes": 86518,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/original-installer-source.py",
+      "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+    },
+    {
+      "bytes": 88348,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/proposed-executed-installer-source.py",
+      "sha256": "648c654b5632bc089b1a48c3009e4c9c7a15ff62becab9819b1eac2d8101438e"
+    },
+    {
+      "bytes": 4507,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-engineering-optical-supplement/original-vs-executed.diff",
+      "sha256": "f3f00c11aecdcb9592717568c32ebe8c75b723c7648f18dedfdfb7c6e14a25dc"
+    }
+  ],
+  "full_source_result": "IN_PROGRESS_NOT_CLAIMED",
+  "kind": "external_engineering_optical_supplement_preparation",
+  "limits": [
+    "No actual image11 or optical native result yet.",
+    "Release metadata equality is not controller/root hash equality; actual root digest is independently required.",
+    "Original0.4 guard remains separate and unchanged.",
+    "Installed DHCPv6/RA addition is being prepared separately; this optical-only revision does not claim it."
+  ],
+  "observed_at": "2026-11-25T15:27:16.187094+00:00",
+  "original_contract": {
+    "all_original_assertion_asts_unchanged": true,
+    "all_original_nested_helpers_unchanged": true,
+    "check_and_assert_asts": 85,
+    "full_state_topology_core_extensions_ssh_required": true,
+    "pinned04_sequence_unchanged": true,
+    "same_release_optical_positive_unchanged": true
+  },
+  "result": "PREPARED_INERT_CONTROLS_PASS_NATIVE_PENDING",
+  "schema_version": 1,
+  "source_manifest": {
+    "bytes": 82075,
+    "path": "/tmp/aegis-source-candidate10-run3/frozen-inputs.json",
+    "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+  }
+}

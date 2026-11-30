@@ -1,0 +1,18 @@
+AEGIS Network OS 0.5.0
+
+The original controller, interface, tests, and appliance integration in this
+project are provided under the Apache License, Version 2.0. See LICENSE.
+
+Linux, Buildroot, BusyBox, nftables, dnsmasq, Suricata, bootloaders, system
+libraries, Rust crates, and all other third-party components remain under
+their respective licenses. The Apache license does not relicense them.
+
+Rust dependency notices are retained under third-party/rust-licenses/.
+
+The engineering validation image is assembled from third-party components;
+its component/source manifest and preserved notices accompany that image.
+Before a public product release, complete corresponding-source packaging,
+license review, security review, and image signing for that release.
+
+MikroTik and RouterOS are names of other products and their respective owners.
+This is an independent implementation and does not contain RouterOS source.

@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T12:38:29.757220+00:00",
+  "result": "PASS",
+  "scope": "Independent receipt, native log, source, manifest and authority review of the dedicated complete-signature cold-load case on exact image10; no new guest or scanner execution",
+  "case": "test:native_utm::guest_clamd_cold_load_profile",
+  "seconds": 94.29,
+  "cold_start_millis": 90369,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "rootfs_sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+  "kernel": "6.12.117-aegis06.1",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "diagnostic_iso_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "diagnostic_binary": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-slow-fixture-r3/native-utm",
+    "bytes": 5538120,
+    "sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74"
+  },
+  "diagnostic_profile": "release diagnostic replacement; complete frozen source case identity is preserved separately",
+  "diagnostic_source": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/tests/native_utm.rs",
+    "bytes": 111309,
+    "sha256": "bc4d64efa95303382a2b145e3609695ff280b9bd3c4451e3f26b35f48d7db312"
+  },
+  "records": {
+    "receipt": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coldload-image10-r4/NATIVE-RESULT.json",
+      "bytes": 1223,
+      "sha256": "13d7447424d966d6eea3f330d66c46354fc726d933f7b3859ef1a078b04561ac"
+    },
+    "log": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coldload-image10-r4/native.guest.log",
+      "bytes": 10434,
+      "sha256": "1e7559e66a2173bc26fa7f6b7a6d05a733a42e47970d58fbafd17bdc238d17c7"
+    },
+    "diagnostic_manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coldload-image10-r4/DIAGNOSTIC-MANIFEST.json",
+      "bytes": 3092,
+      "sha256": "3f3eddff875bfb29534add1fc13982f368c096853263043b09790bfa65b3691e"
+    },
+    "wrapper": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coldload-image10-r4/utm-clamd-coldload.sh",
+      "bytes": 619,
+      "sha256": "8b43ec5f61b9af872b4c4d8cfdc9ae417dd9ade4ab738fbb60f5fc1eba936f25"
+    },
+    "build": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coldload-image10-r4/DIAGNOSTIC-BUILD.json",
+      "bytes": 3433,
+      "sha256": "cd326048c8663254cbde82f77986eef2b9829bdf978789a8c08b51ac77ca3ec5"
+    },
+    "case_source": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/coldload-image10-r4/case-source.txt",
+      "bytes": 10215,
+      "sha256": "579c986b9f8e796ff508b03eba836d1911fce349eab47208e700ae246479eda7"
+    }
+  },
+  "complete_signature_inputs": [
+    {
+      "path": "signatures/main.cvd",
+      "kind": "file",
+      "bytes": 89072577,
+      "mode": "0o644",
+      "sha256": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365"
+    },
+    {
+      "path": "signatures/daily.cvd",
+      "kind": "file",
+      "bytes": 23446449,
+      "mode": "0o644",
+      "sha256": "97a3e7e506970492d274ce1153b02972ea723e57c569a76fdc8fd2f9e0e04454"
+    },
+    {
+      "path": "signatures/bytecode.cvd",
+      "kind": "file",
+      "bytes": 281702,
+      "mode": "0o644",
+      "sha256": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb"
+    }
+  ],
+  "reported_native_engine": {
+    "version": "ClamAV 1.4.6",
+    "signature_generation": 28193,
+    "signature_timestamp": 1795501664,
+    "identity_digest": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f"
+  },
+  "daemon_reported_loaded_signatures": 3628229,
+  "resource_profile": {
+    "guest_memory_mib": 6144,
+    "scanner_uid": 65521,
+    "scanner_gid": 65521,
+    "no_new_privileges": true,
+    "observations": [
+      {
+        "elapsed_seconds": 0,
+        "user_ticks": 0,
+        "system_ticks": 1,
+        "status": {
+          "Gid": "65521\t65521\t65521\t65521",
+          "NoNewPrivs": "1",
+          "State": "R (running)",
+          "Threads": "1",
+          "Uid": "65521\t65521\t65521\t65521",
+          "VmRSS": "304 kB",
+          "VmSize": "608 kB"
+        }
+      },
+      {
+        "elapsed_seconds": 15,
+        "user_ticks": 1181,
+        "system_ticks": 178,
+        "status": {
+          "Gid": "65521\t65521\t65521\t65521",
+          "NoNewPrivs": "1",
+          "State": "R (running)",
+          "Threads": "1",
+          "Uid": "65521\t65521\t65521\t65521",
+          "VmRSS": "311464 kB",
+          "VmSize": "333880 kB"
+        }
+      },
+      {
+        "elapsed_seconds": 30,
+        "user_ticks": 2407,
+        "system_ticks": 312,
+        "status": {
+          "Gid": "65521\t65521\t65521\t65521",
+          "NoNewPrivs": "1",
+          "State": "R (running)",
+          "Threads": "1",
+          "Uid": "65521\t65521\t65521\t65521",
+          "VmRSS": "557624 kB",
+          "VmSize": "585536 kB"
+        }
+      },
+      {
+        "elapsed_seconds": 45,
+        "user_ticks": 3629,
+        "system_ticks": 445,
+        "status": {
+          "Gid": "65521\t65521\t65521\t65521",
+          "NoNewPrivs": "1",
+          "State": "R (running)",
+          "Threads": "1",
+          "Uid": "65521\t65521\t65521\t65521",
+          "VmRSS": "721296 kB",
+          "VmSize": "748368 kB"
+        }
+      },
+      {
+        "elapsed_seconds": 60,
+        "user_ticks": 4894,
+        "system_ticks": 531,
+        "status": {
+          "Gid": "65521\t65521\t65521\t65521",
+          "NoNewPrivs": "1",
+          "State": "R (running)",
+          "Threads": "1",
+          "Uid": "65521\t65521\t65521\t65521",
+          "VmRSS": "840432 kB",
+          "VmSize": "874124 kB"
+        }
+      },
+      {
+        "elapsed_seconds": 75,
+        "user_ticks": 6169,
+        "system_ticks": 610,
+        "status": {
+          "Gid": "65521\t65521\t65521\t65521",
+          "NoNewPrivs": "1",
+          "State": "R (running)",
+          "Threads": "1",
+          "Uid": "65521\t65521\t65521\t65521",
+          "VmRSS": "973316 kB",
+          "VmSize": "1021184 kB"
+        }
+      },
+      {
+        "elapsed_seconds": 90,
+        "user_ticks": 7491,
+        "system_ticks": 620,
+        "status": {
+          "Gid": "65521\t65521\t65521\t65521",
+          "NoNewPrivs": "1",
+          "State": "R (running)",
+          "Threads": "1",
+          "Uid": "65521\t65521\t65521\t65521",
+          "VmRSS": "986760 kB",
+          "VmSize": "1034648 kB"
+        }
+      }
+    ]
+  },
+  "scan_controls": {
+    "clean": {
+      "verdict": "clean",
+      "object_sha256": "51b45baf67e1f217ce55eec5d221dc4ec521d11b417c7370b9a0c598cec824b6",
+      "bytes": 57,
+      "reason": "complete object scanned",
+      "signature": null,
+      "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "eicar": {
+      "verdict": "malware",
+      "object_sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "bytes": 68,
+      "reason": "antivirus inspection blocked the object",
+      "signature": "Eicar-Test-Signature",
+      "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "zip_clean": {
+      "verdict": "clean",
+      "object_sha256": "90ac99db56bdbf27b7d7a11e85a6e1803ead190b2576d7ad94158faf629266a8",
+      "bytes": 181,
+      "reason": "complete object and 1 independently expanded archive members scanned",
+      "signature": null,
+      "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "zip_eicar": {
+      "verdict": "malware",
+      "object_sha256": "b15beb1d615348a67266fe810d1eb98f635cbf4c97a6604c5e9f3efd1236393f",
+      "bytes": 186,
+      "reason": "antivirus inspection blocked the object",
+      "signature": "Eicar-Test-Signature",
+      "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "encrypted_zip": {
+      "verdict": "unscannable",
+      "object_sha256": "f9851d6f74425e9debae62ceac9be445ca9c5b4b2627a326a0b36d44fb578864",
+      "bytes": 247,
+      "reason": "encrypted ZIP cannot receive a complete clean verdict",
+      "signature": null,
+      "engine_identity": null,
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "expansion_zip": {
+      "verdict": "limit_exceeded",
+      "object_sha256": "31f34148207ebd0f297db9152c2fc8aea4a90d5164de28ce1c6c87dc8f1856b7",
+      "bytes": 279,
+      "reason": "expanded archive member exceeds the per-file inspection limit",
+      "signature": null,
+      "engine_identity": null,
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    }
+  },
+  "all46_production_inputs_unchanged": true,
+  "limits": [
+    "One ignored Rust case; its six controls do not add six source or native cases.",
+    "Four controls involve actual ClamAV scans (clean/EICAR and clean/EICAR ZIP); encrypted and excessive-expansion ZIP controls are deliberately refused by the independent inspection parser before a clean engine verdict.",
+    "Native ClamAV startup and real scan responses establish this cold-load run. The reported signature-generation identity is derived from the staged metadata; this gate does not prove a later in-memory engine generation update/reload.",
+    "Complete unchanged signed diagnostic CVDs are used; Internet FreshClam update delivery is a separate qualification.",
+    "The observed90.369-second readiness and memory samples are for this6144MiB disposable guest, not a universal boot-time or hardware sizing promise.",
+    "Full proxy delivery, automatic coexistence, product-supervisor lifecycle, firmware and installed-disk persistence are separate cases or gates."
+  ],
+  "source591_unchanged": true,
+  "new_guest_executed_by_reviewer": false
+}

@@ -1,0 +1,84 @@
+{
+  "kind": "aegis-native-automatic-adaptive-coexistence-qualification",
+  "recorded_at": "2026-11-25T12:32:13.600049+00:00",
+  "status": "PASS",
+  "native_case": "guest_adaptive_utm_geo_qos_ips_coexistence",
+  "native_duration_seconds": 166.52,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "fixture_sha256": "55d612e00e6dd734cfea557f8234dd4a037152919cf947c77d0fdb15e186514b",
+  "fixture_profile": "release; unchanged selector-correction R2 ELF; R4 changes only external wrapper",
+  "inputs_unchanged": true,
+  "native_receipt_sha256": "f03d2f983264f31f4f1d804614fb6645c71f77b21d0f7224631088ed58b60aeb",
+  "observations": {
+    "trigger_to_observed_action_millis": 1023,
+    "action_duration_seconds": 20,
+    "native_evidence_sources": [
+      "clamav",
+      "suricata"
+    ],
+    "actual_routed_and_proxy_packet_denial": true,
+    "production_reader_and_local_broker": true,
+    "benign_client_control": true,
+    "geo_output_packets": true,
+    "htb_fq_codel_bytes": true,
+    "kernel_absence_observed_after_scheduled_expiry_millis": 1623,
+    "fresh_proxy_delivery_observed_after_scheduled_expiry_millis": 2194,
+    "redis_metadata_hit_reinspected": true
+  },
+  "limits": [
+    "One controlled IPv4 cross-sensor incident in a disposable private mount/network namespace; observed timings are not an SLA.",
+    "Explicit-proxy object antivirus inspection and routed Suricata IPS are separate paths; no decrypted-proxy Suricata claim.",
+    "No external model evaluation, automatic code generation, nonempty-memory export/restore, installed-disk or reboot persistence was exercised.",
+    "The native receipt records observation times after scheduled expiry; it does not establish that kernel blocking persisted until the observation.",
+    "Original pre-Rust mount-wrapper failure and later transport-only launch interruption remain preserved separately."
+  ],
+  "files": [
+    {
+      "path": "FIXTURE-BUILD.json",
+      "bytes": 7767,
+      "sha256": "79529180ccd7af9d94411d037360e6cea3cd2fea36535a5a746ffc0eb81ef9e2"
+    },
+    {
+      "path": "NATIVE-RECEIPT.json",
+      "bytes": 5465,
+      "sha256": "f03d2f983264f31f4f1d804614fb6645c71f77b21d0f7224631088ed58b60aeb"
+    },
+    {
+      "path": "R4-DURABLE-RESTORATION.json",
+      "bytes": 800,
+      "sha256": "5e4fa58a3037f59e31de754359bcee3f2df05b2ad1967bdd99d6ec813d22700e"
+    },
+    {
+      "path": "adaptive-coexistence-run2.guest.log",
+      "bytes": 8189,
+      "sha256": "a4aed339910f5778fed29cfc85c5ff930a20f917511a883e794ed527d4909cc3"
+    },
+    {
+      "path": "adaptive-coexistence-run2.json",
+      "bytes": 1221,
+      "sha256": "d9b1900f2870cd645206600910802a7dc87b4a515400a056b4c7828a83dcc1e6"
+    },
+    {
+      "path": "adaptive-coexistence-run2.launch.json",
+      "bytes": 1348,
+      "sha256": "0514bc966f7ec965034bac62690f0911e0839d5a333da34e4633668f2f053ca4"
+    },
+    {
+      "path": "aegis-native10-utm-fixture4.lineage.json",
+      "bytes": 1909,
+      "sha256": "2f151ed41a83690ebb47ce2b09d7605c160da1c195a76653934e67d4e4d1b5ac"
+    },
+    {
+      "path": "aegis-native10-utm-fixture4.manifest.json",
+      "bytes": 3092,
+      "sha256": "3f3eddff875bfb29534add1fc13982f368c096853263043b09790bfa65b3691e"
+    },
+    {
+      "path": "native_coexistence.rs",
+      "bytes": 49806,
+      "sha256": "61d8e1de517d444148761fa3450a0e94d6b607966a52df9ef3bcef560efc9682"
+    }
+  ]
+}

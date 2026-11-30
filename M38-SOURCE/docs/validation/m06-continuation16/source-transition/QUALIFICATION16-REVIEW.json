@@ -1,0 +1,380 @@
+{
+  "result": "PASS",
+  "recorded_at": "2026-11-25T18:37:19.300159+00:00",
+  "scope": "Read-only handoff review of every completed source target, command log, exact frozen input/archive inventory, preserved diagnostic, toolchain and controller binding",
+  "qualification": "/workspace/scratch/b970c68c70bb/qualification16",
+  "source_results_sha256": "9392f20c4a54f1307935b1830cf5689594bc702b99234aa03449d27f8a048459",
+  "manifest_sha256": "861219817bdc88cb2bee5e8f48b2f885c21cf58415a6b2f9d4ba4d7af54890b5",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "frozen_inputs_unchanged": 345,
+  "commands_reviewed": 125,
+  "logs_reviewed": 250,
+  "source_targets_reviewed": 40,
+  "target_results": [
+    {
+      "target": "bin:aegis",
+      "result": "PASS",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "lib:aegis",
+      "result": "PASS",
+      "passed": 235,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:advanced",
+      "result": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:advanced_ha_wg",
+      "result": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:ai_providers",
+      "result": "PASS",
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:ai_runtime",
+      "result": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:ai_tls",
+      "result": "PASS",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:api_security",
+      "result": "PASS",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:control_boundary",
+      "result": "PASS",
+      "passed": 9,
+      "failed": 0,
+      "ignored": 5,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:detection_rules",
+      "result": "PASS",
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:geo_qos",
+      "result": "PASS",
+      "passed": 26,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:granular_firewall",
+      "result": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:milestone_recovery",
+      "result": "PASS",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:native_advanced_services",
+      "result": "PASS",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:native_coexistence",
+      "result": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:native_dnssec",
+      "result": "PASS",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:native_geo_management",
+      "result": "PASS",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:native_geo_qos_advanced",
+      "result": "PASS",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:native_ssh",
+      "result": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:native_utm",
+      "result": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 5,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:network_configuration",
+      "result": "PASS",
+      "passed": 19,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:network_routing_vlan",
+      "result": "PASS",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:network_topology",
+      "result": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:operational_api",
+      "result": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:origin_routing",
+      "result": "PASS",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:policy_compiler",
+      "result": "PASS",
+      "passed": 14,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:policy_security",
+      "result": "PASS",
+      "passed": 18,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:provider_credentials",
+      "result": "PASS",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:qualification",
+      "result": "PASS",
+      "passed": 29,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:qualification_api",
+      "result": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:runtime_defense",
+      "result": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:runtime_security",
+      "result": "PASS",
+      "passed": 18,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:services_independent",
+      "result": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:services_optional_defaults",
+      "result": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:services_policy",
+      "result": "PASS",
+      "passed": 29,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:ssh",
+      "result": "PASS",
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:telemetry_health",
+      "result": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:utm",
+      "result": "PASS",
+      "passed": 24,
+      "failed": 0,
+      "ignored": 1,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "test:utm_policy_integration",
+      "result": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    },
+    {
+      "target": "doc:aegis",
+      "result": "PASS",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "measured": 0
+    }
+  ],
+  "passed": 664,
+  "failed": 0,
+  "ignored": 20,
+  "native_execution": false,
+  "ignored_checks_counted_as_passes": false
+}

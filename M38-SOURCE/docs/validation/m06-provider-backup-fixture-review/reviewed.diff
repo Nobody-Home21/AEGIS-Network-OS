@@ -1,0 +1,49 @@
+--- run3/tests/provider_credentials.rs
++++ reviewed/tests/provider_credentials.rs
+@@ -335,9 +335,18 @@
+     no_disclosure(&path, &[status]);
+ }
+ 
+-#[test]
+-fn encrypted_backup_restores_rotation_and_removal_markers_through_cold_open() {
++#[tokio::test]
++async fn encrypted_backup_restores_rotation_and_removal_markers_through_cold_open() {
+     let (_directory, path, runtime, app, _token) = configured();
++    // A restorable appliance backup includes its administrator credential. This
++    // lab login initializes the real credential path without touching host users.
++    let auth = aegis::auth::AuthService::new(&path, false);
++    let login = auth
++        .login("127.0.0.1".parse().unwrap(), "admin".into(), "aegis".into())
++        .await
++        .unwrap();
++    assert!(auth.authenticate(&login.token));
++    let administrator_hash = std::fs::read(path.join("console-password.hash")).unwrap();
+     let generation = runtime.snapshot().unwrap().generation;
+     runtime
+         .set_provider_credential(REFERENCE, Some(FIRST), generation, 0)
+@@ -358,11 +367,9 @@
+         assert!(!bytes
+             .windows(SECOND.len())
+             .any(|part| part == SECOND.as_bytes()));
+-        assert!(
+-            backup::inspect_encrypted(bytes, password)
+-                .unwrap()
+-                .includes_provider_secrets
+-        );
++        let summary = backup::inspect_encrypted(bytes, password).unwrap();
++        assert!(summary.includes_provider_secrets);
++        assert!(summary.includes_administrator_credential);
+     }
+     drop(app);
+     drop(runtime);
+@@ -395,6 +402,10 @@
+             },
+         )
+         .unwrap();
++        assert_eq!(
++            std::fs::read(path.join("console-password.hash")).unwrap(),
++            administrator_hash
++        );
+         let runtime = Runtime::open(&path, false, "/unused/nft".into()).unwrap();
+         assert_eq!(
+             runtime.provider_credentials_status().unwrap()["credential_revision"],

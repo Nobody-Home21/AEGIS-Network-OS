@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only review of OS-owned image11 family-service root-delta update",
+  "result": "NO_BLOCKING_DEFECT_FOUND",
+  "wrapper": {
+    "path": "docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+    "bytes": 21271,
+    "sha256": "3fc60e091ccd615418237c378d99337a6fd6806a1fe7b978134b794cec637807"
+  },
+  "before": {
+    "path": "docs/validation/m06-image11-preparation/before-family-delta/assemble-engineering-candidate11.py",
+    "sha256": "46cca6b5d8597d269a8153f9691053f0259da2234df403cfba6baa7c6bcc7c13"
+  },
+  "changed_functions": [
+    "compare_roots",
+    "main"
+  ],
+  "unchanged_ast_functions": [
+    "frozen_rows",
+    "verify_frozen",
+    "verify_source",
+    "verify_foundation",
+    "build_commands",
+    "root_inventory",
+    "identity",
+    "write_json"
+  ],
+  "reviewed_boundaries": [
+    "Complete new source PASS, source archive and every enumerated input remain required and rechecked",
+    "Expected S40 digest is selected from the same final full frozen input manifest",
+    "Only exact changed path set etc/init.d/S40aegis plus usr/bin/aegis accepted; additions/removals/third-path changes fail",
+    "Both replacement files require exact expected bytes by digest and root-owned0755 authority",
+    "Both path ancestries require root-owned0755 directories",
+    "Original image10 full root inventory is rebuilt/read back and must match its preserved identity",
+    "Signed bridge, kernel, native package and Squid identities remain pinned",
+    "Builder argv and fresh-output/write/readback protections are unchanged",
+    "Complete actual root delta is preserved before an unapproved path-set refusal"
+  ],
+  "owner_controls": {
+    "path": "docs/validation/m06-image11-preparation/FAMILY-DELTA-REVIEW.json",
+    "sha256": "184f5146006d7a77d7497585c0aa28745dc96e5ecdebdc4d721ff20f5549f23e",
+    "count": 10,
+    "independently_rerun": false
+  },
+  "review_execution": {
+    "python_ast_and_hash_read_only": true,
+    "builder_invoked": false,
+    "native_or_guest_executed": false,
+    "source_or_wrapper_changed": false
+  },
+  "limits": [
+    "This review is not an image build, boot, service or native qualification result.",
+    "The existing historical one-controller preparation receipt remains historical; current expectation includes the source-bound launcher replacement."
+  ]
+}

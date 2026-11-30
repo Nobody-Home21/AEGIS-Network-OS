@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "Independent read-only review and inert rerun of exact QA12 signed-update/restore execution wrapper",
+  "files": {
+    "prepare-qa12.py": {
+      "bytes": 33468,
+      "sha256": "29d9c3bd179a6c2a6ceaf0b29271679f9350f2cf967358fcf5b4eba1266991a1"
+    },
+    "test-qa12-derivation.py": {
+      "bytes": 35739,
+      "sha256": "b0b269777c53e3d2ff7b2163134bbaa098d195d0ef3c63811aab3d82412988e1"
+    },
+    "run-qa12-lifecycle.py": {
+      "bytes": 20277,
+      "sha256": "fc4b797783ef31aa9ed005aeccc3db2114a66f503924e2e7f04e9cd00e7cb9b8"
+    },
+    "test-qa12-lifecycle.py": {
+      "bytes": 41766,
+      "sha256": "a0c1cf372846a30c2d886dabc19479dc55b981a6ef2a0195adab681f3146ff5c"
+    },
+    "qa12-command-recipes.sh": {
+      "bytes": 3056,
+      "sha256": "ac0242cf22f3d6791a2debf103ffd70f109bd2d1014237c1476243341de8b53b"
+    },
+    "QA12-PREPARATION.md": {
+      "bytes": 9192,
+      "sha256": "b3e2eaefd23959b911f78f3948de4812794790dd29aa0a9c3a4516b82b8896e9"
+    },
+    "QA12-DERIVATION-INDEPENDENT-REVIEW.json": {
+      "bytes": 2762,
+      "sha256": "5fe01483605bad8d2be396ea2df360f4bc1ca53810230f6210a6cf27f61bb4bb"
+    }
+  },
+  "independent_test_run": {
+    "command": "python3 -B docs/validation/m06-continuation16/test-qa12-lifecycle.py",
+    "tests": 23,
+    "exit_code": 0,
+    "seconds": 2.23,
+    "result": "PASS"
+  },
+  "prior_derivation_test_run": {
+    "tests": 22,
+    "result": "PASS",
+    "independent_receipt": "QA12-DERIVATION-INDEPENDENT-REVIEW.json"
+  },
+  "recipe_controls": {
+    "bash_syntax": "PASS",
+    "inert_command_capture_cases": 6,
+    "result": "PASS",
+    "underlying_commands_executed": false
+  },
+  "harness_preservation": {
+    "original_file_unchanged": true,
+    "harness_sha256": "929767b7782ac356b863c30d6c759785b62e8ae3be209eb16e012f0f5a744f17",
+    "mandatory_literal_core_assertions": 34,
+    "actual_report_schema_verified": true,
+    "source_gate_and_full_matching_qa_composition_required": true,
+    "source_delta_allowances": []
+  },
+  "required_native_evidence": {
+    "launches": [
+      "optical",
+      "disk",
+      "disk"
+    ],
+    "actual_launches_observed_in_this_review": false,
+    "credential_receipts": 5,
+    "credential_scope": "Authenticated source backup plus exact stored value after restore, candidate activation, disk-only cold boot and failed-kernel rollback, all at one stable revision.",
+    "tombstone_native_restore_claimed": false,
+    "signer": "Public metadata only; private seed-to-public-key matching remains in memory during a future explicit lifecycle input check or execution.",
+    "candidate601": "Exact independently derived601 root/bootstrap and unchanged production kernel.",
+    "candidate602": "Exact independently derived602 root/bootstrap; the unchanged lifecycle harness creates its separate signed invalid-kernel fault fixture in a temporary directory."
+  },
+  "resolved_review_findings": [
+    "Require actual matching authenticated credential receipts at every stage rather than aggregate flags alone",
+    "Require all34 original core assertions even when a partial report recomputes its total",
+    "Require the exact3 QEMU launch identities so successful evidence cannot report no observed guest"
+  ],
+  "execution_status": {
+    "guest_started": false,
+    "image_built": false,
+    "native_loader_executed": false,
+    "actual_signing_key_contents_read": false,
+    "source_files_edited": false,
+    "private_key_copied_to_evidence_or_media": false
+  },
+  "remaining_work": "Wait for parent explicit qualified image-ready/resource notice, derive QA12, then run BIOS and UEFI original lifecycle profiles sequentially under the assigned VM budget. Preserve all fresh output logs/receipts and failed attempts."
+}

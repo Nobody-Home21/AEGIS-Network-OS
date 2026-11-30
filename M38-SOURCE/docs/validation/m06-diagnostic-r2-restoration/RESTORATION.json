@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Reclaim two inactive hardlinks to an exactly saved historical R2 diagnostic ISO for the next wrapper-only medium. ActiveR3, controller, source and prior failed receipts remain unchanged.",
+  "library_file_id": "libfile_77854ad4b8848191a0ab9f4a556b1f72",
+  "file_id": "file_00000000ec78822f810f817a8cbbffae",
+  "version": 0,
+  "file_name": "aegis-0.6-candidate10-native-diagnostics-r2.iso",
+  "bytes": 148316160,
+  "sha256": "54d04d7cd1889d87a212e26f97452a061d79b1b43cc93a36c95498dbe4fdd9c6",
+  "independent_library_metadata_confirmed_at": "2026-11-25T12:12Z",
+  "upload_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-deliverables/candidate10-image-and-diagnostics-upload-receipt.json",
+    "sha256": "06b3cea3887ea33b9166d95a5513b38eae94f002b81912cda649adf6e6cf0c70"
+  },
+  "local_paths_verified": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/aegis-native09-utm-fixture2.iso",
+      "bytes": 148316160,
+      "sha256": "54d04d7cd1889d87a212e26f97452a061d79b1b43cc93a36c95498dbe4fdd9c6",
+      "device": 65040,
+      "inode": 687429,
+      "link_count": 2
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-deliverables/aegis-0.6-candidate10-native-diagnostics-r2.iso",
+      "bytes": 148316160,
+      "sha256": "54d04d7cd1889d87a212e26f97452a061d79b1b43cc93a36c95498dbe4fdd9c6",
+      "device": 65040,
+      "inode": 687429,
+      "link_count": 2
+    }
+  ],
+  "active_diagnostic": "R3 534827ec005ed0483b908d1619d0ea4d1691b61a7e492b06db7c17abfe716267",
+  "restoration": "Materialize the exact retained file_id/library_file_id, verify the recorded size and SHA-256, and restore original paths as hardlinks if needed.",
+  "local_hardlinks_removed": true
+}

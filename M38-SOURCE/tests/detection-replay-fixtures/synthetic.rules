@@ -1,0 +1,3 @@
+alert http any any -> any any (msg:"AEGIS synthetic URI marker"; flow:established,to_server; http.uri; content:"/aegis-replay/marker"; startswith; sid:9901001; rev:1;)
+alert http any any -> any any (msg:"AEGIS synthetic header marker"; flow:established,to_server; http.header; content:"X-Aegis-Marker|3a 20|validation-only"; nocase; sid:9901002; rev:1;)
+alert dns any any -> any any (msg:"AEGIS synthetic DNS marker"; dns.query; content:"aegis-marker.invalid"; endswith; nocase; sid:9901003; rev:1;)

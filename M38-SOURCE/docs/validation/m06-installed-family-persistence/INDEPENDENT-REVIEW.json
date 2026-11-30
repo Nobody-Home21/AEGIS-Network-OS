@@ -1,0 +1,125 @@
+{
+  "blocking_findings": [],
+  "confirmed_boundaries": [
+    "Only the separate VLAN38 and required tag38 memberships are added; original address arrays, management and routes remain intact.",
+    "Supported network/services/Advanced mutations are sent once, bind one acknowledged commit, require clean audit acknowledgements and exact owned applied-state confirmation; cleanup refuses unknown or foreign pending transactions.",
+    "A repeated GET only retries bounded transport errors or the exact network-busy response. Successful-path mutations are never replayed.",
+    "The existing pinned SSH client and public host identity are reused; private key metadata is checked without reading or exporting key bytes.",
+    "The native process observer changes only its fixed base64 utility to packaged OpenSSL; exact PID/start/netns, nobody UID, executable digest, fixed argv and family lease path validations remain.",
+    "Actual VLAN addresses, service roles/modes, separate process identities, UDP family state, immutable-root/controller/S40 identities and generated configuration digests are observed before and after the existing disk-only boot.",
+    "Cold boot requires a distinct boot UUID while allowing legitimate numeric PID and start-tick reuse across epochs.",
+    "Lease paths are checked as ordinary bounded-authority files or honestly absent; distinct file inodes are required if both exist.",
+    "All observations remain in a separate family receipt/list; original optical return counters and original installer assertion counts are not inflated.",
+    "Execution inherits the reviewed optical complete-source PASS/image verification and requires the final qualified input identities."
+  ],
+  "execution_limits": {
+    "cargo_invoked": false,
+    "family_additional_boots": 0,
+    "guest_started": false,
+    "network_or_mount_mutation": false,
+    "production_source_edited": false,
+    "real_ssh_executed": false
+  },
+  "independent_controls": {
+    "command": [
+      "python3",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/test-installed-family-persistence.py"
+    ],
+    "environment_override": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "failed": 0,
+    "log": {
+      "bytes": 3603,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/independent-inert-controls.log",
+      "sha256": "1d8250255f5dc631c2c4bc513d58eb44aa62b2a5921aa12849c7be36384294db"
+    },
+    "passed": 22,
+    "reviewed_inputs_unchanged": true,
+    "wall_seconds": 1.216
+  },
+  "kind": "independent_installed_family_persistence_source_review",
+  "non_vacuity_review": {
+    "additional_guard": "prepare_services refuses any pre-existing active pool/reservation before adding the exact VLAN38 retained pool with dhcpv4_enabled=false.",
+    "original_cold_checks": "verify_topology requires exact br-persist/VLAN37 addresses, address-free physical membership, management/STP identity, exactly two installed routes, the running shared DNS client and retained TXT record. No DHCPv4 pool-count loop or positive lease assertion exists there.",
+    "original_data_path": "provision_topology explicitly sets the physical LAN dhcp_server=false before cloning br-persist; the bridge inherits false and VLAN37 is also explicitly false. network::apply_policy clears/rebuilds active pools only for interfaces whose dhcp_server flag is true.",
+    "preserved_positive_scopes": [
+      "original DNS/client/TXT",
+      "bridge/VLAN37 topology and both routes",
+      "credentials",
+      "Geo/QoS",
+      "pinned key-only SSH"
+    ],
+    "result": "NO_EXISTING_POSITIVE_DHCPV4_SERVER_OR_LEASE_ASSERTION_REMOVED_OR_MADE_VACUOUS",
+    "scope_limit": "This adds retained disabled DHCPv4 configuration persistence. It does not prove issued IPv4 lease persistence or any DHCP/RA wire persistence."
+  },
+  "observed_at": "2026-11-25T16:01:05.501677+00:00",
+  "original_installer_preservation": {
+    "all_equal": true,
+    "assertion_asts": 85,
+    "non_main_helpers": 34,
+    "original_callbacks": "Both original initial and disk-only callbacks execute once and complete before the new family setup/observation.",
+    "transformed_harness_sha256": "bed0da49494b6340dbb21421a747442ad0599c6a1d45dbea390a9890579786e0"
+  },
+  "qualification_binding": "The reviewed PREPARATION refers to historical run3 inputs. Run3 later completed FAIL; no native authority is inferred. Execution must bind the future completed final source PASS/controller/image11 and recheck every external input.",
+  "result": "SOURCE_REVIEW_AND_INERT_CONTROLS_PASS_NATIVE_PENDING",
+  "reviewed_inputs": [
+    {
+      "bytes": 29539,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/installed-family-persistence.py",
+      "sha256": "9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81"
+    },
+    {
+      "bytes": 11249,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py",
+      "sha256": "65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe"
+    },
+    {
+      "bytes": 25799,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/test-installed-family-persistence.py",
+      "sha256": "2431952c8da4120f9304f6aca81238e407e61c71c0176a567a300dec01a076d5"
+    },
+    {
+      "bytes": 4180,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-installed-family-persistence/PREPARATION.json",
+      "sha256": "d6aff23a03f92a726c4bf498718259177db565dfc7b10fea74284bd31706c572"
+    },
+    {
+      "bytes": 86518,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/installer-boot-check.py",
+      "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+    },
+    {
+      "bytes": 114258,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/network.rs",
+      "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e"
+    },
+    {
+      "bytes": 35697,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/services.rs",
+      "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5"
+    },
+    {
+      "bytes": 106695,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/runtime.rs",
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904"
+    },
+    {
+      "bytes": 100130,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/policy.rs",
+      "sha256": "e592fb342bd8cac29e38b82243c93e28004b28cd17b9c2ba14c212f9cee7a01e"
+    },
+    {
+      "bytes": 182163,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/advanced.rs",
+      "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc"
+    },
+    {
+      "bytes": 27406,
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e"
+    }
+  ],
+  "schema_version": 1
+}

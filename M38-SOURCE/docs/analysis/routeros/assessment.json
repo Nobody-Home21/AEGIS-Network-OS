@@ -1,0 +1,261 @@
+{
+  "scope": "Static structural reverse engineering and capability inference from the supplied package; independent AEGIS design inspiration, not vendor code reuse",
+  "source": {
+    "filename": "routeros-7.24 (1).npk",
+    "bytes": 20709974,
+    "sha256": "f9547619cf5351e130061833a023ff3f18950522ed4d18a7fc8f06b07acf1df2",
+    "uploaded_version_label": "7.24",
+    "internal_name": "system",
+    "channel_label": "stable",
+    "architecture_label": "i386",
+    "version_bytes_hex": "00661807",
+    "version_interpretation": "High version bytes are consistent with major7/minor24; filename/channel are not signature authentication"
+  },
+  "structure": {
+    "tlv_records": 13,
+    "exact_tlv_consumption": true,
+    "squashfs_npk_offset": 4096,
+    "squashfs_section_bytes": 16584704,
+    "squashfs_bytes_used": 16583284,
+    "squashfs_version": "4.0",
+    "compression": "XZ (compression id4)",
+    "block_bytes": 262144,
+    "filesystem_entries": 893,
+    "entry_kinds": {
+      "directory": 276,
+      "symlink": 35,
+      "file": 582
+    },
+    "metadata_decoded_bytes": 49469,
+    "raw_regular_file_byte_sum": 42676559,
+    "raw_file_bytes_scope": "Sum of regular-file inode sizes; not RAM usage, disk allocation or a full-platform image comparison",
+    "zlib_section_npk_offset": 16588813,
+    "zlib_section_bytes": 4121016,
+    "zlib_decoded_bytes": 4120690,
+    "zlib_record_count": 8,
+    "zlib_records_exactly_consume_stream": true,
+    "opaque_type9_bytes": 132,
+    "vendor_signature_verified": false,
+    "additional_last_type16_payload": "I; not interpreted as an authenticated architecture override"
+  },
+  "architectural_observations": [
+    "Nine named bundle trees separate DHCP,IPv6,PPP,security,hotspot,advanced-tools,extra-NIC,UPS and Wi-Fi assets.",
+    "Core user-space services appear as separate executables and share a small set of common libraries; separate paths alone do not establish runtime process isolation.",
+    "Examined user-space programs are32-bit x86, while examined VLAN/WireGuard modules are64-bit x86; the NPK cannot be treated as an AEGIS x86-64 binary plugin.",
+    "Compressed read-only filesystem and small metadata records reduce package overhead; compare whole boot images and installed/runtime footprints separately.",
+    "WebFig assets, console schemas, programs and kernel modules are packaged together; operator capability should be checked across all layers rather than inferred from a visible menu."
+  ],
+  "capability_inspiration": [
+    {
+      "area": "Routing and routing domains",
+      "observed_paths": [
+        "/nova/bin/route",
+        "/nova/bin/net"
+      ],
+      "extra_evidence": "Selected static strings contain OSPF/BGP/VRF tokens; no separate VRF path was found.",
+      "aegis_inspiration": "Add typed route objects and an observed routing table first; validate next-hop, interface identity, family, metrics and rollback. Dynamic routing/VRF require separate engines and qualification."
+    },
+    {
+      "area": "Bridge and VLAN configuration",
+      "observed_paths": [
+        "/nova/bin/bridge2",
+        "/lib/modules/5.6.3-64/net/bridge/bridge2.ko",
+        "/lib/modules/5.6.3-64/kernel/net/8021q/8021q.ko"
+      ],
+      "extra_evidence": "Static bridge2 strings include VLAN and PVID tokens.",
+      "aegis_inspiration": "Add per-port PVID, tagged/untagged membership and ingress admission, preserving the CPU/management path and treating switched-frame enforcement separately from routed IP rules."
+    },
+    {
+      "area": "IPv6 and DHCP",
+      "observed_paths": [
+        "/bndl/dhcp/nova/bin/dhcp",
+        "/bndl/dhcp/nova/bin/dhcpclient",
+        "/bndl/ipv6/nova/bin/radvd",
+        "/bndl/ipv6/nova/bin/ippool6"
+      ],
+      "extra_evidence": "DHCP program strings contain relay and IPv6 terms.",
+      "aegis_inspiration": "Finish explicit IPv6 addressing, neighbor discovery/RA and DHCPv6/PD, plus DHCP relay, with lease/prefix lifetimes and server/client conflict guards."
+    },
+    {
+      "area": "DNS service separation",
+      "observed_paths": [
+        "/nova/bin/resolver",
+        "/nova/bin/resolver_ctl"
+      ],
+      "extra_evidence": "Resolver binaries are separate from the DHCP bundle. This alone does not prove independent RouterOS enable/disable semantics.",
+      "aegis_inspiration": "Separate appliance DNS-client resolution from LAN DNS serving; report DNSSEC and encrypted-DNS capability according to the actual installed daemon and trust material."
+    },
+    {
+      "area": "Firewall and connection tracking",
+      "observed_paths": [
+        "/lib/modules/5.6.3-64/kernel/net/netfilter/xt_conntrack.ko",
+        "/lib/modules/5.6.3-64/kernel/net/netfilter/xt_connmark.ko",
+        "/lib/modules/5.6.3-64/kernel/net/netfilter/xt_hashlimit.ko",
+        "/lib/modules/5.6.3-64/net/netfilter/xt_tls.ko",
+        "/lib/modules/5.6.3-64/net/netfilter/xt_layer7.ko"
+      ],
+      "extra_evidence": "Observed kernel-module inventory; load/enforcement behavior not exercised.",
+      "aegis_inspiration": "Expose counters, bounded rate limits, connection marks and traceable rule outcomes through AEGIS typed nftables control. Keep L7 parsing in a separately qualified inspection engine."
+    },
+    {
+      "area": "Traffic shaping",
+      "observed_paths": [
+        "/lib/modules/5.6.3-64/kernel/net/sched/sch_htb.ko",
+        "/lib/modules/5.6.3-64/kernel/net/sched/sch_cake.ko",
+        "/lib/modules/5.6.3-64/kernel/net/sched/sch_fq_codel.ko"
+      ],
+      "extra_evidence": "Module names and file records only.",
+      "aegis_inspiration": "Provide a bounded tc-backed queue/shaper model with rates, priorities, statistics, ownership and atomic recovery; benchmark under intended link load."
+    },
+    {
+      "area": "Remote access and tunnels",
+      "observed_paths": [
+        "/lib/modules/5.6.3-64/kernel/drivers/net/wireguard/wireguard.ko",
+        "/bndl/security/nova/bin/ipsec",
+        "/bndl/ppp/nova/bin/ppp",
+        "/lib/modules/5.6.3-64/drivers/net/vxlan2.ko"
+      ],
+      "extra_evidence": "WireGuard file is ELF64/x86-64; selected user programs are ELF32/i386.",
+      "aegis_inspiration": "Use native open-source WireGuard/IPsec/PPP engines with AEGIS-owned key handling, explicit routing and LAN-only management defaults; importing vendor binaries would not supply compatible AEGIS functionality."
+    },
+    {
+      "area": "Availability and topology",
+      "observed_paths": [
+        "/nova/bin/vrrp",
+        "/lib/modules/5.6.3-64/kernel/drivers/net/bonding/bonding.ko",
+        "/lib/modules/5.6.3-64/kernel/drivers/net/macvlan.ko"
+      ],
+      "extra_evidence": "vrrp contains conntrack and IPv6 string tokens, not proof of state synchronization correctness.",
+      "aegis_inspiration": "Implement HA only with explicit election, address ownership and split-brain rules; bonding failover and firewall-state synchronization need their own packet/fault tests."
+    },
+    {
+      "area": "Operations and diagnosis",
+      "observed_paths": [
+        "/nova/bin/ntp",
+        "/nova/bin/log",
+        "/nova/bin/snmp",
+        "/nova/bin/sniffer",
+        "/nova/bin/trafflow",
+        "/nova/bin/traceroute",
+        "/bndl/advanced-tools/nova/bin/netwatch"
+      ],
+      "extra_evidence": "Separate programs are present. Enabled services and listening endpoints were not observed.",
+      "aegis_inspiration": "Prioritize trustworthy time, remote audit export, bounded packet capture/flow summaries and route/neighbor diagnostics; make optional management services explicitly scoped and disabled until configured."
+    }
+  ],
+  "aegis_priority_order": [
+    "Capability registry with unavailable/configured/running/qualified distinctions",
+    "Typed static routes and actual route/neighbor observations",
+    "Per-port bridge VLAN membership/admission with management safeguards",
+    "Independent system DNS client and daemon capability checks",
+    "IPv6 RA/DHCPv6/PD and DHCP relay",
+    "NTP,remote audit and bounded diagnostics",
+    "Traffic shaping",
+    "WireGuard/IPsec remote access",
+    "Dynamic routing,VRFs and HA/state synchronization"
+  ],
+  "qualification_contract": "Every exposed operation needs schema validation, native dry-run when available, owned-resource application, observed runtime state, commit-confirm/rollback, persistent reboot behavior, and relevant packet/failure tests. A file name, string, unit test or UI button alone is not a functioning feature.",
+  "files_by_area": [
+    {
+      "area": "/bin",
+      "regular_files": 5,
+      "raw_bytes": 317076
+    },
+    {
+      "area": "/bndl/advanced-tools",
+      "regular_files": 10,
+      "raw_bytes": 259310
+    },
+    {
+      "area": "/bndl/dhcp",
+      "regular_files": 5,
+      "raw_bytes": 467799
+    },
+    {
+      "area": "/bndl/extra-nic",
+      "regular_files": 23,
+      "raw_bytes": 4312240
+    },
+    {
+      "area": "/bndl/hotspot",
+      "regular_files": 29,
+      "raw_bytes": 419742
+    },
+    {
+      "area": "/bndl/ipv6",
+      "regular_files": 6,
+      "raw_bytes": 346810
+    },
+    {
+      "area": "/bndl/ppp",
+      "regular_files": 20,
+      "raw_bytes": 1039961
+    },
+    {
+      "area": "/bndl/security",
+      "regular_files": 20,
+      "raw_bytes": 1012704
+    },
+    {
+      "area": "/bndl/ups",
+      "regular_files": 5,
+      "raw_bytes": 92773
+    },
+    {
+      "area": "/bndl/wifi",
+      "regular_files": 8,
+      "raw_bytes": 1528237
+    },
+    {
+      "area": "/boot",
+      "regular_files": 1,
+      "raw_bytes": 4036832
+    },
+    {
+      "area": "/etc",
+      "regular_files": 1,
+      "raw_bytes": 132009
+    },
+    {
+      "area": "/home",
+      "regular_files": 25,
+      "raw_bytes": 1751482
+    },
+    {
+      "area": "/lib",
+      "regular_files": 276,
+      "raw_bytes": 11495782
+    },
+    {
+      "area": "/nova",
+      "regular_files": 140,
+      "raw_bytes": 14293865
+    },
+    {
+      "area": "/old",
+      "regular_files": 1,
+      "raw_bytes": 6620
+    },
+    {
+      "area": "/sbin",
+      "regular_files": 7,
+      "raw_bytes": 1163317
+    }
+  ],
+  "private_analysis_artifacts": {
+    "inventory": "inventory.json",
+    "parser": "inspect_npk.py",
+    "parser_sha256": "44a9a5bdad33a3e62d0f4aa946f940a307c7db027b52dd715e997ee3c3058b9e",
+    "inventory_sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e"
+  },
+  "external_format_reference": "https://docs.kernel.org/filesystems/squashfs.html",
+  "limits": {
+    "firmware_executed": false,
+    "filesystem_mounted": false,
+    "vendor_code_copied_into_aegis": false,
+    "signature_authenticated": false,
+    "runtime_capabilities_qualified": false
+  },
+  "vendor_content_persisted": false,
+  "inspection_data_persisted": "Original analysis code, file paths, sizes, hashes, ELF-header fields, and keyword counts only"
+}

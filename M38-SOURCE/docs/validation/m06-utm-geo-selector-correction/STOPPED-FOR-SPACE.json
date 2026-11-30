@@ -1,0 +1,44 @@
+{
+  "status": "stopped_before_exhausting_workspace",
+  "observed_exit": 130,
+  "owned_session": 18964,
+  "reason": "workspace61MiBfree while release-test dependencies recompiled",
+  "production_inputs_changed": false,
+  "source_capture_sha256": "54574eef6d30f6f5336c445956b38c6a1a2feaf67d9eb07107dd476acd23140b",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--release",
+    "--jobs",
+    "1",
+    "--no-run",
+    "--test",
+    "native_utm",
+    "--test",
+    "native_coexistence",
+    "--message-format=json"
+  ],
+  "profile": "release",
+  "target_logical_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target",
+  "no_native_execution": true,
+  "files": {
+    "build.jsonl": {
+      "bytes": 198970,
+      "sha256": "268694f7043abaab9acd8f6f071f4ca3acf6acddae7936017dbc1a4d8d1337d3"
+    },
+    "build.stderr": {
+      "bytes": 2360,
+      "sha256": "18134cbaef2cf1df39634c8182064229c6a50213f7fe8ac2d1ce7e9f2f00eb83"
+    },
+    "inputs-before.json": {
+      "bytes": 58037,
+      "sha256": "54574eef6d30f6f5336c445956b38c6a1a2feaf67d9eb07107dd476acd23140b"
+    },
+    "changed-inputs.tar.gz": {
+      "bytes": 58479,
+      "sha256": "25d954ed5778fbead274f0fd9d982044f45deb9826c9cf112635fcad329ac363"
+    }
+  }
+}

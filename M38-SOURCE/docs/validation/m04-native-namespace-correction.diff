@@ -1,0 +1,58 @@
+--- services-m04-selftest.sh.before
++++ services-m04-selftest.sh.after
+@@ -26,10 +26,51 @@
+     done
+     return 1
+ }
+-[ "$(cat /etc/aegis/appliance)" = AEGIS-DEDICATED-APPLIANCE ] || fail 'dedicated guest marker missing'
+-[ "$(readlink /proc/self/ns/net)" != "$(readlink /proc/1/ns/net)" ] || fail 'child network namespace required'
+-[ "$(ip -o link show | wc -l)" -eq 1 ] || fail 'namespace must contain only loopback'
+-ip link show lo >/dev/null || fail 'loopback interface missing'
++namespace_baseline() {
++    [ "$(cat /etc/aegis/appliance)" = AEGIS-DEDICATED-APPLIANCE ] || fail 'dedicated guest marker missing'
++    baseline_self=$(readlink /proc/self/ns/net) || fail 'self namespace identity unavailable'
++    baseline_init=$(readlink /proc/1/ns/net) || fail 'PID1 namespace identity unavailable'
++    for baseline_identity in "$baseline_self" "$baseline_init"; do
++        printf '%s\n' "$baseline_identity" | awk 'NR!=1 || $0 !~ /^net:\[[0-9]+\]$/ {bad=1} END {exit bad || NR!=1}' || fail 'invalid namespace identity'
++    done
++    [ "$baseline_self" != "$baseline_init" ] || fail 'child network namespace required'
++    baseline_links=$(ip -d -o link show) || fail 'namespace link inventory unavailable'
++    baseline_up=$(ip -o link show up) || fail 'namespace active-link inventory unavailable'
++    baseline_ipv4=$(ip -o -4 address show) || fail 'namespace IPv4 inventory unavailable'
++    baseline_ipv6=$(ip -o -6 address show) || fail 'namespace IPv6 inventory unavailable'
++    baseline_routes4=$(ip -o -4 route show table all) || fail 'namespace IPv4 route inventory unavailable'
++    baseline_routes6=$(ip -o -6 route show table all) || fail 'namespace IPv6 route inventory unavailable'
++    [ -z "$baseline_up$baseline_ipv4$baseline_ipv6$baseline_routes4$baseline_routes6" ] || fail 'namespace contains active links, addresses or routes'
++    # The source kernel supplies an inert sit0 in every fresh namespace. Accept
++    # only its observed actual type/default endpoints alongside loopback, leave
++    # it untouched, and reject every configured or unknown interface.
++    baseline_kind=$(printf '%s\n' "$baseline_links" | awk '
++        {
++            if ($1 !~ /^[0-9]+:$/) bad=1
++            down=0; links=0; looptype=0; sittype=0; sitinfo=0
++            for (i=3; i<=NF; i++) {
++                if ($i=="state") { if ($(i+1)=="DOWN") down++; else bad=1 }
++                if ($i ~ /^link\//) {
++                    links++
++                    if ($i=="link/loopback" && $(i+1)=="00:00:00:00:00:00" && $(i+2)=="brd" && $(i+3)=="00:00:00:00:00:00") looptype++
++                    if ($i=="link/sit" && $(i+1)=="0.0.0.0" && $(i+2)=="brd" && $(i+3)=="0.0.0.0") sittype++
++                }
++                if ($i=="sit" && $(i+1)=="ip6ip" && $(i+2)=="remote" && $(i+3)=="any" && $(i+4)=="local" && $(i+5)=="any") sitinfo++
++                if ($i=="alias" || $i=="master") bad=1
++            }
++            if (down!=1 || links!=1) bad=1
++            if ($2=="lo:" && $3=="<LOOPBACK>" && looptype==1 && sittype==0 && sitinfo==0) lo++
++            else if ($2=="sit0@NONE:" && $3=="<NOARP>" && sittype==1 && looptype==0 && sitinfo==1) sit++
++            else bad=1
++        }
++        END {
++            if (bad || lo!=1 || sit>1 || NR!=lo+sit) exit 1
++            if (sit==1) print "loopback-plus-inert-sit0"; else print "loopback-only"
++        }') || fail 'namespace baseline contains an unknown or configured interface'
++    echo "NATIVE_NAMESPACE_BASELINE kind=$baseline_kind child_isolated=1 active_links=0 addresses=0 routes=0"
++}
++
++namespace_baseline
+ 
+ fixtures=${AEGIS_SERVICES_FIXTURES:-/tests/policy-fixtures}
+ probe=${AEGIS_SERVICES_PROBE:-/run/verify/services-probe}

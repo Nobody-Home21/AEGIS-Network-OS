@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "command": "g++ -std=c++17 -O2 -Wall -Wextra -Werror tls-identity-unit.cc -o tls-identity-unit; ./tls-identity-unit",
+  "passed_cases": 29,
+  "source": {
+    "bytes": 1402,
+    "sha256": "c5e8b094de075dfce1d3240ca03c46cdd976f12fdacb7472f823223d1bb4869b"
+  },
+  "production_header": {
+    "bytes": 2601,
+    "sha256": "8efee544e6f06abefdb315b0fab736203245b23da56b9cda77c41094ebd42af2"
+  },
+  "binary": {
+    "bytes": 22352,
+    "sha256": "733019d44673deb423cfad01b6c2e62fdf67855397d371e559b9ed89284e7617"
+  },
+  "log": {
+    "bytes": 47,
+    "sha256": "d04eb1e1b54eddcd5d6adda418e681c23322c2fbe9b0de709cf3a227f9ec463b"
+  }
+}

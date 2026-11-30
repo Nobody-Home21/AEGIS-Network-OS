@@ -1,0 +1,354 @@
+{
+  "binary_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "checks": [
+    {
+      "name": "Security module is loaded by the actual server",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Configured enabled kernel services stay visible without invented lab observations",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Owned interface presence does not claim a running VPN or successful traffic",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Missing enabled kernel interfaces remain visible as not present",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "A same-named unowned interface is a visible ownership conflict",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Kernel entries coexist with configured process rows without identifier collisions",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Incomplete kernel ownership observations remain unknown",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Missing interface kind is unknown rather than an invented ownership conflict",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "An unexpected interface kind cannot satisfy the configured kernel service",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Disabled DNS and DHCP-family listeners remain visible as conflicts in the unified inventory",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "A shared relay socket does not invent a disabled local DHCP server conflict",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Disabled kernel entries retain a separate configured row alongside enabled entries",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Disabled activation retains child configuration in the service inventory",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "A retained disabled duplicate name has its own row and cannot borrow active sibling state",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Unavailable live kernel observations retain enabled entries with unknown status",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Default country policy is explicitly allow",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Uploading does not silently activate a country database",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Parsed country names and bulk selectors appear",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Country search limits bulk selection to visible countries",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Draft badges distinguish selected blocks from disabled enforcement",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Country multi-selection reaches persisted policy",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "WAN preset includes routed, appliance, and proxy output paths",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Observed country badges agree with policy",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "IPv6 upload preserves IPv4 and activates both families",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Shared country choices and badges include both databases",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Selected country can be allowed independently",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Selected country database cannot be removed from the UI",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Unselected uploaded database is removed through the authenticated API",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Queue form uses a valid nonreserved default class",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Queue link and ECN-aware fair queuing persist",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "DSCP and connection-tag classifier persists",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Lab UI does not imply live traffic shaping",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Guided QoS class limits agree with native validation bounds",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Granular predicate and port ranges persist through the real API",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Bounded logging and masked mark action persist",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Rule names render as escaped data",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Editing guided fields preserves advanced options",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Disabled UTM does not display its nested inspection or bypass policies as active",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Automatic antivirus signature updates start disabled",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "CA generation preference and disabled updater schedule persist without starting protection",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "CA generation dialog uses the saved next-CA validity preference",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Only public inspection certificate is returned",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "TLS/AV protection and Redis settings persist",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Active authority cannot be regenerated by an accidental click",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Automatic signature updates require and retain an explicit opt-in and schedule",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "HTTP-only antivirus and a disabled updater are labelled accurately",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Automatic signature updates can stop while required download antivirus remains enabled",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Cache conflict cannot disable mandatory antivirus",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Operational page does not reveal imported secret",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Authenticated time policy uses the network transaction",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Optional time service can be disabled without discarding NTS configuration",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Optional time service can be explicitly re-enabled from its retained configuration",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "SSH and password authentication start disabled",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Public-key file and granular SSH limits persist through supervised service configuration",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Lab SSH status does not claim a native running service or expose private identity",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Disabling SSH retains reviewed keys and uses connectivity confirmation",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Unauthorized per-key commands cannot alter SSH policy",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Provider configuration alone does not fabricate a credential",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Write-only credential submission persists revision and presence",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Credential is cleared from the modal and absent from rendered status",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Shared reference identifies every affected provider in metadata and UI",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Secret-only rotation preserves configuration generation",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Removal explains persistent inherited-key suppression",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Removed reference has explicit metadata and a visible status badge",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Snapshot, audit and status never expose submitted credential values",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Conflicting edit cannot overwrite a newer value and clears the entered password",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "Learning page exposes persistent pattern feedback",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    },
+    {
+      "name": "No JavaScript runtime errors",
+      "result": "PASS",
+      "scope": "actual_controller_workflow"
+    }
+  ],
+  "errors": [],
+  "scope": "Actual local controller HTTP API and shipped JavaScript; lab enforcement; separately labeled injected native-status rendering checks",
+  "limitations": [
+    "No rendered pixels or responsive geometry",
+    "No actual browser CSP execution",
+    "Native dialog methods shimmed",
+    "Injected native observations verify rendering only",
+    "Native network enforcement tested separately"
+  ]
+}

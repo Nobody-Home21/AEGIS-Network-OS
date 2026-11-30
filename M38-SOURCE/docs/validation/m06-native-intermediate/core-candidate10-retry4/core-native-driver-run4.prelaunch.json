@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-11-25T12:42:12.359329+00:00",
+  "lease": "Explicit completed-cleanup handoff from proxy after session59062; one guest only",
+  "argv": [
+    "python3",
+    "-u",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/services-topology-check.py",
+    "--tool-root",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+    "--iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "--controller",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/bin/aegis",
+    "--services-probe",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-checkpoint/aegis-0.5.0-checkpoint/resume-tools/services-probe",
+    "--dns-query-probe",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-checkpoint/aegis-0.5.0-checkpoint/resume-tools/dns-query-probe-final",
+    "--output-dir",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/core-native",
+    "--label",
+    "engineering",
+    "--expected-version",
+    "0.6.0",
+    "--core",
+    "--core-services-probe",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-checkpoint/aegis-0.5.0-checkpoint/resume-tools/core-services-probe-v1",
+    "--memory-mib",
+    "4096",
+    "--vcpus",
+    "2"
+  ],
+  "input_plan_sha256": "9424f979cc6afabd3327aa672df56a1049408c19302e391876df52771bacfb7c",
+  "all42_prepared_inputs_reverified": true,
+  "memory": {
+    "MemAvailable": "6693588 kB",
+    "SwapTotal": "0 kB"
+  },
+  "tmp_free_bytes": 2720378880,
+  "workspace_free_bytes": 199778304,
+  "temporary_parent": "/tmp/aegis-core10-retry4",
+  "driver_log": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/core-native-driver-run4.log"
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "aegis-native-strict-TLS-identity-qualification",
+  "recorded_at": "2026-11-25T12:18:30.763744+00:00",
+  "status": "PASS",
+  "scope": "Separate strict native TLS identity selector on exact candidate10; no full antivirus or adaptive-coexistence claim from this selector",
+  "native_case": "guest_utm_tls_identity_gate",
+  "native_duration_seconds": 22.26,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "534827ec005ed0483b908d1619d0ea4d1691b61a7e492b06db7c17abfe716267",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "fixture_sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74",
+  "squid_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+  "inputs_unchanged": true,
+  "guest_gate": {
+    "antivirus_scope": "separate full pipeline gate",
+    "certificate_verification_disabled": false,
+    "direct_secondary_ip_sans": 2,
+    "native_identity_rejections": 5,
+    "passed": true,
+    "untrusted_chain_rejection": true,
+    "valid_bumped_identities": 4
+  },
+  "certificate_verification_weakened": false,
+  "exported_TLS_session_secrets": false,
+  "files": [
+    {
+      "path": "aegis-native10-utm-fixture3.lineage.json",
+      "bytes": 3429,
+      "sha256": "6fb70c0dcf7690fc170b85704af7313dc7ba0cad3c9e30fd321156ae478e7ecc"
+    },
+    {
+      "path": "aegis-native10-utm-fixture3.manifest.json",
+      "bytes": 3092,
+      "sha256": "015cac645b8119a3a20440cdb88d6342ceea6d126a1351c289637ea5bb285eef"
+    },
+    {
+      "path": "utm-tls-identity-run1.guest.log",
+      "bytes": 10275,
+      "sha256": "622b81ec4154a16c18625db12e397b26e7b7ceb78697cb363a603063bf276dc8"
+    },
+    {
+      "path": "utm-tls-identity-run1.json",
+      "bytes": 1223,
+      "sha256": "8e87bb6d3640f67e5a9d19d9db848f1c5e90a50bd76713fedd44af1667ef5bd0"
+    },
+    {
+      "path": "utm-tls-identity-run1.launch.json",
+      "bytes": 1099,
+      "sha256": "7931c9b0c825b3d6b5acd9900fc5a2c7fdb3c3623873198cb25820cbcef4bcff"
+    }
+  ]
+}

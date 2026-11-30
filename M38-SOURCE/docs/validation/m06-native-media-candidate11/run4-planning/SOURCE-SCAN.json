@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T16:11:54.156079+00:00",
+  "method": "Current Rust ignore annotations scanned as source only; exact compiled all/ignored --list is mandatory after complete run4 PASS.",
+  "frozen_manifest": {
+    "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.json",
+    "bytes": 82075,
+    "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea",
+    "mode": 420
+  },
+  "source_files": [
+    {
+      "path": "tests/advanced.rs",
+      "bytes": 23948,
+      "sha256": "c213f4192da89d9d57f67e2a717d4b535f19820f64474a69fcae7f616ac82701",
+      "mode": 420
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "bytes": 13501,
+      "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274",
+      "mode": 420
+    },
+    {
+      "path": "tests/geo_qos.rs",
+      "bytes": 32477,
+      "sha256": "2cc0546168c74b70630c17d5075b2e07bd69be967fa815fc15397ee2c942589f",
+      "mode": 420
+    },
+    {
+      "path": "tests/granular_firewall.rs",
+      "bytes": 18853,
+      "sha256": "4962c1bbb36018954988a64f154ba8d5e6b6a1dc41f7a5ae75e137b391040dce",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "bytes": 122450,
+      "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_coexistence.rs",
+      "bytes": 49852,
+      "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_dnssec.rs",
+      "bytes": 19787,
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_geo_management.rs",
+      "bytes": 27478,
+      "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_geo_qos_advanced.rs",
+      "bytes": 41955,
+      "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_ssh.rs",
+      "bytes": 33114,
+      "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_utm.rs",
+      "bytes": 121754,
+      "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44",
+      "mode": 420
+    },
+    {
+      "path": "tests/utm.rs",
+      "bytes": 23996,
+      "sha256": "603331e099bedd94e5e52c3e6c1c9ae00c9227ef0a56e32920b0bcda7e088f88",
+      "mode": 420
+    }
+  ],
+  "cases": [
+    {
+      "target": "test:advanced",
+      "case": "export_native_parser_fixtures",
+      "source_file": "tests/advanced.rs",
+      "source_ignore_line": 559,
+      "ignore_reason": "requires explicit AEGIS_ADVANCED_FIXTURES destination for native syntax checks"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "readiness_probe_rejects_a_different_live_actuator_pid",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 249,
+      "ignore_reason": "requires AF_UNIX support; run in the independent appliance guest boundary gate"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 278,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 303,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "socket_substitution_and_oversized_frames_do_not_mutate_state",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 316,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate"
+    },
+    {
+      "target": "test:control_boundary",
+      "case": "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+      "source_file": "tests/control_boundary.rs",
+      "source_ignore_line": 354,
+      "ignore_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate"
+    },
+    {
+      "target": "test:geo_qos",
+      "case": "supplied_ip2location_database_full_import",
+      "source_file": "tests/geo_qos.rs",
+      "source_ignore_line": 795,
+      "ignore_reason": "requires explicitly supplied uploaded IP2Location CSV path"
+    },
+    {
+      "target": "test:granular_firewall",
+      "case": "export_native_fixture",
+      "source_file": "tests/granular_firewall.rs",
+      "source_ignore_line": 563,
+      "ignore_reason": "exports actual compiler output; set AEGIS_GRANULAR_QA_DIR"
+    },
+    {
+      "target": "test:native_advanced_services",
+      "case": "guest_operational_services_peer_gate",
+      "source_file": "tests/native_advanced_services.rs",
+      "source_ignore_line": 3052,
+      "ignore_reason": "dedicated guest, diagnostic Kea root, pristine child namespace and private mounts only"
+    },
+    {
+      "target": "test:native_coexistence",
+      "case": "guest_adaptive_utm_geo_qos_ips_coexistence",
+      "source_file": "tests/native_coexistence.rs",
+      "source_ignore_line": 850,
+      "ignore_reason": "exact final controller, complete signed CVDs, real Suricata and isolated disposable appliance namespace required"
+    },
+    {
+      "target": "test:native_dnssec",
+      "case": "guest_dnssec_valid_and_bogus_answers",
+      "source_file": "tests/native_dnssec.rs",
+      "source_ignore_line": 553,
+      "ignore_reason": "requires dedicated appliance and pristine child network namespace"
+    },
+    {
+      "target": "test:native_geo_management",
+      "case": "guest_geo_management_preserves_exact_administration_without_acl_bypass",
+      "source_file": "tests/native_geo_management.rs",
+      "source_ignore_line": 327,
+      "ignore_reason": "dedicated marked appliance guest and pristine child network namespace only"
+    },
+    {
+      "target": "test:native_geo_qos_advanced",
+      "case": "guest_geo_qos_advanced_packet_gate",
+      "source_file": "tests/native_geo_qos_advanced.rs",
+      "source_ignore_line": 446,
+      "ignore_reason": "dedicated appliance guest in a pristine child network namespace only"
+    },
+    {
+      "target": "test:native_ssh",
+      "case": "guest_managed_ssh_authentication_scope_and_restore",
+      "source_file": "tests/native_ssh.rs",
+      "source_ignore_line": 852,
+      "ignore_reason": "dedicated disposable appliance guest, native OpenSSH/cgroup2 and fresh child network namespace only"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_identity_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1146,
+      "ignore_reason": "dedicated appliance child namespace and exact source-built Squid SAN correction required"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_product_supervisor_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1524,
+      "ignore_reason": "dedicated ephemeral guest with isolated NICs, signed CVD diagnostic medium and actual product supervisor required"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_granular_mark_copy_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 1870,
+      "ignore_reason": "dedicated appliance child namespace and actual nftables kernel required"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_clamd_cold_load_profile",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2337,
+      "ignore_reason": "disposable appliance guest, complete signed CVD medium and isolated child namespace required"
+    },
+    {
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_antivirus_redis_gate",
+      "source_file": "tests/native_utm.rs",
+      "source_ignore_line": 2608,
+      "ignore_reason": "real appliance, installed native engines, isolated child network namespace and verified CVD medium required"
+    },
+    {
+      "target": "test:utm",
+      "case": "export_native_qa_fixture",
+      "source_file": "tests/utm.rs",
+      "source_ignore_line": 599,
+      "ignore_reason": "exports a native QA fixture; requires AEGIS_UTM_QA_DIR"
+    }
+  ],
+  "case_count": 20,
+  "harness_count": 12,
+  "native_named_cases": 16,
+  "preparation_or_import_cases": 4,
+  "compiled_inventory": "PENDING",
+  "native_advanced_ordinary_parser_names": [
+    "information_reply_validation_requires_identity_dns_and_no_address_allocation",
+    "recursive_dns_options_require_complete_live_router_advertisements",
+    "advertised_local_dns_reply_requires_question_owner_and_exact_answer"
+  ],
+  "original_family_stages": [
+    "families-both",
+    "families-v4-disabled",
+    "families-v6-disabled",
+    "families-dhcpv6-without-ra",
+    "families-stateless-without-ra",
+    "families-ra-only",
+    "families-disabled",
+    "families-restored"
+  ],
+  "dns_stages": [
+    "default-on",
+    "default-dns-off",
+    "default-interface-unlisted"
+  ],
+  "marker_fields": [
+    "independent_family_switches=1",
+    "ra_only_no_udp547=1",
+    "stateless_no_ra_information=1",
+    "ipv6_empty_dns_default=1",
+    "ipv6_dns_suppression=1",
+    "advertised_link_local_dns_query=1"
+  ],
+  "source_inputs_unchanged": true,
+  "elf_executed": false
+}

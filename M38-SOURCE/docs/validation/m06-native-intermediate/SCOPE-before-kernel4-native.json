@@ -1,0 +1,31 @@
+{
+  "schema_version": 3,
+  "scope": "Intermediate engineering-image diagnostics. Original failed or interrupted run outcomes are preserved. Passing subcases and independent readback analysis do not convert a failed aggregate gate to a pass.",
+  "image_provenance": "Debian signed-package userland plus source-built Linux 6.12.117; these are not the frozen 0.5 source or engineering inputs and not a fully source-built 0.6 userland.",
+  "observed_passing_subcases": [
+    "Geo IPv4 same-flow denial/reallow, IPv6 and simultaneous dual-family enforcement, uncovered-family unknown controls",
+    "Actual granular nft check and apply; semantic readback with 13 chains, 2 named sets, 34 rules; three UDP masked/full-width mark-copy cases",
+    "NTS-KE certificate validation and authenticated time samples",
+    "Squid native generated configuration preflight after helper closure correction",
+    "ClamAV full signed-database cold start at 94,986 ms; clean/EICAR/encrypted-ZIP verdicts",
+    "Geo administration gate: exact authorized IPv4/IPv6/ND and source/interface restrictions survive raw DROP, NOTRACK, DNAT and granular-output policies",
+    "After independent archive enforcement: full signed ClamAV readiness97,309ms; raw clean/EICAR, benign ZIP independently scanned members, ZIP EICAR, encryptedZIP denial and expansionZIP LimitExceeded",
+    "After constrained FQ-CoDel observation normalization: unchanged QoS reapply, foreign-qdisc refusal, VLAN PCP egress/ingress and bounded TX queue checks pass before advanced-link initialization",
+    "Candidate6 actual local control boundary passes all five root/non-root transport checks; unknown-peer case runs as nobody"
+  ],
+  "remaining_failures_at_this_checkpoint": [
+    "Unmodified Linux6.12.117 accepts but ignores creation-time IFLA_IFALIAS; strict advanced ownership correctly refuses the link. Local Aegis kernel patch is built; actual alias and complete advanced gate pending.",
+    "Candidate6 full UTM activation reaches completed ClamDB loading then Squid shared-memory initialization fails because /dev/shm is absent. Common OS init corrected; new image runtime proof pending.",
+    "DNSSEC v2 logs SECURE then correctly strips its documentation-address answer as DNS rebinding. v3 uses answer-only public literals and adds a private-answer rejection check; guest proof pending.",
+    "Full final-controller UTM packet/product-supervisor, advanced peer suite, installed persistence and signed A/B gates remain pending"
+  ],
+  "qualification_boundary": "Final 0.6 native aggregate, product restart, installed persistence and signed A/B lifecycle gates remain separate. Frozen 0.5 milestone pass reports are stored in m05-resumed directories.",
+  "resolved_intermediate_failures": [
+    "TC ingress action pipeline now explicitly continues and actual IPv4/IPv6 selected IFB byte deltas pass",
+    "Candidate4 FRR account membership corrected; candidate5b peers exchange BGP/OSPF routes before fixture reaches missing vtysh",
+    "Diagnostic management PATH resolution corrected; unchanged fixture then passes",
+    "Standalone scan guard closes the observed Clam archive-size bypass; full proxy-delivery gate remains separate",
+    "Matching vtysh and conntrack are packaged in candidate6; complete routing/HA peer gate still pending",
+    "Preserved all original ISO bytes; redundant external payload files removed only after direct ISO extraction and exact hash comparison, with per-image restoration receipts"
+  ]
+}

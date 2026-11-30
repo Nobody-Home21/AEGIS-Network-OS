@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "reviewer": "geo_qos_implementation",
+  "created_at_utc": "2026-11-25T12:30:27.444694+00:00",
+  "scope": "Independent read-only API, authority, native-observation, A/B assertion and cleanup review of the external QA restore extension; no guest or host networking execution",
+  "result": "PASS_SCOPED_REVIEW_NATIVE_RESTORE_PENDING",
+  "blocking_findings": [],
+  "owner_preparation_receipt": {
+    "path": "docs/validation/m06-restore-extension-fixture/RESULTS.json",
+    "bytes": 6129,
+    "sha256": "ec7719f7d114cbec0d227f13ba15b5e1a19f44d7c0ed989b47ebbe2931f56542"
+  },
+  "reviewed_inputs": [
+    {
+      "path": "appliance/validation/restore-extension-fixture.py",
+      "bytes": 27573,
+      "sha256": "c3dd17a0578e5b9bc5704ef3bb243b2b44ff56ce90be8be722746065a50e0220"
+    },
+    {
+      "path": "appliance/validation/update-lifecycle-check.py",
+      "bytes": 40598,
+      "sha256": "8ee5dd509edc1d7e6425153d79f6042e5e7348c4b6b63b52de7503500442b788"
+    },
+    {
+      "path": "appliance/validation/test-update-lifecycle.py",
+      "bytes": 11574,
+      "sha256": "49f67f8927e881fda64256b3eeceedcecfd05f7d9db2fb8f5a6be43d8ef4fa8e"
+    }
+  ],
+  "independent_registered_gate": {
+    "command": [
+      "python3",
+      "-B",
+      "appliance/validation/test-update-lifecycle.py"
+    ],
+    "exit_code": 0,
+    "registered_methods": 11,
+    "log": {
+      "path": "docs/validation/m06-restore-extension-fixture/independent-registered-tests.log",
+      "bytes": 1989,
+      "sha256": "378306877f0168c9eb7a4ab14913bbaaf69391d969b5f7ef2087997eaf2d0338"
+    },
+    "new_native_checks": 0
+  },
+  "baseline_preservation": {
+    "original_check_call_count": 34,
+    "check_call_AST_multiset_unchanged": true,
+    "unchanged_function_ASTs": [
+      "read_identity",
+      "read_root_identity",
+      "validate_identity",
+      "repack_identity",
+      "candidate_identities",
+      "stop",
+      "authenticated",
+      "request",
+      "call",
+      "upload",
+      "wan_blocked"
+    ],
+    "unconditional_original_AB_stages_preserved": true,
+    "wrong_passphrase_negative_preserved": true,
+    "restore_health_deadline_seconds": 600,
+    "signed_activation_coldboot_failed_kernel_rollback_and_sequence_floor_assertions_preserved": true
+  },
+  "reviewed_contracts": [
+    {
+      "area": "API transactions",
+      "finding": "Geo uses the policy confirmation transaction; SSH/Advanced use the applied network workspace and explicit confirmation. Current revision/generation values are fetched before mutations; API errors do not echo key-bearing payloads."
+    },
+    {
+      "area": "Deleted Geo assets",
+      "finding": "Both original source datasets are deselected, deleted through the guarded API, and required absent from a successful typed retained-catalog observation. After restore, status requires both original source digests, complete family coverage, no source/compile errors and no recovery fallback; native nft readback independently requires exact uploaded interval, protocol daddr set reference, outbound wan0 match and drop."
+    },
+    {
+      "area": "Inspection CA authority",
+      "finding": "The CA is materially replaced before restore. Public API status validates the certificate/private-key pair using native OpenSSL; the certificate digest must return to the original. No CA private bytes are retrieved or reported."
+    },
+    {
+      "area": "WireGuard authority",
+      "finding": "A new immutable private-key ID becomes active before restore, and native wg readback must show its distinct derived public key. Restored configuration must select the original ID, its interface must be present and owned, and native readback must return the original derived public key. Private values are generated only for the disposable guest and sent through the protected secret API."
+    },
+    {
+      "area": "SSH native authentication",
+      "finding": "The test decodes the public host key and recomputes its SHA256 pin, then retains that pin across every stage. The signed native client uses explicit private client key, no agent/password/KBI or ambient configuration, strict host-key checking, and performs an unpredictable nonce/id command. An exact uid0 response is required."
+    },
+    {
+      "area": "Provider and adaptive claims",
+      "finding": "Only a loopback provider reference is configured; no provider credential or inference is created. The report explicitly excludes provider-secret-value restoration and nonempty adaptive-memory persistence."
+    },
+    {
+      "area": "Cleanup and private material",
+      "finding": "The unchanged finally path stops/reaps QEMU and cleans the private TemporaryDirectory containing client keys, disk and temporary update artifacts. Key material is not in retained result fields; failed secret API operations report only path/status. Read-only remote commands are fixed wg/nft observations plus a nonce/id login proof."
+    }
+  ],
+  "limits": [
+    "Native encrypted restoration, installation and A/B extension persistence remain pending the actual QA guest; this review and11 methods are not native enforcement evidence.",
+    "WireGuard original authority is selected again after replacement, but the original immutable secret is not deleted before restore because the public API has no such operation; no absent-file key-recovery claim is added.",
+    "SSH proves host-pin continuity and actual key login across restore/reboots, not recovery after deliberately deleting the host key.",
+    "This fixture does not exercise a WireGuard peer handshake, active UTM scanning, a provider secret or nonempty adaptive-memory restoration."
+  ],
+  "dependency_binding": {
+    "production_input_count": 46,
+    "all_production_inputs_unchanged": true,
+    "release_depinfo": {
+      "path": "docs/validation/m06-core-media-path-binding/release-aegis.d",
+      "bytes": 3181,
+      "sha256": "ff2da1b47599515bd6f3efce617c2d3d481be10459dba5bb9111e3fb81ae9a86"
+    },
+    "diagnostic_files_absent_from_release_depinfo": true,
+    "actual_image_root_inventory": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/candidate10-root-inventory.json",
+      "bytes": 1164685,
+      "sha256": "85c8a2be9de9e016d0c485e64d4d12d968669c6017bffdbb14a6d0be988f13c4"
+    },
+    "diagnostic_files_absent_from_packaged_image": true,
+    "image_controller_bytes_changed": false
+  },
+  "historical_evidence": "Original591 source,218 DOM and source/Python snapshot receipts remain unchanged historical exact-input facts. This diagnostic addition has its own reviewed hash binding and scoped checks; no full matrix or native gate was re-run or inferred."
+}

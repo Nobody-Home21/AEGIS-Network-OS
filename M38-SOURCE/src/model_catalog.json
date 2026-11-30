@@ -1,0 +1,244 @@
+{
+  "xai": {
+    "label": "xAI · Grok",
+    "kind": "openai_compatible",
+    "url": "https://api.x.ai/v1",
+    "key": "AEGIS_XAI_KEY",
+    "token": "max_completion_tokens",
+    "models": [
+      "grok-4.7"
+    ]
+  },
+  "claude": {
+    "label": "Anthropic · Claude",
+    "kind": "anthropic",
+    "url": "https://api.anthropic.com/v1",
+    "key": "AEGIS_ANTHROPIC_KEY",
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-opus-5-5",
+      "claude-haiku-5-5"
+    ]
+  },
+  "openai": {
+    "label": "OpenAI",
+    "kind": "openai_compatible",
+    "url": "https://api.openai.com/v1",
+    "key": "AEGIS_OPENAI_KEY",
+    "token": "max_completion_tokens",
+    "models": [
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-5.6-luna"
+    ]
+  },
+  "gemini": {
+    "label": "Google · Gemini",
+    "kind": "gemini",
+    "url": "https://generativelanguage.googleapis.com/v1beta",
+    "key": "AEGIS_GEMINI_KEY",
+    "models": [
+      "gemini-3.8-flash",
+      "gemini-3.5-flash-lite"
+    ]
+  },
+  "mistral": {
+    "label": "Mistral AI",
+    "kind": "openai_compatible",
+    "url": "https://api.mistral.ai/openai/v1",
+    "key": "AEGIS_MISTRAL_KEY",
+    "models": [
+      "mistral-large-latest",
+      "mistral-small-latest"
+    ]
+  },
+  "ollama": {
+    "label": "Local · Ollama",
+    "kind": "ollama",
+    "url": "http://127.0.0.1:11434",
+    "key": "",
+    "models": [
+      "qwen3:8b",
+      "llama3.2:3b",
+      "gemma3:4b",
+      "llama3.1:8b"
+    ]
+  },
+  "groq": {
+    "label": "Groq",
+    "kind": "openai_compatible",
+    "url": "https://api.groq.com/openai/v1",
+    "key": "AEGIS_GROQ_KEY",
+    "models": [
+      "openai/gpt-oss-120b",
+      "llama-3.3-70b-versatile"
+    ],
+    "structured": false,
+    "token": "max_completion_tokens"
+  },
+  "deepseek": {
+    "label": "DeepSeek",
+    "kind": "openai_compatible",
+    "url": "https://api.deepseek.com",
+    "key": "AEGIS_DEEPSEEK_KEY",
+    "models": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ],
+    "structured": false
+  },
+  "cohere": {
+    "label": "Cohere",
+    "kind": "openai_compatible",
+    "url": "https://api.cohere.ai/compatibility/v1",
+    "key": "AEGIS_COHERE_KEY",
+    "models": [
+      "command-a-03-2025"
+    ],
+    "structured": false
+  },
+  "bedrock": {
+    "label": "Amazon Bedrock · US East (N. Virginia)",
+    "kind": "openai_compatible",
+    "url": "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1",
+    "key": "AEGIS_BEDROCK_KEY",
+    "models": [
+      "Enter regional model ID"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "foundry": {
+    "label": "Microsoft Foundry · deployment",
+    "kind": "openai_compatible",
+    "url": "",
+    "key": "AEGIS_FOUNDRY_KEY",
+    "models": [
+      "Enter deployment name"
+    ],
+    "structured": true,
+    "custom_model": true,
+    "token": "max_completion_tokens"
+  },
+  "openrouter": {
+    "label": "OpenRouter",
+    "kind": "openai_compatible",
+    "url": "https://openrouter.ai/api/v1",
+    "key": "AEGIS_OPENROUTER_KEY",
+    "models": [
+      "Enter provider/model ID"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "copilot": {
+    "label": "Microsoft Copilot Studio · published agent",
+    "kind": "copilot_studio",
+    "url": "https://directline.botframework.com/v3/directline",
+    "key": "AEGIS_COPILOT_DIRECT_LINE_SECRET",
+    "models": [
+      "Enter published bot ID"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "vllm": {
+    "label": "Self-hosted vLLM",
+    "kind": "openai_compatible",
+    "url": "",
+    "key": "AEGIS_VLLM_KEY",
+    "models": [
+      "Enter served model name"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "llamacpp": {
+    "label": "Self-hosted llama.cpp",
+    "kind": "openai_compatible",
+    "url": "",
+    "key": "",
+    "models": [
+      "Enter served model name"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "lmstudio": {
+    "label": "LM Studio",
+    "kind": "openai_compatible",
+    "url": "",
+    "key": "",
+    "models": [
+      "Enter loaded model name"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "huggingface": {
+    "label": "Hugging Face Inference Providers",
+    "kind": "openai_compatible",
+    "url": "https://router.huggingface.co/v1",
+    "key": "AEGIS_HF_KEY",
+    "models": [
+      "Enter model ID"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "nvidia": {
+    "label": "NVIDIA API Catalog",
+    "kind": "openai_compatible",
+    "url": "https://integrate.api.nvidia.com/v1",
+    "key": "AEGIS_NVIDIA_KEY",
+    "models": [
+      "Enter model ID"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "together": {
+    "label": "Together AI",
+    "kind": "openai_compatible",
+    "url": "https://api.together.xyz/v1",
+    "key": "AEGIS_TOGETHER_KEY",
+    "models": [
+      "Enter model ID"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "fireworks": {
+    "label": "Fireworks AI",
+    "kind": "openai_compatible",
+    "url": "https://api.fireworks.ai/inference/v1",
+    "key": "AEGIS_FIREWORKS_KEY",
+    "models": [
+      "Enter model ID"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "cerebras": {
+    "label": "Cerebras Inference",
+    "kind": "openai_compatible",
+    "url": "https://api.cerebras.ai/v1",
+    "key": "AEGIS_CEREBRAS_KEY",
+    "models": [
+      "Enter model ID"
+    ],
+    "structured": false,
+    "custom_model": true
+  },
+  "custom": {
+    "label": "Custom OpenAI-compatible endpoint",
+    "kind": "openai_compatible",
+    "url": "",
+    "key": "AEGIS_CUSTOM_KEY",
+    "models": [
+      "Enter model ID"
+    ],
+    "structured": false,
+    "custom_model": true
+  }
+}

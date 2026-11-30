@@ -1,0 +1,93 @@
+--- a/src/ssl/support.cc
++++ b/src/ssl/support.cc
+@@ -37,6 +37,7 @@
+ #include "ssl/support.h"
+ 
+ #include <cerrno>
++#include <openssl/x509v3.h>
+ 
+ // TODO: Move ssl_ex_index_* global variables from global.cc here.
+ static int ssl_ex_index_verify_callback_parameters = -1;
+@@ -57,24 +58,6 @@
+     /*,"err"*/
+ };
+ 
+-namespace Ssl {
+-
+-/// GeneralNameMatcher for matching a single AnyP::Host given at construction time
+-class OneNameMatcher: public GeneralNameMatcher
+-{
+-public:
+-    explicit OneNameMatcher(const AnyP::Host &needle): needle_(needle) {}
+-
+-protected:
+-    /* GeneralNameMatcher API */
+-    bool matchDomainName(const Dns::DomainName &) const override;
+-    bool matchIp(const Ip::Address &) const override;
+-
+-    AnyP::Host needle_; ///< a name we are looking for
+-};
+-
+-} // namespace Ssl
+-
+ bool
+ Ssl::GeneralNameMatcher::match(const GeneralName &name) const
+ {
+@@ -83,37 +66,6 @@
+     if (const auto ip = name.ip())
+         return matchIp(*ip);
+     Assure(!"unreachable code: the above `if` statements must cover all name variants");
+-    return false;
+-}
+-
+-bool
+-Ssl::OneNameMatcher::matchDomainName(const Dns::DomainName &rawName) const {
+-    // TODO: Add debugs() stream manipulator to safely (i.e. without breaking
+-    // cache.log message framing) dump raw input that may contain new lines. Use
+-    // here and in similar contexts where we report such raw input.
+-    debugs(83, 5, "needle=" << needle_ << " domain=" << rawName);
+-    if (needle_.ip()) {
+-        // for example, a 127.0.0.1 IP needle does not match DNS:127.0.0.1 SAN
+-        debugs(83, 7, "needle is an IP; mismatch");
+-        return false;
+-    }
+-
+-    Assure(needle_.domainName());
+-    auto domainNeedle = *needle_.domainName();
+-
+-    auto name = rawName;
+-    if (name.length() > 0 && name[0] == '*')
+-        name.consume(1);
+-
+-    return ::matchDomainName(domainNeedle.c_str(), name.c_str(), mdnRejectSubsubDomains) == 0;
+-}
+-
+-bool
+-Ssl::OneNameMatcher::matchIp(const Ip::Address &ip) const {
+-    debugs(83, 5, "needle=" << needle_ << " ip=" << ip);
+-    if (const auto needleIp = needle_.ip())
+-        return (*needleIp == ip);
+-    debugs(83, 7, "needle is not an IP; mismatch");
+     return false;
+ }
+ 
+@@ -332,7 +284,18 @@
+ bool
+ Ssl::HasSubjectName(X509 &cert, const AnyP::Host &host)
+ {
+-    return HasMatchingSubjectName(cert, OneNameMatcher(host));
++    // A numeric host requires an iPAddress SAN, never a CN/dNSName fallback.
++    if (const auto ip = host.ip()) {
++        char address[MAX_IPSTRLEN] = {};
++        ip->toStr(address, sizeof(address));
++        return X509_check_ip_asc(&cert, address, 0) == 1;
++    }
++
++    // A DNS SAN takes precedence over CN; only full-label wildcards are valid.
++    if (const auto domain = host.domainName())
++        return X509_check_host(&cert, domain->c_str(), domain->length(),
++                               X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS, nullptr) == 1;
++    return false;
+ }
+ 
+ /// adjusts OpenSSL validation results for each verified certificate in ctx

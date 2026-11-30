@@ -1,0 +1,136 @@
+{
+  "kind": "aegis-native-complete-signature-cold-load-qualification",
+  "recorded_at": "2026-11-25T12:38:10.016504+00:00",
+  "status": "PASS",
+  "native_case": "guest_clamd_cold_load_profile",
+  "native_duration_seconds": 94.29,
+  "readiness_millis": 90369,
+  "profile": {
+    "guest_memory_mib": 6144,
+    "vcpus": 1,
+    "emulation": "TCG single thread",
+    "uid_gid": 65521,
+    "no_new_privs": true,
+    "rss_sample_at_90_seconds_kib": 986760,
+    "rss_is_sample_not_proven_peak": true,
+    "diagnostic_readiness_allowance_seconds": 240,
+    "production_readiness_cap_seconds": 180
+  },
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "fixture_sha256": "d123b5f4c2b728b59e23f5198e0dff63134d9e522b3841b205eed8ae4f3f5f74",
+  "inputs_unchanged": true,
+  "observed_loaded_engine": {
+    "version": "ClamAV 1.4.6",
+    "signature_generation": 28193,
+    "signature_timestamp": 1795501664,
+    "identity_digest": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f"
+  },
+  "scan_controls": {
+    "clean": {
+      "verdict": "clean",
+      "object_sha256": "51b45baf67e1f217ce55eec5d221dc4ec521d11b417c7370b9a0c598cec824b6",
+      "bytes": 57,
+      "reason": "complete object scanned",
+      "signature": null,
+      "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "eicar": {
+      "verdict": "malware",
+      "object_sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "bytes": 68,
+      "reason": "antivirus inspection blocked the object",
+      "signature": "Eicar-Test-Signature",
+      "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "zip_clean": {
+      "verdict": "clean",
+      "object_sha256": "90ac99db56bdbf27b7d7a11e85a6e1803ead190b2576d7ad94158faf629266a8",
+      "bytes": 181,
+      "reason": "complete object and 1 independently expanded archive members scanned",
+      "signature": null,
+      "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "zip_eicar": {
+      "verdict": "malware",
+      "object_sha256": "b15beb1d615348a67266fe810d1eb98f635cbf4c97a6604c5e9f3efd1236393f",
+      "bytes": 186,
+      "reason": "antivirus inspection blocked the object",
+      "signature": "Eicar-Test-Signature",
+      "engine_identity": "3d11d38eef4fa3232df16991d60338e98c006ae814ea8abd000e03ce078f912f",
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "encrypted_zip": {
+      "verdict": "unscannable",
+      "object_sha256": "f9851d6f74425e9debae62ceac9be445ca9c5b4b2627a326a0b36d44fb578864",
+      "bytes": 247,
+      "reason": "encrypted ZIP cannot receive a complete clean verdict",
+      "signature": null,
+      "engine_identity": null,
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    },
+    "expansion_zip": {
+      "verdict": "limit_exceeded",
+      "object_sha256": "31f34148207ebd0f297db9152c2fc8aea4a90d5164de28ce1c6c87dc8f1856b7",
+      "bytes": 279,
+      "reason": "expanded archive member exceeds the per-file inspection limit",
+      "signature": null,
+      "engine_identity": null,
+      "policy_digest": "a6973ccd83879b01609ee8d2603a15680123d09c974ee7470a05f3a133ab38d8",
+      "scanned_at": 1795610195,
+      "cache_hit": false
+    }
+  },
+  "scope": "Separate named cold-load/profile case with complete supplied signed databases and actual ClamAV scans plus independent supported-archive guard; profile uses small scan-size limits. Not an external updater/download, newest-on-disk attestation, broad malware-quality, or disk-persistence test.",
+  "files": [
+    {
+      "path": "FIXTURE-BUILD.json",
+      "bytes": 3433,
+      "sha256": "cd326048c8663254cbde82f77986eef2b9829bdf978789a8c08b51ac77ca3ec5"
+    },
+    {
+      "path": "NATIVE-BINDINGS.json",
+      "bytes": 1950,
+      "sha256": "cc9061fbac504e454807d3133c00b5fb2a5389b8050a88a38318d1755cc02f2f"
+    },
+    {
+      "path": "aegis-native10-utm-fixture4.lineage.json",
+      "bytes": 1909,
+      "sha256": "2f151ed41a83690ebb47ce2b09d7605c160da1c195a76653934e67d4e4d1b5ac"
+    },
+    {
+      "path": "aegis-native10-utm-fixture4.manifest.json",
+      "bytes": 3092,
+      "sha256": "3f3eddff875bfb29534add1fc13982f368c096853263043b09790bfa65b3691e"
+    },
+    {
+      "path": "clamd-coldload-run1.guest.log",
+      "bytes": 10434,
+      "sha256": "1e7559e66a2173bc26fa7f6b7a6d05a733a42e47970d58fbafd17bdc238d17c7"
+    },
+    {
+      "path": "clamd-coldload-run1.json",
+      "bytes": 1223,
+      "sha256": "13d7447424d966d6eea3f330d66c46354fc726d933f7b3859ef1a078b04561ac"
+    },
+    {
+      "path": "clamd-coldload-run1.launch.json",
+      "bytes": 1147,
+      "sha256": "229ae05014e2a91cab1f11931c2b6d1bc503487650e517b0a4511da1bf4db878"
+    }
+  ]
+}

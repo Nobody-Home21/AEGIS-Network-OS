@@ -1,0 +1,19 @@
+--- before/product-dns-peer.sh
++++ after/product-dns-peer.sh
+@@ -27,11 +27,13 @@
+ finish() {
+     result=$1
+     trap - EXIT HUP INT TERM
++    # Remove the pair while its namespace still exists. Namespace teardown
++    # otherwise races the separate root-link observation and delete below.
++    if [ "$created_link" = 1 ] && ip link show dev "$link" >/dev/null 2>&1; then
++        ip link del "$link" || result=1
++    fi
+     if [ "$created_namespace" = 1 ]; then
+         ip netns del "$peer" || result=1
+-    fi
+-    if [ "$created_link" = 1 ] && ip link show dev "$link" >/dev/null 2>&1; then
+-        ip link del "$link" || result=1
+     fi
+     if ip link show dev "$link" >/dev/null 2>&1; then result=1; fi
+     if [ "$result" = 0 ] && [ "$passed" = 1 ]; then

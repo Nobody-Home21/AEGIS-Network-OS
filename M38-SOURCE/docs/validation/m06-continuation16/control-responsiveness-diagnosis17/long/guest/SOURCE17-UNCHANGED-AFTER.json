@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope": "final source17 freeze readback after both diagnosis guests and before canonical correction",
+  "checked_at_utc": "2026-11-25T19:12:25.052433+00:00",
+  "source_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+  "source_results_sha256": "4ded6280a18c83a61adcf9f5bc9f8ae4ed2c0b932279903c63115acde66e52f7",
+  "source_archive_sha256": "bf4f6ca46cddbb47671f006078529b7a969de8801c4b5e1b2244810275880876",
+  "controller_receipt_sha256": "5b28735bd264b41c1d12fb64adb8cd82e85061c43f73628cf40122bcd49a8140",
+  "controller_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "input_count": 345,
+  "complete_target_count": 40,
+  "passed": 664,
+  "failed": 0,
+  "ignored": 20,
+  "all_inputs_unchanged": true,
+  "no_source_delta_allowances": true,
+  "short_guest_report_sha256": "3d7c3e4aab64789d21743e947a54f18c08eb5e50de2ab8dc3f9dbffd3a87cab2",
+  "long_guest_report_sha256": "a50e6228cf9f58f677e9b3e1465717a8ca98961e5e1c96d2ba3a01890b368588",
+  "long_input_bindings_sha256": "067a6fc3cb85d8275c666a2f291bd69988b3b7a441d40eb888026a464d6895ba",
+  "canonical_source_edited": false,
+  "private_QA_key_accessed": false
+}

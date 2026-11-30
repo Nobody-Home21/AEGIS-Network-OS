@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "revision": "Unattended installation, admin login and automatic network management",
+  "target": "x86_64-unknown-linux-gnu",
+  "profile": "release",
+  "rustc": "1.100.0",
+  "minimum_declared_rust": "1.88",
+  "binary_size_bytes": 4593776,
+  "binary_sha256": "dedca33625e57696b4cd1e245ecf078f189cfbcb95f9df6f7c87242d9ffdc6b0",
+  "ui": "Embedded static HTML/CSS/JavaScript; no Node dependency at runtime",
+  "runtime_dependencies": [
+    "libc.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "ld-linux-x86-64.so.2"
+  ],
+  "rust_tests_passed": 127,
+  "rust_tests_failed": 0
+}

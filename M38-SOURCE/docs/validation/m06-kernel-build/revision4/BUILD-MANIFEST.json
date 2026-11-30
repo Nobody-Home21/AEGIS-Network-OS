@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "kind": "complete-selected-kernel-and-module-rebuild",
+  "kernel_version": "6.12.117-aegis06.1",
+  "source_archive_sha256": "74e99aa5e60e242e0a165fed8cb2ea0d054bf7a401f01861d403d75733456613",
+  "base_configuration_sha256": "b4177b72f69742872a8328105d12b45df52eab45c8eb8667fbb621ca289003f2",
+  "fragment_sha256": "46c5943c94cc7be2454ce52c426a56fbb471f6f0bb743d73f5776c3ee2cda549",
+  "configuration_sha256": "409deaf1cef577f16c6785c422d962f7b19a2ee13bc0b5dbee60ca082e80e8dd",
+  "kernel_sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+  "kernel_bytes": 15197184,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "builder_sha256": "1b88c26b5f8421b62595207947a0e7a75cf4b3b3b0603f958b4cc1f21dbc3dd9",
+  "all_selected_modules_rebuilt": true,
+  "source_patches": [
+    {
+      "path": "appliance/buildroot/patches/linux/0001-aegis-rtnetlink-apply-alias-during-newlink.patch",
+      "sha256": "7ae0ff57a1227e69c7daac36af52975a68149974385220d69314d1a342d1a292",
+      "kind": "aegis-local-behavior-patch",
+      "upstream_backport": false,
+      "files": {
+        "net/core/rtnetlink.c": {
+          "upstream_sha256": "b3742c0a847093638dfb7aff326c3f98513199d028696b50a2a04dd3c64332bc",
+          "patched_sha256": "5778f7d1881720e28d9b5771a858c29fc4ae5ab8cee21c33cccfa1e3064c0fad"
+        }
+      }
+    }
+  ],
+  "patch_catalog_sha256": "8e20ea85b296625f9fb988216370b9ed996884be0dd64509517317f0941bc824",
+  "patch_verification_sha256": "b1a46a8b07faa3778c2e146ea744578da45bf8e3804cb73c1043d9aeddee636e",
+  "incremental_from_manifest_sha256": "a7f768b599cf7b6aeb133b97d15a4dbf7d752bdf222a6a5369348a97b7c9cb37",
+  "modules": [
+    {
+      "path": "kernel/drivers/thermal/intel/x86_pkg_temp_thermal.ko",
+      "bytes": 24160,
+      "sha256": "194ed9aa3880fa62f78be184cd4bf71cab8003a15bb132c8abd038cf8bf34c01"
+    },
+    {
+      "path": "kernel/fs/efivarfs/efivarfs.ko",
+      "bytes": 51096,
+      "sha256": "fd4a8d50d2dcfe80aae4ca93dd4d99ca590b94782e67f6227b2fb07666b7676e"
+    },
+    {
+      "path": "kernel/net/ipv4/netfilter/iptable_nat.ko",
+      "bytes": 12088,
+      "sha256": "5773d7d0d6a6102529460e2c1b5deeebfc7676439244d713270309899e4d5dce"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_LOG.ko",
+      "bytes": 9448,
+      "sha256": "9ea3f736f7f251e321a4104c18ce877380d924cb4bdaae7381b7f1ae6640f389"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_MASQUERADE.ko",
+      "bytes": 9784,
+      "sha256": "da77c9da8414ec1a13843613afb9b53203d866c7089875aa16b88ca009a915a2"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_addrtype.ko",
+      "bytes": 13320,
+      "sha256": "283fa73edea16bd69632f29e347ffe19338994f36a65a0a6fa8635258e381076"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_mark.ko",
+      "bytes": 8568,
+      "sha256": "ce18bd9ae65b2f3ad19c0484243fe89c20b78ac42e39faccd416280f3e9d7640"
+    },
+    {
+      "path": "kernel/net/netfilter/xt_nat.ko",
+      "bytes": 14656,
+      "sha256": "c884a436bf27b6ae08344d1cbd628c99741dc878123c3489ca97f8861e9b8cc6"
+    },
+    {
+      "path": "modules.alias",
+      "bytes": 528,
+      "sha256": "82f455c048dd421fbe922c66fc351e28dd3c737e54383fc1175dc5d43734e10b"
+    },
+    {
+      "path": "modules.alias.bin",
+      "bytes": 1104,
+      "sha256": "3a8225ca975f9a5a675770816752c60ac5a42d52d29de568681742edc9cdaa65"
+    },
+    {
+      "path": "modules.builtin",
+      "bytes": 14449,
+      "sha256": "a778810f32104d64ddb0bf36cb22a002cff4fa20aca452ee57218982d0a51e94"
+    },
+    {
+      "path": "modules.builtin.alias.bin",
+      "bytes": 16141,
+      "sha256": "2a66aa63c7c0b05fa94e2787c27fa2b7b53a6c1fc53293e9bcfdca76d9e7a690"
+    },
+    {
+      "path": "modules.builtin.bin",
+      "bytes": 17646,
+      "sha256": "188b68b820887a445cfe0ddeaa8fd950d951e802f54f7198fa6c304ca861aa43"
+    },
+    {
+      "path": "modules.builtin.modinfo",
+      "bytes": 143850,
+      "sha256": "16a9b0f203a555b990b14770a1c0cf7db77b5b149e7b1ae75d999d5c608ccb1e"
+    },
+    {
+      "path": "modules.dep",
+      "bytes": 301,
+      "sha256": "b113e2e30c27ddd4a09060413a87cfbefe4f172d73e0b1b691f2ca94d2e85bd0"
+    },
+    {
+      "path": "modules.dep.bin",
+      "bytes": 915,
+      "sha256": "0bd3a2b0c46593d33cceddbdb4cf4b0076c6395a53d2b8d98bd39f421e9a9c79"
+    },
+    {
+      "path": "modules.devname",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "modules.order",
+      "bytes": 293,
+      "sha256": "a5c58a0aa6d8d3e45904b2848cc21a01f88c3494c736f4b3d380416c370cdd6e"
+    },
+    {
+      "path": "modules.softdep",
+      "bytes": 89,
+      "sha256": "778c2d3d94892091a4f7324f11ee41d3b2fcaace467bf14a446820bcab6990ff"
+    },
+    {
+      "path": "modules.symbols",
+      "bytes": 49,
+      "sha256": "e1d07394350b0dc9be149c69080c47fb1faf4d88fabb900387b6016e6fff3976"
+    },
+    {
+      "path": "modules.symbols.bin",
+      "bytes": 12,
+      "sha256": "87b6e280f77dbc7f4d6708f6d83aa23dac73185bc345bd7c98e5f619fc78ec37"
+    },
+    {
+      "path": "modules.weakdep",
+      "bytes": 55,
+      "sha256": "a1fffe1059d8150b5d402b3f284f507025a8d4b5881810cb17b3fda8b8ab9304"
+    }
+  ],
+  "runtime_qualified": false,
+  "elapsed_seconds": 40.69
+}

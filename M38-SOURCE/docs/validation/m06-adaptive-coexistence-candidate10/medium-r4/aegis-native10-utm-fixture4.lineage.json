@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-diagnostic-medium-lineage",
+  "recorded_at": "2026-11-25T12:22:57.177433+00:00",
+  "scope": "External diagnostic wrapper correction only; native ELF, complete signed signature inputs, controller and every other wrapper unchanged; no production image change",
+  "previous": {
+    "iso_sha256": "534827ec005ed0483b908d1619d0ea4d1691b61a7e492b06db7c17abfe716267",
+    "manifest_sha256": "015cac645b8119a3a20440cdb88d6342ceea6d126a1351c289637ea5bb285eef"
+  },
+  "current": {
+    "iso": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture4.iso",
+    "iso_bytes": 148451328,
+    "iso_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+    "manifest_sha256": "3f3eddff875bfb29534add1fc13982f368c096853263043b09790bfa65b3691e"
+  },
+  "changed_inputs": [
+    "coexistence.sh"
+  ],
+  "before_wrapper": {
+    "path": "coexistence.sh",
+    "kind": "file",
+    "bytes": 4487,
+    "mode": "0o644",
+    "sha256": "90a65cf847dff0ea9effe532a038c1e24d1a2d4705eee6f45015f5686dda16a0"
+  },
+  "after_wrapper": {
+    "path": "coexistence.sh",
+    "kind": "file",
+    "bytes": 5008,
+    "mode": "0o644",
+    "sha256": "30d6edd0598b70227bace075139f6837f7e75149682eb940e77608cb393964ea"
+  },
+  "independent_review": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/RESULTS.json",
+    "sha256": "32180ca4ec18f6a964b3a361e79352995b82562b4b16ce1b6ce46307bb54eec0"
+  },
+  "readback": {
+    "all_regular_inputs_verified": 14,
+    "bytes_sha256_and_modes": true,
+    "extracted_path_set_exact": true
+  },
+  "build_command": {
+    "path": "/tmp/aegis-coexistence-wrapper-r4/BUILD-COMMAND.json",
+    "sha256": "d1196860800ec23691b96a10c0ff7de82d9da381233a5a5bd5f3fbcc9038206c"
+  },
+  "native_result": "pending; preparation does not establish coexistence"
+}

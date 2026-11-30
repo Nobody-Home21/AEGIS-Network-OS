@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "exact_image10_root_digest_rejection",
+  "verified_utc": "2026-11-25T12:52:45.604860+00:00",
+  "passed": true,
+  "assertions": 5,
+  "records": [
+    {
+      "name": "root-rejection-run1.json",
+      "bytes": 2292,
+      "sha256": "439335ca28e1ffe9bb2cb767c68f098b974f2b8a4849de8af0470bcec9864308"
+    },
+    {
+      "name": "root-rejection-driver-run1.log",
+      "bytes": 444,
+      "sha256": "ad8c568f15f0a9b284dc4f449f4663501f5cbff09e91974a542bf1377edc368a"
+    },
+    {
+      "name": "root-rejection-run1.prelaunch.json",
+      "bytes": 1931,
+      "sha256": "7c7b471f29bd4970c00f9f070688aed4ab3043c9d125f338e51a932810e46113"
+    },
+    {
+      "name": "squashfs-rejection-check.py",
+      "bytes": 8142,
+      "sha256": "c70ec932a8b905fd4cb1cbfb3b1f042d648d17a423a96b90bcdff49a91d13a33"
+    }
+  ],
+  "original_payloads_rehashed_unchanged": true,
+  "one_byte_xor_digest_independently_recomputed": true,
+  "actual_console_requires_seen_payload_digest_mismatch": true,
+  "mutation": {
+    "rootfs_byte_offset": 4096,
+    "xor": 1
+  },
+  "input_sha256": {
+    "kernel": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+    "bootstrap": "d89b99396680e09952feae30dbfd2fe2f469693635e6b9c2a9af37cab9db8d6f",
+    "rootfs": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5",
+    "harness": "c70ec932a8b905fd4cb1cbfb3b1f042d648d17a423a96b90bcdff49a91d13a33"
+  },
+  "scope": "Direct-kernel disposable BIOS guest with the exact final kernel/bootstrap and a readonly optical copy of the root. Digest mismatch reaches recovery and no product init. No installed-disk mutation, Secure Boot, UEFI negative or hardware qualification claim."
+}

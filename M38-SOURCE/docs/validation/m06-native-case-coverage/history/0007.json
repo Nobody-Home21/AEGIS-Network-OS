@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "revision": 7,
+  "updated_at": "2026-11-25T11:09:46.686649+00:00",
+  "result": "INCOMPLETE",
+  "scope": "Exact 20 opt-in cases explicitly ignored by the final candidate9-run3 host source matrix; separate from ordinary source checks and broader image/firmware qualification",
+  "source_inventory": {
+    "receipt": {
+      "path": "/tmp/aegis-source-candidate9-run3/source-results.json",
+      "bytes": 335151,
+      "sha256": "c2a9d3b6efb6c2041e871c9c27757f2adc305a1eb83c567134112432829ea4c4"
+    },
+    "frozen_manifest": {
+      "path": "/tmp/aegis-source-candidate9-run3/frozen-inputs.json",
+      "bytes": 77926,
+      "sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c"
+    },
+    "source_passed": 591,
+    "source_failed": 0,
+    "source_ignored": 20,
+    "source_suite_results": 36,
+    "source_ignored_count_is_not_rewritten": true
+  },
+  "controller": {
+    "bytes": 9053272,
+    "path": "/tmp/aegis-source-candidate9-run3/bin/aegis",
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+    "version_output": "aegis 0.6.0"
+  },
+  "accounting": {
+    "ignored_inventory_cases": 20,
+    "verified_executed_cases": 7,
+    "pending_cases": 13,
+    "failed_cases": 1,
+    "categories": {
+      "host_preparation": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "pending": 0
+      },
+      "host_dataset_import": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      "native_guest": {
+        "total": 16,
+        "passed": 2,
+        "failed": 1,
+        "pending": 13
+      }
+    },
+    "counts_added_to_source_591": false,
+    "export_generation_counts_as_native_enforcement": false,
+    "multiple_assertions_or_reruns_do_not_create_additional_cases": true,
+    "passed_cases": 6
+  },
+  "cases": [
+    {
+      "id": "test:advanced::export_native_parser_fixtures",
+      "target": "test:advanced",
+      "case": "export_native_parser_fixtures",
+      "label": "Advanced configuration export",
+      "source_ignored_reason": "requires explicit AEGIS_ADVANCED_FIXTURES destination for native syntax checks",
+      "exact_binary": {
+        "bytes": 11879880,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-advanced",
+        "sha256": "b247c3e862a2ba0fe9d1e8fc59de39910099e07574c598840cde4041b52447d8"
+      },
+      "category": "host_preparation",
+      "owner": "root",
+      "mapped_gate": "Advanced configuration export",
+      "required_scope": "Configuration generation only; native parser checks and peer operation require separate evidence.",
+      "result": "PASS",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/RESULTS.json",
+          "bytes": 8907,
+          "sha256": "2878c0b0ad9408d55e82eddde3685639d0b82b2a6752087d80fe1cc8165b5f86"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/advanced.log",
+          "bytes": 155,
+          "sha256": "1e28f3751df3830c3e49576e99cfa32e7b066661ae4327a80527e391d40f769a"
+        }
+      ],
+      "attempts": [
+        {
+          "result": "PASS",
+          "environment": "host; no native service or network mutation",
+          "seconds": 0.014,
+          "receipt": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/RESULTS.json",
+            "bytes": 8907,
+            "sha256": "2878c0b0ad9408d55e82eddde3685639d0b82b2a6752087d80fe1cc8165b5f86"
+          },
+          "log": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/advanced.log",
+            "bytes": 155,
+            "sha256": "1e28f3751df3830c3e49576e99cfa32e7b066661ae4327a80527e391d40f769a"
+          },
+          "command": [
+            "/tmp/aegis-source-candidate9-run3/diagnostics/test-advanced",
+            "--ignored",
+            "--exact",
+            "export_native_parser_fixtures",
+            "--nocapture",
+            "--test-threads=1"
+          ]
+        }
+      ],
+      "counted_in_source_591": false,
+      "native_enforcement_established": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-advanced",
+        "bytes": 11879880,
+        "sha256": "b247c3e862a2ba0fe9d1e8fc59de39910099e07574c598840cde4041b52447d8",
+        "mode": 493
+      },
+      "final_target_result": "NOT_APPLICABLE",
+      "result_scope": "Image-independent frozen-source preparation/import execution; no native enforcement claim"
+    },
+    {
+      "id": "test:control_boundary::actual_unix_transport_requires_peer_identity_and_a_separate_session",
+      "target": "test:control_boundary",
+      "case": "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+      "label": "IPC peer and session boundary",
+      "source_ignored_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "exact_binary": {
+        "bytes": 54298032,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-control_boundary",
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC peer and session boundary",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-control_boundary",
+        "bytes": 54298032,
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:control_boundary::frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+      "target": "test:control_boundary",
+      "case": "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary",
+      "label": "IPC frontend origin and body limits",
+      "source_ignored_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "exact_binary": {
+        "bytes": 54298032,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-control_boundary",
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC frontend origin and body limits",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-control_boundary",
+        "bytes": 54298032,
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:control_boundary::readiness_probe_rejects_a_different_live_actuator_pid",
+      "target": "test:control_boundary",
+      "case": "readiness_probe_rejects_a_different_live_actuator_pid",
+      "label": "IPC exact actuator readiness identity",
+      "source_ignored_reason": "requires AF_UNIX support; run in the independent appliance guest boundary gate",
+      "exact_binary": {
+        "bytes": 54298032,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-control_boundary",
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC exact actuator readiness identity",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-control_boundary",
+        "bytes": 54298032,
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:control_boundary::socket_substitution_and_oversized_frames_do_not_mutate_state",
+      "target": "test:control_boundary",
+      "case": "socket_substitution_and_oversized_frames_do_not_mutate_state",
+      "label": "IPC socket and oversized-frame refusal",
+      "source_ignored_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "exact_binary": {
+        "bytes": 54298032,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-control_boundary",
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC socket and oversized-frame refusal",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-control_boundary",
+        "bytes": 54298032,
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:control_boundary::unknown_unix_peer_is_disconnected_before_parsing_a_request",
+      "target": "test:control_boundary",
+      "case": "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+      "label": "IPC unknown peer refusal as nobody",
+      "source_ignored_reason": "requires AF_UNIX support; restricted hosts use the independent guest boundary gate",
+      "exact_binary": {
+        "bytes": 54298032,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-control_boundary",
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "IPC unknown peer refusal as nobody",
+      "required_scope": "Actual AF_UNIX peer rejection exercised as nobody; UID0 recovery early return cannot qualify this case.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-control_boundary",
+        "bytes": 54298032,
+        "sha256": "bdd8bb0c955ff9a0d096064f06febc150360c5fbe18780cbec237393ca368592",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:geo_qos::supplied_ip2location_database_full_import",
+      "target": "test:geo_qos",
+      "case": "supplied_ip2location_database_full_import",
+      "label": "Supplied full Geo database import",
+      "source_ignored_reason": "requires explicitly supplied uploaded IP2Location CSV path",
+      "exact_binary": {
+        "bytes": 7580952,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-geo_qos",
+        "sha256": "7fd0702539d46297bae6c8ffeae230efb26cb327357db767e5bd29c535f0283f"
+      },
+      "category": "host_dataset_import",
+      "owner": "root",
+      "mapped_gate": "Supplied full Geo database import",
+      "required_scope": "Internal Aegis full supplied-file import/compiler validation; guest native set capacity is separate.",
+      "result": "PASS",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/RESULTS.json",
+          "bytes": 8907,
+          "sha256": "2878c0b0ad9408d55e82eddde3685639d0b82b2a6752087d80fe1cc8165b5f86"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/geo_qos.log",
+          "bytes": 306,
+          "sha256": "4fea9a954200a2c364edafa7481e750d7034b52562fe47fb278779a809f7e33d"
+        }
+      ],
+      "attempts": [
+        {
+          "result": "PASS",
+          "environment": "host; no native service or network mutation",
+          "seconds": 2.667,
+          "receipt": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/RESULTS.json",
+            "bytes": 8907,
+            "sha256": "2878c0b0ad9408d55e82eddde3685639d0b82b2a6752087d80fe1cc8165b5f86"
+          },
+          "log": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/geo_qos.log",
+            "bytes": 306,
+            "sha256": "4fea9a954200a2c364edafa7481e750d7034b52562fe47fb278779a809f7e33d"
+          },
+          "command": [
+            "/tmp/aegis-source-candidate9-run3/diagnostics/test-geo_qos",
+            "--ignored",
+            "--exact",
+            "supplied_ip2location_database_full_import",
+            "--nocapture",
+            "--test-threads=1"
+          ]
+        }
+      ],
+      "counted_in_source_591": false,
+      "native_enforcement_established": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-geo_qos",
+        "bytes": 7580952,
+        "sha256": "7fd0702539d46297bae6c8ffeae230efb26cb327357db767e5bd29c535f0283f",
+        "mode": 493
+      },
+      "final_target_result": "NOT_APPLICABLE",
+      "result_scope": "Image-independent frozen-source preparation/import execution; no native enforcement claim"
+    },
+    {
+      "id": "test:granular_firewall::export_native_fixture",
+      "target": "test:granular_firewall",
+      "case": "export_native_fixture",
+      "label": "Granular configuration export",
+      "source_ignored_reason": "exports actual compiler output; set AEGIS_GRANULAR_QA_DIR",
+      "exact_binary": {
+        "bytes": 5253904,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-granular_firewall",
+        "sha256": "efa4126957264078eb46dc14b5fd070c540baa3f8721adc373156614d9dbd770"
+      },
+      "category": "host_preparation",
+      "owner": "qualification_review",
+      "mapped_gate": "Granular configuration export",
+      "required_scope": "Actual compiler output export only; native nftables parser/readback and packet gates are separate.",
+      "result": "PASS",
+      "evidence": [
+        {
+          "path": "/tmp/aegis-native09-fixture-inputs/INPUT-REUSE.json",
+          "bytes": 2098,
+          "sha256": "c10a94bc1228b1b80116aed1a0b32b4871ff3db7b9bae34c044221e3dbd73d8f"
+        },
+        {
+          "path": "/tmp/aegis-native09-fixture-inputs/granular-export.log",
+          "bytes": 147,
+          "sha256": "50e2943ac4a75b05353a1843196ec5c20966209d8082153816e57bf88f833bc8"
+        },
+        {
+          "path": "/tmp/aegis-native09-fixture-inputs/granular/granular.nft",
+          "bytes": 3655,
+          "sha256": "8357250bbd7879a6dc401de0c82a8bb9fba8c607f4631cb9a0931849fd800817"
+        }
+      ],
+      "attempts": [
+        {
+          "result": "PASS",
+          "environment": "host compiler fixture export only",
+          "receipt": {
+            "path": "/tmp/aegis-native09-fixture-inputs/INPUT-REUSE.json",
+            "bytes": 2098,
+            "sha256": "c10a94bc1228b1b80116aed1a0b32b4871ff3db7b9bae34c044221e3dbd73d8f"
+          },
+          "log": {
+            "path": "/tmp/aegis-native09-fixture-inputs/granular-export.log",
+            "bytes": 147,
+            "sha256": "50e2943ac4a75b05353a1843196ec5c20966209d8082153816e57bf88f833bc8"
+          }
+        }
+      ],
+      "counted_in_source_591": false,
+      "native_enforcement_established": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-granular_firewall",
+        "bytes": 5253904,
+        "sha256": "efa4126957264078eb46dc14b5fd070c540baa3f8721adc373156614d9dbd770",
+        "mode": 493
+      },
+      "final_target_result": "NOT_APPLICABLE",
+      "result_scope": "Image-independent frozen-source preparation/import execution; no native enforcement claim"
+    },
+    {
+      "id": "test:native_advanced_services::guest_operational_services_peer_gate",
+      "target": "test:native_advanced_services",
+      "case": "guest_operational_services_peer_gate",
+      "label": "Advanced operational peer aggregate",
+      "source_ignored_reason": "dedicated guest, diagnostic Kea root, pristine child namespace and private mounts only",
+      "exact_binary": {
+        "bytes": 14621136,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_advanced_services",
+        "sha256": "51aa606d40c908bdc212e282e0b1106b2fb427b6bb3853511706d14b1e1690d9"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Advanced operational peer aggregate",
+      "required_scope": "Complete ordered NTS, routing, DHCP, PD, HA and TLS audit suite; individual selectors alone do not pass the aggregate.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_advanced_services",
+        "bytes": 14621136,
+        "sha256": "51aa606d40c908bdc212e282e0b1106b2fb427b6bb3853511706d14b1e1690d9",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_coexistence::guest_adaptive_utm_geo_qos_ips_coexistence",
+      "target": "test:native_coexistence",
+      "case": "guest_adaptive_utm_geo_qos_ips_coexistence",
+      "label": "Adaptive UTM/Geo/QoS/IPS coexistence",
+      "source_ignored_reason": "exact final controller, complete signed CVDs, real Suricata and isolated disposable appliance namespace required",
+      "exact_binary": {
+        "bytes": 19234912,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_coexistence",
+        "sha256": "430395f2af68c876551d27bba8a153c72f3784003411e70d895b80f0c8001a18"
+      },
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "Adaptive UTM/Geo/QoS/IPS coexistence",
+      "required_scope": "Actual AV and Suricata events through production readers to bounded adaptive mitigation, benign control, expiry and fresh scan recovery.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_coexistence",
+        "bytes": 19234912,
+        "sha256": "430395f2af68c876551d27bba8a153c72f3784003411e70d895b80f0c8001a18",
+        "mode": 493
+      },
+      "diagnostic_correction": {
+        "receipt": {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-geo-native-selector-correction/COEXISTENCE-DELTA.json",
+          "bytes": 949,
+          "sha256": "954d10bb988a5024340323d9c872348c8656fa527c9d9ae97c56757da3a28fe2"
+        },
+        "source_after_sha256": "61d8e1de517d444148761fa3450a0e94d6b607966a52df9ef3bcef560efc9682",
+        "scope": "Same one-family selector defect corrected before native execution; all packet assertions retained",
+        "compiled": true,
+        "build_receipt": {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-geo-selector-correction/BUILD.json",
+          "bytes": 7767,
+          "sha256": "79529180ccd7af9d94411d037360e6cea3cd2fea36535a5a746ffc0eb81ef9e2"
+        }
+      },
+      "prepared_retry_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-geo-selectors-r2/native-coexistence",
+        "bytes": 3584520,
+        "sha256": "55d612e00e6dd734cfea557f8234dd4a037152919cf947c77d0fdb15e186514b",
+        "profile": "release",
+        "source_target": "test:native_coexistence",
+        "source_after_sha256": "61d8e1de517d444148761fa3450a0e94d6b607966a52df9ef3bcef560efc9682",
+        "build_receipt": {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-geo-selector-correction/BUILD.json",
+          "bytes": 7767,
+          "sha256": "79529180ccd7af9d94411d037360e6cea3cd2fea36535a5a746ffc0eb81ef9e2"
+        },
+        "executed": false,
+        "ordinary_source_591_receipt_replaced": false
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_dnssec::guest_dnssec_valid_and_bogus_answers",
+      "target": "test:native_dnssec",
+      "case": "guest_dnssec_valid_and_bogus_answers",
+      "label": "DNSSEC valid and bogus answers",
+      "source_ignored_reason": "requires dedicated appliance and pristine child network namespace",
+      "exact_binary": {
+        "bytes": 7801272,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_dnssec",
+        "sha256": "9f4e18c6ab90f7e47b1746f9219b5a948b89885b6c99700db8b74d9920dc904a"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "DNSSEC valid and bogus answers",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_dnssec",
+        "bytes": 7801272,
+        "sha256": "9f4e18c6ab90f7e47b1746f9219b5a948b89885b6c99700db8b74d9920dc904a",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_geo_management::guest_geo_management_preserves_exact_administration_without_acl_bypass",
+      "target": "test:native_geo_management",
+      "case": "guest_geo_management_preserves_exact_administration_without_acl_bypass",
+      "label": "Geo protected management packet gate",
+      "source_ignored_reason": "dedicated marked appliance guest and pristine child network namespace only",
+      "exact_binary": {
+        "bytes": 8700752,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_geo_management",
+        "sha256": "cc94e71ddb09fd1ecbb39b7f37acff16ada202cc1fcedca53308f3d988bf8fcc"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Geo protected management packet gate",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_geo_management",
+        "bytes": 8700752,
+        "sha256": "cc94e71ddb09fd1ecbb39b7f37acff16ada202cc1fcedca53308f3d988bf8fcc",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_geo_qos_advanced::guest_geo_qos_advanced_packet_gate",
+      "target": "test:native_geo_qos_advanced",
+      "case": "guest_geo_qos_advanced_packet_gate",
+      "label": "Geo/QoS and virtual-link packet gate",
+      "source_ignored_reason": "dedicated appliance guest in a pristine child network namespace only",
+      "exact_binary": {
+        "bytes": 13772840,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_geo_qos_advanced",
+        "sha256": "e89781be7711ea4e2691fa968330a123e979a37097b1cc77e5b7db277bdab9c1"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Geo/QoS and virtual-link packet gate",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_geo_qos_advanced",
+        "bytes": 13772840,
+        "sha256": "e89781be7711ea4e2691fa968330a123e979a37097b1cc77e5b7db277bdab9c1",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_ssh::guest_managed_ssh_authentication_scope_and_restore",
+      "target": "test:native_ssh",
+      "case": "guest_managed_ssh_authentication_scope_and_restore",
+      "label": "Managed SSH and owned-session lifecycle",
+      "source_ignored_reason": "dedicated disposable appliance guest, native OpenSSH/cgroup2 and fresh child network namespace only",
+      "exact_binary": {
+        "bytes": 26125480,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_ssh",
+        "sha256": "bf9e20504927da55646f8f963f57d0175e6c1d063f7a981463ac78e6741bb6d1"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Managed SSH and owned-session lifecycle",
+      "required_scope": "Native authentication, listeners, SFTP, owned cgroup descendants, interrupted-start recovery and restore.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_ssh",
+        "bytes": 26125480,
+        "sha256": "bf9e20504927da55646f8f963f57d0175e6c1d063f7a981463ac78e6741bb6d1",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_utm::guest_clamd_cold_load_profile",
+      "target": "test:native_utm",
+      "case": "guest_clamd_cold_load_profile",
+      "label": "ClamAV complete-signature cold load",
+      "source_ignored_reason": "disposable appliance guest, complete signed CVD medium and isolated child namespace required",
+      "exact_binary": {
+        "bytes": 30115968,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_utm",
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a"
+      },
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "ClamAV complete-signature cold load",
+      "required_scope": "Complete signed database startup and real standalone clean/malware/archive refusal scans; full proxy delivery and supervisor lifecycle are separately qualified.",
+      "result": "PASS",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-clamd-candidate9/VALIDATION.json",
+          "bytes": 5394,
+          "sha256": "110d176367f0648d592428dd8f1341d6d3b296582966929dd305bfbb85c23d9c"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-clamd-candidate9/NATIVE-RESULT.json",
+          "bytes": 1223,
+          "sha256": "b02b2eda2240446e8ee211489742a35fd72f73e3439bd618ce18d7b12698488a"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-clamd-candidate9/native.guest.log",
+          "bytes": 10434,
+          "sha256": "1cca7fc6e612d354e4ea1bf4318b56648695160e0ffa67e025a3f009df45311f"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-clamd-candidate9/DIAGNOSTIC-MANIFEST.json",
+          "bytes": 3094,
+          "sha256": "796a0c99cc7bdffabe174bf00e6e9670d8df9ca8f00ffd0693b9b563e621f7a8"
+        }
+      ],
+      "attempts": [
+        {
+          "result": "PASS",
+          "environment": "immutable candidate9 BIOS guest",
+          "seconds": 103.29,
+          "cold_start_millis": 99311,
+          "resource_profile": {
+            "memory_mib": 6144,
+            "vcpus": 1,
+            "accelerator": "TCG",
+            "scanner_uid": 65521,
+            "no_new_privileges": true,
+            "observed_rss_at_90_seconds_kib": 973316
+          },
+          "appliance_iso_sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+          "rootfs_sha256": "af1fbb331b6317a375f24632d01fbb2f0fd94fd5b50cd26bb6e5316b31e4dc17",
+          "diagnostic_iso_sha256": "a1dcbad28c273a596447da6ed471c32470a8ff3984ae3a69b28dad4ab61c1e7b",
+          "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+          "diagnostic_binary_sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a",
+          "receipt": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-clamd-candidate9/NATIVE-RESULT.json",
+            "bytes": 1223,
+            "sha256": "b02b2eda2240446e8ee211489742a35fd72f73e3439bd618ce18d7b12698488a"
+          },
+          "summary": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-clamd-candidate9/VALIDATION.json",
+            "bytes": 5394,
+            "sha256": "110d176367f0648d592428dd8f1341d6d3b296582966929dd305bfbb85c23d9c"
+          },
+          "log": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-clamd-candidate9/native.guest.log",
+            "bytes": 10434,
+            "sha256": "1cca7fc6e612d354e4ea1bf4318b56648695160e0ffa67e025a3f009df45311f"
+          },
+          "inputs_unchanged": true,
+          "distinct_scan_controls": 6,
+          "does_not_qualify": [
+            "full proxy/Redis/Geo/QoS delivery pipeline",
+            "product-supervisor restart",
+            "Internet signature update",
+            "universal malware or archive detection"
+          ]
+        }
+      ],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_utm",
+        "bytes": 30115968,
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a",
+        "mode": 493
+      },
+      "native_enforcement_established": true,
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_utm::guest_granular_mark_copy_gate",
+      "target": "test:native_utm",
+      "case": "guest_granular_mark_copy_gate",
+      "label": "Granular mark-copy packet gate",
+      "source_ignored_reason": "dedicated appliance child namespace and actual nftables kernel required",
+      "exact_binary": {
+        "bytes": 30115968,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_utm",
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a"
+      },
+      "category": "native_guest",
+      "owner": "qualification_review",
+      "mapped_gate": "Granular mark-copy packet gate",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_utm",
+        "bytes": 30115968,
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_utm::guest_utm_product_supervisor_gate",
+      "target": "test:native_utm",
+      "case": "guest_utm_product_supervisor_gate",
+      "label": "UTM product-supervisor lifecycle",
+      "source_ignored_reason": "dedicated ephemeral guest with isolated NICs, signed CVD diagnostic medium and actual product supervisor required",
+      "exact_binary": {
+        "bytes": 30115968,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_utm",
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a"
+      },
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "UTM product-supervisor lifecycle",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "PENDING",
+      "evidence": [],
+      "attempts": [],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_utm",
+        "bytes": 30115968,
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_utm::guest_utm_tls_antivirus_redis_gate",
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_antivirus_redis_gate",
+      "label": "UTM TLS/AV/Redis packet pipeline",
+      "source_ignored_reason": "real appliance, installed native engines, isolated child network namespace and verified CVD medium required",
+      "exact_binary": {
+        "bytes": 30115968,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_utm",
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a"
+      },
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "UTM TLS/AV/Redis packet pipeline",
+      "required_scope": "Run the exact named case in the dedicated appliance with its guarded isolated environment and retain the actual outcome.",
+      "result": "FAIL",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-candidate9/run1-failed/VALIDATION.json",
+          "bytes": 3289,
+          "sha256": "a4d53e89c94903a9460b373cd54d5ece7f2f2d96992ae093902405c75f200e2b"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-candidate9/run1-failed/NATIVE-RESULT.json",
+          "bytes": 3169,
+          "sha256": "a77abb59497e3b8755a1dcac58fbd27c6264eda958ae717623126e2ef04b2207"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-candidate9/run1-failed/native.guest.log",
+          "bytes": 8134,
+          "sha256": "8c44f8466f63b52c8b862d9bcb58316315a6b4f4cceb11edd55bad58d658a419"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-candidate9/run1-failed/DIAGNOSTIC-MANIFEST.json",
+          "bytes": 3094,
+          "sha256": "796a0c99cc7bdffabe174bf00e6e9670d8df9ca8f00ffd0693b9b563e621f7a8"
+        }
+      ],
+      "attempts": [
+        {
+          "result": "FAIL",
+          "environment": "immutable candidate9 BIOS guest",
+          "seconds": 134.95,
+          "appliance_iso_sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+          "rootfs_sha256": "af1fbb331b6317a375f24632d01fbb2f0fd94fd5b50cd26bb6e5316b31e4dc17",
+          "diagnostic_iso_sha256": "a1dcbad28c273a596447da6ed471c32470a8ff3984ae3a69b28dad4ab61c1e7b",
+          "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+          "diagnostic_binary_sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a",
+          "receipt": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-candidate9/run1-failed/NATIVE-RESULT.json",
+            "bytes": 3169,
+            "sha256": "a77abb59497e3b8755a1dcac58fbd27c6264eda958ae717623126e2ef04b2207"
+          },
+          "summary": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-candidate9/run1-failed/VALIDATION.json",
+            "bytes": 3289,
+            "sha256": "a4d53e89c94903a9460b373cd54d5ece7f2f2d96992ae093902405c75f200e2b"
+          },
+          "log": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-candidate9/run1-failed/native.guest.log",
+            "bytes": 8134,
+            "sha256": "8c44f8466f63b52c8b862d9bcb58316315a6b4f4cceb11edd55bad58d658a419"
+          },
+          "inputs_unchanged": true,
+          "failure": "Geo proxy-origin output rule missing",
+          "classification": "Diagnostic selector mismatch established by independent compiler/source review; original applied nft JSON was not retained",
+          "partial_progress_is_not_a_full_case_pass": true,
+          "geo_packet_denial_established": false
+        }
+      ],
+      "counted_in_source_591": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_utm",
+        "bytes": 30115968,
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a",
+        "mode": 493
+      },
+      "native_enforcement_established": false,
+      "retry_status": "PENDING native execution: corrected exact single-family selector/readback; release-profile replacement built and bound separately from original frozen debug diagnostic",
+      "prepared_retry_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-geo-selectors-r2/native-utm",
+        "bytes": 5404480,
+        "sha256": "94cff50e7450e0618005ee98d23c6eeb5ab8751f933533f5db4d517b0da8d0ea",
+        "profile": "release",
+        "source_target": "test:native_utm",
+        "source_after_sha256": "e82ef51dee1fa17ab08cc2b371342cc7d129970b62350bf2db32ee04d3167b6f",
+        "build_receipt": {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-geo-selector-correction/BUILD.json",
+          "bytes": 7767,
+          "sha256": "79529180ccd7af9d94411d037360e6cea3cd2fea36535a5a746ffc0eb81ef9e2"
+        },
+        "executed": false,
+        "ordinary_source_591_receipt_replaced": false
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:native_utm::guest_utm_tls_identity_gate",
+      "target": "test:native_utm",
+      "case": "guest_utm_tls_identity_gate",
+      "label": "Strict TLS origin identity",
+      "source_ignored_reason": "dedicated appliance child namespace and exact source-built Squid SAN correction required",
+      "exact_binary": {
+        "bytes": 30115968,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-native_utm",
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a"
+      },
+      "category": "native_guest",
+      "owner": "proxy_tls_review",
+      "mapped_gate": "Strict TLS origin identity",
+      "required_scope": "Actual strict origin identity positives/negatives and certificate-chain verification; AV/full pipeline is separate.",
+      "result": "PASS",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate9/VALIDATION.json",
+          "bytes": 3282,
+          "sha256": "d47c9d38750217739cca199446c665c97151fa935f37c48d4cfe43a924c0884a"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate9/NATIVE-RESULT.json",
+          "bytes": 1223,
+          "sha256": "24a55ddfb88fd9dc0f97c32dd09ae65fc72e720e2af6da3ef4b9a86547da25d6"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate9/native.guest.log",
+          "bytes": 10275,
+          "sha256": "afb932214c2e1c7cda14a9826f8bb9069fdd36639209a680f4c5cb07b8083dd5"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate9/DIAGNOSTIC-MANIFEST.json",
+          "bytes": 699,
+          "sha256": "fe0780bdc9b824f9feda6dcc667d500c8e2bd7e30215204c7659ad77cdcd91f2"
+        }
+      ],
+      "attempts": [
+        {
+          "result": "PASS",
+          "environment": "immutable candidate9 BIOS guest",
+          "seconds": 25.14,
+          "appliance_iso_sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3",
+          "rootfs_sha256": "af1fbb331b6317a375f24632d01fbb2f0fd94fd5b50cd26bb6e5316b31e4dc17",
+          "diagnostic_iso_sha256": "2fb01b41ef8b5c06c0f00597b1c0edee6dc5e5d7ee1d7fafb4c55b6dac96d4b5",
+          "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+          "receipt": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate9/NATIVE-RESULT.json",
+            "bytes": 1223,
+            "sha256": "24a55ddfb88fd9dc0f97c32dd09ae65fc72e720e2af6da3ef4b9a86547da25d6"
+          },
+          "summary": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate9/VALIDATION.json",
+            "bytes": 3282,
+            "sha256": "d47c9d38750217739cca199446c665c97151fa935f37c48d4cfe43a924c0884a"
+          },
+          "log": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-tls-candidate9/native.guest.log",
+            "bytes": 10275,
+            "sha256": "afb932214c2e1c7cda14a9826f8bb9069fdd36639209a680f4c5cb07b8083dd5"
+          },
+          "inputs_unchanged": true
+        }
+      ],
+      "counted_in_source_591": false,
+      "native_enforcement_established": true,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-native_utm",
+        "bytes": 30115968,
+        "sha256": "2651a3dcc1876903969a25b8c29e15b8f3e499b51827d5d1a1f56b8fe4571b1a",
+        "mode": 493
+      },
+      "final_target_result": "PENDING",
+      "result_scope": "Historical exact-image evidence only until a separately recorded final-target attempt completes"
+    },
+    {
+      "id": "test:utm::export_native_qa_fixture",
+      "target": "test:utm",
+      "case": "export_native_qa_fixture",
+      "label": "UTM configuration export",
+      "source_ignored_reason": "exports a native QA fixture; requires AEGIS_UTM_QA_DIR",
+      "exact_binary": {
+        "bytes": 8581008,
+        "path": "/tmp/aegis-source-candidate9-run3/diagnostics/test-utm",
+        "sha256": "375d8e81f0a213bf746ad4a6d52ea01b02f16dd150a7b92508857afd0503cbcb"
+      },
+      "category": "host_preparation",
+      "owner": "root",
+      "mapped_gate": "UTM configuration export",
+      "required_scope": "Configuration and disposable-authority generation only; no service or packet enforcement is established.",
+      "result": "PASS",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/RESULTS.json",
+          "bytes": 8907,
+          "sha256": "2878c0b0ad9408d55e82eddde3685639d0b82b2a6752087d80fe1cc8165b5f86"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/utm.log",
+          "bytes": 150,
+          "sha256": "76dba04305f91e4b4d8d8fa4aadf00f0aa2ad7af08ef5043fa1359d1e7c1db52"
+        }
+      ],
+      "attempts": [
+        {
+          "result": "PASS",
+          "environment": "host; no native service or network mutation",
+          "seconds": 0.484,
+          "receipt": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/RESULTS.json",
+            "bytes": 8907,
+            "sha256": "2878c0b0ad9408d55e82eddde3685639d0b82b2a6752087d80fe1cc8165b5f86"
+          },
+          "log": {
+            "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-preparation-candidate9/utm.log",
+            "bytes": 150,
+            "sha256": "76dba04305f91e4b4d8d8fa4aadf00f0aa2ad7af08ef5043fa1359d1e7c1db52"
+          },
+          "command": [
+            "/tmp/aegis-source-candidate9-run3/diagnostics/test-utm",
+            "--ignored",
+            "--exact",
+            "export_native_qa_fixture",
+            "--nocapture",
+            "--test-threads=1"
+          ]
+        }
+      ],
+      "counted_in_source_591": false,
+      "native_enforcement_established": false,
+      "available_binary": {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/diagnostics/test-utm",
+        "bytes": 8581008,
+        "sha256": "375d8e81f0a213bf746ad4a6d52ea01b02f16dd150a7b92508857afd0503cbcb",
+        "mode": 493
+      },
+      "final_target_result": "NOT_APPLICABLE",
+      "result_scope": "Image-independent frozen-source preparation/import execution; no native enforcement claim"
+    }
+  ],
+  "planned_native_media": [
+    {
+      "owner": "qualification_review",
+      "purpose": "seven component gates; separate case outcomes required",
+      "path": "/tmp/aegis-native09-batch-fixture1.iso",
+      "sha256": "35904e7e383aa444822f8568d43b14e0a50b2fd5cb94a0aed82f35f538121520"
+    },
+    {
+      "owner": "qualification_review",
+      "purpose": "complete Advanced peer suite",
+      "path": "/tmp/aegis-native09-advanced-fixture1.iso",
+      "sha256": "0a3e703c324e6d43ccc06288a7ced4ab9720cd9577eb045943ec4e5df4c75119"
+    },
+    {
+      "owner": "proxy_tls_review",
+      "purpose": "full UTM, cold-load, supervisor, coexistence and SSH; separate actual results required",
+      "path": "/tmp/aegis-native09-utm-fixture1.iso",
+      "sha256": "a1dcbad28c273a596447da6ed471c32470a8ff3984ae3a69b28dad4ab61c1e7b"
+    }
+  ],
+  "related_native_gates_outside_ignored_case_count": [
+    {
+      "name": "Granular compiled declarations native check/apply/readback",
+      "related_case": "export_native_fixture",
+      "status": "PENDING",
+      "mapped_batch_component": "granular-readback",
+      "scope": "Native parser/application/readback is not proved by exporter generation.",
+      "final_target_result": "PENDING"
+    },
+    {
+      "name": "Supplied full Geo database native set capacity",
+      "related_case": "supplied_ip2location_database_full_import",
+      "status": "PENDING",
+      "mapped_batch_component": "supplied-country-database",
+      "scope": "Guest internal import and native default/mixed/all-country nft check/apply/readback is not proved by host import.",
+      "final_target_result": "PENDING"
+    }
+  ],
+  "qualification_limits": [
+    "Passing all 20 closes this ignored-case inventory only; installed disk, BIOS/UEFI persistence, source-profile build and broader operational qualifications are separately reported.",
+    "Earlier image selectors/component passes do not substitute for current exact-image aggregate cases.",
+    "Original source/DOM/Python receipts retain their historical manifests; later diagnostic-only corrections require explicit delta bindings.",
+    "Historical image9 TLS/cold-profile passes are preserved but are not presented as image10 execution; final_target_accounting tracks the new image explicitly."
+  ],
+  "diagnostic_delta_bindings": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-media-path-binding/RESULTS.json",
+      "bytes": 9510,
+      "sha256": "fe8fb7bee13fb3cdd1eb65e8e84104797b5f55881516fa098ff97fdcf6331e02"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-composite-generation/DEPENDENCY-BINDING.json",
+      "bytes": 6210,
+      "sha256": "922dfec9dd2e6dc8b9d30c4a926ede587d589277267344c77f99572da774edf2"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-geo-native-selector-correction/COEXISTENCE-DELTA.json",
+      "bytes": 949,
+      "sha256": "954d10bb988a5024340323d9c872348c8656fa527c9d9ae97c56757da3a28fe2"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-geo-selector-correction/BUILD.json",
+      "bytes": 7767,
+      "sha256": "79529180ccd7af9d94411d037360e6cea3cd2fea36535a5a746ffc0eb81ef9e2"
+    }
+  ],
+  "supersedes_sha256": "c0f7c74c1fe4d838053f34597c6da79ca0aded4385d32578d9c73f00220a2186",
+  "revision_scope": "Establish exact engineering image10 native target and independently reviewed one-file signed bridge closure; all image9 attempts and previous counts remain historical.",
+  "artifact_location_note": {
+    "restoration_ledger": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/artifacts/REDUNDANT-DIAGNOSTIC-RESTORATION.json",
+      "bytes": 11432,
+      "sha256": "a275d020f38596734ff3645c2423e62cf6cb2d860d52e676b9755e6b9b8a3e66"
+    },
+    "removal_receipt": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-native-case-coverage/artifacts/REDUNDANT-DIAGNOSTIC-REMOVAL.json",
+      "bytes": 7553,
+      "sha256": "8432d5c0a1de632c307118d8cb49227b8754289141a544875eddafb695a25f4f"
+    },
+    "scope": "Original run3 exact_binary paths remain historical source-receipt identities. Use available_binary locations for the identical retained executable bytes; every removed file is exactly reconstructible."
+  },
+  "prepared_diagnostic_replacements": {
+    "artifacts": [
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-geo-selectors-r2/native-utm",
+        "bytes": 5404480,
+        "sha256": "94cff50e7450e0618005ee98d23c6eeb5ab8751f933533f5db4d517b0da8d0ea",
+        "profile": "release",
+        "source_target": "test:native_utm",
+        "source_after_sha256": "e82ef51dee1fa17ab08cc2b371342cc7d129970b62350bf2db32ee04d3167b6f",
+        "build_receipt": {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-geo-selector-correction/BUILD.json",
+          "bytes": 7767,
+          "sha256": "79529180ccd7af9d94411d037360e6cea3cd2fea36535a5a746ffc0eb81ef9e2"
+        },
+        "executed": false,
+        "ordinary_source_591_receipt_replaced": false
+      },
+      {
+        "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-utm-geo-selectors-r2/native-coexistence",
+        "bytes": 3584520,
+        "sha256": "55d612e00e6dd734cfea557f8234dd4a037152919cf947c77d0fdb15e186514b",
+        "profile": "release",
+        "source_target": "test:native_coexistence",
+        "source_after_sha256": "61d8e1de517d444148761fa3450a0e94d6b607966a52df9ef3bcef560efc9682",
+        "build_receipt": {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-utm-geo-selector-correction/BUILD.json",
+          "bytes": 7767,
+          "sha256": "79529180ccd7af9d94411d037360e6cea3cd2fea36535a5a746ffc0eb81ef9e2"
+        },
+        "executed": false,
+        "ordinary_source_591_receipt_replaced": false
+      }
+    ],
+    "host_checks_passed": 3,
+    "native_checks_executed": 0,
+    "production_compile_inputs_verified_unchanged": 46,
+    "frozen_controller_remains": {
+      "bytes": 9053272,
+      "path": "/tmp/aegis-source-candidate9-run3/bin/aegis",
+      "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+      "version_output": "aegis 0.6.0"
+    },
+    "incidental_cargo_test_binary_is_not_deployed": {
+      "path": "incidental-cargo-test-aegis",
+      "bytes": 9051480,
+      "sha256": "68b643bf05bfcbf9a6fa0b19b90039257863a029a9b9b8c2e632f4c98725872f",
+      "used_in_guest_or_release": false,
+      "note": "Cargo test dependency/profile resolution may differ; frozen candidate9 image/controller remain the native authority"
+    },
+    "scope": "Two diagnostic source corrections and explicitly different build profile; no native result or prior source/pass count rewritten"
+  },
+  "final_native_target": {
+    "name": "engineering candidate10",
+    "appliance_iso": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+      "bytes": 114470912,
+      "sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4"
+    },
+    "rootfs": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/rootfs.squashfs",
+      "bytes": 75968512,
+      "sha256": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5"
+    },
+    "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+    "kernel_sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675",
+    "squid_binary_sha256": "bc7c2dfe42044166948869a317c40e79626984054ca1b4204a93346ed78a717b",
+    "manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/IMAGE-MANIFEST.json",
+      "bytes": 19817,
+      "sha256": "bcb549cf3150fce59f6368cd114664ae1e2253f2e3e89a2bf9b4d3d19d0ef84a"
+    },
+    "scope": "Exact unchanged qualified controller/kernel/Squid with one signed native bridge utility added; separately executed image10 native cases are required",
+    "source_profile": "engineering mixed native closure; full Buildroot source userland remains unbuilt"
+  },
+  "image_closure_bindings": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-bridge-closure-independent/RESULTS.json",
+      "bytes": 7277,
+      "sha256": "f039872dd62d8993c6135fd8e3374d015e0a96fcd46e47da33ff9b1a3f1b73cf"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/PACKAGED-ROOT-DELTA.json",
+      "bytes": 874,
+      "sha256": "efdb1fd516d1abba59aae5c00057b241ab775b7819d192ca9076c8305ca972b7"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/BRIDGE-CLOSURE-CHECK.json",
+      "bytes": 2029,
+      "sha256": "ffb66a625127c3e18c61cd24e1c77246985a497a71382d7414ef23ba3e658926"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/SUPPLEMENTARY-INPUTS.json",
+      "bytes": 69527,
+      "sha256": "8cba9904ccee8902d5071bacdcf7bcb580f9e282427f3fe73a20cbacbd31612e"
+    }
+  ],
+  "final_target_accounting": {
+    "native_cases": 16,
+    "passed": 0,
+    "failed": 0,
+    "pending": 16,
+    "image_independent_preparation_import_cases_passed": 4,
+    "historical_image9_native_passes_automatically_reused": false
+  }
+}

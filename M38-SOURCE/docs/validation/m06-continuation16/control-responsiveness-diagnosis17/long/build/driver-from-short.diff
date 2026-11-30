@@ -1,0 +1,74 @@
+--- short-reproducer/reproduce.rs
++++ long-reproducer/reproduce.rs
+@@ -73,35 +73,29 @@
+     let holder_rt = rt.clone();
+     let holder = thread::spawn(move || holder_rt.administrative("inert_control_lock_reproduction", || {
+         held_tx.send(()).map_err(|_| anyhow::anyhow!("holder signal failed"))?;
+-        release_rx.recv_timeout(Duration::from_secs(20)).context("holder release deadline")?;
++        release_rx.recv_timeout(Duration::from_secs(210)).context("holder release deadline")?;
+         Ok(())
+     }));
+     held_rx.recv_timeout(Duration::from_secs(3)).context("holder did not acquire runtime mutex")?;
+     let locked = Instant::now();
+     let release = thread::spawn(move || {
+-        thread::sleep(Duration::from_secs(12));
++        thread::sleep(Duration::from_secs(170));
+         let _ = release_tx.send(());
+     });
+-    println!("{}", json!({"case":label,"stage":"lock_held","seconds":12,
++    println!("{}", json!({"case":label,"stage":"lock_held","seconds":170,
+         "live_enforcement":false,"synthetic_credentials_logged":false}));
+ 
+-    // The lifecycle variant compresses only the independent probe cadence and
+-    // its client deadline; the real server's eight slots/deadlines are unchanged.
+-    while locked.elapsed() < Duration::from_millis(11_500) {
++    // Preserve lifecycle-like2-second client deadlines and5-second cadence.
++    // The real server's eight slots and150-second Status deadline are unchanged.
++    while locked.elapsed() < Duration::from_secs(165) {
+         let cycle = Instant::now();
+         if lifecycle {
+             rows.push(probe(&executor, &client, &credential, Operation::Status, json!({}),
+-                200, locked, "lock_held", false));
++                2_000, locked, "lock_held", false));
+         }
+         rows.push(probe(&executor, &client, "", Operation::Health, json!({}),
+-            200, locked, "lock_held", false));
+-        if let Some(left) = Duration::from_millis(500).checked_sub(cycle.elapsed()) { thread::sleep(left); }
+-    }
+-    if lifecycle {
+-        // No pending policy exists in the held administrative scope: a delivered
+-        // request would return a structured422. A reset is a transport failure.
+-        rows.push(probe(&executor, &client, &credential, Operation::ConfirmPolicy,
+-            json!({"id":"synthetic-unmatched-confirmation"}), 200, locked, "lock_held", false));
++            2_000, locked, "lock_held", false));
++        if let Some(left) = Duration::from_secs(5).checked_sub(cycle.elapsed()) { thread::sleep(left); }
+     }
+     release.join().map_err(|_| anyhow::anyhow!("release thread panicked"))?;
+     holder.join().map_err(|_| anyhow::anyhow!("holder thread panicked"))??;
+@@ -115,7 +109,7 @@
+     let change = rt.replace_policy(snapshot.policy, revision)?;
+     let id = change["commit_id"].as_str().context("missing synthetic commit ID")?;
+     rows.push(probe(&executor, &client, &credential, Operation::ConfirmPolicy,
+-        json!({"id":id}), 2_000, locked, "after_release", false));
++        json!({"id":id}), 155_000, locked, "after_release", false));
+     rows.push(probe(&executor, &client, "", Operation::Health, json!({}),
+         2_000, locked, "after_release", true));
+     let held: Vec<_> = rows.iter().filter(|v| v["phase"] == "lock_held").collect();
+@@ -181,15 +175,14 @@
+     let output = Path::new(&output);
+     ensure!(!output.exists(), "reproducer never overwrites evidence");
+     let mut cases = Vec::new();
+-    for (label, eve, lifecycle) in [("no-eve-health-only",false,false),
+-        ("eve-health-only",true,false), ("eve-lifecycle-probes",true,true)] {
++    for (label, eve, lifecycle) in [("eve-lifecycle-probes-long",true,true)] {
+         let row = run_case(label,eve,lifecycle)?;
+         let case_output = output.parent().context("output parent missing")?.join(format!("CASE-{label}.json"));
+         ensure!(!case_output.exists(), "case evidence already exists");
+         fs::write(case_output, serde_json::to_vec_pretty(&row)?)?;
+         cases.push(row);
+     }
+-    let value=json!({"schema_version":1,"kind":"scratch-qualified-rlib-control-starvation-reproducer",
++    let value=json!({"schema_version":1,"kind":"scratch-qualified-rlib-control-starvation-reproducer-long",
+         "product_source_edited":false,"live_networking_or_appliance_state":false,
+         "production_or_qa_credentials_read":false,"cases":cases});
+     fs::write(output, serde_json::to_vec_pretty(&value)?)?;

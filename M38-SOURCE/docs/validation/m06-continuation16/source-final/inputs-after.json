@@ -1,0 +1,2417 @@
+[
+  {
+    "bytes": 50306,
+    "mode": 420,
+    "mtime_ns": 1795628000228853437,
+    "path": "Cargo.lock",
+    "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+  },
+  {
+    "bytes": 1475,
+    "mode": 420,
+    "mtime_ns": 1795628000229015903,
+    "path": "Cargo.toml",
+    "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+  },
+  {
+    "bytes": 437,
+    "mode": 420,
+    "mtime_ns": 1795628000229173058,
+    "path": "Makefile",
+    "sha256": "17e15394b7d4b314fc84b9e6bc1130f1d0a2ceaf9df74f2266c0d9c633905f96"
+  },
+  {
+    "bytes": 90,
+    "mode": 420,
+    "mtime_ns": 1795628000230230126,
+    "path": "appliance/buildroot/Config.in",
+    "sha256": "8aef44e373c919694d83e3514c293882660e456a3357f258e9c348cd05d5f384"
+  },
+  {
+    "bytes": 93,
+    "mode": 420,
+    "mtime_ns": 1795628000230375668,
+    "path": "appliance/buildroot/board/x86_64/busybox.fragment",
+    "sha256": "98896f65bae70273d5dea88ffa6f9dd9b5db552ef615f07af535d0de3e051161"
+  },
+  {
+    "bytes": 1540,
+    "mode": 420,
+    "mtime_ns": 1795628000230432092,
+    "path": "appliance/buildroot/board/x86_64/grub-ab.cfg",
+    "sha256": "e4deb572c0fe28ea79eddae3fdc3183612955ef77f1a2e24606e73fe4af993be"
+  },
+  {
+    "bytes": 99,
+    "mode": 420,
+    "mtime_ns": 1795628000230473688,
+    "path": "appliance/buildroot/board/x86_64/grub-embedded.cfg",
+    "sha256": "4ccb4fdd44caa5485382424574156852e4085068807cd64c7e6e8107359bfa97"
+  },
+  {
+    "bytes": 754,
+    "mode": 420,
+    "mtime_ns": 1795628000230520619,
+    "path": "appliance/buildroot/board/x86_64/kernel-patches.json",
+    "sha256": "8e20ea85b296625f9fb988216370b9ed996884be0dd64509517317f0941bc824"
+  },
+  {
+    "bytes": 3347,
+    "mode": 420,
+    "mtime_ns": 1795628000230577907,
+    "path": "appliance/buildroot/board/x86_64/linux.fragment",
+    "sha256": "fb49efd305d5f99961eb79f854b1ac73233bb725a8edb4d23edc08b63ffb4d97"
+  },
+  {
+    "bytes": 3572,
+    "mode": 493,
+    "mtime_ns": 1795628000230634772,
+    "path": "appliance/buildroot/board/x86_64/normalize-squid-support.py",
+    "sha256": "d2b324bb161e30fcbb8e7d9ef85927b29d1a613f7bd37ad59c868430c8987cee"
+  },
+  {
+    "bytes": 26,
+    "mode": 420,
+    "mtime_ns": 1795628000230713248,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/aegis/appliance",
+    "sha256": "6d75f35bf66e4435e173792d31c426b3c8ed4b633b062768584ca6d4ffbe2c38"
+  },
+  {
+    "bytes": 192,
+    "mode": 420,
+    "mtime_ns": 1795628000230749609,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/aegis/release.json",
+    "sha256": "7c70e29948e1bab87546af72c532d91c8adf3f7cecf6db56fd98e5c35f39954e"
+  },
+  {
+    "bytes": 1171,
+    "mode": 420,
+    "mtime_ns": 1795628000230827912,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/aegis/suricata.yaml",
+    "sha256": "b6d3c7110d326171f5ac5beb46d08eac678c21982ce237b789b89ba40e28a252"
+  },
+  {
+    "bytes": 249,
+    "mode": 420,
+    "mtime_ns": 1795628000230869191,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/aegis/update-trust.json",
+    "sha256": "f806a74c563a31b351cb284cec7278505068dfc6b5b12c0fa4008ff36c186c2f"
+  },
+  {
+    "bytes": 27406,
+    "mode": 493,
+    "mtime_ns": 1795628000231081815,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+    "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e"
+  },
+  {
+    "bytes": 204,
+    "mode": 493,
+    "mtime_ns": 1795628000231190950,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S41aegis-console",
+    "sha256": "83dad2ea143228f89736f47962a93a111163d45fcbf0d013388c71fa48a71c24"
+  },
+  {
+    "bytes": 1632,
+    "mode": 493,
+    "mtime_ns": 1795628000231286543,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S42aegis-network-monitor",
+    "sha256": "8a2997df93528a3298fecc7982ccc3f22e3f845196f8563b6ada3b2c3fd7697d"
+  },
+  {
+    "bytes": 690,
+    "mode": 420,
+    "mtime_ns": 1795628000231331526,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/profile",
+    "sha256": "74b8c2af256257c22d3615bcb26024548066199f7500103a79f45b71d20d2523"
+  },
+  {
+    "bytes": 5,
+    "mode": 420,
+    "mtime_ns": 1795628000231433834,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/securetty",
+    "sha256": "3e5a50e3d63070f3c3a7aa02da57c9ad50f36a9c9cd59e8ada89dab09e68e905"
+  },
+  {
+    "bytes": 432,
+    "mode": 420,
+    "mtime_ns": 1795628000231481209,
+    "path": "appliance/buildroot/board/x86_64/overlay/etc/sysctl.conf",
+    "sha256": "65df5cbacea50163a455016b89d55b8260f66d9cf16e83f118e50637f54b4a5b"
+  },
+  {
+    "bytes": 2642,
+    "mode": 493,
+    "mtime_ns": 1795628000231648017,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-boot-slot",
+    "sha256": "1f5a41adb3366ae24bdcfd74208a14930f048cbe4ba3d62ecabe8e6178fd96f3"
+  },
+  {
+    "bytes": 6360,
+    "mode": 493,
+    "mtime_ns": 1795628000231764019,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-credentials",
+    "sha256": "048cd3a770d6a1d97ace40b72611202e3dc86758e8e8103354169f5afa24d0eb"
+  },
+  {
+    "bytes": 1638,
+    "mode": 493,
+    "mtime_ns": 1795628000231818089,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-console-info",
+    "sha256": "79aea48a3e715004883401cfa99803be92e4da182b83ecbde5474c46b865b45d"
+  },
+  {
+    "bytes": 1142,
+    "mode": 493,
+    "mtime_ns": 1795628000231859503,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-kernel-hardening",
+    "sha256": "461b98eb0b86f513ee5e1b74c2cc23cdd44c12a83daf2dcac0385a88f9134faa"
+  },
+  {
+    "bytes": 5104,
+    "mode": 493,
+    "mtime_ns": 1795628000231916681,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-dhcp",
+    "sha256": "6b7aace011a70d18dc62bf5b41077fee847305e111a99d4010f8c84b8508f976"
+  },
+  {
+    "bytes": 6987,
+    "mode": 493,
+    "mtime_ns": 1795628000232012258,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+    "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217"
+  },
+  {
+    "bytes": 4425,
+    "mode": 493,
+    "mtime_ns": 1795628000232069583,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-sensor-supervise",
+    "sha256": "4323b91e630ee52c9657a67101587355c64b23cc73acc0477a1633e6ea1c1cd7"
+  },
+  {
+    "bytes": 624,
+    "mode": 493,
+    "mtime_ns": 1795628000232106655,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-setup",
+    "sha256": "a165857430b44689168ee5cef7c9a8a90d1ffcba39f8d05c72e27d5a318c0e20"
+  },
+  {
+    "bytes": 6613,
+    "mode": 493,
+    "mtime_ns": 1795628000232178008,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise",
+    "sha256": "025f03659ddfca3bd7b9935d5b023e4905bde63cb42be60db99240042e1ba0aa"
+  },
+  {
+    "bytes": 266,
+    "mode": 493,
+    "mtime_ns": 1795628000232217563,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/sbin/passwd",
+    "sha256": "6706eb3a9b0fe8065f8a60ac2b135dd33ef84f802ab6d610f946fc62f5e815ab"
+  },
+  {
+    "bytes": 124,
+    "mode": 493,
+    "mtime_ns": 1795628000232379262,
+    "path": "appliance/buildroot/board/x86_64/overlay/usr/share/udhcpc/default.script",
+    "sha256": "cb71453966f6e274f5f441b12a1b945fdd85befae2e9bd8b9071aa3559555ea0"
+  },
+  {
+    "bytes": 8285,
+    "mode": 493,
+    "mtime_ns": 1795628000232575606,
+    "path": "appliance/buildroot/board/x86_64/post-build.sh",
+    "sha256": "b0018ad8961f8ef947d28f4c8c0e48e348a1f7a8b04f6e370fdc07ab81ebb73d"
+  },
+  {
+    "bytes": 3728,
+    "mode": 493,
+    "mtime_ns": 1795628000232645915,
+    "path": "appliance/buildroot/board/x86_64/post-image.sh",
+    "sha256": "93e1f5b097698cbd44a5f2373e29936a56c9b72e2784823ef15f0a2c5cb95c67"
+  },
+  {
+    "bytes": 1199,
+    "mode": 420,
+    "mtime_ns": 1795628000232706626,
+    "path": "appliance/buildroot/board/x86_64/squid-identity-patch.json",
+    "sha256": "5252cb85ec6097b4dc61cab09ff1b7920d1311828d0fde265a504166c4bf071f"
+  },
+  {
+    "bytes": 1300,
+    "mode": 420,
+    "mtime_ns": 1795628000232786304,
+    "path": "appliance/buildroot/board/x86_64/users.txt",
+    "sha256": "2ff340ccd7491de5fa2bdacf5a94fcf671675817ecf0b575b3e986f64482f0d7"
+  },
+  {
+    "bytes": 4981,
+    "mode": 493,
+    "mtime_ns": 1795628000233059950,
+    "path": "appliance/buildroot/board/x86_64/verify-kernel-config.py",
+    "sha256": "4c03873109b3eb7db8cedc93b529a2328e2b287ac348ae1fee2a18f3e3525690"
+  },
+  {
+    "bytes": 4035,
+    "mode": 493,
+    "mtime_ns": 1795628000233168332,
+    "path": "appliance/buildroot/board/x86_64/verify-kernel-patches.py",
+    "sha256": "10fe0660c3877362c2444d163948d21f12e124fac8e5f209bf104c97116f2554"
+  },
+  {
+    "bytes": 2433,
+    "mode": 493,
+    "mtime_ns": 1795628000233233740,
+    "path": "appliance/buildroot/board/x86_64/verify-squid-identity-patch.py",
+    "sha256": "6af9694e66ce30bf552789f3fe90f9748233d13c3fc98784b89c5462547dcc48"
+  },
+  {
+    "bytes": 255,
+    "mode": 420,
+    "mtime_ns": 1795628000233375268,
+    "path": "appliance/buildroot/configs/aegis_defense.fragment",
+    "sha256": "87c3f43b09d73c754e4200cc9a78b893d99dfe7e4ab9ad7e1167e36dc2693ea2"
+  },
+  {
+    "bytes": 3482,
+    "mode": 420,
+    "mtime_ns": 1795628000233442360,
+    "path": "appliance/buildroot/configs/aegis_x86_64_defconfig",
+    "sha256": "96b0eabb48bec2ba48798c76c8edd12f01a03e0193cca30dce522cb4da4796b4"
+  },
+  {
+    "bytes": 45,
+    "mode": 420,
+    "mtime_ns": 1795628000233493511,
+    "path": "appliance/buildroot/external.desc",
+    "sha256": "fca0f6fabe1b3f7dab91d195649ed8b5917de8c522b2f7b7f5add95006ac9a0b"
+  },
+  {
+    "bytes": 2147,
+    "mode": 420,
+    "mtime_ns": 1795628000233554904,
+    "path": "appliance/buildroot/external.mk",
+    "sha256": "d5c1e52981b8f32a93d5980195f47453e9935558681529396b69e69b3226f417"
+  },
+  {
+    "bytes": 597,
+    "mode": 420,
+    "mtime_ns": 1795628000233678179,
+    "path": "appliance/buildroot/package/aegis/Config.in",
+    "sha256": "ba002e40693b473734b6f952cc1a684286ca34a778a932b66bd74f5a74301d66"
+  },
+  {
+    "bytes": 1580,
+    "mode": 420,
+    "mtime_ns": 1795628000233935268,
+    "path": "appliance/buildroot/package/aegis/aegis.mk",
+    "sha256": "4f8764da989cad09b4c60c70f50f6f2c0ed82adbd9aa328d3a5ea96bd6565644"
+  },
+  {
+    "bytes": 1596,
+    "mode": 420,
+    "mtime_ns": 1795628000234216094,
+    "path": "appliance/buildroot/patches/linux/0001-aegis-rtnetlink-apply-alias-during-newlink.patch",
+    "sha256": "7ae0ff57a1227e69c7daac36af52975a68149974385220d69314d1a342d1a292"
+  },
+  {
+    "bytes": 159,
+    "mode": 420,
+    "mtime_ns": 1795628000234319910,
+    "path": "appliance/buildroot/patches/linux/linux.hash",
+    "sha256": "8dbd554cbf7ced08c94789b32327742f226fa989698a010f0315c804bdb89f02"
+  },
+  {
+    "bytes": 3031,
+    "mode": 420,
+    "mtime_ns": 1795628000234435909,
+    "path": "appliance/buildroot/patches/squid/7.6/0001-strict-origin-ip-and-dns-san.patch",
+    "sha256": "2634f3886e58a4919f1a0f89ad39b9af59c0ef0498a9b87ef475399dbcb08d2e"
+  },
+  {
+    "bytes": 6442,
+    "mode": 420,
+    "mtime_ns": 1795628000234526852,
+    "path": "appliance/buildroot/patches/squid/7.6/0002-normalize-tls-connection-identities.patch",
+    "sha256": "7e575e3181949a7fd5dcd6609670533a7973aac9abed617a2785987267d14e18"
+  },
+  {
+    "bytes": 15281,
+    "mode": 420,
+    "mtime_ns": 1795628000234698383,
+    "path": "appliance/validation/INSTALL.md",
+    "sha256": "84372b21e897dc61560804aec50c8eae29ef327900e6f424c5027ee879ac341d"
+  },
+  {
+    "bytes": 2640,
+    "mode": 420,
+    "mtime_ns": 1795628000234813030,
+    "path": "appliance/validation/RESULTS.md",
+    "sha256": "3350ced0506a759558bf46a2c918fffb0d55659cfbd70e750b4b2d382ff957dd"
+  },
+  {
+    "bytes": 1021,
+    "mode": 493,
+    "mtime_ns": 1795628000234871167,
+    "path": "appliance/validation/advanced-services-native-selftest.sh",
+    "sha256": "87e1f5d124b58347daefe190b028e60355a7d677014edc51d281f1a4813ba8fd"
+  },
+  {
+    "bytes": 3807,
+    "mode": 493,
+    "mtime_ns": 1795628000234941660,
+    "path": "appliance/validation/arp-observations.py",
+    "sha256": "c7b567991dd09d8342e6e25f2cba659baa00c4d36e520f752b117e47f503adce"
+  },
+  {
+    "bytes": 26727,
+    "mode": 493,
+    "mtime_ns": 1795628000235110460,
+    "path": "appliance/validation/automatic-network-check.py",
+    "sha256": "a134ec1b9e1dedc7871cabc0a041045dacaa9f04972f126e0870d0858b4bc66e"
+  },
+  {
+    "bytes": 32627,
+    "mode": 493,
+    "mtime_ns": 1795628000236028747,
+    "path": "appliance/validation/boot-check.py",
+    "sha256": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f"
+  },
+  {
+    "bytes": 11625,
+    "mode": 493,
+    "mtime_ns": 1795628000236348271,
+    "path": "appliance/validation/bootloader-ab-check.py",
+    "sha256": "01d70e04811e027982bd98577d18fbd9a97e0bf1adce08d2908d8bdef31e34de"
+  },
+  {
+    "bytes": 32258,
+    "mode": 493,
+    "mtime_ns": 1795628000236758373,
+    "path": "appliance/validation/build-initramfs.py",
+    "sha256": "fbacd6aa928867bbfab2dbe25b38796d7d05c580b016fad7033314d55ecaecc6"
+  },
+  {
+    "bytes": 2842,
+    "mode": 493,
+    "mtime_ns": 1795628000236973933,
+    "path": "appliance/validation/build-iso.sh",
+    "sha256": "0cd61e4606b13963fa7ae004520b200a9f710f3af85c99a6293c33f53839d4da"
+  },
+  {
+    "bytes": 10843,
+    "mode": 493,
+    "mtime_ns": 1795628000237101836,
+    "path": "appliance/validation/build-kernel06.py",
+    "sha256": "1b88c26b5f8421b62595207947a0e7a75cf4b3b3b0603f958b4cc1f21dbc3dd9"
+  },
+  {
+    "bytes": 3416,
+    "mode": 493,
+    "mtime_ns": 1795628000237203136,
+    "path": "appliance/validation/build-native-fixture.py",
+    "sha256": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3"
+  },
+  {
+    "bytes": 15427,
+    "mode": 493,
+    "mtime_ns": 1795628000237357239,
+    "path": "appliance/validation/build-squashfs-root.py",
+    "sha256": "d64e7e143bdbafbcbb037aba025607c4316a34dea5b644fe574c43f1b7229d9d"
+  },
+  {
+    "bytes": 15869,
+    "mode": 420,
+    "mtime_ns": 1795628000237507907,
+    "path": "appliance/validation/build-utm-squid-san2.py",
+    "sha256": "f7b65eabe0bf9d52c0c9792e808be6ab7ec18973b1afc09f5b1d3a3d1051a3b2"
+  },
+  {
+    "bytes": 15868,
+    "mode": 420,
+    "mtime_ns": 1795628000237877107,
+    "path": "appliance/validation/build-utm-squid.py",
+    "sha256": "64b6411c3e8e5a1edc82f0e259c769716a00b931cb1856d824b7b73717267aca"
+  },
+  {
+    "bytes": 5008,
+    "mode": 420,
+    "mtime_ns": 1795628000238163922,
+    "path": "appliance/validation/coexistence-native-selftest.sh",
+    "sha256": "30d6edd0598b70227bace075139f6837f7e75149682eb940e77608cb393964ea"
+  },
+  {
+    "bytes": 11313,
+    "mode": 493,
+    "mtime_ns": 1795628000238326181,
+    "path": "appliance/validation/console-check.sh",
+    "sha256": "cdee3fe58adba398da1a2105ecdbdbc25c3470e584584fe51cd81def07867d6f"
+  },
+  {
+    "bytes": 1295,
+    "mode": 493,
+    "mtime_ns": 1795628000238414387,
+    "path": "appliance/validation/control-boundary-native-selftest.sh",
+    "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e"
+  },
+  {
+    "bytes": 13877,
+    "mode": 420,
+    "mtime_ns": 1795628000238518069,
+    "path": "appliance/validation/control-probe.rs",
+    "sha256": "e3b08aa56294541096b0c617c2fe6890c00a6393cf4813500589c97759afa102"
+  },
+  {
+    "bytes": 18498,
+    "mode": 493,
+    "mtime_ns": 1795628000238686350,
+    "path": "appliance/validation/controller-hotfix.py",
+    "sha256": "0a8ff15b513fef9399b3c4a0ee8dbc1528ba10a4f48d75272fbc8f8f16a7df6f"
+  },
+  {
+    "bytes": 34201,
+    "mode": 493,
+    "mtime_ns": 1795628000239099641,
+    "path": "appliance/validation/core-image.py",
+    "sha256": "da0e2720ba360c1dceb27565b86619a69e76cd42dcd472e5386b97b6053fd4e9"
+  },
+  {
+    "bytes": 23181,
+    "mode": 493,
+    "mtime_ns": 1795628000239469515,
+    "path": "appliance/validation/core-m05-inspection-selftest.sh",
+    "sha256": "60271d90e143e04e949aa235274bb0dc56407aa65e4a08ad07ccd17d3f4af1a3"
+  },
+  {
+    "bytes": 18663,
+    "mode": 493,
+    "mtime_ns": 1795628000239646084,
+    "path": "appliance/validation/core-m05-network-selftest.sh",
+    "sha256": "4cb0b49eaec3c0c080c0e360f0161d496ed0494a4830353da6aaafe71010a68e"
+  },
+  {
+    "bytes": 19185,
+    "mode": 420,
+    "mtime_ns": 1795628000239857517,
+    "path": "appliance/validation/core-m05-services-probe.rs",
+    "sha256": "63a3c8fd6806004742448ce16824de728bf3a9d047a14fb9f660493e554eb1d9"
+  },
+  {
+    "bytes": 16399,
+    "mode": 493,
+    "mtime_ns": 1795628000240034739,
+    "path": "appliance/validation/core-m05-services-selftest.sh",
+    "sha256": "f83111c7bd4294723054d7edfcd191e6470a3a6b3c7e6348b712875827c5ff60"
+  },
+  {
+    "bytes": 107978,
+    "mode": 420,
+    "mtime_ns": 1795628000240334435,
+    "path": "appliance/validation/debian-packages.json",
+    "sha256": "12a0a568ea849ae8d416c9a43107a4b256c54124e478512021b33e77f7f90c05"
+  },
+  {
+    "bytes": 13939,
+    "mode": 493,
+    "mtime_ns": 1795628000241049081,
+    "path": "appliance/validation/delayed-dhcp-check.py",
+    "sha256": "cfaff31e38d9b03a9a6c98f3f0fd15b3670c2744492dd62a9f0b0917808a3150"
+  },
+  {
+    "bytes": 32879,
+    "mode": 420,
+    "mtime_ns": 1795628499274279028,
+    "path": "appliance/validation/derive-engineering-continuation.py",
+    "sha256": "c4f00db0e4f2c389b9a72c17a57791f4f34b802537c0b04e698a7033d3dc7a39"
+  },
+  {
+    "bytes": 8719,
+    "mode": 493,
+    "mtime_ns": 1795628000241322370,
+    "path": "appliance/validation/derive-immutable-fixture.py",
+    "sha256": "6559758f0c78c77e6e647be5090829df86c0207baf70e494d8cafef829a57fc6"
+  },
+  {
+    "bytes": 16995,
+    "mode": 493,
+    "mtime_ns": 1795628000241486283,
+    "path": "appliance/validation/detection-selftest.sh",
+    "sha256": "f3ad157f937d53a455b42bd27e60252e40994507545939165e28536addde325c"
+  },
+  {
+    "bytes": 4712,
+    "mode": 493,
+    "mtime_ns": 1795628000241627973,
+    "path": "appliance/validation/dhcp-parser-check.py",
+    "sha256": "f3396e24d9895e4890ad1f06068f95bc2556b6d8aa323558ed656876fbd59e8e"
+  },
+  {
+    "bytes": 1712,
+    "mode": 493,
+    "mtime_ns": 1795628000241718125,
+    "path": "appliance/validation/diagnostic-console.sh",
+    "sha256": "cc2070cd7db7848560fed9962cc71ffa313985dad2c6ad4380b9842c113b9988"
+  },
+  {
+    "bytes": 7059,
+    "mode": 420,
+    "mtime_ns": 1795628000242145205,
+    "path": "appliance/validation/dns-query-probe.rs",
+    "sha256": "ec1fe231437f51071258a0034725495de80a7f8ae6a43fce77125e9397be0b8e"
+  },
+  {
+    "bytes": 533,
+    "mode": 493,
+    "mtime_ns": 1795628000242278764,
+    "path": "appliance/validation/dnssec-native-selftest.sh",
+    "sha256": "b253a21ae60acf800a085b7a31417e4efd7d63beef6ad9e85d12034f8ba47202"
+  },
+  {
+    "bytes": 3199,
+    "mode": 493,
+    "mtime_ns": 1795628000242357381,
+    "path": "appliance/validation/fetch-deps.py",
+    "sha256": "dc3bb8b0aa583b99bd4bdecd807891eaa71ecfebc64369aaf4950aac4491f02c"
+  },
+  {
+    "bytes": 7816,
+    "mode": 493,
+    "mtime_ns": 1795628000242441912,
+    "path": "appliance/validation/fetch-native-engines.py",
+    "sha256": "a41ab994fecff1c40ece6b137fa5921ea601072f39f8676bfc5bc74956894405"
+  },
+  {
+    "bytes": 3575,
+    "mode": 493,
+    "mtime_ns": 1795628000242523085,
+    "path": "appliance/validation/final-native-batch.sh",
+    "sha256": "a7c8e671e02d81a375664da420137355a6e2c77e1597eac44821f8bdb08f420a"
+  },
+  {
+    "bytes": 17308,
+    "mode": 420,
+    "mtime_ns": 1795628000242691818,
+    "path": "appliance/validation/fixtures/core-cli-composite/GENERATION.json",
+    "sha256": "f262287e3b867c3f945750eed194fd61b47e7314ce4f12131f1fdd167b2fc733"
+  },
+  {
+    "bytes": 3031,
+    "mode": 420,
+    "mtime_ns": 1795628000242948486,
+    "path": "appliance/validation/fixtures/core-cli-composite/ipv4/01-default.nft",
+    "sha256": "035242ca6ae8812c64b657fd2545f294f81bfb08bb29acbf2185884d281bd2d7"
+  },
+  {
+    "bytes": 5150,
+    "mode": 420,
+    "mtime_ns": 1795628000243038171,
+    "path": "appliance/validation/fixtures/core-cli-composite/ipv4/03-features-ips-closed.nft",
+    "sha256": "7c05f7c592d6fb2bcedc7da3be1d8e4ac2fafbba96d78bbf43f7708b6e3a3250"
+  },
+  {
+    "bytes": 5164,
+    "mode": 420,
+    "mtime_ns": 1795628000243169069,
+    "path": "appliance/validation/fixtures/core-cli-composite/ipv4/04-features-ips-bypass.nft",
+    "sha256": "fa4d64e14348ba072f5b403b5a97bed1333ee19ac9dfae6a9bd26e983099c0bc"
+  },
+  {
+    "bytes": 5413,
+    "mode": 420,
+    "mtime_ns": 1795628000243293872,
+    "path": "appliance/validation/fixtures/core-cli-composite/ipv4/07-services-protocols.nft",
+    "sha256": "9c40ce21fb1de33073e7a6eee772c6fd1ff996a1b144f35570d9b4dafad31a27"
+  },
+  {
+    "bytes": 2939,
+    "mode": 420,
+    "mtime_ns": 1795628000243430073,
+    "path": "appliance/validation/fixtures/core-cli-composite/ipv6/01-default.nft",
+    "sha256": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c"
+  },
+  {
+    "bytes": 3106,
+    "mode": 420,
+    "mtime_ns": 1795628000243493738,
+    "path": "appliance/validation/fixtures/core-cli-composite/ipv6/03-features-ips-closed.nft",
+    "sha256": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957"
+  },
+  {
+    "bytes": 3120,
+    "mode": 420,
+    "mtime_ns": 1795628000243555429,
+    "path": "appliance/validation/fixtures/core-cli-composite/ipv6/04-features-ips-bypass.nft",
+    "sha256": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef"
+  },
+  {
+    "bytes": 1624,
+    "mode": 420,
+    "mtime_ns": 1795628000243648979,
+    "path": "appliance/validation/fixtures/inspection-ipv6/01-default.json",
+    "sha256": "d0fc318469e22ab6b8da3cabf992719f14b1b10986aaec4cda1e550bd8f834e7"
+  },
+  {
+    "bytes": 2939,
+    "mode": 384,
+    "mtime_ns": 1795628000243707131,
+    "path": "appliance/validation/fixtures/inspection-ipv6/01-default.nft",
+    "sha256": "5aa2910e8cd1fad991236a13f699b94b51b560cb2c62095dc5fae6e679f0513c"
+  },
+  {
+    "bytes": 1623,
+    "mode": 420,
+    "mtime_ns": 1795628000243857283,
+    "path": "appliance/validation/fixtures/inspection-ipv6/03-features-ips-closed.json",
+    "sha256": "685f130ad3e26b85d21c86fefd99b855ab66cce83817aeb97211a09cde86a920"
+  },
+  {
+    "bytes": 3106,
+    "mode": 384,
+    "mtime_ns": 1795628000243915714,
+    "path": "appliance/validation/fixtures/inspection-ipv6/03-features-ips-closed.nft",
+    "sha256": "24965ea3461ade89d630a02f21b3c575316e3da1c1f4fdc0a1fe5ace5caa0957"
+  },
+  {
+    "bytes": 1622,
+    "mode": 420,
+    "mtime_ns": 1795628000243975248,
+    "path": "appliance/validation/fixtures/inspection-ipv6/04-features-ips-bypass.json",
+    "sha256": "77ae846eccc0b19ba1982efd9755499297b1370bcac2f2a525ebbfead6451161"
+  },
+  {
+    "bytes": 3120,
+    "mode": 384,
+    "mtime_ns": 1795628000244053047,
+    "path": "appliance/validation/fixtures/inspection-ipv6/04-features-ips-bypass.nft",
+    "sha256": "45b463cb7386087ef9ac6f70c0878d21d2622f89b98a1ff7e2b19e00f2da3bef"
+  },
+  {
+    "bytes": 3483,
+    "mode": 420,
+    "mtime_ns": 1795628000244114941,
+    "path": "appliance/validation/fixtures/kernel06-pristine-links.txt",
+    "sha256": "27decf08c2d35f5de8574e535152c0d249ec1a02db4a4b43e8d461d3794b0059"
+  },
+  {
+    "bytes": 645,
+    "mode": 493,
+    "mtime_ns": 1795628000244187411,
+    "path": "appliance/validation/geo-capacity-native-selftest.sh",
+    "sha256": "01744d739805f0aabf24bca2bf1a8b4214d1ee6ac48eca1385979965b8f09a08"
+  },
+  {
+    "bytes": 668,
+    "mode": 493,
+    "mtime_ns": 1795628000244294924,
+    "path": "appliance/validation/geo-full-database-native-selftest.sh",
+    "sha256": "3a27efb4ed6a1adb81c1ed25df4e33be901192654f26726a13b48099fef226f2"
+  },
+  {
+    "bytes": 409,
+    "mode": 493,
+    "mtime_ns": 1795628000244360758,
+    "path": "appliance/validation/geo-management-native-selftest.sh",
+    "sha256": "312b11900d7aaef80c9aafd82f712234fb071f5c7fd6f68fc9f0d61167ec6243"
+  },
+  {
+    "bytes": 590,
+    "mode": 493,
+    "mtime_ns": 1795628000244413945,
+    "path": "appliance/validation/geo-qos-native-selftest.sh",
+    "sha256": "43b56a7f2a0b1688b26b292c8d2ce6ae596fbcf0dbe622a6d1e70203157eca2d"
+  },
+  {
+    "bytes": 3219,
+    "mode": 493,
+    "mtime_ns": 1795628000244480649,
+    "path": "appliance/validation/granular-native-selftest.sh",
+    "sha256": "44f80feb29ed7a751e8428167692871088c4328bfa72e9ca1426214540bcfd33"
+  },
+  {
+    "bytes": 5875,
+    "mode": 493,
+    "mtime_ns": 1795628000244633061,
+    "path": "appliance/validation/init",
+    "sha256": "6991d3a479a0f94a5931526b38b2eb6468f441c5e530f252fcd739feab999881"
+  },
+  {
+    "bytes": 5115,
+    "mode": 493,
+    "mtime_ns": 1795628000244998745,
+    "path": "appliance/validation/init-squashfs",
+    "sha256": "e60ed83ca7d5cade9f536f9190ef56541b46ea46273880563e5df759998e2b0b"
+  },
+  {
+    "bytes": 16522,
+    "mode": 493,
+    "mtime_ns": 1795628000245158763,
+    "path": "appliance/validation/install.sh",
+    "sha256": "2df279cdf774176209cd8872aa5402543da9e1779a345b4eebefdba4d23e0a9a"
+  },
+  {
+    "bytes": 86518,
+    "mode": 493,
+    "mtime_ns": 1795628000245553384,
+    "path": "appliance/validation/installer-boot-check.py",
+    "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+  },
+  {
+    "bytes": 23949,
+    "mode": 493,
+    "mtime_ns": 1795628000246346656,
+    "path": "appliance/validation/milestone-image.py",
+    "sha256": "8dea125a163ed2f32008cd46be68b7903e9c2758c58966690090bad5465b1f86"
+  },
+  {
+    "bytes": 16558,
+    "mode": 420,
+    "mtime_ns": 1795628000246667072,
+    "path": "appliance/validation/native-dhcp-peer-packages.json",
+    "sha256": "408d9fa4402b45df123db642387a45f1a408a5a06292b25610fc75f6e353f750"
+  },
+  {
+    "bytes": 10206,
+    "mode": 493,
+    "mtime_ns": 1795628000246830010,
+    "path": "appliance/validation/native-engine-guest-check.py",
+    "sha256": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  {
+    "bytes": 54660,
+    "mode": 420,
+    "mtime_ns": 1795628000247141259,
+    "path": "appliance/validation/native-engine-packages.json",
+    "sha256": "1fdc34c96fcff2ca3729a3349412027e5a893ddb973828b5c3b283d27516c904"
+  },
+  {
+    "bytes": 9679304,
+    "mode": 420,
+    "mtime_ns": 1795628000287505338,
+    "path": "appliance/validation/native-engine-repository/Packages.xz",
+    "sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412"
+  },
+  {
+    "bytes": 140420,
+    "mode": 420,
+    "mtime_ns": 1795628000291138004,
+    "path": "appliance/validation/native-engine-repository/trixie-InRelease",
+    "sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870"
+  },
+  {
+    "bytes": 82826,
+    "mode": 420,
+    "mtime_ns": 1795628000292159918,
+    "path": "appliance/validation/native-engine-source-origins.json",
+    "sha256": "46dbcdaa1df159cd9962ad76801227efb97f7720880853661976044144af9ef9"
+  },
+  {
+    "bytes": 2869,
+    "mode": 420,
+    "mtime_ns": 1795628000292564009,
+    "path": "appliance/validation/native-ssh-packages.json",
+    "sha256": "ac7114d452aff132d6a37b3e3f16386cc60a6dfce91b3962e8ec6eddb6ed6cfc"
+  },
+  {
+    "bytes": 6856,
+    "mode": 420,
+    "mtime_ns": 1795628000292656460,
+    "path": "appliance/validation/native_squid_override.py",
+    "sha256": "445f7efc22cb6b25ace3f2da473979e97e0fd65e31e8b82205869e3eaf3382d3"
+  },
+  {
+    "bytes": 28254,
+    "mode": 493,
+    "mtime_ns": 1795628000292832938,
+    "path": "appliance/validation/origin-boot-check.py",
+    "sha256": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+  },
+  {
+    "bytes": 6803,
+    "mode": 420,
+    "mtime_ns": 1795628000292989320,
+    "path": "appliance/validation/probe-squid-rotate.py",
+    "sha256": "62c980ec8a07c9a20bc9d283b6e3feea11dca786c19f8e9058f58428d13c656a"
+  },
+  {
+    "bytes": 4395,
+    "mode": 493,
+    "mtime_ns": 1795628000293089883,
+    "path": "appliance/validation/product-dns-peer.sh",
+    "sha256": "872d858a62e5ab179fa9ec920ece88d6e7050ed892819582b316b1996dcf2ddf"
+  },
+  {
+    "bytes": 6292,
+    "mode": 493,
+    "mtime_ns": 1795628000293400541,
+    "path": "appliance/validation/repack-profile.py",
+    "sha256": "d008bfd9ca98e1f9eaeed2711032be46afe4ba4bf5b903e97e458f434d53f632"
+  },
+  {
+    "bytes": 4264,
+    "mode": 493,
+    "mtime_ns": 1795628000293503913,
+    "path": "appliance/validation/repack-sensor-metadata.py",
+    "sha256": "52b8e68010b35ac0c9eb68be6e3e9922a3b6cb2751c98586b0f38bafc84141dc"
+  },
+  {
+    "bytes": 20189,
+    "mode": 493,
+    "mtime_ns": 1795628000293836234,
+    "path": "appliance/validation/resilience-check.py",
+    "sha256": "55c778004e1cff4217330695b7d6e1a21c92a4396180d2b2d4ec33370a017b31"
+  },
+  {
+    "bytes": 4100,
+    "mode": 493,
+    "mtime_ns": 1795628000294083957,
+    "path": "appliance/validation/resilience-guest.sh",
+    "sha256": "03300f374aeeabfa09c8fadb05843105aaf3b06bb7e231413cefc2a085d3da17"
+  },
+  {
+    "bytes": 2812,
+    "mode": 493,
+    "mtime_ns": 1795628000294182413,
+    "path": "appliance/validation/restore-engineering-staging.py",
+    "sha256": "bb68a7140f23cf46ec1e9b7478812fecc18f8f884c4d9987804fc8df3edaa7dd"
+  },
+  {
+    "bytes": 40354,
+    "mode": 420,
+    "mtime_ns": 1795628000294565629,
+    "path": "appliance/validation/restore-extension-fixture.py",
+    "sha256": "d10bc9633a6b824dc5f50e52b6534686f70f981e01700236c73b7d86119f4e04"
+  },
+  {
+    "bytes": 2970,
+    "mode": 493,
+    "mtime_ns": 1795628000294752904,
+    "path": "appliance/validation/restore-native-input.py",
+    "sha256": "c6099afac2e284c4b5c0a63c497094ce201a4ec02cefe8f416255a8f1a9173e6"
+  },
+  {
+    "bytes": 374,
+    "mode": 420,
+    "mtime_ns": 1795628000294809890,
+    "path": "appliance/validation/selftest.rules",
+    "sha256": "68c7d9c03d77d97a159bbf4876040093f96f081eb13bc791f244f836ced93064"
+  },
+  {
+    "bytes": 6351,
+    "mode": 493,
+    "mtime_ns": 1795628000294884521,
+    "path": "appliance/validation/selftest.sh",
+    "sha256": "106a9c0113ef23cf00b89248f408f3f40fb50545d2877036edbf87ddcdfe965d"
+  },
+  {
+    "bytes": 19708,
+    "mode": 493,
+    "mtime_ns": 1795628000295019684,
+    "path": "appliance/validation/services-m04-selftest.sh",
+    "sha256": "b4c71e09d5121c652ac2eb3f8e1a1ecd598103f340640b05a0236dc75d21b4c3"
+  },
+  {
+    "bytes": 8778,
+    "mode": 420,
+    "mtime_ns": 1795628000295297470,
+    "path": "appliance/validation/services-probe.rs",
+    "sha256": "8b022c956571b8308514539c83240338e00ce840f637ae65783c4563f4575ae2"
+  },
+  {
+    "bytes": 67464,
+    "mode": 493,
+    "mtime_ns": 1795628000295775240,
+    "path": "appliance/validation/services-topology-check.py",
+    "sha256": "2ca1674557b45e2f084b9f8e900b4bab771d4390f9fec4a7a78069609862f6dd"
+  },
+  {
+    "bytes": 8606,
+    "mode": 493,
+    "mtime_ns": 1795628000296146098,
+    "path": "appliance/validation/squashfs-boot-check.py",
+    "sha256": "900e241d5f99a646ac0692704dc9b957f9924af72754172565b5d646a605baf4"
+  },
+  {
+    "bytes": 8142,
+    "mode": 493,
+    "mtime_ns": 1795628000296375385,
+    "path": "appliance/validation/squashfs-rejection-check.py",
+    "sha256": "c70ec932a8b905fd4cb1cbfb3b1f042d648d17a423a96b90bcdff49a91d13a33"
+  },
+  {
+    "bytes": 3877,
+    "mode": 420,
+    "mtime_ns": 1795628000296503797,
+    "path": "appliance/validation/squid-source-repository/BUILD-DEPENDENCIES-VERIFICATION.json",
+    "sha256": "86e8cdada35c4f837f1598064b93931918decfe0466959b6856ce68872da556c"
+  },
+  {
+    "bytes": 1813,
+    "mode": 420,
+    "mtime_ns": 1795628000296568938,
+    "path": "appliance/validation/squid-source-repository/BUILD-DEPENDENCIES.json",
+    "sha256": "339101249328eec2b7401eff78192893ba439ccc02d528fa83828a78cbb317ec"
+  },
+  {
+    "bytes": 1050,
+    "mode": 420,
+    "mtime_ns": 1795628000296808205,
+    "path": "appliance/validation/squid-source-repository/SOURCE-LOCK.json",
+    "sha256": "af141adedace9490a1a62fe14e51d9300d83a0bce967fa39ad24c4ff867d3c12"
+  },
+  {
+    "bytes": 10538456,
+    "mode": 384,
+    "mtime_ns": 1795628000339502697,
+    "path": "appliance/validation/squid-source-repository/Sources.xz",
+    "sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c"
+  },
+  {
+    "bytes": 3849,
+    "mode": 420,
+    "mtime_ns": 1795628000344571710,
+    "path": "appliance/validation/squid-source-repository/VERIFICATION.json",
+    "sha256": "05d63d9f6594e269717cf3f877058fcfc4a5515502324e5f8f7e244c8ac121d2"
+  },
+  {
+    "bytes": 1085,
+    "mode": 420,
+    "mtime_ns": 1795628000344663069,
+    "path": "appliance/validation/ssh-native-selftest.sh",
+    "sha256": "f3e6f8a71637d210a49065a394e249a7078f62204a47edf818f769e563af9c28"
+  },
+  {
+    "bytes": 883,
+    "mode": 420,
+    "mtime_ns": 1795628000344818016,
+    "path": "appliance/validation/suricata.yaml",
+    "sha256": "90737a9052c91c454a308aa0404c5d15c144e777243535c2e410b02359f41ca8"
+  },
+  {
+    "bytes": 7420,
+    "mode": 493,
+    "mtime_ns": 1795628000344913207,
+    "path": "appliance/validation/test-arp-observations.py",
+    "sha256": "b3cc2018eaa209d095cd8ccc1d67cd93168d5605330d6146ff4d9e6d3b5464d8"
+  },
+  {
+    "bytes": 19805,
+    "mode": 493,
+    "mtime_ns": 1795628000345071103,
+    "path": "appliance/validation/test-bootstrap-tls.py",
+    "sha256": "22091328c10540d1ecfee2b85eba9a89f44b2382c0f509f1590091e117f837fc"
+  },
+  {
+    "bytes": 7885,
+    "mode": 493,
+    "mtime_ns": 1795628000345209070,
+    "path": "appliance/validation/test-core-image.py",
+    "sha256": "f645246db2eb6ce95567b5e7395b1b840b69d2055e3352bfcba33ced7125ca4d"
+  },
+  {
+    "bytes": 8278,
+    "mode": 420,
+    "mtime_ns": 1795628000345477270,
+    "path": "appliance/validation/test-core-m06-namespace.py",
+    "sha256": "e350ae14988372326894dfd7b35503ba106ca9ce9219a436facb9fb7e1978ef9"
+  },
+  {
+    "bytes": 11043,
+    "mode": 493,
+    "mtime_ns": 1795628000345621403,
+    "path": "appliance/validation/test-core-services-stop.py",
+    "sha256": "e733e98da5648917913cfc0144d2e3e4a0e9aa7f1781264132d30d69944cd7fb"
+  },
+  {
+    "bytes": 3400,
+    "mode": 493,
+    "mtime_ns": 1795628000347424910,
+    "path": "appliance/validation/test-detection-stats.py",
+    "sha256": "9b890997b23a3895fb2acb48ec56a331a65e6610533dd937ed7224bc8e4e231f"
+  },
+  {
+    "bytes": 2069,
+    "mode": 493,
+    "mtime_ns": 1795628000347569768,
+    "path": "appliance/validation/test-diagnostic-console.py",
+    "sha256": "aca4253effc686b4cc47bb44e75618f2ae06360dc72c681b663b6f1c731c9fa1"
+  },
+  {
+    "bytes": 15173,
+    "mode": 420,
+    "mtime_ns": 1795628514589506991,
+    "path": "appliance/validation/test-engineering-continuation.py",
+    "sha256": "1f2c94f5d830ce48fecb159e08fbde0d041235679141ed567644f9f87c475db5"
+  },
+  {
+    "bytes": 5107,
+    "mode": 493,
+    "mtime_ns": 1795628000347737112,
+    "path": "appliance/validation/test-installer-credentials.py",
+    "sha256": "6897051189e04e66b9c8af160798f6807870157497fd0682e34ece4c5a309250"
+  },
+  {
+    "bytes": 3839,
+    "mode": 493,
+    "mtime_ns": 1795628000347846047,
+    "path": "appliance/validation/test-installer-ssh.py",
+    "sha256": "681f59c64c7f792fecf5e5a53a727163f67f838744dce2b99d7999427f908354"
+  },
+  {
+    "bytes": 6129,
+    "mode": 493,
+    "mtime_ns": 1795628000348134355,
+    "path": "appliance/validation/test-milestone-image.py",
+    "sha256": "20d8aad994c117bcf1f59a5b24d20f6789849a217a5ad45870824f7b557f472e"
+  },
+  {
+    "bytes": 7302,
+    "mode": 493,
+    "mtime_ns": 1795628000348273905,
+    "path": "appliance/validation/test-native-squid-override.py",
+    "sha256": "693d1d912eb852e459852d78f1e10c75ab6af9df801a3f1882d911e0a1d496b3"
+  },
+  {
+    "bytes": 14529,
+    "mode": 493,
+    "mtime_ns": 1795628000348585962,
+    "path": "appliance/validation/test-network-announcements.py",
+    "sha256": "502672f697e4186d256ad08c7e34de169ff4692bee70cf0232169cbd86f8cb73"
+  },
+  {
+    "bytes": 15983,
+    "mode": 493,
+    "mtime_ns": 1795628000348765694,
+    "path": "appliance/validation/test-pack-update.py",
+    "sha256": "3fab83989fccfc22ab947006855109715f9ec04a326fe5c26f4b76ed00b25b3f"
+  },
+  {
+    "bytes": 8245,
+    "mode": 493,
+    "mtime_ns": 1795628000348897083,
+    "path": "appliance/validation/test-services-ipv6-probe.py",
+    "sha256": "c9548608fd8f3b3f7fd24d215d7346594697668b5c0d23ca237ec2f50d59a51d"
+  },
+  {
+    "bytes": 584,
+    "mode": 493,
+    "mtime_ns": 1795628000349065464,
+    "path": "appliance/validation/test-services-namespace.py",
+    "sha256": "4a9e89e7272a2f8fb944bbbbeb1a5c71bfce9f8756e12e891f1215000fd828e5"
+  },
+  {
+    "bytes": 3356,
+    "mode": 493,
+    "mtime_ns": 1795628000349859289,
+    "path": "appliance/validation/test-services-readiness.py",
+    "sha256": "bdcd1daf7c0cbdea5b3982ea30ca70008a7fd03bbd0284e1b25cb22f26b523da"
+  },
+  {
+    "bytes": 8678,
+    "mode": 493,
+    "mtime_ns": 1795628000349986120,
+    "path": "appliance/validation/test-services-resolver.py",
+    "sha256": "5e38dacedb599e89efc6c16a673144ced98afe784149823eb636855917d15408"
+  },
+  {
+    "bytes": 4811,
+    "mode": 493,
+    "mtime_ns": 1795628000350443562,
+    "path": "appliance/validation/test-squashfs-ownership.py",
+    "sha256": "8908a67b15d64c9e677779c10c16b725f6487b604192b90bfa136d8b1dbdbbc5"
+  },
+  {
+    "bytes": 4274,
+    "mode": 493,
+    "mtime_ns": 1795628000350564209,
+    "path": "appliance/validation/test-squid-support.py",
+    "sha256": "19a2c9567ca82da7f197c18b1d372ec410210bf25bf9492e17e1952416c65528"
+  },
+  {
+    "bytes": 21105,
+    "mode": 493,
+    "mtime_ns": 1795628000350725379,
+    "path": "appliance/validation/test-update-lifecycle.py",
+    "sha256": "1d2cd358631583cb4c2c9b52347139d5baa02f520cf24434dc3324ef81034333"
+  },
+  {
+    "bytes": 124,
+    "mode": 493,
+    "mtime_ns": 1795628000350955111,
+    "path": "appliance/validation/udhcpc.script",
+    "sha256": "cb71453966f6e274f5f441b12a1b945fdd85befae2e9bd8b9071aa3559555ea0"
+  },
+  {
+    "bytes": 40728,
+    "mode": 493,
+    "mtime_ns": 1795628000351209710,
+    "path": "appliance/validation/update-lifecycle-check.py",
+    "sha256": "929767b7782ac356b863c30d6c759785b62e8ae3be209eb16e012f0f5a744f17"
+  },
+  {
+    "bytes": 6281,
+    "mode": 493,
+    "mtime_ns": 1795628000351513228,
+    "path": "appliance/validation/upgrade-source-base.py",
+    "sha256": "08be92e037f700dadffc0291e3ba6e6f57fa0075841e4221f895a02fc72d492d"
+  },
+  {
+    "bytes": 619,
+    "mode": 493,
+    "mtime_ns": 1795628000351593522,
+    "path": "appliance/validation/utm-clamd-coldload-selftest.sh",
+    "sha256": "8b43ec5f61b9af872b4c4d8cfdc9ae417dd9ade4ab738fbb60f5fc1eba936f25"
+  },
+  {
+    "bytes": 1892,
+    "mode": 420,
+    "mtime_ns": 1795628000351800717,
+    "path": "appliance/validation/utm-native-selftest.sh",
+    "sha256": "3e51bbd00c83efeef9e3f07f384e301b0649be420b68f43a73c02f61bb108e66"
+  },
+  {
+    "bytes": 1658,
+    "mode": 420,
+    "mtime_ns": 1795628000351914117,
+    "path": "appliance/validation/utm-squid-patches/0001-strict-origin-ip-and-dns-san.patch",
+    "sha256": "2de824cb3742a42f472647230235ba823ccd4ab9678c60c4fada464a7c2b91f1"
+  },
+  {
+    "bytes": 6083,
+    "mode": 420,
+    "mtime_ns": 1795628000352083439,
+    "path": "appliance/validation/utm-squid-patches/0001-strict-origin-ip-and-dns-san2.patch",
+    "sha256": "760d5511a3b07d9752c8d6a603f22c233f047b100fcc87601544e4637a6a53a2"
+  },
+  {
+    "bytes": 12793,
+    "mode": 420,
+    "mtime_ns": 1795628000352228542,
+    "path": "appliance/validation/utm-supervisor-selftest.sh",
+    "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5"
+  },
+  {
+    "bytes": 4347,
+    "mode": 420,
+    "mtime_ns": 1795628000352540142,
+    "path": "appliance/validation/utm-tls-identity-selftest.sh",
+    "sha256": "180b500ae1e8e9b069f91cee0b4e722bda857d0639aafcd2ce969a390dafc114"
+  },
+  {
+    "bytes": 8055,
+    "mode": 493,
+    "mtime_ns": 1795628000352655450,
+    "path": "appliance/validation/verify-squid-source.py",
+    "sha256": "45dde93894d5d863ac6a8a99a7d20fd13f5c1deddb27a43b16d2ddc96681b363"
+  },
+  {
+    "bytes": 8615,
+    "mode": 493,
+    "mtime_ns": 1795628000353118291,
+    "path": "appliance/validation/worker-selftest.sh",
+    "sha256": "d34e4df74d54bc468485db6ed4a52552133fcae0aafbe3ed40bb116082fee95b"
+  },
+  {
+    "bytes": 2383,
+    "mode": 420,
+    "mtime_ns": 1795628000448338107,
+    "path": "config/example-policy.json",
+    "sha256": "aa540075cbc2909f4532388f7ae0a5872c780f5fe91cbed1df668505b80045d2"
+  },
+  {
+    "bytes": 1499,
+    "mode": 420,
+    "mtime_ns": 1795628000448403197,
+    "path": "config/providers.example.json",
+    "sha256": "9897bc956c834b0d79c015805fc0044456e68a78464ccd51b837f1419a4bd849"
+  },
+  {
+    "bytes": 12956,
+    "mode": 420,
+    "mtime_ns": 1795628001328509702,
+    "path": "package-lock.json",
+    "sha256": "d60e906a40865102d465cdf837277b0418910198da085afb868055e9aaa5f1e1"
+  },
+  {
+    "bytes": 520,
+    "mode": 420,
+    "mtime_ns": 1795628001328556384,
+    "path": "package.json",
+    "sha256": "5638610fa44f6df1b034a9d13a7eceaa7568eaa7d2f2e30e4d06031f2f21e283"
+  },
+  {
+    "bytes": 2490,
+    "mode": 493,
+    "mtime_ns": 1795628001328654692,
+    "path": "scripts/build-appliance.sh",
+    "sha256": "539b46a8713b516d663239d2f552e938dadf76f10384a9526aedc5cb53226897"
+  },
+  {
+    "bytes": 2598,
+    "mode": 493,
+    "mtime_ns": 1795628001328703754,
+    "path": "scripts/build-iso.sh",
+    "sha256": "414e5048f9655cb869a6a92c746f872106101d73a228da7ba9deafb6d665e932"
+  },
+  {
+    "bytes": 6786,
+    "mode": 493,
+    "mtime_ns": 1795628001328768230,
+    "path": "scripts/collect-controller-notices.py",
+    "sha256": "5a6bdb3031e8bee3efb2a8aebf4810b27f689774feb6786bcdceaeef9fb0bf2b"
+  },
+  {
+    "bytes": 5846,
+    "mode": 493,
+    "mtime_ns": 1795628001328830886,
+    "path": "scripts/collect-source-notices.py",
+    "sha256": "a2d92e5aa4ce583e305cc848daf0cfa8f506bb62381f0c39258eef7af72b5828"
+  },
+  {
+    "bytes": 17825,
+    "mode": 493,
+    "mtime_ns": 1795628001328938057,
+    "path": "scripts/inspect-npk.py",
+    "sha256": "94a7ae2d2458c49441f34dccd4b7c146037e2cdb891c9ec535505fa848875c45"
+  },
+  {
+    "bytes": 10768,
+    "mode": 493,
+    "mtime_ns": 1795628001329035315,
+    "path": "scripts/pack-update.py",
+    "sha256": "8cd179ec9268590a7f0a5693058a48d116d15a3219f7b5fb037532c52cc377db"
+  },
+  {
+    "bytes": 33736,
+    "mode": 493,
+    "mtime_ns": 1795628001329232784,
+    "path": "scripts/package-core-notices.py",
+    "sha256": "555e68e043162f040cc3a85363929840c93c2c969094f43ba97459473e5b8c2b"
+  },
+  {
+    "bytes": 5307,
+    "mode": 493,
+    "mtime_ns": 1795628001329332180,
+    "path": "scripts/package-release.py",
+    "sha256": "4cbf3227803b3ba8ee98438f9004e0282210760932823ddbf4e6f8096af46a1f"
+  },
+  {
+    "bytes": 11941,
+    "mode": 493,
+    "mtime_ns": 1795628001329426080,
+    "path": "scripts/package-source-materials.py",
+    "sha256": "53236ffefb55accea977b79d5795bd88b328724cf91c1844a7854db88ef0d6b5"
+  },
+  {
+    "bytes": 11860,
+    "mode": 420,
+    "mtime_ns": 1795628001329643281,
+    "path": "scripts/package-squid-san2-source.py",
+    "sha256": "dda81eb2a65cfd874530781bc4f73a9a89bcf7a5b88c8387b50c623547bdf274"
+  },
+  {
+    "bytes": 10451,
+    "mode": 420,
+    "mtime_ns": 1795628001329754903,
+    "path": "scripts/package-squid-source.py",
+    "sha256": "66eec968b69028fe631611cbf120824e0824868c70f0f30c891682c7de281ffa"
+  },
+  {
+    "bytes": 8251,
+    "mode": 493,
+    "mtime_ns": 1795628001329829189,
+    "path": "scripts/qualify-corpus-provider.py",
+    "sha256": "9bea8535bc3d9614bf0a0b2c69b7d7e29d6421cb3030f355ba646a33d9e58d13"
+  },
+  {
+    "bytes": 13970,
+    "mode": 493,
+    "mtime_ns": 1795628001329923713,
+    "path": "scripts/qualify-providers.py",
+    "sha256": "33081ad7d8d8ff867847756de62412503af06c728b4354093be949c5e6ac0be1"
+  },
+  {
+    "bytes": 26048,
+    "mode": 420,
+    "mtime_ns": 1795628001330106055,
+    "path": "scripts/qualify-source.py",
+    "sha256": "87cf1fce2fe3b4e5d9b7c783da3d752629a5a0f6f7ea74e05d5ffb50845df6b9"
+  },
+  {
+    "bytes": 18850,
+    "mode": 493,
+    "mtime_ns": 1795628001330233465,
+    "path": "scripts/replay-detection.py",
+    "sha256": "e589fd6ed486a2067642144f969193c18f466aff3ee806a6ce10aa20b7e54503"
+  },
+  {
+    "bytes": 922,
+    "mode": 493,
+    "mtime_ns": 1795628001330306294,
+    "path": "scripts/run-lab.sh",
+    "sha256": "6a46df1f7004110d637fa6dccbdcf7ff1863843f2ebe91ce7d84bdeb76e47e2a"
+  },
+  {
+    "bytes": 2666,
+    "mode": 493,
+    "mtime_ns": 1795628001330357341,
+    "path": "scripts/run-validation-vm.sh",
+    "sha256": "e9548b19649ec436135f00c57b3d1d3ba7475069244401de67f4447496763b9e"
+  },
+  {
+    "bytes": 527,
+    "mode": 493,
+    "mtime_ns": 1795628001330393563,
+    "path": "scripts/run-vm.sh",
+    "sha256": "1430f74c3bef8e2b60c4f1714d93e01b2b9d056d99c150c1366fd2c438098349"
+  },
+  {
+    "bytes": 2699,
+    "mode": 493,
+    "mtime_ns": 1795628001330439664,
+    "path": "scripts/test-inspect-npk.py",
+    "sha256": "d1e178b5fb1721e96a6106a707e334ea884534f519d138d3ef9c401d75f1ced9"
+  },
+  {
+    "bytes": 7418,
+    "mode": 493,
+    "mtime_ns": 1795628001330494541,
+    "path": "scripts/test-package-release.py",
+    "sha256": "db8b4a7816da4d995cb42aac24116a1d5212ecda6fc5e7b8b8443b6a851b1f57"
+  },
+  {
+    "bytes": 5075,
+    "mode": 420,
+    "mtime_ns": 1795628001330546232,
+    "path": "scripts/test-qualify-source.py",
+    "sha256": "1dece4e3fb1eeb3b7030b9c4a4a2d0dcbb98413751820bbaf1cbfccef9893d7a"
+  },
+  {
+    "bytes": 1097,
+    "mode": 493,
+    "mtime_ns": 1795628001330583696,
+    "path": "scripts/test.sh",
+    "sha256": "afc1aae169de9c1d65809819f626c168650ef1dc4a4b9d3be32649344dfc8699"
+  },
+  {
+    "bytes": 32156,
+    "mode": 420,
+    "mtime_ns": 1795628001330772817,
+    "path": "src/adaptive.rs",
+    "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+  },
+  {
+    "bytes": 182163,
+    "mode": 420,
+    "mtime_ns": 1795628001331062915,
+    "path": "src/advanced.rs",
+    "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc"
+  },
+  {
+    "bytes": 33955,
+    "mode": 420,
+    "mtime_ns": 1795628001331922415,
+    "path": "src/ai.rs",
+    "sha256": "14e5977c1efe1eeebc014bcb21ac4cf85aea293fdc4637ff2ee869073a6b50b4"
+  },
+  {
+    "bytes": 31272,
+    "mode": 420,
+    "mtime_ns": 1795628001332100313,
+    "path": "src/appliance_status.rs",
+    "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+  },
+  {
+    "bytes": 28122,
+    "mode": 420,
+    "mtime_ns": 1795628001332289861,
+    "path": "src/archive_inspect.rs",
+    "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+  },
+  {
+    "bytes": 12238,
+    "mode": 420,
+    "mtime_ns": 1795628001332382752,
+    "path": "src/archive_inspect_tests.rs",
+    "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302"
+  },
+  {
+    "bytes": 24606,
+    "mode": 420,
+    "mtime_ns": 1795628001332502501,
+    "path": "src/assessment.rs",
+    "sha256": "17005bc7736b745d1c32e1e5c27b1e51a27dad557cd529662418e2491cb84b8a"
+  },
+  {
+    "bytes": 27252,
+    "mode": 420,
+    "mtime_ns": 1795628001332663353,
+    "path": "src/auth.rs",
+    "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+  },
+  {
+    "bytes": 95379,
+    "mode": 420,
+    "mtime_ns": 1795628298566002775,
+    "path": "src/backup.rs",
+    "sha256": "8a977d270072823321a401b5f3aedbad30e6746a9b7c226aba7b35b658245a8f"
+  },
+  {
+    "bytes": 25204,
+    "mode": 420,
+    "mtime_ns": 1795628001334966760,
+    "path": "src/bridge_vlan.rs",
+    "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+  },
+  {
+    "bytes": 49858,
+    "mode": 420,
+    "mtime_ns": 1795628001335226701,
+    "path": "src/content_scan.rs",
+    "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+  },
+  {
+    "bytes": 30980,
+    "mode": 420,
+    "mtime_ns": 1795628001335424938,
+    "path": "src/control.rs",
+    "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+  },
+  {
+    "bytes": 10762,
+    "mode": 420,
+    "mtime_ns": 1795628001335528312,
+    "path": "src/dashboard.rs",
+    "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+  },
+  {
+    "bytes": 47821,
+    "mode": 420,
+    "mtime_ns": 1795628001335736901,
+    "path": "src/detection.rs",
+    "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+  },
+  {
+    "bytes": 29019,
+    "mode": 420,
+    "mtime_ns": 1795628001335931365,
+    "path": "src/extensions.rs",
+    "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292"
+  },
+  {
+    "bytes": 9245,
+    "mode": 420,
+    "mtime_ns": 1795628001336018062,
+    "path": "src/frontend.rs",
+    "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+  },
+  {
+    "bytes": 45272,
+    "mode": 420,
+    "mtime_ns": 1795628001336232592,
+    "path": "src/geo.rs",
+    "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+  },
+  {
+    "bytes": 41926,
+    "mode": 420,
+    "mtime_ns": 1795628001336449699,
+    "path": "src/granular_firewall.rs",
+    "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+  },
+  {
+    "bytes": 674,
+    "mode": 420,
+    "mtime_ns": 1795628001336501738,
+    "path": "src/lib.rs",
+    "sha256": "193a2fa46c4b5591252599e6725615c536840a66817eb02cf8f6d5b71db7a2b7"
+  },
+  {
+    "bytes": 28447,
+    "mode": 420,
+    "mtime_ns": 1795628001336621620,
+    "path": "src/main.rs",
+    "sha256": "604fc1999032ca7c4bb1b8fccb62635100883c06d5e011145ff26f1cc0613968"
+  },
+  {
+    "bytes": 30774,
+    "mode": 420,
+    "mtime_ns": 1795628001336789109,
+    "path": "src/maintenance.rs",
+    "sha256": "4141875368ba412afb42b3e9877a8305da852e9d12f3fddf01673bf2dd29fb76"
+  },
+  {
+    "bytes": 114258,
+    "mode": 420,
+    "mtime_ns": 1795628001337044760,
+    "path": "src/network.rs",
+    "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e"
+  },
+  {
+    "bytes": 10904,
+    "mode": 420,
+    "mtime_ns": 1795628001337490234,
+    "path": "src/origin.rs",
+    "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+  },
+  {
+    "bytes": 100130,
+    "mode": 420,
+    "mtime_ns": 1795628001337732997,
+    "path": "src/policy.rs",
+    "sha256": "e592fb342bd8cac29e38b82243c93e28004b28cd17b9c2ba14c212f9cee7a01e"
+  },
+  {
+    "bytes": 43241,
+    "mode": 420,
+    "mtime_ns": 1795628298508433162,
+    "path": "src/provider_credentials.rs",
+    "sha256": "88e06f4687d13c8815cd6e31027404e27f384131d071cc521dfbaf70a67794da"
+  },
+  {
+    "bytes": 68694,
+    "mode": 420,
+    "mtime_ns": 1795628001338607098,
+    "path": "src/qos.rs",
+    "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+  },
+  {
+    "bytes": 53299,
+    "mode": 420,
+    "mtime_ns": 1795628001338953652,
+    "path": "src/qualification.rs",
+    "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+  },
+  {
+    "bytes": 40031,
+    "mode": 420,
+    "mtime_ns": 1795628001339141692,
+    "path": "src/routing.rs",
+    "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+  },
+  {
+    "bytes": 106695,
+    "mode": 420,
+    "mtime_ns": 1795628001339458559,
+    "path": "src/runtime.rs",
+    "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904"
+  },
+  {
+    "bytes": 21146,
+    "mode": 420,
+    "mtime_ns": 1795628001339740785,
+    "path": "src/sensor.rs",
+    "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+  },
+  {
+    "bytes": 55257,
+    "mode": 420,
+    "mtime_ns": 1795628001339954884,
+    "path": "src/server.rs",
+    "sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d"
+  },
+  {
+    "bytes": 12275,
+    "mode": 420,
+    "mtime_ns": 1795628001340333575,
+    "path": "src/services/native.rs",
+    "sha256": "e3bb4d24f66aff177bfa201ea10ba3a22062576bbf5dd04ccf2c600af0f2e09b"
+  },
+  {
+    "bytes": 11167,
+    "mode": 420,
+    "mtime_ns": 1795628001340481656,
+    "path": "src/services/recovery.rs",
+    "sha256": "45e76e01dc6fd3fb4ebdd2508d50da57a7028822789590583ba68dacaaabbfe5"
+  },
+  {
+    "bytes": 35697,
+    "mode": 420,
+    "mtime_ns": 1795628001340145550,
+    "path": "src/services.rs",
+    "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5"
+  },
+  {
+    "bytes": 31755,
+    "mode": 420,
+    "mtime_ns": 1795628001340637991,
+    "path": "src/ssh.rs",
+    "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7"
+  },
+  {
+    "bytes": 10682,
+    "mode": 420,
+    "mtime_ns": 1795628001340725734,
+    "path": "src/ssh_scope.rs",
+    "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5"
+  },
+  {
+    "bytes": 6420,
+    "mode": 420,
+    "mtime_ns": 1795628001340791939,
+    "path": "src/storage.rs",
+    "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+  },
+  {
+    "bytes": 30206,
+    "mode": 420,
+    "mtime_ns": 1795628001340945093,
+    "path": "src/telemetry.rs",
+    "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+  },
+  {
+    "bytes": 68327,
+    "mode": 420,
+    "mtime_ns": 1795628001341185339,
+    "path": "src/updates.rs",
+    "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+  },
+  {
+    "bytes": 146539,
+    "mode": 420,
+    "mtime_ns": 1795628001341512176,
+    "path": "src/utm.rs",
+    "sha256": "09b6e82352fb3d9e09e7f9238bcd536736a04a7b79fd7670e3f3005afa914908"
+  },
+  {
+    "bytes": 28863,
+    "mode": 420,
+    "mtime_ns": 1795628001343402244,
+    "path": "src/utm_reload.rs",
+    "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+  },
+  {
+    "bytes": 15130,
+    "mode": 420,
+    "mtime_ns": 1795628001343543349,
+    "path": "src/worker.rs",
+    "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641"
+  },
+  {
+    "bytes": 23948,
+    "mode": 420,
+    "mtime_ns": 1795628001343731308,
+    "path": "tests/advanced.rs",
+    "sha256": "c213f4192da89d9d57f67e2a717d4b535f19820f64474a69fcae7f616ac82701"
+  },
+  {
+    "bytes": 5483,
+    "mode": 420,
+    "mtime_ns": 1795628001343823516,
+    "path": "tests/advanced_ha_wg.rs",
+    "sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8"
+  },
+  {
+    "bytes": 20557,
+    "mode": 420,
+    "mtime_ns": 1795628001343932822,
+    "path": "tests/ai_providers.rs",
+    "sha256": "1a7c30dad85bb42be018f53dde2e7959480232b16d72c5a4416b99dc8f3270da"
+  },
+  {
+    "bytes": 34821,
+    "mode": 420,
+    "mtime_ns": 1795628001345207999,
+    "path": "tests/ai_runtime.rs",
+    "sha256": "13c7df3bf8f905a2f1ebde9797344ded216884815e1b91b6a499619daaab9917"
+  },
+  {
+    "bytes": 1164,
+    "mode": 420,
+    "mtime_ns": 1795628001345312565,
+    "path": "tests/ai_test_ca.pem",
+    "sha256": "af88d39d47b2b5e296f63141e4bc786db66159047d791499b4aad8876ee5dc30"
+  },
+  {
+    "bytes": 1704,
+    "mode": 420,
+    "mtime_ns": 1795628001345470048,
+    "path": "tests/ai_test_server.key",
+    "sha256": "6620cac4e8fbd30fca2ec0f0c01de8da7fa4611cef25d267af91a5dd2b6f7025"
+  },
+  {
+    "bytes": 1208,
+    "mode": 420,
+    "mtime_ns": 1795628001345517605,
+    "path": "tests/ai_test_server.pem",
+    "sha256": "784ae6e3309b87fc4b6add8303a9d37291296f39f375724c2394a1d044e83bda"
+  },
+  {
+    "bytes": 13631,
+    "mode": 420,
+    "mtime_ns": 1795628001345602194,
+    "path": "tests/ai_tls.rs",
+    "sha256": "deaf1ebd41b3bd2625d19eac63a561b2ee65e2d6b62d2fc5259589112a0b7c36"
+  },
+  {
+    "bytes": 13102,
+    "mode": 420,
+    "mtime_ns": 1795628001345674242,
+    "path": "tests/api_security.rs",
+    "sha256": "6b7e82b7e9d8e9a7d53afb1309f50712f869cc93f0ddb513240fa2ba9dd1b47b"
+  },
+  {
+    "bytes": 55071,
+    "mode": 420,
+    "mtime_ns": 1795631847857100504,
+    "path": "tests/browser-smoke-dom.cjs",
+    "sha256": "fc4ff3906d625c226ba9b795601786d162bccfa2123a74281281f1bc7147321f"
+  },
+  {
+    "bytes": 8468,
+    "mode": 420,
+    "mtime_ns": 1795628001346022999,
+    "path": "tests/browser-smoke.cjs",
+    "sha256": "f159342b908aae8ca33f348a95836431b6cd4ed1e27ce351037b831d180d5c3c"
+  },
+  {
+    "bytes": 16605,
+    "mode": 420,
+    "mtime_ns": 1795628001346157144,
+    "path": "tests/console-m04-dom.cjs",
+    "sha256": "97d4c01f04970b08fcc1de55e1935046e7146d4f01694b52dedddc17adbd1ca0"
+  },
+  {
+    "bytes": 14933,
+    "mode": 420,
+    "mtime_ns": 1795628001346372362,
+    "path": "tests/console-m04.cjs",
+    "sha256": "f15202055a1b7ac78779997086dd48567eb0818e44aa487ee10589453c891543"
+  },
+  {
+    "bytes": 13501,
+    "mode": 420,
+    "mtime_ns": 1795628001346470850,
+    "path": "tests/control_boundary.rs",
+    "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274"
+  },
+  {
+    "bytes": 24268,
+    "mode": 420,
+    "mtime_ns": 1795628001346600824,
+    "path": "tests/core-m05-dom.cjs",
+    "sha256": "ce4e13215b697c7fb3ea7d43be4952d02e789b83a23d2c2a30149bfdf51820e5"
+  },
+  {
+    "bytes": 2018,
+    "mode": 420,
+    "mtime_ns": 1795628001346708989,
+    "path": "tests/detection-replay-fixtures/README.md",
+    "sha256": "53395f26430d19c9386055e3fee34a9023e0a6b12ccb8b7ac9478f9465bb34ed"
+  },
+  {
+    "bytes": 116,
+    "mode": 420,
+    "mtime_ns": 1795628001346747754,
+    "path": "tests/detection-replay-fixtures/dns_benign.pcap",
+    "sha256": "c775a460fd661da72aee97bf1ac6bf7e01cbeff9fc78922148c0489045425cb8"
+  },
+  {
+    "bytes": 120,
+    "mode": 420,
+    "mtime_ns": 1795628001346778746,
+    "path": "tests/detection-replay-fixtures/dns_casefold.pcap",
+    "sha256": "fa0d6f4f63cffc24a7e92e9805e0f0825b11f6ade7ab5e935389893190e689f2"
+  },
+  {
+    "bytes": 120,
+    "mode": 420,
+    "mtime_ns": 1795628001346805452,
+    "path": "tests/detection-replay-fixtures/dns_marker.pcap",
+    "sha256": "269baf7ee6634e27c9c51405587991a3ad8ee11b07b41fd9865a88a71f904a0b"
+  },
+  {
+    "bytes": 848,
+    "mode": 420,
+    "mtime_ns": 1795628001346835889,
+    "path": "tests/detection-replay-fixtures/http_benign.pcap",
+    "sha256": "cb9de774dc5210af4ccdc6ed546fbfcccf1010861226cf6931537531c2761baa"
+  },
+  {
+    "bytes": 881,
+    "mode": 420,
+    "mtime_ns": 1795628001346869076,
+    "path": "tests/detection-replay-fixtures/http_header_casefold.pcap",
+    "sha256": "669bb4f64619d7760687570f79e037b17f40a81a2785a3e41027a66818a27717"
+  },
+  {
+    "bytes": 881,
+    "mode": 420,
+    "mtime_ns": 1795628001346897233,
+    "path": "tests/detection-replay-fixtures/http_header_marker.pcap",
+    "sha256": "f3d8983790e201beebe1c7703eceefff25a2b4af1fc26c5b57533b17636e5098"
+  },
+  {
+    "bytes": 876,
+    "mode": 420,
+    "mtime_ns": 1795628001346923729,
+    "path": "tests/detection-replay-fixtures/http_header_near_miss.pcap",
+    "sha256": "79c687e9a54bbca54ff06a9fed89afba11526b65f5f6ee1e702e720b1bc8f50d"
+  },
+  {
+    "bytes": 878,
+    "mode": 420,
+    "mtime_ns": 1795628001346952022,
+    "path": "tests/detection-replay-fixtures/http_query_near_miss.pcap",
+    "sha256": "7b7ce368d33bca276b1ac726a1f6698b7cfbb15e4e8ec0fe391271e564f65c58"
+  },
+  {
+    "bytes": 900,
+    "mode": 420,
+    "mtime_ns": 1795628001346980444,
+    "path": "tests/detection-replay-fixtures/http_two_markers.pcap",
+    "sha256": "b7680c97bde7878eba4ca11f1ef78e4c9d2bc94debcb504edc444fe88b6b3801"
+  },
+  {
+    "bytes": 867,
+    "mode": 420,
+    "mtime_ns": 1795628001347009485,
+    "path": "tests/detection-replay-fixtures/http_uri_marker.pcap",
+    "sha256": "2c900dbbe80b84c01073f4964f8438706ca411736f9770c27feb677657ddaa3c"
+  },
+  {
+    "bytes": 867,
+    "mode": 420,
+    "mtime_ns": 1795628001347035577,
+    "path": "tests/detection-replay-fixtures/http_uri_near_miss.pcap",
+    "sha256": "64487a52bf8eac55e3dc1a29f897ab1c34a2f034af1383d2653cb1b0f747a4b8"
+  },
+  {
+    "bytes": 869,
+    "mode": 420,
+    "mtime_ns": 1795628001347061865,
+    "path": "tests/detection-replay-fixtures/http_uri_normalized.pcap",
+    "sha256": "845f49c2b772de3acbe2a3e5d278e8d0a32d344a5b09261328c2cf63429812af"
+  },
+  {
+    "bytes": 937,
+    "mode": 420,
+    "mtime_ns": 1795628001347086887,
+    "path": "tests/detection-replay-fixtures/http_uri_out_of_order.pcap",
+    "sha256": "dcb4c189077e809add0b204a09b1f7aa7a2eb3aeb71684928c74f35f4461fa2f"
+  },
+  {
+    "bytes": 937,
+    "mode": 420,
+    "mtime_ns": 1795628001347112854,
+    "path": "tests/detection-replay-fixtures/http_uri_segmented.pcap",
+    "sha256": "2de9baaf641dbdc9f7da82e73c7324d26e94cc4596e18f8b90d5108ba3cae211"
+  },
+  {
+    "bytes": 4166,
+    "mode": 420,
+    "mtime_ns": 1795628001347156486,
+    "path": "tests/detection-replay-fixtures/manifest.json",
+    "sha256": "0c7a854b1966c9f087379932751a385b582d2fe552f60761298b62d881d7d1f2"
+  },
+  {
+    "bytes": 904,
+    "mode": 420,
+    "mtime_ns": 1795628001347345807,
+    "path": "tests/detection-replay-fixtures/replay.yaml",
+    "sha256": "e13b308b60e944ce8cec2fd2c13291fbfb1dd06a503a1a4c752e07c4504c9dfa"
+  },
+  {
+    "bytes": 500,
+    "mode": 420,
+    "mtime_ns": 1795628001347394971,
+    "path": "tests/detection-replay-fixtures/synthetic.rules",
+    "sha256": "673a519263f294fe8f608a8367daa46ac6b3d9a68e79c843f9d2dfa2c70f5b6e"
+  },
+  {
+    "bytes": 14506,
+    "mode": 420,
+    "mtime_ns": 1795628001347473331,
+    "path": "tests/detection_rules.rs",
+    "sha256": "21f5f39aa87d255f1c7398d62c0d4d767e59fefbcef3a70693d2674c0dc16beb"
+  },
+  {
+    "bytes": 32477,
+    "mode": 420,
+    "mtime_ns": 1795628001347606935,
+    "path": "tests/geo_qos.rs",
+    "sha256": "2cc0546168c74b70630c17d5075b2e07bd69be967fa815fc15397ee2c942589f"
+  },
+  {
+    "bytes": 18853,
+    "mode": 420,
+    "mtime_ns": 1795628001347697225,
+    "path": "tests/granular_firewall.rs",
+    "sha256": "4962c1bbb36018954988a64f154ba8d5e6b6a1dc41f7a5ae75e137b391040dce"
+  },
+  {
+    "bytes": 21619,
+    "mode": 420,
+    "mtime_ns": 1795628001347891171,
+    "path": "tests/http-origin-regression.cjs",
+    "sha256": "484f442a6b03c820a1d939d54d4ac504a9b70dcfefebbf22b681bd69219beb58"
+  },
+  {
+    "bytes": 10038,
+    "mode": 420,
+    "mtime_ns": 1795628001347976785,
+    "path": "tests/milestone_recovery.rs",
+    "sha256": "d3d8dce0e6b9f9db08297823a9ddd95d91b4399aa36831649404b1cd14d50ab6"
+  },
+  {
+    "bytes": 3826,
+    "mode": 420,
+    "mtime_ns": 1795628001348030907,
+    "path": "tests/native-advanced-alias.sh",
+    "sha256": "26f8d68ff2523619b3f9a8d5f380dcd6135c3809e6161a60bf926da0fb84f248"
+  },
+  {
+    "bytes": 8893,
+    "mode": 420,
+    "mtime_ns": 1795628001348098976,
+    "path": "tests/native-geo-full-database.sh",
+    "sha256": "812b224ec9adcfae88f1401710355bf27d83c261a3809ef109a40ba83155fae8"
+  },
+  {
+    "bytes": 2321,
+    "mode": 420,
+    "mtime_ns": 1795628001348196982,
+    "path": "tests/native-metadata/squid-6.13-san1-version.txt",
+    "sha256": "240d8e24a933a4fc472de2228498aa285b46de3503e7d5bf702e5be9a9e6d8f3"
+  },
+  {
+    "bytes": 122450,
+    "mode": 420,
+    "mtime_ns": 1795628001348502110,
+    "path": "tests/native_advanced_services.rs",
+    "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37"
+  },
+  {
+    "bytes": 49852,
+    "mode": 420,
+    "mtime_ns": 1795628001349027802,
+    "path": "tests/native_coexistence.rs",
+    "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c"
+  },
+  {
+    "bytes": 19787,
+    "mode": 420,
+    "mtime_ns": 1795628001349182781,
+    "path": "tests/native_dnssec.rs",
+    "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f"
+  },
+  {
+    "bytes": 27478,
+    "mode": 420,
+    "mtime_ns": 1795628001349330366,
+    "path": "tests/native_geo_management.rs",
+    "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359"
+  },
+  {
+    "bytes": 41955,
+    "mode": 420,
+    "mtime_ns": 1795628001349512676,
+    "path": "tests/native_geo_qos_advanced.rs",
+    "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd"
+  },
+  {
+    "bytes": 33114,
+    "mode": 420,
+    "mtime_ns": 1795628001349670631,
+    "path": "tests/native_ssh.rs",
+    "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00"
+  },
+  {
+    "bytes": 121754,
+    "mode": 420,
+    "mtime_ns": 1795628001349931584,
+    "path": "tests/native_utm.rs",
+    "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44"
+  },
+  {
+    "bytes": 20470,
+    "mode": 420,
+    "mtime_ns": 1795628001350370838,
+    "path": "tests/network/link_recovery.rs",
+    "sha256": "bbdf7f23a95b745f0c29934944286eb9efbf1ec54002382386539ae54a0bdb6f"
+  },
+  {
+    "bytes": 22989,
+    "mode": 420,
+    "mtime_ns": 1795628001350496778,
+    "path": "tests/network_configuration.rs",
+    "sha256": "865d8dd5f3f08e453bb0ad44522c09a5cc869c2d4d49e069bdbd613a0b451865"
+  },
+  {
+    "bytes": 14738,
+    "mode": 420,
+    "mtime_ns": 1795628001350592260,
+    "path": "tests/network_routing_vlan.rs",
+    "sha256": "5d76fd16e0ea01a801a426d61db3c896e7bdda6f8000d41c2aa74e6f49a7e207"
+  },
+  {
+    "bytes": 22986,
+    "mode": 420,
+    "mtime_ns": 1795628001350717189,
+    "path": "tests/network_topology.rs",
+    "sha256": "fa937ca64164ae06b2a97c17bb755c5ae0ae41b8268e31418312366fc9f471aa"
+  },
+  {
+    "bytes": 18224,
+    "mode": 420,
+    "mtime_ns": 1795628001350820967,
+    "path": "tests/operational_api.rs",
+    "sha256": "72d04f47142160d6204a230cbcb138bb87a82d459f0c8273c7d99f27b41f89bd"
+  },
+  {
+    "bytes": 10799,
+    "mode": 420,
+    "mtime_ns": 1795628001351153384,
+    "path": "tests/origin_routing.rs",
+    "sha256": "a1a35a1a7204f8a16bc46e568adc44c47b2f82f8eedb8f7d1bb42b40484e2f3a"
+  },
+  {
+    "bytes": 2,
+    "mode": 420,
+    "mtime_ns": 1795628001351235190,
+    "path": "tests/policy-fixtures/01-default.actions.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "bytes": 2263,
+    "mode": 420,
+    "mtime_ns": 1795628001351309538,
+    "path": "tests/policy-fixtures/01-default.json",
+    "sha256": "7255beef97fb2d03c4526bed5f0694e1b61884527451c0035f8a95f82e3f69aa"
+  },
+  {
+    "bytes": 2686,
+    "mode": 420,
+    "mtime_ns": 1795628001351354583,
+    "path": "tests/policy-fixtures/01-default.nft",
+    "sha256": "822966166cd3235c6048d41fbf58efc0de831a136d52c0bbde89fd746eb8ba06"
+  },
+  {
+    "bytes": 1604,
+    "mode": 420,
+    "mtime_ns": 1795628001351391687,
+    "path": "tests/policy-fixtures/02-containment-dualstack.actions.json",
+    "sha256": "5c75f41dd9b20c2638a3da5aceac5cf750c58fc2dc562cdeb0f86bcaf4ccbf7a"
+  },
+  {
+    "bytes": 2288,
+    "mode": 420,
+    "mtime_ns": 1795628001351433819,
+    "path": "tests/policy-fixtures/02-containment-dualstack.json",
+    "sha256": "ab3a924db422c0856b0fab210ba6bdf6d634f3f0e5ae857b1ec3c63f2e8027fb"
+  },
+  {
+    "bytes": 4000,
+    "mode": 420,
+    "mtime_ns": 1795628001351515415,
+    "path": "tests/policy-fixtures/02-containment-dualstack.nft",
+    "sha256": "f147978b6b075643ae781fb85ed8561eb5297643f622d26bcaf390bfff419bff"
+  },
+  {
+    "bytes": 2,
+    "mode": 420,
+    "mtime_ns": 1795628001351550457,
+    "path": "tests/policy-fixtures/03-features-ips-closed.actions.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "bytes": 5555,
+    "mode": 420,
+    "mtime_ns": 1795628001351599729,
+    "path": "tests/policy-fixtures/03-features-ips-closed.json",
+    "sha256": "3df0d219d57fe64e12cdb229ffae139d069431ca93274f4fc9d41a5049f32dad"
+  },
+  {
+    "bytes": 4805,
+    "mode": 420,
+    "mtime_ns": 1795628001351648137,
+    "path": "tests/policy-fixtures/03-features-ips-closed.nft",
+    "sha256": "2bfa3a69c701a9d399e2fbbd0bca5a8f7362ed8b4477e0436067c6e4a480e02a"
+  },
+  {
+    "bytes": 2,
+    "mode": 420,
+    "mtime_ns": 1795628001351680636,
+    "path": "tests/policy-fixtures/04-features-ips-bypass.actions.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "bytes": 5554,
+    "mode": 420,
+    "mtime_ns": 1795628001351726566,
+    "path": "tests/policy-fixtures/04-features-ips-bypass.json",
+    "sha256": "aa89e555466926e265a400445c6e9c70f5a9546e884c3df8efe9263eac49f76a"
+  },
+  {
+    "bytes": 4819,
+    "mode": 420,
+    "mtime_ns": 1795628001351772269,
+    "path": "tests/policy-fixtures/04-features-ips-bypass.nft",
+    "sha256": "24c3603e7779ff9ac8fe368469d8a46e8341f2ae12751789bec6245d1019b3e4"
+  },
+  {
+    "bytes": 2,
+    "mode": 420,
+    "mtime_ns": 1795628001351800635,
+    "path": "tests/policy-fixtures/05-notrack.actions.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "bytes": 4597,
+    "mode": 420,
+    "mtime_ns": 1795628001351842997,
+    "path": "tests/policy-fixtures/05-notrack.json",
+    "sha256": "eea78a9c0652f5d438c78426f2fdce5f657abe83709f15972fc14c9ae2e5807a"
+  },
+  {
+    "bytes": 4435,
+    "mode": 420,
+    "mtime_ns": 1795628001351886731,
+    "path": "tests/policy-fixtures/05-notrack.nft",
+    "sha256": "6fb6b8f6ddd97176fa6de5621e58b7cddcbbfe4f28539b7d6ed0064628004aae"
+  },
+  {
+    "bytes": 2,
+    "mode": 420,
+    "mtime_ns": 1795628001351913812,
+    "path": "tests/policy-fixtures/06-helpers.actions.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "bytes": 3533,
+    "mode": 420,
+    "mtime_ns": 1795628001351951419,
+    "path": "tests/policy-fixtures/06-helpers.json",
+    "sha256": "f6b5ed64d1d7c042d58779f8ff71af48c269c7c7777cfa22081ddf7e52c4445f"
+  },
+  {
+    "bytes": 5315,
+    "mode": 420,
+    "mtime_ns": 1795628001351993187,
+    "path": "tests/policy-fixtures/06-helpers.nft",
+    "sha256": "48f76bb8fa342e33bf725afc16e195a9be3b61a064d6435a59645c9367f13294"
+  },
+  {
+    "bytes": 3,
+    "mode": 420,
+    "mtime_ns": 1795628001352024399,
+    "path": "tests/policy-fixtures/07-services-protocols.actions.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  {
+    "bytes": 577,
+    "mode": 420,
+    "mtime_ns": 1795628001352076167,
+    "path": "tests/policy-fixtures/07-services-protocols.dnsmasq.conf",
+    "sha256": "e4721662b8573be400c75ec73a1349399571c24890e82758e9f43c75724fb3c4"
+  },
+  {
+    "bytes": 7558,
+    "mode": 420,
+    "mtime_ns": 1795628001352127661,
+    "path": "tests/policy-fixtures/07-services-protocols.json",
+    "sha256": "2f1074ecc8639d5e9f0cbb766fd9ea068d96f76b5aa948d362565078a9beb21e"
+  },
+  {
+    "bytes": 5068,
+    "mode": 420,
+    "mtime_ns": 1795628001352173803,
+    "path": "tests/policy-fixtures/07-services-protocols.nft",
+    "sha256": "a4f9a0f6fd680ee745264c5d8c009a5b0a6af6957c709a206574df97e049efaa"
+  },
+  {
+    "bytes": 2617,
+    "mode": 420,
+    "mtime_ns": 1795628001352220953,
+    "path": "tests/policy-fixtures/README.md",
+    "sha256": "7b544aacbe7af791e401ae781583481da232dbb363dc27c3717ac3d0c074b498"
+  },
+  {
+    "bytes": 431,
+    "mode": 420,
+    "mtime_ns": 1795628001352281738,
+    "path": "tests/policy-fixtures/default-dnsmasq.conf",
+    "sha256": "247076f14fb2539d27ceafddf06eb6dfb17b4ae56e7faf51a1690239b37d9bc5"
+  },
+  {
+    "bytes": 3698,
+    "mode": 420,
+    "mtime_ns": 1795628001352342391,
+    "path": "tests/policy-fixtures/dns-advanced.json",
+    "sha256": "c9767cc2945033ff0cb9573d1553c50a1cda2390001d14e03045af8f6fdef80b"
+  },
+  {
+    "bytes": 3681,
+    "mode": 420,
+    "mtime_ns": 1795628001352386524,
+    "path": "tests/policy-fixtures/dns-client-only.json",
+    "sha256": "d19b70a0b7930eb3ee238e4b0369a548fd788f6569bc0d2470ff3468db7c551f"
+  },
+  {
+    "bytes": 3682,
+    "mode": 420,
+    "mtime_ns": 1795628001352424120,
+    "path": "tests/policy-fixtures/dns-disabled.json",
+    "sha256": "7bed3fa2d656e46f1190d46ae0675ee7685d95827556322f05b5ce916bfb8c2e"
+  },
+  {
+    "bytes": 3699,
+    "mode": 420,
+    "mtime_ns": 1795628001352464816,
+    "path": "tests/policy-fixtures/dns-lan-only.json",
+    "sha256": "1edf35e66af33d058a551fdd60b17854ea40d683b772f6595c7cb6ed4103842e"
+  },
+  {
+    "bytes": 9092,
+    "mode": 420,
+    "mtime_ns": 1795628001352526025,
+    "path": "tests/policy_compiler.rs",
+    "sha256": "66e9e32986a65de114285e7a03a0edc78150a348780f2849fdf9bedc1b04c474"
+  },
+  {
+    "bytes": 12164,
+    "mode": 420,
+    "mtime_ns": 1795628001352607023,
+    "path": "tests/policy_security.rs",
+    "sha256": "ebe67d5f4259d573b6437596ad0d104231ac7a3f3cb5072eee8c0c885b1e293b"
+  },
+  {
+    "bytes": 25012,
+    "mode": 420,
+    "mtime_ns": 1795628298524432354,
+    "path": "tests/provider_credentials.rs",
+    "sha256": "572ed885df44fe30926016d60eb671ec97a71d37f6a9f1ee8c32072647b8b4f6"
+  },
+  {
+    "bytes": 777,
+    "mode": 420,
+    "mtime_ns": 1795628001352792098,
+    "path": "tests/qualification-fixtures/README.md",
+    "sha256": "1b0e6d803547e71dc47183e416e4214cc641bf31137a2a97f4ae7e596f298d8f"
+  },
+  {
+    "bytes": 469,
+    "mode": 420,
+    "mtime_ns": 1795628001352831217,
+    "path": "tests/qualification-fixtures/malformed-outputs.json",
+    "sha256": "20c61970b8b28cb8404d14b2042d1fc87d82b517981b066958b7a910b78ae0af"
+  },
+  {
+    "bytes": 26046,
+    "mode": 420,
+    "mtime_ns": 1795628001352933478,
+    "path": "tests/qualification.rs",
+    "sha256": "7a585ccd4567f3d5e6dc2f229dd69e33a0ca2a651825e2dd8b2ef727442f3d74"
+  },
+  {
+    "bytes": 13675,
+    "mode": 420,
+    "mtime_ns": 1795628001353017832,
+    "path": "tests/qualification_api.rs",
+    "sha256": "9af92c6b5b789cae45967be8fb8de597c1c4f0f0f3974bd15820ddd77dfb7748"
+  },
+  {
+    "bytes": 4594,
+    "mode": 420,
+    "mtime_ns": 1795628001353073430,
+    "path": "tests/render-preview.cjs",
+    "sha256": "b905fb6455b911a013488913da3ea41950da1fd95564ed2b95b52503b360ca02"
+  },
+  {
+    "bytes": 18913,
+    "mode": 420,
+    "mtime_ns": 1795628001353160792,
+    "path": "tests/runtime_defense.rs",
+    "sha256": "3186c4aa805bec2d217fed6cc54209e2d5ec40a891a847100cb1e4f4410bf9eb"
+  },
+  {
+    "bytes": 8839,
+    "mode": 420,
+    "mtime_ns": 1795628001353219672,
+    "path": "tests/runtime_security.rs",
+    "sha256": "fc2d4c418bfccd43a3e6a087a7b3f01ddffda8d47701e81b7648818345cdd596"
+  },
+  {
+    "bytes": 30921,
+    "mode": 420,
+    "mtime_ns": 1795628348913880992,
+    "path": "tests/security-m06-dom.cjs",
+    "sha256": "f10f4cef04b783b133b6352992f70a9022f6c2e9b7c5d9f1dc23f174b7d63512"
+  },
+  {
+    "bytes": 18327,
+    "mode": 420,
+    "mtime_ns": 1795628001353463625,
+    "path": "tests/services_independent.rs",
+    "sha256": "09c39ea85728b302f3fb4eb3873286dfe3b5be670468fddbc090fd05e66cbf89"
+  },
+  {
+    "bytes": 9440,
+    "mode": 420,
+    "mtime_ns": 1795628001353530000,
+    "path": "tests/services_optional_defaults.rs",
+    "sha256": "3b4a40104632664642d6be8ebc621c2aeac97b0053f8b1688a7b86ecada90e11"
+  },
+  {
+    "bytes": 43487,
+    "mode": 420,
+    "mtime_ns": 1795628001353771259,
+    "path": "tests/services_policy.rs",
+    "sha256": "5eaf3646bdeca499219afb255d35f889431d8fb5d0e36230c4e71bfa72639f98"
+  },
+  {
+    "bytes": 13387,
+    "mode": 420,
+    "mtime_ns": 1795628001353875610,
+    "path": "tests/ssh.rs",
+    "sha256": "00819b6274b4c96843c321e86e672ae0e003d5c625101d6ce2d55c60f4b841b3"
+  },
+  {
+    "bytes": 16282,
+    "mode": 420,
+    "mtime_ns": 1795628001353954567,
+    "path": "tests/telemetry_health.rs",
+    "sha256": "c46b8497fd17760380179765e4ca07b99b11e5fb833829f37c6044b1325ba546"
+  },
+  {
+    "bytes": 23996,
+    "mode": 420,
+    "mtime_ns": 1795628001354095977,
+    "path": "tests/utm.rs",
+    "sha256": "603331e099bedd94e5e52c3e6c1c9ae00c9227ef0a56e32920b0bcda7e088f88"
+  },
+  {
+    "bytes": 28274,
+    "mode": 420,
+    "mtime_ns": 1795628001354456962,
+    "path": "tests/utm_policy_integration.rs",
+    "sha256": "badeb699d3f05bc1023383b80dce90f141d5ebebc2f101dc8d08e7fb2ea63348"
+  },
+  {
+    "bytes": 18717,
+    "mode": 420,
+    "mtime_ns": 1795628001395637633,
+    "path": "web/app.css",
+    "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4"
+  },
+  {
+    "bytes": 169640,
+    "mode": 420,
+    "mtime_ns": 1795628001396031409,
+    "path": "web/app.js",
+    "sha256": "7b4d391d4e10dc1034111e72e89e4cf38b3aa66b7428b3e871ae1fd096d6f999"
+  },
+  {
+    "bytes": 8431,
+    "mode": 420,
+    "mtime_ns": 1795628001396814625,
+    "path": "web/index.html",
+    "sha256": "86e9d93af430fcc6109ac9ec56c32dac1cda94350f4b75cdbc1574b049cc541f"
+  },
+  {
+    "bytes": 63589,
+    "mode": 420,
+    "mtime_ns": 1795628348625895549,
+    "path": "web/security-ui.js",
+    "sha256": "a7279245586e7fbd2d6043b4767594b5a41a81f1f47f3bf8ec6ffb4a0dab20f2"
+  }
+]

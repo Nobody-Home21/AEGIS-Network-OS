@@ -1,0 +1,285 @@
+{
+  "result": "INDEPENDENT_STATIC_READER_CHECKS_PASS",
+  "system_legacy_inventory_byte_identical": true,
+  "system_legacy_inventory_sha256": "fff40bc3ab647056d66644d2981496cb26ee5126066b3fd93481dde2a9a6014e",
+  "legacy_selected_file_hash_checks": [
+    {
+      "path": "/nova/bin/route",
+      "sha256": "0cd581b7e642effb3b1fe1ec68c15a419968729e96a34464ed8df98f49d24446",
+      "matches": true
+    },
+    {
+      "path": "/nova/bin/net",
+      "sha256": "5aa1460bcb605ca924bdd8275c20f3699f87d1919fdd052f5e1be0265e6582c3",
+      "matches": true
+    },
+    {
+      "path": "/nova/bin/resolver",
+      "sha256": "f8e90b7b8b85f2d58f7b32701a54115d3e21ea0fd21c726434659a2e03718ade",
+      "matches": true
+    },
+    {
+      "path": "/nova/bin/bridge2",
+      "sha256": "7575512b1b5629c4d7f90017e20aad233442e82c29e0372d7d26f16fa7896919",
+      "matches": true
+    },
+    {
+      "path": "/nova/bin/ntp",
+      "sha256": "44c1f5478c4955f87a98c88d83fab48585fb6f1507d3363bb9e0452613f9fc92",
+      "matches": true
+    },
+    {
+      "path": "/nova/bin/vrrp",
+      "sha256": "b59bd7a7450b8bce7d2d5fcbf81cc16c47fc7be5c286947eb1deb16c2f6365e6",
+      "matches": true
+    },
+    {
+      "path": "/nova/bin/snmp",
+      "sha256": "74a168329f2f820d7f26a974f22928b3b31a8b1b932769700e74c84a17b7f858",
+      "matches": true
+    },
+    {
+      "path": "/bndl/dhcp/nova/bin/dhcp",
+      "sha256": "31fada8e9d08b574c3a04e6ed71d3668ce0991973666c2522c5c2417a6e04043",
+      "matches": true
+    },
+    {
+      "path": "/bndl/ipv6/nova/bin/radvd",
+      "sha256": "5c36e5153fbb570e29b93416667d8bcecd1e9b7db41f24b3571a70fae4eb5181",
+      "matches": true
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/net/8021q/8021q.ko",
+      "sha256": "c169f12e386239663a77991227e8d7c11e5f346073dfa1b2b3321246c7d99c4c",
+      "matches": true
+    },
+    {
+      "path": "/lib/modules/5.6.3-64/kernel/drivers/net/wireguard/wireguard.ko",
+      "sha256": "1d5f2ac05bcf890b882f2afd994920152309236574535dc6803f7900b2527c9a",
+      "matches": true
+    }
+  ],
+  "native_unsquashfs_samples": [
+    {
+      "package": "calea",
+      "path": "/nova/lib/console/1216348160.mem",
+      "bytes": 12362,
+      "sha256": "5212f565b0315d2b56b2419e4a28fef4977390834cd77b0f575805629f38b5c8",
+      "matches": true
+    },
+    {
+      "package": "calea",
+      "path": "/nova/bin/calea",
+      "bytes": 38656,
+      "sha256": "b592aa3ce0e1d618c7133b9285fa49c7ee1c175a59f9660c5b70a846a52695d6",
+      "matches": true
+    },
+    {
+      "package": "container",
+      "path": "/home/web/webfig/container.info",
+      "bytes": 110,
+      "sha256": "4ac9891841d0010e38958d506476c1fd0b8f5c00c2a43616d606e9f16ca0f7b3",
+      "matches": true
+    },
+    {
+      "package": "container",
+      "path": "/nova/bin/container",
+      "bytes": 457964,
+      "sha256": "2d15dfc0662ecaee26118cb2b6691346ad9ba454fd47412b6e819d47ee888eae",
+      "matches": true
+    },
+    {
+      "package": "dude",
+      "path": "/home/web/webfig/dude.info",
+      "bytes": 99,
+      "sha256": "17e66135d0ff83c5303215052ea69a5114384e645d39d927b4242e8ea2b5bed6",
+      "matches": true
+    },
+    {
+      "package": "dude",
+      "path": "/nova/bin/dudes",
+      "bytes": 1460456,
+      "sha256": "0f4b4ac6fbdae4ace4b2441dd5e693b161ff3d62da03c3e6e1c27d69d2a9c2cb",
+      "matches": true
+    },
+    {
+      "package": "gps",
+      "path": "/home/web/webfig/gps.info",
+      "bytes": 97,
+      "sha256": "62bfbc760c947891e78e0dd32c1e96410897493b2a1f281000ccc6884ccfca47",
+      "matches": true
+    },
+    {
+      "package": "gps",
+      "path": "/nova/bin/gps",
+      "bytes": 34392,
+      "sha256": "8c79171eb387f4e89e81ddea7fca993d8d2e4898c783a83591712c2d47bfa13f",
+      "matches": true
+    },
+    {
+      "package": "iot",
+      "path": "/home/web/webfig/iot.info",
+      "bytes": 98,
+      "sha256": "dec2a517abd159e6779798006856922f841d0ae24d9a978e446e280758c9c9cd",
+      "matches": true
+    },
+    {
+      "package": "iot",
+      "path": "/nova/bin/lora",
+      "bytes": 356908,
+      "sha256": "2468f7b9e888f43c9e8c774a37f805a98128565a2c70f239e02f48a31db27a18",
+      "matches": true
+    },
+    {
+      "package": "netinstall",
+      "path": "/home/web/webfig/netinstaller.info",
+      "bytes": 115,
+      "sha256": "3a62bd03eacd26ecf956eeab66c5d80e8535f598584bd93528986e41f2be2ad1",
+      "matches": true
+    },
+    {
+      "package": "netinstall",
+      "path": "/nova/bin/netinstall",
+      "bytes": 120768,
+      "sha256": "c97d36bc167f302159ae4221d81e73d1fb708fb68da2b1ee7f520193747e167f",
+      "matches": true
+    },
+    {
+      "package": "openflow",
+      "path": "/lib/modules/5.6.3-64/modules.dep.openflow",
+      "bytes": 22,
+      "sha256": "cc727753d8822133d15f24577e273c963f50b942a999c063fbb57fb8c806026c",
+      "matches": true
+    },
+    {
+      "package": "openflow",
+      "path": "/nova/bin/ofclient",
+      "bytes": 125108,
+      "sha256": "b7d089a3e04c3a2b6f76bd4a528b17d529df6b6687bdf86627dc4fd5c2931a29",
+      "matches": true
+    },
+    {
+      "package": "option",
+      "path": "/home/web/webfig/option.info",
+      "bytes": 102,
+      "sha256": "090dd07471b4865e0ad3730a0167e993c926ae96298e6f2c36c5d22b68b87c1f",
+      "matches": true
+    },
+    {
+      "package": "option",
+      "path": "/bin/busybox",
+      "bytes": 2411404,
+      "sha256": "0236a28c84a36d2f83dc5806b28d1333d769cc113f13caa7eecaae1d9b294331",
+      "matches": true
+    },
+    {
+      "package": "python3",
+      "path": "/lib/python3.11/site-packages/pkg_resources/tests/data/my-test-package_unpacked-egg/my_test_package-1.0-py3.7.egg/EGG-INFO/dependency_links.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "matches": true
+    },
+    {
+      "package": "python3",
+      "path": "/bin/python3.11",
+      "bytes": 24457000,
+      "sha256": "3728cb98633addb5b8b53df70ff2d0b6c96f449496986815fbe12d34d1107e10",
+      "matches": true
+    },
+    {
+      "package": "rose-storage",
+      "path": "/home/web/webfig/storage-cdcd5c9a3a47.jg.gz",
+      "bytes": 26,
+      "sha256": "cbd2d794a787a5ba8bccf3fab57613b18d3d196333c81a6c83e4367d54f6ad6c",
+      "matches": true
+    },
+    {
+      "package": "rose-storage",
+      "path": "/bin/sedutil-cli",
+      "bytes": 1459856,
+      "sha256": "bdd822583d49e13ec36feb50eaa9cbbc52dca8b61cc9a2a91e0a58086d3b13bb",
+      "matches": true
+    },
+    {
+      "package": "system",
+      "path": "/nova/etc/manual-url",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "matches": true
+    },
+    {
+      "package": "system",
+      "path": "/boot/EFI/BOOT/BOOTX64.EFI",
+      "bytes": 4036832,
+      "sha256": "563d18c88bd9b2f2e9d362144b06970a7d4c1c2b24c79046dfe6d1924b3d87d6",
+      "matches": true
+    },
+    {
+      "package": "tr069-client",
+      "path": "/home/web/webfig/tr069.info",
+      "bytes": 101,
+      "sha256": "e1c20ca21e93c3429b4936d36979195b73870ecaeba78e91936e558222d1a737",
+      "matches": true
+    },
+    {
+      "package": "tr069-client",
+      "path": "/nova/bin/tr069-client",
+      "bytes": 375336,
+      "sha256": "e5964717833cbf7858ed65c58358d6b86baae1e22f719034038465a4f94ddd96",
+      "matches": true
+    },
+    {
+      "package": "ups",
+      "path": "/home/web/webfig/ups.info",
+      "bytes": 97,
+      "sha256": "6a409bc3b2ccaf7f1128e9bd766e9f6de4c678cb9053515fc41ff7ded6435c35",
+      "matches": true
+    },
+    {
+      "package": "ups",
+      "path": "/nova/bin/ups",
+      "bytes": 55000,
+      "sha256": "2cfaa6e679a8dfc5674c3cad122c75d0911662def39537e7c401732e5763f2a1",
+      "matches": true
+    },
+    {
+      "package": "user-manager",
+      "path": "/nova/lib/um5files/PRIVATE/TEMPLATES/vouchers/export.csv",
+      "bytes": 74,
+      "sha256": "64623ce25db7d6ef21baa7c691c2566b12df5e7e50f3436e63a212bac813bdbb",
+      "matches": true
+    },
+    {
+      "package": "user-manager",
+      "path": "/nova/bin/manager",
+      "bytes": 771720,
+      "sha256": "21424e921391a768c612e2929a5f8394987552f7bf3b78100fe1698333b99a51",
+      "matches": true
+    },
+    {
+      "package": "wireless",
+      "path": "/nova/etc/radius/wireless.x3",
+      "bytes": 56,
+      "sha256": "ff340b5b19f4ec30c3897a7b5b33aa4324b4fe9122e0c384a6fe046b6cd19e59",
+      "matches": true
+    },
+    {
+      "package": "wireless",
+      "path": "/nova/bin/wireless",
+      "bytes": 833096,
+      "sha256": "99f10a95d60f4cc9d5890d0a38c9d1cd55c147fa9402837289e6284777675c1d",
+      "matches": true
+    }
+  ],
+  "native_unsquashfs_sample_count": 30,
+  "sampling": "smallest nonempty and largest regular file from each of the 15 packages",
+  "verifier_sha256": "169ff473985de59bcc482d7740d36e62f5a7aab5696be2c3134e2bbed1d7b4b8",
+  "unsquashfs_sha256": "1ecc68e64fbc975c0b1959cbf21cefb4c2376b0bcc5cec695f757b60165aae1e",
+  "limits": {
+    "vendor_code_executed": false,
+    "vendor_filesystem_mounted": false,
+    "decoded_vendor_files_saved": false,
+    "package_bytes_saved_to_disk": false,
+    "runtime_feature_claim": false
+  }
+}

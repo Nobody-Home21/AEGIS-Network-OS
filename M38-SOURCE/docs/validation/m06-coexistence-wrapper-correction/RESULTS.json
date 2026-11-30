@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T12:22:39.749034+00:00",
+  "result": "SCOPED_REVIEW_PASS_NATIVE_RETRY_PENDING",
+  "scope": "External coexistence diagnostic wrapper correction only; original native attempt failed before its Rust executable was invoked",
+  "original_attempt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/adaptive-coexistence-run1.json",
+    "bytes": 2793,
+    "sha256": "cf579d3a102aafdb924fac4762fccbd4ce41de00b1acceadc5580e4fa2da5894"
+  },
+  "original_log": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/adaptive-coexistence-run1.guest.log",
+    "bytes": 58,
+    "sha256": "45bb31259e17208b098ec8bcf3077af17654374d2685aed6b4f4d8c456cf57d5"
+  },
+  "original_case_invoked": false,
+  "source_review": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/SOURCE-REVIEW.json",
+    "bytes": 5667,
+    "sha256": "cd86436293f4e5cf6ab7077aca968beb780f1914b4f1e9dee453e9bee8d1dd62"
+  },
+  "independent_controls": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/INDEPENDENT-REVIEW.json",
+    "bytes": 8656,
+    "sha256": "4bf5fdb673b94b89fe900d925bb5c664c46fc3acc826d52509b3b94620ee1dc1"
+  },
+  "before": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/coexistence-before.sh",
+    "bytes": 4487,
+    "sha256": "90a65cf847dff0ea9effe532a038c1e24d1a2d4705eee6f45015f5686dda16a0"
+  },
+  "after": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/coexistence-after.sh",
+    "bytes": 5008,
+    "sha256": "30d6edd0598b70227bace075139f6837f7e75149682eb940e77608cb393964ea"
+  },
+  "diff": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/wrapper.diff",
+    "bytes": 1558,
+    "sha256": "7d2b5e1e13c2ffeb0ae6ac4bfa02cb03de30f4fe566d7bac436dfe17fc8dfae0"
+  },
+  "change_record": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-coexistence-wrapper-correction/CHANGE.json",
+    "bytes": 340,
+    "sha256": "563b2d79eb4c1dd3939e0ce9954cb135ab0c544b637607df92ad8a301a46b369"
+  },
+  "controller": {
+    "path": "/tmp/aegis-source-candidate9-run3/bin/aegis",
+    "bytes": 9053272,
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "production_input_count_unchanged": 46,
+  "release_dep_info": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-core-media-path-binding/release-aegis.d",
+    "bytes": 3181,
+    "sha256": "ff2da1b47599515bd6f3efce617c2d3d481be10459dba5bb9111e3fb81ae9a86"
+  },
+  "actual_image10_root_inventory": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/candidate10-root-inventory.json",
+    "bytes": 1164685,
+    "sha256": "85c8a2be9de9e016d0c485e64d4d12d968669c6017bffdbb14a6d0be988f13c4"
+  },
+  "compiled_dependency_on_wrapper": false,
+  "wrapper_present_in_runtime_root_inventory": false,
+  "namespace_readonly_media_identity_cleanup_and_case_assertions_preserved": true,
+  "new_native_qualification_claimed": false,
+  "unchanged_historical_scope": [
+    "frozen source591PASS/20ignored",
+    "DOM218PASS",
+    "historical source/Python snapshots remain input-bound facts"
+  ],
+  "host_mounts_executed": false,
+  "host_network_changes": false,
+  "new_guest_executed": false,
+  "native_runtime_image_or_controller_changed": false,
+  "limits": [
+    "The exact BusyBox source/config and binary strings establish the actual option spelling and pre-fstab propagation branch. Synthetic shell/awk controls do not establish a kernel mount result.",
+    "Actual recursive-private propagation, read-only diagnostic bind and automatic adaptive coexistence remain subject to the new guest retry."
+  ]
+}

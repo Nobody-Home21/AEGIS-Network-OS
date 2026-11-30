@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "hostname": "aegis",
+  "interfaces": [
+    {
+      "name": "wan0",
+      "zone": "wan",
+      "addresses": [],
+      "dhcp_client": true
+    },
+    {
+      "name": "lan0",
+      "zone": "lan",
+      "addresses": [
+        "192.168.50.1/24",
+        "fd42:50::1/64"
+      ],
+      "dhcp_client": false
+    }
+  ],
+  "management": {
+    "interface": "lan0",
+    "networks": [
+      "192.168.50.0/24"
+    ],
+    "https_port": 8443,
+    "ssh_enabled": false
+  },
+  "rules": [
+    {
+      "id": "list-deny6",
+      "name": "LAN to internet",
+      "chain": "forward",
+      "action": "reject",
+      "family": "ip6",
+      "source": "",
+      "destination": "@blocked6",
+      "in_interface": "lan0",
+      "out_interface": "wan0",
+      "protocol": "tcp",
+      "source_ports": [],
+      "destination_ports": [
+        80,
+        443
+      ],
+      "log": true,
+      "enabled": true
+    },
+    {
+      "id": "list-deny4",
+      "name": "LAN to internet",
+      "chain": "forward",
+      "action": "drop",
+      "family": "ip",
+      "source": "",
+      "destination": "@blocked4",
+      "in_interface": "lan0",
+      "out_interface": "wan0",
+      "protocol": "tcp",
+      "source_ports": [],
+      "destination_ports": [
+        80,
+        443
+      ],
+      "log": true,
+      "enabled": true
+    },
+    {
+      "id": "lan-internet",
+      "name": "LAN to internet",
+      "chain": "forward",
+      "action": "accept",
+      "family": "ip",
+      "source": "192.168.50.0/24",
+      "destination": "",
+      "in_interface": "lan0",
+      "out_interface": "wan0",
+      "protocol": "any",
+      "source_ports": [],
+      "destination_ports": [],
+      "log": false,
+      "enabled": true
+    }
+  ],
+  "nat": [
+    {
+      "id": "wan-masquerade",
+      "kind": "masquerade",
+      "source": "192.168.50.0/24",
+      "destination": "",
+      "in_interface": "",
+      "out_interface": "wan0",
+      "protocol": "any",
+      "destination_port": null,
+      "to_address": "",
+      "to_port": null,
+      "enabled": true
+    },
+    {
+      "id": "inbound-https",
+      "kind": "dnat",
+      "source": "",
+      "destination": "203.0.113.50",
+      "in_interface": "wan0",
+      "out_interface": "",
+      "protocol": "tcp",
+      "destination_port": 443,
+      "to_address": "192.168.50.5",
+      "to_port": 8443,
+      "enabled": true
+    },
+    {
+      "id": "explicit-snat",
+      "kind": "snat",
+      "source": "192.168.50.0/24",
+      "destination": "203.0.113.0/24",
+      "in_interface": "",
+      "out_interface": "wan0",
+      "protocol": "tcp",
+      "destination_port": 80,
+      "to_address": "198.51.100.5",
+      "to_port": 10000,
+      "enabled": true
+    }
+  ],
+  "address_lists": [
+    {
+      "name": "blocked4",
+      "family": "ip",
+      "entries": [
+        "198.18.0.0/16",
+        "198.18.1.0/24"
+      ]
+    },
+    {
+      "name": "blocked6",
+      "family": "ip6",
+      "entries": [
+        "2001:db8::/32"
+      ]
+    },
+    {
+      "name": "empty4",
+      "family": "ip",
+      "entries": []
+    }
+  ],
+  "raw": [
+    {
+      "id": "raw-drop",
+      "family": "ip",
+      "interface": "wan0",
+      "source": "198.51.100.0/24",
+      "destination": "",
+      "protocol": "any",
+      "action": "drop",
+      "enabled": true
+    }
+  ],
+  "mangle": [
+    {
+      "id": "pbr",
+      "family": "ip",
+      "chain": "prerouting",
+      "interface": "lan0",
+      "source": "",
+      "destination": "",
+      "protocol": "any",
+      "action": "mark",
+      "value": 42,
+      "enabled": true
+    },
+    {
+      "id": "dscp4",
+      "family": "ip",
+      "chain": "postrouting",
+      "interface": "wan0",
+      "source": "",
+      "destination": "",
+      "protocol": "udp",
+      "action": "dscp",
+      "value": 46,
+      "enabled": true
+    },
+    {
+      "id": "dscp6",
+      "family": "ip6",
+      "chain": "forward",
+      "interface": "lan0",
+      "source": "",
+      "destination": "",
+      "protocol": "udp",
+      "action": "dscp",
+      "value": 10,
+      "enabled": true
+    },
+    {
+      "id": "mss",
+      "family": "ip",
+      "chain": "forward",
+      "interface": "lan0",
+      "source": "",
+      "destination": "",
+      "protocol": "tcp",
+      "action": "mss",
+      "value": 1380,
+      "enabled": true
+    },
+    {
+      "id": "outmark",
+      "family": "ip",
+      "chain": "output",
+      "interface": "wan0",
+      "source": "",
+      "destination": "",
+      "protocol": "tcp",
+      "action": "mark",
+      "value": 15,
+      "enabled": true
+    }
+  ],
+  "service_ports": [],
+  "ai": {
+    "mode": "observe",
+    "allowed_zones": [
+      "lan"
+    ],
+    "protected_networks": [
+      "192.168.50.1/32"
+    ],
+    "max_duration_seconds": 900,
+    "max_active_actions": 128,
+    "evidence_max_age_seconds": 300,
+    "min_severity": 7,
+    "required_evidence_count": 2
+  },
+  "dns": {
+    "enabled": true,
+    "listen_interfaces": [
+      "lan0"
+    ],
+    "upstream_servers": [
+      "1.1.1.1",
+      "9.9.9.9"
+    ],
+    "local_domain": "home.arpa",
+    "local_records": [
+      {
+        "name": "aegis.home.arpa",
+        "address": "192.168.50.1"
+      }
+    ],
+    "dnssec": false
+  },
+  "dhcp": [
+    {
+      "interface": "lan0",
+      "start": "192.168.50.100",
+      "end": "192.168.50.199",
+      "lease_seconds": 43200,
+      "gateway": "192.168.50.1",
+      "dns_servers": [
+        "192.168.50.1"
+      ]
+    }
+  ],
+  "ips": {
+    "enabled": true,
+    "interfaces": [
+      "lan0",
+      "wan0"
+    ],
+    "queue_num": 0,
+    "fail_open": true
+  }
+}

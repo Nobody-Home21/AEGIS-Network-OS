@@ -1,0 +1,361 @@
+{
+  "kind": "bounded-current-product-source-review-scope",
+  "recorded_at": "2026-11-25T17:52:37.696676+00:00",
+  "files": [
+    {
+      "path": "src/adaptive.rs",
+      "bytes": 32156,
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8"
+    },
+    {
+      "path": "src/advanced.rs",
+      "bytes": 182163,
+      "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc"
+    },
+    {
+      "path": "src/ai.rs",
+      "bytes": 33955,
+      "sha256": "14e5977c1efe1eeebc014bcb21ac4cf85aea293fdc4637ff2ee869073a6b50b4"
+    },
+    {
+      "path": "src/appliance_status.rs",
+      "bytes": 31272,
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8"
+    },
+    {
+      "path": "src/archive_inspect.rs",
+      "bytes": 28122,
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f"
+    },
+    {
+      "path": "src/archive_inspect_tests.rs",
+      "bytes": 12238,
+      "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302"
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 24606,
+      "sha256": "17005bc7736b745d1c32e1e5c27b1e51a27dad557cd529662418e2491cb84b8a"
+    },
+    {
+      "path": "src/auth.rs",
+      "bytes": 27252,
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9"
+    },
+    {
+      "path": "src/backup.rs",
+      "bytes": 95379,
+      "sha256": "8a977d270072823321a401b5f3aedbad30e6746a9b7c226aba7b35b658245a8f"
+    },
+    {
+      "path": "src/bridge_vlan.rs",
+      "bytes": 25204,
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47"
+    },
+    {
+      "path": "src/content_scan.rs",
+      "bytes": 49858,
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8"
+    },
+    {
+      "path": "src/control.rs",
+      "bytes": 30980,
+      "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+    },
+    {
+      "path": "src/dashboard.rs",
+      "bytes": 10762,
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145"
+    },
+    {
+      "path": "src/detection.rs",
+      "bytes": 47821,
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d"
+    },
+    {
+      "path": "src/extensions.rs",
+      "bytes": 29019,
+      "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292"
+    },
+    {
+      "path": "src/frontend.rs",
+      "bytes": 9245,
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+    },
+    {
+      "path": "src/geo.rs",
+      "bytes": 45272,
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b"
+    },
+    {
+      "path": "src/granular_firewall.rs",
+      "bytes": 41926,
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88"
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 674,
+      "sha256": "193a2fa46c4b5591252599e6725615c536840a66817eb02cf8f6d5b71db7a2b7"
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 28447,
+      "sha256": "604fc1999032ca7c4bb1b8fccb62635100883c06d5e011145ff26f1cc0613968"
+    },
+    {
+      "path": "src/maintenance.rs",
+      "bytes": 30774,
+      "sha256": "4141875368ba412afb42b3e9877a8305da852e9d12f3fddf01673bf2dd29fb76"
+    },
+    {
+      "path": "src/network.rs",
+      "bytes": 114258,
+      "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e"
+    },
+    {
+      "path": "src/origin.rs",
+      "bytes": 10904,
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672"
+    },
+    {
+      "path": "src/policy.rs",
+      "bytes": 100130,
+      "sha256": "e592fb342bd8cac29e38b82243c93e28004b28cd17b9c2ba14c212f9cee7a01e"
+    },
+    {
+      "path": "src/provider_credentials.rs",
+      "bytes": 43241,
+      "sha256": "88e06f4687d13c8815cd6e31027404e27f384131d071cc521dfbaf70a67794da"
+    },
+    {
+      "path": "src/qos.rs",
+      "bytes": 68694,
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234"
+    },
+    {
+      "path": "src/qualification.rs",
+      "bytes": 53299,
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277"
+    },
+    {
+      "path": "src/routing.rs",
+      "bytes": 40031,
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583"
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 106695,
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904"
+    },
+    {
+      "path": "src/sensor.rs",
+      "bytes": 21146,
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062"
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 55257,
+      "sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d"
+    },
+    {
+      "path": "src/services/native.rs",
+      "bytes": 12275,
+      "sha256": "e3bb4d24f66aff177bfa201ea10ba3a22062576bbf5dd04ccf2c600af0f2e09b"
+    },
+    {
+      "path": "src/services/recovery.rs",
+      "bytes": 11167,
+      "sha256": "45e76e01dc6fd3fb4ebdd2508d50da57a7028822789590583ba68dacaaabbfe5"
+    },
+    {
+      "path": "src/services.rs",
+      "bytes": 35697,
+      "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5"
+    },
+    {
+      "path": "src/ssh.rs",
+      "bytes": 31755,
+      "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7"
+    },
+    {
+      "path": "src/ssh_scope.rs",
+      "bytes": 10682,
+      "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5"
+    },
+    {
+      "path": "src/storage.rs",
+      "bytes": 6420,
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf"
+    },
+    {
+      "path": "src/telemetry.rs",
+      "bytes": 30206,
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7"
+    },
+    {
+      "path": "src/updates.rs",
+      "bytes": 68327,
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c"
+    },
+    {
+      "path": "src/utm.rs",
+      "bytes": 146539,
+      "sha256": "09b6e82352fb3d9e09e7f9238bcd536736a04a7b79fd7670e3f3005afa914908"
+    },
+    {
+      "path": "src/utm_reload.rs",
+      "bytes": 28863,
+      "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81"
+    },
+    {
+      "path": "src/worker.rs",
+      "bytes": 15130,
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 169640,
+      "sha256": "7b4d391d4e10dc1034111e72e89e4cf38b3aa66b7428b3e871ae1fd096d6f999"
+    },
+    {
+      "path": "web/security-ui.js",
+      "bytes": 63589,
+      "sha256": "a7279245586e7fbd2d6043b4767594b5a41a81f1f47f3bf8ec6ffb4a0dab20f2"
+    },
+    {
+      "path": "appliance/buildroot/configs/aegis_x86_64_defconfig",
+      "bytes": 3482,
+      "sha256": "96b0eabb48bec2ba48798c76c8edd12f01a03e0193cca30dce522cb4da4796b4"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/busybox.fragment",
+      "bytes": 93,
+      "sha256": "98896f65bae70273d5dea88ffa6f9dd9b5db552ef615f07af535d0de3e051161"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/post-build.sh",
+      "bytes": 8285,
+      "sha256": "b0018ad8961f8ef947d28f4c8c0e48e348a1f7a8b04f6e370fdc07ab81ebb73d"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/post-image.sh",
+      "bytes": 3728,
+      "sha256": "93e1f5b097698cbd44a5f2373e29936a56c9b72e2784823ef15f0a2c5cb95c67"
+    },
+    {
+      "path": "appliance/validation/install.sh",
+      "bytes": 16522,
+      "sha256": "2df279cdf774176209cd8872aa5402543da9e1779a345b4eebefdba4d23e0a9a"
+    }
+  ],
+  "searches": [
+    {
+      "topic": "calea",
+      "regex": "\\b(?:calea|lawful.intercept)\\b",
+      "hits": []
+    },
+    {
+      "topic": "container_manager",
+      "regex": "\\b(?:docker|podman|containerd|runc|oci)\\b",
+      "hits": []
+    },
+    {
+      "topic": "remote_nms",
+      "regex": "\\b(?:dude|snmp)\\b",
+      "hits": []
+    },
+    {
+      "topic": "gps",
+      "regex": "\\b(?:gps|gpsd|refclock)\\b",
+      "hits": []
+    },
+    {
+      "topic": "iot",
+      "regex": "\\b(?:mqtt|modbus|bluetooth|lorawan|lora|wiliot)\\b",
+      "hits": []
+    },
+    {
+      "topic": "netinstall",
+      "regex": "\\b(?:netinstall|routerboard)\\b",
+      "hits": []
+    },
+    {
+      "topic": "openflow",
+      "regex": "\\b(?:openflow|ofclient)\\b",
+      "hits": []
+    },
+    {
+      "topic": "python",
+      "regex": "\\bpython3\\b",
+      "hits": [
+        {
+          "path": "appliance/buildroot/board/x86_64/post-build.sh",
+          "line": 61,
+          "matches": [
+            "python3"
+          ],
+          "text": "    python3 \"$board/normalize-squid-support.py\" --target \"$target\""
+        },
+        {
+          "path": "appliance/buildroot/board/x86_64/post-image.sh",
+          "line": 5,
+          "matches": [
+            "python3"
+          ],
+          "text": "python3 \"$board/verify-kernel-config.py\" --build-dir \"$BUILD_DIR\" \\"
+        },
+        {
+          "path": "appliance/buildroot/board/x86_64/post-image.sh",
+          "line": 13,
+          "matches": [
+            "python3"
+          ],
+          "text": "python3 \"$project/appliance/validation/build-squashfs-root.py\" \\"
+        },
+        {
+          "path": "appliance/buildroot/board/x86_64/post-image.sh",
+          "line": 22,
+          "matches": [
+            "python3"
+          ],
+          "text": "python3 - \"$BINARIES_DIR\" \"$TARGET_DIR\" \"$BUILD_DIR\" <<'PY'"
+        }
+      ]
+    },
+    {
+      "topic": "storage_export",
+      "regex": "\\b(?:iscsi|nfs|samba|rsync|nvme.tcp|raid[0-9]*)\\b",
+      "hits": [
+        {
+          "path": "appliance/validation/install.sh",
+          "line": 128,
+          "matches": [
+            "RAID"
+          ],
+          "text": "# Match whole local disks only. Optical media, partitions, device-mapper, RAID,"
+        }
+      ]
+    },
+    {
+      "topic": "tr069",
+      "regex": "\\b(?:tr.?069|cwmp)\\b",
+      "hits": []
+    },
+    {
+      "topic": "ups",
+      "regex": "\\b(?:apcupsd|ups|nut.server|nut.client)\\b",
+      "hits": []
+    },
+    {
+      "topic": "external_aaa",
+      "regex": "\\b(?:radius|tacacs|usermanager)\\b",
+      "hits": []
+    },
+    {
+      "topic": "wireless_control",
+      "regex": "\\b(?:hostapd|wpa_supplicant|capsman|ssid|wifi|wireless)\\b",
+      "hits": []
+    }
+  ],
+  "interpretation": "Keyword searches supplement direct review of closed Policy/AdvancedConfig/NetworkConfig schemas, the API route registry, compiled operational services and build profile; absence of a term alone is not a proof of absent behavior. No tests or source edits performed."
+}

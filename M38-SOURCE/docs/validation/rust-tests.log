@@ -1,0 +1,300 @@
+   Compiling aegis-network-os v0.2.0 (/workspace/scratch/5a846f06f2fa/aegis-network-os)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 25.46s
+     Running unittests src/lib.rs (target/debug/build/aegis-network-os/1932a11411cff95a/out/aegis-1932a11411cff95a)
+
+running 59 tests
+test auth::tests::hash_parser_rejects_arguments_and_unsupported_costs ... ok
+test auth::tests::login_attempt_budget_is_bounded ... ok
+test backup::tests::backup_rejects_symlink_credentials ... ok
+test backup::tests::dot_prefixed_controller_directories_support_readonly_status ... ok
+test backup::tests::certificate_key_mismatch_is_rejected ... ok
+test auth::tests::default_login_rotation_and_session_revocation ... ok
+test backup::tests::interrupted_exchange_is_identified_without_guessing ... ok
+test backup::tests::authenticated_encryption_round_trip_and_randomness ... ok
+test backup::tests::pending_network_is_not_captured_as_committed_configuration ... ok
+test backup::tests::credential_change_after_staging_prevents_restore ... ok
+test backup::tests::expired_restore_cannot_be_confirmed_by_stale_health ... ok
+test backup::tests::candidate_bytes_cannot_change_after_restore_staging ... ok
+test backup::tests::committed_restore_can_be_confirmed_or_rolled_back ... ok
+test backup::tests::complete_network_secret_ca_and_certificate_restore ... ok
+test backup::tests::unconfigured_provider_secret_is_rejected ... ok
+test backup::tests::reboot_before_restore_health_confirmation_reverts ... ok
+test backup::tests::recovery_preserves_password_rotated_after_restore ... ok
+test maintenance::tests::local_health_rejects_different_certificates ... ok
+test maintenance::tests::restore_operations_have_only_bounded_identities ... ok
+test storage::tests::atomic_state_and_chain_tampering ... ok
+test storage::tests::rejects_symlink_reads ... ok
+test telemetry::tests::bounded_oversize_and_unsupported ... ok
+test telemetry::tests::detects_rotation_and_partial_lines ... ok
+test telemetry::tests::keeps_source_time_and_priority ... ok
+test telemetry::tests::no_timestamp_is_not_fresh_evidence ... ok
+test telemetry::tests::reader_reports_bounded_backlog_and_missing_input ... ok
+test telemetry::tests::saturated_batch_keeps_severe_alert_and_counts_eviction ... ok
+test updates::tests::candidate_integrity_failure_requests_recovery ... ok
+test updates::tests::committed_boot_confirmation_survives_a_missing_journal_write ... ok
+test updates::tests::confirmation_intent_without_selector_commit_still_requires_health ... ok
+test updates::tests::download_is_bounded_and_lossless ... ok
+test updates::tests::failed_candidate_boot_records_rollback ... ok
+test updates::tests::forbidden_payload_names_and_duplicates_are_rejected ... ok
+test updates::tests::generations_prevent_stale_activation ... ok
+test updates::tests::incompatible_state_schema_and_target_are_rejected ... ok
+test updates::tests::interrupted_staging_cleanup_preserves_confirmed_and_unrelated_paths ... ok
+test updates::tests::manifest_signature_tampering_changes_no_slot ... ok
+test updates::tests::missing_health_never_confirms_candidate ... ok
+test updates::tests::newer_factory_image_advances_the_sequence_floor ... ok
+test updates::tests::payload_tampering_is_rejected_before_any_write ... ok
+test updates::tests::rollback_sequences_are_rejected_even_after_cancel ... ok
+test updates::tests::signed_stage_activate_and_confirm_after_candidate_boot ... ok
+test updates::tests::staged_bytes_are_reverified_before_boot_selection ... ok
+test updates::tests::staging_cleanup_rejects_symlinks_and_unsafe_ownership_without_deletion ... ok
+test updates::tests::truncated_or_trailing_bundle_is_rejected ... ok
+test updates::tests::unknown_or_revoked_key_is_rejected ... ok
+test updates::tests::untracked_slot_cannot_overwrite_confirmed_image ... ok
+test updates::tests::upload_is_bounded_offset_checked_and_idempotent ... ok
+test updates::tests::upload_paths_and_symlinks_are_rejected ... ok
+test worker::tests::ipc_rejects_unknown_error_codes_and_extra_fields ... ok
+test worker::tests::worker_errors_never_echo_provider_input ... ok
+test backup::tests::tampered_kdf_and_short_passphrase_are_rejected ... ok
+test backup::tests::running_writer_blocks_restore_without_replacing_state ... ok
+test backup::tests::interrupted_rollback_recovers_before_and_after_exchange ... ok
+test backup::tests::status_does_not_create_restore_state_and_cancel_preserves_configuration ... ok
+test backup::tests::wrong_passphrase_and_tampered_ciphertext_fail ... ok
+test backup::tests::ips_rules_sources_and_previous_version_survive_restore ... ok
+test backup::tests::unsupported_schema_is_rejected ... ok
+test backup::tests::archive_paths_duplicates_and_missing_credentials_are_rejected ... ok
+
+test result: ok. 59 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.54s
+
+     Running unittests src/main.rs (target/debug/build/aegis-network-os/f29e03b357b95028/out/aegis-f29e03b357b95028)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ai_providers.rs (target/debug/build/aegis-network-os/a7c493190b1f9f5f/out/ai_providers-a7c493190b1f9f5f)
+
+running 15 tests
+test capability_catalog_marks_unimplemented_bedrock_and_schema_has_abstention ... ok
+test endpoint_validation_rejects_unsafe_transports_and_url_credentials ... ok
+test configuration_bounds_and_native_key_requirements_are_enforced ... ok
+test evidence_limits_reject_without_any_provider_request ... ok
+test gemini_native_generate_content_uses_header_key_without_url_secret ... ok
+test anthropic_native_messages_uses_correct_headers_and_schema ... ok
+test provider_configuration_has_no_serialized_secret ... ok
+test ollama_uses_native_nonstreaming_schema_and_returns_proposal ... ok
+test provider_error_bodies_and_credentials_are_never_returned ... ok
+test older_endpoint_can_disable_server_schema_without_disabling_local_validation ... ok
+test redirects_are_not_followed ... ok
+test openai_compatible_preserves_prefix_token_parameter_and_secret_header ... ok
+test all_adapters_reject_truncation_and_ambiguous_multiple_outputs ... ok
+test strict_proposal_parsing_rejects_unknown_duplicate_or_unfounded_data ... ok
+test output_size_and_deadline_limits_reject_before_acceptance ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+     Running tests/ai_runtime.rs (target/debug/build/aegis-network-os/61ae64f4623f9b3e/out/ai_runtime-61ae64f4623f9b3e)
+
+running 3 tests
+test revoking_provider_during_isolated_inference_prevents_late_application ... ok
+test freeze_during_isolated_inference_prevents_late_application ... ok
+test local_suricata_defense_continues_while_scheduled_model_is_pending ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.30s
+
+     Running tests/ai_tls.rs (target/debug/build/aegis-network-os/2c95ccc3608e70b5/out/ai_tls-2c95ccc3608e70b5)
+
+running 5 tests
+test malformed_ca_is_rejected_without_disabling_tls_validation ... ok
+test private_keys_are_not_forwarded_as_public_ca_material ... ok
+test worker_uses_supplied_public_ca_without_any_source_file_access ... ok
+test custom_private_ca_is_required_and_hostname_verification_stays_enabled ... ok
+test encrypted_restore_keeps_private_ca_and_secret_usable_by_the_isolated_worker ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.73s
+
+     Running tests/api_security.rs (target/debug/build/aegis-network-os/34b0bc4350ae4f3f/out/api_security-34b0bc4350ae4f3f)
+
+running 10 tests
+test authenticated_status_reports_lab_truthfully ... ok
+test request_fields_are_strict_and_body_is_bounded ... ok
+test all_sensitive_routes_require_authentication ... ok
+test login_rejects_cross_origin_form_posts_unknown_fields_and_large_bodies ... ok
+test ui_has_security_headers_and_no_embedded_secret ... ok
+test authentication_endpoint_enforces_attempt_limit ... ok
+test unauthorized_cross_origin_cannot_mutate ... ok
+test password_change_fails_closed_when_audit_storage_is_unavailable ... ok
+test default_admin_login_logout_and_legacy_api_token ... ok
+test password_change_revokes_sessions_and_survives_restart ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+     Running tests/control_boundary.rs (target/debug/build/aegis-network-os/c2f62769011e1b0d/out/control_boundary-c2f62769011e1b0d)
+
+running 11 tests
+test actual_unix_transport_requires_peer_identity_and_a_separate_session ... ignored, requires AF_UNIX support; restricted hosts use the independent guest boundary gate
+test frontend_keeps_origin_and_body_limits_before_crossing_the_boundary ... ignored, requires AF_UNIX support; restricted hosts use the independent guest boundary gate
+test socket_substitution_and_oversized_frames_do_not_mutate_state ... ignored, requires AF_UNIX support; restricted hosts use the independent guest boundary gate
+test local_protocol_rejects_unknown_commands_fields_and_path_arguments ... ok
+test unknown_unix_peer_is_disconnected_before_parsing_a_request ... ignored, requires AF_UNIX support; restricted hosts use the independent guest boundary gate
+test web_identity_refuses_root_and_the_inference_worker_account ... ok
+test live_monolithic_management_cannot_be_started ... ok
+test privileged_dispatch_authenticates_every_sensitive_operation_again ... ok
+test privileged_dispatch_rejects_spoofed_version_and_oversized_credentials ... ok
+test typed_policy_guard_runs_after_valid_transport_authentication ... ok
+test local_authentication_owns_sessions_and_revokes_them_on_logout ... ok
+
+test result: ok. 7 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/detection_rules.rs (target/debug/build/aegis-network-os/24a3671fa6421604/out/detection_rules-24a3671fa6421604)
+
+running 16 tests
+test audit_intent_failure_prevents_activation ... ok
+test backup_rejects_in_progress_activation_and_inconsistent_selection_metadata ... ok
+test backup_requires_rules_when_inspection_is_enabled_and_supports_legacy_files ... ok
+test disables_only_known_unique_sids_and_preserves_other_rules ... ok
+test classification_exceptions_are_scoped_and_validated ... ok
+test invalid_or_unregistered_sources_cannot_label_uploaded_rules_as_downloaded ... ok
+test native_validator_failure_does_not_create_accepted_candidate ... ok
+test structural_parser_rejects_executable_file_backed_and_ambiguous_rules ... ok
+test stale_generation_and_changed_candidate_are_rejected_without_rule_write ... ok
+test rejects_tampered_candidate_before_activation ... ok
+test first_managed_activation_preserves_existing_operator_rules ... ok
+test backup_preserves_selected_rules_and_rejects_missing_or_changed_history ... ok
+test rejects_symlink_candidate_and_path_injection ... ok
+test interrupted_activation_recovers_previous_file_and_revision ... ok
+test stage_does_not_change_installed_rules_and_activation_can_roll_back ... ok
+test retains_bounded_history_and_preserves_the_actual_previous_version ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/milestone_recovery.rs (target/debug/build/aegis-network-os/8ad5b52b24f096df/out/milestone_recovery-8ad5b52b24f096df)
+
+running 5 tests
+test administrative_audit_failure_blocks_operation_and_following_mutations ... ok
+test new_recovery_operations_require_root_owned_authentication ... ok
+test enabling_inspection_uses_reversible_network_transaction ... ok
+test health_proves_https_key_possession_and_exact_running_version ... ok
+test encrypted_backup_round_trips_through_authenticated_chunked_api ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.30s
+
+     Running tests/network_configuration.rs (target/debug/build/aegis-network-os/a1ddc808e5004093/out/network_configuration-a1ddc808e5004093)
+
+running 18 tests
+test defaults_use_nic_zero_wan_nic_one_lan_and_keep_every_extra_port_manageable ... ok
+test manual_broad_input_accept_cannot_override_lan_only_web_boundary ... ok
+test invalid_names_modes_ids_overlaps_and_management_lockout_are_rejected ... ok
+test configured_dmz_dhcp_is_honored_without_an_automatic_dmz_wan_allow ... ok
+test learned_wan_lan_overlap_preserves_lan_and_disables_forwarding ... ok
+test reserved_ipv4_and_ipv6_only_management_are_rejected_before_a_restart ... ok
+test lease_json_cannot_forge_addresses_or_enable_a_server_on_a_dynamic_lan ... ok
+test saved_legacy_roles_and_static_addresses_survive_upgrade_without_shell_evaluation ... ok
+test one_nic_is_lan_for_both_dhcp_and_static_fallback ... ok
+test rename_rewrites_policy_references_and_preserves_manual_evaluation_order ... ok
+test routing_uses_observed_lan_subnet_and_does_not_compete_with_upstream_dhcp ... ok
+test unleased_dhcp_wan_retains_client_ingress_for_delayed_server_recovery ... ok
+test wan_management_requires_both_explicit_permission_and_selected_port ... ok
+test zero_nic_configuration_is_valid_for_local_recovery ... ok
+test audit_failure_prevents_a_new_stage_but_does_not_prevent_truthful_recovery ... ok
+test expired_and_rebooted_candidates_cannot_be_confirmed ... ok
+test network_revision_confirmation_and_rollback_are_separate_from_policy_confirmations ... ok
+test network_rollback_snapshot_retains_a_large_valid_manual_policy ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/policy_compiler.rs (target/debug/build/aegis-network-os/dcba72106e2eed9a/out/policy_compiler-dcba72106e2eed9a)
+
+running 14 tests
+test enabled_dns_cannot_bind_a_dynamic_wan_interface ... ok
+test dns_dhcp_output_has_explicit_bounds_and_no_shell_inputs ... ok
+test automatic_containment_precedes_manual_and_established_allow ... ok
+test dns_upstream_cannot_loop_back_into_the_same_resolver ... ok
+test empty_and_dual_stack_address_lists_are_compilable ... ok
+test atomic_owned_tables_do_not_flush_foreign_firewalls ... ok
+test defaults_round_trip_without_loss ... ok
+test logging_limit_does_not_change_rule_verdict ... ok
+test ips_uses_a_later_chain_and_explicit_bypass_choice ... ok
+test invalid_filter_and_nat_combinations_are_rejected ... ok
+test overlapping_pools_and_gateway_leases_are_rejected ... ok
+test raw_and_mangle_are_typed_scoped_operations ... ok
+test helper_assignment_and_related_flows_are_narrowly_scoped ... ok
+test guest_fixtures_match_the_current_compiler ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/policy_security.rs (target/debug/build/aegis-network-os/c51ebb594876ccb5/out/policy_security-c51ebb594876ccb5)
+
+running 17 tests
+test address_and_command_injection_cannot_reach_compiler ... ok
+test authorized_active_actions_survive_freeze_and_revision_changes ... ok
+test active_budgets_and_duplicate_targets_are_enforced ... ok
+test action_cannot_expand_authority_or_duration ... ok
+test destination_block_accepts_external_target_but_stays_in_origin_zone ... ok
+test default_policy_is_valid_but_autonomy_is_disabled ... ok
+test compiler_rechecks_active_action_authority_and_expiry ... ok
+test evidence_fields_have_hard_limits ... ok
+test duplicate_observations_do_not_manufacture_corroboration ... ok
+test fresh_unambiguous_evidence_is_required ... ok
+test all_nonexecuting_modes_reject_execution ... ok
+test qualifying_scoped_action_is_accepted ... ok
+test stale_policy_and_future_policy_are_rejected ... ok
+test unknown_fields_in_policy_and_nested_models_are_rejected ... ok
+test ipv6_host_containment_uses_the_ipv6_zone_and_timeout_set ... ok
+test evidence_must_support_exact_host_and_zone ... ok
+test protected_targets_and_router_addresses_are_rejected ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/runtime_defense.rs (target/debug/build/aegis-network-os/b0fcd45e884aa5e7/out/runtime_defense-b0fcd45e884aa5e7)
+
+running 17 tests
+test network_plan_refuses_injected_record_separators ... ok
+test network_plan_emits_the_boot_protocol_without_shell_evaluation ... ok
+test network_plan_preserves_host_addresses_and_explicit_service_flags ... ok
+test network_plan_handles_additional_and_renamed_interfaces_but_requires_ipv4_management ... ok
+test alternate_ids_cannot_manufacture_offline_corroboration ... ok
+test deadline_rollback_archives_the_rejected_candidate_for_recovery ... ok
+test offline_reflex_honors_a_stricter_operator_evidence_threshold ... ok
+test offline_reflex_has_a_two_observation_floor_even_if_policy_allows_one ... ok
+test restart_rollback_preserves_the_unconfirmed_candidate_in_history ... ok
+test policy_history_contains_exact_prior_revisions_and_survives_restart ... ok
+test offline_reflex_needs_no_provider_and_is_scoped_bounded_and_idempotent ... ok
+test offline_reflex_stops_during_observe_assist_freeze_and_pending_policy ... ok
+test offline_reflex_respects_verified_false_positive_on_new_alerts ... ok
+test offline_reflex_rejects_wrong_provenance_kind_time_severity_and_scope ... ok
+test policy_history_retains_only_the_latest_sixteen_prior_revisions ... ok
+test severe_evidence_survives_routine_flood_for_offline_and_model_analysis ... ok
+test severe_reserve_remains_bounded_and_keeps_recent_alerts ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/runtime_security.rs (target/debug/build/aegis-network-os/aff1ec16c7ff6817/out/runtime_security-aff1ec16c7ff6817)
+
+running 18 tests
+test live_mode_requires_dedicated_appliance ... ok
+test expiration_removes_only_the_scoped_action ... ok
+test assist_cannot_automatically_apply ... ok
+test assist_proposes_but_requires_explicit_operator_activation ... ok
+test only_one_broker_can_write_the_state ... ok
+test false_positive_feedback_withdraws_and_prevents_repeat ... ok
+test future_evidence_is_not_accepted ... ok
+test confirmed_manual_policy_survives_restart ... ok
+test observe_never_activates_actions ... ok
+test rejected_action_is_audited_without_enforcement ... ok
+test restart_never_confirms_pending_policy_or_reuses_revision ... ok
+test provider_revocation_invalidates_completed_response ... ok
+test repeated_evidence_id_is_idempotent ... ok
+test freeze_blocks_mutations_but_keeps_existing_defense ... ok
+test unconfirmed_manual_changes_roll_back_with_new_revision ... ok
+test stale_candidate_cannot_overwrite_manual_revision ... ok
+test scoped_action_persists_without_changing_host_network ... ok
+test inference_budget_and_context_bound_are_enforced ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+   Doc-tests aegis
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

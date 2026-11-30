@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "Every historical ISO and evidence receipt retained; only byte-verified external payload duplicates removed",
+  "iso_filename": "aegis-validation-x86_64-bios.iso",
+  "iso_sha256": "59acfde948764d01115bb570c6bc2ded50ccbd462ff4a172f593e491a7fe3946",
+  "reference_receipt": "geo-qos-advanced-run4.json",
+  "reference_receipt_sha256": "3b18d0b637463864306c6c2b7bddded44b3b917001e5e6b7f4bdd094ed47a8a0",
+  "payloads": [
+    {
+      "path": "vmlinuz",
+      "iso_path": "/boot/vmlinuz",
+      "sha256": "1a1dc58406619fb27b20ab68ee7fab1f90ebaea073c45a10ca225dcbef8f086e",
+      "bytes": 15188992,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "extraction_log_sha256": "e6d0417bb8603bbde03c901cba5eea95e6587ba8e287158ef3118c355cf5edba"
+    },
+    {
+      "path": "aegis-validation-initramfs.cpio.gz",
+      "iso_path": "/boot/initramfs.gz",
+      "sha256": "bfb56b441ae300d790b6ba0f0777eefadfd6ed801bf3266986b3be7f3e7efd75",
+      "bytes": 2388265,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "extraction_log_sha256": "f11a79550c294589dba5185ec1079f8af249201c1f5bffa8445bfd0089a4e6aa"
+    },
+    {
+      "path": "rootfs.squashfs",
+      "iso_path": "/boot/rootfs.squashfs",
+      "sha256": "a4d9344d9d84e2608f334bb6c4cd6972acdff1d621badc2e0f997d1c99e8fa88",
+      "bytes": 68034560,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "extraction_log_sha256": "4a70a3c28896b425b1228d8162531df7dad62f28c97ce9c7276d65bcb8a48132"
+    }
+  ],
+  "duplicate_unique_inode_bytes": 85611817,
+  "restoration_command_template": "xorriso -osirrox on -indev <ISO> -extract <iso_path> <new_destination>",
+  "restoration_checks": "Require the recorded size and SHA-256; restore recorded mode when needed",
+  "xorriso_sha256": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544",
+  "compactor_sha256": "044884c395b54ef3987adcfccf8561f3fda2abc94751dbcc05eeb98f91d1ab06",
+  "shared_helper_sha256": "295686d7281ea46be66b8f0e427c1224da8a22a014fd77743796c02c8dcf78ef",
+  "all_original_native_evidence_retained": true,
+  "removal_completed": true
+}

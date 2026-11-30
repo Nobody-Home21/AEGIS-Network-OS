@@ -1,0 +1,22 @@
+{
+  "binary_sha256": "1d8b3de4c68708612a0b4ca2322bbd097aa6a6450a7685639bdacebc41873f9c",
+  "live_enforcement": false,
+  "mutating_api_requests": 0,
+  "concurrent_network_reads": {
+    "requests": 80,
+    "success": 66,
+    "busy": 14,
+    "other_errors": []
+  },
+  "held_network_lock": {
+    "network": 422,
+    "snapshot": 200,
+    "services": 200,
+    "dashboard": 200
+  },
+  "bounded_get_retry": [
+    422,
+    422,
+    200
+  ]
+}

@@ -1,0 +1,57 @@
+--- /workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/native-geo-full-database.sh
++++ native-geo-full-database-current-dataset.sh
+@@ -1,5 +1,6 @@
+ #!/bin/sh
+-# Diagnostic-only capacity gate for the user's frozen CSV. The CSV is supplied
++# Diagnostic-only current-supplied CSV capacity profile.
++# original_dataset_reproduced:false; no historical-dataset result is implied. The CSV is supplied
+ # on separate read-only diagnostic media; it is never part of the appliance.
+ # All CSV parsing, validation, storage and range compilation happen in AEGIS.
+ set -eu
+@@ -17,10 +18,10 @@
+ csv=${AEGIS_NATIVE_GEO_CSV:?absolute path to the diagnostic CSV is required}
+ case "$csv" in /*) ;; *) echo 'CSV path must be absolute' >&2; exit 1;; esac
+ [ -f "$csv" ] && [ ! -L "$csv" ] || { echo 'CSV must be an ordinary file' >&2; exit 1; }
+-expected_digest=4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428
++expected_digest=9b207eedfff757c9e58d6d5655424ca0ad4af86e69a78148f9384029e37ea714
+ digest=$(sha256sum "$csv" | awk '{print $1}')
+ [ "$digest" = "$expected_digest" ] || { echo 'diagnostic CSV identity mismatch' >&2; exit 1; }
+-[ "$(wc -c < "$csv")" -eq 13825304 ] || exit 1
++[ "$(wc -c < "$csv")" -eq 14072081 ] || exit 1
+ AEGIS=/usr/bin/aegis
+ NFT=/usr/sbin/nft
+ [ -x "$AEGIS" ] && [ -x "$NFT" ] || exit 1
+@@ -73,14 +74,14 @@
+     ' "$1"
+ }
+ 
+-printf 'AEGIS_NATIVE_GEO_FULL_DATABASE_BEGIN csv_sha256=%s csv_bytes=13825304 kernel=%s\n' "$digest" "$(uname -r)"
++printf 'AEGIS_NATIVE_GEO_FULL_DATABASE_BEGIN csv_sha256=%s csv_bytes=14072081 dataset_profile=current_supplied_csv_native_full_capacity original_dataset_reproduced=false kernel=%s\n' "$digest" "$(uname -r)"
+ printf 'controller_sha256=%s\n' "$(sha256sum "$AEGIS" | awk '{print $1}')"
+ run_stage import 180 "$AEGIS" geo-import --state-dir "$fixture_dir/state" --file "$csv" --family ipv4
+ imported_digest=$(sed -n 's/^  "sha256": "\([a-f0-9]*\)",$/\1/p' "$fixture_dir/import.stdout")
+ rows=$(sed -n 's/^  "row_count": \([0-9][0-9]*\),$/\1/p' "$fixture_dir/import.stdout")
+ countries=$(sed -n 's/^  "country_count": \([0-9][0-9]*\),$/\1/p' "$fixture_dir/import.stdout")
+ unknown=$(sed -n 's/^  "unknown_range_count": \([0-9][0-9]*\),$/\1/p' "$fixture_dir/import.stdout")
+-[ "$imported_digest" = "$expected_digest" ] && [ "$rows" = 284067 ] && [ "$countries" = 245 ] && [ "$unknown" = 7622 ] || {
++[ "$imported_digest" = "$expected_digest" ] && [ "$rows" = 288385 ] && [ "$countries" = 245 ] && [ "$unknown" = 5184 ] || {
+     echo 'AEGIS importer summary differs from the frozen input receipt' >&2
+     exit 1
+ }
+@@ -95,8 +96,8 @@
+ for selection in default alternating all restored_default; do
+     case "$selection" in
+         default|restored_default) : > "$fixture_dir/selected"; expected_countries=0; expected_intervals=0;;
+-        alternating) awk 'NR % 2 == 1' "$fixture_dir/countries" > "$fixture_dir/selected"; expected_countries=123; expected_intervals=78062;;
+-        all) cp "$fixture_dir/countries" "$fixture_dir/selected"; expected_countries=245; expected_intervals=7621;;
++        alternating) awk 'NR % 2 == 1' "$fixture_dir/countries" > "$fixture_dir/selected"; expected_countries=123; expected_intervals=78641;;
++        all) cp "$fixture_dir/countries" "$fixture_dir/selected"; expected_countries=245; expected_intervals=5183;;
+     esac
+     [ "$(wc -l < "$fixture_dir/selected")" -eq "$expected_countries" ] || exit 1
+     selected_json=$(awk 'BEGIN {printf "["} {if (NR>1) printf ","; printf "\"%s\"", $0} END {printf "]"}' "$fixture_dir/selected")
+@@ -144,4 +145,4 @@
+ withdraw_tables
+ tables=$(/bin/busybox timeout 10 "$NFT" list tables)
+ [ -z "$tables" ] || { echo 'diagnostic tables remain after withdrawal' >&2; exit 1; }
+-printf '%s\n' 'AEGIS_NATIVE_GEO_FULL_DATABASE_PASS internal_import=1 rows=284067 countries=245 mixed_countries=123 mixed_intervals=78062 all_intervals=7621 native_check=1 native_apply=1 native_readback=1 default_restored=1 input_unchanged=1 isolated_cleanup=1'
++printf '%s\n' 'AEGIS_NATIVE_GEO_FULL_DATABASE_PASS dataset_profile=current_supplied_csv_native_full_capacity original_dataset_reproduced=false internal_import=1 rows=288385 countries=245 mixed_countries=123 mixed_intervals=78641 all_intervals=5183 native_check=1 native_apply=1 native_readback=1 default_restored=1 input_unchanged=1 isolated_cleanup=1'

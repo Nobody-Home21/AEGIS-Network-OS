@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "f89c0acdbada5a7184cee485385887e29267f0a2dd4b8d907f68f540a2839f1d",
+    "diagnostic_iso": "8a2452ede2e5063b69cc358e981d8b29e38ce5faf7707dd44f3b3a7fc121550f",
+    "harness": "4c3770d4a645da66956861e388cfaaba10f5bc5f0e37720e013257944737b514"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "fixture_script": "run.sh",
+  "network_mode": "no virtual network interfaces",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06",
+    "root": "eb0d0686fd14086cd23d4881472cc2245aaaf99886ee2440d60223af7f20e9f9"
+  },
+  "outcome": {
+    "exit": "101",
+    "bytes": "47547",
+    "digest": "658b11223cee3f2e12aad6403fe31506e17af0a0f3c64e1994bcca75b40fd725"
+  },
+  "failure": "Native diagnostic log exceeds its 32 KiB export limit",
+  "console_diagnostic": "rnel=\"; uname -r: printf \u201cfroot=\u2019: cat \u00a2vrun/[REDACTED CONSOLE CREDENTIAL]/rootfs.sha256: printf *:\": pri\nntf *\\nAEGIS_ORIGIN_END_%s\\n\u2019 cbc13634\n\nAEGIS_ORIGIN_BEGIN_cbc13634\n\nready=1:kernel=6.12.117-[REDACTED CONSOLE CREDENTIAL]06\n\nroot =ebOdOb86f [REDACTED CONSOLE CREDENTIAL] 998bbee244Odb0e23af Pf 20e9f9\nAEGIS_ORIGIN_END_cbc13634\n\n[REDACTED CONSOLE CREDENTIAL]# (bin/sh /run/[REDACTED CONSOLE CREDENTIAL]\u2014-native-fixture/run.sh >/run/[REDACTED CONSOLE CREDENTIAL]\u2014-native.log 2>&1; r=\nS?; echo \u00a7r >/run/[REDACTED CONSOLE CREDENTIAL]-native.exit: printf \u2019\\nAEGIS_NATIVE_DONE_8a245Z2ed\\n\u2019) &\n[REDACTED CONSOLE CREDENTIAL]t\n\nAEGIS_NATIVE_DONE 8a2452ed\n\nprintf \"AEGIS_ORIGIN_BEGIN_#s\\n\u2019 d201313f: printf \u2019exit=\": cat srun-[REDACTED CONSOLE CREDENTIAL]\n-native.exit: printf \u2019:bytes=\": we -c </run/[REDACTED CONSOLE CREDENTIAL]-native.log: printf \u2019:digest=\":\nshaZ56sum /run/[REDACTED CONSOLE CREDENTIAL]-native.log | cut -d \u2019 * -f 1: printf \u2019:\u2019: printf \u2019SnAEGIS_\nORIGIN_END_%s\\n\u2019 d201313f\n\nAEGIS_ORIGIN_BEGIN_d201313f\n\nexit=101\n\npbytes=47547\nidigest=658b11223ceedf 2e1zaad6403f \u20ac31506e17af OaOf 3c64e1994bcca?Sb4ofd725\nAEGIS_ORIGIN_END_d201313f\n\nCi]+ Done (fbinesh /\u00a2run/[REDACTED CONSOLE CREDENTIAL]\u2014native-fixture-srun.sh 1>/ru\nn/[REDACTED CONSOLE CREDENTIAL]-native.log 2>&1: :; echo $f{r} 1>/run/[REDACTED CONSOLE CREDENTIAL]-native.exit: printf \u201c\\nAEGIS_N\nATIVE_DONE_8a245Zed\\n\")\n\n[REDACTED CONSOLE CREDENTIAL] _\n"
+}

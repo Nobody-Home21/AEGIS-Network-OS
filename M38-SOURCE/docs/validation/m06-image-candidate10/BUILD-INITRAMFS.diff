@@ -1,0 +1,10 @@
+--- candidate9/build-initramfs.py
++++ candidate10/build-initramfs.py
+@@ -164,6 +164,7 @@
+ put_file(debian / 'usr/share/dnsmasq-base/trust-anchors.conf', '/etc/dnsmasq.d/trust-anchors.conf')
+ put_elf(debian / 'usr/sbin/ip', '/usr/sbin/ip')
+ put_elf(debian / 'usr/sbin/tc', '/usr/sbin/tc')
++put_elf(debian / 'usr/sbin/bridge', '/usr/sbin/bridge')
+ # The login shell can put /bin first. Do not let BusyBox's reduced ip applet
+ # shadow the full namespace, tunnel, VRF and address-management command.
+ (root / 'bin/ip').unlink(missing_ok=True)

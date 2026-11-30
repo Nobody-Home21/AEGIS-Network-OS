@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-diagnostic-medium-lineage",
+  "recorded_at": "2026-11-25T13:00:23.204283+00:00",
+  "scope": "Failure-only external supervisor diagnostic. Original native executable, invocation, assertions, timeouts and exit status preserved. Every ELF, CVD, controller expectation and other wrapper remains byte-identical to R4; no production change.",
+  "previous": {
+    "iso_sha256": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+    "manifest_sha256": "3f3eddff875bfb29534add1fc13982f368c096853263043b09790bfa65b3691e"
+  },
+  "current": {
+    "iso": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.iso",
+    "iso_bytes": 148463616,
+    "iso_sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+    "manifest_sha256": "674d85f36eb12a7b2c59551654f0bd4d1606b5a637c301ac0c42ce8c46a6c92d"
+  },
+  "changed_inputs": [
+    "utm-supervisor.sh"
+  ],
+  "before_wrapper": {
+    "path": "utm-supervisor.sh",
+    "kind": "file",
+    "bytes": 949,
+    "mode": "0o644",
+    "sha256": "b81264e959fa7cf039a20ac27394e4fa6b6e1c7666a5d58d31a54045d49db826"
+  },
+  "after_wrapper": {
+    "path": "utm-supervisor.sh",
+    "kind": "file",
+    "bytes": 12793,
+    "mode": "0o644",
+    "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5"
+  },
+  "independent_review": {
+    "path": "/tmp/aegis-supervisor-r5-independent2/RESULTS.json",
+    "bytes": 28383,
+    "sha256": "06fc29fadf2a81295b0e9d22462e33e9dfacfb971b64ba6890b3378261b517cf"
+  },
+  "readback": {
+    "all_regular_inputs_verified": 14,
+    "bytes_sha256_and_modes": true,
+    "extracted_path_set_exact": true,
+    "temporary_extraction": "/tmp/aegis-supervisor-r5-readback-wu8zlorx",
+    "extract_argv": [
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/xorriso",
+      "-osirrox",
+      "on",
+      "-indev",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.iso",
+      "-extract",
+      "/",
+      "/tmp/aegis-supervisor-r5-readback-wu8zlorx"
+    ],
+    "extract_log": {
+      "path": "/tmp/aegis-supervisor-r5-assembly/readback.log",
+      "bytes": 709,
+      "sha256": "aff088cc0fef8ec743b70c08eb137e18c272b6a21e0500c921ade3cbf2285f2a"
+    }
+  },
+  "build_command": {
+    "path": "/tmp/aegis-supervisor-r5-assembly/BUILD-COMMAND.json",
+    "bytes": 5013,
+    "sha256": "bf01697e450b8930ace6a6ead3f2c58e4ad88d73c32a1e5c18e0b8845c85e7dd"
+  },
+  "native_result": "pending; diagnostic preparation does not establish product-supervisor qualification"
+}

@@ -1,0 +1,10 @@
+--- before/tests/native_coexistence.rs
++++ after/tests/native_coexistence.rs
+@@ -558,6 +558,7 @@
+     p.utm.proxy.tls.enabled = true;
+     p.utm.proxy.tls.upstream_ca_certificates_pem = vec![fs::read_to_string(origin_ca)?];
+     p.utm.redis.enabled = true;
++    p.utm.antivirus.automatic_updates = true;
+     p.utm.antivirus.max_object_bytes = 16384;
+     p.utm.antivirus.max_expanded_bytes = 65536;
+     p.qos = queues();

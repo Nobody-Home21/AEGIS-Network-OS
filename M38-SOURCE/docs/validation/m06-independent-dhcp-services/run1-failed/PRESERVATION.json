@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "result": "FAIL",
+  "scope": "Original scoped services library invocation retained unchanged",
+  "passed": 7,
+  "failed": 3,
+  "ignored": 0,
+  "filtered": 222,
+  "all_inputs_unchanged": true,
+  "failure": "Three new recovery tests used tempfile directory authority broader than the required private0700 controller directory; the intended product guard refused before ledger operations",
+  "production_relaxation": false,
+  "next_delta": "Test-only explicit0700 fixture creation; independent UI edits will be bound to a fresh full snapshot",
+  "records": [
+    {
+      "path": "PROGRESS.json",
+      "bytes": 2202,
+      "sha256": "0d23f6b54bfb1d87d2e2f65b860e21ec6a372b8f8863f9a5698eb19f7969a96f"
+    },
+    {
+      "path": "RESULTS.json",
+      "bytes": 2620,
+      "sha256": "c8af67941fc480da872c6fdc94927bed88114e460cf167d026d12eb166b1d7aa"
+    },
+    {
+      "path": "inputs-after.json",
+      "bytes": 79640,
+      "sha256": "97b8afc30728056187f506b7ec43e56deda3151315aacb15c68231d594902528"
+    },
+    {
+      "path": "inputs-before.json",
+      "bytes": 79640,
+      "sha256": "97b8afc30728056187f506b7ec43e56deda3151315aacb15c68231d594902528"
+    },
+    {
+      "path": "run.py",
+      "bytes": 3875,
+      "sha256": "3556e19c0e5e048f31906d6f0f1ee947c32148367c40d23c0afc0cfe4d3f0680"
+    },
+    {
+      "path": "services-library.command.json",
+      "bytes": 810,
+      "sha256": "aec0a0260cab2225499233b7232991b73ca7834a36e5f5c07e4fed973c63fbee"
+    },
+    {
+      "path": "services-library.stderr.log",
+      "bytes": 322,
+      "sha256": "7e0b5a11c2789fe46bbd8984f1e476bd3a7db75f1e2bf97843d77c096c4725bb"
+    },
+    {
+      "path": "services-library.stdout.log",
+      "bytes": 2983,
+      "sha256": "c7fd9a0cf9e18f601f78d2cd2519f707ddf2b66d3413830d921d72e6e2982ea6"
+    },
+    {
+      "path": "recovery-before.rs",
+      "bytes": 10982,
+      "sha256": "65b5cb190a0b9e977bf802c3b6a12f6140eb5d66bd0c9a8699f4a99b29dac713",
+      "reconstruction": "Reverse only the private_fixture test-helper change, verified against original captured scope1 digest"
+    }
+  ]
+}

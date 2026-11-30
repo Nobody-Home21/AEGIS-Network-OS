@@ -1,0 +1,202 @@
+{
+  "iso_sha256": "36c843c4dcf1abee946df8b7f4410407a1e2890c601d1d5b8af9921105332066",
+  "iso_file": "aegis-source-x86_64.iso",
+  "initramfs_sha256": "3959d6ad0b548046a7597159a686a075b17762b01241da50ba2de9a943de3074",
+  "harness_sha256": "801232e0886f56124f4837ca3a547a1935241edf599e1755cd3607722ad52cbc",
+  "passed": 15,
+  "failure": "Persistent topology did not apply within its bounded confirmation window",
+  "input_sha256": {
+    "iso": "36c843c4dcf1abee946df8b7f4410407a1e2890c601d1d5b8af9921105332066",
+    "initramfs": "3959d6ad0b548046a7597159a686a075b17762b01241da50ba2de9a943de3074",
+    "harness": "801232e0886f56124f4837ca3a547a1935241edf599e1755cd3607722ad52cbc",
+    "vga_helpers": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f",
+    "console_helpers": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+  },
+  "inputs_unchanged": true,
+  "failure_type": "RuntimeError",
+  "failure_phase": "ISO startup: Installation complete.",
+  "checks": [
+    {
+      "test": "Unattended installed appliance accepts the requested admin/aegis web login",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated installation API reports appliance observations",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API proves a writable ext4 block-device mount for controller state",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API distinguishes live_media boot under BIOS",
+      "result": "PASS"
+    },
+    {
+      "test": "Installation API exposes the committed exact-image disk payload identity",
+      "result": "PASS"
+    },
+    {
+      "test": "Installer progress reaches a structured complete phase",
+      "result": "PASS"
+    },
+    {
+      "test": "Disk inventory reads real sysfs geometry without claiming unverified blankness",
+      "result": "PASS"
+    },
+    {
+      "test": "Administrator changes the shared password through authenticated HTTPS",
+      "result": "PASS"
+    },
+    {
+      "test": "Password change revokes the previous web session",
+      "result": "PASS"
+    },
+    {
+      "test": "Changed administrator password authenticates before the cold boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Saved administrator can configure persistent topology before disk-only reboot",
+      "result": "PASS"
+    },
+    {
+      "test": "Installed appliance exposes current interface configuration",
+      "result": "PASS"
+    },
+    {
+      "test": "Persistent topology change stages through the authenticated network API",
+      "result": "PASS"
+    },
+    {
+      "test": "Reachable persistent topology is confirmed before its rollback deadline",
+      "result": "PASS"
+    },
+    {
+      "test": "Persistent topology change stages through the authenticated network API",
+      "result": "PASS"
+    }
+  ],
+  "serial_device": false,
+  "startup_keyboard_input": false,
+  "keyboard_input": true,
+  "failure_console_diagnostics": true,
+  "disk_size_bytes": 536870912,
+  "diagnostic_only": true,
+  "qualification_complete": false,
+  "administrator_state_full_boot_checked": false,
+  "installation_api_checked": false,
+  "persistence_observations": [
+    {
+      "boot": {
+        "firmware": "bios",
+        "running_slot": null,
+        "source": "live_media"
+      },
+      "state": {
+        "capacity": {
+          "available_bytes": 164916224,
+          "free_bytes": 178714624,
+          "total_bytes": 178959360
+        },
+        "device_identity_matches": true,
+        "filesystem": "ext4",
+        "mount_point": "/var/lib/aegis",
+        "mounted": true,
+        "options": [
+          "rw",
+          "nosuid",
+          "nodev",
+          "noexec",
+          "relatime"
+        ],
+        "persistent": true,
+        "read_only": false,
+        "source": "/dev/vda4",
+        "status": "persistent"
+      },
+      "installation": {
+        "boot": "grub-bios-uefi-ab-initramfs",
+        "compatibility": "aegis-x86_64-grub-v1",
+        "complete": true,
+        "format": 2,
+        "initial_slot": "a",
+        "initramfs_sha256": "3959d6ad0b548046a7597159a686a075b17762b01241da50ba2de9a943de3074"
+      },
+      "installer": {
+        "blank_disks": 1,
+        "checked_at": 1795563729,
+        "device": "/dev/vda",
+        "eligible_disks": 2,
+        "message": "Installation complete. Persistent state is active; the next boot can run from disk without the ISO.",
+        "phase": "complete",
+        "progress_percent": 100,
+        "status": "installed"
+      },
+      "disks": [
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vda",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vda",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        },
+        {
+          "blank_verified": false,
+          "bytes": 536870912,
+          "device": "/dev/vdb",
+          "logical_sector_bytes": 512,
+          "model": null,
+          "name": "vdb",
+          "read_only": false,
+          "removable": false,
+          "selection_note": "Geometry only; blankness, holders, mounts and signatures are checked by the boot installer before any write.",
+          "supported_geometry": true
+        }
+      ]
+    }
+  ],
+  "credential_observations": [
+    {
+      "operation": "initial_shared_password_change",
+      "http_status": 200,
+      "elapsed_seconds": 3.418,
+      "changed": true,
+      "audit_recorded": true,
+      "error": "",
+      "visible_local_login_reached_before_api": true
+    }
+  ],
+  "topology_full_boot_checked": false,
+  "topology_observations": [],
+  "topology_stage_failure_observations": [
+    {
+      "commit_id": "network-9a5c8be1be6c2cbf",
+      "last_observation": {
+        "http_status": 200,
+        "pending": {},
+        "error": ""
+      }
+    }
+  ],
+  "legacy_iso_sha256": null,
+  "legacy_storage_preservation_checked": false,
+  "legacy_media_observations": [],
+  "firmware": "bios",
+  "emulator": {
+    "accelerator": "tcg",
+    "virtual_cpus": 1,
+    "thread_mode": "single",
+    "cpu_model": "max",
+    "memory_mib": 768
+  },
+  "scope": "BIOS appliance; disposable QEMU virtio disks only; no host device or mount; initial-topology diagnostic only, no disk-only/UEFI/full-matrix qualification",
+  "temporary_disks_and_screenshots_removed": true,
+  "journal_replayed_on_private_inspection_copy": false,
+  "record_class": "Pre-release single-vCPU diagnostic: password succeeded; rejected group value rolled back; no full-boot qualification"
+}

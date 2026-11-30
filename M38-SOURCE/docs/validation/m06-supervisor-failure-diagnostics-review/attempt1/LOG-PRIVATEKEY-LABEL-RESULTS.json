@@ -1,0 +1,20 @@
+{
+  "scope": "Synthetic explicit PrivateKey label + 44-byte placeholder refusal check; no real key or appliance invocation",
+  "input_sha256": "bfb646399c3f643d2eeaa86d3ccc8b739c85bfa2c2b782192e64ec36ad4016e3",
+  "results": [
+    {
+      "runtime": "host",
+      "exit": 0,
+      "synthetic_private_key_label_and_value_exported": true,
+      "output_bytes": 93,
+      "output_sha256": "93d90b89c62aba170b0298f4fa6dffd423df54eb46cc996a6536d26f81159f4c"
+    },
+    {
+      "runtime": "shipped_busybox",
+      "exit": 0,
+      "synthetic_private_key_label_and_value_exported": true,
+      "output_bytes": 93,
+      "output_sha256": "93d90b89c62aba170b0298f4fa6dffd423df54eb46cc996a6536d26f81159f4c"
+    }
+  ]
+}

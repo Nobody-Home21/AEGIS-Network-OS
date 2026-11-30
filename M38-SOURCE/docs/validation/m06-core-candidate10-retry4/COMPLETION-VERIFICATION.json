@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "actual_completed_core_image10_retry4",
+  "verified_utc": "2026-11-25T12:52:02.260498+00:00",
+  "success": true,
+  "distinct_assertion_groups": {
+    "outer": 63,
+    "legacy_native_services": 70,
+    "core_network": 69,
+    "core_services": 52,
+    "core_inspection": 32,
+    "core_inspection6": 32
+  },
+  "inputs_unchanged": true,
+  "appliance_iso_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "controller_sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+  "diagnostic_iso_sha256": "62207df7b220d634370b06d3fce5a42ef2b36f0f9e5b1978abab414b7135fd03",
+  "diagnostic_media_all30_files_extracted_and_matched_to_completed_parent": true,
+  "inspection_script_sha256": "60271d90e143e04e949aa235274bb0dc56407aa65e4a08ad07ccd17d3f4af1a3",
+  "records": [
+    {
+      "name": "services-topology-results.json",
+      "bytes": 19887,
+      "sha256": "0db99672e02e4d9f87978c7d0ec2f1812d1b5912c83f73e8da6634e7c6206dfa"
+    },
+    {
+      "name": "native-services.log",
+      "bytes": 9601,
+      "sha256": "26df766b881d31ba35d9932f93a80855b2ddf36f361c6ea1cab57404373b3e30"
+    },
+    {
+      "name": "core-network.log",
+      "bytes": 18650,
+      "sha256": "3ed1d293d7026a287c88a76c23b074df51ffa6ce8ae500ccbf3b33b46980c7f4"
+    },
+    {
+      "name": "core-services.log",
+      "bytes": 8743,
+      "sha256": "25a92178eeb8a4000824334dc1cffe3d327c857f52ef60b293163527c261da1d"
+    },
+    {
+      "name": "core-inspection.log",
+      "bytes": 4200,
+      "sha256": "68923ec674d620fcb907ee6d3066efb5887ff04af5c958c1938bf1dcef19f6ff"
+    },
+    {
+      "name": "core-inspection6.log",
+      "bytes": 4336,
+      "sha256": "de96b2b05bb0df12ae051d362b157f7cdc7bf0801642687b61665007f04d4e5e"
+    },
+    {
+      "name": "arp-headers.json",
+      "bytes": 21178,
+      "sha256": "58a9f7d7ecf0c20ab271dd548d4a14bddccc91991b7e7757d3f773491c35ecc0"
+    },
+    {
+      "name": "product-dns-peer.log",
+      "bytes": 491,
+      "sha256": "f6bb836fd9897cf8130aeb304f516a7dc788602670640564d7b9654eb52c2a6a"
+    },
+    {
+      "name": "native-status.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "DIAGNOSTIC-MEDIA-RESTORATION.json",
+      "bytes": 6874,
+      "sha256": "a752501846df954991afc1dfaced23ee950986fa15e009307a839e32f86b292a"
+    },
+    {
+      "name": "diagnostic-media.iso.gz",
+      "bytes": 2964403,
+      "sha256": "b619b1d58401f51ad58db7dc16d97705312178fef852c5a78d8f15ab4ce1d5dc"
+    }
+  ],
+  "private_capture_exported": false,
+  "scope": "Diskless isolated BIOS engineering-image core gate.63 outer assertions and five separately counted child suites; no installed persistence, source-userland build or product-supervisor qualification is inferred. Prior failed core attempts remain retained."
+}

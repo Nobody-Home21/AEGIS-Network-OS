@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "76e5f163c3fd444e652d16ff085a57e7953e0963c9322d2888c830a77f601049",
+    "diagnostic_iso": "bb8aeb2501d33a549162bd4eae13a7a1d23b5e39eda8a2a36db6f36d0eedee71",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "passed": true,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 4096,
+  "fixture_script": "run.sh",
+  "network_mode": "no virtual network interfaces",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06.1",
+    "root": "79a1c4b5a4a0dceb87dac3c816ca5bb920a5e8fab922129b8a6c0d9aa8d5488c"
+  },
+  "outcome": {
+    "exit": "0",
+    "bytes": "1463",
+    "digest": "fda31f0738a881b89dbab4203df4f22a794009ab5a30aa96e2019d1a85a19196"
+  },
+  "compressed_log": {
+    "bytes": "820",
+    "digest": "452704ac610b23ae7428478f08e4cb7d73afc12f07801939e4ae87cf32cb579a"
+  },
+  "guest_log_sha256": "fda31f0738a881b89dbab4203df4f22a794009ab5a30aa96e2019d1a85a19196",
+  "guest_log": "geo-qos-advanced-run2.guest.log",
+  "inputs_unchanged": true
+}

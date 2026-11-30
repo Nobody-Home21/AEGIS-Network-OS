@@ -1,0 +1,15 @@
+   Compiling aegis-network-os v0.4.0 (/workspace/scratch/5a846f06f2fa/aegis-network-os)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.62s
+     Running unittests src/lib.rs (target/debug/build/aegis-network-os/561a791158b1fca6/out/aegis-561a791158b1fca6)
+
+running 7 tests
+test auth::tests::hash_parser_rejects_arguments_and_unsupported_costs ... ok
+test auth::tests::hash_deadline_and_operation_gate_preserve_bounded_work ... ok
+test auth::tests::login_attempt_budget_is_bounded ... ok
+test auth::tests::helper_failures_have_fixed_secret_free_diagnostics ... ok
+test auth::tests::helper_output_limit_rejects_truncated_results ... ok
+test auth::tests::helper_deadline_terminates_and_reaps_child ... ok
+test auth::tests::default_login_rotation_and_session_revocation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 99 filtered out; finished in 0.68s
+

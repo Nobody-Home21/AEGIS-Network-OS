@@ -1,0 +1,584 @@
+{
+  "all_preservation_inputs_unchanged_after": true,
+  "copied_files": [
+    {
+      "bytes": 117498,
+      "mode": 420,
+      "preserved": "short/build/BUILD-INPUTS-2.json",
+      "sha256": "2bcf4f822b11a5f63ce53b232109d7dc19f2fd0559dd23d470f38bad717565fa",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/BUILD-INPUTS-2.json"
+    },
+    {
+      "bytes": 117251,
+      "mode": 420,
+      "preserved": "short/build/BUILD-INPUTS.json",
+      "sha256": "354dfadeda1b47cb6c7eaeed436e15df3b3d38a23b2c16800a3f05c292ee4114",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/BUILD-INPUTS.json"
+    },
+    {
+      "bytes": 213,
+      "mode": 420,
+      "preserved": "short/build/BUILD-RESULT-2.json",
+      "sha256": "aade4fb1dda81086fc864bcc9c40521e4e5be05917efe8cbd7d576306fcbfc74",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/BUILD-RESULT-2.json"
+    },
+    {
+      "bytes": 125,
+      "mode": 420,
+      "preserved": "short/build/BUILD-RESULT.json",
+      "sha256": "8c9e33afa41c4f29a64a2c46c7b218717f1d0395bb319cd86dc19d6344fb0bc8",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/BUILD-RESULT.json"
+    },
+    {
+      "bytes": 480,
+      "mode": 420,
+      "preserved": "short/build/RUN-INPUTS.json",
+      "sha256": "20a62c1e759017bfb2d702cace358e7a16bd9268c50fb133ade67d1218ff108d",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/RUN-INPUTS.json"
+    },
+    {
+      "bytes": 266,
+      "mode": 420,
+      "preserved": "short/build/RUN-RESULT.json",
+      "sha256": "4cea98cb8167d2cd1825cedfa63f24331c9ffc027cb85ba8c3d62a366fa5729c",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/RUN-RESULT.json"
+    },
+    {
+      "bytes": 10911,
+      "mode": 420,
+      "preserved": "short/build/reproduce.rs",
+      "sha256": "59871450c794bb847dfffac9898182da347bcbce90da0030a5143dfa9a5a7d82",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/reproduce.rs"
+    },
+    {
+      "bytes": 44,
+      "mode": 420,
+      "preserved": "short/build/reproduction.log",
+      "sha256": "b5bd28a8697c502f84e124ef0e690705c19eca1cf10e38f6d12fb0dbd587227b",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/reproduction.log"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "preserved": "short/build/rustc-2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/rustc-2.log"
+    },
+    {
+      "bytes": 15050,
+      "mode": 420,
+      "preserved": "short/build/rustc.log",
+      "sha256": "c800293911f876c90655de518be66513c78714ab1b2fe53148a4a27b597da23a",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-repro17/rustc.log"
+    },
+    {
+      "bytes": 2712,
+      "mode": 420,
+      "preserved": "short/inputs/BINDINGS-initial-no-nics-plan.json",
+      "sha256": "a744c8c0eea31c1fc080916b1a75d10a18ceede7032a36805454f89218357781",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-inputs/BINDINGS-initial-no-nics-plan.json"
+    },
+    {
+      "bytes": 2929,
+      "mode": 420,
+      "preserved": "short/inputs/BINDINGS.json",
+      "sha256": "000f0f6362cb5ca1fa1c153ea1c45b496dd405b1a787c5f720be99ab521888ad",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-inputs/BINDINGS.json"
+    },
+    {
+      "bytes": 65,
+      "mode": 420,
+      "preserved": "short/inputs/expected-controller.sha256",
+      "sha256": "4d5063ddcd9987ae050de0f75b30b5989fa9667db9fbbdde575dc8cb60b31b46",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-inputs/expected-controller.sha256"
+    },
+    {
+      "bytes": 65,
+      "mode": 420,
+      "preserved": "short/inputs/expected-reproducer.sha256",
+      "sha256": "d5fee8ef713d7c1f20b9b68b37d7c6b1b1c86800284603cefb36eb0c56b5a7e7",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-inputs/expected-reproducer.sha256"
+    },
+    {
+      "bytes": 65,
+      "mode": 420,
+      "preserved": "short/inputs/expected-root.sha256",
+      "sha256": "d21cbd6ae7ddbe5c58b2eb1c64172eed0b01e3a0977f737197dea5574895cc39",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-inputs/expected-root.sha256"
+    },
+    {
+      "bytes": 6085,
+      "mode": 420,
+      "preserved": "short/inputs/run-bound-guest.py",
+      "sha256": "243b0d02f495f02ee58fa7ec1768e2a8914e6172075198ffb55157a638f830c3",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-inputs/run-bound-guest.py"
+    },
+    {
+      "bytes": 2188,
+      "mode": 493,
+      "preserved": "short/inputs/run.sh",
+      "sha256": "8cfda77654349946235efc21ca923797e60457131ae42ef47677ef515e42dfc8",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-inputs/run.sh"
+    },
+    {
+      "bytes": 2453,
+      "mode": 420,
+      "preserved": "short/media/BUILD-COMMAND.json",
+      "sha256": "e75397f9f3c270b1f897e5c985d220313dbd04c0c218208edf31159930095b95",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-media/BUILD-COMMAND.json"
+    },
+    {
+      "bytes": 1946,
+      "mode": 420,
+      "preserved": "short/media/READBACK.json",
+      "sha256": "78ccc3814ca23d552e71f030537801bcc1e728f1944ea076cfad539f128b60cc",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-media/READBACK.json"
+    },
+    {
+      "bytes": 269,
+      "mode": 420,
+      "preserved": "short/media/build.log",
+      "sha256": "3a7f2b09ce3dbde8c2290407d1d07d1e721b9d168c5d6c31e19ed0f8e840e7ea",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-media/build.log"
+    },
+    {
+      "bytes": 1677,
+      "mode": 420,
+      "preserved": "short/media/diagnostic.manifest.json",
+      "sha256": "b0529386570a259566c071f00f67a2648f7a90c59d54ed61ef79ca394c50957f",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-media/diagnostic.manifest.json"
+    },
+    {
+      "bytes": 700,
+      "mode": 420,
+      "preserved": "short/media/readback.log",
+      "sha256": "a6ab9943fe7f75c931ab63767a83d005901196f255a1c889a38f4ae19c796ce1",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-media/readback.log"
+    },
+    {
+      "bytes": 719,
+      "mode": 420,
+      "preserved": "short/guest/COMMAND.json",
+      "sha256": "2cf76b14c57391f1ecc9343b51160511b3f20bb30c1d7328b84dd61abdb1274c",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-guest/COMMAND.json"
+    },
+    {
+      "bytes": 264084,
+      "mode": 420,
+      "preserved": "short/guest/INPUT-BINDINGS.json",
+      "sha256": "549ab471bdf90f718ff6ee272d1a4d563ff27f8e7829574af09b4d42a57bbc68",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-guest/INPUT-BINDINGS.json"
+    },
+    {
+      "bytes": 34902,
+      "mode": 420,
+      "preserved": "short/guest/REPRODUCTION-READBACK.json",
+      "sha256": "428e7fdc13bd51d4dbc3790ed48927faba24fa26c1ab6e46c97dc89380c94700",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-guest/REPRODUCTION-READBACK.json"
+    },
+    {
+      "bytes": 569,
+      "mode": 420,
+      "preserved": "short/guest/RESULT.json",
+      "sha256": "4fea051e5f4d9f08682baef073d7d079dc867b2a80bf7d9e4b1b609aa9ded525",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-guest/RESULT.json"
+    },
+    {
+      "bytes": 5987,
+      "mode": 420,
+      "preserved": "short/guest/SUMMARY.json",
+      "sha256": "6aae9c4b509084683565a46c5ba3e5b90287773668bedf1d1acedb16488e0631",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-guest/SUMMARY.json"
+    },
+    {
+      "bytes": 36224,
+      "mode": 420,
+      "preserved": "short/guest/diagnosis.guest.log",
+      "sha256": "389ec0fe8d57e973b1074eafa9a4ad7c459abc893b1a01836f1d7375df4a007c",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-guest/diagnosis.guest.log"
+    },
+    {
+      "bytes": 1227,
+      "mode": 420,
+      "preserved": "short/guest/diagnosis.json",
+      "sha256": "3d7c3e4aab64789d21743e947a54f18c08eb5e50de2ab8dc3f9dbffd3a87cab2",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-guest/diagnosis.json"
+    },
+    {
+      "bytes": 36225,
+      "mode": 420,
+      "preserved": "short/guest/harness.log",
+      "sha256": "925bd5eb0ea1e7edb79c3f05fba9c72e20a1fdc19dd5c5ce718856faf5b86321",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-guest/harness.log"
+    },
+    {
+      "bytes": 118030,
+      "mode": 420,
+      "preserved": "long/build/BUILD-INPUTS.json",
+      "sha256": "19acad3f13a31d95cad043420ab6fe61630d7ebe936814c84862aa93e25dd5a9",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-long-repro17/BUILD-INPUTS.json"
+    },
+    {
+      "bytes": 254,
+      "mode": 420,
+      "preserved": "long/build/BUILD-RESULT.json",
+      "sha256": "f2d59be10c5212448146882e8a840d5bda4ed43bc9e428425c681088a3cc067b",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-long-repro17/BUILD-RESULT.json"
+    },
+    {
+      "bytes": 4471,
+      "mode": 420,
+      "preserved": "long/build/driver-from-short.diff",
+      "sha256": "785cda0c84cf09119567d2ddb0981cd21ae8c7f7d47f57cdda1bc0a5384ef8f5",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-long-repro17/driver-from-short.diff"
+    },
+    {
+      "bytes": 10474,
+      "mode": 420,
+      "preserved": "long/build/reproduce.rs",
+      "sha256": "70801869d4cba33d39df443e76115f0f8fa05c6c13b33a5dd6d4124bc7ac3d42",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-long-repro17/reproduce.rs"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "preserved": "long/build/rustc.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/control-starvation-long-repro17/rustc.log"
+    },
+    {
+      "bytes": 3389,
+      "mode": 420,
+      "preserved": "long/inputs/BINDINGS.json",
+      "sha256": "d04934009164a7fcabeba7151a0c24eafb2fd831bf708b6da90ca483e7bcd136",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-inputs/BINDINGS.json"
+    },
+    {
+      "bytes": 65,
+      "mode": 420,
+      "preserved": "long/inputs/expected-controller.sha256",
+      "sha256": "4d5063ddcd9987ae050de0f75b30b5989fa9667db9fbbdde575dc8cb60b31b46",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-inputs/expected-controller.sha256"
+    },
+    {
+      "bytes": 65,
+      "mode": 420,
+      "preserved": "long/inputs/expected-reproducer.sha256",
+      "sha256": "3200b4101b2a281a6d66cc53ca1bbd7fbeeaf44ff48c29febe23649624bfd922",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-inputs/expected-reproducer.sha256"
+    },
+    {
+      "bytes": 65,
+      "mode": 420,
+      "preserved": "long/inputs/expected-root.sha256",
+      "sha256": "d21cbd6ae7ddbe5c58b2eb1c64172eed0b01e3a0977f737197dea5574895cc39",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-inputs/expected-root.sha256"
+    },
+    {
+      "bytes": 6110,
+      "mode": 420,
+      "preserved": "long/inputs/run-bound-guest.py",
+      "sha256": "f06ea1a359eee3066008c2ad8cb2e826bc1f007c5a9d443bbd117a4cc3996110",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-inputs/run-bound-guest.py"
+    },
+    {
+      "bytes": 2389,
+      "mode": 493,
+      "preserved": "long/inputs/run.sh",
+      "sha256": "04bb98bb37aa8331adfb5b4b902fb05941daa09fa7f833e6e101913c74a8e060",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-inputs/run.sh"
+    },
+    {
+      "bytes": 2503,
+      "mode": 420,
+      "preserved": "long/media/BUILD-COMMAND.json",
+      "sha256": "ee9cb2bfff4905e212efcf668b00c21b3284269d64c2083fa044fbe5f25a0f23",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-media/BUILD-COMMAND.json"
+    },
+    {
+      "bytes": 1956,
+      "mode": 420,
+      "preserved": "long/media/READBACK.json",
+      "sha256": "7dc42120f096190c1cdbfac3d9abbeff9fd35e5885f06994bac3e16220df8e28",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-media/READBACK.json"
+    },
+    {
+      "bytes": 274,
+      "mode": 420,
+      "preserved": "long/media/build.log",
+      "sha256": "4856651b949a039abfb6d40182b116c8db90bb02bf5e149b08f38957602a6ab7",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-media/build.log"
+    },
+    {
+      "bytes": 1677,
+      "mode": 420,
+      "preserved": "long/media/diagnostic.manifest.json",
+      "sha256": "c17cdd386d4c2e3d4727de23e9a4854f28ea7a2fdddd3d5f8da1ad8d92dfc215",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-media/diagnostic.manifest.json"
+    },
+    {
+      "bytes": 710,
+      "mode": 420,
+      "preserved": "long/media/readback.log",
+      "sha256": "ac97345f106cee30ba5f8790f18073b8f7f635c4a433fc5d454621bdd0d0603b",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-media/readback.log"
+    },
+    {
+      "bytes": 729,
+      "mode": 420,
+      "preserved": "long/guest/COMMAND.json",
+      "sha256": "e971b375bc54a3643f42ed96c29478a921af6182f7914bb32c863623e3d192ee",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/COMMAND.json"
+    },
+    {
+      "bytes": 264124,
+      "mode": 420,
+      "preserved": "long/guest/INPUT-BINDINGS.json",
+      "sha256": "067a6fc3cb85d8275c666a2f291bd69988b3b7a441d40eb888026a464d6895ba",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/INPUT-BINDINGS.json"
+    },
+    {
+      "bytes": 22105,
+      "mode": 420,
+      "preserved": "long/guest/REPRODUCTION-READBACK.json",
+      "sha256": "ac35d3d4853cbd31d10183782b36732cea60f0966ca2e56f23ffbbc99a51f104",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/REPRODUCTION-READBACK.json"
+    },
+    {
+      "bytes": 568,
+      "mode": 420,
+      "preserved": "long/guest/RESULT.json",
+      "sha256": "a7dd673ffb13999361821d9486ca76d0919756243e0bdccee1b3e88eaed51bf5",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/RESULT.json"
+    },
+    {
+      "bytes": 1224,
+      "mode": 420,
+      "preserved": "long/guest/SOURCE17-UNCHANGED-AFTER.json",
+      "sha256": "baa183e9769b8da94b13ba9e90c000d3de15007caa5220ec62c6feffc2b7ab41",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/SOURCE17-UNCHANGED-AFTER.json"
+    },
+    {
+      "bytes": 2664,
+      "mode": 420,
+      "preserved": "long/guest/SUMMARY.json",
+      "sha256": "7c221e3e32136902fcdc0c5c4bd8f4bf90dcad18ab7144a2b3155b659873a513",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/SUMMARY.json"
+    },
+    {
+      "bytes": 23047,
+      "mode": 420,
+      "preserved": "long/guest/diagnosis.guest.log",
+      "sha256": "8150dd521f4ad3e0380e221e02638f54411017f1cf436db604a475d8e9c1c13a",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/diagnosis.guest.log"
+    },
+    {
+      "bytes": 1227,
+      "mode": 420,
+      "preserved": "long/guest/diagnosis.json",
+      "sha256": "a50e6228cf9f58f677e9b3e1465717a8ca98961e5e1c96d2ba3a01890b368588",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/diagnosis.json"
+    },
+    {
+      "bytes": 23048,
+      "mode": 420,
+      "preserved": "long/guest/harness.log",
+      "sha256": "b45d5eac724587858ea9c8832ec2457272098b08821dc2d58a85bdbb7208e13f",
+      "source": "/workspace/scratch/b970c68c70bb/control-repro17-long-guest/harness.log"
+    },
+    {
+      "bytes": 82603,
+      "mode": 420,
+      "preserved": "qualification17/frozen-inputs.json",
+      "sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9",
+      "source": "/workspace/scratch/b970c68c70bb/qualification17/frozen-inputs.json"
+    },
+    {
+      "bytes": 371458,
+      "mode": 420,
+      "preserved": "qualification17/source-results.json",
+      "sha256": "4ded6280a18c83a61adcf9f5bc9f8ae4ed2c0b932279903c63115acde66e52f7",
+      "source": "/workspace/scratch/b970c68c70bb/qualification17/source-results.json"
+    },
+    {
+      "bytes": 464,
+      "mode": 420,
+      "preserved": "qualification17/controller.json",
+      "sha256": "5b28735bd264b41c1d12fb64adb8cd82e85061c43f73628cf40122bcd49a8140",
+      "source": "/workspace/scratch/b970c68c70bb/qualification17/controller.json"
+    },
+    {
+      "bytes": 793,
+      "mode": 420,
+      "preserved": "qualification17/release-build.command.json",
+      "sha256": "47b4fa76251cc38650c7bbfb6d036ecf08589ed7f3be4b50fb1774e102e46468",
+      "source": "/workspace/scratch/b970c68c70bb/qualification17/release-build.command.json"
+    },
+    {
+      "bytes": 181916,
+      "mode": 420,
+      "preserved": "qualification17/release-build.stdout.log",
+      "sha256": "d5472ae2a80cabdf5a12805951cbcd9e4fbe71dd86056636219d3cb16f3a1350",
+      "source": "/workspace/scratch/b970c68c70bb/qualification17/release-build.stdout.log"
+    },
+    {
+      "bytes": 62,
+      "mode": 420,
+      "preserved": "qualification17/release-build.stderr.log",
+      "sha256": "b1bfdc52d1cea2d4e4c6812dd29fa654959a50500fdd854457dc805c093d389b",
+      "source": "/workspace/scratch/b970c68c70bb/qualification17/release-build.stderr.log"
+    },
+    {
+      "bytes": 6019,
+      "mode": 420,
+      "preserved": "engineering12/IMAGE-MANIFEST.json",
+      "sha256": "0efa3a363ea947534d6b6a2cc2821d9cb6d99e6f221216782a9d77eb51afeacf",
+      "source": "/workspace/scratch/b970c68c70bb/engineering12/IMAGE-MANIFEST.json"
+    },
+    {
+      "bytes": 1063,
+      "mode": 420,
+      "preserved": "engineering12/post-source17-builds.json",
+      "sha256": "2d39efd003b2b03a467c7fc45919f6004209445e67a3a637e49b5475f81a3498",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/post-source17-builds.json"
+    },
+    {
+      "bytes": 6722,
+      "mode": 420,
+      "preserved": "engineering12/INDEPENDENT-SOURCE-IMAGE-REVIEW.json",
+      "sha256": "2adca666c7ee45ee955d43bb2bc026638336dd706f9436f994e2552fb2ce8769",
+      "source": "/workspace/scratch/b970c68c70bb/qa12-preparation-run17/INDEPENDENT-SOURCE-IMAGE-REVIEW.json"
+    },
+    {
+      "bytes": 11234,
+      "mode": 420,
+      "preserved": "preserve-control-diagnosis17.py",
+      "sha256": "391310c1419394b2b75018669b73e72fa870dce2e0ba73e4425c80d8ca2b5201",
+      "source": "/workspace/scratch/b970c68c70bb/runtime/preserve-control-diagnosis17.py"
+    }
+  ],
+  "extracted_historical_source_files": [
+    {
+      "archive_member": "Cargo.toml",
+      "bytes": 1475,
+      "mode": 420,
+      "preserved": "frozen-source17/Cargo.toml",
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+    },
+    {
+      "archive_member": "Cargo.lock",
+      "bytes": 50306,
+      "mode": 420,
+      "preserved": "frozen-source17/Cargo.lock",
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c"
+    },
+    {
+      "archive_member": "src/main.rs",
+      "bytes": 28447,
+      "mode": 420,
+      "preserved": "frozen-source17/src/main.rs",
+      "sha256": "604fc1999032ca7c4bb1b8fccb62635100883c06d5e011145ff26f1cc0613968"
+    },
+    {
+      "archive_member": "src/control.rs",
+      "bytes": 30980,
+      "mode": 420,
+      "preserved": "frozen-source17/src/control.rs",
+      "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+    },
+    {
+      "archive_member": "src/server.rs",
+      "bytes": 55257,
+      "mode": 420,
+      "preserved": "frozen-source17/src/server.rs",
+      "sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d"
+    },
+    {
+      "archive_member": "src/runtime.rs",
+      "bytes": 106695,
+      "mode": 420,
+      "preserved": "frozen-source17/src/runtime.rs",
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904"
+    },
+    {
+      "archive_member": "src/maintenance.rs",
+      "bytes": 30774,
+      "mode": 420,
+      "preserved": "frozen-source17/src/maintenance.rs",
+      "sha256": "4141875368ba412afb42b3e9877a8305da852e9d12f3fddf01673bf2dd29fb76"
+    },
+    {
+      "archive_member": "src/frontend.rs",
+      "bytes": 9245,
+      "mode": 420,
+      "preserved": "frozen-source17/src/frontend.rs",
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+    },
+    {
+      "archive_member": "tests/native_utm.rs",
+      "bytes": 121754,
+      "mode": 420,
+      "preserved": "frozen-source17/tests/native_utm.rs",
+      "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44"
+    },
+    {
+      "archive_member": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise",
+      "bytes": 6613,
+      "mode": 493,
+      "preserved": "frozen-source17/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-supervise",
+      "sha256": "025f03659ddfca3bd7b9935d5b023e4905bde63cb42be60db99240042e1ba0aa"
+    },
+    {
+      "archive_member": "appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "bytes": 6987,
+      "mode": 493,
+      "preserved": "frozen-source17/appliance/buildroot/board/x86_64/overlay/usr/sbin/aegis-network-monitor",
+      "sha256": "3beef685d773c336c76886f1329f20ad274599c2732e9d2d8138960ced8fb217"
+    },
+    {
+      "archive_member": "appliance/validation/utm-supervisor-selftest.sh",
+      "bytes": 12793,
+      "mode": 420,
+      "preserved": "frozen-source17/appliance/validation/utm-supervisor-selftest.sh",
+      "sha256": "d2223c1518714f24bdacaa5035a9660d4cfddb0f9badf865c69e4ff9e2493cc5"
+    },
+    {
+      "archive_member": "appliance/validation/build-native-fixture.py",
+      "bytes": 3416,
+      "mode": 493,
+      "preserved": "frozen-source17/appliance/validation/build-native-fixture.py",
+      "sha256": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3"
+    },
+    {
+      "archive_member": "appliance/validation/native-engine-guest-check.py",
+      "bytes": 10206,
+      "mode": 493,
+      "preserved": "frozen-source17/appliance/validation/native-engine-guest-check.py",
+      "sha256": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+    },
+    {
+      "archive_member": "appliance/validation/boot-check.py",
+      "bytes": 32627,
+      "mode": 493,
+      "preserved": "frozen-source17/appliance/validation/boot-check.py",
+      "sha256": "1a41b09060de1b3c8dc4a62a616058897884dab46afa11d1c17232667ffdfa0f"
+    },
+    {
+      "archive_member": "appliance/validation/origin-boot-check.py",
+      "bytes": 28254,
+      "mode": 493,
+      "preserved": "frozen-source17/appliance/validation/origin-boot-check.py",
+      "sha256": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809"
+    }
+  ],
+  "private_material_included": false,
+  "result": "PASS",
+  "schema_version": 1,
+  "source17_archive": {
+    "bytes": 21515005,
+    "mode": 420,
+    "path": "/workspace/scratch/b970c68c70bb/qualification17/frozen-inputs.tar.gz",
+    "sha256": "bf4f6ca46cddbb47671f006078529b7a969de8801c4b5e1b2244810275880876"
+  },
+  "source17_manifest_sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9"
+}

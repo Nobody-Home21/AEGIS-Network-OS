@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/build/aegis-network-os/865adca464778b33/out/policy_compiler-865adca464778b33",
+    "--test-threads=1",
+    "--format=pretty",
+    "--color=never"
+  ],
+  "cwd": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-policy_compiler-run",
+  "seconds": 0.008,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795621708866071236,
+    "path": "test-policy_compiler-run.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 967,
+    "mode": 420,
+    "mtime_ns": 1795621708867025577,
+    "path": "test-policy_compiler-run.stdout.log",
+    "sha256": "de43b6c1542e610cd8ef6f03be54aa495cd15a9b43a311351145ea47573aea51"
+  }
+}

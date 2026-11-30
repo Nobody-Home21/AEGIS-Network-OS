@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "source_sha256": "34f7420a2b3f83983099e327fe7940fc2ed1ed3cd8b3c72f81d2052272b34257",
+  "packaged": {
+    "mode": "-rwxr-xr-x",
+    "owner": "0/0",
+    "size_or_device": "174712",
+    "timestamp": "1970-01-01 00:00:00",
+    "sha256": "34f7420a2b3f83983099e327fe7940fc2ed1ed3cd8b3c72f81d2052272b34257",
+    "links": 1
+  },
+  "actual_packaged_dependency_closure": [
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/lib/x86_64-linux-gnu",
+        "--list",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/usr/sbin/bridge"
+      ],
+      "exit": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x00007f66abc43000)\n\tlibmnl.so.0 => /workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/lib/x86_64-linux-gnu/libmnl.so.0 (0x00007f66abc04000)\n\tlibcap.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/lib/x86_64-linux-gnu/libcap.so.2 (0x00007f66abbf8000)\n\tlibc.so.6 => /workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/lib/x86_64-linux-gnu/libc.so.6 (0x00007f66aba04000)\n\t/lib64/ld-linux-x86-64.so.2 => /workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/lib64/ld-linux-x86-64.so.2 (0x00007f66abc45000)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/lib/x86_64-linux-gnu",
+        "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/root/usr/sbin/bridge",
+        "-V"
+      ],
+      "exit": 0,
+      "stdout": "bridge utility, 6.15.0\n",
+      "stderr": ""
+    }
+  ],
+  "host_network_operations": false,
+  "native_filtered_bridge_traffic_qualification": "Pending exact new-image guest"
+}

@@ -1,0 +1,72 @@
+{
+  "proof": {
+    "source_lock_sha256": "af141adedace9490a1a62fe14e51d9300d83a0bce967fa39ad24c4ff867d3c12",
+    "source_verification_sha256": "05d63d9f6594e269717cf3f877058fcfc4a5515502324e5f8f7e244c8ac121d2",
+    "build_dependencies_lock_sha256": "339101249328eec2b7401eff78192893ba439ccc02d528fa83828a78cbb317ec",
+    "build_dependencies_verification_sha256": "86e8cdada35c4f837f1598064b93931918decfe0466959b6856ce68872da556c",
+    "local_patch_sha256": "2de824cb3742a42f472647230235ba823ccd4ab9678c60c4fada464a7c2b91f1"
+  },
+  "tree_sha256": "85c5736b56e4ba6210a76aa701e50221980e108f0beb1cef60a9e2721763086f",
+  "debian_patches": [
+    {
+      "path": "0001-Default-configuration-file-for-debian.patch",
+      "sha256": "de86ca6fa23983e98aa85e91f8bf3dee609335df64afe889e6473193b630ca01"
+    },
+    {
+      "path": "0002-Change-default-file-locations-for-debian.patch",
+      "sha256": "bdc93f40e2e65d09180a2c98cfbe0e0c2c048c0713522dba93f689c702f7172a"
+    },
+    {
+      "path": "0005-Use-RuntimeDirectory-to-create-run-squid.patch",
+      "sha256": "43d6efc748882f593ef5f8c3dd90845b117a5be1532f926cf145ce5a492f0458"
+    },
+    {
+      "path": "0006-upstream-807ae4df2164defbb5f59b99282e24010b4a0b85.patch",
+      "sha256": "587a678eff65294df6ff4fc6e05ec8827cce15ed751c2c26697b165659e6d038"
+    },
+    {
+      "path": "CVE-2025-62168.patch",
+      "sha256": "ffc3587c86b17b38590ca4bc72d417e4e92f5ea424dd22605197a6a381f71d87"
+    },
+    {
+      "path": "CVE-2025-59362.patch",
+      "sha256": "5a6b7967e5ae387a628be0b47f5bed16284ab318fed1421581ead429cc3a7582"
+    },
+    {
+      "path": "CVE-2026-33515.patch",
+      "sha256": "c2d14b879909d855f705ba57d88537cec20ba65430fa68847651b226506b03ef"
+    },
+    {
+      "path": "CVE-2026-33526.patch",
+      "sha256": "50a5857a26b6407d8519ce9aaebfd18c4a1549ecc82e698cc4ed17844bfa5adc"
+    },
+    {
+      "path": "CVE-2026-47729.patch",
+      "sha256": "828c1fad589871347bf5b00eb0631681c232abd0b1b862f21654cfa8ac052ff1"
+    },
+    {
+      "path": "CVE-2026-50012.patch",
+      "sha256": "c09d18edf972dcb5c08fb2e986ac4003b26c2596e241203d06717b1bc84a832b"
+    },
+    {
+      "path": "CVE-2026-32748.patch",
+      "sha256": "7bd60d5b4a23d35bbe3c3ad384fb0e7aee1fe5fbd8071cb78b2675bf2f645877"
+    },
+    {
+      "path": "CVE-2026-61642.patch",
+      "sha256": "2a03c8351bdd0c14ed428f2b7656e4fdad0834d7c6ddaaed2d128a5161015cc8"
+    },
+    {
+      "path": "CVE-2026-104786.patch",
+      "sha256": "aec651c0f6e982184abd7b84587ed56b808f27f8328508b2c6de5a2d6b60d5a8"
+    },
+    {
+      "path": "icap-username-encoding.patch",
+      "sha256": "4c09aaff3b5497c86cf46bf915a6e3210cc3aff519a724b914f3a4986d0b07e9"
+    },
+    {
+      "path": "CVE-2026-62846-523ed3b0.patch",
+      "sha256": "a7b3afb561fab6f7e43980b0ae5c03977dbc9c99b0c2c47ea15e6645382aebeb"
+    }
+  ]
+}

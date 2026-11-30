@@ -1,0 +1,17 @@
+{
+  "suite": "core-m05-dom",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/core-m05-dom.cjs"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "started_at": "2026-11-25T18:01:57.966634+00:00",
+  "environment_overrides": {
+    "AEGIS_BINARY": "/workspace/scratch/b970c68c70bb/qualification16/bin/aegis",
+    "AEGIS_UI_REPORT_DIR": "/workspace/scratch/b970c68c70bb/dom16/core-m05-dom/reports",
+    "TMPDIR": "/workspace/scratch/b970c68c70bb/dom16/core-m05-dom/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "port_isolation": "Unmodified suite obtains its own loopback ephemeral port; browser-smoke also uses a separate loopback fixture provider.",
+  "state_isolation": "Suite mkdtemp under its own fresh TMPDIR; lab enforcement only."
+}

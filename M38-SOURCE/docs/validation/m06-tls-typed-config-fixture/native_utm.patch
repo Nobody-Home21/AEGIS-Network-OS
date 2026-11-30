@@ -1,0 +1,281 @@
+--- before/tests/native_utm.rs
++++ after/tests/native_utm.rs
+@@ -337,6 +337,98 @@
+     slow_started: tokio::sync::Mutex<tokio::sync::mpsc::Receiver<SlowRequest>>,
+     cache_requests: Arc<AtomicUsize>,
+     requests: Arc<AtomicUsize>,
++    certificate_alerts: Arc<AtomicUsize>,
++    last_tls_failure: Arc<std::sync::Mutex<&'static str>>,
++}
++
++fn origin_tls_failure(error: &std::io::Error) -> (&'static str, bool) {
++    use rustls::{AlertDescription, Error};
++    match error.get_ref().and_then(|e| e.downcast_ref::<Error>()) {
++        Some(Error::AlertReceived(AlertDescription::BadCertificate)) => ("bad_certificate", true),
++        Some(Error::AlertReceived(AlertDescription::UnsupportedCertificate)) => {
++            ("unsupported_certificate", true)
++        }
++        Some(Error::AlertReceived(AlertDescription::CertificateRevoked)) => {
++            ("certificate_revoked", true)
++        }
++        Some(Error::AlertReceived(AlertDescription::CertificateExpired)) => {
++            ("certificate_expired", true)
++        }
++        Some(Error::AlertReceived(AlertDescription::CertificateUnknown)) => {
++            ("certificate_unknown", true)
++        }
++        Some(Error::AlertReceived(AlertDescription::UnknownCA)) => ("unknown_ca", true),
++        Some(Error::AlertReceived(_)) => ("other_tls_alert", false),
++        Some(_) => ("other_tls_error", false),
++        None => ("io_error_or_timeout", false),
++    }
++}
++
++// Observe only the diagnostic origin's normal TLS accept result. This does not
++// alter its certificate, client verification, TLS configuration or handshake.
++#[derive(Clone)]
++struct ObservedOriginAcceptor {
++    inner: axum_server::tls_rustls::RustlsAcceptor,
++    certificate_alerts: Arc<AtomicUsize>,
++    last_tls_failure: Arc<std::sync::Mutex<&'static str>>,
++}
++impl<S: Send + 'static> axum_server::accept::Accept<tokio::net::TcpStream, S>
++    for ObservedOriginAcceptor
++{
++    type Stream = <axum_server::tls_rustls::RustlsAcceptor as axum_server::accept::Accept<
++        tokio::net::TcpStream,
++        S,
++    >>::Stream;
++    type Service = S;
++    type Future = std::pin::Pin<
++        Box<dyn std::future::Future<Output = std::io::Result<(Self::Stream, S)>> + Send>,
++    >;
++
++    fn accept(&self, stream: tokio::net::TcpStream, service: S) -> Self::Future {
++        let future = axum_server::accept::Accept::accept(&self.inner, stream, service);
++        let alerts = self.certificate_alerts.clone();
++        let last = self.last_tls_failure.clone();
++        Box::pin(async move {
++            let result = future.await;
++            if let Err(error) = &result {
++                let (kind, certificate) = origin_tls_failure(error);
++                *last.lock().unwrap() = kind;
++                if certificate {
++                    alerts.fetch_add(1, Ordering::SeqCst);
++                }
++            }
++            result
++        })
++    }
++}
++
++#[test]
++fn origin_tls_observation_requires_an_actual_certificate_alert() {
++    for alert in [
++        rustls::AlertDescription::BadCertificate,
++        rustls::AlertDescription::CertificateUnknown,
++        rustls::AlertDescription::UnknownCA,
++    ] {
++        let error = std::io::Error::new(
++            std::io::ErrorKind::InvalidData,
++            rustls::Error::AlertReceived(alert),
++        );
++        assert!(origin_tls_failure(&error).1);
++    }
++    for error in [
++        std::io::Error::new(std::io::ErrorKind::UnexpectedEof, "inert EOF"),
++        std::io::Error::new(std::io::ErrorKind::TimedOut, "inert timeout"),
++        std::io::Error::new(
++            std::io::ErrorKind::InvalidData,
++            rustls::Error::AlertReceived(rustls::AlertDescription::HandshakeFailure),
++        ),
++        std::io::Error::new(
++            std::io::ErrorKind::InvalidData,
++            rustls::Error::AlertReceived(rustls::AlertDescription::InternalError),
++        ),
++    ] {
++        assert!(!origin_tls_failure(&error).1);
++    }
+ }
+ 
+ async fn wait_slow_origin(
+@@ -480,6 +572,17 @@
+     origin_at(cert, key, "127.0.0.1").await
+ }
+ async fn origin_at(cert: &Path, key: &Path, address: &str) -> Result<Origin> {
++    origin_at_mode(cert, key, address, false).await
++}
++async fn identity_origin_at(cert: &Path, key: &Path, address: &str) -> Result<Origin> {
++    origin_at_mode(cert, key, address, true).await
++}
++async fn origin_at_mode(
++    cert: &Path,
++    key: &Path,
++    address: &str,
++    close_response: bool,
++) -> Result<Origin> {
+     let config = axum_server::tls_rustls::RustlsConfig::from_pem_file(cert, key).await?;
+     let listener = std::net::TcpListener::bind((address, 0))?;
+     listener.set_nonblocking(true)?;
+@@ -491,6 +594,13 @@
+     let requests = cache_requests.clone();
+     let total_requests = Arc::new(AtomicUsize::new(0));
+     let total = total_requests.clone();
++    let certificate_alerts = Arc::new(AtomicUsize::new(0));
++    let last_tls_failure = Arc::new(std::sync::Mutex::new("none"));
++    let acceptor = ObservedOriginAcceptor {
++        inner: axum_server::tls_rustls::RustlsAcceptor::new(config),
++        certificate_alerts: certificate_alerts.clone(),
++        last_tls_failure: last_tls_failure.clone(),
++    };
+     let app = Router::new().route(
+         "/{*path}",
+         get(move |uri: Uri| {
+@@ -502,6 +612,11 @@
+                 let mut response = Response::builder()
+                     .status(200)
+                     .header("content-type", "application/octet-stream");
++                if close_response {
++                    // Only the short identity selector requests this origin
++                    // behavior. Product Squid persistence remains untouched.
++                    response = response.header("connection", "close");
++                }
+                 let bytes = match uri.path() {
+                     "/clean" => CLEAN.to_vec(),
+                     "/eicar" => EICAR.to_vec(),
+@@ -596,7 +711,8 @@
+         }),
+     );
+     tokio::spawn(async move {
+-        let _ = axum_server::from_tcp_rustls(listener, config)
++        let _ = axum_server::from_tcp(listener)
++            .acceptor(acceptor)
+             .handle(shutdown)
+             .serve(app.into_make_service())
+             .await;
+@@ -607,6 +723,8 @@
+         slow_started: tokio::sync::Mutex::new(slow_started),
+         cache_requests,
+         requests: total_requests,
++        certificate_alerts,
++        last_tls_failure,
+     })
+ }
+ fn proxy_client(config: &UtmConfig, paths: &UtmPaths) -> Result<reqwest::Client> {
+@@ -979,15 +1097,6 @@
+     report_tls_der(root, label, &leaf)
+ }
+ 
+-fn name_failure_count(paths: &UtmPaths) -> Result<usize> {
+-    Ok(String::from_utf8(utm::read_regular(
+-        &paths.run.join("proxy/cache.log"),
+-        2 * 1024 * 1024,
+-    )?)?
+-    .matches("SQUID_X509_V_ERR_DOMAIN_MISMATCH")
+-    .count())
+-}
+-
+ async fn reject_native_origin_name(
+     config: &UtmConfig,
+     paths: &UtmPaths,
+@@ -995,7 +1104,7 @@
+     host: &str,
+     label: &str,
+ ) -> Result<()> {
+-    let before = name_failure_count(paths)?;
++    let before = origin.certificate_alerts.load(Ordering::SeqCst);
+     let requests = origin.requests.load(Ordering::SeqCst);
+     let client = proxy_client(config, paths)?;
+     if let Ok(response) = client
+@@ -1012,11 +1121,24 @@
+         origin.requests.load(Ordering::SeqCst) == requests,
+         "native origin name mismatch reached the HTTP application: {label}"
+     );
+-    ensure!(
+-        name_failure_count(paths)? > before,
+-        "origin mismatch was not rejected by Squid's own certificate callback: {label}"
+-    );
+-    println!("PASS native origin identity rejection: {label}; upstream mismatch observed; no original HTTP request");
++    let observed = tokio::time::timeout(Duration::from_secs(3), async {
++        while origin.certificate_alerts.load(Ordering::SeqCst) <= before {
++            tokio::time::sleep(Duration::from_millis(10)).await;
++        }
++    })
++    .await;
++    let after = origin.certificate_alerts.load(Ordering::SeqCst);
++    println!(
++        "TLS_ORIGIN_REJECTION {}",
++        json!({"label":label,"certificate_alerts_before":before,"certificate_alerts_after":after,"last_failure":*origin.last_tls_failure.lock().unwrap(),"original_http_requests_before":requests,"original_http_requests_after":origin.requests.load(Ordering::SeqCst)})
++    );
++    ensure!(
++        observed.is_ok() && after > before,
++        "origin did not receive an actual certificate-related fatal TLS alert: {label}"
++    );
++    ensure!(origin.requests.load(Ordering::SeqCst) == requests,
++        "native origin name mismatch reached the HTTP application during alert observation: {label}");
++    println!("PASS native origin identity rejection: {label}; upstream certificate alert observed; no original HTTP request");
+     Ok(())
+ }
+ 
+@@ -1031,6 +1153,10 @@
+     ensure!(
+         fs::read_link("/proc/self/ns/net")? != fs::read_link("/proc/1/ns/net")?,
+         "initial appliance namespace forbidden"
++    );
++    ensure!(
++        fs::read_link("/proc/self/ns/mnt")? != fs::read_link("/proc/1/ns/mnt")?,
++        "TLS identity fixture requires private default-hosts mapping"
+     );
+     let links: Vec<Value> =
+         serde_json::from_slice(&native("/usr/sbin/ip", &["-j", "-d", "link", "show"])?)?;
+@@ -1103,12 +1229,12 @@
+     )?;
+     let (untrusted_cert, untrusted_key) =
+         make_origin_certificate(&root.join("untrusted"), &authority, false)?;
+-    let valid = origin_at(&valid_cert, &valid_key, GEO_ORIGIN).await?;
+-    let valid6 = origin_at(&valid_cert, &valid_key, "2001:db8::44").await?;
+-    let bad_ip = origin_at(&bad_ip_cert, &bad_ip_key, GEO_ORIGIN).await?;
+-    let bad_dns = origin_at(&bad_dns_cert, &bad_dns_key, GEO_ORIGIN).await?;
+-    let partial = origin_at(&partial_cert, &partial_key, GEO_ORIGIN).await?;
+-    let untrusted = origin(&untrusted_cert, &untrusted_key).await?;
++    let valid = identity_origin_at(&valid_cert, &valid_key, GEO_ORIGIN).await?;
++    let valid6 = identity_origin_at(&valid_cert, &valid_key, "2001:db8::44").await?;
++    let bad_ip = identity_origin_at(&bad_ip_cert, &bad_ip_key, GEO_ORIGIN).await?;
++    let bad_dns = identity_origin_at(&bad_dns_cert, &bad_dns_key, GEO_ORIGIN).await?;
++    let partial = identity_origin_at(&partial_cert, &partial_key, GEO_ORIGIN).await?;
++    let untrusted = identity_origin_at(&untrusted_cert, &untrusted_key, "127.0.0.1").await?;
+     let direct = reqwest::Client::builder()
+         .no_proxy()
+         .tls_info(true)
+@@ -1160,25 +1286,13 @@
+         let _ = preflight_diagnostics(&paths);
+         return Err(error.context("native TLS identity service activation"));
+     }
+-    // Diagnostic-only fixed host mapping and bounded certificate-error detail.
+-    // This does not disable any origin/client verification or alter system DNS.
+-    let hosts = paths.run.join("tls-diagnostic-hosts");
+-    fs::write(&hosts, format!("{GEO_ORIGIN} valid.utm.invalid one.wild.utm.invalid two.one.wild.utm.invalid wild.utm.invalid cn.utm.invalid part1.utm.invalid\n"))?;
+-    {
+-        use std::os::unix::fs::PermissionsExt;
+-        fs::set_permissions(&hosts, fs::Permissions::from_mode(0o644))?;
+-    }
+-    let mut generated = fs::OpenOptions::new()
+-        .append(true)
+-        .open(paths.run.join("squid.conf"))?;
+-    writeln!(
+-        generated,
+-        "hosts_file {}\ndebug_options ALL,1 83,2\nserver_persistent_connections off",
+-        path(&hosts)
+-    )?;
+-    generated.sync_all()?;
++    // The wrapper supplies only a private default /etc/hosts before startup.
++    // Native configuration stays byte-identical to the product compiler.
++    ensure!(
++        fs::read(paths.run.join("squid.conf"))? == utm::compile(&config, &paths)?.squid.as_bytes(),
++        "TLS diagnostic changed the product-compiled configuration"
++    );
+     utm::sync_actions(&paths, &[], &[], aegis::runtime::now(), true)?;
+-    tokio::time::sleep(Duration::from_millis(700)).await;
+     for (host, port, label, required_name) in [
+         (
+             GEO_ORIGIN,

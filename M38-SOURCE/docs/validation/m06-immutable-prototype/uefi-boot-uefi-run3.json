@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "iso_sha256": "7eb99060d32f4689fe351972abef61c4d15525ceec99ee0d7e3b0735aad4456c",
+    "rootfs_sha256": "e7b352357a8c9ca32fc611288d66b28b4b18627e60d62172ff564f8b7d457545",
+    "harness_sha256": "7d5e98c57b1dfaddec0ca57e2641c37ebd7bd9d14be7c360c8e84c893040a193",
+    "firmware": "uefi"
+  },
+  "checks": [
+    {
+      "test": "Unattended immutable-root boot reaches the visible VGA login",
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "scope": "Authenticated live read-only root; no disk installation or persistence",
+  "serial_device": false,
+  "writable_guest_disk": false,
+  "host_network_changes": false,
+  "failure": "Framed UEFI framebuffer observation did not complete",
+  "console_diagnostic": "AEGIS Network OS - local console\n\nConsole and web user: admin\n\nInitial password: [REDACTED CONSOLE CREDENTIAL]\n\nYou can change this shared password with passud or in web Settings.\n\nWeb console: https:77127.0.0.1:8443\n\nNetwork defaults and settings are applied automatically.\n\n[REDACTED CONSOLE CREDENTIAL] login: admin\n\nPassword :\n\nloginl4991]: root login on \u2018tty1\u2019\n\nAEGIS authenticated administrator console\n\nWeb username: admin Csame password as this console account)\n\nState storage: LIVE MEMORY: configuration is not verified persistent across reboot.\n\nBoot source: live media. The System > Installation page explains disk status.\n\nWeb console: https:77127.0.0.1:8443\n\nshaZo6 Fingerprint=2F :CD:7E:FE:70:AF :BE:FF:55:C6:76:36:F6:39:DE:46:C04:9E:43:A9:D0:59:B9:04:E6:57:FC:81:35:58:9D:AD\n\nManage interfaces and web access from the Network page.\n\nChange the shared administrator password with passud or web Settings.\n\nshow this information again with [REDACTED CONSOLE CREDENTIAL]\u2014-console\u2014info.\n\n[REDACTED CONSOLE CREDENTIAL]tt printf *\\nAEGISPROBE\u201csANn\u2019 BEGIN: printf \u2019fstype=\u2019: awk *$2==\"/\" {printf \u201cxs\",93}\u2019 -procvmounts: printf \u2019:ro=\u2019: awk \u2019\u00a72==\"\"\" && $4 ~ /(*1,Jro(,19)/ {prin\ntf 13\u2019 /proc-mounts: printf \u2019:denied='\u2019: if touch /[REDACTED CONSOLE CREDENTIAL]\u2014-root-urite-probe 2>/deuvsnull: then rm /[REDACTED CONSOLE CREDENTIAL]\u2014-root-urite-probe: printf 0; else printf 1: fi: printf *:dig\nest=\u2019:; if [C \"$(\u20accat srun/[REDACTED CONSOLE CREDENTIAL]\u2018rootfs.shaZ256)\" = \u2019 e?7b352357a8cIca3Z2fc611288d66b28b4b18627e60d62172f \u00a3564\u00a38b7d457545' J; then printf 1: else printf 0: fi: printf \u2019\n373 printf \u2019\\SnAEGISPROBE%sANn\u2019 END\n\nAEG ISPROBEBEG INA\n\nfstype=squashfs :ro=1:denied=1:digest=1:\n\nAEGISPROBEENDA\n\naeg ist\n"
+}

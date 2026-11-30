@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-11-25T13:03:07.010383+00:00",
+  "command": [
+    "python3",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/native-engine-guest-check.py",
+    "--tool-root",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root",
+    "--iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-validation-x86_64-bios.iso",
+    "--fixture-iso",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.iso",
+    "--fixture-script",
+    "utm-supervisor.sh",
+    "--isolated-nics",
+    "--memory-mib",
+    "6144",
+    "--timeout",
+    "900",
+    "--output",
+    "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/utm-supervisor-run2.json"
+  ],
+  "memory_available_kib": 6660068,
+  "image_sha256": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+  "medium_sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+  "runner_sha256": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d",
+  "scope": "One authorized actual product-supervisor retry; unchanged image10/controller/native ELF/API assertions. R5 adds failure-only bounded diagnostics; no native or mutation retry inside the fixture."
+}

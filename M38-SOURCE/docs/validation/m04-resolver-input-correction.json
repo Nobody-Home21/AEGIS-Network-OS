@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "Diagnostic transport correction; no production/image changes",
+  "previous_harness_sha256": "bd3e225e80a21f90b6d68c4ba0a1d66e05015ac42f4023a854ca882fd3c74619",
+  "harness_sha256": "a92fc3f7bde093ce5773c4893728323bd71aabca2cb3ec01376baef2bfbd4841",
+  "test_source_sha256": "5e38dacedb599e89efc6c16a673144ced98afe784149823eb636855917d15408",
+  "origin_frame_helper_sha256": "712f29f95fe0347171925956f0c11080c4fac31baac59d585686b2bd0a208809",
+  "correction_diff_sha256": "546ab65395153d079bfb7eac7e926a403555625de9fa3e689d8bcfe1a56a42cc",
+  "prior_failure_record": "history/m04-candidate5-source-resolver-input-failure/services-topology-results.json",
+  "prior_failure_report_sha256": "6ed52fc34876cb15070c3b2653edf58732c7bdb1cf3b3aa9075976eda5cf6ef1",
+  "previous_full_typed_line_characters_without_newline": 1168,
+  "previous_observed_truncation_offset": 1022,
+  "new_maximum_actual_emitted_frame_characters_including_newline": [
+    809,
+    313,
+    754
+  ],
+  "maximum_allowed_command_payload_characters": 800,
+  "offline_regressions": {
+    "passed": 7,
+    "failed": 0,
+    "log_sha256": "a52e11c96d3dd5577fdff8138ff9c767fc84e45109c250385fdcb1c4f74b3ac3",
+    "allowed_name_length_cases": 251,
+    "allowed_interface_length_cases": 15,
+    "combined_length_cases": 3765,
+    "actual_emitted_frames_measured": 11295,
+    "framed_shell_syntax_cases": 45,
+    "invalid_policy_no_command_cases": 12,
+    "failed_observation_no_query_cases": 9,
+    "guest_negative_guard_no_applet_cases": 5,
+    "initial_fixture_correction": "The first test draft included a. as a positive name; the unchanged target selector rejects its trailing-dot record comparison. Removed that invalid positive fixture; product/selector unchanged."
+  },
+  "existing_workflow_assertion_calls_unchanged": true,
+  "workflow_assertion_calls": 34,
+  "python_syntax_passed": true,
+  "success_predicate": "Same shipped BusyBox and own-LAN/hosts guards; successful ping exit 0 and resolved IP equal to 192.168.77.10 remain required",
+  "credential_requests_replayed": false,
+  "guest_executed": false,
+  "production_changed": false,
+  "controller_sha256": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+  "source_iso_sha256": "cab86b4ec7a55fd4352dc69c394583e774529d113129b2626a536bd8d9eb5de0",
+  "engineering_iso_sha256": "4347f6c817d3556cd05d7ee8fb9acacf750e704f95efd8348116308352488172",
+  "independent_review": {
+    "reviewer": "root",
+    "harness_sha256": "a92fc3f7bde093ce5773c4893728323bd71aabca2cb3ec01376baef2bfbd4841",
+    "test_sha256": "5e38dacedb599e89efc6c16a673144ced98afe784149823eb636855917d15408",
+    "blocking_findings": 0,
+    "scope": [
+      "Actual bounded frame emission and shell syntax tests inspected",
+      "Policy, hosts-file, current-address and exact product-binary guards retained",
+      "Host and guest both gate the one bounded query",
+      "Success still requires exit zero and the exact owned LAN address; no new guest pass inferred"
+    ]
+  }
+}

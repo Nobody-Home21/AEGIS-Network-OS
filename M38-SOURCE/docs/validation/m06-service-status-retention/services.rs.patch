@@ -1,0 +1,194 @@
+--- a/src/services.rs
++++ b/src/services.rs
+@@ -222,13 +222,15 @@
+ 
+ fn service_row(
+     enabled: bool,
++    configured_interfaces: Vec<String>,
+     interfaces: Vec<String>,
+     observed: &native::Observation,
+     socket: bool,
+     is_ra: bool,
+     same_port_other_role: bool,
+ ) -> Value {
+-    let configured = !interfaces.is_empty();
++    let configured = !configured_interfaces.is_empty();
++    let eligible = !interfaces.is_empty();
+     let ready = observed.state == "running" && socket;
+     let (state, detail) = if !enabled {
+         (
+@@ -238,7 +240,12 @@
+     } else if !configured {
+         (
+             "not_configured",
+-            "No enabled eligible interface configuration exists",
++            "No interface configuration exists for this service",
++        )
++    } else if !eligible {
++        (
++            "no_enabled_interfaces",
++            "Service settings are retained, but no eligible interface row is enabled",
+         )
+     } else if observed.state == "not_observed" {
+         ("not_observed", observed.detail)
+@@ -257,11 +264,12 @@
+             "Managed configuration, process and protocol listener observed",
+         )
+     };
+-    json!({"enabled":enabled,"configured":configured,"running":enabled && configured && ready,
+-        "listening":if is_ra {Value::Null} else {json!(enabled && configured && socket)},"state":state,"detail":detail,
++    json!({"enabled":enabled,"configured":configured,"eligible":eligible,"running":enabled && configured && eligible && ready,
++        "listening":if is_ra {Value::Null} else {json!(enabled && configured && eligible && socket)},"state":state,"detail":detail,
+         "process_listener_present":if is_ra {Value::Null} else {json!(socket)},
+-        "pid":observed.pid,"interfaces":interfaces,"process_state":observed.state,
+-        "unexpected_listener":!is_ra && !same_port_other_role && (!enabled || !configured) && socket})
++        "pid":observed.pid,"configured_interfaces":configured_interfaces,
++        "eligible_interfaces":interfaces,"interfaces":interfaces,"process_state":observed.state,
++        "unexpected_listener":!is_ra && !same_port_other_role && (!enabled || !configured || !eligible) && socket})
+ }
+ 
+ fn observe_engines(
+@@ -391,6 +399,13 @@
+         .filter(|r| r.enabled && r.mode != crate::advanced::RaMode::Slaac)
+         .map(|r| r.interface.clone())
+         .collect::<Vec<_>>();
++    let v6_configured_interfaces = policy
++        .advanced
++        .ipv6
++        .iter()
++        .filter(|r| r.mode != crate::advanced::RaMode::Slaac)
++        .map(|r| r.interface.clone())
++        .collect::<Vec<_>>();
+     let ra_interfaces = policy
+         .advanced
+         .ipv6
+@@ -398,6 +413,12 @@
+         .filter(|r| r.enabled)
+         .map(|r| r.interface.clone())
+         .collect::<Vec<_>>();
++    let ra_configured_interfaces = policy
++        .advanced
++        .ipv6
++        .iter()
++        .map(|r| r.interface.clone())
++        .collect::<Vec<_>>();
+     let v4_relays = policy
+         .advanced
+         .dhcp_relay
+@@ -405,11 +426,25 @@
+         .filter(|r| r.enabled && !r.local_address.contains(':'))
+         .map(|r| r.interface.clone())
+         .collect::<Vec<_>>();
++    let v4_configured_relays = policy
++        .advanced
++        .dhcp_relay
++        .iter()
++        .filter(|r| !r.local_address.contains(':'))
++        .map(|r| r.interface.clone())
++        .collect::<Vec<_>>();
+     let v6_relays = policy
+         .advanced
+         .dhcp_relay
+         .iter()
+         .filter(|r| r.enabled && r.local_address.contains(':'))
++        .map(|r| r.interface.clone())
++        .collect::<Vec<_>>();
++    let v6_configured_relays = policy
++        .advanced
++        .dhcp_relay
++        .iter()
++        .filter(|r| r.local_address.contains(':'))
+         .map(|r| r.interface.clone())
+         .collect::<Vec<_>>();
+     let leases = if live {
+@@ -445,6 +480,7 @@
+     let mut system_dns = service_row(
+         policy.dns.system_resolver_enabled(),
+         vec!["lo".into()],
++        vec!["lo".into()],
+         observed_system,
+         observed_system.dns,
+         false,
+@@ -459,6 +495,7 @@
+     }
+     let v4 = service_row(
+         policy.dhcpv4_server_enabled(),
++        v4_interfaces.clone(),
+         v4_interfaces,
+         &core,
+         core.dhcpv4,
+@@ -467,6 +504,7 @@
+     );
+     let mut v6 = service_row(
+         policy.advanced.dhcpv6_server_enabled(),
++        v6_configured_interfaces,
+         v6_interfaces,
+         &ipv6,
+         ipv6.dhcpv6,
+@@ -482,6 +520,7 @@
+     v6["effective_modes"] = json!(effective_modes);
+     let mut ra = service_row(
+         policy.advanced.router_advertisements_enabled(),
++        ra_configured_interfaces,
+         ra_interfaces,
+         &ipv6,
+         ipv6.icmpv6,
+@@ -495,6 +534,7 @@
+     ra["mode_detail"] = json!("When DHCPv6 is disabled and RA remains enabled, retained stateful or stateless rows advertise SLAAC without a DHCPv6 server; configured values are retained");
+     let relay4 = service_row(
+         !v4_relays.is_empty(),
++        v4_configured_relays,
+         v4_relays,
+         &core,
+         core.dhcpv4,
+@@ -503,14 +543,16 @@
+     );
+     let relay6 = service_row(
+         !v6_relays.is_empty(),
++        v6_configured_relays,
+         v6_relays,
+         &ipv6,
+         ipv6.dhcpv6,
+         false,
+-        v6["enabled"] == true && v6["configured"] == true,
++        v6["enabled"] == true && v6["eligible"] == true,
+     );
+     let dns_service = service_row(
+         policy.dns.enabled,
++        policy.dns.listen_interfaces.clone(),
+         policy.dns.listen_interfaces.clone(),
+         &core,
+         core.dns,
+@@ -778,14 +820,30 @@
+         assert!(!health_from(&p, &observed, &absent, &absent));
+         p.dhcpv4_enabled = Some(false);
+         assert!(health_from(&p, &observed, &absent, &absent));
+-        let disabled = service_row(false, vec!["lan0".into()], &observed, false, false, false);
++        let disabled = service_row(
++            false,
++            vec!["lan0".into()],
++            vec!["lan0".into()],
++            &observed,
++            false,
++            false,
++            false,
++        );
+         assert_eq!(disabled["state"], "disabled");
+         assert_eq!(disabled["running"], false);
+         let relay_socket = native::Observation {
+             dhcpv4: true,
+             ..observed.clone()
+         };
+-        let disabled = service_row(false, vec!["lan0".into()], &relay_socket, true, false, true);
++        let disabled = service_row(
++            false,
++            vec!["lan0".into()],
++            vec!["lan0".into()],
++            &relay_socket,
++            true,
++            false,
++            true,
++        );
+         assert_eq!(disabled["running"], false);
+         assert_eq!(disabled["listening"], false);
+         assert_eq!(disabled["process_listener_present"], true);

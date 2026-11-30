@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "result": "WORKER_STARVATION_REPRODUCED",
+  "exact_native_ConfirmPolicy_reset_reproduced": false,
+  "all345_source_inputs_and1041_run_inputs_unchanged": true,
+  "report_sha256": "3d7c3e4aab64789d21743e947a54f18c08eb5e50de2ab8dc3f9dbffd3a87cab2",
+  "guest_log_sha256": "389ec0fe8d57e973b1074eafa9a4ad7c459abc893b1a01836f1d7375df4a007c",
+  "complete_reproduction_sha256": "428e7fdc13bd51d4dbc3790ed48927faba24fa26c1ab6e46c97dc89380c94700",
+  "cases": [
+    {
+      "case": "no-eve-health-only",
+      "client_runtime": "separate current-thread",
+      "credential_logged": false,
+      "eve_background_enabled": false,
+      "held_connection_resets": 0,
+      "held_health_deadlines": 13,
+      "held_health_ok": 10,
+      "held_health_transport_errors": 0,
+      "hold_released_ms": 12028,
+      "lifecycle_style_probes": false,
+      "live_enforcement": false,
+      "post_release_confirmed": true,
+      "post_release_exact_pid_health": true,
+      "server_async_workers": 2,
+      "server_connection_slots": 8,
+      "source_deadlines_modified": false,
+      "temporary_state_removed": true,
+      "first_held_health_failure": {
+        "credential_logged": false,
+        "elapsed_ms": 202,
+        "exact_pid_checked": false,
+        "operation": "Health",
+        "outcome": "client_deadline",
+        "outer_deadline_ms": 200,
+        "phase": "lock_held",
+        "started_ms": 5015
+      },
+      "max_successful_held_health_ms": 37,
+      "post_release_observations": [
+        {
+          "confirmed": true,
+          "credential_logged": false,
+          "elapsed_ms": 33,
+          "exact_pid_checked": false,
+          "operation": "ConfirmPolicy",
+          "outcome": "response",
+          "outer_deadline_ms": 2000,
+          "phase": "after_release",
+          "started_ms": 12170,
+          "status": 200
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2,
+          "exact_pid_checked": true,
+          "expected_health_identity": true,
+          "operation": "Health",
+          "outcome": "response",
+          "outer_deadline_ms": 2000,
+          "phase": "after_release",
+          "started_ms": 12204,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case": "eve-health-only",
+      "client_runtime": "separate current-thread",
+      "credential_logged": false,
+      "eve_background_enabled": true,
+      "held_connection_resets": 0,
+      "held_health_deadlines": 19,
+      "held_health_ok": 4,
+      "held_health_transport_errors": 0,
+      "hold_released_ms": 12007,
+      "lifecycle_style_probes": false,
+      "live_enforcement": false,
+      "post_release_confirmed": true,
+      "post_release_exact_pid_health": true,
+      "server_async_workers": 2,
+      "server_connection_slots": 8,
+      "source_deadlines_modified": false,
+      "temporary_state_removed": true,
+      "first_held_health_failure": {
+        "credential_logged": false,
+        "elapsed_ms": 201,
+        "exact_pid_checked": false,
+        "operation": "Health",
+        "outcome": "client_deadline",
+        "outer_deadline_ms": 200,
+        "phase": "lock_held",
+        "started_ms": 2004
+      },
+      "max_successful_held_health_ms": 14,
+      "post_release_observations": [
+        {
+          "confirmed": true,
+          "credential_logged": false,
+          "elapsed_ms": 24,
+          "exact_pid_checked": false,
+          "operation": "ConfirmPolicy",
+          "outcome": "response",
+          "outer_deadline_ms": 2000,
+          "phase": "after_release",
+          "started_ms": 12054,
+          "status": 200
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 4,
+          "exact_pid_checked": true,
+          "expected_health_identity": true,
+          "operation": "Health",
+          "outcome": "response",
+          "outer_deadline_ms": 2000,
+          "phase": "after_release",
+          "started_ms": 12079,
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case": "eve-lifecycle-probes",
+      "client_runtime": "separate current-thread",
+      "credential_logged": false,
+      "eve_background_enabled": true,
+      "held_connection_resets": 0,
+      "held_health_deadlines": 23,
+      "held_health_ok": 0,
+      "held_health_transport_errors": 0,
+      "hold_released_ms": 12007,
+      "lifecycle_style_probes": true,
+      "live_enforcement": false,
+      "post_release_confirmed": true,
+      "post_release_exact_pid_health": true,
+      "server_async_workers": 2,
+      "server_connection_slots": 8,
+      "source_deadlines_modified": false,
+      "temporary_state_removed": true,
+      "first_held_health_failure": {
+        "credential_logged": false,
+        "elapsed_ms": 201,
+        "exact_pid_checked": false,
+        "operation": "Health",
+        "outcome": "client_deadline",
+        "outer_deadline_ms": 200,
+        "phase": "lock_held",
+        "started_ms": 202
+      },
+      "max_successful_held_health_ms": null,
+      "post_release_observations": [
+        {
+          "confirmed": true,
+          "credential_logged": false,
+          "elapsed_ms": 80,
+          "exact_pid_checked": false,
+          "operation": "ConfirmPolicy",
+          "outcome": "response",
+          "outer_deadline_ms": 2000,
+          "phase": "after_release",
+          "started_ms": 12127,
+          "status": 200
+        },
+        {
+          "credential_logged": false,
+          "elapsed_ms": 2,
+          "exact_pid_checked": true,
+          "expected_health_identity": true,
+          "operation": "Health",
+          "outcome": "response",
+          "outer_deadline_ms": 2000,
+          "phase": "after_release",
+          "started_ms": 12207,
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "scope": "Actual unchanged qualified control::serve+Client in a disposable engineering12 guest; synthetic lab Runtime apply=false, two async workers,12-second administrative lock,200ms client probes; no product state modifications"
+}

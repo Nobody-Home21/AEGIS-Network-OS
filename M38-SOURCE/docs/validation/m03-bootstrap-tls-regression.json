@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "scope": "Exact isolated S40 bootstrap TLS fragment with both image configurations and pinned validation OpenSSL; native image gates separately cover source OpenSSL.",
+  "service_sha256": "608252e3094c39fb8137a37df34a548cce6b199e61bd77558a87c8ed9e1e5cd7",
+  "test_script_sha256": "22091328c10540d1ecfee2b85eba9a89f44b2382c0f509f1590091e117f837fc",
+  "checks": [
+    {
+      "profile": "engineering",
+      "test": "Actual image configuration selects inherited v3_ca for self-signed requests",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "Fresh bootstrap owns a matching RSA3072 certificate and mode0600 private key",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "Fresh certificate has critical CA:false and server key usage plus serverAuth EKU",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "Fresh SAN covers hostname, aegis.local, loopback and every IPv4/IPv6 management address",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "Fresh self-signed leaf verifies for server use and is valid beyond one day",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "Repeat execution leaves both private key and certificate bytes unchanged",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "GET-only reqwest/rustls verifies the generated CA:false self-signed leaf as its trust anchor",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "Legacy owned fixture really inherits CA:true while hostname and management SANs match",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "Legacy owned CA:true certificate renews to the server profile while retaining its existing key",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "Custom fixture is a valid server certificate for the chosen hostname without bootstrap IP SANs",
+      "result": "PASS"
+    },
+    {
+      "profile": "engineering",
+      "test": "Valid custom certificate and key remain byte-identical without acquiring an ownership marker",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Actual image configuration selects inherited v3_ca for self-signed requests",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Fresh bootstrap owns a matching RSA3072 certificate and mode0600 private key",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Fresh certificate has critical CA:false and server key usage plus serverAuth EKU",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Fresh SAN covers hostname, aegis.local, loopback and every IPv4/IPv6 management address",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Fresh self-signed leaf verifies for server use and is valid beyond one day",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Repeat execution leaves both private key and certificate bytes unchanged",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "GET-only reqwest/rustls verifies the generated CA:false self-signed leaf as its trust anchor",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Legacy owned fixture really inherits CA:true while hostname and management SANs match",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Legacy owned CA:true certificate renews to the server profile while retaining its existing key",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Custom fixture is a valid server certificate for the chosen hostname without bootstrap IP SANs",
+      "result": "PASS"
+    },
+    {
+      "profile": "source",
+      "test": "Valid custom certificate and key remain byte-identical without acquiring an ownership marker",
+      "result": "PASS"
+    },
+    {
+      "profile": "global",
+      "test": "Product service source remains byte-identical after isolated execution",
+      "result": "PASS"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "engineering",
+      "configuration_sha256": "a65a2cb9f4ee8ffdc7ef4f0ac600c0bdafb95b7b1ab457188ac610a62f5ad6b3",
+      "fresh_certificate": {
+        "basic_constraints_critical": true,
+        "ca": "CA:FALSE",
+        "key_usage_critical": true,
+        "key_usage": [
+          "Digital Signature",
+          "Key Encipherment"
+        ],
+        "extended_key_usage": [
+          "TLS Web Server Authentication"
+        ],
+        "sans": [
+          "DNS:aegis-bootstrap-test",
+          "DNS:aegis.local",
+          "IP:127.0.0.1",
+          "IP:192.168.0.1",
+          "IP:192.168.77.10",
+          "IP:2001:db8:50::1"
+        ],
+        "rsa_bits": 3072,
+        "certificate_pem_sha256": "6685cf377c0dd545fbd7a0a869a21cff9456afecaf712742c357fc0399e685ba"
+      },
+      "legacy_renewed_certificate": {
+        "basic_constraints_critical": true,
+        "ca": "CA:FALSE",
+        "key_usage_critical": true,
+        "key_usage": [
+          "Digital Signature",
+          "Key Encipherment"
+        ],
+        "extended_key_usage": [
+          "TLS Web Server Authentication"
+        ],
+        "sans": [
+          "DNS:aegis-bootstrap-test",
+          "DNS:aegis.local",
+          "IP:127.0.0.1",
+          "IP:192.168.0.1",
+          "IP:192.168.77.10",
+          "IP:2001:db8:50::1"
+        ],
+        "rsa_bits": 3072,
+        "certificate_pem_sha256": "3fa41fbb71f4ac5162a071e019976a79fccf563b7bb813ac01c64ee418d7fd96"
+      },
+      "custom_certificate": {
+        "basic_constraints_critical": true,
+        "ca": "CA:FALSE",
+        "key_usage_critical": true,
+        "key_usage": [
+          "Digital Signature",
+          "Key Encipherment"
+        ],
+        "extended_key_usage": [
+          "TLS Web Server Authentication"
+        ],
+        "sans": [
+          "DNS:aegis-bootstrap-test"
+        ],
+        "rsa_bits": 2048,
+        "certificate_pem_sha256": "20f2413c32efd4f2c28d7797cb7cdfc7a503285fbb3ca41d137f9e0e0146a4e8"
+      },
+      "rust_https_status": 200,
+      "rust_https_get_requests": 1,
+      "temporary_private_material_removed": true
+    },
+    {
+      "name": "source",
+      "configuration_sha256": "a65a2cb9f4ee8ffdc7ef4f0ac600c0bdafb95b7b1ab457188ac610a62f5ad6b3",
+      "fresh_certificate": {
+        "basic_constraints_critical": true,
+        "ca": "CA:FALSE",
+        "key_usage_critical": true,
+        "key_usage": [
+          "Digital Signature",
+          "Key Encipherment"
+        ],
+        "extended_key_usage": [
+          "TLS Web Server Authentication"
+        ],
+        "sans": [
+          "DNS:aegis-bootstrap-test",
+          "DNS:aegis.local",
+          "IP:127.0.0.1",
+          "IP:192.168.0.1",
+          "IP:192.168.77.10",
+          "IP:2001:db8:50::1"
+        ],
+        "rsa_bits": 3072,
+        "certificate_pem_sha256": "836946e8a296ee9658516677f4af049cc22bff9ca76e9374498e9ed73f4c07ed"
+      },
+      "legacy_renewed_certificate": {
+        "basic_constraints_critical": true,
+        "ca": "CA:FALSE",
+        "key_usage_critical": true,
+        "key_usage": [
+          "Digital Signature",
+          "Key Encipherment"
+        ],
+        "extended_key_usage": [
+          "TLS Web Server Authentication"
+        ],
+        "sans": [
+          "DNS:aegis-bootstrap-test",
+          "DNS:aegis.local",
+          "IP:127.0.0.1",
+          "IP:192.168.0.1",
+          "IP:192.168.77.10",
+          "IP:2001:db8:50::1"
+        ],
+        "rsa_bits": 3072,
+        "certificate_pem_sha256": "d0524b01b85a348a90a32e696d3dceb27a86c52af91920dc39e01318d67df413"
+      },
+      "custom_certificate": {
+        "basic_constraints_critical": true,
+        "ca": "CA:FALSE",
+        "key_usage_critical": true,
+        "key_usage": [
+          "Digital Signature",
+          "Key Encipherment"
+        ],
+        "extended_key_usage": [
+          "TLS Web Server Authentication"
+        ],
+        "sans": [
+          "DNS:aegis-bootstrap-test"
+        ],
+        "rsa_bits": 2048,
+        "certificate_pem_sha256": "269d46bc742a5bc01e686946191d66577234493f59af46f8c6b733e0d01a561d"
+      },
+      "rust_https_status": 200,
+      "rust_https_get_requests": 1,
+      "temporary_private_material_removed": true
+    }
+  ],
+  "origins": {
+    "engineering": {
+      "image_entry": "usr/lib/ssl/openssl.cnf",
+      "configuration_sha256": "a65a2cb9f4ee8ffdc7ef4f0ac600c0bdafb95b7b1ab457188ac610a62f5ad6b3"
+    },
+    "source": {
+      "archive_sha256": "1bcbdfdb45a8c4d3beea1ea24206853e13c6b85d31df945071f1b4f4ce5b798e",
+      "archive_bytes": 47523336,
+      "archive_entry": "etc/ssl/openssl.cnf",
+      "safe_newc_helper_sha256": "d008bfd9ca98e1f9eaeed2711032be46afe4ba4bf5b903e97e458f434d53f632",
+      "configuration_sha256": "a65a2cb9f4ee8ffdc7ef4f0ac600c0bdafb95b7b1ab457188ac610a62f5ad6b3"
+    }
+  },
+  "host_network_configuration_changed": false,
+  "host_system_files_changed": false,
+  "listener_scope": "temporary loopback HTTPS only",
+  "model_inference_requests": 0,
+  "private_keys_or_tokens_in_report": false,
+  "exact_fragment_sha256": "e7d164ecf15fb998a940bb2241c4c616294ed0088a0bba7d99c1d39e021d5537",
+  "openssl_files": [
+    {
+      "file": "usr/bin/openssl",
+      "sha256": "238d03b1d3a7f5aa3c9cf8171d483a32c227df0f5a606a55ab31f154c8aa60be"
+    },
+    {
+      "file": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+      "sha256": "a890bcf10b78b752135a035809a10792330ff9b9c2ae3bb2239d7a08a5a6610b"
+    },
+    {
+      "file": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "sha256": "a4e00ad0bb09d820ba5c41672567e965d4ca03153f7842751ef243355a569805"
+    },
+    {
+      "file": "usr/bin/busybox",
+      "sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd"
+    }
+  ],
+  "openssl_version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+  "rust_probe_sha256": "7f9f17d20b2bd931f85735a2012ca4263e75ab3612064cb57233f6d6b2535621",
+  "rust_probe_source_sha256": "62b30e23a384e6469dbd8918653893dc45d4e0f6a9dadfae8a22e43a97001727",
+  "passed": 23,
+  "failed": 0,
+  "failure": null,
+  "temporary_private_material_removed": true
+}

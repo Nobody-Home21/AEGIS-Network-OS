@@ -1,0 +1,485 @@
+{
+  "active_reference_check": {
+    "file_descriptors_observed": 6,
+    "matching_fd_or_cwd_references": [],
+    "processes_observed": 2,
+    "unavailable_views": []
+  },
+  "authorized_paths": [
+    "/tmp/aegis-qa06-candidate10-base",
+    "/tmp/aegis-qa06-candidate10-601",
+    "/tmp/aegis-qa06-candidate10-602"
+  ],
+  "durable_archive": {
+    "bytes": 119643417,
+    "file_id": "file_00000000bc1081f581cf4024a45c2a59",
+    "library_file_id": "libfile_e107b20568988191a9d348cf7833e197",
+    "sha256": "4441a56d265afec7f9a48f8dfdcb9668e223b5efe2542ed3da5ca599fb5a0257",
+    "version": 0
+  },
+  "future_qa11_derives_from_image11_only": true,
+  "hardlink_alias_groups": [
+    [
+      "/tmp/aegis-qa06-candidate10-base/QA-DERIVATION.json"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-base/aegis-validation-initramfs.cpio.gz",
+      "/tmp/aegis-qa06-candidate10-base/immutable-root/initramfs.gz",
+      "/tmp/aegis-qa06-candidate10-base/initramfs.gz"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-base/aegis-validation-x86_64-bios.iso"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-base/immutable-root/BUILD-MANIFEST.json"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-base/immutable-root/mksquashfs.log"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-base/immutable-root/rootfs.squashfs",
+      "/tmp/aegis-qa06-candidate10-base/rootfs.squashfs"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-base/vmlinuz"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-601/QA-DERIVATION.json"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-601/aegis-validation-initramfs.cpio.gz",
+      "/tmp/aegis-qa06-candidate10-601/immutable-root/initramfs.gz",
+      "/tmp/aegis-qa06-candidate10-601/initramfs.gz"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-601/immutable-root/BUILD-MANIFEST.json"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-601/immutable-root/mksquashfs.log"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-601/immutable-root/rootfs.squashfs",
+      "/tmp/aegis-qa06-candidate10-601/rootfs.squashfs"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-601/vmlinuz"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-602/QA-DERIVATION.json"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-602/aegis-validation-initramfs.cpio.gz",
+      "/tmp/aegis-qa06-candidate10-602/immutable-root/initramfs.gz",
+      "/tmp/aegis-qa06-candidate10-602/initramfs.gz"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-602/immutable-root/BUILD-MANIFEST.json"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-602/immutable-root/mksquashfs.log"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-602/immutable-root/rootfs.squashfs",
+      "/tmp/aegis-qa06-candidate10-602/rootfs.squashfs"
+    ],
+    [
+      "/tmp/aegis-qa06-candidate10-602/vmlinuz"
+    ]
+  ],
+  "identities": {
+    "/tmp/aegis-qa06-candidate10-601": {
+      "allocated_bytes": 0,
+      "bytes": 160,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382784,
+      "mode": 493,
+      "mtime_ns": 1795604938240945456,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/QA-DERIVATION.json": {
+      "allocated_bytes": 4096,
+      "bytes": 1599,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382817,
+      "mode": 420,
+      "mtime_ns": 1795604938245068039,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/aegis-validation-initramfs.cpio.gz": {
+      "allocated_bytes": 2392064,
+      "bytes": 2388528,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382814,
+      "mode": 420,
+      "mtime_ns": 1795604937516936906,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/immutable-root": {
+      "allocated_bytes": 0,
+      "bytes": 120,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382800,
+      "mode": 448,
+      "mtime_ns": 1795604937708939173,
+      "nlink": 2,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/immutable-root/BUILD-MANIFEST.json": {
+      "allocated_bytes": 4096,
+      "bytes": 1085,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382815,
+      "mode": 420,
+      "mtime_ns": 1795604937710262116,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/immutable-root/initramfs.gz": {
+      "allocated_bytes": 2392064,
+      "bytes": 2388528,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382814,
+      "mode": 420,
+      "mtime_ns": 1795604937516936906,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/immutable-root/mksquashfs.log": {
+      "allocated_bytes": 4096,
+      "bytes": 997,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382801,
+      "mode": 420,
+      "mtime_ns": 1795604937008930908,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/immutable-root/rootfs.squashfs": {
+      "allocated_bytes": 75968512,
+      "bytes": 75968512,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382802,
+      "mode": 420,
+      "mtime_ns": 1795604937004930860,
+      "nlink": 2,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/initramfs.gz": {
+      "allocated_bytes": 2392064,
+      "bytes": 2388528,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382814,
+      "mode": 420,
+      "mtime_ns": 1795604937516936906,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/rootfs.squashfs": {
+      "allocated_bytes": 75968512,
+      "bytes": 75968512,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382802,
+      "mode": 420,
+      "mtime_ns": 1795604937004930860,
+      "nlink": 2,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-601/vmlinuz": {
+      "allocated_bytes": 15200256,
+      "bytes": 15197184,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382816,
+      "mode": 420,
+      "mtime_ns": 1795591687341301693,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602": {
+      "allocated_bytes": 0,
+      "bytes": 160,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382818,
+      "mode": 493,
+      "mtime_ns": 1795604994489577959,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/QA-DERIVATION.json": {
+      "allocated_bytes": 4096,
+      "bytes": 1599,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382851,
+      "mode": 420,
+      "mtime_ns": 1795604994493578007,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/aegis-validation-initramfs.cpio.gz": {
+      "allocated_bytes": 2392064,
+      "bytes": 2388535,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382848,
+      "mode": 420,
+      "mtime_ns": 1795604993725568986,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/immutable-root": {
+      "allocated_bytes": 0,
+      "bytes": 120,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382834,
+      "mode": 448,
+      "mtime_ns": 1795604993925571335,
+      "nlink": 2,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/immutable-root/BUILD-MANIFEST.json": {
+      "allocated_bytes": 4096,
+      "bytes": 1085,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382849,
+      "mode": 420,
+      "mtime_ns": 1795604993927068387,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/immutable-root/initramfs.gz": {
+      "allocated_bytes": 2392064,
+      "bytes": 2388535,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382848,
+      "mode": 420,
+      "mtime_ns": 1795604993725568986,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/immutable-root/mksquashfs.log": {
+      "allocated_bytes": 4096,
+      "bytes": 997,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382835,
+      "mode": 420,
+      "mtime_ns": 1795604993249563395,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/immutable-root/rootfs.squashfs": {
+      "allocated_bytes": 75968512,
+      "bytes": 75968512,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382836,
+      "mode": 420,
+      "mtime_ns": 1795604993245563348,
+      "nlink": 2,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/initramfs.gz": {
+      "allocated_bytes": 2392064,
+      "bytes": 2388535,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382848,
+      "mode": 420,
+      "mtime_ns": 1795604993725568986,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/rootfs.squashfs": {
+      "allocated_bytes": 75968512,
+      "bytes": 75968512,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382836,
+      "mode": 420,
+      "mtime_ns": 1795604993245563348,
+      "nlink": 2,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-602/vmlinuz": {
+      "allocated_bytes": 15200256,
+      "bytes": 15197184,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382850,
+      "mode": 420,
+      "mtime_ns": 1795591687341301693,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base": {
+      "allocated_bytes": 0,
+      "bytes": 180,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382445,
+      "mode": 493,
+      "mtime_ns": 1795604881652291109,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/QA-DERIVATION.json": {
+      "allocated_bytes": 4096,
+      "bytes": 1366,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382480,
+      "mode": 420,
+      "mtime_ns": 1795604881388357104,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/aegis-validation-initramfs.cpio.gz": {
+      "allocated_bytes": 2392064,
+      "bytes": 2388529,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382477,
+      "mode": 420,
+      "mtime_ns": 1795604880780280577,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/aegis-validation-x86_64-bios.iso": {
+      "allocated_bytes": 114470912,
+      "bytes": 114470912,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382783,
+      "mode": 420,
+      "mtime_ns": 1795604881904294152,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/immutable-root": {
+      "allocated_bytes": 0,
+      "bytes": 120,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382463,
+      "mode": 448,
+      "mtime_ns": 1795604881088284297,
+      "nlink": 2,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/immutable-root/BUILD-MANIFEST.json": {
+      "allocated_bytes": 4096,
+      "bytes": 1085,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382478,
+      "mode": 420,
+      "mtime_ns": 1795604881090814869,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/immutable-root/initramfs.gz": {
+      "allocated_bytes": 2392064,
+      "bytes": 2388529,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382477,
+      "mode": 420,
+      "mtime_ns": 1795604880780280577,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/immutable-root/mksquashfs.log": {
+      "allocated_bytes": 4096,
+      "bytes": 998,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382464,
+      "mode": 420,
+      "mtime_ns": 1795604880172273233,
+      "nlink": 1,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/immutable-root/rootfs.squashfs": {
+      "allocated_bytes": 75968512,
+      "bytes": 75968512,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382465,
+      "mode": 420,
+      "mtime_ns": 1795604880172273233,
+      "nlink": 2,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/initramfs.gz": {
+      "allocated_bytes": 2392064,
+      "bytes": 2388529,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382477,
+      "mode": 420,
+      "mtime_ns": 1795604880780280577,
+      "nlink": 3,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/rootfs.squashfs": {
+      "allocated_bytes": 75968512,
+      "bytes": 75968512,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382465,
+      "mode": 420,
+      "mtime_ns": 1795604880172273233,
+      "nlink": 2,
+      "uid": 1000
+    },
+    "/tmp/aegis-qa06-candidate10-base/vmlinuz": {
+      "allocated_bytes": 15200256,
+      "bytes": 15197184,
+      "device": 39,
+      "gid": 1000,
+      "inode": 382479,
+      "mode": 420,
+      "mtime_ns": 1795591687341301693,
+      "nlink": 1,
+      "uid": 1000
+    }
+  },
+  "logical_bytes": 637381123,
+  "members": 34,
+  "native_qa10_run_existed": false,
+  "no_external_hardlinks": true,
+  "private_signing_directory_read_or_mutated": false,
+  "proof_files_sha256": {
+    "DURABLE-RESTORATION.json": "a68d584083768a5ff7c899475c79f8959e99412b90f7b806ddce10bb4864969f",
+    "LIBRARY-METADATA.json": "50c0c1134310e24491b89326e6f8d78e8129708f6c24765372a4b24c69b22084",
+    "RESTORATION.json": "ad6dca1772b61af5f4d8821e1d06b49de30282607bbaa69a610cddb1f9ca73b5",
+    "UPLOAD-RECEIPT.json": "89bd6710b07f79d8b5dec450337826a6469182822b824e1c5ddb6825fbc19b9b"
+  },
+  "reclaimable_regular_allocated_bytes": 395190272,
+  "recorded_at": "2026-11-25T13:16:42.675701+00:00",
+  "runner_sha256": "255fd5909b48482c7e865c511375e92530c3aad510d0df0f8523ccfa44bae94a",
+  "schema": 1,
+  "scope": "Constructed public test derivatives only; no native QA10 execution occurred.",
+  "status": "VERIFIED_BEFORE_RECLAMATION",
+  "tmp_free_bytes_before": 1736544256,
+  "unique_regular_inodes": 19,
+  "version_proof": "Successful upload receipt v0; direct metadata version_id is null."
+}

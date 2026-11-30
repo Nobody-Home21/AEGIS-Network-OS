@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "acbfaad51a41506c8a9a23a95fe61572af474c4cd75c863698dba967613a9ae4",
+    "diagnostic_iso": "9c70dc67567c3e5600cdb6d8d90f011f2a1ae857e65f82f3615b2044bc9b9d04",
+    "harness": "7664f7be249803c1e9e20670582fa3af9dbe9ab49057c7e4ca897b7477ddcd6d"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 6144,
+  "fixture_script": "utm-supervisor.sh",
+  "network_mode": "two restricted QEMU user-mode networks; no host forwarding",
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06.1",
+    "root": "c1e868a56dd5818b92be3fb89aa2c2245d70baba102fb2cb95d92d9a7da924d5"
+  },
+  "outcome": {
+    "exit": "101",
+    "bytes": "449",
+    "digest": "51684bf9f72de86439d599a274a8186c458aabc6dd8d2ed729c9289ada8298a3"
+  },
+  "compressed_log": {
+    "bytes": "305",
+    "digest": "163b4be1f57d8aa6f4a603d6dd3c74d5cb1d848bde085548f608e549a875bb30"
+  },
+  "guest_log_sha256": "51684bf9f72de86439d599a274a8186c458aabc6dd8d2ed729c9289ada8298a3",
+  "guest_log": "utm-supervisor-run1.guest.log",
+  "inputs_unchanged": true,
+  "failure": "Native diagnostic failed or an input changed",
+  "console_diagnostic": "AEGIS_ORIGIN_END_03548986\n\nCi]+ Done (vbinesh /\u00a2run/[REDACTED CONSOLE CREDENTIAL]\u2014native-f ixturesutm\u2014supervis\n\nor.sh 1>/run/[REDACTED CONSOLE CREDENTIAL]-native.log 2>&1: ; echo $ir} 1>/run/[REDACTED CONSOLE CREDENTIAL]-native.exit: printf\n\u201c\\nAEGIS_NATIVE_DONE_9c7?@dc67\\n\")\n\n[REDACTED CONSOLE CREDENTIAL]# printf \"AEGIS_ORIGIN_BEGIN_ws\\n\u2019 22e234f7: gzip -c \u00a2run/[REDACTED CONSOLE CREDENTIAL]-native. log\n>/run/[REDACTED CONSOLE CREDENTIAL]\u2014-native.log.gz: printf *bytes=\": we -c </run/[REDACTED CONSOLE CREDENTIAL]-native.log.gz: pri\n\nntf \u2018idigest=\": shaZS6sum \u00a2run/[REDACTED CONSOLE CREDENTIAL]-native.log.gz i cut -d * * -f 1: printf 7:7\"\n;} printf \u2019SnAEGIS_ORIGIN_END_\u201cs\\n\u2019 2Z2e234f7\n\nAEGIS_ORIGIN_BEGIN_22e234f7\n\nbytes=305\n\nidigest=163b4be1f 57dbaabl 4a603d6dd3c74d5cbh1db4e8bdeOs5548f 608e549a87 5bbI0\n\nAEGIS_ORIGIN_END_22e234f7\n\n[REDACTED CONSOLE CREDENTIAL]# printf \"AEGIS_ORIGIN_BEGIN_#s\\n\u2019 88d305bc: printf \u2018data=\": dd if=-run-aeg\nis-native.log.gz bs=1 skip=0 count=768 2>/dev-null f openss! base64 -A: printf *\n37> printf \u2019SnAEGIS_ORIGIN_END_\u201cs\\n\u2019 88d305bc\n\nAEGIS_ORIGIN_BEGIN_88d305bc\n\ndata=H4s [AAAAAAAAAAUOOWe DMBCEGxUZbCF 1Y\u00a5ggYnFNIUighGg jOahR?44 jrktGukvb3xXdWxIqrDaFa\n\nMZtgSobkenf JxewsNTh2ZUHIQUE Rog 4XbDhGDEHGDGUUUQVEx8 [HTq ? TSSWRIEWLMTFS?7SyPEk  sJgP6pNg\n\nkGZs phi61OnCakN4dhd joUghFUeCY49n10bxzt ld?cSi2n3sGi+3108Rh1ixhkSmiDlxiGgSLO1te2sro\n\nnVhGeSBHiDbZt ikmOYcEO2ZiDcpoSxBhi jU3wnl pxwSMSk+D8 jynU4skwKGtOrtbPonX7 In? vGsOxbk i\n\nqrPOS6P 13PzZP30B/5 [DUmww Ir TiaZzuo22 |ROZWOEDCHGmI 1 1Ov7zCxQ263UZCRifv+KqT\u00e9y jls i jxbMw\n\nPMLOLQMEBAAA=:;\n\nAEGIS_ORIGIN_END_88d305bc\n\n[REDACTED CONSOLE CREDENTIAL] _\n"
+}

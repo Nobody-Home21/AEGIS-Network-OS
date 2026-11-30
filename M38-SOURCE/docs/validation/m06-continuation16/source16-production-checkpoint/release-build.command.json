@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/workspace/scratch/b970c68c70bb/runtime/rust/bin/cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--release",
+    "--bin",
+    "aegis",
+    "--message-format=json"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "release-build",
+  "seconds": 885.909,
+  "stderr": {
+    "bytes": 317,
+    "mode": 420,
+    "mtime_ns": 1795629453534084539,
+    "path": "release-build.stderr.log",
+    "sha256": "5a73a1b1ffaa17fe3a47991dc6779ffa193650bb9ccecce7417150ddc0636c7d"
+  },
+  "stdout": {
+    "bytes": 181921,
+    "mode": 420,
+    "mtime_ns": 1795629453534084539,
+    "path": "release-build.stdout.log",
+    "sha256": "125b28fae3fa905e2a8a29763d703b7b62d0354128497267a0f6f2de257184fb"
+  }
+}

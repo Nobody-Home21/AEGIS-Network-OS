@@ -1,0 +1,98 @@
+[
+  {
+    "shell": "host-sh-awk",
+    "selector": "before",
+    "signature_id": 1000001,
+    "action": "allowed",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "source_lines_verbatim": true,
+    "redaction_markers_modified": false,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  {
+    "shell": "host-sh-awk",
+    "selector": "before",
+    "signature_id": 1000002,
+    "action": "blocked",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "source_lines_verbatim": true,
+    "redaction_markers_modified": false,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  {
+    "shell": "host-sh-awk",
+    "selector": "after",
+    "signature_id": 1000001,
+    "action": "allowed",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "source_lines_verbatim": true,
+    "redaction_markers_modified": false,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  {
+    "shell": "host-sh-awk",
+    "selector": "after",
+    "signature_id": 1000002,
+    "action": "blocked",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "source_lines_verbatim": true,
+    "redaction_markers_modified": false,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  {
+    "shell": "shipped-busybox",
+    "selector": "before",
+    "signature_id": 1000001,
+    "action": "allowed",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "source_lines_verbatim": true,
+    "redaction_markers_modified": false,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  {
+    "shell": "shipped-busybox",
+    "selector": "before",
+    "signature_id": 1000002,
+    "action": "blocked",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "source_lines_verbatim": true,
+    "redaction_markers_modified": false,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  {
+    "shell": "shipped-busybox",
+    "selector": "after",
+    "signature_id": 1000001,
+    "action": "allowed",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "source_lines_verbatim": true,
+    "redaction_markers_modified": false,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  {
+    "shell": "shipped-busybox",
+    "selector": "after",
+    "signature_id": 1000002,
+    "action": "blocked",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "source_lines_verbatim": true,
+    "redaction_markers_modified": false,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  }
+]

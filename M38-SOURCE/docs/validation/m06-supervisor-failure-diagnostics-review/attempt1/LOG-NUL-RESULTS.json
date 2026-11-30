@@ -1,0 +1,18 @@
+{
+  "scope": "Synthetic NUL log disclosure/refusal check, no real credential or appliance invocation",
+  "input_sha256": "36db2f4ece465a8f7c7501c9542fd6c18a0d6feb7b6248be9eab7e3ecff50bad",
+  "results": [
+    {
+      "runtime": "host",
+      "exit": 0,
+      "sentinel_exported": false,
+      "output": "DIAG_LOG_SUPPRESSED lines=1\n"
+    },
+    {
+      "runtime": "shipped_busybox",
+      "exit": 0,
+      "sentinel_exported": true,
+      "output": "Error: INERT_PRIVATE_VALUE_DO_NOT_EXPORT_7B2E\nDIAG_LOG_SUPPRESSED lines=1\n"
+    }
+  ]
+}

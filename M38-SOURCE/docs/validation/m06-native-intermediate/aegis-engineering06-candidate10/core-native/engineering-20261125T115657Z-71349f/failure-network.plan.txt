@@ -1,0 +1,5 @@
+device wan0 52:54:00:12:34:01 1 1500 wan dhcp
+device lan0 52:54:00:12:34:02 1 1500 lan static
+address lan0 192.168.77.10/24
+management lan0 8443
+hostname aegis

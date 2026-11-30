@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-25T12:53:16.520084+00:00",
+  "preparation_sha256": "9424f979cc6afabd3327aa672df56a1049408c19302e391876df52771bacfb7c",
+  "queue": [
+    {
+      "name": "core_retry4",
+      "order": 1,
+      "status": "PASS",
+      "public_report": "../m06-core-candidate10-retry4/services-topology-results.json",
+      "report_sha256": "0db99672e02e4d9f87978c7d0ec2f1812d1b5912c83f73e8da6634e7c6206dfa",
+      "distinct_assertions": {
+        "outer": 63,
+        "legacy_native_services": 70,
+        "core_network": 69,
+        "core_services": 52,
+        "inspection_ipv4": 32,
+        "inspection_ipv6": 32
+      }
+    },
+    {
+      "name": "immutable_root_mutation_refusal",
+      "order": 2,
+      "status": "PASS",
+      "public_report": "../m06-root-rejection-candidate10/root-rejection-run1.json",
+      "report_sha256": "439335ca28e1ffe9bb2cb767c68f098b974f2b8a4849de8af0470bcec9864308",
+      "assertions": 5
+    },
+    {
+      "name": "installed_bios_legacy",
+      "order": 3,
+      "status": "pending"
+    },
+    {
+      "name": "installed_uefi_legacy",
+      "order": 4,
+      "status": "pending"
+    },
+    {
+      "name": "qa_ab_restore_bios",
+      "order": 5,
+      "status": "pending"
+    },
+    {
+      "name": "qa_ab_restore_uefi",
+      "order": 6,
+      "status": "pending"
+    }
+  ],
+  "lease": "Core4 and root-rejection complete and cleaned. Sole lease explicitly returned to proxy for wrapper-only supervisor diagnostic before the longer installed/QA runs.",
+  "product_controller_and_image_unchanged": true
+}

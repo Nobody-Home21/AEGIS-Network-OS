@@ -1,0 +1,8 @@
+--- a/util-linux/mount.c
++++ b/util-linux/mount.c
+@@ -21,4 +21,5 @@
+ //config:	bool "mount (24 kb)"
+ //config:	default y
++//config:	depends on PLATFORM_LINUX
+ //config:	help
+ //config:	All files and filesystems in Unix are arranged into one big directory

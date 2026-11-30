@@ -1,0 +1,46 @@
+{
+  "release": "0.3.1",
+  "sequence": 301,
+  "controller": {
+    "bytes": 5717128,
+    "sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091"
+  },
+  "rust": {
+    "command": "cargo test --locked --offline",
+    "exit_code": 0,
+    "passed": 281,
+    "failed": 0,
+    "ignored": 4,
+    "log": "m031-rust-tests.log",
+    "origin_routing_test_count": 7
+  },
+  "release_build": {
+    "command": "cargo build --release --locked --offline",
+    "exit_code": 0,
+    "log": "m031-release-build.log"
+  },
+  "protocol": {
+    "passed": 57,
+    "failed": 0,
+    "completed": true,
+    "negotiated_protocols": {
+      "http1": "1.1",
+      "http2": "h2"
+    },
+    "http2_browser_request_sends_host_header": false,
+    "report": "m031-origin-protocol-results.json"
+  },
+  "dom": {
+    "passed": 105,
+    "errors": [],
+    "failure": null,
+    "report": "m031-dom-results.json",
+    "rendered_browser": false
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "source_binding": "m031-controller-source-binding.json",
+  "source_binding_still_matches": true,
+  "historical_initial_test_failure": "history/m031-rust-initial-version-fixture.log",
+  "initial_failure_resolution": "A test assumed sequence300 was newer than the installed release; it now derives its newer fixture sequence from the actual installed release. Production anti-rollback behavior was not weakened."
+}

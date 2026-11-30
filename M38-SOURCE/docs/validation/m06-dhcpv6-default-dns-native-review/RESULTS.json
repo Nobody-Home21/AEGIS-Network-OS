@@ -1,0 +1,57 @@
+{
+  "before": {
+    "bytes": 104569,
+    "path": "/tmp/aegis-native-ipv6-dns-proposal/before-native_advanced_services.rs",
+    "sha256": "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05"
+  },
+  "checks": {
+    "actual_source_still_matches_proposal_before": true,
+    "eight_existing_family_stages_byte_identical": true,
+    "ignored_attribute_count_unchanged": true,
+    "new_stage_called_once": true,
+    "ordinary_test_count_delta_two": true,
+    "owned_dnsmasq_start_stop_socket_helpers_byte_identical": true
+  },
+  "current_compiler": {
+    "bytes": 182163,
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/src/advanced.rs",
+    "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc"
+  },
+  "diff": {
+    "bytes": 21177,
+    "path": "/tmp/aegis-native-ipv6-dns-proposal/proposed.diff",
+    "sha256": "664637fa0b4814b83d8a36b3530319b51316fca3d6b109cf6c62281fe8ea0f31"
+  },
+  "native_result": "PENDING",
+  "not_executed": [
+    "Cargo",
+    "rustc",
+    "native daemons",
+    "guest",
+    "sockets",
+    "protocol packets",
+    "ordinary Rust parser tests"
+  ],
+  "observed_utc": "2026-11-25T16:00:18.009125+00:00",
+  "proposal": {
+    "bytes": 3342,
+    "path": "/tmp/aegis-native-ipv6-dns-proposal/PROPOSAL.json",
+    "sha256": "0f20dd1c39a7faba941aaa3e0a55dac2ef5b9e092a2f09b56c297c290d1873e3"
+  },
+  "proposed": {
+    "bytes": 122450,
+    "path": "/tmp/aegis-native-ipv6-dns-proposal/native_advanced_services.rs",
+    "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37"
+  },
+  "read_only_contract_review": {
+    "DHCPv6": "Existing correlated 4-request/12-second/4097-sentinel Reply observer retains exact client identity, server identifier presence, no IA and all old refusals; empty expected DNS now requires option23 absent, including refusal of an empty option.",
+    "RA": "Four solicitations/eight seconds/128 packets with250ms receive and4097 sentinel; exact observed non-tentative LAN link-local source, stateless M/O flags and autonomous fixture prefix required in every stage; strict TLV shape/lifetime and complete expected RDNSS list.",
+    "local_DNS": "Three queries/six seconds/513 sentinel, UDP connected to exact advertised scoped link-local port53 and bound client device; fixed diagnostic local A question, transaction, owner, class, type, address and final size. No upstream or environment target.",
+    "ownership": "Existing fixture process ownership/start/stop/drop and product-compiled firewall reused. Core DNS owns53 without67/547; independent IPv6 owns547 without53/67. Off and unlisted DNS cases retain actual DHCPv6/RA responses.",
+    "scope": "All eight prior family stages and their original positive/negative controls remain. New three-stage function is appended; full-suite marker adds scope facts. Actual S40 and installed persistence remain separate."
+  },
+  "result": "INDEPENDENT_SOURCE_REVIEW_PASS_COMPILATION_AND_NATIVE_PENDING",
+  "schema_version": 1,
+  "source_changed_by_reviewer": false,
+  "source_gate_application": "Root applies only at completed focused-scope boundary; then fresh full run4 binds exact final bytes."
+}

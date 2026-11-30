@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "PREPARED_NOT_APPLIED_OR_COMPILED",
+  "before_sha256": "ed7347c26a06381a4955a3d034e4310ec8e959ed187d96109bd4b2150740ab55",
+  "proposed_sha256": "52bfc265df9b75c398dfb841c21d3e8c5ea8fc1add8bccdd75e48e73f2d980fb",
+  "proposed_bytes": 104280,
+  "production_unchanged": true,
+  "held_fixture_unchanged": true,
+  "new_ordinary_parser_test_count": 1,
+  "new_ignored_case_count": 0,
+  "scope": [
+    "Bounded actual INFORMATION-REQUEST/REPLY on stateless-without-RA config",
+    "Exact transaction/client/server identity, DNS server option, absent IA_NA/IA_TA/IA_PD",
+    "Owned UDP547 and solicited-RA absence",
+    "Existing retained Stateful mode restored before later RA-only/disable/re-enable assertions"
+  ],
+  "wire_limits": {
+    "datagram_bytes": 4096,
+    "received_datagrams": 64,
+    "requests": 4,
+    "positive_window_seconds": 12,
+    "first_delay_milliseconds_max": 1000,
+    "negative_RA_window": "existing bounded helper unchanged"
+  },
+  "mutating_operation_retries": false,
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8415.html",
+      "sections": [
+        "16.10",
+        "18.2.6",
+        "18.3.6"
+      ],
+      "used_for": "Information-request/reply message and identity rules; diagnostic uses a deliberately bounded retry window."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc3646.html",
+      "section": "3",
+      "used_for": "DNS recursive server option23 consists of16-byte IPv6 addresses."
+    }
+  ],
+  "checks": [
+    "Pinned rustfmt edition2021 parse/format on external proposed copy"
+  ],
+  "limits": [
+    "No Cargo, native case or guest executed",
+    "Existing single ignored Advanced case still requires a full new matching-image run",
+    "The pure parser test is not packet enforcement proof"
+  ]
+}

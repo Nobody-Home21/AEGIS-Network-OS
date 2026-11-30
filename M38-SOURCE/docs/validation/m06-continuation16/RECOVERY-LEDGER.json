@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-25T17:50:33.359424+00:00",
+  "baseline_checkpoint_revision": 15,
+  "baseline_archive_sha256": "b2c44367fc51260e93576ce85e7c1705de01d2212db1fdc219b8756bbe077e9f",
+  "original_records": 5019,
+  "initial_recovery_hash_verification_passed": 5019,
+  "original_frozen_input_hashes_verified": 343,
+  "deleted_original_files": [],
+  "changed_original_files": [
+    "src/backup.rs",
+    "src/provider_credentials.rs",
+    "tests/provider_credentials.rs",
+    "tests/security-m06-dom.cjs",
+    "web/security-ui.js"
+  ],
+  "unchanged_original_files": 5014,
+  "current_source_commit": "8b9a93e6ada81fd266aa2299302b9ec0660717a1",
+  "source_frozen_inputs": 345,
+  "source_frozen_manifest_sha256": "861219817bdc88cb2bee5e8f48b2f885c21cf58415a6b2f9d4ba4d7af54890b5",
+  "durable_continuation_checkpoint": {
+    "revision": 16,
+    "library_file_id": "libfile_52e6263923f881918592a7319da6dabf",
+    "library_version": 16,
+    "archive_sha256": "c932cfd20807fb4a79e8a26dc393d92207a34422c70196d4d458c02dde3cee08",
+    "release_qualified": false
+  },
+  "qualification_limit": "The complete prior Rust run4 receipt and original supplied CSV are absent from the recovered checkpoint/current referenced paths. Their historical reports are retained; fresh qualified results will be appended rather than fabricated."
+}

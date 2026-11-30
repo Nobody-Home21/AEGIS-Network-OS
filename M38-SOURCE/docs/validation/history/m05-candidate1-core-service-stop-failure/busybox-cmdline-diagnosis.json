@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only applet invocations on synthetic argv bytes; no VM, network, daemon or product mutation",
+  "input_hex": "646e736d617371002d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e66002d2d7069642d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f726f757465722e70696400",
+  "input_sha256": "39fcd96c3cf4f241aa42eb5eb2bf6897be1abf43b1bf4843a9caa06365a62c88",
+  "observations": [
+    {
+      "profile": "diagnostic",
+      "busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+      "busybox_bytes": 2024544,
+      "observations": [
+        {
+          "probe": "old-grep-a-F",
+          "exit_code": 1,
+          "stdout_hex": "",
+          "stderr": ""
+        },
+        {
+          "probe": "grep-F",
+          "exit_code": 1,
+          "stdout_hex": "",
+          "stderr": ""
+        },
+        {
+          "probe": "nul-aware-grep-z",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e6600",
+          "stderr": ""
+        },
+        {
+          "probe": "text-grep-a-F",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e660a2d2d7069642d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f726f757465722e7069640a",
+          "stderr": ""
+        },
+        {
+          "probe": "converted-exact-argument",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e660a",
+          "stderr": ""
+        }
+      ],
+      "nul_to_newline_conversion_verified": true
+    },
+    {
+      "profile": "engineering",
+      "busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+      "busybox_bytes": 2024544,
+      "observations": [
+        {
+          "probe": "old-grep-a-F",
+          "exit_code": 1,
+          "stdout_hex": "",
+          "stderr": ""
+        },
+        {
+          "probe": "grep-F",
+          "exit_code": 1,
+          "stdout_hex": "",
+          "stderr": ""
+        },
+        {
+          "probe": "nul-aware-grep-z",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e6600",
+          "stderr": ""
+        },
+        {
+          "probe": "text-grep-a-F",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e660a2d2d7069642d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f726f757465722e7069640a",
+          "stderr": ""
+        },
+        {
+          "probe": "converted-exact-argument",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e660a",
+          "stderr": ""
+        }
+      ],
+      "nul_to_newline_conversion_verified": true
+    },
+    {
+      "profile": "source",
+      "busybox_sha256": "6865dcd04588dd9798c07dd02341137660da005d764a9151f45816048bfa081f",
+      "busybox_bytes": 805456,
+      "observations": [
+        {
+          "probe": "old-grep-a-F",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e660a2d2d7069642d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f726f757465722e7069640a",
+          "stderr": ""
+        },
+        {
+          "probe": "grep-F",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e660a2d2d7069642d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f726f757465722e7069640a",
+          "stderr": ""
+        },
+        {
+          "probe": "nul-aware-grep-z",
+          "exit_code": 2,
+          "stdout_hex": "",
+          "stderr": "grep: invalid option -- 'z'\nBusyBox v1.38.0 (2026-11-24 04:14:08 EST) multi-call binary.\n\nUsage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]...\n\nSearch for PATTERN in FILEs (or stdin)\n\n\t-H\tAdd 'filename:' prefix\n\t-h\tDo not add 'filename:' prefix\n\t-n\tAdd 'line_no:' prefix\n\t-l\tShow only names of files that match\n\t-L\tShow only names of files that don't match\n\t-c\tShow only count of matching lines\n\t-o\tShow only the matching part of line\n\t-q\tQuiet. Return 0 if PATTERN is found, 1 otherwise\n\t-v\tSelect non-matching lines\n\t-s\tSuppress open and read errors\n\t-r\tRecurse\n\t-R\tRecurse and dereference symlinks\n\t-i\tIgnore case\n\t-w\tMatch whole words only\n\t-x\tMatch whole lines only\n\t-F\tPATTERN is a literal (not regexp)\n\t-E\tPATTERN is an extended regexp\n\t-m N\tMatch up to N times per file\n\t-A N\tPrint N lines of trailing context\n\t-B N\tPrint N lines of leading context\n\t-C N\tSame as '-A N -B N'\n\t-e PTRN\tPattern to match\n\t-f FILE\tRead pattern from file\n"
+        },
+        {
+          "probe": "text-grep-a-F",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e660a2d2d7069642d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f726f757465722e7069640a",
+          "stderr": ""
+        },
+        {
+          "probe": "converted-exact-argument",
+          "exit_code": 0,
+          "stdout_hex": "2d2d636f6e662d66696c653d2f72756e2f61656769732d636f72652d6d30352d73657276696365732d746573742f646e732d616476616e6365642e636f6e660a",
+          "stderr": ""
+        }
+      ],
+      "nul_to_newline_conversion_verified": true
+    }
+  ],
+  "source_runtime_files": [
+    {
+      "name": "ld-linux-x86-64.so.2",
+      "sha256": "70b64e78b4c89fc3506c15e40d8363811809a28d974b9757562898e432025c6a",
+      "bytes": 267544
+    },
+    {
+      "name": "libc.so.6",
+      "sha256": "7bc4b76f552fea5202aba4ce0886b7dfed74694830a086a3cd220309c3a7e246",
+      "bytes": 1978552
+    },
+    {
+      "name": "libm.so.6",
+      "sha256": "308f54f7ddeb9ca75bda0c9ee559efb1fb9ba4d0ab7123e4e71fd82c423ce6e0",
+      "bytes": 1144840
+    },
+    {
+      "name": "libresolv.so.2",
+      "sha256": "a456c0597bcda8c5d2f54bfcb4310991a554b0fb95d2418f93baf5f4160c9480",
+      "bytes": 59624
+    }
+  ]
+}

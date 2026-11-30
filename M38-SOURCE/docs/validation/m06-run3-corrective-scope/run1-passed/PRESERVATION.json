@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-11-25T16:06:10.404249+00:00",
+  "result": "PRESERVED_SCOPED_PASS",
+  "totals": {
+    "failed": 0,
+    "filtered": 218,
+    "ignored": 1,
+    "passed": 51
+  },
+  "all_343_inputs_unchanged": true,
+  "full_source_pass": false,
+  "native_execution": false,
+  "files": [
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/PROGRESS.json",
+      "bytes": 5963,
+      "sha256": "67726684a50cfa360bde65450aa546a7c06f3c385e153c6fca9601cf70d2fdab"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/RESULTS.json",
+      "bytes": 6307,
+      "sha256": "0906846efdffec1161205279e94d6bb2a42920ed9a0d573d5fdd78726c26eaf0"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/advanced.command.json",
+      "bytes": 782,
+      "sha256": "49abb6ea630e5dde2e4147c01a6228d8a17e6f34244c3e7841b2777b0866bce1"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/advanced.stderr.log",
+      "bytes": 280,
+      "sha256": "348547dd56b5708326600921917b52f2975c9f1dc0b3952617e3b7e29e741ab7"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/advanced.stdout.log",
+      "bytes": 1520,
+      "sha256": "bc95c0fee310c9dac1cc0e7bb1785938c923f4bdc6af49cec232a0b29009207c"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/independent_services.command.json",
+      "bytes": 831,
+      "sha256": "15d7c436b96a285e1c9eb4089105c1db863ec48892bd27eb3f4198ec939d72a9"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/independent_services.stderr.log",
+      "bytes": 304,
+      "sha256": "05d3b160b70d53000d7e957c8ff4031c8c735390f64ad287569d9e3e1ee3b3c0"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/independent_services.stdout.log",
+      "bytes": 1024,
+      "sha256": "9631740f1965900c89e522e9675d0afa98157569440be3a91d9829299077874b"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/inputs-after.json",
+      "bytes": 79869,
+      "sha256": "1b4f3702537d3cd6f48209bd920c0ee25362ffc040590575bc99b995356c1d3f"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/inputs-before.json",
+      "bytes": 79869,
+      "sha256": "1b4f3702537d3cd6f48209bd920c0ee25362ffc040590575bc99b995356c1d3f"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/provider_credentials.command.json",
+      "bytes": 829,
+      "sha256": "13b06e207feb637195b903f0dc6701ef13d12589779f0943a98288f35b98e3d7"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/provider_credentials.stderr.log",
+      "bytes": 304,
+      "sha256": "2a922112a2be4915cb4ce8a7920d158057bd730da54dfa0939bfe0716134706e"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/provider_credentials.stdout.log",
+      "bytes": 774,
+      "sha256": "3e19e23fdf51d89ae23c2a6d7e1099dda514f638e21bfde97026210eb2654610"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/retained_pool_library.command.json",
+      "bytes": 841,
+      "sha256": "54f2c4ac0c826a542d54b7969add2ad7bdf1cc202b3d948ee277c83c453f6edb"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/retained_pool_library.stderr.log",
+      "bytes": 280,
+      "sha256": "9458b8f25b003e9836c2d3aaa30913ce08e4d1e55be079682060dafe96f1cfd5"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/retained_pool_library.stdout.log",
+      "bytes": 1951,
+      "sha256": "3708e27a8ddf5669beca6b1016ce1c82cab3dd970498ce12a37268002f3fc56f"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/run.py",
+      "bytes": 3978,
+      "sha256": "c98c13eb45abf2014371a9eb43312fde93713441d09f504bc4602f4cb12f06a6"
+    },
+    {
+      "path": "docs/validation/m06-run3-corrective-scope/run1-passed/source-inputs.tar.gz",
+      "bytes": 21496795,
+      "sha256": "8cb920a85ae70728695a0700562877075224f2a42ac185affcd0d349087e352a"
+    }
+  ]
+}

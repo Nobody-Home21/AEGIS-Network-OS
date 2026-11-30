@@ -1,0 +1,47 @@
+%YAML 1.1
+---
+# Engineering verification only: two harmless local HTTP markers.
+# This is not a production detection ruleset.
+vars:
+  address-groups:
+    HOME_NET: "[192.168.50.0/24]"
+    EXTERNAL_NET: "!$HOME_NET"
+default-log-dir: /var/log/suricata
+default-rule-path: /tests
+rule-files:
+  - selftest.rules
+max-pending-packets: 1024
+runmode: workers
+stats:
+  enabled: no
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes
+nfq:
+  mode: accept
+  batchcount: 1
+stream:
+  inline: yes
+  memcap: 32mb
+  reassembly:
+    memcap: 32mb
+    depth: 1mb
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+      libhtp:
+        default-config:
+          personality: IDS
+          request-body-limit: 16kb
+          response-body-limit: 16kb
+

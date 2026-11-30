@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-squashfs-root",
+  "layout": "squashfs-v1",
+  "input_initramfs_sha256": "134fdfea9852e4a8ce266d55f363b1e45362224e8f0d8eb5513ed107a4fedb6d",
+  "builder_sha256": "f379f6c76ec6411076813cfb25d2a71df59a6cd3ec66bab4ef970bf46a70cae2",
+  "mksquashfs_sha256": "ea9ac9b6697186082d68b88cb20a747bc981bfbb6cf383233eb22532bf53d0ec",
+  "root_records": 2561,
+  "bootstrap_records": 61,
+  "files": {
+    "rootfs.squashfs": {
+      "bytes": 48353280,
+      "sha256": "e7b352357a8c9ca32fc611288d66b28b4b18627e60d62172ff564f8b7d457545"
+    },
+    "initramfs.gz": {
+      "bytes": 1823468,
+      "sha256": "c7ed0c4a48c12b66cc6d5caf3f248a8c32b59468cbf0e477c76f79c8be7b833b"
+    }
+  },
+  "root_read_only_by_format": true,
+  "persistent_os_overlay": false,
+  "runtime_qualified": false,
+  "secure_boot_verified": false
+}

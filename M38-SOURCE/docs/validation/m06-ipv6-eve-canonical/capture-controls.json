@@ -1,0 +1,23 @@
+[
+  {
+    "case": "bounded-failure-tail",
+    "exit": 7,
+    "raw_eve_bytes": 16384,
+    "initial_status_preserved": true,
+    "process_stubs_called_first": true
+  },
+  {
+    "case": "absent-eve-preserves-failure",
+    "exit": 7,
+    "raw_eve_bytes": 0,
+    "initial_status_preserved": true,
+    "process_stubs_called_first": true
+  },
+  {
+    "case": "success-does-not-export-eve",
+    "exit": 0,
+    "raw_eve_bytes": 0,
+    "initial_status_preserved": true,
+    "process_stubs_called_first": true
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "aegis-r5-durable-image-reclamation-preparation",
+  "recorded_at": "2026-11-25T15:40:05.795455+00:00",
+  "status": "DURABLE_BYTES_VERIFIED_LOCAL_ALIASES_RETAINED",
+  "library_identity": {
+    "library_file_id": "libfile_8349f20b520881918edc808c0b62c2e6",
+    "file_id": "file_00000000d3288212844f938b771305e7",
+    "file_name": "aegis-0.6-candidate10-native-diagnostics-r5.iso",
+    "current_version_number": 0,
+    "size_bytes": 148463616,
+    "mime_type": "application/x-iso9660-image",
+    "route": "resolved-reference supported materialization",
+    "expected_sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765"
+  },
+  "materialized_readback": {
+    "path": "/tmp/aegis-r5-durable-readback-7dbxm6pw/r5-library-readback.iso",
+    "bytes": 148463616,
+    "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+    "device": 39,
+    "inode": 440712,
+    "links": 1,
+    "uid": 1000,
+    "gid": 1000,
+    "mode": "0o600",
+    "mtime_ns": 1795621168527644910
+  },
+  "library_identity_xattr_verified": true,
+  "independent_full_stream_comparison": true,
+  "local_aliases": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-deliverables/aegis-0.6-candidate10-native-diagnostics-r5.iso",
+      "bytes": 148463616,
+      "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+      "device": 65040,
+      "inode": 576650,
+      "links": 2,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o644",
+      "mtime_ns": 1795611622087664018
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.iso",
+      "bytes": 148463616,
+      "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+      "device": 65040,
+      "inode": 576650,
+      "links": 2,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o644",
+      "mtime_ns": 1795611622087664018
+    }
+  ],
+  "same_inode_two_known_aliases": true,
+  "open_fd_observation": {
+    "checked": 9,
+    "matching": [],
+    "errors": [],
+    "scope": "Read-only point-in-time scan; must repeat immediately before any deletion."
+  },
+  "preserved_evidence": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.manifest.json",
+      "bytes": 3094,
+      "sha256": "674d85f36eb12a7b2c59551654f0bd4d1606b5a637c301ac0c42ce8c46a6c92d"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/aegis-native10-utm-fixture5.lineage.json",
+      "bytes": 2604,
+      "sha256": "996d853bf5b2f18f0aed570976df827e93c3b027ec10bb2439723de3d806386b"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/utm-supervisor-run2.json",
+      "bytes": 3342,
+      "sha256": "b128b780b90d28c48436c1f4e82772a7640dc124961fa079690f65e5e04d59b6"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate10/utm-supervisor-run2.guest.log",
+      "bytes": 10732,
+      "sha256": "6f1bdda467b465f46e92a8a5c8284db8eb4ea7f3c77029a9ecad2b988c650109"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-diagnostic-r5-durable/RESTORATION.json",
+      "bytes": 809,
+      "sha256": "1329b0f2c3bd2f8bea1c3262039b66683e3c905a5a5a7e4328a2f4632768ae11"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-diagnostic-r5-durable/UPLOAD-RECEIPT.json",
+      "bytes": 471,
+      "sha256": "8caceed51b27aedc5a5f96a7b96e39da7c96b8149994a7aa26ac7dedbc775f58"
+    }
+  ],
+  "use_confirmation": "Proxy and OS owners confirmed raw R5 media is not needed for fresh image11 preparation. Fresh media uses new qualified ELFs, current repository wrappers and separately retained complete CVDs.",
+  "source_and_execution_scope": {
+    "production_or_test_changes": false,
+    "cargo_or_guest_actions": false,
+    "local_aliases_removed": false,
+    "deletion_hold": "Do not unlink either local alias before root explicitly confirms full source PASS and releases this hold."
+  },
+  "restoration": {
+    "library_file_id": "libfile_8349f20b520881918edc808c0b62c2e6",
+    "file_id": "file_00000000d3288212844f938b771305e7",
+    "version": 0,
+    "file_name": "aegis-0.6-candidate10-native-diagnostics-r5.iso",
+    "bytes": 148463616,
+    "sha256": "8074eaf795e93174f7ddebac7da64a388989fd65bd41dbf3364a0bc09afd2765",
+    "procedure": "Resolve this exact file_id with the retained library_file_id through the current Library materialization workflow; verify the expected digest before installation. Restore a regular ISO at the engineering path; recreate the deliverable alias only if needed. Do not regenerate or substitute a different diagnostic medium.",
+    "historical_scope": "R5 is the original image10 supervisor failure diagnostic. Reclamation does not change either its failed native outcome or its preserved provenance."
+  },
+  "execution_gate": "Preparation only; no alias deletion authorized or performed by this receipt."
+}

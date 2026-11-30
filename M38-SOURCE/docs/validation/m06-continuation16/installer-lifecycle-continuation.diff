@@ -1,0 +1,106 @@
+--- docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py
++++ docs/validation/m06-continuation16/run-installer-lifecycle-supplements.py
+@@ -2,7 +2,7 @@
+ """Compose the reviewed optical and installed-family supplements.
+ 
+ Plan-only is the default. Execution requires the completed exact source and
+-image11 proof already enforced by the unchanged optical revision2 wrapper.
++engineering12 proof enforced by the separately frozen continuation optical wrapper.
+ The original installer remains the sole VM, disk and private-client-key owner.
+ """
+ import argparse
+@@ -16,14 +16,17 @@
+ import sys
+ 
+ 
+-BASE = Path('/workspace/scratch/3f2eeb6a9ba3')
+-REPO = BASE / 'aegis-work/aegis-network-os'
+-OPTICAL_WRAPPER = REPO / 'docs/validation/m06-engineering-optical-supplement/revision2/run-installer-optical-isolation.py'
+-OPTICAL_WRAPPER_SHA256 = 'ded0aa206d7cb5f215749b7d3fce4beb17cbbbd05a53d2a0372117a76f1d1c80'
++HERE = Path(__file__).resolve().parent
++REPO = HERE.parents[2]
++OPTICAL_WRAPPER = HERE / 'run-installer-optical-isolation.py'
++OPTICAL_WRAPPER_SHA256 = '9db9466486d5cb2e4aab5610ff4b3d2d4de9f80fdd0b156431217cd7e535cb4f'
+ OPTICAL_HELPER_SHA256 = '55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986'
+ FAMILY_VALIDATOR = REPO / 'docs/validation/m06-managed-family-lifecycle-supplement/managed-family-lifecycle.py'
+ FAMILY_VALIDATOR_SHA256 = 'efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf'
+-FAMILY_HELPER = 'installed-family-persistence.py'
++FAMILY_HELPER = REPO / 'docs/validation/m06-installed-family-persistence/installed-family-persistence.py'
++FAMILY_HELPER_SHA256 = '9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81'
++HISTORICAL_WRAPPER = REPO / 'docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py'
++HISTORICAL_WRAPPER_SHA256 = '65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe'
+ 
+ 
+ def load(path, name):
+@@ -40,7 +43,7 @@
+ 
+ def reviewed_optical():
+     if OPTICAL_WRAPPER.is_symlink() or sha(OPTICAL_WRAPPER) != OPTICAL_WRAPPER_SHA256:
+-        raise RuntimeError('The independently reviewed optical revision2 wrapper changed')
++        raise RuntimeError('The separately reviewed continuation optical wrapper changed')
+     return load(OPTICAL_WRAPPER, 'installed_family_reviewed_optical_wrapper')
+ 
+ 
+@@ -106,6 +109,8 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
++    optical = reviewed_optical()
++    optical.continuation_arguments(parser)
+     parser.add_argument('--source-dir', type=Path, required=True)
+     parser.add_argument('--source-manifest-sha256', required=True)
+     parser.add_argument('--controller-sha256', required=True)
+@@ -121,7 +126,7 @@
+     args = parser.parse_args()
+     argv = args.installer_argv[1:] if args.installer_argv[:1] == ['--'] else args.installer_argv
+     optical = reviewed_optical()
+-    values = optical.installer_arguments(argv)
++    values = optical.installer_arguments(argv, args)
+     for digest in (args.source_manifest_sha256, args.controller_sha256, args.image_manifest_sha256,
+                    args.helper_sha256, args.family_helper_sha256):
+         if not re.fullmatch(r'[0-9a-f]{64}', digest):
+@@ -136,12 +141,15 @@
+                           'native_qualification': 'PENDING'}, indent=2))
+         return 0
+     harness, optical_helper, bound, identities, optical_bindings, values = optical.verify(args, argv)
+-    family_helper = Path(__file__).with_name(FAMILY_HELPER)
+-    if optical.ordinary(family_helper)['sha256'] != args.family_helper_sha256:
++    family_helper = FAMILY_HELPER
++    if (args.family_helper_sha256 != FAMILY_HELPER_SHA256
++            or optical.ordinary(family_helper)['sha256'] != FAMILY_HELPER_SHA256):
+         raise RuntimeError('Installed-family helper content differs')
+     if optical.ordinary(FAMILY_VALIDATOR)['sha256'] != FAMILY_VALIDATOR_SHA256:
+         raise RuntimeError('The independently reviewed family observer contract changed')
+-    inventory = json.loads((args.image_dir / 'candidate11-root-inventory.json').read_text())
++    if optical.ordinary(HISTORICAL_WRAPPER)['sha256'] != HISTORICAL_WRAPPER_SHA256:
++        raise RuntimeError('Historical combined wrapper changed')
++    inventory = json.loads((args.image_dir / 'engineering12-root-inventory.json').read_text())
+     expected = expected_native(inventory, args.controller_sha256, identities['new_root'])
+     original = harness.read_text()
+     executed = transformed_harness(original, optical)
+@@ -149,6 +157,7 @@
+     bindings = {**optical_bindings, 'combined_wrapper_sha256': sha(driver),
+                 'family_helper_sha256': args.family_helper_sha256,
+                 'family_validator_sha256': FAMILY_VALIDATOR_SHA256,
++                'historical_combined_wrapper_sha256': HISTORICAL_WRAPPER_SHA256,
+                 'expected_native': expected,
+                 'executed_harness_sha256': hashlib.sha256(executed.encode()).hexdigest(),
+                 'all_original_assertion_asts_unchanged': True,
+@@ -156,7 +165,7 @@
+                 'original_assertion_call_count': len(optical.assertion_asts(original)),
+                 'family_additional_boots': 0, 'native_qualification': 'PENDING'}
+     bound.update({'family_combined_wrapper': driver, 'family_helper': family_helper,
+-                  'family_validator': FAMILY_VALIDATOR})
++                  'family_validator': FAMILY_VALIDATOR, 'family_historical_wrapper': HISTORICAL_WRAPPER})
+     if args.check_only:
+         print(json.dumps({'mode': 'read_only_input_check', 'result': 'PASS', 'guest_started': False,
+                           'bindings': bindings}, indent=2))
+@@ -178,7 +187,7 @@
+     namespace = {'__name__': 'aegis_installer_with_lifecycle_supplements', '__file__': str(harness),
+                  'OPTICAL_MODULE': load(optical_helper, 'aegis_combined_optical_isolation'),
+                  'OPTICAL_IDENTITIES': identities, 'OPTICAL_BOUND_PATHS': bound,
+-                 'OPTICAL_BINDINGS': bindings, 'OPTICAL_OLD_ISO': optical.PREVIOUS / 'aegis-validation-x86_64-bios.iso',
++                 'OPTICAL_BINDINGS': bindings, 'OPTICAL_OLD_ISO': args.previous_iso.resolve(),
+                  'FAMILY_MODULE': load(family_helper, 'aegis_installed_family_persistence'),
+                  'FAMILY_VALIDATOR_MODULE': load(FAMILY_VALIDATOR, 'aegis_reviewed_family_observer'),
+                  'FAMILY_EXPECTED': expected, 'FAMILY_BINDINGS': bindings}

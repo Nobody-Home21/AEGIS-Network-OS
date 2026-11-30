@@ -1,0 +1,117 @@
+[
+  {
+    "component": "llama.cpp",
+    "version": "b12671",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/download/b12671/llama-b12671-bin-ubuntu-x64.tar.gz",
+    "sha256": "36abadb32cf55a274f504437afad75d123db929fba2c3f7a1210223eba5d874c",
+    "bytes": 23360885
+  },
+  {
+    "component": "Ollama",
+    "version": "0.6.8",
+    "source": "https://github.com/ollama/ollama/releases/download/v0.6.8/ollama-linux-amd64.tgz",
+    "selected_files": [
+      {
+        "path": "bin/ollama",
+        "sha256": "95deba9a098dadb93dac0a655d0bb053d458bf07d306c7871226e97054de2e61",
+        "bytes": 32258144
+      },
+      {
+        "path": "lib/ollama/libggml-base.so",
+        "sha256": "80b1181382e65ae26c47e902fc94c8668b32c1849c3ef58820bf4416b209e480",
+        "bytes": 591520
+      },
+      {
+        "path": "lib/ollama/libggml-cpu-alderlake.so",
+        "sha256": "4a5e3c9f0c5a451f0b5b6439b22b607271443713a89687454e68238270d43db3",
+        "bytes": 619280
+      },
+      {
+        "path": "lib/ollama/libggml-cpu-haswell.so",
+        "sha256": "e2843c5e7d1a6ac6674661f5e52cafd2eea3372a9240e380bf14257451402910",
+        "bytes": 619280
+      },
+      {
+        "path": "lib/ollama/libggml-cpu-icelake.so",
+        "sha256": "a2254a16c5de4f119c2396964da188cfff469c74ca25713fd1008490b84d52f0",
+        "bytes": 725776
+      },
+      {
+        "path": "lib/ollama/libggml-cpu-sandybridge.so",
+        "sha256": "39ff98ebb495627db1db9e449f81f83f87712f8d01342da0597ca31585e6ff6c",
+        "bytes": 606992
+      },
+      {
+        "path": "lib/ollama/libggml-cpu-skylakex.so",
+        "sha256": "16e7d212e8c530e4a1ef5da5ee3c4f4fd4c9430cb439a54876dbe58678512fe8",
+        "bytes": 729872
+      },
+      {
+        "path": "lib/ollama/libggml-cpu-sse42.so",
+        "sha256": "647140249718dcb088d7b4ab8360bc139c58d4936cf097f35e6808a1fa231cb9",
+        "bytes": 480048
+      },
+      {
+        "path": "lib/ollama/libggml-cpu-x64.so",
+        "sha256": "3362779e2ae5562cf52f0a9e6c89d6dbba72cf962d95f0913727ddd9ecd6209b",
+        "bytes": 475952
+      }
+    ]
+  },
+  {
+    "component": "SmolLM2",
+    "model": "135m",
+    "source": "https://registry.ollama.ai/v2/library/smollm2/manifests/135m",
+    "layers": [
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:f535f83ec568d040f88ddc04a199fa6da90923bbb41d4dcaed02caa924d6ef57",
+        "size": 270885952
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.system",
+        "digest": "sha256:fbacade46b4da804e0398c339c64b944d4b954452adf77cf050b49420116129e",
+        "size": 68
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.template",
+        "digest": "sha256:d502d55c1d609104ae6127aee92eb940e51e15c56dfb26dbd067e2771ee746f1",
+        "size": 675
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "size": 11357
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.params",
+        "digest": "sha256:f02dd72bb2423204352eabc5637b44d79d17f109fdb510a7c51455892aa2d216",
+        "size": 59
+      }
+    ]
+  },
+  {
+    "component": "Qwen 2.5",
+    "tag": "0.5b",
+    "source": "https://registry.ollama.ai/v2/library/qwen2.5/manifests/0.5b",
+    "model_layers": [
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "size": 397807936
+      }
+    ]
+  },
+  {
+    "component": "Qwen 2.5",
+    "tag": "1.5b",
+    "source": "https://registry.ollama.ai/v2/library/qwen2.5/manifests/1.5b",
+    "model_layers": [
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+        "size": 986048512
+      }
+    ]
+  }
+]

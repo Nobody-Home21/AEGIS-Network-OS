@@ -1,0 +1,192 @@
+{
+  "image": {
+    "path": "/workspace/scratch/b970c68c70bb/recovered-reference/install-image-7.24.img",
+    "bytes": 134217728,
+    "sha256": "7f8fee513d4572e11ee8427d517e01ee81272c7daadf7bfd62a50648e4f5abaa"
+  },
+  "fat32_bpb": {
+    "volume_offset_bytes": 0,
+    "oem_id": "SYSLINUX",
+    "bytes_per_sector": 512,
+    "sectors_per_cluster": 1,
+    "reserved_sectors": 32,
+    "fat_count": 2,
+    "sectors_per_fat": 2017,
+    "total_sectors": 262144,
+    "hidden_sectors": 0,
+    "root_cluster": 2,
+    "volume_label": "Install",
+    "filesystem_label": "FAT32",
+    "volume_serial_hex": "69ac76b9",
+    "fat_copies_equal": true,
+    "interpretation": "FAT32 volume begins at byte 0 and covers the image; partition-table interpretations of boot code are not used."
+  },
+  "entries": [
+    {
+      "path": "/ldlinux.sys",
+      "kind": "file",
+      "bytes": 59904,
+      "sha256": "d20f3c0f71071fed60a73bbc5e9cee63adf9c96d688b933faeb556915be1c265"
+    },
+    {
+      "path": "/EFI",
+      "kind": "directory"
+    },
+    {
+      "path": "/linux",
+      "kind": "file",
+      "bytes": 4036832,
+      "sha256": "563d18c88bd9b2f2e9d362144b06970a7d4c1c2b24c79046dfe6d1924b3d87d6"
+    },
+    {
+      "path": "/ldlinux.c32",
+      "kind": "file",
+      "bytes": 118676,
+      "sha256": "714faf7d286cd9d47c045c9e8dc614b509b1babc3bb39c095922974a0a62dddf"
+    },
+    {
+      "path": "/syslinux.cfg",
+      "kind": "file",
+      "bytes": 79,
+      "sha256": "dca41a3b9c0f2e71693c8c3fbda3ec13ba8f517120bbb9aa6198febcc64f1c6a",
+      "configuration_text": "default system\nLABEL system\n\tKERNEL linux\n\tAPPEND load_ramdisk=1 -install -hdd\n"
+    },
+    {
+      "path": "/1.npk",
+      "kind": "file",
+      "bytes": 24721,
+      "sha256": "3084b250babd7223735f13334898feb2b4c64fe9a793ab1664fdf52d17af4600",
+      "package_name": "calea"
+    },
+    {
+      "path": "/2.npk",
+      "kind": "file",
+      "bytes": 1163409,
+      "sha256": "7c2752d58c2b8fc962afd8b12675806cacb636a6d89a75f0db38aa29f5b55bf4",
+      "package_name": "container"
+    },
+    {
+      "path": "/3.npk",
+      "kind": "file",
+      "bytes": 1409169,
+      "sha256": "29f7bdd56ed844b0811d483729fcdbd35a54be8b16f6a161bd669bb562af60ab",
+      "package_name": "dude"
+    },
+    {
+      "path": "/4.npk",
+      "kind": "file",
+      "bytes": 24721,
+      "sha256": "3659cb99ded87c39f402a302821cee2a92e2f4fc131915bcfa6f17aa844d3a2f",
+      "package_name": "gps"
+    },
+    {
+      "path": "/5.npk",
+      "kind": "file",
+      "bytes": 589969,
+      "sha256": "d59f962dbdcb73c2a5a85ec0a3a0465ac96188abcc06bb82f171d18a42c40a49",
+      "package_name": "iot"
+    },
+    {
+      "path": "/6.npk",
+      "kind": "file",
+      "bytes": 77969,
+      "sha256": "9f9c71c929d658167add11572367eddc73dcda8e7a746604aff0dcedc1388c39",
+      "package_name": "netinstall"
+    },
+    {
+      "path": "/7.npk",
+      "kind": "file",
+      "bytes": 82065,
+      "sha256": "9c65deda5798e8ce4e643da9dc6b52cc74c81aadbe0db764032ee7aee237879e",
+      "package_name": "openflow"
+    },
+    {
+      "path": "/8.npk",
+      "kind": "file",
+      "bytes": 2007185,
+      "sha256": "49097885b0f0473703f3fc8dd651943ac4212117f54bf86074a01e68678a2730",
+      "package_name": "option"
+    },
+    {
+      "path": "/9.npk",
+      "kind": "file",
+      "bytes": 16994449,
+      "sha256": "62a9ef902fb911ac8ca3078219dc7d06adb8707dfa5445b281908dd4da038226",
+      "package_name": "python3"
+    },
+    {
+      "path": "/10.npk",
+      "kind": "file",
+      "bytes": 5251217,
+      "sha256": "964ebd1e386425646c1f5f5201db4e761d57fd2d7fe06687dff1fcc10632996f",
+      "package_name": "rose-storage"
+    },
+    {
+      "path": "/11.npk",
+      "kind": "file",
+      "bytes": 20709974,
+      "sha256": "f9547619cf5351e130061833a023ff3f18950522ed4d18a7fc8f06b07acf1df2",
+      "package_name": "system"
+    },
+    {
+      "path": "/12.npk",
+      "kind": "file",
+      "bytes": 159889,
+      "sha256": "12c16080c3cabfa7429c346b73856b6f62bbcc52e471483aac24c5264c7d62e0",
+      "package_name": "tr069-client"
+    },
+    {
+      "path": "/13.npk",
+      "kind": "file",
+      "bytes": 37009,
+      "sha256": "27e940824621812958b9272f5478a2b9ce60e3a675747db8f277a2770d150f82",
+      "package_name": "ups"
+    },
+    {
+      "path": "/14.npk",
+      "kind": "file",
+      "bytes": 413841,
+      "sha256": "fd0afea3bbce77720984d8affc00712fe685cd8ef9ebcb783c56907afb590047",
+      "package_name": "user-manager"
+    },
+    {
+      "path": "/15.npk",
+      "kind": "file",
+      "bytes": 1151121,
+      "sha256": "cf369a70644b21efcc5eb2830ba16b4590ad8c57503a4501efa1e9ebeb546827",
+      "package_name": "wireless"
+    },
+    {
+      "path": "/CHOOSE",
+      "kind": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/autorun.scr",
+      "kind": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "configuration_text": ""
+    },
+    {
+      "path": "/EFI/BOOT",
+      "kind": "directory"
+    },
+    {
+      "path": "/EFI/BOOT/refind.conf",
+      "kind": "file",
+      "bytes": 206,
+      "sha256": "caa1178cd85abb0f074e676a56f3bf69f92587c7a8faf629f9f044bc3486e988",
+      "configuration_text": "timeout 0\ntextonly\ntextmode 0\nshowtools shutdown, reboot, exit\nmenuentry \"Install RouterOS\" {\n\tloader /linux\n\toptions \"load_ramdisk=1 root=/dev/ram0 -install -hdd\"\n}\ndefault_selection /EFI/BOOT/BOOTX64.EFI\n"
+    },
+    {
+      "path": "/EFI/BOOT/BOOTX64.EFI",
+      "kind": "file",
+      "bytes": 278328,
+      "sha256": "eac079520d3d263b652dcc5330182ccaf42a1d47b5540dbfc545f3eb145a7e74"
+    }
+  ],
+  "entry_count": 25,
+  "scope": "all live FAT directory entries; no deleted/unallocated-sector forensic claim"
+}

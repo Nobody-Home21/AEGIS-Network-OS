@@ -1,0 +1,67 @@
+--- src/extensions.rs.before
++++ src/extensions.rs
+@@ -17,9 +17,24 @@
+ }
+ pub fn dnsmasq_required(p: &Policy) -> bool {
+     p.dns.enabled
+-        || !p.dhcp.is_empty()
+-        || p.advanced.dhcp_relay.iter().any(|r| r.enabled)
+-        || p.advanced.ipv6.iter().any(|r| r.enabled)
++        || (p.dhcpv4_server_enabled() && !p.dhcp.is_empty())
++        || p.advanced
++            .dhcp_relay
++            .iter()
++            .any(|r| r.enabled && !r.local_address.contains(':'))
++}
++
++pub fn dhcpv6_required(p: &Policy) -> bool {
++    p.advanced
++        .dhcp_relay
++        .iter()
++        .any(|r| r.enabled && r.local_address.contains(':'))
++        || p.advanced.ipv6.iter().any(|r| {
++            r.enabled
++                && (p.advanced.router_advertisements_enabled()
++                    || (p.advanced.dhcpv6_server_enabled()
++                        && r.mode != crate::advanced::RaMode::Slaac))
++        })
+ }
+ 
+ /// Detect incompatible managed listeners before any native service is stopped.
+@@ -41,7 +56,7 @@
+         reserve("TCP", 53, "DNS".into())?;
+         reserve("UDP", 53, "DNS".into())?;
+     }
+-    if !p.dhcp.is_empty()
++    if (p.dhcpv4_server_enabled() && !p.dhcp.is_empty())
+         || p.advanced
+             .dhcp_relay
+             .iter()
+@@ -49,7 +64,11 @@
+     {
+         reserve("UDP", 67, "DHCP server or relay".into())?;
+     }
+-    if p.advanced.ipv6.iter().any(|r| r.enabled)
++    if p.advanced.dhcpv6_server_enabled()
++        && p.advanced
++            .ipv6
++            .iter()
++            .any(|r| r.enabled && r.mode != crate::advanced::RaMode::Slaac)
+         || p.advanced
+             .dhcp_relay
+             .iter()
+@@ -717,13 +736,7 @@
+         if observed["proxy_readiness"]["ready"] != true {
+             return Ok(true);
+         }
+-        let mut expected = vec!["squid"];
+-        if p.utm.antivirus.enabled {
+-            expected.extend(["clamd", "icap", "freshclam"]);
+-        }
+-        if p.utm.redis.enabled {
+-            expected.push("redis");
+-        }
++        let expected = utm::enabled_service_names(&p.utm);
+         if expected.iter().any(|name| {
+             !observed["services"].as_array().is_some_and(|rows| {
+                 rows.iter()

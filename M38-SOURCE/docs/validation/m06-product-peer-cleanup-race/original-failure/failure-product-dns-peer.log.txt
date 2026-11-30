@@ -1,0 +1,5 @@
+PRODUCT_DNS_PEER_PATH: namespace=m04-dns-3567 bridge=br-probe port=m04dp3567 source=192.168.77.250 server=192.168.77.10 forwarding=3
+DNS_UDP_QUERY_PASS source=192.168.77.250 server=192.168.77.10 name=m04-runtime.home.arpa address=198.51.100.42 ttl=60
+PRODUCT_ARPING_C1_PROOF source=192.168.77.250 source_mac=6a:fd:94:50:bf:99 binary_sha256=[REDACTED CONSOLE CREDENTIAL] exit=0 elapsed_seconds=0.03 requested_count=1 deadline_seconds=1
+Cannot find device "m04dp3567"
+PRODUCT_DNS_PEER_FAIL: peer setup/query or cleanup did not complete

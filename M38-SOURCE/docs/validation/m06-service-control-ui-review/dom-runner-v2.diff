@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -13,7 +13,7 @@
+ 
+ SUITES = [('browser-smoke-dom', 'dom-results.json', 106),
+           ('console-m04-dom', 'dom-results.json', 53),
+-          ('core-m05-dom', 'dom-results.json', 37),
++          ('core-m05-dom', 'dom-results.json', 43),
+           ('security-m06-dom', 'results.json', 54)]
+ 
+ 

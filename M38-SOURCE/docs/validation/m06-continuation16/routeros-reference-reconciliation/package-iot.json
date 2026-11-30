@@ -1,0 +1,809 @@
+{
+  "image_path": "/5.npk",
+  "source_bytes": 589969,
+  "source_sha256": "d59f962dbdcb73c2a5a85ec0a3a0465ac96188abcc06bb82f171d18a42c40a49",
+  "package_name": "iot",
+  "version_bytes_hex": "00661807",
+  "supplied_media_filename_version_label": "7.24",
+  "architecture_labels": [
+    "i386"
+  ],
+  "channel_labels": [
+    "stable"
+  ],
+  "embedded_description_labels": [
+    "Internet of Things"
+  ],
+  "section_count": 11,
+  "sections": [
+    {
+      "type": 25,
+      "header_offset": 8,
+      "payload_offset": 14,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "type": 1,
+      "header_offset": 14,
+      "payload_offset": 20,
+      "bytes": 36,
+      "sha256": "41d20c5a1e5d18aced0409a47d5d2067eaea10dad03e985a02a5ad3b986c74be",
+      "package_name": "iot",
+      "version_bytes_hex": "00661807"
+    },
+    {
+      "type": 24,
+      "header_offset": 56,
+      "payload_offset": 62,
+      "bytes": 6,
+      "sha256": "f379ccb92b9116442dc65bdc35648a85d3786b34779db7f704a901fa07b00cb6",
+      "text": "stable"
+    },
+    {
+      "type": 16,
+      "header_offset": 68,
+      "payload_offset": 74,
+      "bytes": 4,
+      "sha256": "dcfe83f89f01bf7858bac6f03be1c14a5d03eef68b7d24116d5a80111445189c",
+      "text": "i386"
+    },
+    {
+      "type": 2,
+      "header_offset": 78,
+      "payload_offset": 84,
+      "bytes": 18,
+      "sha256": "49ea9bbbcc65f1f558ab947737be1c471ff67312b5a3f1b52270d674fccfeafb",
+      "text": "Internet of Things"
+    },
+    {
+      "type": 23,
+      "header_offset": 102,
+      "payload_offset": 108,
+      "bytes": 40,
+      "sha256": "1585d38640c3962aa4b8555f80508357651eb476f7867767d84ea91f725effc6",
+      "text": "a7fc91c7e0bc9d4241bbc9d53ad4e878849280a8"
+    },
+    {
+      "type": 3,
+      "header_offset": 148,
+      "payload_offset": 154,
+      "bytes": 34,
+      "sha256": "8e2d870de11f5ad7835c304d79ba49d3b81422a53e59658cd728995b443aa62c"
+    },
+    {
+      "type": 22,
+      "header_offset": 188,
+      "payload_offset": 194,
+      "bytes": 3896,
+      "sha256": "4b9dbc61d450bd1102432ec869a79f2e75b369c4d0f700ddcda8d1ef20b0f08b"
+    },
+    {
+      "type": 21,
+      "header_offset": 4090,
+      "payload_offset": 4096,
+      "bytes": 585728,
+      "sha256": "2bf9d5887478570681b552890307b9677ce42d965afc78497ef78d1edd8caa7a"
+    },
+    {
+      "type": 9,
+      "header_offset": 589824,
+      "payload_offset": 589830,
+      "bytes": 132,
+      "sha256": "d935d98a0c665b317e4250d21d267b9fb26e82940a1a90bca732ee58d59aabb3"
+    },
+    {
+      "type": 16,
+      "header_offset": 589962,
+      "payload_offset": 589968,
+      "bytes": 1,
+      "sha256": "a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c",
+      "text": "I"
+    }
+  ],
+  "squashfs_superblock": {
+    "magic": 1936814952,
+    "inode_count": 23,
+    "mkfs_time": 1787045196,
+    "block_size": 262144,
+    "fragment_count": 5,
+    "compression": 4,
+    "block_log": 18,
+    "flags": 704,
+    "id_count": 1,
+    "major": 4,
+    "minor": 0,
+    "root_inode": 726,
+    "bytes_used": 582502,
+    "id_table": 582494,
+    "xattr_table": 18446744073709551615,
+    "inode_table": 581568,
+    "directory_table": 581910,
+    "fragment_table": 582350,
+    "export_table": 582480
+  },
+  "filesystem_entries": 23,
+  "inode_refs_seen": 23,
+  "entry_kinds": {
+    "directory": 9,
+    "file": 13,
+    "symlink": 1
+  },
+  "regular_file_bytes_hashed": 1367195,
+  "metadata_decoded_bytes": 1315,
+  "filesystem_inventory": [
+    {
+      "path": "/",
+      "inode_ref": 726,
+      "inode_number": 23,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697642,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 426,
+      "bytes": 54,
+      "nlink": 5,
+      "parent_inode": 24
+    },
+    {
+      "path": "/distros",
+      "inode_ref": 96,
+      "inode_number": 1,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697642,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 0,
+      "bytes": 90,
+      "nlink": 2,
+      "parent_inode": 23
+    },
+    {
+      "path": "/distros/lora_gw_2g4.dist",
+      "inode_ref": 0,
+      "inode_number": 2,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1783408516,
+      "kind": "file",
+      "bytes": 120649,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "4b10c4533e87c3958dc1808c17a62553ced46c22b4f21c40ee3f54a08edc353b",
+      "header_kind": "other"
+    },
+    {
+      "path": "/distros/lora_r11lr89.dist",
+      "inode_ref": 32,
+      "inode_number": 3,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1783408516,
+      "kind": "file",
+      "bytes": 106554,
+      "data_start": 0,
+      "fragment": 0,
+      "fragment_offset": 120649,
+      "block_list_offset": 32,
+      "sha256": "79171166ea6f83cdddf102bfb2018bf5c62cd4810187b9765dff3dbffa75a0c2",
+      "header_kind": "other"
+    },
+    {
+      "path": "/distros/lora_r11lr89G.dist",
+      "inode_ref": 64,
+      "inode_number": 4,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1783408516,
+      "kind": "file",
+      "bytes": 102135,
+      "data_start": 0,
+      "fragment": 1,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "6de8c00e1b5cee75bc498bebee92e8020b6418f11ecc83d487fa11dcdcd036d0",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home",
+      "inode_ref": 302,
+      "inode_number": 5,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697641,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 188,
+      "bytes": 26,
+      "nlink": 3,
+      "parent_inode": 23
+    },
+    {
+      "path": "/home/web",
+      "inode_ref": 270,
+      "inode_number": 6,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697641,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 162,
+      "bytes": 29,
+      "nlink": 3,
+      "parent_inode": 5
+    },
+    {
+      "path": "/home/web/webfig",
+      "inode_ref": 238,
+      "inode_number": 7,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697642,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 87,
+      "bytes": 78,
+      "nlink": 2,
+      "parent_inode": 6
+    },
+    {
+      "path": "/home/web/webfig/iot-78728eaaa92b.jg.gz",
+      "inode_ref": 128,
+      "inode_number": 8,
+      "inode_type": 2,
+      "mode_octal": "0o644",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697641,
+      "kind": "file",
+      "bytes": 29107,
+      "data_start": 0,
+      "fragment": 1,
+      "fragment_offset": 102135,
+      "block_list_offset": 32,
+      "sha256": "babe2d3ce2dd00a8539bf06b0efce3aa8e90ac0dd932fab6b771ee0b379ecfb6",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/iot.info",
+      "inode_ref": 160,
+      "inode_number": 9,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697641,
+      "kind": "file",
+      "bytes": 98,
+      "data_start": 0,
+      "fragment": 1,
+      "fragment_offset": 131242,
+      "block_list_offset": 32,
+      "sha256": "dec2a517abd159e6779798006856922f841d0ae24d9a978e446e280758c9c9cd",
+      "header_kind": "other"
+    },
+    {
+      "path": "/home/web/webfig/iot.jg.gz",
+      "inode_ref": 192,
+      "inode_number": 10,
+      "inode_type": 3,
+      "mode_octal": "0o777",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697642,
+      "kind": "symlink",
+      "bytes": 22,
+      "target": "iot-78728eaaa92b.jg.gz"
+    },
+    {
+      "path": "/nova",
+      "inode_ref": 694,
+      "inode_number": 11,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697626,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 392,
+      "bytes": 37,
+      "nlink": 4,
+      "parent_inode": 23
+    },
+    {
+      "path": "/nova/bin",
+      "inode_ref": 566,
+      "inode_number": 12,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697777,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 211,
+      "bytes": 123,
+      "nlink": 2,
+      "parent_inode": 11
+    },
+    {
+      "path": "/nova/bin/bluetooth",
+      "inode_ref": 334,
+      "inode_number": 13,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697686,
+      "kind": "file",
+      "bytes": 149500,
+      "data_start": 0,
+      "fragment": 2,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "ac7edc36b2848b503665480742a9624099e83e1cec7f19a4639bf74318cb169c",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/bin/lora",
+      "inode_ref": 366,
+      "inode_number": 14,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697777,
+      "kind": "file",
+      "bytes": 356908,
+      "data_start": 257808,
+      "fragment": 4294967295,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "2468f7b9e888f43c9e8c774a37f805a98128565a2c70f239e02f48a31db27a18",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/bin/lora-updater",
+      "inode_ref": 406,
+      "inode_number": 15,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697777,
+      "kind": "file",
+      "bytes": 17552,
+      "data_start": 0,
+      "fragment": 2,
+      "fragment_offset": 149500,
+      "block_list_offset": 32,
+      "sha256": "a5b26370aa21b2901841dbfefc42fcc9e149d8b8ad7a4d129b55b0dee16239f8",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/bin/lora-worker",
+      "inode_ref": 438,
+      "inode_number": 16,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697777,
+      "kind": "file",
+      "bytes": 212844,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "36d5cefd9816198d62d82dd0ed1ee93be7e828062e0af3ff40ddba8addd07cb4",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/bin/modbus",
+      "inode_ref": 470,
+      "inode_number": 17,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697656,
+      "kind": "file",
+      "bytes": 34464,
+      "data_start": 0,
+      "fragment": 3,
+      "fragment_offset": 212844,
+      "block_list_offset": 32,
+      "sha256": "c3a7c959e2a02b69e441df4cf99479d368dae407d2da165f7441634392720dbf",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/bin/mqtt",
+      "inode_ref": 502,
+      "inode_number": 18,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697667,
+      "kind": "file",
+      "bytes": 54960,
+      "data_start": 0,
+      "fragment": 4,
+      "fragment_offset": 0,
+      "block_list_offset": 32,
+      "sha256": "3ea4bc33c292abd1144e61de9ff40ad969b02923659d94ae6efdb2191d08ee81",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/bin/wiliot",
+      "inode_ref": 534,
+      "inode_number": 19,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697712,
+      "kind": "file",
+      "bytes": 71480,
+      "data_start": 0,
+      "fragment": 4,
+      "fragment_offset": 54960,
+      "block_list_offset": 32,
+      "sha256": "25fa4bb249e5f2869ac464971f547dfe725f9787b1ce54c20e385b28912d3e81",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF"
+    },
+    {
+      "path": "/nova/lib",
+      "inode_ref": 662,
+      "inode_number": 20,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697626,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 365,
+      "bytes": 30,
+      "nlink": 3,
+      "parent_inode": 11
+    },
+    {
+      "path": "/nova/lib/console",
+      "inode_ref": 630,
+      "inode_number": 21,
+      "inode_type": 1,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697626,
+      "kind": "directory",
+      "directory_start": 0,
+      "directory_offset": 331,
+      "bytes": 37,
+      "nlink": 2,
+      "parent_inode": 20
+    },
+    {
+      "path": "/nova/lib/console/1270874112.mem",
+      "inode_ref": 598,
+      "inode_number": 22,
+      "inode_type": 2,
+      "mode_octal": "0o755",
+      "uid_index": 0,
+      "gid_index": 0,
+      "mtime": 1786697626,
+      "kind": "file",
+      "bytes": 110944,
+      "data_start": 0,
+      "fragment": 4,
+      "fragment_offset": 126440,
+      "block_list_offset": 32,
+      "sha256": "e6adc680f7dcb8cb611b41298c963a9b6d73c4e094f13a6740d568b37a6b394d",
+      "header_kind": "other"
+    }
+  ],
+  "program_inventory": [
+    {
+      "path": "/distros/lora_gw_2g4.dist",
+      "kind": "file",
+      "bytes": 120649,
+      "mode_octal": "0o755",
+      "sha256": "4b10c4533e87c3958dc1808c17a62553ced46c22b4f21c40ee3f54a08edc353b",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/distros/lora_r11lr89.dist",
+      "kind": "file",
+      "bytes": 106554,
+      "mode_octal": "0o755",
+      "sha256": "79171166ea6f83cdddf102bfb2018bf5c62cd4810187b9765dff3dbffa75a0c2",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/distros/lora_r11lr89G.dist",
+      "kind": "file",
+      "bytes": 102135,
+      "mode_octal": "0o755",
+      "sha256": "6de8c00e1b5cee75bc498bebee92e8020b6418f11ecc83d487fa11dcdcd036d0",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/home/web/webfig/iot.info",
+      "kind": "file",
+      "bytes": 98,
+      "mode_octal": "0o755",
+      "sha256": "dec2a517abd159e6779798006856922f841d0ae24d9a978e446e280758c9c9cd",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/bluetooth",
+      "kind": "file",
+      "bytes": 149500,
+      "mode_octal": "0o755",
+      "sha256": "ac7edc36b2848b503665480742a9624099e83e1cec7f19a4639bf74318cb169c",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/lora",
+      "kind": "file",
+      "bytes": 356908,
+      "mode_octal": "0o755",
+      "sha256": "2468f7b9e888f43c9e8c774a37f805a98128565a2c70f239e02f48a31db27a18",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/lora-updater",
+      "kind": "file",
+      "bytes": 17552,
+      "mode_octal": "0o755",
+      "sha256": "a5b26370aa21b2901841dbfefc42fcc9e149d8b8ad7a4d129b55b0dee16239f8",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/lora-worker",
+      "kind": "file",
+      "bytes": 212844,
+      "mode_octal": "0o755",
+      "sha256": "36d5cefd9816198d62d82dd0ed1ee93be7e828062e0af3ff40ddba8addd07cb4",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/modbus",
+      "kind": "file",
+      "bytes": 34464,
+      "mode_octal": "0o755",
+      "sha256": "c3a7c959e2a02b69e441df4cf99479d368dae407d2da165f7441634392720dbf",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/mqtt",
+      "kind": "file",
+      "bytes": 54960,
+      "mode_octal": "0o755",
+      "sha256": "3ea4bc33c292abd1144e61de9ff40ad969b02923659d94ae6efdb2191d08ee81",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/bin/wiliot",
+      "kind": "file",
+      "bytes": 71480,
+      "mode_octal": "0o755",
+      "sha256": "25fa4bb249e5f2869ac464971f547dfe725f9787b1ce54c20e385b28912d3e81",
+      "elf": {
+        "class": 1,
+        "bits": 32,
+        "endianness": 1,
+        "type": 2,
+        "machine": 3,
+        "scope": "header bytes only; not execution or complete executable validation"
+      },
+      "header_kind": "ELF",
+      "selection_reasons": [
+        "bin_or_sbin_path",
+        "executable_mode",
+        "elf_header"
+      ],
+      "runtime_role": "not established by metadata"
+    },
+    {
+      "path": "/nova/lib/console/1270874112.mem",
+      "kind": "file",
+      "bytes": 110944,
+      "mode_octal": "0o755",
+      "sha256": "e6adc680f7dcb8cb611b41298c963a9b6d73c4e094f13a6740d568b37a6b394d",
+      "header_kind": "other",
+      "selection_reasons": [
+        "executable_mode"
+      ],
+      "runtime_role": "not established by metadata"
+    }
+  ],
+  "program_inventory_count": 12,
+  "limits": {
+    "signature_authenticated": false,
+    "vendor_code_executed": false,
+    "vendor_code_imported": false,
+    "decoded_vendor_files_saved": false,
+    "filesystem_mounted": false,
+    "runtime_features_qualified": false,
+    "symlink_targets_followed": false
+  }
+}

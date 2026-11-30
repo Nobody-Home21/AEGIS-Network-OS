@@ -1,0 +1,112 @@
+{
+  "kind": "aegis-utm-independent-optional-control-implementation",
+  "recorded_at": "2026-11-25T14:21:49.274797+00:00",
+  "state": "source prepared; Rust/native tests pending coordinated gate",
+  "changes": [
+    {
+      "after": {
+        "path": "src/utm.rs",
+        "bytes": 146539,
+        "sha256": "09b6e82352fb3d9e09e7f9238bcd536736a04a7b79fd7670e3f3005afa914908"
+      },
+      "before": {
+        "path": "docs/validation/m06-utm-optional-controls/before/src/utm.rs",
+        "bytes": 143779,
+        "sha256": "223993e4ada180192426830b02b1456779b7b7d66971f90f4dd94f8274237775"
+      },
+      "diff": {
+        "path": "docs/validation/m06-utm-optional-controls/src_utm.rs.diff",
+        "bytes": 10216,
+        "sha256": "87b90e6887fa7754b80b2c3dc44dbcb239a9109f02a88ad31675c12e6de981b3"
+      }
+    },
+    {
+      "after": {
+        "path": "src/extensions.rs",
+        "bytes": 29019,
+        "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292"
+      },
+      "before": {
+        "path": "docs/validation/m06-utm-optional-controls/before/src/extensions.rs",
+        "bytes": 28549,
+        "sha256": "223c1c5a444b6b362e4d9a7ac5944b2d01615423a8b515ac6385cab4dbf9e0ee"
+      },
+      "diff": {
+        "path": "docs/validation/m06-utm-optional-controls/src_extensions.rs.diff",
+        "bytes": 2227,
+        "sha256": "baf6cae596a5a7700e3d082d8744a9ad8a393adf35746345cb1e2921dbb5b8b8"
+      }
+    },
+    {
+      "after": {
+        "path": "tests/utm.rs",
+        "bytes": 23996,
+        "sha256": "603331e099bedd94e5e52c3e6c1c9ae00c9227ef0a56e32920b0bcda7e088f88"
+      },
+      "before": {
+        "path": "docs/validation/m06-utm-optional-controls/before/tests/utm.rs",
+        "bytes": 19054,
+        "sha256": "d2a49708a574d554cfdff43914d70d7a3d00ce7c5178dfadd5208a5e347f39b9"
+      },
+      "diff": {
+        "path": "docs/validation/m06-utm-optional-controls/tests_utm.rs.diff",
+        "bytes": 5494,
+        "sha256": "f4f0e5f460f3266e0d68e180f3195c46fae52cc472c6ebd6733ff721c07dcd7a"
+      }
+    },
+    {
+      "after": {
+        "path": "tests/native_utm.rs",
+        "bytes": 121754,
+        "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44"
+      },
+      "before": {
+        "path": "docs/validation/m06-utm-optional-controls/before/tests/native_utm.rs",
+        "bytes": 121550,
+        "sha256": "186ee920b8fe44de87afa7e4f555cba4178b2b82d08fdd5d7f78a462869eafce"
+      },
+      "diff": {
+        "path": "docs/validation/m06-utm-optional-controls/tests_native_utm.rs.diff",
+        "bytes": 539,
+        "sha256": "96c6a834f0b7b64098b19d28d17c3e1d15593be6d631163bbb02abb752fdf9dc"
+      }
+    }
+  ],
+  "primary_source_observations": [
+    {
+      "path": "/tmp/aegis-squid-native-build/source/squid-6.13/src/cf.data.pre",
+      "bytes": 375936,
+      "sha256": "a1fb2141bf1751c906f056ca98eb076326cef75b8bf8bbd6d0fff4fbcf9ed39f"
+    },
+    {
+      "path": "/tmp/aegis-squid-native-build/source/squid-6.13/src/ssl/gadgets.cc",
+      "bytes": 34021,
+      "sha256": "ce02a399f8a20986b760c8702997de2cdbcdb4130384c55fd9b2b4419f0d2777"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/engines-root/usr/share/man/man5/freshclam.conf.5.gz",
+      "bytes": 3121,
+      "sha256": "7d6cf8b3d2fb1f8bc1b33f4d0eb81febe18efddd66a7e4a12cd50db4063940b4"
+    }
+  ],
+  "contracts": {
+    "ca_default_validity_days": "1..825; legacy certificate_validity_days alias; serialize explicit new name; duplicate alias/new fields rejected; only next explicit generation default, no implicit rotation or bumped-leaf cap",
+    "automatic_updates": "false when absent/default; periodic updater requires master UTM and AV and explicit switch; manual updates remain available",
+    "update_checks_per_day": "retained product-bound1..50,default12",
+    "health": "native service plan and extension health share enabled_service_names",
+    "status": "desired automatic schedule separate from effective enablement and observed owned daemon"
+  },
+  "tests_prepared": [
+    "legacy_ca_preference_becomes_an_explicit_generation_default",
+    "optional_signature_updater_requires_explicit_enable_and_preserves_scan_controls",
+    "updater_schedule_is_bounded_and_absence_never_enables_network_updates"
+  ],
+  "native_fixture_delta": "Only product-supervisor config opts automatic_updates=true to retain its existing five-service assertion; coex owner preserves a separate one-line opt-in receipt.",
+  "not_run": [
+    "Cargo",
+    "engine command",
+    "network probe",
+    "guest"
+  ],
+  "format": "pinned Rust2021 rustfmt completed with skip_children=true"
+}

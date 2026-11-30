@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "inputs_sha256": {
+    "appliance_iso": "f89c0acdbada5a7184cee485385887e29267f0a2dd4b8d907f68f540a2839f1d",
+    "diagnostic_iso": "62ad2062b13442d018dceb7bbac7f3f03c2c9f12a37166172719b919856cf6db",
+    "harness": "714ea91d4f5727ac0618299b5fe019d14b18b2ccdc34115635a7bf71a201bdb4"
+  },
+  "passed": false,
+  "scope": "Explicit native diagnostic script on a disposable BIOS guest",
+  "serial_device": false,
+  "host_network_changes": false,
+  "writable_guest_disk": false,
+  "firmware": "bios",
+  "memory_mib": 2048,
+  "guest": {
+    "ready": "1",
+    "kernel": "6.12.117-aegis06",
+    "root": "eb0d0686fd14086cd23d4881472cc2245aaaf99886ee2440d60223af7f20e9f9"
+  },
+  "outcome": {
+    "exit": "1",
+    "bytes": "1390",
+    "digest": "9d0ae5a19d2fe3bbf5c07e6e5f8d1eb99b754e437493484ecc97da290aeb6fee"
+  },
+  "guest_log_sha256": "9d0ae5a19d2fe3bbf5c07e6e5f8d1eb99b754e437493484ecc97da290aeb6fee",
+  "guest_log": "granular-run1.guest.log",
+  "inputs_unchanged": true,
+  "failure": "Native diagnostic failed or an input changed",
+  "console_diagnostic": "jbiBz2ZxQgMSBtZxXRh THByaW9yaXR5 THN 1 dCAweDAWMDEWMDAY IGNYVdWSOZX I gcmVOd xJu IGNVbW1 1 bn\ng ImdyYW51bGFyOmlud jyicifg ICBexX15eX15eX1l5eX1l5eXl5eXlSeXlSeXlSeXlSeXl5eXl5eXl5eX15\nexlSeXl5exX]5eXl5eXl5eX1l5eXlSeXl5SeXl5eXl5SeXlSeXlSeXlSeXlSeXl5eXl5eXl5eXl5eXl5eX15\nexlSeXl5exX]5eXl5eXl5eX1l5eXlSeXl5SeXl5eXl5SeXlSeXlSeXlSeXlSeXl5eXl5eXl5eXl5eXl5eX15\nexlSeXl5exX]5eXl5eXl5eX1l5eXlSeXl5SeXl5eXl5SeXlSeXlSeXlSeXlSeXl5eXl5eXl5eXl5eXl5eX15\nexlSeX1l5eX15eX15eX15e\u20ac i ydWavyWUnaxXMt bmF OaxZ1 LW2ZpehdRicmUvzsJhbonvs YX lubmZoed jQyd jE\nSNSOxODE6 TEVycm9yO iBDbIVsZzCBub3sQgchJvyY2VecyBydWxlOiBPcGUyYxXRpb24g bmg:\nAEGIS_ORIGIN_END_??d3cod\u00e9\n\n[REDACTED CONSOLE CREDENTIAL]# printf \"AEGIS_ORIGIN_BEGIN_#s\\n\u2019 abc93121: printf \u2018data=\": dd if=-run-aeg\nis-native.log bs=1 skip=768 count=768 2>/devenull ? openss! base64 -A: printf *;\n*; printf \u2019\\nAEGIS_ORIGIN_END_%s\\n\u2019 abc93121\n\nAEGIS_ORIGIN_BEGIN_abc93121\n\ndata=IHN1icHBycnR1ZAog ICAgbWVUOYSBuznByb3kviGlud jQgaxAgco2FkZHIgMTkyL jAuMi4wlzIoOIGl\nwIGRhZGRy ICES IDESOC41M84xMDAUMCBYNCBtZXRh I GwOchHJvdGagh i BOYSAgZHBycnQg ITOgeyAwLCA\nONDMtNDQ1 THOg Y3Qgc3RhdhVz IC YgMHguMDAWMDAWN iAIPSAweDAWMDAWMDAY IGNOTGRpcmy jdG lvbiB\nvem naWShbCB jdCB6b25 1 IDEwIG1 1dGEgbWFyayAm] DB4AMDAWMDAWZm'ygP TOgMHguMDAWMDAGMIB jdCB\ntyYxXUr IC Y\u00a5gMHguMDAwZmYuMCAhPSAwe DAWMDAWMDAWIHR joCBmbGFncyAml DBAMTYgPTOgMHguMiB jdCB\nvemlnaWShbCBieXR lcyAwLTEwMDAWMDAg Y3QgcGF ja2zVOcyAWLTEwMDAgbG1taxQgcmFOZSBvdmVy IDE\nwNCIZZWNV bmg YHUyCIQgM jAwIHBhY2t LdHMganUtcChnZl9hysRpb25f y29tcGxleCk jb21tZwoeicd\nnemFudWxhe i1tYXR jaDp jb21lwbGV4 Igog ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAgICAgICAgICA\ng ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAgICAgICAgICA\ng ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAg ICAgICAgICAgICA\ng ICAg ICAg ICAg ICAg ICAg ICBeX15eX15eCg ==;\n\nAEGIS_ORIGIN_END_abc93121\n\n[REDACTED CONSOLE CREDENTIAL] _\n"
+}

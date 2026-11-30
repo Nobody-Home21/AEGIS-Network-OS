@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "result": "BOUND_TO_EXISTING_PASS",
+  "scope": "Read-only mapping of existing frozen source tests to0.6 restore properties; no new test run, guest or service action.",
+  "source_gate": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-source-candidate9/run3/source-results.json",
+    "sha256": "c2a9d3b6efb6c2041e871c9c27757f2adc305a1eb83c567134112432829ea4c4",
+    "passed": 591,
+    "failed": 0,
+    "ignored_native": 20
+  },
+  "library_harness": {
+    "target": "lib:aegis",
+    "passed": 205,
+    "failed": 0,
+    "ignored": 0,
+    "registered": 205
+  },
+  "unchanged_backup_source": {
+    "bytes": 88354,
+    "mode": 420,
+    "mtime_ns": 1795597334159826665,
+    "path": "src/backup.rs",
+    "sha256": "6abed6f71ba3598e856c5d7efffeb98aeccb15ec26d6a3f8d61b442c83c80448"
+  },
+  "cases": [
+    {
+      "registered_name": "backup::tests::security_material_and_learned_patterns_survive_encrypted_bank_restore",
+      "established": [
+        "Both selected IPv4 and IPv6 Geo source databases and metadata survive the encrypted bank roundtrip.",
+        "Generated inspection CA private-key bytes and referenced WireGuard secret bytes are present and survive the roundtrip.",
+        "Nonempty observed-pattern memory survives exactly while live evidence is cleared.",
+        "A modified country database inside an otherwise consistently rehashed archive is refused."
+      ],
+      "limits": [
+        "The memory is produced by one synthetic lab record; this is not a learned preferred response, live sensor learning or native packet test.",
+        "The WireGuard fixture is disabled; this test does not exercise encrypted peer traffic after restore."
+      ]
+    },
+    {
+      "registered_name": "backup::tests::complete_network_secret_ca_and_certificate_restore",
+      "established": [
+        "Configured provider secret and public CA bytes survive, with the restored provider CA reference rewritten into the protected controller directory.",
+        "Management certificate/private-key bytes and network state survive the encrypted restore."
+      ],
+      "limits": [
+        "Deliberate unit-test credentials and state are used; no live provider request is made."
+      ]
+    },
+    {
+      "registered_name": "backup::tests::ssh_host_identity_and_policy_survive_encrypted_restore",
+      "established": [
+        "Managed SSH host identity and typed authentication policy survive the encrypted bank restore."
+      ],
+      "limits": [
+        "Actual login, host-key pinning and disk-only persistence require the separate native/installer gates."
+      ]
+    },
+    {
+      "registered_name": "backup::tests::restored_history_cannot_recreate_actions_from_fresh_lab_observations",
+      "established": [
+        "Restore removes live evidence/actions, expires actionable history, and prevents restored historical receipts from recreating active containment from lab records."
+      ],
+      "limits": [
+        "Source-level runtime/restore scenario; no packet enforcement is exercised."
+      ]
+    },
+    {
+      "registered_name": "backup::tests::ips_rules_sources_and_previous_version_survive_restore",
+      "established": [
+        "Managed inspection rule sources and prior-version state survive the encrypted bank roundtrip."
+      ],
+      "limits": [
+        "Suricata packet enforcement and supervision remain separate native results."
+      ]
+    },
+    {
+      "registered_name": "backup::tests::cold_restore_gets_one_startup_budget_and_one_health_window",
+      "established": [
+        "Cold restore has one bounded startup phase followed by one independent health window."
+      ],
+      "limits": [
+        "Native slow-scanner startup and live recovery are separate lifecycle observations."
+      ]
+    },
+    {
+      "registered_name": "backup::tests::expired_cold_start_cannot_renew_and_restores_original_directory",
+      "established": [
+        "An expired startup budget cannot be extended and the previous directory is restored."
+      ],
+      "limits": [
+        "Source-level fault scenario."
+      ]
+    }
+  ],
+  "new_counts_added": false,
+  "native_full_extension_restore_qualified_by_this_mapping": false
+}

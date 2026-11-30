@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "PREPARED_ONLY",
+  "review": "Supported lab whole-policy legacy shape with metadata-only outgoing UI flags",
+  "held_source_unchanged": {
+    "path": "tests/core-m05-dom.cjs",
+    "bytes": 22333,
+    "sha256": "a26e5ecbf632eac91fac9cb911120b5ee9f696dc3e87d8379b58e1686add6b11"
+  },
+  "inputs": [
+    {
+      "path": "docs/validation/m06-service-control-ui-review/legacy-dom-fixture-revision/prepare.py",
+      "bytes": 8103,
+      "sha256": "2f66c3d48abc0d799b4407cf6ee9b4b4c9ef8443a5c1ee3937a96f207bcae747"
+    },
+    {
+      "path": "docs/validation/m06-service-control-ui-review/legacy-dom-fixture-revision/before-core-m05-dom.cjs",
+      "bytes": 22333,
+      "sha256": "a26e5ecbf632eac91fac9cb911120b5ee9f696dc3e87d8379b58e1686add6b11"
+    },
+    {
+      "path": "docs/validation/m06-service-control-ui-review/legacy-dom-fixture-revision/proposed-core-m05-dom.cjs",
+      "bytes": 23826,
+      "sha256": "53def5d308b6ba2bb5b46e1f02d801b4ac5ab5368ade6722963dd203016d7915"
+    },
+    {
+      "path": "docs/validation/m06-service-control-ui-review/legacy-dom-fixture-revision/proposed.diff",
+      "bytes": 12234,
+      "sha256": "2cd902c22ff3bf7b927ed8c072d17ed15443706a74d7cef5e799dfea51683ff8"
+    },
+    {
+      "path": "docs/validation/m06-service-control-ui-review/legacy-dom-fixture-revision/PROPOSAL.json",
+      "bytes": 3017,
+      "sha256": "8e78938dd5d2c8910105a2d9802d83386ae160a0211225767c31cb99efae7c1d"
+    },
+    {
+      "path": "docs/validation/m06-service-control-ui-review/legacy-dom-fixture-revision/controls.cjs",
+      "bytes": 8499,
+      "sha256": "1d1a731fc08148113eef4d7ff26c2640df95f7fd9cbb58ac836a9e78ee3fb90f"
+    },
+    {
+      "path": "docs/validation/m06-service-control-ui-review/legacy-dom-fixture-revision/CONTROLS.json",
+      "bytes": 2397,
+      "sha256": "72edff1b3067a293e5b8c939ecd9cb02f899742f6b638e1b7418c65556edb3bd"
+    }
+  ],
+  "checks": {
+    "node_syntax": "PASS",
+    "inert_complete_fixture_function_controls": 12,
+    "served_dom_executed": false,
+    "controller_executed": false,
+    "cargo_executed": false,
+    "guest_executed": false
+  },
+  "expected_dom_counts": {
+    "core": 43,
+    "all": 256,
+    "changed": 0
+  },
+  "source_route_review": {
+    "server": "PolicyUpdate expected_revision and policy; PUT /policy and POST /policy/confirm",
+    "runtime": "replace_policy live guard refuses changes to Advanced/services; lab branch retains exact valid policy shape",
+    "serde": "Advanced Option fields default None and skip serialization when absent"
+  },
+  "limitations": [
+    "Only fixture setup/observation was exercised with inert dependencies.",
+    "The current production and executable test files remained held and byte-identical.",
+    "Fresh served-DOM validation still requires the final qualified controller.",
+    "Historical actual-function UI controls remain separate evidence; protected Advanced omitted-flag retention is independently tested by OS."
+  ]
+}

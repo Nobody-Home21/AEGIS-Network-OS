@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "diagnostic_only_supported_api_restore_extension",
+  "created_at_utc": "2026-11-25T12:22:40Z",
+  "inputs": [
+    {
+      "path": "appliance/validation/update-lifecycle-check.py",
+      "saved_before": "docs/validation/m06-restore-extension-fixture/before-update-lifecycle-check.py",
+      "bytes": 37190,
+      "sha256": "e93272feefbdd8afcef572e967d15f22ce2cea6d081da37de4528b6ef5fe8682"
+    },
+    {
+      "path": "appliance/validation/test-update-lifecycle.py",
+      "saved_before": "docs/validation/m06-restore-extension-fixture/before-test-update-lifecycle.py",
+      "bytes": 4731,
+      "sha256": "f027e2a05fb11af96f0ae6619fb201253ea06b7b0e72cf7260caff419fa1c6ff"
+    }
+  ],
+  "native_execution": "not_started",
+  "production_changes": false
+}

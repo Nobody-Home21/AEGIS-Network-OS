@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "fixture_sha256": "894e1ca20dcbc7243caa7b6943d83170dbf845795f3df6ffa9bba5555834c982",
+  "previous_fixture_sha256": "7670cddafd39213bfe5cf6b56f30c274d7341dc5b2085b79c3f76d7d31a64bc0",
+  "guest_observation": "Preserved engineering guest passed 17 inspection assertions, then reported HTTP process identity unavailable and failed cleanup. It did not record the observed executable/PID identity.",
+  "diagnosis": "Host reproduction under exact engineering and source BusyBox shells shows a background function wrapper gives $! the shell identity. Direct external exec launching gives $! the final process identity. This is host-reproduced diagnosis, not a direct identity observation from the failed guest.",
+  "change": "Only the diagnostic HTTP launch bypasses the ip() shell function by calling absolute /usr/sbin/ip. Launch-failure diagnostics add bounded PID/executable/argv-digest/start/state and explicit comparison booleans, excluding raw argv and environment. stop_owned remains byte-identical.",
+  "profiles": {
+    "engineering": {
+      "busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+      "explicit_loader": false
+    },
+    "source": {
+      "busybox_sha256": "6865dcd04588dd9798c07dd02341137660da005d764a9151f45816048bfa081f",
+      "explicit_loader": true
+    }
+  },
+  "diagnostic_busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+  "host_runner_sha256": "570c35ac4a562a3cac9dadbfb0425079c203d0940b3f295ce5739ef45870087d",
+  "tests": [
+    {
+      "profile": "engineering",
+      "mode": "function_sleep_refused",
+      "result": "PASS",
+      "stdout": "LAUNCH_FUNCTION_REFUSED",
+      "diagnostic": "PROCESS_IDENTITY_FAILURE reason=timeout pid=12 expected_exe=/usr/bin/sleep observed_exe=/workspace/scratch/5a846f06f2fa/.tools/m05-build/services-stop-diagnosis/engineering/busybox expected_argv_sha256=d6295bcb2f01c7f5b0f4a08d4a4051a7c1ed7d4de22c7b9315e063eb773f7290 observed_argv_sha256=904f574e611479405a2aa8033fb6f2a0821fe33b4bd3c3ade00bb3b1cdad051e exe_matches=false argv_matches=false start=415077 state=S",
+      "matching_identity_applets": true,
+      "http_binding": null
+    },
+    {
+      "profile": "engineering",
+      "mode": "direct_sleep",
+      "result": "PASS",
+      "stdout": "LAUNCH_RECORD_STOP_PASS kind=sleep",
+      "diagnostic": "",
+      "matching_identity_applets": true,
+      "http_binding": null
+    },
+    {
+      "profile": "engineering",
+      "mode": "direct_httpd",
+      "result": "PASS",
+      "stdout": "LAUNCH_RECORD_STOP_PASS kind=httpd",
+      "diagnostic": "",
+      "matching_identity_applets": true,
+      "http_binding": "127.0.0.1 ephemeral port"
+    },
+    {
+      "profile": "source",
+      "mode": "function_sleep_refused",
+      "result": "PASS",
+      "stdout": "LAUNCH_FUNCTION_REFUSED",
+      "diagnostic": "PROCESS_IDENTITY_FAILURE reason=timeout pid=115 expected_exe=/usr/bin/sleep observed_exe=/workspace/scratch/5a846f06f2fa/.tools/m05-build/services-stop-diagnosis/source-libs/ld-linux-x86-64.so.2 expected_argv_sha256=d6295bcb2f01c7f5b0f4a08d4a4051a7c1ed7d4de22c7b9315e063eb773f7290 observed_argv_sha256=b92d090bfedc4dae9a0a1e5b548e881197572f82d47f0a2d9732cc0073e9781e exe_matches=false argv_matches=false start=415329 state=S",
+      "matching_identity_applets": true,
+      "http_binding": null
+    },
+    {
+      "profile": "source",
+      "mode": "direct_sleep",
+      "result": "PASS",
+      "stdout": "LAUNCH_RECORD_STOP_PASS kind=sleep",
+      "diagnostic": "",
+      "matching_identity_applets": true,
+      "http_binding": null
+    },
+    {
+      "profile": "source",
+      "mode": "direct_httpd",
+      "result": "PASS",
+      "stdout": "LAUNCH_RECORD_STOP_PASS kind=httpd",
+      "diagnostic": "",
+      "matching_identity_applets": true,
+      "http_binding": "127.0.0.1 ephemeral port"
+    }
+  ],
+  "scope": "Six host-only launch-path cases using disposable sleep processes and temporary loopback-only HTTP listeners. Exact source and engineering shells plus their awk/readlink/sha256sum/sleep applets are exercised. No VM, namespace, interface, route, firewall, product-state, image, or product-source changes.",
+  "native_ip_netns_exec_status": "NOT_RUN; actual ip-netns exec and packet qualification require the final guest rerun",
+  "stop_ownership_guard_unchanged": true,
+  "test_processes_stopped": true
+}

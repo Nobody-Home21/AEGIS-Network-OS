@@ -1,0 +1,32 @@
+{
+  "kind": "aegis-dhcpv6-default-dns-independent-proposal-review",
+  "recorded_at": "2026-11-25T15:50:23.361781+00:00",
+  "reviewed_revision": 2,
+  "proposal_sha256": "f473181d6b0b97bf66a3eea9949e824ceb6ec9bae47300ba1af013f2dde239d3",
+  "patch_sha256": "3afa88ce1704721fc9be657cc683e70d8cb9d2c21b716f3e0b2e6727876789f8",
+  "result": "NO_BLOCKING_SOURCE_REVIEW_FINDING_AFTER_NARROW_TEST_SETUP_CORRECTION",
+  "execution": {
+    "tests": false,
+    "compiler": false,
+    "native_engine": false,
+    "guest": false
+  },
+  "reviewed_properties": [
+    "Only enabled rows that already emit a DHCPv6/RA context can receive the default.",
+    "Empty saved lists gain a generated tagged fe80:: placeholder only if LAN DNS is enabled on the exact row interface.",
+    "Explicit list branch is unchanged, including address order and formatting, regardless of LAN DNS switch.",
+    "IPv6 engine remains DNS-disabled at port=0; no service master, process ownership or schema changes.",
+    "The placeholder has the same interface-local substitution semantics in both pinned native DHCPv6 and RA code.",
+    "New ordinary cases distinguish LAN DNS off, a different listener interface, router-only DNS, all modes/masters, disabled rows, custom lists and per-interface tags.",
+    "Existing test cases after the insertion anchor are byte-identical."
+  ],
+  "initial_review_finding": {
+    "scope": "Test proposal setup only; no test was executed.",
+    "issue": "Factory enabled DHCPv4 on lan0 conflicts with DNS listening only on dmz0, so the prior first two tests would stop at existing policy validation.",
+    "correction": "Only the two new test setups now explicitly disable DHCPv4. Shared policy6 and all old cases remain unchanged.",
+    "revision1_preserved": true
+  },
+  "all_four_current_repository_files_match_before": true,
+  "ordinary_and_native_execution_still_required": true,
+  "source_proof": "../RESULTS.json"
+}

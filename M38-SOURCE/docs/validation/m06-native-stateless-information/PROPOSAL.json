@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "PREPARED_NOT_APPLIED_OR_COMPILED",
+  "before_sha256": "ed7347c26a06381a4955a3d034e4310ec8e959ed187d96109bd4b2150740ab55",
+  "proposed_sha256": "2d1194071636d56c3ab2a6b199f0d141301978a49e372a3409cd116ce6ab5d05",
+  "proposed_bytes": 104569,
+  "production_unchanged": true,
+  "held_fixture_unchanged": true,
+  "new_ordinary_parser_test_count": 1,
+  "new_ignored_case_count": 0,
+  "scope": [
+    "Bounded actual INFORMATION-REQUEST/REPLY on stateless-without-RA config",
+    "Exact transaction/client identity, server identifier presence, exact DNS option, absent IA_NA/IA_TA/IA_PD",
+    "Owned UDP547 and solicited-RA absence",
+    "Existing retained Stateful mode restored before later RA-only/disable/re-enable assertions"
+  ],
+  "wire_limits": {
+    "datagram_bytes": 4096,
+    "received_datagrams": 64,
+    "requests": 4,
+    "positive_window_seconds": 12,
+    "first_delay_milliseconds_max": 1000,
+    "negative_RA_window": "existing bounded helper unchanged",
+    "receive_buffer_bytes": 4097
+  },
+  "mutating_operation_retries": false,
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8415.html",
+      "sections": [
+        "16.10",
+        "18.2.6",
+        "18.3.6"
+      ],
+      "used_for": "Information-request/reply message and identity rules; diagnostic uses a deliberately bounded retry window."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc3646.html",
+      "section": "3",
+      "used_for": "DNS recursive server option23 consists of16-byte IPv6 addresses."
+    }
+  ],
+  "checks": [
+    "Pinned rustfmt edition2021 parse/format on external proposed copy"
+  ],
+  "limits": [
+    "No Cargo, native case or guest executed",
+    "Existing single ignored Advanced case still requires a full new matching-image run",
+    "The pure parser test is not packet enforcement proof"
+  ],
+  "revision": 2,
+  "review_refinements": [
+    "4097-byte receive buffer followed by <=4096 validation prevents truncation hiding trailing options",
+    "Server identifier presence is required; no comparison to a pre-known server DUID or authenticated server identity is claimed"
+  ]
+}

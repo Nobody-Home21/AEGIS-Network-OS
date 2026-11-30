@@ -1,0 +1,19 @@
+--- original/tests/policy-fixtures/04-features-ips-bypass.nft
++++ native/ipv4/04-features-ips-bypass.nft
+@@ -92,3 +92,16 @@
+     oifname "wan0" ip saddr 192.168.50.0/24 ip daddr 203.0.113.0/24 meta l4proto tcp tcp dport 80 counter snat to 198.51.100.5:10000 comment "nat:explicit-snat"
+   }
+ }
++# AEGIS Geo policy v1
++# management-sha256 aa619790c4ae01cf4309c0c03683436e45dedb522276dde4d83314fa82424ef7
++add table inet aegis_geo
++delete table inet aegis_geo
++table inet aegis_geo {
++  comment "aegis:geo:v1"
++}
++# AEGIS queue classification v1
++add table inet aegis_qos
++delete table inet aegis_qos
++table inet aegis_qos {
++  comment "aegis:qos:v1"
++}

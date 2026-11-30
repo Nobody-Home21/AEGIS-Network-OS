@@ -1,0 +1,121 @@
+{
+  "result": "PASS",
+  "scope": "Source JavaScript with application helpers; detached DOM and injected native observations only",
+  "runtime": {
+    "node": "v24.22.3",
+    "jsdom": "31.0.1"
+  },
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Configured enabled kernel services stay visible without invented lab observations",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Owned interface presence does not claim a running VPN or successful traffic",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Missing enabled kernel interfaces remain visible as not present",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "A same-named unowned interface is a visible ownership conflict",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Kernel entries coexist with configured process rows without identifier collisions",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Incomplete kernel ownership observations remain unknown",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Missing interface kind is unknown rather than an invented ownership conflict",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "An unexpected interface kind cannot satisfy the configured kernel service",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Disabled DNS and DHCP-family listeners remain visible as conflicts in the unified inventory",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "A shared relay socket does not invent a disabled local DHCP server conflict",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Disabled kernel entries retain a separate configured row alongside enabled entries",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Disabled activation retains child configuration in the service inventory",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "A retained disabled duplicate name has its own row and cannot borrow active sibling state",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    },
+    {
+      "name": "Unavailable live kernel observations retain enabled entries with unknown status",
+      "result": "PASS",
+      "scope": "injected_native_observation_rendering"
+    }
+  ],
+  "errors": [],
+  "inputs": [
+    {
+      "path": "web/security-ui.js",
+      "sha256": "a7279245586e7fbd2d6043b4767594b5a41a81f1f47f3bf8ec6ffb4a0dab20f2"
+    },
+    {
+      "path": "web/app.js",
+      "sha256": "7b4d391d4e10dc1034111e72e89e4cf38b3aa66b7428b3e871ae1fd096d6f999"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "86e9d93af430fcc6109ac9ec56c32dac1cda94350f4b75cdbc1574b049cc541f"
+    },
+    {
+      "path": "tests/security-m06-dom.cjs",
+      "sha256": "f10f4cef04b783b133b6352992f70a9022f6c2e9b7c5d9f1dc23f174b7d63512"
+    },
+    {
+      "path": "config/example-policy.json",
+      "sha256": "aa540075cbc2909f4532388f7ae0a5872c780f5fe91cbed1df668505b80045d2"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "d60e906a40865102d465cdf837277b0418910198da085afb868055e9aaa5f1e1"
+    },
+    {
+      "path": "docs/validation/m06-continuation16/ui-status-review/run-scoped.cjs",
+      "sha256": "2bb93d12e2ba0e4484f65ed51ff01299463ec748d1370e8ce2f63c780d27a267"
+    }
+  ],
+  "inputs_unchanged": true,
+  "limitations": [
+    "No current controller build qualification",
+    "No browser pixel geometry or CSP execution",
+    "No native socket or process ownership proof",
+    "No kernel link or VPN handshake proof",
+    "No installed appliance evidence"
+  ]
+}

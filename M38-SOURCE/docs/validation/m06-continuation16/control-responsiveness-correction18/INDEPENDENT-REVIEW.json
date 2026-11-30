@@ -1,0 +1,43 @@
+{
+  "status": "no_concrete_blocker_found",
+  "review_kind": "independent_read_only_source_review",
+  "reviewer_task": "continuity_audit/control_semantics",
+  "reviewed_files": [
+    {
+      "path": "src/control.rs",
+      "bytes": 43951,
+      "sha256": "13c7f187457f5fb4fce563c3778030918bc607d55353398649b80d6bf67b86f2"
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 56374,
+      "sha256": "cfe582623f0a3afdf804af5b4e40b4e4f6ef6bd8c1684fefb71b8a5fbbed7b95"
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 25308,
+      "sha256": "e2ae8d2942947cf60536724a294c28b84568cbc3b6ab8f72fe36f9f25b3313bc"
+    }
+  ],
+  "baseline_files_match_canonical": true,
+  "whole_request_dispatch_off_async_workers": true,
+  "one_shared_permit_covers_worker_and_connection": true,
+  "outer_deadline_cannot_drop_started_dispatch": true,
+  "queued_abort_on_deadline_only": true,
+  "eve_complete_iteration_reader_state_and_single_await_preserved": true,
+  "autonomy_full_run_analysis_iteration_offloaded": true,
+  "assessment_existing_permit_cancel_credential_observation_and_final_persistence_preserved": true,
+  "new_host_tests": 5,
+  "residual_limits": [
+    "Started work may finish after timeout or disconnect.",
+    "Dropping helper before its deadline does not abort queued work.",
+    "Eight occupied admission slots still reject new requests; no Health or Confirm reservation.",
+    "Current-thread runtime driver must remain active.",
+    "Nested blocking work requires available blocking-pool capacity; production default unchanged.",
+    "Existing provider cancellation cannot interrupt a synchronous Runtime mutex wait.",
+    "Native confirmation recovery remains unverified."
+  ],
+  "compiled": false,
+  "executed_tests": false,
+  "executed_guests": false
+}

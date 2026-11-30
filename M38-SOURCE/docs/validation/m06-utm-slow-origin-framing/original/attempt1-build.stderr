@@ -1,0 +1,27 @@
+error[E0463]: can't find crate for `axum`
+ --> /tmp/aegis-slow-origin-framing-run1/probe.rs:1:5
+  |
+1 | use axum::{body::{Body, Bytes, HttpBody}, http::{Request, Response, Uri}, routing::get, Router};
+  |     ^^^^ can't find crate
+
+error[E0463]: can't find crate for `http_body_util`
+ --> /tmp/aegis-slow-origin-framing-run1/probe.rs:2:5
+  |
+2 | use http_body_util::BodyExt;
+  |     ^^^^^^^^^^^^^^ can't find crate
+
+error[E0463]: can't find crate for `tokio`
+ --> /tmp/aegis-slow-origin-framing-run1/probe.rs:4:5
+  |
+4 | use tokio::io::{AsyncReadExt, AsyncWriteExt};
+  |     ^^^^^ can't find crate
+
+error[E0463]: can't find crate for `tower`
+ --> /tmp/aegis-slow-origin-framing-run1/probe.rs:5:5
+  |
+5 | use tower::ServiceExt;
+  |     ^^^^^ can't find crate
+
+error: aborting due to 4 previous errors
+
+For more information about this error, try `rustc --explain E0463`.

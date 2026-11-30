@@ -1,0 +1,23 @@
+--- before.sh
++++ after.sh
+@@ -205,6 +205,11 @@
+     if [ "$cleanup_status" -ne 0 ]; then
+         echo "AEGIS_CORE_M05_INSPECTION_FAIL: diagnostic or owned-process cleanup failed; private logs: $work" >&2
+         [ ! -f "$work/sensor.log" ] || "$bb" tail -c 16384 "$work/sensor.log"
++        if [ -f "$work/log/eve.json" ]; then
++            echo "AEGIS_INSPECTION_EVE_TAIL_BEGIN family=$inspection_family max_bytes=16384"
++            "$bb" tail -c 16384 "$work/log/eve.json" || :
++            printf '\nAEGIS_INSPECTION_EVE_TAIL_END\n'
++        fi
+     elif [ "$inspection_complete" = 1 ]; then
+         echo "NATIVE_INSPECTION_SCOPE family=$inspection_family compiler=shipped_aegis sensor=shipped_suricata topology=isolated_fixture production_supervision=not_tested"
+         echo "AEGIS_CORE_M05_INSPECTION_PASS checks=$checks"
+@@ -356,7 +361,7 @@
+         $0 ~ sid && $0 ~ verdict {
+             if (family=="ipv4" ||
+                 ($0 ~ /"src_ip"[[:space:]]*:[[:space:]]*"fd42:50::100"/ &&
+-                 $0 ~ /"dest_ip"[[:space:]]*:[[:space:]]*"fd42:0::2"/ &&
++                 $0 ~ /"dest_ip"[[:space:]]*:[[:space:]]*"fd42::2"/ &&
+                  $0 ~ /"proto"[[:space:]]*:[[:space:]]*"TCP"/)) found=1
+         }
+         END {exit !found}

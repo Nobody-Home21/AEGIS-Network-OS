@@ -1,0 +1,11 @@
+--- a/web/app.js
++++ b/web/app.js
+@@ -259,7 +259,7 @@
+     const observed=state.services?.[key];
+     if(!observed)return `<section class="panel"><h2>${esc(label)}</h2><p>Service observation unavailable. Refresh to obtain current status.</p></section>`;
+     const known=observed.state!=='not_observed'&&observed.state!=='unknown';
+-    return `<section class="panel" data-service-status="${esc(key)}"><h2>${esc(label)} ${badge(observed.state,observed.running?'good':'neutral')}</h2>${fact('Configured',observed.configured?'Yes':'No')}${fact('Enabled',observed.enabled?'Yes':'No')}${fact('Running',known?(observed.running?'Yes':'No'):'Not observed')}${observed.listening===null?'':fact('Listening',known?(observed.listening?'Yes':'No'):'Not observed')}${fact('Interfaces',(observed.interfaces||[]).join(', ')||'None')}${observed.pid?fact('Process ID',observed.pid):''}<p class="notice">${esc(observed.detail||'No current detail available.')}</p>${observed.unexpected_listener?'<p class="error">An unexpected listener was observed. Review ownership before enabling this service.</p>':''}</section>`;
++    return `<section class="panel" data-service-status="${esc(key)}"><h2>${esc(label)} ${badge(observed.state,observed.running?'good':'neutral')}</h2>${fact('Configured',observed.configured?'Yes':'No')}${fact('Enabled',observed.enabled?'Yes':'No')}${fact('Running',known?(observed.running?'Yes':'No'):'Not observed')}${observed.listening===null?'':fact('Listening',known?(observed.listening?'Yes':'No'):'Not observed')}${fact('Configured interfaces',(observed.configured_interfaces||observed.interfaces||[]).join(', ')||'None')}${fact('Enabled interface entries',(observed.eligible_interfaces||observed.interfaces||[]).join(', ')||'None')}${observed.pid?fact('Process ID',observed.pid):''}<p class="notice">${esc(observed.detail||'No current detail available.')}</p>${observed.unexpected_listener?'<p class="error">An unexpected listener was observed. Review ownership before enabling this service.</p>':''}</section>`;
+   }
+   function dhcpv6Page(){
+     const config=state.snapshot.policy.advanced,rows=config.ipv6||[],leases=state.services?.dhcpv6?.leases;

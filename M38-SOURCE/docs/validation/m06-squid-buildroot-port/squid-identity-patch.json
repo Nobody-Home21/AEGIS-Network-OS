@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "package": "squid",
+  "upstream_version": "7.6",
+  "upstream_archive_sha256": "852178fdc37c5b0786a934fc990c7d2fffc82acf19b2284be209b96431d25992",
+  "scope": "Aegis local identity-validation correction; source-profile port, not a runtime qualification",
+  "patch": {
+    "path": "patches/squid/7.6/0001-strict-origin-ip-and-dns-san.patch",
+    "sha256": "2634f3886e58a4919f1a0f89ad39b9af59c0ef0498a9b87ef475399dbcb08d2e"
+  },
+  "version_source": {
+    "path": "configure.ac",
+    "sha256": "68575bb3b3f359831ea0e82c13b478f8697ed4391cfb38b541d10330b8627d9e"
+  },
+  "changed_source": {
+    "path": "src/ssl/support.cc",
+    "upstream_sha256": "f8881757cf82bd1a9ec9c431cfea87b397ed2468f59e38920cadf838eecd9108",
+    "patched_sha256": "880864ad11e19134f0491726f3ef586dc82eb491318e64dc0fe3150c04d84e0f"
+  }
+}

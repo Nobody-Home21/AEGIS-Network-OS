@@ -1,0 +1,17 @@
+{
+  "suite": "browser-smoke-dom",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/browser-smoke-dom.cjs"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "started_at": "2026-11-25T18:38:46.593730+00:00",
+  "environment_overrides": {
+    "AEGIS_BINARY": "/workspace/scratch/b970c68c70bb/qualification17/bin/aegis",
+    "AEGIS_UI_REPORT_DIR": "/workspace/scratch/b970c68c70bb/dom17/browser-smoke-dom/reports",
+    "TMPDIR": "/workspace/scratch/b970c68c70bb/dom17/browser-smoke-dom/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "port_isolation": "Unmodified suite obtains its own loopback ephemeral port; browser-smoke also uses a separate loopback fixture provider.",
+  "state_isolation": "Suite mkdtemp under its own fresh TMPDIR; lab enforcement only."
+}

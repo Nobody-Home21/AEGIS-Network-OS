@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "scope": "optional external QA restore fixture; no guest/native networking execution",
+  "status": "HOST_PREPARATION_PASS_NATIVE_PENDING",
+  "controller": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-source-candidate9-run2/bin/aegis",
+    "bytes": 9053272,
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b"
+  },
+  "changed": [
+    {
+      "before": {
+        "path": "docs/validation/m06-restore-extension-fixture/before-update-lifecycle-check.py",
+        "bytes": 37190,
+        "sha256": "e93272feefbdd8afcef572e967d15f22ce2cea6d081da37de4528b6ef5fe8682"
+      },
+      "after": {
+        "path": "appliance/validation/update-lifecycle-check.py",
+        "bytes": 40598,
+        "sha256": "8ee5dd509edc1d7e6425153d79f6042e5e7348c4b6b63b52de7503500442b788"
+      },
+      "diff": {
+        "path": "docs/validation/m06-restore-extension-fixture/update-lifecycle-check.py.diff",
+        "bytes": 11369,
+        "sha256": "0c1a169805911de52d63a7d662414c1e9d16b7afca57157c92f4984d6785e985"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/validation/m06-restore-extension-fixture/before-test-update-lifecycle.py",
+        "bytes": 4731,
+        "sha256": "f027e2a05fb11af96f0ae6619fb201253ea06b7b0e72cf7260caff419fa1c6ff"
+      },
+      "after": {
+        "path": "appliance/validation/test-update-lifecycle.py",
+        "bytes": 11574,
+        "sha256": "49f67f8927e881fda64256b3eeceedcecfd05f7d9db2fb8f5a6be43d8ef4fa8e"
+      },
+      "diff": {
+        "path": "docs/validation/m06-restore-extension-fixture/test-update-lifecycle.py.diff",
+        "bytes": 7804,
+        "sha256": "c207adeec4b0b244868788295a5b4af024ced7d7014dedcfd5a5e23fb262c8bd"
+      }
+    }
+  ],
+  "added_helper": {
+    "path": "appliance/validation/restore-extension-fixture.py",
+    "bytes": 27573,
+    "sha256": "c3dd17a0578e5b9bc5704ef3bb243b2b44ff56ce90be8be722746065a50e0220"
+  },
+  "baseline_checks": {
+    "all_original_check_calls_unchanged": true,
+    "original_check_call_count": 34,
+    "unchanged_helper_functions": [
+      "read_identity",
+      "read_root_identity",
+      "validate_identity",
+      "repack_identity",
+      "candidate_identities",
+      "stop",
+      "authenticated",
+      "request",
+      "call",
+      "upload",
+      "wan_blocked"
+    ],
+    "original_600_second_restore_health_wait_preserved": true,
+    "wrong_passphrase_update_rejection_cold_boot_and_failed_kernel_rollback_assertions_retained": true
+  },
+  "registered_unit_gate": {
+    "name": "registered-tests",
+    "exit_code": 0,
+    "log": {
+      "path": "docs/validation/m06-restore-extension-fixture/registered-tests.log",
+      "bytes": 1989,
+      "sha256": "691c1dd0722d6ae44cb6aab6232eb1748416b820cc5ba8994aa551dd9ae7e065"
+    },
+    "registered_methods": 11
+  },
+  "syntax": {
+    "name": "syntax",
+    "exit_code": 0,
+    "log": {
+      "path": "docs/validation/m06-restore-extension-fixture/syntax.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "pure_controller_cases": [
+    {
+      "name": "pure-ipv4-import",
+      "exit_code": 0,
+      "log": {
+        "path": "docs/validation/m06-restore-extension-fixture/pure-ipv4-import.log",
+        "bytes": 317,
+        "sha256": "a2df367cf677b7deacda0700825b44c04c015a81024338dbbede4e6242e4fa32"
+      },
+      "summary": {
+        "format_version": 1,
+        "sha256": "db296ca74acf70211a1ef5efe77216be7504f792855baf65df8a25253a8e8ce6",
+        "bytes": 47,
+        "family": "ipv4",
+        "row_count": 1,
+        "country_count": 1,
+        "unknown_range_count": 0,
+        "countries": [
+          {
+            "code": "US",
+            "name": "United States",
+            "range_count": 1
+          }
+        ]
+      },
+      "csv": {
+        "path": "docs/validation/m06-restore-extension-fixture/ipv4-synthetic.csv",
+        "bytes": 47,
+        "sha256": "db296ca74acf70211a1ef5efe77216be7504f792855baf65df8a25253a8e8ce6"
+      }
+    },
+    {
+      "name": "pure-ipv6-import",
+      "exit_code": 0,
+      "log": {
+        "path": "docs/validation/m06-restore-extension-fixture/pure-ipv6-import.log",
+        "bytes": 318,
+        "sha256": "0b63bceb5bda84ca988bf953b173951c2566dbf2735ace15fa9592139559673c"
+      },
+      "summary": {
+        "format_version": 1,
+        "sha256": "0fa0b7134db708b11207d4c805fe9b1c886834b6811bfbf0775746a86657c5b1",
+        "bytes": 103,
+        "family": "ipv6",
+        "row_count": 1,
+        "country_count": 1,
+        "unknown_range_count": 0,
+        "countries": [
+          {
+            "code": "US",
+            "name": "United States",
+            "range_count": 1
+          }
+        ]
+      },
+      "csv": {
+        "path": "docs/validation/m06-restore-extension-fixture/ipv6-synthetic.csv",
+        "bytes": 103,
+        "sha256": "0fa0b7134db708b11207d4c805fe9b1c886834b6811bfbf0775746a86657c5b1"
+      }
+    },
+    {
+      "name": "pure-policy-check",
+      "exit_code": 0,
+      "log": {
+        "path": "docs/validation/m06-restore-extension-fixture/pure-policy-check.log",
+        "bytes": 53,
+        "sha256": "fbacddbcd0bc492ecec74d67f6d98b8b3b698d8c68a5a9514df739a393526eaf"
+      },
+      "policy": {
+        "path": "docs/validation/m06-restore-extension-fixture/synthetic-policy-shape.json",
+        "bytes": 3787,
+        "sha256": "1d5a201f7cda619d749fb30b7778dde5d058f768816d17e0b0a8f3738c4acdc5"
+      }
+    }
+  ],
+  "production_input_count": 46,
+  "production_inputs_unchanged": true,
+  "source_matrix_591_reexecuted": false,
+  "source_dom_image_claims_remain_bound_to_original_inputs": true,
+  "source_only_restore_mapping": {
+    "path": "docs/validation/m06-restore-source-coverage/RESULTS.json",
+    "bytes": 4222,
+    "sha256": "b6417f417c8791c5759a3b7e3ba083e9aa3d872caa48ee5c7097d9865e784360"
+  },
+  "native_restore_exclusions": [
+    "provider secret value provisioning/use",
+    "nonempty adaptive memory persistence",
+    "WireGuard peer handshake",
+    "UTM scanning in this lifecycle fixture"
+  ],
+  "private_material_written_or_copied": false
+}

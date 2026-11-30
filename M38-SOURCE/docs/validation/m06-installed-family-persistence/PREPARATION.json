@@ -1,0 +1,93 @@
+{
+  "expected_current_controller_sha256": "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc",
+  "family_additional_boots": 0,
+  "files": {
+    "SOURCE-UNCHANGED.json": {
+      "bytes": 16709,
+      "mode": 420,
+      "sha256": "9646dac923cdba63fd652c11ed03a8f3760ba6a6232e0f6e590989db7acf42e8"
+    },
+    "installed-family-inert-run2.log": {
+      "bytes": 3603,
+      "mode": 420,
+      "sha256": "8a29baa7e4d946182ae587a61075ad6c0e97192a0f123fc960b077533163395d"
+    },
+    "installed-family-persistence.py": {
+      "bytes": 29539,
+      "mode": 420,
+      "sha256": "9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81"
+    },
+    "original-installer-source.py": {
+      "bytes": 86518,
+      "mode": 420,
+      "sha256": "b78e5f4258deef957858785eb8707e019fc2e093c2e5bb108bd445c522891dc5"
+    },
+    "original-vs-planned.diff": {
+      "bytes": 6767,
+      "mode": 420,
+      "sha256": "696ce438cc21f0cb4a2ae0dab1a01c0a054272c47e2bbc859c78335f42a68c52"
+    },
+    "planned-executed-installer-source.py": {
+      "bytes": 89380,
+      "mode": 420,
+      "sha256": "bed0da49494b6340dbb21421a747442ad0599c6a1d45dbea390a9890579786e0"
+    },
+    "run-installer-lifecycle-supplements.py": {
+      "bytes": 11249,
+      "mode": 420,
+      "sha256": "65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe"
+    },
+    "test-installed-family-persistence.py": {
+      "bytes": 25799,
+      "mode": 420,
+      "sha256": "2431952c8da4120f9304f6aca81238e407e61c71c0176a567a300dec01a076d5"
+    }
+  },
+  "firmware_profiles": [
+    "bios",
+    "uefi"
+  ],
+  "inert_controls": {
+    "failed": 0,
+    "first_attempt_retained": "attempt1/RESULTS.json",
+    "log": "installed-family-inert-run2.log",
+    "native_or_network_execution": false,
+    "passed": 22,
+    "registered_methods": 22
+  },
+  "kind": "external-installed-family-persistence-supplement",
+  "limits": [
+    "No DHCP, RA or INFORMATION-REQUEST packet assertion; separate native Advanced gate owns those.",
+    "No issued-lease persistence claim; absent lease file is recorded as absent.",
+    "No additional reboot or guest for family proof; no native pass before execution.",
+    "All original installer, topology, Geo/QoS, SSH, protected-disk and legacy0.4 assertions remain."
+  ],
+  "managed_family_validator_sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf",
+  "native_result": "PENDING",
+  "optical_additional_boots": 4,
+  "optical_revision2_helper_sha256": "55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986",
+  "optical_revision2_wrapper_sha256": "ded0aa206d7cb5f215749b7d3fce4beb17cbbbd05a53d2a0372117a76f1d1c80",
+  "original_assertion_asts_preserved": 85,
+  "original_callbacks_once_first": [
+    "provision_password",
+    "verify_password (original first disk-only cold boot)"
+  ],
+  "original_helper_asts_preserved": 34,
+  "prepared_runtime_scope": [
+    "Add only VLAN38 and tag38 to existing physical/router memberships; retain original bridge/VLAN37 address arrays, management and both routes.",
+    "Retain one configured/eligible DHCPv4 pool with explicit dhcpv4_enabled=false.",
+    "Explicitly enable one Stateful IPv6 row plus DHCPv6 and RA masters through supported guarded APIs.",
+    "Observe exact configuration and live role status, distinct core/IPv6 service PIDs, nobody UID, fixed S40 argv and separate lease paths.",
+    "Observe actual exact global IPv4/IPv6 VLAN38 addresses and non-tentative IPv6 state.",
+    "Compare generated family config digests and unchanged packaged executable identities across distinct boot UUIDs; allow cross-boot PID/start-tick reuse.",
+    "Reuse original pinned public-key SSH and clean environment; inspect private client key metadata only.",
+    "Refuse unknown/foreign transactions; cleanup only acknowledged owned transaction."
+  ],
+  "requires_completed_source_pass_at_execution": true,
+  "result": "PREPARED_HOST_CONTROLS_PASS_NATIVE_PENDING",
+  "schema_version": 1,
+  "separate_family_observation_list": true,
+  "source_delta_allowances": [],
+  "source_inputs_checked_unchanged": 343,
+  "source_manifest_sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+}

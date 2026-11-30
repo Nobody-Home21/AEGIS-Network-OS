@@ -1,0 +1,8 @@
+{
+  "result": "FAIL",
+  "process_exit_code": 1,
+  "passed": 32,
+  "failure": "[Errno 2] No such file or directory: '/workspace/scratch/5a846f06f2fa/.tools/m05-build/debian-root/usr/sbin/e2fsck'",
+  "inputs_unchanged": true,
+  "scope": "Initial product installation/configuration checkpoints passed; host private filesystem inspection could not start because its scoped e2fsck executable was missing. Disk-only/UEFI/full-matrix qualification is not established by this run."
+}

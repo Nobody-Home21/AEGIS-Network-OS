@@ -1,0 +1,128 @@
+{
+  "firmware": "uefi",
+  "iso_sha256": "ab0e367539fb17ab9092a51521f093f100dc6e8712a4852af37f34dcf10a54a9",
+  "iso_file": "aegis-validation-x86_64-bios.iso",
+  "harness_sha256": "01d70e04811e027982bd98577d18fbd9a97e0bf1adce08d2908d8bdef31e34de",
+  "passed": 28,
+  "checks": [
+    {
+      "test": "Authenticated VGA administrator shell is available",
+      "result": "PASS"
+    },
+    {
+      "test": "No-input installer committed persistent disk state",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA administrator shell is available",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel booted slot a with trial=0",
+      "result": "PASS"
+    },
+    {
+      "test": "Fixed helper arms a complete inactive slot",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA administrator shell is available",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel booted slot b with trial=1",
+      "result": "PASS"
+    },
+    {
+      "test": "GRUB consumed the candidate attempt before running its kernel",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA administrator shell is available",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel booted slot a with trial=0",
+      "result": "PASS"
+    },
+    {
+      "test": "Unconfirmed candidate falls back on the next cold boot",
+      "result": "PASS"
+    },
+    {
+      "test": "Isolated negative fixture arms a nonempty invalid kernel",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA administrator shell is available",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel booted slot a with trial=0",
+      "result": "PASS"
+    },
+    {
+      "test": "Kernel-load failure returns directly to the last-good slot",
+      "result": "PASS"
+    },
+    {
+      "test": "Inactive slot can be staged again after a failed candidate",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA administrator shell is available",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel booted slot b with trial=1",
+      "result": "PASS"
+    },
+    {
+      "test": "Helper rejects confirmation of a slot that is not running",
+      "result": "PASS"
+    },
+    {
+      "test": "Helper rejects arming the currently running slot",
+      "result": "PASS"
+    },
+    {
+      "test": "An unconfirmed candidate cannot arm or replace its last-good recovery slot",
+      "result": "PASS"
+    },
+    {
+      "test": "Explicit administrator confirmation commits the actual running slot",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA administrator shell is available",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel booted slot b with trial=0",
+      "result": "PASS"
+    },
+    {
+      "test": "Isolated fixture corrupts trial metadata while preserving last-good metadata",
+      "result": "PASS"
+    },
+    {
+      "test": "Authenticated VGA administrator shell is available",
+      "result": "PASS"
+    },
+    {
+      "test": "Actual kernel booted slot b with trial=0",
+      "result": "PASS"
+    },
+    {
+      "test": "Corrupt trial metadata cannot replace the independent last-good selection",
+      "result": "PASS"
+    }
+  ],
+  "failure": null,
+  "serial_device": false,
+  "installation_keyboard_input": false,
+  "authenticated_console_test_commands": true,
+  "update_signature_validation_scope": false,
+  "scope": "Real disposable QEMU boot chain, GRUB metadata and fixed root helper",
+  "temporary_disks_and_screenshots_removed": true
+}

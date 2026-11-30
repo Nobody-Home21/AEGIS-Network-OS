@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "One-line isolated-fixture IPv6 ping helper selection; no product/image changes",
+  "prior_failure_record": "history/m04-candidate5-source-native-ipv6-cli-failure/services-topology-results.json",
+  "prior_failure_report_sha256": "2912a64e6be1e7aef88be6548e34b19e4ddf1a193056ca32380280f98973c1f1",
+  "prior_failure_native_log_sha256": "610e64c7ab2c37841990383a0082c478e5aad35f10d7847bedec5eba858250b2",
+  "previous_fixture_sha256": "cfeae509d3cc1fedbfea0a028c29e3aa01d3edb5a741ed064f958a45132e940a",
+  "fixture_sha256": "44f3256f89da76c96970ccda3b629376d5c9ad4eddce1452b9a5b2bd2c8b0421",
+  "test_source_sha256": "86aaec803716f952396189e0e4b244a335c89f388f11383c4991d7f4711231d2",
+  "diff_sha256": "78a524ee884261ea5b0f05138b31de9d5b7338c9100d4a44d0d67406d2dfc44f",
+  "previous_runner_sha256": "3dda26b4c4d9cd7cd8bed7f179f925997cb031c038ea7af272ad9b9ae3e90005",
+  "runner_sha256": "ec33bed68a668c7077be7b8b80de1a1a75ea4b02759a6ca9d066968ebd8157a9",
+  "runner_pin_diff_sha256": "f4b580d8efc47509bca0233c6df95195b347ae1b2a4f282c401c162650cef772",
+  "diagnostic_busybox_sha256": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+  "exact_change": {
+    "old": "check positive_ping_ready ipv6-forward ip netns exec \"$client\" ping -6 -c 1 -W 2 2001:db8:2::2",
+    "new": "check positive_ping_ready ipv6-forward ip netns exec \"$client\" \"$bb\" ping -6 -c 1 -W 2 2001:db8:2::2",
+    "all_other_fixture_bytes_unchanged": true,
+    "destinations_options_and_success_predicates_unchanged": true,
+    "native_assertions_removed": false
+  },
+  "offline_regressions": {
+    "passed": 2,
+    "failed": 0,
+    "success_cases": 1,
+    "nonzero_exit_cases": [
+      1,
+      2,
+      137
+    ],
+    "scope": "Execute actual check/probe helpers and selected call with isolated namespace-command stub and an executable diagnostic-helper stub; validate exact IPv6 arguments, one helper path including a space, actual child-exit handling and existing bounded 3 attempts",
+    "log_sha256": "4ba2d8ff669c65028d1f9efa8f9723b0c00a1392c69486b0fa0ab272f5799dbf",
+    "packets_sent": false
+  },
+  "shell_syntax_passed": true,
+  "python_syntax_passed": true,
+  "product_ping_limit_scope": "Observed source BusyBox ping rejects -6; this correction exercises the kernel with an existing pinned diagnostic tool and adds no source-product applet capability",
+  "production_changed": false,
+  "guest_executed_after_correction": false,
+  "controller_sha256": "f63e4d3c61969a7e62d4bd1e891d4d3e2458c9f5af271cbf5703d964d7ba45b6",
+  "harness_sha256": "a92fc3f7bde093ce5773c4893728323bd71aabca2cb3ec01376baef2bfbd4841",
+  "source_iso_sha256": "cab86b4ec7a55fd4352dc69c394583e774529d113129b2626a536bd8d9eb5de0",
+  "engineering_iso_sha256": "4347f6c817d3556cd05d7ee8fb9acacf750e704f95efd8348116308352488172",
+  "remaining_command_review": "Separate read-only profile review reports no further concrete CLI mismatch; it is not native execution proof",
+  "source_product_ping_dash6_supported": false,
+  "root_review": {
+    "exact_one_line_change_verified": true,
+    "all_other_fixture_bytes_unchanged_verified": true,
+    "focused_regressions_passed": 2,
+    "shell_syntax_passed": true,
+    "remaining_command_metadata_review": "No further concrete source CLI mismatch identified; unexecuted packet behavior remains unqualified",
+    "ipv6_packet_path_success_predicate_unchanged": true
+  }
+}

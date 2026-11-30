@@ -1,0 +1,9 @@
+{
+  "kind": "aegis-utm-optional-controls-coordinated-snapshot-note",
+  "prepared_sha256": "49cce631128f8c39a438ac16dc9ff0990ccf0888d0289da84022320599fc2f7a",
+  "file": "src/extensions.rs",
+  "captured_sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292",
+  "utm_owned_change": "services_degraded now derives required native services from utm::enabled_service_names instead of always expecting FreshClam whenever AV is enabled.",
+  "concurrent_other_owner_changes": "The same before/after snapshot and diff also retain the OS owner's coordinated DHCPv4/DHCPv6 service predicates and listener reservation updates. They are not attributed to the UTM optional-control implementation.",
+  "qualification": "No test result is inferred from this combined source capture; coordinated source/native gates remain pending."
+}

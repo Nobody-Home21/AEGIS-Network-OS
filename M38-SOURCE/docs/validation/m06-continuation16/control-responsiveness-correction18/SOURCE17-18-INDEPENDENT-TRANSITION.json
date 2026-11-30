@@ -1,0 +1,277 @@
+{
+  "status": "independent_source_transition_review_pass",
+  "review_kind": "source_and_registration_transition_only_not_test_pass",
+  "source17_manifest": {
+    "path": "/workspace/scratch/b970c68c70bb/qualification17/frozen-inputs.json",
+    "bytes": 82603,
+    "sha256": "0ecb3b335298aa91eea57058d3e356a17d7b1103692f1faa86028b8f79e53ee9"
+  },
+  "source18_manifest": {
+    "path": "/workspace/scratch/b970c68c70bb/qualification18/frozen-inputs.json",
+    "bytes": 82603,
+    "sha256": "2ee311975902052a2d4d99dc4cd82349cb6e369ccbac601e6725aa967e87ad81"
+  },
+  "source17_archive": {
+    "path": "/workspace/scratch/b970c68c70bb/qualification17/frozen-inputs.tar.gz",
+    "bytes": 21515005,
+    "sha256": "bf4f6ca46cddbb47671f006078529b7a969de8801c4b5e1b2244810275880876"
+  },
+  "source18_archive": {
+    "path": "/workspace/scratch/b970c68c70bb/qualification18/frozen-inputs.tar.gz",
+    "bytes": 21521461,
+    "sha256": "c3f51f9c28bbcc2280af783aa190a6b0e2a9444e265e3e2caa3f560c52f23099"
+  },
+  "commit": "e508f0ad56e7257948f299805af44c08857e1402",
+  "commit_paths": [
+    "appliance/validation/control-boundary-native-selftest.sh",
+    "src/assessment.rs",
+    "src/control.rs",
+    "src/server.rs",
+    "tests/control_boundary.rs"
+  ],
+  "input_count_before": 345,
+  "input_count_after": 345,
+  "added_inputs": [],
+  "removed_inputs": [],
+  "changed_paths": [
+    "appliance/validation/control-boundary-native-selftest.sh",
+    "src/assessment.rs",
+    "src/control.rs",
+    "src/server.rs",
+    "tests/control_boundary.rs"
+  ],
+  "unchanged_input_count": 340,
+  "source18_current_inputs_unchanged_before_and_after_review": true,
+  "changes": [
+    {
+      "path": "appliance/validation/control-boundary-native-selftest.sh",
+      "before": {
+        "bytes": 1295,
+        "mode": 493,
+        "mtime_ns": 1795628000238414387,
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "sha256": "0f19b78689f3b9a732927a50aeb8fc8cea599e391060d13c957cfa24bbebf32e"
+      },
+      "after": {
+        "bytes": 1352,
+        "mode": 493,
+        "mtime_ns": 1795633967907022337,
+        "path": "appliance/validation/control-boundary-native-selftest.sh",
+        "sha256": "bcb035b2d982b9191811b255470ce3cb291fbf2a6e3fd293751d0d3b3ec3998b"
+      },
+      "exact_reviewed_draft_bytes": true
+    },
+    {
+      "path": "src/assessment.rs",
+      "before": {
+        "bytes": 24606,
+        "mode": 420,
+        "mtime_ns": 1795628001332502501,
+        "path": "src/assessment.rs",
+        "sha256": "17005bc7736b745d1c32e1e5c27b1e51a27dad557cd529662418e2491cb84b8a"
+      },
+      "after": {
+        "bytes": 25308,
+        "mode": 420,
+        "mtime_ns": 1795633967905844778,
+        "path": "src/assessment.rs",
+        "sha256": "e2ae8d2942947cf60536724a294c28b84568cbc3b6ab8f72fe36f9f25b3313bc"
+      },
+      "exact_reviewed_draft_bytes": true
+    },
+    {
+      "path": "src/control.rs",
+      "before": {
+        "bytes": 30980,
+        "mode": 420,
+        "mtime_ns": 1795628001335424938,
+        "path": "src/control.rs",
+        "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab"
+      },
+      "after": {
+        "bytes": 43951,
+        "mode": 420,
+        "mtime_ns": 1795633967905687077,
+        "path": "src/control.rs",
+        "sha256": "13c7f187457f5fb4fce563c3778030918bc607d55353398649b80d6bf67b86f2"
+      },
+      "exact_reviewed_draft_bytes": true
+    },
+    {
+      "path": "src/server.rs",
+      "before": {
+        "bytes": 55257,
+        "mode": 420,
+        "mtime_ns": 1795628001339954884,
+        "path": "src/server.rs",
+        "sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d"
+      },
+      "after": {
+        "bytes": 56374,
+        "mode": 420,
+        "mtime_ns": 1795633967905726608,
+        "path": "src/server.rs",
+        "sha256": "cfe582623f0a3afdf804af5b4e40b4e4f6ef6bd8c1684fefb71b8a5fbbed7b95"
+      },
+      "exact_reviewed_draft_bytes": true
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "before": {
+        "bytes": 13501,
+        "mode": 420,
+        "mtime_ns": 1795628001346470850,
+        "path": "tests/control_boundary.rs",
+        "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274"
+      },
+      "after": {
+        "bytes": 22517,
+        "mode": 420,
+        "mtime_ns": 1795633967907022337,
+        "path": "tests/control_boundary.rs",
+        "sha256": "816f9b6fa9661367bba43e3a76b4c3e7e3cc1d6a5fd9379d1a9a68d29fbe14a1"
+      },
+      "exact_reviewed_draft_bytes": true
+    }
+  ],
+  "source_input_scope_unchanged": true,
+  "source_derived_targets_before": [
+    "bin:aegis",
+    "doc:aegis",
+    "lib:aegis",
+    "test:advanced",
+    "test:advanced_ha_wg",
+    "test:ai_providers",
+    "test:ai_runtime",
+    "test:ai_tls",
+    "test:api_security",
+    "test:control_boundary",
+    "test:detection_rules",
+    "test:geo_qos",
+    "test:granular_firewall",
+    "test:milestone_recovery",
+    "test:native_advanced_services",
+    "test:native_coexistence",
+    "test:native_dnssec",
+    "test:native_geo_management",
+    "test:native_geo_qos_advanced",
+    "test:native_ssh",
+    "test:native_utm",
+    "test:network_configuration",
+    "test:network_routing_vlan",
+    "test:network_topology",
+    "test:operational_api",
+    "test:origin_routing",
+    "test:policy_compiler",
+    "test:policy_security",
+    "test:provider_credentials",
+    "test:qualification",
+    "test:qualification_api",
+    "test:runtime_defense",
+    "test:runtime_security",
+    "test:services_independent",
+    "test:services_optional_defaults",
+    "test:services_policy",
+    "test:ssh",
+    "test:telemetry_health",
+    "test:utm",
+    "test:utm_policy_integration"
+  ],
+  "source_derived_targets_after": [
+    "bin:aegis",
+    "doc:aegis",
+    "lib:aegis",
+    "test:advanced",
+    "test:advanced_ha_wg",
+    "test:ai_providers",
+    "test:ai_runtime",
+    "test:ai_tls",
+    "test:api_security",
+    "test:control_boundary",
+    "test:detection_rules",
+    "test:geo_qos",
+    "test:granular_firewall",
+    "test:milestone_recovery",
+    "test:native_advanced_services",
+    "test:native_coexistence",
+    "test:native_dnssec",
+    "test:native_geo_management",
+    "test:native_geo_qos_advanced",
+    "test:native_ssh",
+    "test:native_utm",
+    "test:network_configuration",
+    "test:network_routing_vlan",
+    "test:network_topology",
+    "test:operational_api",
+    "test:origin_routing",
+    "test:policy_compiler",
+    "test:policy_security",
+    "test:provider_credentials",
+    "test:qualification",
+    "test:qualification_api",
+    "test:runtime_defense",
+    "test:runtime_security",
+    "test:services_independent",
+    "test:services_optional_defaults",
+    "test:services_policy",
+    "test:ssh",
+    "test:telemetry_health",
+    "test:utm",
+    "test:utm_policy_integration"
+  ],
+  "target_count_before": 40,
+  "target_count_after": 40,
+  "original_native_control_test_file_preserved_as_exact_prefix": true,
+  "existing_assessment_unit_test_module_byte_identical": true,
+  "five_existing_native_wrapper_selectors_preserved": true,
+  "new_ordinary_registrations_expected": [
+    {
+      "target": "lib:aegis",
+      "name": "control::admitted_blocking_regression_tests::admitted_dispatch_supports_current_thread_timers_and_nested_blocking"
+    },
+    {
+      "target": "lib:aegis",
+      "name": "control::admitted_blocking_regression_tests::reply_timeout_keeps_admission_until_started_nested_work_finishes"
+    },
+    {
+      "target": "lib:aegis",
+      "name": "control::admitted_blocking_regression_tests::abandoning_the_waiter_keeps_admission_for_started_nested_work"
+    },
+    {
+      "target": "lib:aegis",
+      "name": "control::admitted_blocking_regression_tests::a_completed_dispatch_retains_connection_admission_during_response_io"
+    },
+    {
+      "target": "lib:aegis",
+      "name": "control::admitted_blocking_regression_tests::queued_dispatch_times_out_without_executing_after_the_pool_is_released"
+    }
+  ],
+  "new_ignored_registrations_expected": [
+    {
+      "target": "test:control_boundary",
+      "name": "administrative_lock_does_not_starve_control_health"
+    }
+  ],
+  "expected_ordinary_test_delta": 5,
+  "expected_ignored_test_delta": 1,
+  "prior_qualified_source_counts": {
+    "passed": 664,
+    "failed": 0,
+    "ignored": 20,
+    "targets": 40
+  },
+  "candidate_counts_if_all_existing_and_added_tests_are_retained_and_pass": {
+    "passed": 669,
+    "failed": 0,
+    "ignored": 21,
+    "targets": 40
+  },
+  "source18_test_result_claim": null,
+  "source18_controller_claim": null,
+  "scope_limits": [
+    "This receipt does not report any source18 test as passed.",
+    "Source18 controller, complete registration lists and runtime/native results remain authoritative gate outputs.",
+    "Prior source17 source, controller, native PASS and native failure ledgers remain unchanged."
+  ],
+  "canonical_source_written": false
+}

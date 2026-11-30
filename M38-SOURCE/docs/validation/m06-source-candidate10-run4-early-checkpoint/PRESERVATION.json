@@ -1,0 +1,59 @@
+{
+  "scope": "early production build only; full source matrix still running",
+  "source_matrix_complete": false,
+  "controller": {
+    "bytes": 9300664,
+    "path": "/tmp/aegis-source-candidate10-run4/bin/aegis",
+    "sha256": "1d94dd4831c9907f816b4f9b2ca6f5ba3b142f306e3c2f5eaf73f5a82edc5332",
+    "version_output": "aegis 0.6.0"
+  },
+  "frozen_manifest_sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea",
+  "files": [
+    {
+      "path": "frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea"
+    },
+    {
+      "path": "frozen-inputs.tar.gz",
+      "bytes": 21500748,
+      "sha256": "b9f41b37695e2a72a4ee908fb520e98db932f362651c56c3ec4b05e94b0e5c92"
+    },
+    {
+      "path": "controller.json",
+      "bytes": 357,
+      "sha256": "66ae351910b5a99b85e2fdc0c770538f8d08c127fe421bc7bbfceda72fc55a54"
+    },
+    {
+      "path": "release-build.command.json",
+      "bytes": 792,
+      "sha256": "c7534c72268391c9ae94715ec8a3bb2f97a7e4b08f9c7e810b87ec98437c1318"
+    },
+    {
+      "path": "release-build.stdout.log",
+      "bytes": 180494,
+      "sha256": "ca271012476fc68090b5b4c71bd680a3a8d2127fc6f6cc06503c8aeac7c4b111"
+    },
+    {
+      "path": "release-build.stderr.log",
+      "bytes": 162,
+      "sha256": "d494f85116ba12e2b05cdae4c02e942eb556805fd457024f1a7159a9a7b43f54"
+    },
+    {
+      "path": "controller-version.command.json",
+      "bytes": 684,
+      "sha256": "7cf6a69c3d1dd1d4300d01bbbe026efdf84d8082fd9a8f8aec108f2542f1d53b"
+    },
+    {
+      "path": "controller-version.stdout.log",
+      "bytes": 12,
+      "sha256": "87819f4a8981cf0f9fdc1baea88e63658dbbefa98ff6f1344bb3967854f049e7"
+    },
+    {
+      "path": "controller-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "repository_bin_matches": true
+}

@@ -1,0 +1,26 @@
+{
+  "added": [],
+  "removed": [],
+  "changed": [
+    "etc/aegis/release.json",
+    "etc/init.d/S40aegis",
+    "usr/bin/aegis"
+  ],
+  "previous_entries": 4733,
+  "current_entries": 4733,
+  "only_expected_runtime_files_changed": true,
+  "expected_replacements": {
+    "usr/bin/aegis": {
+      "bytes": 9301560,
+      "sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6"
+    },
+    "etc/init.d/S40aegis": {
+      "bytes": 27406,
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e"
+    },
+    "etc/aegis/release.json": {
+      "bytes": 206,
+      "sha256": "1b0d2fa94103bd15d4682208e6e58cfd0df38bfde6bf77fc599c557b00be999a"
+    }
+  }
+}

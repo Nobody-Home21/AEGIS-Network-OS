@@ -1,0 +1,1276 @@
+{
+  "schema": 3,
+  "recorded_at": "2026-11-25T16:11:54.156079+00:00",
+  "status": "RUN4_PREPARED_PLAN_NOT_EXECUTED",
+  "current_input_observations": [
+    {
+      "path": "appliance/validation/advanced-services-native-selftest.sh",
+      "bytes": 1021,
+      "sha256": "87e1f5d124b58347daefe190b028e60355a7d677014edc51d281f1a4813ba8fd",
+      "mode": 493
+    },
+    {
+      "path": "appliance/validation/build-native-fixture.py",
+      "bytes": 3416,
+      "sha256": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3",
+      "mode": 493
+    },
+    {
+      "path": "appliance/validation/final-native-batch.sh",
+      "bytes": 3575,
+      "sha256": "a7c8e671e02d81a375664da420137355a6e2c77e1597eac44821f8bdb08f420a",
+      "mode": 493
+    },
+    {
+      "path": "docs/validation/m06-coexistence-updater-control/RESULTS.json",
+      "bytes": 762,
+      "sha256": "ee32f9684def4ed825c1a1f9d2acb4dc1073bec6b65484c82b0b6d0724316811",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-independent-dhcp-services/SERVICE-CONTRACT.json",
+      "bytes": 12174,
+      "sha256": "75fd2a5b950e3704007ca7496f47d37035bab2791918bf423e401666b6c6773a",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-family-service-controls/RESULTS.json",
+      "bytes": 1443,
+      "sha256": "ab80eaa32457c83d64b710f62a328c5bd9743f214e40c5ed19ea65b37baa25f6",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-native-media-candidate11/prepare.py",
+      "bytes": 13313,
+      "sha256": "c9b5239443c702c64bd54c396462e0e639aad8d6f6fc0e3d61e0f37fb18a1c02",
+      "mode": 420
+    },
+    {
+      "path": "tests/advanced.rs",
+      "bytes": 23948,
+      "sha256": "c213f4192da89d9d57f67e2a717d4b535f19820f64474a69fcae7f616ac82701",
+      "mode": 420
+    },
+    {
+      "path": "tests/advanced_ha_wg.rs",
+      "bytes": 5483,
+      "sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8",
+      "mode": 420
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "bytes": 13501,
+      "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274",
+      "mode": 420
+    },
+    {
+      "path": "tests/geo_qos.rs",
+      "bytes": 32477,
+      "sha256": "2cc0546168c74b70630c17d5075b2e07bd69be967fa815fc15397ee2c942589f",
+      "mode": 420
+    },
+    {
+      "path": "tests/granular_firewall.rs",
+      "bytes": 18853,
+      "sha256": "4962c1bbb36018954988a64f154ba8d5e6b6a1dc41f7a5ae75e137b391040dce",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "bytes": 122450,
+      "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_coexistence.rs",
+      "bytes": 49852,
+      "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_dnssec.rs",
+      "bytes": 19787,
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_geo_management.rs",
+      "bytes": 27478,
+      "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_geo_qos_advanced.rs",
+      "bytes": 41955,
+      "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_ssh.rs",
+      "bytes": 33114,
+      "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_utm.rs",
+      "bytes": 121754,
+      "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44",
+      "mode": 420
+    },
+    {
+      "path": "tests/utm.rs",
+      "bytes": 23996,
+      "sha256": "603331e099bedd94e5e52c3e6c1c9ae00c9227ef0a56e32920b0bcda7e088f88",
+      "mode": 420
+    }
+  ],
+  "source_qualification": {
+    "source_directory": "/tmp/aegis-source-candidate10-run4",
+    "frozen_manifest": {
+      "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "4da465ead14d4533f36764346c042539944951b49e0470dd25c184f3085327ea",
+      "mode": 420
+    },
+    "source_archive": {
+      "path": "/tmp/aegis-source-candidate10-run4/frozen-inputs.tar.gz",
+      "bytes": 21500748,
+      "sha256": "b9f41b37695e2a72a4ee908fb520e98db932f362651c56c3ec4b05e94b0e5c92",
+      "mode": 420
+    },
+    "frozen_input_count": 343,
+    "frozen_input_verification": "All current paths/bytes/modes/mtime values match the actual run4 snapshot at planning time.",
+    "full_source_result": "PENDING",
+    "compiled_case_reconciliation": "PENDING",
+    "controller": null,
+    "ordinary_source_counts": null,
+    "native_results": "PENDING",
+    "no_historical_pass_inheritance": true,
+    "required_guards": [
+      "Complete PASS, failed=0 and complete expected target/doctest inventory",
+      "Every frozen input unchanged; controller/result/manifest/archive digest readback",
+      "Release opt_level=s, debug_assertions=false and test=true for each preserved diagnostic",
+      "Exact preserved ordinary mode0755 executable bytes/hash from this final source run",
+      "Actual compiled all/ignored --list names must match the20-case plan and source report before any native scheduling"
+    ]
+  },
+  "mapping_helper": {
+    "path": "docs/validation/m06-native-media-candidate11/prepare.py",
+    "execution_status": "NOT_RUN",
+    "action": "Use --source-run pointing to the eventual completed run, an empty private --staging, separate --media-directory, and its exact --expected-controller-sha256. The helper runs only the pure granular exporter and emits ISO builder argv; it never launches a guest.",
+    "preserved_peer_manifests": "Pinned prior manifests are authority only for identical signed diagnostic Kea/BIND closure bytes, never for new product behavior.",
+    "image_output_when_constructed": "/tmp/aegis-engineering06-candidate11",
+    "binding": {
+      "path": "docs/validation/m06-native-media-candidate11/prepare.py",
+      "bytes": 13313,
+      "sha256": "c9b5239443c702c64bd54c396462e0e639aad8d6f6fc0e3d61e0f37fb18a1c02",
+      "mode": 420
+    },
+    "final_source_directory": "/tmp/aegis-source-candidate10-run4"
+  },
+  "batch_cases": [
+    {
+      "group": "control",
+      "target": "control_boundary",
+      "cases": [
+        "readiness_probe_rejects_a_different_live_actuator_pid",
+        "actual_unix_transport_requires_peer_identity_and_a_separate_session",
+        "unknown_unix_peer_is_disconnected_before_parsing_a_request",
+        "socket_substitution_and_oversized_frames_do_not_mutate_state",
+        "frontend_keeps_origin_and_body_limits_before_crossing_the_boundary"
+      ],
+      "entrypoint": "batch.sh \u2192 control.sh",
+      "scope": "Real AF_UNIX peer identity, actuator PID readiness, framing and frontend boundary",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "granular-packets",
+      "target": "native_utm",
+      "cases": [
+        "guest_granular_mark_copy_gate"
+      ],
+      "entrypoint": "batch.sh \u2192 exact ignored selector",
+      "scope": "Real kernel full-width and masked mark-copy packet checks; no full UTM case selected here",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "geo-qos-links",
+      "target": "native_geo_qos_advanced",
+      "cases": [
+        "guest_geo_qos_advanced_packet_gate"
+      ],
+      "entrypoint": "batch.sh \u2192 geo-qos.sh",
+      "scope": "IPv4/IPv6 country enforcement, HTB/FQ-CoDel/IFB, DSCP/ECN/PCP, queue ownership, WireGuard handshake/payload, GRE, VRF, disable/conflict and interrupted-creation recovery",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "geo-management",
+      "target": "native_geo_management",
+      "cases": [
+        "guest_geo_management_preserves_exact_administration_without_acl_bypass"
+      ],
+      "entrypoint": "batch.sh \u2192 geo-management.sh",
+      "scope": "Exact protected management through Geo/raw/DNAT/output policy while unauthorized controls remain denied",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "dnssec",
+      "target": "native_dnssec",
+      "cases": [
+        "guest_dnssec_valid_and_bogus_answers"
+      ],
+      "entrypoint": "batch.sh \u2192 dnssec.sh",
+      "scope": "Valid answer acceptance and bogus-signature rejection with explicit isolated diagnostic trust anchor",
+      "native_result": "PENDING"
+    },
+    {
+      "group": "advanced-full",
+      "target": "native_advanced_services",
+      "cases": [
+        "guest_operational_services_peer_gate"
+      ],
+      "entrypoint": "advanced.sh with no AEGIS_NATIVE_SERVICES_CASE selector",
+      "scope": "Complete ordered NTS, BGP/OSPF, DHCP relay/IPv6/RA/family controls, PD client, HA and durable TLS audit suite",
+      "native_result": "PENDING"
+    }
+  ],
+  "separate_non_ignored_batch_checks": [
+    {
+      "name": "granular-readback",
+      "scope": "Native nft compiler semantic/application/readback, using newly emitted granular exporter output",
+      "result": "PENDING"
+    },
+    {
+      "name": "supplied-country-database",
+      "scope": "Actual CLI import/catalog plus nft check/apply/readback at full supplied CSV capacity",
+      "input_bytes": 13825304,
+      "input_sha256": "4e1633a45a3cd4d800a5308da2807bf41d4ee05d3a8548f614ba235c6fbf9428",
+      "external_diagnostic_input_only": true,
+      "result": "PENDING"
+    }
+  ],
+  "family_switch_extension": {
+    "target": "native_advanced_services",
+    "new_ignored_case_count": 0,
+    "nested_helper": "test_dhcp_family_switches",
+    "compiler_contract": {
+      "core": "policy::compile_dnsmasq \u2014 DNS/DHCPv4/v4 relay",
+      "ipv6": "policy::compile_dhcpv6 \u2014 port=0 DHCPv6/RA/v6 relay"
+    },
+    "stages": [
+      {
+        "stage": "both_on",
+        "v4": true,
+        "v6": true,
+        "ra": true,
+        "proof": [
+          "Distinct core/IPv6 process identities",
+          "Owned UDP67/UDP547 sockets",
+          "Real DHCPv4 DORA and DHCPv6 IA_NA positives"
+        ]
+      },
+      {
+        "stage": "v4_disabled",
+        "v4": false,
+        "v6": true,
+        "ra": true,
+        "proof": [
+          "No owned/global UDP67",
+          "Bounded transaction-correlated no-offer control",
+          "Real DHCPv6 allocation continues"
+        ]
+      },
+      {
+        "stage": "v6_and_ra_disabled",
+        "v4": true,
+        "v6": false,
+        "ra": false,
+        "proof": [
+          "Real DHCPv4 allocation",
+          "No UDP547",
+          "Bounded DHCPv6 no-reply and solicited-RA absence"
+        ]
+      },
+      {
+        "stage": "dhcpv6_without_ra",
+        "v4": false,
+        "v6": true,
+        "ra": false,
+        "proof": [
+          "Real DHCPv6 allocation",
+          "Bounded solicited-RA absence"
+        ]
+      },
+      {
+        "stage": "stateless_without_ra",
+        "v4": false,
+        "v6": true,
+        "ra": false,
+        "proof": [
+          "Owned UDP547 with no core UDP67 or DNS53",
+          "Actual bounded INFORMATION-REQUEST/REPLY with exact transaction/client ID and DNS option23",
+          "Server identifier present with bounded shape; no pre-known server identity claim",
+          "No IA_NA/IA_TA/IA_PD and bounded solicited-RA absence",
+          "Stateful mode restored before remaining retention controls"
+        ],
+        "native_result": "PENDING"
+      },
+      {
+        "stage": "ra_only",
+        "v4": false,
+        "v6": false,
+        "ra": true,
+        "proof": [
+          "No owned/global UDP547 and no DNS53/IPv4 DHCP socket in IPv6 process",
+          "Actual RA managed/other flags clear with expected autonomous prefix",
+          "Bounded DHCPv6 no-reply control"
+        ]
+      },
+      {
+        "stage": "all_disabled",
+        "v4": false,
+        "v6": false,
+        "ra": false,
+        "proof": [
+          "No core/IPv6 process required",
+          "No UDP67/UDP547",
+          "Bounded solicited-RA absence",
+          "Retained pools/reservations/IPv6 settings compare equal"
+        ]
+      },
+      {
+        "stage": "re_enabled",
+        "v4": true,
+        "v6": true,
+        "ra": true,
+        "proof": [
+          "Original IPv4 pool/prefix real allocations resume",
+          "Actual stateful RA resumes",
+          "Retained settings compare equal"
+        ]
+      }
+    ],
+    "unchanged_existing_protocol_assertions": [
+      "Relay DORA transaction/server/router-option identity",
+      "IA_NA address and transaction identity",
+      "Stateful/stateless/SLAAC advertisement flags and expected prefix",
+      "IA_PD client delegated downstream /64, persisted lease identity and restart reacquisition"
+    ],
+    "required_full_marker_fields": [
+      "independent_family_switches=1",
+      "ra_only_no_udp547=1",
+      "stateless_no_ra_information=1",
+      "ipv6_empty_dns_default=1",
+      "ipv6_dns_suppression=1",
+      "advertised_link_local_dns_query=1"
+    ],
+    "selector_limit": "dhcp.sh is useful for a separately labelled diagnostic failure; full-suite PASS requires the default complete sequence and all markers.",
+    "scope_limit": "Generated configs are launched as fixture-owned processes in private namespaces. This alone does not prove final S40 UID/argv startup, API status, reboot persistence or uninterrupted peer-family traffic. Those remain a separately bound product startup/core lifecycle obligation.",
+    "prepared_additional_stage": {
+      "mode": "stateless_without_router_advertisements",
+      "status": "APPLIED_SOURCE_FULL_RUN4_AND_NATIVE_PENDING",
+      "expected_wire": "Correlated transaction and exact client identifier; server identifier present with bounded shape (not pre-known identity); exact DNS option23 and no IA_NA/IA_TA/IA_PD",
+      "listener": "Owned UDP547; no solicited RA",
+      "ordinary_parser_test_added": 1,
+      "ignored_case_count_added": 0,
+      "receive_limits": {
+        "buffer_bytes": 4097,
+        "accepted_datagram_bytes_max": 4096
+      }
+    },
+    "dns_default_extension": {
+      "nested_helper": "test_ipv6_dns_defaults",
+      "source": {
+        "path": "tests/native_advanced_services.rs",
+        "bytes": 122450,
+        "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37",
+        "mode": 420
+      },
+      "compiler_source": {
+        "path": "src/advanced.rs",
+        "bytes": 182163,
+        "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc",
+        "mode": 420
+      },
+      "compiler_contract": "Separate port=0 IPv6 engine; empty DNS defaults to tagged [fe80::] only when core LAN DNS is enabled and listens on the exact interface. Explicit DNS servers are unchanged.",
+      "stages": [
+        {
+          "stage": "default-on",
+          "core_dns_enabled": true,
+          "exact_ipv6_interface_listed": true,
+          "expected": [
+            "Correlated DHCPv6 Information-Reply option23 equals actual router link-local",
+            "Source-bound live RA with expected autonomous prefix and same RDNSS",
+            "Actual UDP53 query to advertised scoped link-local returns the exact fixture local A record"
+          ],
+          "native_result": "PENDING"
+        },
+        {
+          "stage": "default-dns-off",
+          "core_dns_enabled": false,
+          "exact_ipv6_interface_listed": true,
+          "expected": [
+            "Positive correlated Information-Reply with option23 absent",
+            "Source-bound live RA/prefix continues with RDNSS absent",
+            "Independent DHCPv6/RA process remains present; core DNS absent"
+          ],
+          "native_result": "PENDING"
+        },
+        {
+          "stage": "default-interface-unlisted",
+          "core_dns_enabled": true,
+          "exact_ipv6_interface_listed": false,
+          "expected": [
+            "Positive correlated Information-Reply with option23 absent",
+            "Source-bound live RA/prefix continues with RDNSS absent",
+            "Core DNS runs on another configured interface; separate IPv6 engine remains present"
+          ],
+          "native_result": "PENDING"
+        }
+      ],
+      "new_stage_count": 3,
+      "new_ordinary_parser_tests": [
+        "recursive_dns_options_require_complete_live_router_advertisements",
+        "advertised_local_dns_reply_requires_question_owner_and_exact_answer"
+      ],
+      "ordinary_parser_tests_in_target": [
+        "information_reply_validation_requires_identity_dns_and_no_address_allocation",
+        "recursive_dns_options_require_complete_live_router_advertisements",
+        "advertised_local_dns_reply_requires_question_owner_and_exact_answer"
+      ],
+      "new_ignored_cases": 0,
+      "native_result": "PENDING",
+      "bounds": {
+        "information_request": {
+          "attempts": 4,
+          "seconds": 12,
+          "received_bytes": 4097,
+          "accepted_bytes_max": 4096,
+          "packets_max": 64
+        },
+        "router_advertisement": {
+          "solicitations": 4,
+          "seconds": 8,
+          "receive_ms": 250,
+          "received_bytes": 4097,
+          "accepted_bytes_max": 4096,
+          "packets_max": 128
+        },
+        "local_dns_query": {
+          "attempts": 3,
+          "seconds": 6,
+          "receive_ms": 250,
+          "received_bytes": 513,
+          "accepted_bytes_max": 512
+        }
+      },
+      "limits": [
+        "Server identifier presence/shape is checked; equality to a pre-known server DUID is not claimed.",
+        "Only the positive default-on stage queries the actual advertised resolver; suppression stages require positive DHCPv6/RA packets with DNS options absent.",
+        "Fixture-owned foreground processes do not establish S40 nobody UID, protected API status or reboot persistence. Separate product lifecycle supplements remain required."
+      ],
+      "application_evidence": [
+        {
+          "path": "docs/validation/m06-run3-corrective-scope/native-dns-application/APPLIED.json",
+          "bytes": 584,
+          "sha256": "982b7b955173d2f3c44bbf2857ae6ccd138a9694d3d041d662f99ac4b1357f04",
+          "mode": 420
+        },
+        {
+          "path": "docs/validation/m06-run3-corrective-scope/native-dns-application/PROPOSAL.json",
+          "bytes": 3342,
+          "sha256": "0f20dd1c39a7faba941aaa3e0a55dac2ef5b9e092a2f09b56c297c290d1873e3",
+          "mode": 420
+        }
+      ]
+    },
+    "original_switch_stage_count": 8,
+    "dns_default_stage_count": 3,
+    "total_family_and_dns_stages": 11,
+    "ordinary_parser_tests_in_target": [
+      "information_reply_validation_requires_identity_dns_and_no_address_allocation",
+      "recursive_dns_options_require_complete_live_router_advertisements",
+      "advertised_local_dns_reply_requires_question_owner_and_exact_answer"
+    ],
+    "new_ordinary_parser_tests_in_run4": 2,
+    "full_source_result": "PENDING",
+    "native_result": "PENDING"
+  },
+  "ha_wireguard_coverage": {
+    "source_target": "advanced_ha_wg",
+    "ordinary_cases": [
+      "ha_sync_selects_managed_wireguard_with_exact_peer_scope_and_ordered_daemons",
+      "ha_sync_rejects_missing_disabled_unassigned_or_uncovered_wireguard",
+      "ha_sync_keeps_base_interface_and_ipv4_contracts",
+      "ha_wireguard_exception_does_not_expand_election_or_other_virtual_interfaces"
+    ],
+    "required_source_result": "PENDING complete run4; historical source/scoped tests are not substituted.",
+    "checks": [
+      "Enabled managed WireGuard interface only",
+      "Assigned IPv4 sync-local",
+      "Peer allowed-prefix coverage",
+      "Base-interface path retained",
+      "Election and unrelated virtual-interface rules unchanged",
+      "Topology commands before conntrackd, conntrackd before Keepalived"
+    ],
+    "separate_native_controls": [
+      "WireGuard handshake/payload in native_geo_qos_advanced",
+      "VRRP promotion and FTFW kernel commit over existing base-interface transport in native_advanced_services"
+    ],
+    "combined_wireguard_ha_native_result": "NOT_IMPLEMENTED_IN_CURRENT_FIXTURE",
+    "limits": [
+      "The two independent native controls plus source validation are not a combined encrypted HA synchronization/failover proof.",
+      "No split-brain fencing, uninterrupted connection continuity or application-state replication is claimed."
+    ]
+  },
+  "other_owner_mapping": {
+    "owner": "proxy_tls_review",
+    "fresh_targets": [
+      "native_utm",
+      "native_ssh",
+      "native_coexistence"
+    ],
+    "coexistence_change": "Explicit automatic_updates=true retains the original five-service positive assertion; source change is bound and requires a fresh linked ELF.",
+    "all_cases_pending_new_image": true,
+    "complete_signed_cvd_required": true
+  },
+  "image_construction_delta": {
+    "allowed_changed_paths": [
+      "usr/bin/aegis",
+      "etc/init.d/S40aegis",
+      "etc/aegis/release.json"
+    ],
+    "controller": "Exact eventual complete-run4 controller digest, not a historical optimized binary",
+    "S40_source": {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "bytes": 27406,
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e",
+      "mode": 493
+    },
+    "protected_release": {
+      "path": "docs/validation/m06-engineering-release-isolation/release-engineering11.json",
+      "bytes": 206,
+      "sha256": "ae534d73ab998b437f87b89709b631572bf8cea700adefe21bbac8b6b7db4b7f",
+      "mode": 420
+    },
+    "version": "0.6.0-engineering11",
+    "release_sequence": 600,
+    "state_schema": 4,
+    "verification": "Full actual original/new root inventories; only exact three reviewed paths and necessary parent-directory encoded sizes may differ; validate ancestry and new bootstrap root pin.",
+    "qa_versions": "Fresh public-only601/602 derivatives from the same engineering11 protected version.",
+    "image_construction_result": "PENDING",
+    "image11_native_results_inherited": false
+  },
+  "sequence": [
+    "Run4 actual343-input source snapshot is captured; full release-profile matrix and new DOM gate remain pending. Matching Python gate is separately recorded by OS.",
+    "After complete source PASS, reconcile every preserved all/ignored ELF list using the pinned new plan and actual final controller digest.",
+    "After explicit resource handoff, use fresh source-run artifacts and exporters for batch/Advanced and separately owned UTM/SSH/coexistence mapping; read back all media members.",
+    "Construct image11 from exact image10 substrate with only reviewed controller/S40/protected-release deltas and full inventory verification.",
+    "Prioritize the previously failing product supervisor case, then run all20 explicitly mapped cases and separately identified core/S40/installer/QA scopes under one guest lease.",
+    "Record exact source/controller/image/root/kernel/media/ELF/report hashes for every fresh result; preserve all historical failed/interrupted evidence and never inherit its passes."
+  ],
+  "execution": {
+    "source_scan": true,
+    "cargo": false,
+    "compiled_harness_listing": false,
+    "exporter": false,
+    "image": false,
+    "guest": false
+  },
+  "prior_revision": {
+    "path": "docs/validation/m06-native-media-candidate11/REBUILD-PLAN.json",
+    "bytes": 16347,
+    "sha256": "75de1ee14e4abd1f802df54a0c7ec5e7637b0f4bf60362d24fe06a9fba63b79e",
+    "mode": 420
+  },
+  "historical_run3": {
+    "source_directory": "/tmp/aegis-source-candidate10-run3",
+    "status": "FAIL",
+    "passed": 652,
+    "failed": 2,
+    "ignored": 20,
+    "all_inputs_unchanged": true,
+    "report": {
+      "path": "/tmp/aegis-source-candidate10-run3/source-results.json",
+      "bytes": 367356,
+      "sha256": "a77b6d9395a22292bfff8c93ad1bbc268f88d18c011ebba3965ac663e0b77798",
+      "mode": 420
+    },
+    "frozen_manifest": {
+      "path": "/tmp/aegis-source-candidate10-run3/frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40",
+      "mode": 420
+    },
+    "completed_controller_record": {
+      "path": "/tmp/aegis-source-candidate10-run3/controller.json",
+      "bytes": 452,
+      "sha256": "af35ebfff4ebccf79b5adf9126d2519727da91e22d68ab6d2143e5e9bc9bc6cf",
+      "mode": 420
+    },
+    "qualified_for_native_reuse": false,
+    "outcomes_inherited": false
+  },
+  "source_files": [
+    {
+      "path": "tests/advanced.rs",
+      "bytes": 23948,
+      "sha256": "c213f4192da89d9d57f67e2a717d4b535f19820f64474a69fcae7f616ac82701",
+      "mode": 420
+    },
+    {
+      "path": "tests/control_boundary.rs",
+      "bytes": 13501,
+      "sha256": "35a2e5c9a3042f903726ac8574df493ec6c12dfa0b8ab4115a4dbdd19876d274",
+      "mode": 420
+    },
+    {
+      "path": "tests/geo_qos.rs",
+      "bytes": 32477,
+      "sha256": "2cc0546168c74b70630c17d5075b2e07bd69be967fa815fc15397ee2c942589f",
+      "mode": 420
+    },
+    {
+      "path": "tests/granular_firewall.rs",
+      "bytes": 18853,
+      "sha256": "4962c1bbb36018954988a64f154ba8d5e6b6a1dc41f7a5ae75e137b391040dce",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_advanced_services.rs",
+      "bytes": 122450,
+      "sha256": "e17472ef438706494a213016bd8f66a36f3fc8f1bca2dd5f5a37bed9dd12bd37",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_coexistence.rs",
+      "bytes": 49852,
+      "sha256": "cd663e834c60abddf85b5b669482b8658b3ef1734bbea99d7a82e8db4062d86c",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_dnssec.rs",
+      "bytes": 19787,
+      "sha256": "b2514e610dd23cbfeec9c1c8492e3cf0780350f7ca11c491084e3532762b669f",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_geo_management.rs",
+      "bytes": 27478,
+      "sha256": "8b9e3becf6b1570bfda6e249d5d4f9c0736a67b6fcbc14106c8c80ac94ba5359",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_geo_qos_advanced.rs",
+      "bytes": 41955,
+      "sha256": "5ce8230f47cdbdafeb9db5d45ab04ad66b9de777d6d13a132a04044d303375fd",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_ssh.rs",
+      "bytes": 33114,
+      "sha256": "9b4d8c8a764b8e014b2f5320ed911cd06abf669ab37d0759001f50831f34bd00",
+      "mode": 420
+    },
+    {
+      "path": "tests/native_utm.rs",
+      "bytes": 121754,
+      "sha256": "5608770a21b1ccbe9efeba8b3ac87c030e4fd320259548061821d3d17628ae44",
+      "mode": 420
+    },
+    {
+      "path": "tests/utm.rs",
+      "bytes": 23996,
+      "sha256": "603331e099bedd94e5e52c3e6c1c9ae00c9227ef0a56e32920b0bcda7e088f88",
+      "mode": 420
+    }
+  ],
+  "implementation_source_bindings": [
+    {
+      "path": "Cargo.lock",
+      "bytes": 50306,
+      "sha256": "644bccbb42ea2dbc61c3de7fe5888de6f185dc6da0671ae7260f68181e6c069c",
+      "mode": 420
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 1475,
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d",
+      "mode": 420
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/overlay/etc/init.d/S40aegis",
+      "bytes": 27406,
+      "sha256": "1fca041657c846ceec07a7776bdd9fc7c086a7152929405dc8359a2c41dd188e",
+      "mode": 493
+    },
+    {
+      "path": "config/example-policy.json",
+      "bytes": 2383,
+      "sha256": "aa540075cbc2909f4532388f7ae0a5872c780f5fe91cbed1df668505b80045d2",
+      "mode": 420
+    },
+    {
+      "path": "config/providers.example.json",
+      "bytes": 1499,
+      "sha256": "9897bc956c834b0d79c015805fc0044456e68a78464ccd51b837f1419a4bd849",
+      "mode": 420
+    },
+    {
+      "path": "src/adaptive.rs",
+      "bytes": 32156,
+      "sha256": "a091f6ff0e2ca6f6bbb44590e2f3c60842114dc72d7d86846b0bf17e2673e7e8",
+      "mode": 420
+    },
+    {
+      "path": "src/advanced.rs",
+      "bytes": 182163,
+      "sha256": "bf7b4c04f77ef2976d2ddd2639e5c32d859fa638e7ebcd0b2723150fce2d67bc",
+      "mode": 420
+    },
+    {
+      "path": "src/ai.rs",
+      "bytes": 33955,
+      "sha256": "14e5977c1efe1eeebc014bcb21ac4cf85aea293fdc4637ff2ee869073a6b50b4",
+      "mode": 420
+    },
+    {
+      "path": "src/appliance_status.rs",
+      "bytes": 31272,
+      "sha256": "922b69bebb9bb86b8efc3257a63b43df815d10781bb5a549f15e56f90a059ce8",
+      "mode": 420
+    },
+    {
+      "path": "src/archive_inspect.rs",
+      "bytes": 28122,
+      "sha256": "2fd50408bf8e0c611633669390061f8abb654cd6ecee9a0d3ac971cc0fdee86f",
+      "mode": 420
+    },
+    {
+      "path": "src/archive_inspect_tests.rs",
+      "bytes": 12238,
+      "sha256": "766baa349bc5b9c31d25e98c7d7080e5da19b9f36a9e752acc56424cf95d5302",
+      "mode": 420
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 24606,
+      "sha256": "17005bc7736b745d1c32e1e5c27b1e51a27dad557cd529662418e2491cb84b8a",
+      "mode": 420
+    },
+    {
+      "path": "src/auth.rs",
+      "bytes": 27252,
+      "sha256": "0f0f5d539012417a91b0b2a8b554c6ae3ac5f53a665d3024ac5d4f1c098c31c9",
+      "mode": 420
+    },
+    {
+      "path": "src/backup.rs",
+      "bytes": 91761,
+      "sha256": "9bb35db4dca53f105c490c2fc217b530135d5bcf73541a908549adcf16a15923",
+      "mode": 420
+    },
+    {
+      "path": "src/bridge_vlan.rs",
+      "bytes": 25204,
+      "sha256": "51ed9e08c5979015560c03c5a539b3f53ae0448205668463bc490a70e99b8c47",
+      "mode": 420
+    },
+    {
+      "path": "src/content_scan.rs",
+      "bytes": 49858,
+      "sha256": "f36bc330ae4de79b1b7f9ce26f9da1540fb79233e8e4cd8920b10741e910f1b8",
+      "mode": 420
+    },
+    {
+      "path": "src/control.rs",
+      "bytes": 30980,
+      "sha256": "f8bce451dfd6053bcaef528d65ee2fe767d725d0fed4a2faacafb4dd950518ab",
+      "mode": 420
+    },
+    {
+      "path": "src/dashboard.rs",
+      "bytes": 10762,
+      "sha256": "764fb781d41a3b93250db82c012334b1e502845fe1eb7b4997d8f43bd88d2145",
+      "mode": 420
+    },
+    {
+      "path": "src/detection.rs",
+      "bytes": 47821,
+      "sha256": "e12953d73dfd951cd5ff0a2a639a8d83af8f9fd4e60ae36b5c06979d938bec7d",
+      "mode": 420
+    },
+    {
+      "path": "src/extensions.rs",
+      "bytes": 29019,
+      "sha256": "6f79e630b4bd8934b9a1e18abcc0777d2a648b001fab9e848927a64825fc1292",
+      "mode": 420
+    },
+    {
+      "path": "src/frontend.rs",
+      "bytes": 9245,
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5",
+      "mode": 420
+    },
+    {
+      "path": "src/geo.rs",
+      "bytes": 45272,
+      "sha256": "5b4e3593707807154e61b4fde22cc7b3928b4bb451c8a8072af6676d9bc7e77b",
+      "mode": 420
+    },
+    {
+      "path": "src/granular_firewall.rs",
+      "bytes": 41926,
+      "sha256": "904e046b97d982fff3cb1d80337fc5fa73697f3d3c1f30da3726ab288144ba88",
+      "mode": 420
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 674,
+      "sha256": "193a2fa46c4b5591252599e6725615c536840a66817eb02cf8f6d5b71db7a2b7",
+      "mode": 420
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 28447,
+      "sha256": "604fc1999032ca7c4bb1b8fccb62635100883c06d5e011145ff26f1cc0613968",
+      "mode": 420
+    },
+    {
+      "path": "src/maintenance.rs",
+      "bytes": 30774,
+      "sha256": "4141875368ba412afb42b3e9877a8305da852e9d12f3fddf01673bf2dd29fb76",
+      "mode": 420
+    },
+    {
+      "path": "src/network.rs",
+      "bytes": 114258,
+      "sha256": "763bceaa3cc9a2ac276965507182b89fcc6deec4b6e34c59f4836d73a4c9a09e",
+      "mode": 420
+    },
+    {
+      "path": "src/origin.rs",
+      "bytes": 10904,
+      "sha256": "27c03017311cf684954ef24f8a6e3328816bbff117c8581ac147afc655c70672",
+      "mode": 420
+    },
+    {
+      "path": "src/policy.rs",
+      "bytes": 100130,
+      "sha256": "e592fb342bd8cac29e38b82243c93e28004b28cd17b9c2ba14c212f9cee7a01e",
+      "mode": 420
+    },
+    {
+      "path": "src/provider_credentials.rs",
+      "bytes": 40021,
+      "sha256": "88ba2170ba4064695af022fc6cccf1469b9644ffd74c826c9f34090e907188b1",
+      "mode": 420
+    },
+    {
+      "path": "src/qos.rs",
+      "bytes": 68694,
+      "sha256": "67accd4bfb0aef15826140bcc0ec4c0f062834b15b91581e20ac6cf609244234",
+      "mode": 420
+    },
+    {
+      "path": "src/qualification.rs",
+      "bytes": 53299,
+      "sha256": "636a31f2c01d9338c775f27af90d940cfdfcfc5c4d51453c836cf13f8060f277",
+      "mode": 420
+    },
+    {
+      "path": "src/routing.rs",
+      "bytes": 40031,
+      "sha256": "0073f6e6ad974bd40acf81e758a6db6c3bd93c357d44f3c3e6845746d9629583",
+      "mode": 420
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 106695,
+      "sha256": "ff12825964e4e0add126f8f62a27cc3b01c851908f2fb30db8f328e6eef8e904",
+      "mode": 420
+    },
+    {
+      "path": "src/sensor.rs",
+      "bytes": 21146,
+      "sha256": "a0a020dcbfc3ebc2f84384ac05e6564fcf368a2f5f53e66784e9f4c861599062",
+      "mode": 420
+    },
+    {
+      "path": "src/server.rs",
+      "bytes": 55257,
+      "sha256": "aae67b04d18df03494c5afc26b0632cb363e6a68095cde4321dcd8fd9e465c7d",
+      "mode": 420
+    },
+    {
+      "path": "src/services.rs",
+      "bytes": 35697,
+      "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5",
+      "mode": 420
+    },
+    {
+      "path": "src/services/native.rs",
+      "bytes": 12275,
+      "sha256": "e3bb4d24f66aff177bfa201ea10ba3a22062576bbf5dd04ccf2c600af0f2e09b",
+      "mode": 420
+    },
+    {
+      "path": "src/services/recovery.rs",
+      "bytes": 11167,
+      "sha256": "45e76e01dc6fd3fb4ebdd2508d50da57a7028822789590583ba68dacaaabbfe5",
+      "mode": 420
+    },
+    {
+      "path": "src/ssh.rs",
+      "bytes": 31755,
+      "sha256": "8da0431f9672fd3121e019b52c2629edc6a5158b55aea2d638271a2855c2bcb7",
+      "mode": 420
+    },
+    {
+      "path": "src/ssh_scope.rs",
+      "bytes": 10682,
+      "sha256": "527b572b075c4c52b78248207544425f2d89e7c65772175b2267ecc102c86fe5",
+      "mode": 420
+    },
+    {
+      "path": "src/storage.rs",
+      "bytes": 6420,
+      "sha256": "9e5cab92a6e110b4bdd0b1cd78e43228359ebebcf44ed8a8b666275174c5eecf",
+      "mode": 420
+    },
+    {
+      "path": "src/telemetry.rs",
+      "bytes": 30206,
+      "sha256": "f0bdbb3318bb0ad7e6b4566e72251481cfc05f30fdb18c2a3adce4118733e6b7",
+      "mode": 420
+    },
+    {
+      "path": "src/updates.rs",
+      "bytes": 68327,
+      "sha256": "7707654abfe60dafb1c6b5e910e0c788903da763979c9c08299ba14b0436169c",
+      "mode": 420
+    },
+    {
+      "path": "src/utm.rs",
+      "bytes": 146539,
+      "sha256": "09b6e82352fb3d9e09e7f9238bcd536736a04a7b79fd7670e3f3005afa914908",
+      "mode": 420
+    },
+    {
+      "path": "src/utm_reload.rs",
+      "bytes": 28863,
+      "sha256": "5da02406dabdc7d4bfcccba95b075c58cb94047916477868ff3a71411d51fd81",
+      "mode": 420
+    },
+    {
+      "path": "src/worker.rs",
+      "bytes": 15130,
+      "sha256": "5807a25cf5911f69f5761f0b31a39d9c033cde06aa4053c73159624a82b1c641",
+      "mode": 420
+    },
+    {
+      "path": "tests/advanced_ha_wg.rs",
+      "bytes": 5483,
+      "sha256": "5936315ddc4db620ba0172fd8a27e6ecdd3e442edab33909f47a8d2835cbe5f8",
+      "mode": 420
+    },
+    {
+      "path": "tests/provider_credentials.rs",
+      "bytes": 17258,
+      "sha256": "cfcec3e8c7ebcec944df35bc697b92490c8e41a41a8844d8e1c51923dce7d33e",
+      "mode": 420
+    },
+    {
+      "path": "tests/services_independent.rs",
+      "bytes": 18327,
+      "sha256": "09c39ea85728b302f3fb4eb3873286dfe3b5be670468fddbc090fd05e66cbf89",
+      "mode": 420
+    },
+    {
+      "path": "tests/services_optional_defaults.rs",
+      "bytes": 9440,
+      "sha256": "3b4a40104632664642d6be8ebc621c2aeac97b0053f8b1688a7b86ecada90e11",
+      "mode": 420
+    },
+    {
+      "path": "web/app.css",
+      "bytes": 18717,
+      "sha256": "cfd10a3404e05ae3def9a46f0719ee026ad7c2fed5a8ccbc1e7e3718c19bf2e4",
+      "mode": 420
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 169640,
+      "sha256": "7b4d391d4e10dc1034111e72e89e4cf38b3aa66b7428b3e871ae1fd096d6f999",
+      "mode": 420
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 8431,
+      "sha256": "86e9d93af430fcc6109ac9ec56c32dac1cda94350f4b75cdbc1574b049cc541f",
+      "mode": 420
+    },
+    {
+      "path": "web/security-ui.js",
+      "bytes": 61493,
+      "sha256": "114704a97725ed3f512785d37e01e79d41ee05d2f2fcc08e1762f937e82348be",
+      "mode": 420
+    }
+  ],
+  "current_image_wrapper_reviews": [
+    {
+      "path": "docs/validation/m06-engineering-release-isolation/WRAPPER-READY.json",
+      "bytes": 3172,
+      "sha256": "ae370674024750d9774523cc4462d3919dd63a242f034b64ffeb0697db64e132",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-engineering-release-isolation/INDEPENDENT-REVIEW.json",
+      "bytes": 4509,
+      "sha256": "fae32c53fd28d3708561451e0a640246315e8784e277447067c57e52a5b403e0",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-image11-preparation/assemble-engineering-candidate11.py",
+      "bytes": 25030,
+      "sha256": "d284257066f8a190dfac86dda3e06dc4bc193cd556d41b9f9f28c1e1bc6e3d4e",
+      "mode": 420
+    },
+    {
+      "path": "docs/validation/m06-image11-preparation/derive-final11-qa.py",
+      "bytes": 10169,
+      "sha256": "5e0bd2072eee7c34932963383d85e3f59d3de0367f376e932069f88fe37c6524",
+      "mode": 493
+    }
+  ],
+  "external_supplement_bindings": {
+    "managed_family_s40": [
+      {
+        "path": "docs/validation/m06-managed-family-lifecycle-supplement/PREPARATION.json",
+        "bytes": 5050,
+        "sha256": "f012f2b09a6ed0acadec6350606e3a9b1d69c29e6482f77713dfb82f6a771360",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-managed-family-lifecycle-supplement/INDEPENDENT-REVIEW.json",
+        "bytes": 4171,
+        "sha256": "68b0613f0e4c5904a156a5b80b021f2cf9a2ffc793941af77914743f811d9e87",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-managed-family-lifecycle-supplement/managed-family-lifecycle.py",
+        "bytes": 30127,
+        "sha256": "efb5f3a2a2c268896a2e86f4d651e007f1455a947bcf3fa149c81d5f5eda05cf",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-managed-family-lifecycle-supplement/run-managed-family-core.py",
+        "bytes": 15631,
+        "sha256": "570373568c85b042d98a2359455ccb135c188e492af108c004817ffe761d8973",
+        "mode": 420
+      }
+    ],
+    "installed_family": [
+      {
+        "path": "docs/validation/m06-installed-family-persistence/PREPARATION.json",
+        "bytes": 4180,
+        "sha256": "d6aff23a03f92a726c4bf498718259177db565dfc7b10fea74284bd31706c572",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-installed-family-persistence/INDEPENDENT-REVIEW.json",
+        "bytes": 7396,
+        "sha256": "c7901af7871ca86b3c4856fe026eef199b8808d505ca467ee0bf5dc1513c055a",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-installed-family-persistence/installed-family-persistence.py",
+        "bytes": 29539,
+        "sha256": "9da99b26a50fb02fe53b740829b925b1dd8a0da05de3a8b26ddedf3f5386ae81",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py",
+        "bytes": 11249,
+        "sha256": "65337ca9311db5d952f3c654b68181be8d9ad722dcae0da72eccd583f89c7ffe",
+        "mode": 420
+      }
+    ],
+    "optical_isolation": [
+      {
+        "path": "docs/validation/m06-engineering-optical-supplement/revision2/PREPARATION.json",
+        "bytes": 2333,
+        "sha256": "e6499a41a7acfadb2b5921f97bf669c39bf13e2dfae1f11734d41e238cc208e9",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-engineering-optical-supplement/revision2/INDEPENDENT-REVIEW.json",
+        "bytes": 5869,
+        "sha256": "b1af28d2f32a8180c70ef020c069f604fe808a4f021b744bde55231a37f0ec01",
+        "mode": 420
+      },
+      {
+        "path": "docs/validation/m06-engineering-optical-supplement/revision2/optical-isolation.py",
+        "bytes": 24168,
+        "sha256": "55caff74fa374cc70d604c5afece887bb7e88c534e1b670bd4147b8508c52986",
+        "mode": 420
+      }
+    ],
+    "run4_rebinding": [
+      {
+        "path": "docs/validation/m06-run4-external-rebinding/INVENTORY.json",
+        "bytes": 30234,
+        "sha256": "9f4d26b01faa40bfff9a95b54fd44b1a0e2474a3ad70920f8a5751982b879ab8",
+        "mode": 420
+      }
+    ]
+  },
+  "additional_required_gates_outside_20": [
+    {
+      "name": "Granular compiler semantic/application readback",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "granular-readback",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "Supplied full-CSV native CLI/nft capacity",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "supplied-csv-capacity",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "Core product topology/DNS/DHCP/IPv4+IPv6 IPS aggregate",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "core-packets",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "New family S40 exact UID/argv/listener/status startup and service transaction",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "managed-family-s40",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false,
+      "external_supplement": "managed_family_s40"
+    },
+    {
+      "name": "Immutable-root rejection",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "immutable-root",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "BIOS installer with existing flags/legacy/WAN-SSH assertions",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "installer-bios",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false,
+      "preserved_original_assertion_statements": 85,
+      "executing_wrapper": "docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py"
+    },
+    {
+      "name": "UEFI installer with existing flags/legacy/WAN-SSH assertions",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "installer-uefi",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false,
+      "preserved_original_assertion_statements": 85,
+      "executing_wrapper": "docs/validation/m06-installed-family-persistence/run-installer-lifecycle-supplements.py"
+    },
+    {
+      "name": "BIOS QA A/B update/rollback plus API-only backup/restore/cold-boot and synthetic credential lifecycle",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "qa-bios",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "name": "UEFI QA A/B update/rollback plus API-only backup/restore/cold-boot and synthetic credential lifecycle",
+      "status": "PENDING_NEW_IMAGE",
+      "ignored_case_credit": 0,
+      "gate_id": "qa-uefi",
+      "ordinary_source_pass_credit": 0,
+      "result": "PENDING",
+      "historical_passes_inherited": false
+    },
+    {
+      "gate_id": "optical-isolation-bios",
+      "name": "BIOS both-direction engineering optical isolation and cold return",
+      "status": "PENDING_NEW_IMAGE",
+      "result": "PENDING",
+      "run_with": "installer-bios",
+      "external_supplement": "optical_isolation",
+      "scope": "Exact old/new protected release and immutable-root identity, transient RAM DNS/password writes, unchanged full disk bytes, old/new disk-only cold return.",
+      "additional_boots": 4,
+      "ignored_case_credit": 0,
+      "ordinary_source_pass_credit": 0,
+      "historical_passes_inherited": false
+    },
+    {
+      "gate_id": "installed-family-bios",
+      "name": "BIOS installed independent-family configuration and S40 identity across existing disk-only reboot",
+      "status": "PENDING_NEW_IMAGE",
+      "result": "PENDING",
+      "run_with": "installer-bios",
+      "external_supplement": "installed_family",
+      "scope": "Separate VLAN38 with retained disabled DHCPv4 pool and active DHCPv6/RA; exact API configuration, S40 UID/argv/config/executable/lease-path status and distinct boot UUID.",
+      "limits": "No issued IPv4/IPv6 lease or DHCP/RA packet continuity through reboot is claimed. Original positive topology/routes/DNS checks remain exercised.",
+      "additional_boots": 0,
+      "ignored_case_credit": 0,
+      "ordinary_source_pass_credit": 0,
+      "historical_passes_inherited": false
+    },
+    {
+      "gate_id": "optical-isolation-uefi",
+      "name": "UEFI both-direction engineering optical isolation and cold return",
+      "status": "PENDING_NEW_IMAGE",
+      "result": "PENDING",
+      "run_with": "installer-uefi",
+      "external_supplement": "optical_isolation",
+      "scope": "Exact old/new protected release and immutable-root identity, transient RAM DNS/password writes, unchanged full disk bytes, old/new disk-only cold return.",
+      "additional_boots": 4,
+      "ignored_case_credit": 0,
+      "ordinary_source_pass_credit": 0,
+      "historical_passes_inherited": false
+    },
+    {
+      "gate_id": "installed-family-uefi",
+      "name": "UEFI installed independent-family configuration and S40 identity across existing disk-only reboot",
+      "status": "PENDING_NEW_IMAGE",
+      "result": "PENDING",
+      "run_with": "installer-uefi",
+      "external_supplement": "installed_family",
+      "scope": "Separate VLAN38 with retained disabled DHCPv4 pool and active DHCPv6/RA; exact API configuration, S40 UID/argv/config/executable/lease-path status and distinct boot UUID.",
+      "limits": "No issued IPv4/IPv6 lease or DHCP/RA packet continuity through reboot is claimed. Original positive topology/routes/DNS checks remain exercised.",
+      "additional_boots": 0,
+      "ignored_case_credit": 0,
+      "ordinary_source_pass_credit": 0,
+      "historical_passes_inherited": false
+    }
+  ],
+  "case_plan": {
+    "path": "docs/validation/m06-native-media-candidate11/run4-planning/CASE-INVENTORY-PLAN.json",
+    "bytes": 67973,
+    "sha256": "d5d8e2b28de2133cb0edb5345abbacca9d471eaad51dc7229c08bdea6c5e1eb9",
+    "mode": 420
+  }
+}

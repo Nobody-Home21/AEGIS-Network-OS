@@ -1,0 +1,957 @@
+[
+  {
+    "path": "etc",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/default",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/default/ssh",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 133,
+    "sha256": "8ec4e7be86cf6d98c8b280ef6d71e6d97a635813bb06bf5ac5cdc756e98ef379"
+  },
+  {
+    "path": "etc/init.d",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/init.d/ssh",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 4060,
+    "sha256": "aa7a68603ff32afc694615fea4fc2781487acd88971dfd750d0f39b8c5cc1295"
+  },
+  {
+    "path": "etc/logrotate.d",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/logrotate.d/wtmpdb",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 85,
+    "sha256": "032c1bdf84cb429f95516428800da76084af717ccb09197ff5e87c149e41f7f4"
+  },
+  {
+    "path": "etc/pam.d",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/pam.d/sshd",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 2118,
+    "sha256": "d72d52e69884891a1ab0a8f377e3d6ee3d74065e08b8537a30235306c0d50e23"
+  },
+  {
+    "path": "etc/runit",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/runit/runsvdir",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/runit/runsvdir/default",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/ssh",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/ssh/moduli",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 592383,
+    "sha256": "8f452be240a123105f3265d10bac8407679aa3c613a2937a1d5a3969f7ec36d8"
+  },
+  {
+    "path": "etc/ssh/ssh_config",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1668,
+    "sha256": "2a6f95f82ff24c74627826953f3414ff856231235ca387c1bf60d08fa81ac77e"
+  },
+  {
+    "path": "etc/ssh/ssh_config.d",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/ssh/sshd_config.d",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/sv",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/sv/ssh",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/sv/ssh/.meta",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/sv/ssh/.meta/installed",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "etc/sv/ssh/finish",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 470,
+    "sha256": "acf3ed5788b88953e2cfe210d4ff0bcd85446048989fc6c3d4b7e3159ade1991"
+  },
+  {
+    "path": "etc/sv/ssh/log",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/sv/ssh/log/run",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 140,
+    "sha256": "d274b428e3a19b18a0c981e4627ad9a6580c6a2fb6de2ce244def0c89c9063f9"
+  },
+  {
+    "path": "etc/sv/ssh/run",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 393,
+    "sha256": "72d6a6d712635d15a5eb42dafbadb738be6122b9f7333beafeabf288c983fbb2"
+  },
+  {
+    "path": "etc/ufw",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/ufw/applications.d",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "etc/ufw/applications.d/openssh-server",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 145,
+    "sha256": "f363c320cecc0474122f81e1563ea28f9e7ebc5913ac049de4d6e01f8e9917d0"
+  },
+  {
+    "path": "lib",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "usr/lib"
+  },
+  {
+    "path": "usr",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/bin",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/bin/scp",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 227968,
+    "sha256": "bde7f8e3badea00a86faa4522efcac312dafe6fae5bf3d9dcd6d5beb4de036e9"
+  },
+  {
+    "path": "usr/bin/sftp",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 240224,
+    "sha256": "82db87c4c00f6c817eb771b8a273bf81d35107f70c2bdb6c6af75a5f85c81e29"
+  },
+  {
+    "path": "usr/bin/ssh",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 1047584,
+    "sha256": "af3b04ec5653755032fc18ad02445e4e51170e75d8bac4265647d423caa9a83e"
+  },
+  {
+    "path": "usr/bin/ssh-add",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 444864,
+    "sha256": "64ae57eb0787b1c39af387edefb42456a8261830f1612fe77549a679067edfa0"
+  },
+  {
+    "path": "usr/bin/ssh-agent",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 420224,
+    "sha256": "2e5cdfc7a49f257608fcca315671f419878e26f719c88b7305710f314bfc8937"
+  },
+  {
+    "path": "usr/bin/ssh-argv0",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 1455,
+    "sha256": "fcf4ffdfab652a0882b7b2417a25265d07a936c4268e2d3f4dec14797a9e5734"
+  },
+  {
+    "path": "usr/bin/ssh-copy-id",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 14170,
+    "sha256": "d6666d3a3e50681936374efa7a3ae1000fffaffc57d597c6dfa7a75378927437"
+  },
+  {
+    "path": "usr/bin/ssh-keygen",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 567744,
+    "sha256": "4a16f170f7c80d6643d3ffada36d396c9d7b1d63238a218628e37af38d6107c0"
+  },
+  {
+    "path": "usr/bin/ssh-keyscan",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 588256,
+    "sha256": "0a17e9f79c816a13c174747c8a7a89bf0f0c04ca9977181be59932762db596dc"
+  },
+  {
+    "path": "usr/lib",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/lib/openssh",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/lib/openssh/sftp-server",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 162000,
+    "sha256": "58ac747f13c7e765066c2a3c1396e5094ab014062d4fc67317ff583d264185df"
+  },
+  {
+    "path": "usr/lib/openssh/ssh-keysign",
+    "mode": "0o4755",
+    "kind": "file",
+    "bytes": 498240,
+    "sha256": "2e17227e65689a3bfade7c7d7e5b80905130815c44b6134eba49bb51b4573186"
+  },
+  {
+    "path": "usr/lib/openssh/ssh-pkcs11-helper",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 395632,
+    "sha256": "a055fb7b3188a14e7bd585ed0a97e74d128a0c9d362bfbbcb0c016292f814c8a"
+  },
+  {
+    "path": "usr/lib/openssh/ssh-session-cleanup",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 239,
+    "sha256": "805e2e75e8c8017838013a1b6f231e04c1d3b0450e862821024fa8a6420dda68"
+  },
+  {
+    "path": "usr/lib/openssh/ssh-sk-helper",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 387440,
+    "sha256": "9655fac146313b8352bf125057085120dd5f9f3e5726381d89e3a19e712ffd67"
+  },
+  {
+    "path": "usr/lib/openssh/sshd-auth",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 1076640,
+    "sha256": "2b1ca22b077b106a6fb02ed229c13b9311f392267bea2e4d42933934e3c06afa"
+  },
+  {
+    "path": "usr/lib/openssh/sshd-session",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 1122368,
+    "sha256": "22644ab3c1a193b15061851eef5475d02d5ccd492351599bccbf526a55e16a9a"
+  },
+  {
+    "path": "usr/lib/sftp-server",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "openssh/sftp-server"
+  },
+  {
+    "path": "usr/lib/systemd",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/lib/systemd/system",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/lib/systemd/system/rescue-ssh.target",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 184,
+    "sha256": "eb6276ede3dfae539f920a2a2e3c1e1fd33367c5d6aa10f995a229438191f070"
+  },
+  {
+    "path": "usr/lib/systemd/system/ssh.service",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 561,
+    "sha256": "1e3c11483cc51a6c7aa3ab92affa43a313cab65e9721a64ce7720404cf6de1c8"
+  },
+  {
+    "path": "usr/lib/systemd/system/ssh.socket",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 196,
+    "sha256": "9c36778605edb201ec5b7d1676887fc00249fa1b2582ec89e158c55b45b4659c"
+  },
+  {
+    "path": "usr/lib/systemd/system/sshd-keygen.service",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 336,
+    "sha256": "229006e93cdb44d2ee4d8f43bcea346e4566b443455f1fa71aa636505d2e17b0"
+  },
+  {
+    "path": "usr/lib/systemd/system/sshd@.service",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 341,
+    "sha256": "0a646f32673fbe3856be65b0bc53fb6bc893588718909363728771e469c7ba30"
+  },
+  {
+    "path": "usr/lib/systemd/user",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/lib/systemd/user/graphical-session-pre.target.wants",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/lib/systemd/user/graphical-session-pre.target.wants/ssh-agent.service",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "../ssh-agent.service"
+  },
+  {
+    "path": "usr/lib/systemd/user/ssh-agent.service",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 409,
+    "sha256": "1a6b0d395a9d8186d3fa02618bd9e5619aeb8d36005d3653e3f26741648526c5"
+  },
+  {
+    "path": "usr/lib/systemd/user/ssh-agent.socket",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 355,
+    "sha256": "d832c5044298c90a3245565708e516fa35e5e5c77cf680ad39829ccbdcf5a94b"
+  },
+  {
+    "path": "usr/lib/sysusers.d",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/lib/sysusers.d/openssh-server.conf",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 39,
+    "sha256": "77135b27f75c41a3904e648b5fe47370d315ff1c257fca211f92c66f33525fe2"
+  },
+  {
+    "path": "usr/lib/tmpfiles.d",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/lib/tmpfiles.d/openssh-client.conf",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 13,
+    "sha256": "b424e86e7fe590f50a5e7c2a83bb760335ee60ebb69beb2834d7cdf6ec36b1ae"
+  },
+  {
+    "path": "usr/lib/tmpfiles.d/openssh-server.conf",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 17,
+    "sha256": "7c3984cb99bc2b6a74508fe3aa8177913865bd3491d0ad4e965b4068eb289a08"
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/libcbor.so.0.10",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "libcbor.so.0.10.2"
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/libcbor.so.0.10.2",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 65088,
+    "sha256": "14dbdc97e0042fa112a4459cf792d17e898e70b355f329d756696a31ff991576"
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/libfido2.so.1",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "libfido2.so.1.15.0"
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/libfido2.so.1.15.0",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 227232,
+    "sha256": "b4f139c99cc99cf285591d534aaa39dc484082207d1a535440bf58d50b70c6e7"
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/libsqlite3.so.0",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "libsqlite3.so.0.8.6"
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1571096,
+    "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/libwtmpdb.so.0",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "libwtmpdb.so.0.73.0"
+  },
+  {
+    "path": "usr/lib/x86_64-linux-gnu/libwtmpdb.so.0.73.0",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 26616,
+    "sha256": "280d7196730c9ea8fcb98ccf90785b55cfdbb0448aede6bc5922ab15a504f0b2"
+  },
+  {
+    "path": "usr/sbin",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/sbin/sshd",
+    "mode": "0o755",
+    "kind": "file",
+    "bytes": 568224,
+    "sha256": "379c5c895b2728e249acd62417cc1388245af3da2ed1cba2e407deae40c32f9d"
+  },
+  {
+    "path": "usr/share",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/apport",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/apport/package-hooks",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/apport/package-hooks/openssh-client.py",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1213,
+    "sha256": "a468f4fdaf805098fce63451bc771c8f9a0c8545e7bad40bb715b27f6b39523f"
+  },
+  {
+    "path": "usr/share/apport/package-hooks/openssh-server.py",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1004,
+    "sha256": "44959e71eecdfce9e057921a322c67b38dc6c81a9d728f875d8872b3e73d5d30"
+  },
+  {
+    "path": "usr/share/doc",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/doc/libcbor0.10",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/doc/libcbor0.10/README.md.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 2009,
+    "sha256": "bdf96d5c20af40f198ffe3f69169e11a668a205b434251869857737d7f29d088"
+  },
+  {
+    "path": "usr/share/doc/libcbor0.10/changelog.Debian.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1244,
+    "sha256": "b876b716a420e318959dfd53135138f610427175241da06279e986399d2351f0"
+  },
+  {
+    "path": "usr/share/doc/libcbor0.10/changelog.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 4057,
+    "sha256": "cfcdcaa1af70df505ff8c0f0446b7933ea2e34ca0fe9e8bce354da333623e35a"
+  },
+  {
+    "path": "usr/share/doc/libcbor0.10/copyright",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1526,
+    "sha256": "1745c3131e3594b3dab29db61e65b9efa0d654cbf2e4bad9f6b446caeb454b8f"
+  },
+  {
+    "path": "usr/share/doc/libfido2-1",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/doc/libfido2-1/changelog.Debian.amd64.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 235,
+    "sha256": "3e7c1b36e686a5481f6d2b5c28624e2a55d74e741579519008ed227d94da37ac"
+  },
+  {
+    "path": "usr/share/doc/libfido2-1/changelog.Debian.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1374,
+    "sha256": "ff031754a168fdddf27f5fd5aa59670bc8d314b64c61cee9cc64ec9c5da4a78d"
+  },
+  {
+    "path": "usr/share/doc/libfido2-1/copyright",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 3626,
+    "sha256": "c05201a77c4ac0cab4b8abd8daded4dbaeb460b393d44fed45da7fd4e5ad8652"
+  },
+  {
+    "path": "usr/share/doc/libsqlite3-0",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/doc/libsqlite3-0/README.Debian",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 721,
+    "sha256": "a10c47c2bc0b93bd7a58bf3823f99b8fd658065024a0fc412dc423d05f1fa242"
+  },
+  {
+    "path": "usr/share/doc/libsqlite3-0/changelog.Debian.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 4570,
+    "sha256": "adf0751e693b3c42ccbdf7de2e8520a67f5fadcbcde41cec6e2a7715c2fb30f6"
+  },
+  {
+    "path": "usr/share/doc/libsqlite3-0/changelog.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 109555,
+    "sha256": "1a98cb4e685efbadc210127a218a3d686ff49b09f11c13670cffae89cddfdd23"
+  },
+  {
+    "path": "usr/share/doc/libsqlite3-0/changelog.html.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 126237,
+    "sha256": "c661a58b5fc196e5bc27901edb2aaf5659556f096d18cca6e45644839a2dd303"
+  },
+  {
+    "path": "usr/share/doc/libsqlite3-0/copyright",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1770,
+    "sha256": "7b1679aaa97e6e49ec12460eefa85a82b432053bc468dd89dbdb50f2326589f3"
+  },
+  {
+    "path": "usr/share/doc/libwtmpdb0",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/doc/libwtmpdb0/changelog.Debian.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 2607,
+    "sha256": "9c489e76ac1692af4409e011935c654cf9108790e81a375fa83c578de85d4610"
+  },
+  {
+    "path": "usr/share/doc/libwtmpdb0/copyright",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 2966,
+    "sha256": "fbf1341834c9aedf2c25445b012d4038cfd74dc53ee5d7dda92112b8063a48a1"
+  },
+  {
+    "path": "usr/share/doc/openssh-client",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/NEWS.Debian.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 7255,
+    "sha256": "10d81b14b0f5f8525d45062e93f626b8be53a4e3e7478b369de0de67239e1235"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/OVERVIEW.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 2564,
+    "sha256": "b8d143d9361c1327159a0c75678919fe6c0af2434e510473f29e154f3464bd11"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/README",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 2014,
+    "sha256": "e958b8e442cda0f01f3c79a296a7390b83b7e2470ca1597cd2a4806a18b728e4"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/README.Debian.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 4781,
+    "sha256": "010c4f07d63b795d12d0ce3f91e2350e33c7683b79ca71083b03b469d0199f0a"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/README.dns",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1615,
+    "sha256": "e1aed1364b3c5fee3d204acd43cdc0a0bbd0a015d01843645ede1fb0ea76bc7c"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/README.tun.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1854,
+    "sha256": "16cbd1334e2e0db83f5c6ec0442c2b9d06368f1a1a6d069b317b5fad83bc2f53"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/changelog.Debian.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 40504,
+    "sha256": "9e19087c9f6ba57e0de8a3ec0a1ff673f5a9cc2b3c4d37feb2dc5ce52560aaad"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/changelog.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 90964,
+    "sha256": "4fb15d7fc7e5e60fc0a45dade1e7d14500d188ba50d681e11d4d3dda2f703abe"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/copyright",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 10973,
+    "sha256": "af946edbe423f2af7cb2297e68ed177748461b3c8ecee9884ea087bea7b06f92"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/examples",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/doc/openssh-client/examples/ssh-session-cleanup.service",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 246,
+    "sha256": "e5e97b3f36b26b197c29fe064b946459e08e5d4e92ebabf7e8f030e32a4371f5"
+  },
+  {
+    "path": "usr/share/doc/openssh-server",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "openssh-client"
+  },
+  {
+    "path": "usr/share/doc/openssh-sftp-server",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "openssh-client"
+  },
+  {
+    "path": "usr/share/lintian",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/lintian/overrides",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/lintian/overrides/openssh-client",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 81,
+    "sha256": "0e56ca3436ee6f195b8fc745e100ee8af5a5a2d125dc827d629d99d5dda6a981"
+  },
+  {
+    "path": "usr/share/lintian/overrides/openssh-server",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 823,
+    "sha256": "1644ea7f9d2685349b3d12eaa043b7d45e6d28d432233da9c60f406ed6d0c592"
+  },
+  {
+    "path": "usr/share/man",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/man/man1",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/man/man1/scp.1.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 3646,
+    "sha256": "f990168e35166dc0fa0fd1f959c194ed4349b41e1db56424ff36a9633184f54f"
+  },
+  {
+    "path": "usr/share/man/man1/sftp.1.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 6331,
+    "sha256": "14866f5f918982483f7bfa5d4c53fcc2662ab0d86db6d7113309fbc5a5dc53e0"
+  },
+  {
+    "path": "usr/share/man/man1/ssh-add.1.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 4258,
+    "sha256": "2500fef18bcf6ceeca2ab7e083fd339b7cf4b947e3cf535acd30de4addf2ddf0"
+  },
+  {
+    "path": "usr/share/man/man1/ssh-agent.1.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 4056,
+    "sha256": "4b68ac7b8dd8219979da78d31e74da82a297253460ab196f3502712613d445dc"
+  },
+  {
+    "path": "usr/share/man/man1/ssh-argv0.1.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 720,
+    "sha256": "d2863449b093ce069436b0f5c005c657f8313a7afe8f1a9347879fb731f3baaf"
+  },
+  {
+    "path": "usr/share/man/man1/ssh-copy-id.1.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 3240,
+    "sha256": "621a8c7fa884fcaf78d01f2ccf11946d38192c08ac3a95469087f7898eb87986"
+  },
+  {
+    "path": "usr/share/man/man1/ssh-keygen.1.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 13125,
+    "sha256": "4187847363a21c971eb05638d12db87f09ed94cea857e4a7c5c874b09cd598e4"
+  },
+  {
+    "path": "usr/share/man/man1/ssh-keyscan.1.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 2296,
+    "sha256": "9853bddce174b54203038fc07a8efe432cb52891e456d31eab6ff58984f3dadc"
+  },
+  {
+    "path": "usr/share/man/man1/ssh.1.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 15310,
+    "sha256": "78a8c50b4eecf26228707878018ca314aea3008c87caef6724030fc856e50481"
+  },
+  {
+    "path": "usr/share/man/man5",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/man/man5/authorized_keys.5.gz",
+    "mode": "0o777",
+    "kind": "symlink",
+    "target": "../man8/sshd.8.gz"
+  },
+  {
+    "path": "usr/share/man/man5/moduli.5.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1803,
+    "sha256": "39aaa307af099ddeeaeeefc0cf200e675489ffe74ef7cf5106df93801b73bd44"
+  },
+  {
+    "path": "usr/share/man/man5/ssh_config.5.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 20952,
+    "sha256": "7860149efded4d0d863e3227c78780137ee78ce437cca61aad74bdd425498b37"
+  },
+  {
+    "path": "usr/share/man/man5/sshd_config.5.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 18733,
+    "sha256": "9632faa6c275de43155fedaae82e1b4dd738fe50e2e0a695c08c101473637647"
+  },
+  {
+    "path": "usr/share/man/man8",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/man/man8/sftp-server.8.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 2402,
+    "sha256": "05912669cb5eeca1c053daeee8044d724bc36b35f6441b57188c11b17e24ba48"
+  },
+  {
+    "path": "usr/share/man/man8/ssh-keysign.8.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1429,
+    "sha256": "8983fe7c1b2927b57f4fa2e4a9fdf7a1cf528b6501e9ac21e3bac9e5bf7170cd"
+  },
+  {
+    "path": "usr/share/man/man8/ssh-pkcs11-helper.8.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1024,
+    "sha256": "04ce20dfe9f3aa890f6ecd48f65049748db89604ce7e2446f6ad370fb1327640"
+  },
+  {
+    "path": "usr/share/man/man8/ssh-sk-helper.8.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 1025,
+    "sha256": "22b69f69f49d2a7a3edf451fcb37f4c1dbff092b37800f1b724a0c163ab05e30"
+  },
+  {
+    "path": "usr/share/man/man8/sshd.8.gz",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 11440,
+    "sha256": "c5f01690d8170f2a64811600d972161455fd2d4c1e71116422ff055d98520591"
+  },
+  {
+    "path": "usr/share/openssh",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/openssh/sshd_config",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 3424,
+    "sha256": "f1805313ad346bdb80dff4a560a080edfca9a998f620b64da2a1aba6bcf6782e"
+  },
+  {
+    "path": "usr/share/openssh/sshd_config.md5sum",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 3913,
+    "sha256": "29ccda681fbd736da5656fb3aa24b16eca8befcba5d4fba083e1084929904b55"
+  },
+  {
+    "path": "usr/share/runit",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/runit/meta",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/runit/meta/ssh",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "usr/share/runit/meta/ssh/installed",
+    "mode": "0o644",
+    "kind": "file",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "var",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "var/log",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "var/log/runit",
+    "mode": "0o755",
+    "kind": "directory"
+  },
+  {
+    "path": "var/log/runit/ssh",
+    "mode": "0o755",
+    "kind": "directory"
+  }
+]

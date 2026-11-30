@@ -1,0 +1,672 @@
+{
+  "schema": 1,
+  "assessment": "CURRENT_WORKSPACE_NOT_READY_FOR_FULL_EXPANDED_BUILD",
+  "read_only_scope": "file/hash/catalog/config/cache/prerequisite inspection only; no fetch, network probe, configure, compilation or guest launch",
+  "pinned_buildroot": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2.tar.xz",
+    "bytes": 6149976,
+    "sha256": "bc9497c8e3a734c277e541e2f7fcf9a6275dc92f75bd2f753b05981c54be8705"
+  },
+  "authenticated_recipe_files_read_back": 41,
+  "resolved_config": {
+    "path": "/tmp/aegis-buildroot06-ssh-config-audit/.config",
+    "bytes": 142363,
+    "sha256": "67d75db404fbeecd11434d031e6c3f2321914c6bd8f97a0485062946bade2133"
+  },
+  "configuration_receipt": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-buildroot-ssh-configuration/RESULTS.json",
+    "bytes": 2427,
+    "sha256": "08b76133b578589c8807d1330f06bebdd3b8a78dc278116330b3db94eb2027db"
+  },
+  "current_recipe": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/scripts/build-appliance.sh",
+      "bytes": 2490,
+      "sha256": "539b46a8713b516d663239d2f552e938dadf76f10384a9526aedc5cb53226897"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/scripts/build-iso.sh",
+      "bytes": 2598,
+      "sha256": "414e5048f9655cb869a6a92c746f872106101d73a228da7ba9deafb6d665e932"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/configs/aegis_x86_64_defconfig",
+      "bytes": 3482,
+      "sha256": "96b0eabb48bec2ba48798c76c8edd12f01a03e0193cca30dce522cb4da4796b4"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/configs/aegis_defense.fragment",
+      "bytes": 255,
+      "sha256": "87c3f43b09d73c754e4200cc9a78b893d99dfe7e4ab9ad7e1167e36dc2693ea2"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/external.mk",
+      "bytes": 2147,
+      "sha256": "d5c1e52981b8f32a93d5980195f47453e9935558681529396b69e69b3226f417"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/package/aegis/aegis.mk",
+      "bytes": 1580,
+      "sha256": "4f8764da989cad09b4c60c70f50f6f2c0ed82adbd9aa328d3a5ea96bd6565644"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/board/x86_64/linux.fragment",
+      "bytes": 3347,
+      "sha256": "fb49efd305d5f99961eb79f854b1ac73233bb725a8edb4d23edc08b63ffb4d97"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/board/x86_64/post-build.sh",
+      "bytes": 8285,
+      "sha256": "b0018ad8961f8ef947d28f4c8c0e48e348a1f7a8b04f6e370fdc07ab81ebb73d"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/buildroot/board/x86_64/post-image.sh",
+      "bytes": 3728,
+      "sha256": "93e1f5b097698cbd44a5f2373e29936a56c9b72e2784823ef15f0a2c5cb95c67"
+    }
+  ],
+  "selected_major_packages": [
+    {
+      "package": "squid",
+      "selected_version": "7.6",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/squid/squid.mk",
+          "bytes": 2786,
+          "sha256": "a2fa69ecf72ab903f26999ce21e6c45d788dcd29f24135c314d71850f57a9a3e"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/squid/squid.hash",
+          "bytes": 261,
+          "sha256": "1fbe4c25a809114ca93cb2cbd22d2c2a92f8213047124d44df335619500c3f29"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "squid-7.6.tar.xz",
+          "sha256": "852178fdc37c5b0786a934fc990c7d2fffc82acf19b2284be209b96431d25992",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "clamav",
+      "selected_version": "1.5.4",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/clamav/clamav.mk",
+          "bytes": 1797,
+          "sha256": "cdd8d13bb44b22639389aa989981243c4e9bc86d144abf325b31443c724fa37e"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/clamav/clamav.hash",
+          "bytes": 1251,
+          "sha256": "0d780b634449c27f38fd776f849b0df7a6e141602199e6ae27ffde9eb6449085"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "clamav-1.5.4.tar.gz",
+          "sha256": "1af1117a228f1b5bc7fa91a0dabc37848a99e7d25188e9be8043332ce721dfd3",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "redis",
+      "selected_version": "8.10.2",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/redis/redis.mk",
+          "bytes": 2137,
+          "sha256": "bf728c0d000e7464498ee5ccf8888898b932a1acb0877c5e0029d0291115f5a1"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/redis/redis.hash",
+          "bytes": 266,
+          "sha256": "1f51b501c2c394415694c79ec128c1cd65f70f3169be0a4724d82d13b2880702"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "redis-8.10.2.tar.gz",
+          "sha256": "b9ffee226b5eecdba98a679260dad764b2a4ebd90dce4ad5ac9e9f3eef9c02b3",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "frr",
+      "selected_version": "10.7.0",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/frr/frr.mk",
+          "bytes": 3770,
+          "sha256": "29e242c9f5ef3f427881f1029ca0052b794eb0404a716132b085a261b48507a7"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/frr/frr.hash",
+          "bytes": 985,
+          "sha256": "864f9d3d34f00bac536ac020037c3341ef2ed391eb5540354f3777763c8ef2cb"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "frr-10.7.0.tar.gz",
+          "sha256": "5c56b27756854b8d0a62b3e152d3f9ea08091851b2d686e140fdfb95cd88f612",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "chrony",
+      "selected_version": "4.8",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/chrony/chrony.mk",
+          "bytes": 2403,
+          "sha256": "0a012b0c31a8302c889845a5d667935b0dd037a5a022a2b1acbc81eb8f907fb1"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/chrony/chrony.hash",
+          "bytes": 309,
+          "sha256": "b630fa206cda499bc1a19e74cef53f26c8ad6cc573e4ce5bf9d584d80dcd4560"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "chrony-4.8.tar.gz",
+          "sha256": "33ea8eb2a4daeaa506e8fcafd5d6d89027ed6f2f0609645c6f149b560d301706",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "dhcpcd",
+      "selected_version": "10.2.4",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/dhcpcd/dhcpcd.mk",
+          "bytes": 2110,
+          "sha256": "c34492066e60e32bc8909b4277b9d06ec5d01f1d7156ef6db6fca02e58892728"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/dhcpcd/dhcpcd.hash",
+          "bytes": 280,
+          "sha256": "6e01dff293621ed5d5a2e8a15e69b5ad09036e782c58d90bc2669361f92e257a"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "dhcpcd-10.2.4.tar.xz",
+          "sha256": "6721e606609226dbf4d864a78802a9e96beec0ee034a1bd84138b3e037bba7d9",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "keepalived",
+      "selected_version": "2.2.8",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/keepalived/keepalived.mk",
+          "bytes": 1645,
+          "sha256": "f61491e96022bb0df5a313cafe47d9dcfd2d291960b45b0196a71b091d41cf39"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/keepalived/keepalived.hash",
+          "bytes": 201,
+          "sha256": "68cd8049f9a06c7acfee52971edb28c555d00a521bec1308ba9d4937e7cb49cc"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "keepalived-2.2.8.tar.gz",
+          "sha256": "85882eb62974f395d4c631be990a41a839594a7e62fbfebcb5649a937a7a1bb6",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "conntrack-tools",
+      "selected_version": "1.4.8",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/conntrack-tools/conntrack-tools.mk",
+          "bytes": 948,
+          "sha256": "591e8f91591070a6264e509645af81289202ea1e9b10455cf5f509e1e2d2fdf5"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/conntrack-tools/conntrack-tools.hash",
+          "bytes": 275,
+          "sha256": "16918df81d73d335357ecee39a16490b203c2e648b03c35785a45cde367a84de"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "conntrack-tools-1.4.8.tar.xz",
+          "sha256": "067677f4c5f6564819e78ed3a9d4a8980935ea9273f3abb22a420ea30ab5ded6",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "syslog-ng",
+      "selected_version": "4.12.0",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/syslog-ng/syslog-ng.mk",
+          "bytes": 3908,
+          "sha256": "26ceb06b654eb9e9c381e54b74128e12b3c17b51f520ceab74aea47fe685c93b"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/syslog-ng/syslog-ng.hash",
+          "bytes": 440,
+          "sha256": "e4d4a78d51803fa9b0782c5f870d894152b89851d7af4868a18109f7df2ffc8b"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "syslog-ng-4.12.0.tar.gz",
+          "sha256": "03a03d19ac203dca53c7ec79a7005c8a850665a95ff4cd0f1e7bb4c497c64d46",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "openssh",
+      "selected_version": "10.6p2",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/openssh/openssh.mk",
+          "bytes": 5040,
+          "sha256": "5b9d690d1c62e63f0fb542e8cf3a172b60328aaae841b7aa8c8c5b1a7d529fac"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/openssh/openssh.hash",
+          "bytes": 266,
+          "sha256": "c32f6669a6ddce0d914bbf90bdf7ac14570c4a72dea7763f5c19218a5d8121ea"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "openssh-10.6p2.tar.gz",
+          "sha256": "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "suricata",
+      "selected_version": "8.0.7",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/suricata/suricata.mk",
+          "bytes": 3541,
+          "sha256": "8559c96b7b7a879548710663a47ea24d166263fc712de3c621e0fec84ed7da6c"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/suricata/suricata.hash",
+          "bytes": 307,
+          "sha256": "aeb03b589f1d139c260871222d877929b0ed24bc15c6314b1cf29c579a078b5c"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "suricata-8.0.7.tar.gz",
+          "sha256": "a9d46a9c8f40e81f8a6df3ecc2c5a9a8e8da985876299108d92da547c013ba8c",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "iproute2",
+      "selected_version": "7.1.0",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/iproute2/iproute2.mk",
+          "bytes": 2000,
+          "sha256": "d33c87c52dd0fb705a8b7f9241eb7878f21b3368544f4b06a517ab20a8215879"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/iproute2/iproute2.hash",
+          "bytes": 248,
+          "sha256": "09e60832709ed6837ca467364d0cc779579e500a4f76afe8d92eeb4e9b9e93a5"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "iproute2-7.1.0.tar.xz",
+          "sha256": "fd9fa1b95809417157ca83dd72957e3261bdbce896353cb936f80af0b33a4b5c",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "nftables",
+      "selected_version": "1.1.4",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/nftables/nftables.mk",
+          "bytes": 1928,
+          "sha256": "009ac1476de1ac9c3f23c46ce571270b8191a59489872eab2d4b61200aff4073"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/nftables/nftables.hash",
+          "bytes": 525,
+          "sha256": "7441c1ac7a283128953f67e35c57f583d0099f3b7edcc16eb95b0572479626b7"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "nftables-1.1.4.tar.xz",
+          "sha256": "3444f0012af0472399eeae89a758b9c6dc5f311f6c67a48988fa1600fc4bac86",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "dnsmasq",
+      "selected_version": "2.93",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/dnsmasq/dnsmasq.mk",
+          "bytes": 2509,
+          "sha256": "a0900b5ac58edc141f21c77c687aac33f177e5d7f5f4dc8eb842a9a5c6729622"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/dnsmasq/dnsmasq.hash",
+          "bytes": 392,
+          "sha256": "f8497441ea80d32ab8f5c4043a5cf76c4145f4f789561e0ad1e75747b0e76f53"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "dnsmasq-2.93.tar.xz",
+          "sha256": "0c00d4e5c97c8306e5fb932b348b34269c9c29a0e7df0e8e82958b407092bc19",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "libopenssl",
+      "selected_version": "3.6.5",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/libopenssl/libopenssl.mk",
+          "bytes": 6596,
+          "sha256": "782adef35e93f728972feeec416dac408bd2de9a52389e08cba93bec22cc7580"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/libopenssl/libopenssl.hash",
+          "bytes": 300,
+          "sha256": "349154cd2a9efdacdd899bea5ed2a4870d13e44d046c9c40b22b1246fbc04ca0"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "openssl-3.6.5.tar.gz",
+          "sha256": "a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "gcc",
+      "selected_version": "15.3.0",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/gcc/gcc.mk",
+          "bytes": 13022,
+          "sha256": "5e16ccdb7926ca44d9a1b53fb595c4b218ee79102e60a2bfdae6cec2d04e3a4c"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/gcc/gcc.hash",
+          "bytes": 1554,
+          "sha256": "541b66e9e32fcfa894d29c9345212186a5c5768f11f1fa910ecfcc83d02c986a"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "gcc-15.3.0.tar.xz",
+          "sha512": "0de9e296153b52c021b1c7e63c9c62151d7a0ac03f23ce6e9f772c1b0eb783f6acdd81cc4567bfe4128a6f64968c2cfc8eff40b36229cba7425349f7d637c654",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "binutils",
+      "selected_version": "2.45.1",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/binutils/binutils.mk",
+          "bytes": 5745,
+          "sha256": "3ba4b380835fb08d012f40250eb8cf28d16f21bd842a3703d0e77e7bc255abd2"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/binutils/binutils.hash",
+          "bytes": 812,
+          "sha256": "18e954bb7b07efe00972b4baf6c8cedc3e89c646744812d7e971bc94f0542e07"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "binutils-2.45.1.tar.xz",
+          "sha512": "ea030419eba387579ab717be7e3223fc99e93b586860b06003c12489f93441640d4082736f76aa5e98233db4f46e232f536a45e471486de1f5b64e1b827c167e",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "glibc",
+      "selected_version": "2.44-57-g34106fee698c83eb0af71d4d0381e66b399be746",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/glibc/glibc.mk",
+          "bytes": 6939,
+          "sha256": "dffd91f4f63afbd65be6c95d1d8e9c1e9f8e235604cf956bf0385e714ef5222a"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/glibc/glibc.hash",
+          "bytes": 646,
+          "sha256": "8252e70ef0713f1ceda0bcf1450973da209c6daaa584d9e13b6e9de5810b2bc6"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "glibc-2.44-57-g34106fee698c83eb0af71d4d0381e66b399be746-git4.tar.gz",
+          "sha256": "902d628994c2f3b30af4a7f507835079852cc8ed21d8a7f340e45dc5dae148bf",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    },
+    {
+      "package": "rust-bin",
+      "selected_version": "1.97.1",
+      "recipes": [
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/rust-bin/rust-bin.mk",
+          "bytes": 2031,
+          "sha256": "1833b453c31fb3631341499acb02694f6a248a8d9294d171a214fa6aa77d209a"
+        },
+        {
+          "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/package/rust-bin/rust-bin.hash",
+          "bytes": 7510,
+          "sha256": "7ac430b84efec0e80d12b587203ed57541d043ab2ad5fa6ab8b0a3c11468d4b3"
+        }
+      ],
+      "pinned_source_files": [
+        {
+          "name": "rust-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "88f28fa9af20594179f85d6df67078dfd6fa93e2f6da5e1e9b0ac4997988ca4f",
+          "present_in_configured_download_cache": false
+        },
+        {
+          "name": "rust-std-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
+          "sha256": "1c1e704ae80126b7de34f72ea2825f7fd01736dec20732faed47374b95282fba",
+          "present_in_configured_download_cache": false
+        }
+      ]
+    }
+  ],
+  "major_package_list_is_exhaustive_dependency_closure": false,
+  "configured_download_cache": {
+    "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-buildroot06/buildroot-2026.08.2/dl",
+    "entries": 0,
+    "downloaded_package_archives": 0
+  },
+  "exact_upstream_sources_present_elsewhere": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-kernel06/linux-6.12.117.tar.xz",
+      "bytes": 148959092,
+      "sha256": "74e99aa5e60e242e0a165fed8cb2ea0d054bf7a401f01861d403d75733456613"
+    },
+    {
+      "path": "/tmp/aegis-squid76-source-review/squid-7.6.tar.xz",
+      "bytes": 2436896,
+      "sha256": "852178fdc37c5b0786a934fc990c7d2fffc82acf19b2284be209b96431d25992"
+    }
+  ],
+  "engineering_debs_are_not_Buildroot_source_inputs": true,
+  "Debian_Squid_6_13_does_not_replace_Buildroot_7_6_source": true,
+  "controller_locked_crates": {
+    "cargo_home": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/cargo-home",
+    "matching_registry_archives": 207,
+    "missing_archives": [],
+    "scope": "controller Cargo.lock only, excluding ClamAV/Suricata crates",
+    "Buildroot_vendor_requires_seeded_BR_CARGO_HOME_or_source_access": true
+  },
+  "host_prerequisites": {
+    "make": {
+      "in_current_path": "/usr/bin/make",
+      "staged_native_copy": null
+    },
+    "gcc": {
+      "in_current_path": "/usr/bin/gcc",
+      "staged_native_copy": null
+    },
+    "g++": {
+      "in_current_path": "/usr/bin/g++",
+      "staged_native_copy": null
+    },
+    "rsync": {
+      "in_current_path": null,
+      "staged_native_copy": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/rsync"
+    },
+    "cpio": {
+      "in_current_path": null,
+      "staged_native_copy": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/cpio"
+    },
+    "bc": {
+      "in_current_path": null,
+      "staged_native_copy": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/bc"
+    },
+    "perl": {
+      "in_current_path": "/usr/bin/perl",
+      "staged_native_copy": null
+    },
+    "python3": {
+      "in_current_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "staged_native_copy": null
+    },
+    "tar": {
+      "in_current_path": "/usr/bin/tar",
+      "staged_native_copy": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/tar"
+    },
+    "gzip": {
+      "in_current_path": "/usr/bin/gzip",
+      "staged_native_copy": null
+    },
+    "xz": {
+      "in_current_path": "/usr/bin/xz",
+      "staged_native_copy": null
+    },
+    "curl": {
+      "in_current_path": "/usr/bin/curl",
+      "staged_native_copy": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/curl"
+    },
+    "sha256sum": {
+      "in_current_path": "/usr/bin/sha256sum",
+      "staged_native_copy": null
+    },
+    "flock": {
+      "in_current_path": "/usr/bin/flock",
+      "staged_native_copy": "/workspace/scratch/3f2eeb6a9ba3/aegis-tools/debian-root/usr/bin/flock"
+    },
+    "readelf": {
+      "in_current_path": "/usr/bin/readelf",
+      "staged_native_copy": null
+    }
+  },
+  "build_output": {
+    "default_output_exists": false,
+    "configuration_only_output": "/tmp/aegis-buildroot06-ssh-config-audit",
+    "host_exists": false,
+    "target_exists": false,
+    "images_exists": false,
+    "expanded_06_full_build_completed": false
+  },
+  "resources": {
+    "observed_at_utc": "2026-11-25T12:32:22Z",
+    "workspace": {
+      "total": 20957446144,
+      "used": 19666006016,
+      "free": 200921088
+    },
+    "tmp_ram_backed": {
+      "total": 5225713664,
+      "used": 2624978944,
+      "free": 2600734720
+    },
+    "memory": {
+      "MemTotal": 10451427328,
+      "MemAvailable": 6675623936,
+      "SwapTotal": 0
+    }
+  },
+  "observed_kernel_only_footprint": {
+    "source_regular_bytes": 1488937377,
+    "source_allocated_bytes": 1695154176,
+    "object_cache_bytes": 587916764,
+    "scope": "Measured engineering kernel cache, not complete Buildroot peak; excludes toolchain, Rust, userland, staging and images."
+  },
+  "build_resource_plan_not_measured_minimum": {
+    "free_disk_bytes": 34359738368,
+    "exclusive_memory_bytes": 8589934592,
+    "jobs": 1,
+    "simultaneous_guests": 0,
+    "basis": "Conservative dedicated-build budget. Full expanded Buildroot peak and time are unmeasured. Current workspace cannot hold even the previously measured kernel extraction."
+  },
+  "source_access": {
+    "network_probe_performed": false,
+    "recipe_hosts_include": [
+      "buildroot.org",
+      "sources.buildroot.net",
+      "cdn.kernel.org",
+      "ftpmirror.gnu.org",
+      "github.com",
+      "gitlab.com",
+      "ftp.openbsd.org",
+      "static.rust-lang.org",
+      "crates.io"
+    ],
+    "these_hosts_outside_stated_shell_network_allowlist": true,
+    "next_step": "Use an authorized source-access environment or complete hash-verified prefetched mirror; keep force-check-hashes. No access-control bypass attempted."
+  },
+  "legacy_source_evidence": {
+    "scope": "Prior source-derived images and0.5 runtime qualifications remain historical; they do not qualify the new0.6 package/config composition.",
+    "source_materials_manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/source-materials-manifest.json",
+      "bytes": 2053,
+      "sha256": "9feea98e980ea87539961cd341b0da96736531f2f0fb207914cecf860c1d65c2"
+    },
+    "old_source_parts_restored_or_scanned_now": false
+  },
+  "concrete_blockers": [
+    "Current writable workspace is about0.2GB; measured kernel extraction alone used1.7GB before toolchain/userland. /tmp is RAM-backed and shared with qualification.",
+    "Configured download cache is empty. Linux/Squid7.6 archives and controller crates exist elsewhere, but the complete expanded toolchain/package/transitive source closure is not assembled.",
+    "build-appliance.sh cannot currently find rsync,cpio,bc in PATH. Signed staged copies exist, but the explicit native build environment has not been prepared.",
+    "Required source hosts are outside the stated shell allowlist; no reachability test/fetch was performed."
+  ],
+  "qualification_boundary": "97-symbol Kconfig resolution and local patch source checks passed. Full expanded0.6 Buildroot userland/image build and corresponding native/BIOS/UEFI gates are not performed."
+}

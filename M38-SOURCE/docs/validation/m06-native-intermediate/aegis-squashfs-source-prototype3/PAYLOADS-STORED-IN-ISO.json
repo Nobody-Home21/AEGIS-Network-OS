@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scope": "Every historical ISO and evidence receipt retained; only byte-verified external payload duplicates removed",
+  "iso_filename": "aegis-squashfs-fixture.iso",
+  "iso_sha256": "7eb99060d32f4689fe351972abef61c4d15525ceec99ee0d7e3b0735aad4456c",
+  "reference_receipt": "boot-uefi-run6.json",
+  "reference_receipt_sha256": "d7f8e87b77b1c342064b1c71e1fd7e10decd5694fd791b5d7db2a30d23dec355",
+  "payloads": [
+    {
+      "path": "initramfs.gz",
+      "iso_path": "/boot/initramfs.gz",
+      "sha256": "c7ed0c4a48c12b66cc6d5caf3f248a8c32b59468cbf0e477c76f79c8be7b833b",
+      "bytes": 1823468,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "extraction_log_sha256": "23d919c45d5f647da57a43d3dc784ea55a5d11459a1f930f8f395c65a58e63d4"
+    },
+    {
+      "path": "rootfs.squashfs",
+      "iso_path": "/boot/rootfs.squashfs",
+      "sha256": "e7b352357a8c9ca32fc611288d66b28b4b18627e60d62172ff564f8b7d457545",
+      "bytes": 48353280,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 1000,
+      "extraction_log_sha256": "8e92adf76e502b42cfbcc6a62aef05f83cce1e478749bc3f97667c9dbda2b250"
+    }
+  ],
+  "duplicate_unique_inode_bytes": 50176748,
+  "restoration_command_template": "xorriso -osirrox on -indev <ISO> -extract <iso_path> <new_destination>",
+  "restoration_checks": "Require the recorded size and SHA-256; restore recorded mode when needed",
+  "xorriso_sha256": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544",
+  "compactor_sha256": "044884c395b54ef3987adcfccf8561f3fda2abc94751dbcc05eeb98f91d1ab06",
+  "shared_helper_sha256": "295686d7281ea46be66b8f0e427c1224da8a22a014fd77743796c02c8dcf78ef",
+  "all_original_native_evidence_retained": true,
+  "removal_completed": true
+}

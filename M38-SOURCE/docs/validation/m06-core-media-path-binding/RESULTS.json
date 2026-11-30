@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-25T10:33:40.185362+00:00",
+  "scope": "Independent read-only dependency review and explicit diagnostic-delta binding; no Cargo build, guest execution, or source edit performed by this review",
+  "result": "PASS_DEPENDENCY_BINDING",
+  "base_manifest_sha256": "3cb14d8d160584ac94774605cd3ed6ffffc58374fc4ce8e7fb91c25692d54a7c",
+  "input_comparison": {
+    "path": "INPUT-COMPARISON.json",
+    "sha256": "29a02187b0d4a0b65a50d3e1056af387bf0d3cd08e824a71a451e2d17370ff7f",
+    "old_count": 326,
+    "current_count": 326,
+    "unchanged": 324,
+    "changed": 2,
+    "added": 0,
+    "removed": 0
+  },
+  "changes": [
+    {
+      "path": "appliance/validation/product-dns-peer.sh",
+      "old_sha256": "c408448679c832931b98098b4f71347ad28a96e7859855db93030ccaa2770d0b",
+      "new_sha256": "bf6f082e9917f6dcc40126fc46f6492c236712ae65ca9af9f1e864d5ac470d27",
+      "old_bytes": 4239,
+      "new_bytes": 4245,
+      "literal_replacements": 1,
+      "exact_literal_only": true,
+      "old_mode": 493,
+      "new_mode": 493
+    },
+    {
+      "path": "appliance/validation/services-topology-check.py",
+      "old_sha256": "d1990b7cc566f86ea5accd7c264c4bab237782b9630b8ffacd5ceec41c9ffe64",
+      "new_sha256": "b30ee59a2835b4ef6d5f39ff516a994e935d45a992092049f871e7ca7e502de4",
+      "old_bytes": 66333,
+      "new_bytes": 66495,
+      "literal_replacements": 27,
+      "exact_literal_only": true,
+      "old_mode": 493,
+      "new_mode": 493
+    }
+  ],
+  "release_dep_info": {
+    "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/target/release/aegis.d",
+    "copy": "release-aegis.d",
+    "bytes": 3181,
+    "sha256": "ff2da1b47599515bd6f3efce617c2d3d481be10459dba5bb9111e3fb81ae9a86"
+  },
+  "project_build_script_present": false,
+  "compiled_or_ui_dependency_found": false,
+  "production_runtime_dependency_found": false,
+  "dependency_findings": [
+    {
+      "boundary": "Rust controller and host tests",
+      "finding": "Neither changed filename nor path is referenced by Rust sources or Rust tests; no project build.rs exists. The preserved compiler-generated release dependency file names only Rust and embedded web sources. Other unchanged external test fixtures remain in the original manifest."
+    },
+    {
+      "boundary": "Browser tests and embedded UI",
+      "finding": "No changed harness reference in the four DOM test sources or web assets; src/server.rs and src/frontend.rs embed only unchanged web/index.html, app.js, security-ui.js and app.css."
+    },
+    {
+      "boundary": "Buildroot controller and image",
+      "finding": "aegis.mk rsync allowlist includes only Cargo manifests, LICENSE, src and web. post-build.sh installs specifically named other validation files; neither changed harness is installed."
+    },
+    {
+      "boundary": "Engineering image",
+      "finding": "build-initramfs.py copies the fixed Buildroot overlay and explicitly selected validation support files. Exact image9 BUILD-MANIFEST has no source/path or complete-file-hash match for either old/new changed file; shipped controller hash equals the qualified controller."
+    },
+    {
+      "boundary": "Diagnostic workflow",
+      "finding": "services-topology-check.py runs on the host and explicitly places product-dns-peer.sh on separate read-only diagnostic media. Both the new host harness identity and new diagnostic ISO identity must be included in the native retry receipt."
+    },
+    {
+      "boundary": "Source distribution",
+      "finding": "scripts/package-release.py includes appliance recursively, so a later source ZIP/checkpoint and its manifest need new hashes even though compiled controller and production image bytes do not change."
+    }
+  ],
+  "reviewed_dependency_files": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "0e59a71675f9d989e827882b68f9eecf887e2f1d6070320083d5f5b3a2c9cb9d"
+    },
+    {
+      "path": "src/server.rs",
+      "sha256": "aaa686d1e3fe7e347b44771679e3a3f67afb40b907d58b856bdbe53be996016e"
+    },
+    {
+      "path": "src/frontend.rs",
+      "sha256": "7b481e44848873820ecadc410bd99430b1793a5805137e1fb69ea9b7932c5ac5"
+    },
+    {
+      "path": "appliance/buildroot/package/aegis/aegis.mk",
+      "sha256": "4f8764da989cad09b4c60c70f50f6f2c0ed82adbd9aa328d3a5ea96bd6565644"
+    },
+    {
+      "path": "appliance/buildroot/board/x86_64/post-build.sh",
+      "sha256": "b0018ad8961f8ef947d28f4c8c0e48e348a1f7a8b04f6e370fdc07ab81ebb73d"
+    },
+    {
+      "path": "appliance/validation/build-initramfs.py",
+      "sha256": "e589a6b811b2e0a08f6756bb2f3de802189e30569afd04f5083012368c91f5e3"
+    },
+    {
+      "path": "appliance/validation/build-native-fixture.py",
+      "sha256": "68c94f9f0a5545f0b7a9fd64e331b858f070099e5af86dded9faf19b6edf05a3"
+    },
+    {
+      "path": "scripts/package-release.py",
+      "sha256": "4cbf3227803b3ba8ee98438f9004e0282210760932823ddbf4e6f8096af46a1f"
+    },
+    {
+      "path": "appliance/validation/test-services-resolver.py",
+      "sha256": "5e38dacedb599e89efc6c16a673144ced98afe784149823eb636855917d15408"
+    },
+    {
+      "path": "appliance/validation/test-services-readiness.py",
+      "sha256": "bdcd1daf7c0cbdea5b3982ea30ca70008a7fd03bbd0284e1b25cb22f26b523da"
+    }
+  ],
+  "controller": {
+    "bytes": 9053272,
+    "path": "/tmp/aegis-source-candidate9-run3/bin/aegis",
+    "sha256": "aef6d29aa8479bce1b4f719ece1ee62d16bea3d81c12ee57dc201aabe4dea31b",
+    "version_output": "aegis 0.6.0"
+  },
+  "image_artifacts_read_back": [
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/aegis-validation-x86_64-bios.iso",
+      "bytes": 114405376,
+      "sha256": "1367f52b3895195bf192a69f82bfd148bc3fbb069809c273de55547165ccb0c3"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/rootfs.squashfs",
+      "bytes": 75902976,
+      "sha256": "af1fbb331b6317a375f24632d01fbb2f0fd94fd5b50cd26bb6e5316b31e4dc17"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/aegis-validation-initramfs.cpio.gz",
+      "bytes": 2388529,
+      "sha256": "7edc98dd147625a6e9d1aa0a95af23f3a26a7fea98c0e1e46015bd6d979b4ab6"
+    },
+    {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/vmlinuz",
+      "bytes": 15197184,
+      "sha256": "81374e4d29b8a1c500fa8cd6c191fdf3f4a4d7aea849ff0e2ec1db064af1e675"
+    }
+  ],
+  "runtime_manifest_absence": {
+    "path_matches": [],
+    "source_matches": [],
+    "old_or_new_complete_file_hash_matches": []
+  },
+  "historical_receipts": {
+    "source_result": {
+      "path": "/tmp/aegis-source-candidate9-run3/source-results.json",
+      "sha256": "c2a9d3b6efb6c2041e871c9c27757f2adc305a1eb83c567134112432829ea4c4"
+    },
+    "dom_result": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/docs/validation/m06-dom-candidate9/RESULTS.json",
+      "sha256": "e041bb6b4f650d2d1896052aae5441f8f1644399c6127092d3f27e6ea61a6971"
+    },
+    "python_result": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-validation-resumed/m06-python-candidate9-run3/RESULTS.json",
+      "sha256": "90c23672327230ec04e461f1b6f7c6096a4aa9f446d9a7b3a3fce4bb509521d6"
+    },
+    "image_build_manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/BUILD-MANIFEST.json",
+      "sha256": "1454771359f61be38f0ff67f05e3df72fe58dc987cefe9966e7e3f7a30292a09"
+    },
+    "image_manifest": {
+      "path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/IMAGE-MANIFEST.json",
+      "sha256": "63ea3e7381b50c6dbe0ed6d8b7810a0dffb5fe89fed4301d62a6fdac73adc93c"
+    }
+  },
+  "historical_scope_statement": "Original source591/0 with20ignored, DOM218/0, and Python113+219+4 receipts remain unchanged historical facts for their original frozen manifest. This review does not claim that their broad326-input snapshot is byte-identical to the changed current diagnostic tree, does not rewrite all_inputs_unchanged, and does not add counts across reruns. Unchanged compiled/UI/runtime dependencies retain those existing qualified scopes.",
+  "scoped_changed_harness_checks": {
+    "receipt": {
+      "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/core-media-path-correction/RESULTS.json",
+      "copy": "os-scoped/RESULTS.json",
+      "bytes": 2424,
+      "sha256": "f064dc09732dd0c14d0a78cda98fe65118f508e7986004e34fda11874b75fa2a"
+    },
+    "methods_passed": 23,
+    "module_count": 4,
+    "logs_digest_and_success_footer_verified": true,
+    "shell_syntax_passed_as_reported_in_os_receipt": true
+  },
+  "prior_native_failure": {
+    "original_path": "/workspace/scratch/3f2eeb6a9ba3/aegis-engineering06-candidate9/core-native/engineering-20261125T102818Z-c6cca5/services-topology-results.json",
+    "copy": "original-native-failure.json",
+    "bytes": 6237,
+    "sha256": "56f24c9077301ae00d588b15b05f9cb743b3bcaf456bd2b84dd87b67a430b5b1"
+  },
+  "prior_native_passes": 5,
+  "native_retry_result": "PENDING_SEPARATE_IMAGE_AND_MEDIA_BOUND_RECEIPT; not claimed by this review",
+  "followup_binding_required": [
+    "Preserve original failed core result unchanged.",
+    "Record updated diagnostic harness and medium hashes with unchanged controller and image artifacts.",
+    "Run the native core workflow and record its actual independent outcome.",
+    "Include this diagnostic delta and scoped checks with the original source/DOM/Python manifest links; do not require a full unchanged Rust rebuild."
+  ]
+}

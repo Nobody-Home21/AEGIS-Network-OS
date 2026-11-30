@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/target/release/build/aegis-network-os/443274b4013c3083/out/network_topology-443274b4013c3083",
+    "--test-threads=1",
+    "--format=pretty",
+    "--color=never"
+  ],
+  "cwd": "/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os",
+  "exit_code": 0,
+  "failure": null,
+  "label": "test-network_topology-run",
+  "seconds": 0.064,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "mtime_ns": 1795631928654483091,
+    "path": "test-network_topology-run.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1173,
+    "mode": 420,
+    "mtime_ns": 1795631928704856494,
+    "path": "test-network_topology-run.stdout.log",
+    "sha256": "79e373f9b888e0d2eb0f6bd6f898b246f16c47d815fe5254b4dd3ff2a85154a4"
+  }
+}

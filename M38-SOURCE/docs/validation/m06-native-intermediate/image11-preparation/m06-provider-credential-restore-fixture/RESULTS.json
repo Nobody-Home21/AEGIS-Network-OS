@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-25T13:22:15.032551+00:00",
+  "result": "PASS_SCOPED_HOST_CONTROLS_NATIVE_RESTORE_PENDING",
+  "inputs": [
+    {
+      "before": {
+        "path": "docs/validation/m06-provider-credential-restore-fixture/restore-extension-fixture.py.before",
+        "bytes": 27573,
+        "sha256": "c3dd17a0578e5b9bc5704ef3bb243b2b44ff56ce90be8be722746065a50e0220"
+      },
+      "after": {
+        "path": "appliance/validation/restore-extension-fixture.py",
+        "bytes": 40354,
+        "sha256": "d10bc9633a6b824dc5f50e52b6534686f70f981e01700236c73b7d86119f4e04"
+      },
+      "preserved": {
+        "path": "docs/validation/m06-provider-credential-restore-fixture/restore-extension-fixture.py.as-used",
+        "bytes": 40354,
+        "sha256": "d10bc9633a6b824dc5f50e52b6534686f70f981e01700236c73b7d86119f4e04"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/validation/m06-provider-credential-restore-fixture/update-lifecycle-check.py.before",
+        "bytes": 40598,
+        "sha256": "8ee5dd509edc1d7e6425153d79f6042e5e7348c4b6b63b52de7503500442b788"
+      },
+      "after": {
+        "path": "appliance/validation/update-lifecycle-check.py",
+        "bytes": 40728,
+        "sha256": "929767b7782ac356b863c30d6c759785b62e8ae3be209eb16e012f0f5a744f17"
+      },
+      "preserved": {
+        "path": "docs/validation/m06-provider-credential-restore-fixture/update-lifecycle-check.py.as-used",
+        "bytes": 40728,
+        "sha256": "929767b7782ac356b863c30d6c759785b62e8ae3be209eb16e012f0f5a744f17"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/validation/m06-provider-credential-restore-fixture/test-update-lifecycle.py.before",
+        "bytes": 11574,
+        "sha256": "49f67f8927e881fda64256b3eeceedcecfd05f7d9db2fb8f5a6be43d8ef4fa8e"
+      },
+      "after": {
+        "path": "appliance/validation/test-update-lifecycle.py",
+        "bytes": 21105,
+        "sha256": "1d2cd358631583cb4c2c9b52347139d5baa02f520cf24434dc3324ef81034333"
+      },
+      "preserved": {
+        "path": "docs/validation/m06-provider-credential-restore-fixture/test-update-lifecycle.py.as-used",
+        "bytes": 21105,
+        "sha256": "1d2cd358631583cb4c2c9b52347139d5baa02f520cf24434dc3324ef81034333"
+      }
+    }
+  ],
+  "diff": {
+    "path": "docs/validation/m06-provider-credential-restore-fixture/CHANGE.diff",
+    "bytes": 31348,
+    "sha256": "64d8f5eee1448116796b558c80eacb2788e8d1739ab0554e8e44dd1f9858c061"
+  },
+  "gate_runner": {
+    "path": "docs/validation/m06-provider-credential-restore-fixture/qualify-fixture.py",
+    "bytes": 7519,
+    "sha256": "6fe1434079b224fb491e9981171bb992c3969310eefa0dbeb5ce87505242a6fa"
+  },
+  "registered_host_gate": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/scratch/3f2eeb6a9ba3/aegis-work/aegis-network-os/appliance/validation/test-update-lifecycle.py"
+    ],
+    "exit_code": 0,
+    "methods": 18,
+    "new_methods": [
+      "test_authenticated_exact_stored_and_removed_observations_never_return_values",
+      "test_wrong_value_revision_tombstone_password_and_ciphertext_are_refused_privately",
+      "test_unbounded_or_unsupported_envelope_is_rejected_before_key_derivation",
+      "test_authenticated_wrong_archive_digest_duplicates_and_store_schema_are_refused",
+      "test_metadata_refuses_values_wrong_reference_ambiguous_rows_and_boolean_revision",
+      "test_mutation_uses_both_live_revisions_and_checks_write_only_response",
+      "test_bad_archive_chunk_still_deletes_only_its_own_export_ticket"
+    ],
+    "stdout": {
+      "path": "docs/validation/m06-provider-credential-restore-fixture/registered-tests.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "docs/validation/m06-provider-credential-restore-fixture/registered-tests.stderr.log",
+      "bytes": 3386,
+      "sha256": "6dfa86862703ca1c524a46f7e9a33bc2d203500b5db3bf77328ff79d5063fd8f"
+    }
+  },
+  "baseline": {
+    "original_check_call_ast_count": 34,
+    "all_check_call_asts_unchanged": true,
+    "all_11_original_core_helper_asts_unchanged": [
+      "read_identity",
+      "read_root_identity",
+      "validate_identity",
+      "repack_identity",
+      "candidate_identities",
+      "stop",
+      "authenticated",
+      "request",
+      "call",
+      "upload",
+      "wan_blocked"
+    ],
+    "wrong_passphrase_negative_and_600s_restore_health_bound_preserved": true,
+    "signed_AB_activation_coldboot_rollback_sequence_floor_checks_preserved": true
+  },
+  "observer": {
+    "format": "AEGISBAK NUL 0x01",
+    "header_bytes": 42,
+    "kdf": "PBKDF2-HMAC-SHA256",
+    "iterations": 600000,
+    "cipher": "AES-256-GCM; entire 42-byte header is additional authenticated data",
+    "synthetic_archive_limit_bytes": 16777216,
+    "provider_store_limit_bytes": 65536,
+    "duplicate_json_members_refused": true,
+    "exact_entry_digest_verified": true,
+    "exact_value_or_removed_tombstone_and_revision_compared": true,
+    "python_version": "3.12.14",
+    "cryptography_version": "50.0.0",
+    "plaintext_or_passphrase_in_retained_receipts": false
+  },
+  "api_contract_confirmed_by_owner": {
+    "metadata_get": "/api/providers/credentials",
+    "write_only_put": "/api/providers/credentials",
+    "explicit_removal_post": "/api/providers/credentials/remove",
+    "expected_generation_and_credential_revision_required": true,
+    "secret_only_mutation_keeps_generation": true,
+    "credential_revision_advances_on_store_remove": true,
+    "mutation_requires_applied_and_audit_recorded_true": true,
+    "removed_state_suppresses_environment_fallback": true
+  },
+  "planned_native_observations": [
+    "API initial provision and exact encrypted export comparison",
+    "Distinct API rotation and exact encrypted export comparison",
+    "Exact encrypted archive used as the restore source independently authenticated and compared",
+    "Explicit API removal and exact removed tombstone export before restore",
+    "Exact restored value after controlled restore restart",
+    "Exact value after signed image activation",
+    "Exact value after confirmed disk-only cold boot",
+    "Exact value after failed-kernel rollback to the last-good image"
+  ],
+  "scope_limits": [
+    "No native guest, new controller, image, or installation was executed by this preparation gate.",
+    "Actual API-only lifecycle execution requires the forthcoming matching controller10/image11.",
+    "Value custody/persistence is tested through supported encrypted exports, not external provider authentication or inference.",
+    "No private runtime bank is opened or seeded and no plaintext backup/credential is written to disk.",
+    "Removal is observed before restoration; this sequence does not separately cold-boot the removed state.",
+    "Nonempty adaptive-memory restoration remains separate source evidence; no synthetic live learning is claimed.",
+    "Existing WireGuard selected-key identity and SSH pin-continuity scope limits are unchanged."
+  ],
+  "production_sources_edited_by_this_gate": false,
+  "current_product_source_freeze_claimed": false
+}

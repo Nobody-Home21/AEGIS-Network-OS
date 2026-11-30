@@ -1,0 +1,44 @@
+{
+  "suite": "browser-smoke-dom",
+  "result": "FAIL",
+  "exit_code": 1,
+  "timed_out": false,
+  "started_at": "2026-11-25T18:01:57.964838+00:00",
+  "finished_at": "2026-11-25T18:02:14.078291+00:00",
+  "seconds": 16.112,
+  "passed_checks": 71,
+  "reported_checks": 71,
+  "scope_counts": {
+    "suite_documented_scope": 71
+  },
+  "javascript_errors": [],
+  "report_failure": "Error: Timed out: Trusted source saved; last API error: PUT /api/detection/sources: 422 {\"error\":\"detection revision changed; refresh before saving\"}\n    at waitFor (/workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/browser-smoke-dom.cjs:57:9)\n    at async /workspace/scratch/b970c68c70bb/aegis-checkpoint15/aegis-network-os/tests/browser-smoke-dom.cjs:623:3",
+  "successful_report_present": true,
+  "report_binary_sha256": "5b8d4b2f9fa260aaa5370ebd6ede296154dd7b206a0c2982068264a913cc6dd6",
+  "reports": [
+    {
+      "path": "/workspace/scratch/b970c68c70bb/dom16/browser-smoke-dom/reports/dom-results.json",
+      "bytes": 11041,
+      "sha256": "3c6ef8e02f888d2b7b865ae1a74b151e62227ac1f76bea6a70dae1c31919bb87",
+      "mode": 420,
+      "mtime_ns": 1795629732031979174,
+      "regular_file": true
+    }
+  ],
+  "stdout": {
+    "path": "/workspace/scratch/b970c68c70bb/dom16/browser-smoke-dom/stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420,
+    "mtime_ns": 1795629717965832028,
+    "regular_file": true
+  },
+  "stderr": {
+    "path": "/workspace/scratch/b970c68c70bb/dom16/browser-smoke-dom/stderr.log",
+    "bytes": 570,
+    "sha256": "621acf0d8a191b36617de2382cab1aed2f417f8f311608318a252e79cd60d3af",
+    "mode": 420,
+    "mtime_ns": 1795629732031979174,
+    "regular_file": true
+  }
+}

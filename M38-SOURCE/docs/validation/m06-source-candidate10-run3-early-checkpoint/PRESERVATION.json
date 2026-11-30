@@ -1,0 +1,53 @@
+{
+  "stage": "corrected production controller ready; full Rust matrix still in progress",
+  "source_matrix_complete": false,
+  "controller_sha256": "45ee2a38c00d4a73c745861cdc836eed513da875aa739b1bbfc940f0bf3907dc",
+  "frozen_manifest_sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40",
+  "records": [
+    {
+      "path": "frozen-inputs.json",
+      "bytes": 82075,
+      "sha256": "9cc49c73d68ea091dd6a81455a3f1675d8d692038855cffb8aa4134f69059e40"
+    },
+    {
+      "path": "frozen-inputs.tar.gz",
+      "bytes": 21495089,
+      "sha256": "7e00063b74c1761772cafc54f6cbf06b72b4816a4950c935daa2ac6a07d6c22a"
+    },
+    {
+      "path": "controller.json",
+      "bytes": 357,
+      "sha256": "0329fb1f1fd91bdf6696dcbeb3628b2d07ffb90602547138009c84c9f1570e3a"
+    },
+    {
+      "path": "release-build.command.json",
+      "bytes": 792,
+      "sha256": "7a6070b1ecebf938c074e61718faf272272a8884ba251aa08bae5342ad086c4a"
+    },
+    {
+      "path": "release-build.stdout.log",
+      "bytes": 180494,
+      "sha256": "614fa3c4e2d11d717dbae95210649c8c3732056729b434a58dccb8ed1fb22ca8"
+    },
+    {
+      "path": "release-build.stderr.log",
+      "bytes": 162,
+      "sha256": "bc682b9a06550ff01b3d5f1cba651d737924b0590ecb5011ebcdcf09df0f338b"
+    },
+    {
+      "path": "controller-version.command.json",
+      "bytes": 684,
+      "sha256": "e736b99722c00734289f20d4263305c0043521fbe02654a98a58b592e48162c8"
+    },
+    {
+      "path": "controller-version.stdout.log",
+      "bytes": 12,
+      "sha256": "87819f4a8981cf0f9fdc1baea88e63658dbbefa98ff6f1344bb3967854f049e7"
+    },
+    {
+      "path": "controller-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

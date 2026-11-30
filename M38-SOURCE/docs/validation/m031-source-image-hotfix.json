@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "operation": "reviewed-controller-release-hotfix",
+  "profile": "source",
+  "fresh_buildroot_build": false,
+  "harness_sha256": "0a8ff15b513fef9399b3c4a0ee8dbc1528ba10a4f48d75272fbc8f8f16a7df6f",
+  "newc_parser_sha256": "d008bfd9ca98e1f9eaeed2711032be46afe4ba4bf5b903e97e458f434d53f632",
+  "xorriso_sha256": "3b60f7b61ca6967e8e7ecf5c90beffc6c8453e8724aeaf3bc96385b00c44f544",
+  "input_iso_sha256": "8d1830709992f22d2a36cc1ce454034e46ba84a1ccf0d3411fb026b8934b2f4c",
+  "output_iso_sha256": "4be96b8d24c0ef85aa9b860be88288b5371d07c71a0f276153d2ee6c1100592e",
+  "input_iso_bytes": 84541440,
+  "output_iso_bytes": 84541440,
+  "input_initramfs_sha256": "c9d1eb83142abb62e1c8fa162120578a0db43be466a27e20e5c7626c7aba8668",
+  "output_initramfs_sha256": "860a3d6e207d231712aa7793cc07ffafe895c823978c09372404f855de2e6598",
+  "controller_sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091",
+  "kernel_sha256": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c",
+  "source_date_epoch": 1795478400,
+  "iso_changed_regular_files": [
+    "/boot/SHA256SUMS",
+    "/boot/initramfs.gz"
+  ],
+  "all_other_iso_regular_payloads_byte_identical": true,
+  "iso_filesystem_features_replayed": false,
+  "iso_emulated_multisession": true,
+  "iso_boot_metadata": "El Torito/system-area layout replayed by xorriso; bootloader file payloads unchanged",
+  "iso_payload_inventory_before": {
+    "/EFI/BOOT/BOOTX64.EFI": {
+      "lba": 15622,
+      "bytes": 4362240,
+      "sha256": "138ce86b7d2403e7ccc953161220971e2328c56c34c62a8b9ec6e3eca44ea619"
+    },
+    "/EFI/efiboot.img": {
+      "lba": 134,
+      "bytes": 16777216,
+      "sha256": "867ad52c08d7e7650bddb8a6fbb74204e5047766ac233a3d89bf4cc51268118f"
+    },
+    "/boot/SHA256SUMS": {
+      "lba": 41110,
+      "bytes": 153,
+      "sha256": "f950884e15fa83e5dcd15902f5a4f9041e1808a73d5e7190b727acdb8bb424c1"
+    },
+    "/boot/grub/eltorito.img": {
+      "lba": 61,
+      "bytes": 148314,
+      "sha256": "cd3ac9b146343b86f387111bbe1ec3e317359b006719ac1d9d64399f8d0f810f"
+    },
+    "/boot/grub/grub.cfg": {
+      "lba": 8326,
+      "bytes": 245,
+      "sha256": "550f833ba626df78d4003548474ef192a1d29b14a3c6815a4f7b63a259dfc845"
+    },
+    "/boot/initramfs.gz": {
+      "lba": 17752,
+      "bytes": 47835908,
+      "sha256": "c9d1eb83142abb62e1c8fa162120578a0db43be466a27e20e5c7626c7aba8668"
+    },
+    "/boot/vmlinuz": {
+      "lba": 8327,
+      "bytes": 14939136,
+      "sha256": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c"
+    }
+  },
+  "iso_payload_inventory_after": {
+    "/EFI/BOOT/BOOTX64.EFI": {
+      "lba": 15622,
+      "bytes": 4362240,
+      "sha256": "138ce86b7d2403e7ccc953161220971e2328c56c34c62a8b9ec6e3eca44ea619"
+    },
+    "/EFI/efiboot.img": {
+      "lba": 134,
+      "bytes": 16777216,
+      "sha256": "867ad52c08d7e7650bddb8a6fbb74204e5047766ac233a3d89bf4cc51268118f"
+    },
+    "/boot/SHA256SUMS": {
+      "lba": 41110,
+      "bytes": 153,
+      "sha256": "a2ab34fcd91361c959ea4ddefbb4826a5604d2a9b1572a4bebbd52000e42bd47"
+    },
+    "/boot/grub/eltorito.img": {
+      "lba": 61,
+      "bytes": 148314,
+      "sha256": "cd3ac9b146343b86f387111bbe1ec3e317359b006719ac1d9d64399f8d0f810f"
+    },
+    "/boot/grub/grub.cfg": {
+      "lba": 8326,
+      "bytes": 245,
+      "sha256": "550f833ba626df78d4003548474ef192a1d29b14a3c6815a4f7b63a259dfc845"
+    },
+    "/boot/initramfs.gz": {
+      "lba": 17752,
+      "bytes": 47836604,
+      "sha256": "860a3d6e207d231712aa7793cc07ffafe895c823978c09372404f855de2e6598"
+    },
+    "/boot/vmlinuz": {
+      "lba": 8327,
+      "bytes": 14939136,
+      "sha256": "5cf5378434bea86a57155d34800aa7641997c70a6677e533902c01f46eba527c"
+    }
+  },
+  "public_trust_configuration_and_userland_records_unchanged": true,
+  "signed_update_bundle_created": false,
+  "qualification": "Exact-image runtime gates required separately",
+  "base_release": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.3.0",
+    "sequence": 300,
+    "state_schema": 1
+  },
+  "release": {
+    "schema_version": 1,
+    "product": "aegis-network-os",
+    "architecture": "x86_64",
+    "compatibility": "aegis-x86_64-grub-v1",
+    "version": "0.3.1",
+    "sequence": 301,
+    "state_schema": 1
+  },
+  "archive_entries_including_trailer": 2561,
+  "changed_entries": 3,
+  "replaced_entries": [
+    {
+      "path": "/etc/aegis/image-kind",
+      "before_sha256": "2fc85f9d08f04e71634850a4bf543d959a1e6e87929b8f49e520d647ef119b85",
+      "after_sha256": "6c72a5d5cc91a5276e6f03f40186b753c11afedc98ed473548d6f18a98cdbf50",
+      "before_bytes": 77,
+      "after_bytes": 100,
+      "metadata_unchanged_except_size": true
+    },
+    {
+      "path": "/etc/aegis/release.json",
+      "before_sha256": "4b9ede09702cd653dd27197239a93f46c0a7f6525ca73836779f82c23a5b4208",
+      "after_sha256": "ce4705b59ecb7b6592f33b56e412443493d84cab6ef129ae6c9fb8875e5f3345",
+      "before_bytes": 192,
+      "after_bytes": 192,
+      "metadata_unchanged_except_size": true
+    },
+    {
+      "path": "/usr/bin/aegis",
+      "before_sha256": "35a7dffdd63b57c1d3a199a5ce7a14ef84fe9593b219311ac625389814b39d37",
+      "after_sha256": "eacc984d1085d172d765ad7f854e14658bf29163dd4f2dfb97d34d1633126091",
+      "before_bytes": 5713968,
+      "after_bytes": 5717128,
+      "metadata_unchanged_except_size": true
+    }
+  ],
+  "image_kind_absence_preserved": false,
+  "all_other_records_byte_identical": true
+}

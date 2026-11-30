@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Exact payload bytes retained in the original immutable ISO; only verified duplicate external copies removed",
+  "iso_filename": "aegis-validation-x86_64-bios.iso",
+  "iso_sha256": "f9b4e518280f001218f1ede9e2667f842582b263e8348864f781f6bf012dbc57",
+  "payloads": [
+    {
+      "iso_path": "/boot/vmlinuz",
+      "sha256": "ac79dae8e2b7dc3d99f3c04d4d068951cda5730f48b53b1b8d74bef7781eff04",
+      "bytes": 15197184,
+      "removed_duplicate_aliases": [
+        "vmlinuz"
+      ]
+    },
+    {
+      "iso_path": "/boot/initramfs.gz",
+      "sha256": "708da87c8b89184161ed38f3a547d114b12bf176cb60ce2bac15eca0dfdfb0e3",
+      "bytes": 2388396,
+      "removed_duplicate_aliases": [
+        "aegis-validation-initramfs.cpio.gz",
+        "immutable-root/initramfs.gz"
+      ]
+    },
+    {
+      "iso_path": "/boot/rootfs.squashfs",
+      "sha256": "0daa38d0281ab122003d044e6b64d6ad7e2e9191056bf2f88e2b507c737e87d0",
+      "bytes": 68816896,
+      "removed_duplicate_aliases": [
+        "rootfs.squashfs",
+        "immutable-root/rootfs.squashfs"
+      ]
+    }
+  ],
+  "duplicate_unique_inode_bytes": 86402476,
+  "restoration_command_template": "xorriso -osirrox on -indev <ISO> -extract <iso_path> <new_destination>",
+  "all_original_native_evidence_retained": true
+}

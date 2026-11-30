@@ -1,0 +1,3 @@
+#!/bin/sh
+printf '%s\n' "$@" >"$CASE_ARGV"
+exit "$CASE_RESULT"

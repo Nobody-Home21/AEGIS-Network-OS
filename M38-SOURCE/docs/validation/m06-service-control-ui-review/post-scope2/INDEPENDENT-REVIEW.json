@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "result": "READ_ONLY_REVIEW_PASS",
+  "inputs": [
+    {
+      "path": "web/app.js",
+      "bytes": 169404,
+      "sha256": "339a9f6a974a6ecfcad5c1632c54b089c5a7ec20ef83b4266d9e0569b4df8405"
+    },
+    {
+      "path": "tests/core-m05-dom.cjs",
+      "bytes": 24268,
+      "sha256": "ce4e13215b697c7fb3ea7d43be4952d02e789b83a23d2c2a30149bfdf51820e5"
+    },
+    {
+      "path": "src/services.rs",
+      "bytes": 35697,
+      "sha256": "6693feab25659eec3b38a6acb57d6b1ef86aa6de280ff4639ef8dadd9301eea5"
+    },
+    {
+      "path": "docs/validation/m06-service-control-ui-review/legacy-dom-fixture-revision/proposed-core-m05-dom.cjs",
+      "bytes": 23826,
+      "sha256": "53def5d308b6ba2bb5b46e1f02d801b4ac5ab5368ade6722963dd203016d7915"
+    },
+    {
+      "path": "docs/validation/m06-service-control-ui-review/post-scope2/APPLIED.json",
+      "bytes": 1333,
+      "sha256": "f46e70cb8dd530763a623dc5948eacde40f26199e0039aeb1b7c28bad269b34f"
+    }
+  ],
+  "findings": [
+    "service_row derives configured from all retained eligible-mode configuration rows and eligible from enabled rows; the disabled Stateful seed is configured=true, eligible=false.",
+    "Configured interfaces and Enabled interface entries render the matching API arrays with existing escaping. Empty arrays are truthy in JavaScript, so an explicitly empty eligible list does not fall back to configured interfaces.",
+    "The strengthened existing DOM assertion requires actual API values and rendered interface facts without adding or replacing any assertion.",
+    "Network confirmation renders after refresh has assigned snapshot/services and completed security.load; awaiting the removed confirmation element therefore observes the refreshed service card.",
+    "The three legacy editor request observations remain the exact reviewed explicit-false checks."
+  ],
+  "changed_assertion_count": 0,
+  "expected_counts": {
+    "core": 43,
+    "all_dom": 256
+  },
+  "source_edits_by_reviewer": false,
+  "tests_or_controller_executed_by_reviewer": false,
+  "limitation": "This is a source/diff review only; final served-DOM and source/native results remain pending."
+}

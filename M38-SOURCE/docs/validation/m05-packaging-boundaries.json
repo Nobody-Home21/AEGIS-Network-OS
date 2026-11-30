@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "scope": "Host packaging helper and synthetic temporary-project tests only; no product, image builder, VM, native harness or actual runtime state modified.",
+  "before": {
+    "packager_sha256": "2ff73e0061e493d907f46745d5dff1771c6748c39de8b62b180a5d015d762cfa",
+    "demonstrated_failures": [
+      {
+        "case": "Reuse an ISO already at its final output path",
+        "observed": "SameFileError after source archive construction",
+        "fixture": "Synthetic bytes only; no real ISO modified"
+      },
+      {
+        "case": "An allowed top-level source directory points outside the project through a symlink",
+        "observed": "An external synthetic file was included because leaf-only checks missed the symlinked starting directory",
+        "fixture": "Synthetic marker only; no real state or credential used"
+      },
+      {
+        "case": "Release output directory is inside an included source root",
+        "observed": "A second successful run includes its own partially written ZIP and the previous checksum file",
+        "fixture": "Synthetic temporary project only; no external payload retained",
+        "observed_with_packager_sha256": "0a3f298ff7ac8cc94694941750f0db75d42c01039b4bc81c7d3b6797eecb4e49"
+      }
+    ]
+  },
+  "after": {
+    "packager_sha256": "4cbf3227803b3ba8ee98438f9004e0282210760932823ddbf4e6f8096af46a1f",
+    "test_script_sha256": "db8b4a7816da4d995cb42aac24116a1d5212ecda6fc5e7b8b8443b6a851b1f57",
+    "command": "python3 scripts/test-package-release.py",
+    "test_count": 9,
+    "result": "PASS",
+    "tests": [
+      {
+        "name": "test_binary_leaf_symlink_is_rejected_before_resolution",
+        "result": "PASS"
+      },
+      {
+        "name": "test_both_iso_leaf_symlinks_are_rejected_before_resolution",
+        "result": "PASS"
+      },
+      {
+        "name": "test_current_source_paths_and_explicit_sidecars_without_runtime_trees",
+        "result": "PASS"
+      },
+      {
+        "name": "test_existing_same_path_isos_are_retained_and_checksummed",
+        "result": "PASS"
+      },
+      {
+        "name": "test_missing_source_root_is_rejected",
+        "result": "PASS"
+      },
+      {
+        "name": "test_non_directory_source_root_is_rejected",
+        "result": "PASS"
+      },
+      {
+        "name": "test_non_file_binary_is_rejected",
+        "result": "PASS"
+      },
+      {
+        "name": "test_output_inside_source_root_is_rejected_before_writes",
+        "result": "PASS"
+      },
+      {
+        "name": "test_source_directory_symlink_cannot_import_external_files",
+        "result": "PASS"
+      }
+    ],
+    "changes": [
+      "Reject symlinked, missing or non-directory allowed source roots before archive creation.",
+      "Reject symlinked or non-file binary/ISO leaves before resolving their paths.",
+      "Retain and checksum a supplied ISO that already occupies its intended output path.",
+      "Reject output directories equal to or below selected source roots before directory creation or file enumeration."
+    ]
+  },
+  "current_source_selection": {
+    "roots": [
+      "src",
+      "web",
+      "config",
+      "tests",
+      "scripts",
+      "appliance",
+      "docs",
+      "third-party"
+    ],
+    "all_root_directories_are_ordinary": true,
+    "excluded_by_directory_selection": [
+      ".state",
+      ".validation",
+      ".tools",
+      "target other than the explicitly selected release binary",
+      "workspace-level vendor uploads"
+    ],
+    "pcap_file_count": 14,
+    "pcap_paths": [
+      "tests/detection-replay-fixtures/dns_benign.pcap",
+      "tests/detection-replay-fixtures/dns_casefold.pcap",
+      "tests/detection-replay-fixtures/dns_marker.pcap",
+      "tests/detection-replay-fixtures/http_benign.pcap",
+      "tests/detection-replay-fixtures/http_header_casefold.pcap",
+      "tests/detection-replay-fixtures/http_header_marker.pcap",
+      "tests/detection-replay-fixtures/http_header_near_miss.pcap",
+      "tests/detection-replay-fixtures/http_query_near_miss.pcap",
+      "tests/detection-replay-fixtures/http_two_markers.pcap",
+      "tests/detection-replay-fixtures/http_uri_marker.pcap",
+      "tests/detection-replay-fixtures/http_uri_near_miss.pcap",
+      "tests/detection-replay-fixtures/http_uri_normalized.pcap",
+      "tests/detection-replay-fixtures/http_uri_out_of_order.pcap",
+      "tests/detection-replay-fixtures/http_uri_segmented.pcap"
+    ],
+    "pcap_scope": "Existing generated detection-replay fixtures; runtime packet captures under .validation are excluded.",
+    "private_key_header_paths": [
+      "tests/ai_test_server.key"
+    ],
+    "private_key_scope": "The existing public TLS test fixture is included deliberately; no runtime private-key file was selected.",
+    "vendor_npk_paths": []
+  },
+  "additional_artifacts": "Explicit --additional-artifact arguments copy and checksum separately named notices/kernel-evidence files; their archive contents are reviewed separately. The package helper does not import the tooling directory automatically.",
+  "planned_release_output": "/workspace/scratch/5a846f06f2fa/aegis-0.5.0-release"
+}

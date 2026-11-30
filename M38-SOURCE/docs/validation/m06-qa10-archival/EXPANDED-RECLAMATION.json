@@ -1,0 +1,41 @@
+{
+  "all_removed_paths_absent": true,
+  "durable_archive": {
+    "bytes": 119643417,
+    "file_id": "file_00000000bc1081f581cf4024a45c2a59",
+    "library_file_id": "libfile_e107b20568988191a9d348cf7833e197",
+    "sha256": "4441a56d265afec7f9a48f8dfdcb9668e223b5efe2542ed3da5ca599fb5a0257",
+    "version": 0
+  },
+  "future_qa11_derives_from_image11_only": true,
+  "native_qa10_run_existed": false,
+  "observed_tmp_free_change_bytes": 395190272,
+  "original_proof_files_unchanged": {
+    "DURABLE-RESTORATION.json": "a68d584083768a5ff7c899475c79f8959e99412b90f7b806ddce10bb4864969f",
+    "LIBRARY-METADATA.json": "50c0c1134310e24491b89326e6f8d78e8129708f6c24765372a4b24c69b22084",
+    "RESTORATION.json": "ad6dca1772b61af5f4d8821e1d06b49de30282607bbaa69a610cddb1f9ca73b5",
+    "UPLOAD-RECEIPT.json": "89bd6710b07f79d8b5dec450337826a6469182822b824e1c5ddb6825fbc19b9b"
+  },
+  "predelete_sha256": "daadf5b3a1543f1d16ccd25309299d564adf83e7a3ea05a51d7a8c1b8ebffb16",
+  "private_signing_directory_read_or_mutated": false,
+  "reclaimed_regular_allocated_bytes": 395190272,
+  "recorded_at": "2026-11-25T13:16:42.719243+00:00",
+  "removed_exact_paths": [
+    "/tmp/aegis-qa06-candidate10-base",
+    "/tmp/aegis-qa06-candidate10-601",
+    "/tmp/aegis-qa06-candidate10-602"
+  ],
+  "restoration": "Materialize the exact durable archive, verify its bytes/SHA, then use the original RESTORATION.json command/member ledger. Original modes and per-path content remain recoverable. The additional predelete ledger records hardlink alias topology.",
+  "schema": 1,
+  "second_active_reference_check": {
+    "file_descriptors_observed": 6,
+    "matching_fd_or_cwd_references": [],
+    "processes_observed": 2,
+    "unavailable_views": []
+  },
+  "status": "PASS",
+  "tmp_free_bytes_after": 2131734528,
+  "tmp_free_bytes_before": 1736544256,
+  "verified_logical_bytes": 637381123,
+  "verified_members": 34
+}
